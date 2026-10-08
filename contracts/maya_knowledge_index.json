@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "IMPORT_H_INITIAL_TRIAGE",
+  "phase": "IMPORT_H2_CONSOLIDATED_PARTIAL",
   "evidence_note": "Final archival reconciliation: 9 historical Python files representing 4 tools are source-recovered; 3 knowledge JSON dossiers; 8/9 historical source files pass Python AST, with GN_Import.py failing at line 300; 9/9 GitHub blobs match historical attachments after documented newline normalization, not raw-byte identity; no current Maya runtime validation.",
   "entries": [
     {
@@ -24,7 +24,8 @@
       "provenance": "project conversation context",
       "source_path": null,
       "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
-      "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_padding_visualizer_knowledge.json"
+      "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_padding_visualizer_knowledge.json",
+      "import_h2_duplication": "archive JSON differs from existing canonical JSON; field-level review pending"
     },
     {
       "id": "MAYA-003",
@@ -35,7 +36,8 @@
       "provenance": "project conversation context",
       "source_path": null,
       "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
-      "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_quick_tools_knowledge.json"
+      "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_quick_tools_knowledge.json",
+      "import_h2_duplication": "archive JSON matches existing canonical JSON"
     },
     {
       "id": "MAYA-004",
@@ -46,7 +48,8 @@
       "provenance": "project conversation context",
       "source_path": null,
       "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
-      "knowledge_path": "recovery/knowledge/vlad_chok_smart_hard_edge_tool_knowledge.json"
+      "knowledge_path": "recovery/knowledge/vlad_chok_smart_hard_edge_tool_knowledge.json",
+      "import_h2_duplication": "archive JSON differs from existing canonical JSON; field-level review pending"
     },
     {
       "id": "MAYA-005",
@@ -261,7 +264,8 @@
       "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
       "archive_member": "vlad_chok_maya_clipping_checker_tool_knowledge.json",
       "source_path": null,
-      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+      "notes": "Source ZIP contains full technical JSON dossier (v0.7), curated architecture imported; no actual Python source or live Maya validation. Raw full dossier held for privacy/provenance review.",
+      "knowledge_summary_path": "docs/tools/MAYA-022-clipping-checker.md"
     }
   ],
   "audit_path": "contracts/recovery_f_audit.json",
@@ -279,5 +283,6 @@
     "production_promotions": 0
   },
   "import_manifest_path": "contracts/import_h_manifest.json",
-  "import_note": "New user ZIPs are reviewed as historical reference, original archives not stored in GitHub. Seven new tool leads; source not recovered. Historical runtime claims ≠ current Maya verification."
+  "import_note": "New user ZIPs are reviewed as historical reference, original archives not stored in GitHub. Seven new tool leads; source not recovered. Historical runtime claims ≠ current Maya verification.",
+  "import_h2_report_path": "docs/recovery/IMPORT-H2-REPORT.md"
 }
