@@ -1,0 +1,120 @@
+{
+  "schema_version": "0.1.0",
+  "phase": "RECOVERY_F",
+  "audit_date": "2026-10-08",
+  "method": "Python AST of raw historical attachment, line diff, Git blob SHA normalized newline comparison",
+  "maya_runtime_tested": false,
+  "files": [
+    {
+      "path": "recovery/originals/GN_Import.py",
+      "ast_status": "FAIL",
+      "github_normalization": "CRLF_to_LF",
+      "original_sha256_prefix16": "1eed8caf11b85d01",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/GN_Import_clean.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "af7818d3f31f3487",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/id_map_picker_with_uv_shell_picker.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "c078adc1dde19a83",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/id_map_picker_with_uv_shell_picker_padding.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "e07269a27f784343",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/uv_shell_picker_v19_overlay_fill.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "055378b6c61edc79",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/uv_shell_picker_v21_stable_overlay.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "518ce4078ba9f805",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/uv_shell_picker_v23_good_lines.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "95f861a33ef792a2",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/uv_shell_picker_v27_lines_truth_no_pulse.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "5c7ebe2c92e2aa6c",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    },
+    {
+      "path": "recovery/originals/vlad_project_checklist.py",
+      "ast_status": "PASS",
+      "github_normalization": "trim_terminal_newlines",
+      "original_sha256_prefix16": "05e1c0fea34d74fc",
+      "github_blob_matches_normalized_original": true,
+      "raw_byte_identical": false
+    }
+  ],
+  "syntax_blockers": [
+    {
+      "path": "recovery/originals/GN_Import.py",
+      "line": 300,
+      "reason": "expected an indented block after try on line 299"
+    }
+  ],
+  "variant_comparisons": [
+    {
+      "from": "uv_shell_picker_v19_overlay_fill.py",
+      "to": "uv_shell_picker_v21_stable_overlay.py",
+      "line_sequence_similarity": 0.959,
+      "exact_duplicate": false
+    },
+    {
+      "from": "uv_shell_picker_v21_stable_overlay.py",
+      "to": "uv_shell_picker_v23_good_lines.py",
+      "line_sequence_similarity": 0.863,
+      "exact_duplicate": false
+    },
+    {
+      "from": "uv_shell_picker_v23_good_lines.py",
+      "to": "uv_shell_picker_v27_lines_truth_no_pulse.py",
+      "line_sequence_similarity": 0.964,
+      "exact_duplicate": false
+    },
+    {
+      "from": "id_map_picker_with_uv_shell_picker.py",
+      "to": "id_map_picker_with_uv_shell_picker_padding.py",
+      "line_sequence_similarity": 0.947,
+      "exact_duplicate": false
+    },
+    {
+      "from": "GN_Import.py",
+      "to": "GN_Import_clean.py",
+      "line_sequence_similarity": 0.725,
+      "exact_duplicate": false
+    }
+  ]
+}
