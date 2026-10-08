@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "RECOVERY_G_ARCHIVE_AUDITED",
+  "phase": "IMPORT_H_INITIAL_TRIAGE",
   "evidence_note": "Final archival reconciliation: 9 historical Python files representing 4 tools are source-recovered; 3 knowledge JSON dossiers; 8/9 historical source files pass Python AST, with GN_Import.py failing at line 300; 9/9 GitHub blobs match historical attachments after documented newline normalization, not raw-byte identity; no current Maya runtime validation.",
   "entries": [
     {
@@ -185,20 +185,99 @@
       "file_lead": "RizomUVBridge.py",
       "source_path": null,
       "notes": "Filename only, no source."
+    },
+    {
+      "id": "MAYA-016",
+      "name": "Custom UV Snapshot",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "maya_GPT/full/custom-uv-snapshot.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+    },
+    {
+      "id": "MAYA-017",
+      "name": "One-click Maya Screenshots",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "maya_GPT/full/one-click-screenshots.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+    },
+    {
+      "id": "MAYA-018",
+      "name": "Rig Ref Loader",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "maya_GPT/full/rig-ref-loader.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+    },
+    {
+      "id": "MAYA-019",
+      "name": "Center Pivot",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "MAYA_cloude/full/maya-center-pivot-001.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+    },
+    {
+      "id": "MAYA-020",
+      "name": "Final Uber Shader Tool",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "MAYA_cloude/full/maya-final-shader-tool-001.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+    },
+    {
+      "id": "MAYA-021",
+      "name": "Live Thickness",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "MAYA_cloude/full/maya-live-thickness-001.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+    },
+    {
+      "id": "MAYA-022",
+      "name": "Clipping Checker",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
+      "archive_member": "vlad_chok_maya_clipping_checker_tool_knowledge.json",
+      "source_path": null,
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
     }
   ],
   "audit_path": "contracts/recovery_f_audit.json",
   "final_audit_path": "docs/recovery/RECOVERY-G.md",
   "intake_protocol_path": "docs/recovery/IMPORT-H.md",
   "recovery_summary": {
-    "candidates": 15,
+    "candidates": 22,
     "candidates_with_source": 4,
-    "candidates_without_source": 11,
+    "candidates_without_source": 18,
     "python_variants": 9,
     "knowledge_dossiers": 3,
     "python_ast_pass": 8,
     "python_ast_fail": 1,
     "maya_runtime_verified": 0,
     "production_promotions": 0
-  }
+  },
+  "import_manifest_path": "contracts/import_h_manifest.json",
+  "import_note": "New user ZIPs are reviewed as historical reference, original archives not stored in GitHub. Seven new tool leads; source not recovered. Historical runtime claims ≠ current Maya verification."
 }
