@@ -30,3 +30,14 @@ Historical attachments were obtained through available project file search and e
 
 ## Boundary
 No rewriting, modernization or refactor in this stage. No claims about production readiness.
+
+## Additional source-text recoveries (same checkpoint)
+
+| Historical attachment | Recovered GitHub path |
+|---|---|
+| UV Shell Picker v19 | `recovery/originals/uv_shell_picker_v19_overlay_fill.py` |
+| UV Shell Picker v21 | `recovery/originals/uv_shell_picker_v21_stable_overlay.py` |
+| UV Shell Picker v23 | `recovery/originals/uv_shell_picker_v23_good_lines.py` |
+| ID Map Picker + padding | `recovery/originals/id_map_picker_with_uv_shell_picker_padding.py` |
+
+**Total: six extracted source-text files** (four picker revisions and two integrated ID Picker variants). This is a version archive, not six independent production-ready tools. The recovered copies were assembled from line-window extracts; verify against raw attachment SHA-256 before treating the archive as byte-identical. v26 remains a historical lead, not recovered.
