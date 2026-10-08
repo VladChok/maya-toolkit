@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
-  "stage": "IMPORT_H_INITIAL",
-  "review_state": "CURATED_METADATA_ONLY",
+  "stage": "IMPORT_H2_CONSOLIDATED",
+  "review_state": "SAFE_TECHNICAL_SUMMARIES_IMPORTED; RAW_SOURCES_HELD",
   "source_archives": [
     {
       "label": "MAYA.zip",
@@ -194,5 +194,36 @@
     "vlad_chok_smart_hard_edge_tool_knowledge.json"
   ],
   "no_source_uploaded": true,
-  "note": "Full documents remain in uploaded archives, not in GitHub. Text content was not yet copied as original files due to privacy review; this file indexes safe topics."
+  "note": "Full documents remain in uploaded archives, not in GitHub. Text content was not yet copied as original files due to privacy review; this file indexes safe topics.",
+  "duplicate_review": [
+    {
+      "archive_member": "vlad_chok_maya_uv_quick_tools_knowledge.json",
+      "repository_path": "recovery/knowledge/vlad_chok_maya_uv_quick_tools_knowledge.json",
+      "comparison": "MATCHED_CANONICAL_JSON",
+      "action": "REFERENCE_EXISTING",
+      "note": "Identical git blob SHA after JSON parse + 2-space reserialization; not re-uploaded"
+    },
+    {
+      "archive_member": "vlad_chok_maya_uv_padding_visualizer_knowledge.json",
+      "repository_path": "recovery/knowledge/vlad_chok_maya_uv_padding_visualizer_knowledge.json",
+      "comparison": "CANONICAL_JSON_HASH_DIFFERS",
+      "action": "HOLD_FOR_FIELD_DIFF",
+      "note": "Same schema and purpose, canonical content differs; do not overwrite"
+    },
+    {
+      "archive_member": "vlad_chok_smart_hard_edge_tool_knowledge.json",
+      "repository_path": "recovery/knowledge/vlad_chok_smart_hard_edge_tool_knowledge.json",
+      "comparison": "CANONICAL_JSON_HASH_DIFFERS",
+      "action": "HOLD_FOR_FIELD_DIFF",
+      "note": "Same schema and purpose, canonical content differs; do not overwrite"
+    }
+  ],
+  "imported_derived_documents": [
+    "docs/recovery/IMPORT-H2-TOOL-CARDS.md",
+    "docs/tools/MAYA-022-clipping-checker.md",
+    "docs/maya-api/viewport_selection_patterns.md"
+  ],
+  "raw_archives_committed": false,
+  "new_executable_sources": 0,
+  "new_live_maya_tests": 0
 }
