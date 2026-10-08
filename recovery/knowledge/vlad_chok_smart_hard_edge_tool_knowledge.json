@@ -1,0 +1,762 @@
+{
+  "schema": "vlad_chok_smart_hard_edge_tool_knowledge_v1",
+  "author": "vlad_chok",
+  "created_from": {
+    "source_type": "claude_chat_exports_notes_scripts_tests_and_bug_reports",
+    "privacy_cleanup": true,
+    "removed_terms": [
+      "Limbnheim",
+      "E:\\Opens\\limbnheim\\Scripts\\Smart_Hard_Edges"
+    ],
+    "renamed_terms": {
+      "SETTINGS_ORG (\"Limbnheim\")": "by_vlad_chok_settings_org (neutral placeholder, real code value scrubbed)",
+      "E:\\Opens\\limbnheim\\Scripts\\Smart_Hard_Edges": "source_script (neutral tool install folder placeholder)"
+    }
+  },
+  "environment": {
+    "maya_version": "Autodesk Maya 2026.3",
+    "python_version": "Python 3",
+    "ui_framework": "PySide6",
+    "platform": "Windows",
+    "maya_modules": [
+      "maya.api.OpenMaya (MFnMesh, MItMeshEdge, MItMeshVertex, MDagPath, MSelectionList, MItSelectionList, MFnSingleIndexedComponent, MGlobal, MVector, MPoint)",
+      "maya.cmds (polySoftEdge, select, ls, undoInfo, inViewMessage/headsUpMessage-style feedback)"
+    ],
+    "confirmed_limitations": [
+      "Geometric direction/scoring is computed in object space; under strongly non-uniform transform scale the computed direction can diverge slightly from what is visually seen in the viewport (documented in code comments, not fixed).",
+      "Toggle Hard/Soft determines current state by a live query against the current selection each time it runs; there is no cached prior-state tracking."
+    ]
+  },
+  "purpose": "Speeds up assigning/removing Hard Edges on finished game-character meshes where topology (triangles, poles, irregular valence, mixed mesh density, complex curved armor/decorative geometry) is already locked and cannot be altered. Standard Maya Edge Loop frequently stops or picks the wrong direction on such topology, forcing slow manual edge-by-edge selection. Smart Hard Edge Tool builds a visually logical edge chain (\"Smart Loop\") through this irregular topology as a pure selection/preview step, with Hard/Soft assignment left as a separate, explicit, undoable action.",
+  "core_principles": [
+    "Never modifies topology, vertex positions, UVs, materials, or transforms at any point.",
+    "Smart Loop only builds a Maya edge selection; it does not touch normals/smoothing by itself.",
+    "Hard/Soft/Toggle are separate, explicit commands the user triggers only after reviewing the Smart Loop selection.",
+    "Each Hard/Soft operation is wrapped in exactly one Maya undo chunk.",
+    "Regular topology (quads, n-gon cap rims) is matched to vanilla Maya Edge Loop behavior deterministically; geometric scoring is used only where topology genuinely gives no single answer (real triangles, poles).",
+    "Independent, disconnected edge fragments selected by the user are processed independently and are never automatically merged/stitched together by Smart Loop.",
+    "Ambiguous continuations are refused rather than guessed (explicit stop with a message) so the tool never silently produces a visually wrong loop."
+  ],
+  "tool_overview": {
+    "tool_name": "vlad_chok_smart_hard_edge_tool",
+    "display_name": "Smart Hard Edge Tool",
+    "prefix": "by_vlad_chok",
+    "main_goal": "Given one or a few user-selected polygon edges on a finished game-character mesh, build the visually correct hard-edge chain(s) through irregular topology, then let the user assign Hard/Soft normals to the result with one click, without ever altering mesh topology.",
+    "target_user": "3d_character_artist",
+    "main_workflow": "smart_hard_edge_loop_selection_and_assignment",
+    "main_sections": [
+      "purpose_and_problem_statement",
+      "architecture",
+      "mesh_topology_layer",
+      "fragment_based_selection_logic",
+      "smart_loop_tracing_algorithm",
+      "hard_soft_toggle_commands",
+      "pyside6_ui",
+      "maya_command_layer",
+      "testing_infrastructure",
+      "worked_and_failed_solutions",
+      "known_limitations",
+      "future_smart_path_block"
+    ]
+  },
+  "architecture": {
+    "classes": [
+      {
+        "name": "ToolError",
+        "role": "Custom exception used for all expected/user-facing failure conditions (no selection, non-mesh selection, branching fragment, ambiguous vertex, no valid continuation, mismatched meshes, etc.). Caught at the UI layer to show a status message instead of a raw traceback.",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "MeshTopology",
+        "role": "Single read-only pass over a Maya mesh via API 2.0 (MFnMesh, MItMeshEdge, MItMeshVertex). Caches edge-to-vertex pairs, vertex-to-edge adjacency, edge lengths, face normals, and per-face side count (face_side_count), all in object space. Provides the data every other layer needs; performs no writes to the scene.",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "TraceOptions",
+        "role": "Plain options container (continue_through_triangles, trace_both_directions, prefer_straight_direction, straightness, max_steps) passed into SmartEdgeTracer; shared shape between the UI's collected values and the hotkey's QSettings-loaded values.",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "SmartEdgeTracer",
+        "role": "The tracing/scoring algorithm itself: candidate scoring, deterministic topology-priority continuation, ambiguity detection, single-seed trace(), multi-edge trace_chain(), and the reserved stitch_fragments()/find_path() pair. Operates purely on MeshTopology data plus edge id lists; never touches Maya selection or scene state directly.",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "SmartHardEdgeWindow",
+        "role": "QDialog-based PySide6 window. Thin UI layer that only calls into the command layer (run_smart_loop, toggle_hard_soft) and TraceOptions/QSettings; contains no tracing or topology logic of its own.",
+        "status": "confirmed_by_code"
+      }
+    ],
+    "entry_points": [
+      {
+        "name": "show()",
+        "role": "Opens (or refocuses) the singleton SmartHardEdgeWindow.",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "run_smart_loop_hotkey()",
+        "role": "Standalone entry point for a Maya hotkey/shelf button: loads options via QSettings (same store the window uses), runs run_smart_loop(), shows lightweight in-view/Script Editor feedback -- no window required.",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "run_toggle_hotkey()",
+        "role": "Standalone hotkey entry point for toggle_hard_soft(), same no-window pattern as run_smart_loop_hotkey().",
+        "status": "confirmed_by_code"
+      }
+    ],
+    "topology_layer": {
+      "class": "MeshTopology",
+      "responsibilities": [
+        "edge_vertices map",
+        "vertex-to-edge adjacency",
+        "edge length cache",
+        "face normal cache",
+        "face_side_count per face (drives n-gon-rim detection)"
+      ],
+      "coordinate_space": "object_space",
+      "status": "confirmed_by_code"
+    },
+    "tracing_layer": {
+      "class": "SmartEdgeTracer",
+      "key_methods": [
+        "trace",
+        "trace_chain",
+        "_extend",
+        "_get_candidates",
+        "_score",
+        "_find_topo_continuation",
+        "stitch_fragments (reserved)",
+        "find_path (reserved)"
+      ],
+      "status": "confirmed_by_code"
+    },
+    "selection_layer": {
+      "functions": [
+        "get_selected_edge_components",
+        "apply_selection",
+        "group_edges_into_fragments",
+        "order_fragment_as_chain",
+        "classify_fragment"
+      ],
+      "status": "confirmed_by_code"
+    },
+    "command_layer": {
+      "functions": [
+        "run_smart_loop",
+        "make_hard",
+        "make_soft",
+        "toggle_hard_soft",
+        "select_all_hard",
+        "resolve_selected_meshes",
+        "_selected_edge_strings",
+        "_selected_hard_soft_counts"
+      ],
+      "note": "This is the only layer that touches the live Maya scene/selection (MGlobal.setActiveSelectionList, cmds.select, cmds.polySoftEdge, cmds.undoInfo).",
+      "status": "confirmed_by_code"
+    },
+    "ui_layer": {
+      "class": "SmartHardEdgeWindow",
+      "note": "Make Hard / Make Soft / Select All Hard buttons were explicitly removed from the UI by the user; only Smart Loop and Toggle Hard/Soft remain as buttons.",
+      "status": "confirmed_by_user_live_run"
+    },
+    "testing_layer": {
+      "note": "Offline mock harness (fake maya.api.OpenMaya / maya.cmds / PySide6 / shiboken6) plus synthetic mesh generators, developed because no live Maya session was available to the assistant during development.",
+      "status": "confirmed_by_mock_tests"
+    },
+    "undo_strategy": {
+      "smart_loop": "selection-only operation; does not open an undo chunk (no scene state is changed, only the active selection).",
+      "hard_soft_toggle": "cmds.polySoftEdge(angle=0/180, constructionHistory=False) wrapped in cmds.undoInfo(openChunk=True) / cmds.undoInfo(closeChunk=True) -- exactly one undo chunk per Make Hard / Make Soft / Toggle press.",
+      "status": "confirmed_by_code"
+    },
+    "error_handling": {
+      "mechanism": "ToolError raised by command/selection layer on any expected failure; caught in the UI's _run_guarded wrapper and shown in the Status label. Unexpected exceptions are also caught, always printed as a full traceback to the Script Editor (not gated by DEBUG), and shown as a generic 'Unexpected error: ...' status message so the UI never crashes.",
+      "status": "confirmed_by_code"
+    }
+  },
+  "features": {
+    "smart_loop": {
+      "purpose": "Build one or more visually logical edge selections from the user's current edge selection, matching Maya Edge Loop behavior on regular topology and falling back to geometric scoring only at triangles/poles.",
+      "selection_input": {
+        "read_via": "get_selected_edge_components()",
+        "constraint": "all selected edges must belong to a single mesh (ToolError('Selected edges belong to different meshes') otherwise)",
+        "status": "confirmed_by_code"
+      },
+      "fragment_processing": {
+        "split_via": "group_edges_into_fragments(topology, edge_ids)",
+        "classify_via": "classify_fragment(topology, frag_edges)",
+        "each_fragment_processed_independently": true,
+        "status": "confirmed_by_code"
+      },
+      "closed_loop_behavior": {
+        "rule": "classify_fragment returns ('closed', frag_edge_ids) when every vertex in the fragment has degree 2; such a fragment is kept exactly as selected, not re-traced.",
+        "purpose_for_repeat_presses": "Lets a previously completed loop (from an earlier Smart Loop press) survive unchanged if it is still part of the current selection when Smart Loop is pressed again.",
+        "status": "confirmed_by_tests"
+      },
+      "chain_behavior": {
+        "rule": "classify_fragment returns ('chain', (ordered_vertices, ordered_edges)) for a single edge, two connected edges, or a longer simple open run (exactly two degree-1 vertices).",
+        "dispatch": "len(ordered_edges) <= 2 -> tracer.trace(ordered_edges); len(ordered_edges) > 2 -> tracer.trace_chain(ordered_vertices, ordered_edges)",
+        "status": "confirmed_by_code"
+      },
+      "branching_behavior": {
+        "rule": "Any vertex with degree > 2 inside a fragment raises ToolError('Selected edges contain a branching fragment'); Smart Loop refuses to guess which branch to follow.",
+        "status": "confirmed_by_code"
+      },
+      "result_merge_logic": {
+        "accumulator": "combined_edges = set()",
+        "rule": "each processed fragment's resulting edge ids are added via combined_edges.update(...); independent fragments are never connected/stitched to one another.",
+        "final_selection_call": "apply_selection(topology.dag_path, sorted(combined_edges)) is called exactly once, after every fragment has succeeded",
+        "on_error": "if any fragment raises ToolError, no selection call is made at all -- the scene selection is left completely untouched",
+        "status_message_formats": [
+          "Smart Loop: processed {N} loop(s), selected {M} edges  (no closed fragments were kept this press)",
+          "Smart Loop: kept {X} completed loop(s), total {M} edges  (only previously-closed loops were re-selected, no new tracing)",
+          "Smart Loop: kept {X} completed loop(s), added {Y} loop(s), total {M} edges  (mix of kept closed loops and newly traced loops)"
+        ],
+        "debug_only_detail": "Longer per-step diagnostic messages from the tracer are appended to the status text only when module-level DEBUG = True.",
+        "status": "confirmed_by_code"
+      },
+      "confirmed_status": "confirmed_by_mock_tests",
+      "known_limits": [
+        "A new seed edge that touches a vertex already belonging to a previously-built closed loop produces a branching fragment (degree > 2 at that shared vertex) and raises an error rather than extending/merging into that loop; this is by design per the fragment-classification rule, but is a natural thing a user might try.",
+        "Not yet confirmed by a live Maya 2026.3 run -- confirmed only via the offline stateful mock test harness at the time this knowledge base was assembled."
+      ]
+    },
+    "hard_edge_commands": {
+      "purpose": "Set the current edge selection's smoothing angle to hard (0 degrees).",
+      "commands": [
+        "make_hard()"
+      ],
+      "maya_commands": [
+        "cmds.polySoftEdge(angle=0, constructionHistory=False)"
+      ],
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": []
+    },
+    "soft_edge_commands": {
+      "purpose": "Set the current edge selection's smoothing angle to soft (180 degrees).",
+      "commands": [
+        "make_soft()"
+      ],
+      "maya_commands": [
+        "cmds.polySoftEdge(angle=180, constructionHistory=False)"
+      ],
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": []
+    },
+    "toggle_hard_soft": {
+      "purpose": "Single button that flips the current edge selection between hard and soft, replacing separate Make Hard / Make Soft buttons in the final UI.",
+      "logic": {
+        "state_read": "_selected_hard_soft_counts() live-queries the current selection to decide whether to apply hard or soft",
+        "no_state_cache": true
+      },
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "Determines target state by a live per-press query against the current selection, with no cached prior-state tracking across presses."
+      ]
+    },
+    "smart_path_future_block": {
+      "purpose": "Reserved future command that would stitch multiple independent, disconnected edge fragments into a single continuous path/loop using a turn-aware shortest-path search, filling the geometric gaps between them.",
+      "reserved_functions": [
+        "SmartEdgeTracer.stitch_fragments",
+        "SmartEdgeTracer.find_path"
+      ],
+      "current_status": "future_block",
+      "not_part_of_current_smart_loop": true
+    }
+  },
+  "topology": {
+    "mesh_topology": {
+      "class": "MeshTopology",
+      "built_from": "a single Maya API 2.0 pass over the mesh (MFnMesh, MItMeshEdge, MItMeshVertex) given an MDagPath",
+      "coordinate_space": "object_space (documented tradeoff; world_space would be the alternative if ever needed)",
+      "status": "confirmed_by_code"
+    },
+    "edge_data": {
+      "edge_vertices": "map of edge id -> (v0, v1)",
+      "edge_length": "cached per edge, used in length_cost scoring",
+      "status": "confirmed_by_code"
+    },
+    "vertex_data": {
+      "adjacency": "vertex id -> list of connected edges, used both for tracing candidate generation and for fragment degree/connectivity analysis",
+      "status": "confirmed_by_code"
+    },
+    "adjacency": {
+      "face_side_count": "per-face count of sides, used to detect n-gon cap rims (5+ sided faces) for the deterministic topology-priority continuation rule",
+      "status": "confirmed_by_code"
+    },
+    "triangle_handling": {
+      "controlled_by": "TraceOptions.continue_through_triangles",
+      "behavior": "when enabled, tracing is allowed to cross triangular faces and falls back to geometric scoring there since no deterministic quad/n-gon rule applies",
+      "status": "confirmed_by_code"
+    },
+    "known_limits": [
+      "Object-space computation can slightly diverge from viewport-visible direction under strongly non-uniform transform scale."
+    ]
+  },
+  "fragment_logic": {
+    "group_edges_into_fragments": {
+      "signature": "group_edges_into_fragments(topology, edge_ids)",
+      "behavior": "BFS/DFS connected-component grouping of the flat selected edge id list into fragments sharing a vertex transitively; edges on opposite sides of the mesh end up in separate fragments; a shift-selected run ends up in one fragment. Order within/between fragments is NOT meaningful -- that is what order_fragment_as_chain() is for.",
+      "status": "confirmed_by_code"
+    },
+    "order_fragment_as_chain": {
+      "signature": "order_fragment_as_chain(topology, frag_edge_ids)",
+      "returns": "(ordered_vertices, ordered_edges)",
+      "guarantee": "ordered_edges[i] connects ordered_vertices[i] and ordered_vertices[i+1] -- both arrays describe the same walking order",
+      "previous_behavior": "earlier version returned only an ordered vertex list; callers then paired it with the raw DFS-order edge list from group_edges_into_fragments, which is NOT guaranteed to match the vertex walking order",
+      "bug_this_fixed": "mismatched vertex/edge ordering could feed trace_chain() an edge sequence that did not correspond to the actual walked path, producing incorrect chain extension",
+      "error_case": "raises ToolError('Selected edges form a branching or closed shape, not a simple chain') if the edges are not a simple two-open-ended path (defensive fallback; classify_fragment should already route branching/closed cases elsewhere before this is called)",
+      "test_call_sites_updated": "two pre-existing offline test call sites (referred to during development as Test 9 and Test 11) were updated to destructure the new tuple return instead of a single list",
+      "status": "confirmed_by_code_and_tests"
+    },
+    "classify_fragment": {
+      "signature": "classify_fragment(topology, frag_edge_ids)",
+      "is_new": true,
+      "returns": [
+        "(\"closed\", frag_edge_ids) when every vertex has degree 2 -- already a complete loop, kept as-is",
+        "(\"chain\", (ordered_vertices, ordered_edges)) for a simple open path with exactly two degree-1 ends (one edge, two connected edges, or a longer run)"
+      ],
+      "error_case": "raises ToolError('Selected edges contain a branching fragment') if any vertex has degree > 2",
+      "status": "confirmed_by_code"
+    },
+    "closed_fragment_rules": [
+      "All vertices in the fragment have degree 2.",
+      "Treated as an already-complete loop; its edges are kept unchanged and are not passed to the tracer."
+    ],
+    "chain_fragment_rules": [
+      "Exactly two vertices have degree 1 (the open ends); all others have degree 2.",
+      "A single-edge fragment is handled as a trivial two-vertex chain without going through the general degree-counting path.",
+      "Length <= 2 edges is routed to SmartEdgeTracer.trace(); length > 2 edges is routed to SmartEdgeTracer.trace_chain()."
+    ],
+    "branching_fragment_rules": [
+      "Any vertex with degree > 2 makes the whole fragment invalid for automatic processing.",
+      "Smart Loop deliberately refuses to guess which branch to continue on and raises ToolError instead."
+    ],
+    "do_not_assume": [
+      "Do not assume group_edges_into_fragments' raw edge order can be used directly as a walking order -- this was the exact bug order_fragment_as_chain's new signature fixed.",
+      "Do not assume classify_fragment or order_fragment_as_chain attempt to repair/merge branching fragments -- they only classify or reject."
+    ]
+  },
+  "tracing_logic": {
+    "trace": {
+      "role": "Handles the single-edge and two-connected-edge seed cases; extends outward from the seed toward both open ends (subject to trace_both_directions) using candidate scoring / deterministic topology continuation.",
+      "status": "confirmed_by_code_not_modified_in_latest_change"
+    },
+    "trace_chain": {
+      "role": "Handles an already-ordered open chain of 3+ edges (from classify_fragment/order_fragment_as_chain); extends the chain outward from both of its open ends.",
+      "status": "confirmed_by_code_not_modified_in_latest_change"
+    },
+    "_extend": {
+      "role": "Shared step-by-step extension routine used by trace()/trace_chain() to walk from a current vertex/incoming-edge state to the next edge, applying candidate scoring and the deterministic topology-priority rule, honoring max_steps and stop conditions.",
+      "status": "confirmed_by_code_not_modified_in_latest_change"
+    },
+    "scoring": {
+      "formula": "direction_cost = 1 - dot(previous_direction, candidate_direction); surface_cost = 1 - dot(avg_normal(prev_edge), avg_normal(candidate)); length_cost = abs(len(candidate) - len(prev)) / len(prev); total = direction_cost*DIRECTION_WEIGHT + surface_cost*SURFACE_WEIGHT + length_cost*LENGTH_WEIGHT",
+      "weights": {
+        "DIRECTION_WEIGHT": 1,
+        "SURFACE_WEIGHT": 0.15,
+        "LENGTH_WEIGHT": 0.1
+      },
+      "priority_layers": [
+        "1) Deterministic topology priority (no angle check): on a quad-crossing (incoming edge lies on a 4-sided face) pick the candidate sharing NO face with the incoming edge (Maya Edge Loop's classic opposite-quad-edge rule); on an n-gon cap rim (face_side_count >= 5, vertex valence can be 3) pick the other edge of the same n-gon face. Escape hatch: TOPO_DOMINANCE_MARGIN = 0.25 -- if some other candidate is geometrically far enough better, geometry wins instead (guards against badly warped quads).",
+        "2) Geometric scoring fallback, used only where topology gives no single deterministic answer (real triangles/poles): lowest total cost wins, subject to the Straightness ceiling and ambiguity checks."
+      ],
+      "status": "confirmed_by_code_not_modified_in_latest_change"
+    },
+    "straightness": {
+      "range": "0-100 UI slider",
+      "effect": "controls only the geometric-scoring fallback path's maximum allowed direction deviation, calibrated to roughly ~170 degrees tolerance at 0 down to a floor around 25-40 degrees at 100",
+      "important_fix_history": "originally the Straightness ceiling incorrectly also gated the deterministic topology-priority pick, which broke closing an octagonal n-gon cap ring (its geometrically inherent 45 degrees/edge turn was wrongly treated as 'too sharp'); fixed by removing that gate from the topology-priority branch, leaving only TOPO_DOMINANCE_MARGIN there",
+      "status": "confirmed_by_tests_and_user_live_run"
+    },
+    "continue_through_triangles": {
+      "role": "TraceOptions flag; when enabled, allows the geometric-scoring fallback to cross triangular faces instead of stopping the trace there.",
+      "status": "confirmed_by_code_not_modified_in_latest_change"
+    },
+    "known_limits": [
+      "Ambiguity detection combines an absolute cost-gap threshold (AMBIGUITY_EPSILON = 0.015) and a relative one (AMBIGUITY_RATIO = 0.12); when both indicate a close call between the best two candidates, tracing stops with 'Stopped at ambiguous vertex' rather than guessing.",
+      "If the best candidate exceeds the Straightness-derived cost ceiling in the geometric fallback path, tracing stops with 'No valid continuation found'.",
+      "None of trace()/trace_chain()/_extend()/scoring/Straightness/Continue Through Triangles were modified during the most recent (fragment-dispatch) change -- explicitly out of scope per the user's constraints."
+    ]
+  },
+  "selection_logic": {
+    "read_selection": {
+      "function": "get_selected_edge_components()",
+      "role": "Reads the current Maya edge selection and returns (mesh_name, MDagPath, edge_id) tuples per selected edge component.",
+      "status": "confirmed_by_code"
+    },
+    "apply_selection": {
+      "function": "apply_selection(dag_path, edge_ids)",
+      "role": "Builds an MSelectionList component for the given edge ids and applies it via MGlobal.setActiveSelectionList, plus a duplicate cmds.select(strings, replace=True) call for reliable viewport highlight refresh (MGlobal alone did not always visually refresh the viewport).",
+      "call_frequency_in_smart_loop": "called exactly once per run_smart_loop() invocation, after all fragments have been processed successfully",
+      "status": "confirmed_by_code_and_user_live_run"
+    },
+    "selection_preservation_on_error": {
+      "rule": "If any fragment raises ToolError during processing (e.g. a branching fragment), run_smart_loop() never calls apply_selection(); the pre-existing Maya selection is left completely untouched.",
+      "verified_via": "stateful mock-selection round-trip test asserting the mock current-selection is unchanged after a deliberate error case",
+      "status": "confirmed_by_mock_tests"
+    },
+    "duplicate_prevention": {
+      "mechanism": "combined_edges is a Python set; all per-fragment results are merged via set.update(), then sorted before being passed to apply_selection(), guaranteeing no duplicate edge ids in the final selection even if fragments overlap in the raw input.",
+      "status": "confirmed_by_code_and_tests"
+    },
+    "hotkey_behavior": {
+      "function": "run_smart_loop_hotkey()",
+      "role": "Loads TraceOptions from the same QSettings store the window uses (via _load_default_options()), calls run_smart_loop(), and shows lightweight feedback (Maya in-view HUD message + Script Editor print) via _show_feedback() since there is no Status box without the window open.",
+      "status": "confirmed_by_mock_tests"
+    }
+  },
+  "ui_architecture": {
+    "window_type": "QDialog (SmartHardEdgeWindow), parented to the Maya main window, singleton via objectName search + WA_DeleteOnClose",
+    "layout_principles": [
+      "Compact single-column QVBoxLayout, 8px margins, 6px spacing.",
+      "Title label 'SMART HARD EDGES', bold, centered.",
+      "Primary action buttons (Smart Loop, Toggle Hard / Soft) placed directly under the title, above the Options groupbox.",
+      "Options and Status are separate QGroupBox sections."
+    ],
+    "controls": [
+      {
+        "name": "btn_smart_loop",
+        "type": "QPushButton",
+        "label": "Smart Loop"
+      },
+      {
+        "name": "btn_toggle",
+        "type": "QPushButton",
+        "label": "Toggle Hard / Soft"
+      },
+      {
+        "name": "chk_triangles",
+        "type": "QCheckBox",
+        "label": "Continue Through Triangles"
+      },
+      {
+        "name": "chk_both_dirs",
+        "type": "QCheckBox",
+        "label": "Trace Both Directions"
+      },
+      {
+        "name": "chk_straight",
+        "type": "QCheckBox",
+        "label": "Prefer Straight Direction"
+      },
+      {
+        "name": "slider_straightness",
+        "type": "QSlider (horizontal, 0-100)",
+        "label": "Straightness",
+        "default": 65
+      },
+      {
+        "name": "spin_max_steps",
+        "type": "QSpinBox (1-5000)",
+        "label": "Max Steps",
+        "default": 200
+      },
+      {
+        "name": "lbl_edge_count",
+        "type": "QLabel",
+        "role": "live 'Selected edges: N' readout"
+      },
+      {
+        "name": "lbl_message",
+        "type": "QLabel (word-wrapped)",
+        "role": "status/result/error message display"
+      }
+    ],
+    "removed_controls": {
+      "note": "Make Hard, Make Soft, and Select All Hard buttons were present in an earlier iteration and were explicitly removed by the user (screenshot-marked live-run feedback: 'убери кнопки лишние'), leaving only Smart Loop and Toggle Hard / Soft.",
+      "status": "confirmed_by_user_live_run"
+    },
+    "status_messages": [
+      "Smart Loop: processed {N} loop(s), selected {M} edges",
+      "Smart Loop: kept {X} completed loop(s), total {M} edges",
+      "Smart Loop: kept {X} completed loop(s), added {Y} loop(s), total {M} edges",
+      "Toggled {count} edges to {state}",
+      "ToolError messages surfaced verbatim (e.g. 'Selected edges contain a branching fragment')",
+      "'Unexpected error: {exc}' for any non-ToolError exception, with full traceback always printed to the Script Editor"
+    ],
+    "debug_mode": {
+      "flag": "module-level DEBUG = False by default",
+      "effect": "when True, appends the tracer's longer per-step diagnostic messages to the Smart Loop status text; unexpected-exception tracebacks are always printed regardless of DEBUG"
+    },
+    "open_questions": [
+      "No viewport preview, paint-select mode, symmetry mirroring, or alternative-path picking UI has been implemented; architecture is described as ready to extend for these but none exist in the current code."
+    ]
+  },
+  "testing": {
+    "mock_maya_api": {
+      "description": "Hand-built offline mock of maya.api.OpenMaya, maya.cmds, PySide6, and shiboken6, developed because no live Maya session was available to the assistant; used with synthetic mesh generators (flat grids, wrap-around cylinders, n-gon caps, fan-triangulated poles).",
+      "status": "confirmed_by_mock_tests"
+    },
+    "stateful_selection_mock": {
+      "description": "Extended in the latest development phase to a genuinely stateful mock of MGlobal / MSelectionList / MItSelectionList / MFnSingleIndexedComponent plus a functional QSettings mock, enabling true end-to-end testing of run_smart_loop() across repeated calls with persisted/accumulated Maya selection state (simulating Shift-select + repeated hotkey presses) and verifying selection is left untouched on error.",
+      "why_needed": "The core of the latest fix is behavior ACROSS multiple sequential Smart Loop presses with accumulated selection state, which cannot be validated with a stateless mock.",
+      "status": "confirmed_by_mock_tests"
+    },
+    "test_summary": {
+      "scenario_count": 25,
+      "check_count": 61,
+      "py_compile_clean": true
+    },
+    "required_scenarios": [
+      "Single seed edge builds one complete loop.",
+      "Re-processing an already-completed closed loop leaves it unchanged and raises no error.",
+      "Loop_A kept (closed) + new seed_B pressed -> result is A + B, independent.",
+      "Loop_A + Loop_B kept (closed) + seed_C -> result is A + B + C, independent.",
+      "Two independent seed edges selected before a single Smart Loop press -> two independent loops built in one call.",
+      "Three independent seed edges -> three independent loops built in one call.",
+      "No connector edges appear between independent loops (fragments never get stitched together by Smart Loop).",
+      "An open chain of 3+ selected edges is ordered correctly and extended from both open ends.",
+      "Two connected edges given as a directed seed are handled correctly through run_smart_loop end-to-end.",
+      "A closed fragment is correctly recognized purely by vertex degree via classify_fragment.",
+      "A branching fragment (any vertex degree > 2) raises a clear ToolError.",
+      "On any error, the pre-existing Maya selection is left completely unchanged (verified via stateful mock round-trip).",
+      "No duplicate edge ids ever appear in the final applied selection.",
+      "run_smart_loop_hotkey() works correctly end-to-end without the window open."
+    ],
+    "regression_tests": [
+      "All prior offline scenarios from earlier development phases remain passing: straight quad-loop with correct boundary stop, two-adjacent-edge direction seeding, Max Steps cutoff, closed ring with no duplicate edges, symmetric-ambiguity stop, triangle traversal on/off, disconnected-edge rejection for the old single-fragment mode, Y-branch rejection, 2- and 3-fragment stitching without duplicates (stitch_fragments, tested directly and independently of run_smart_loop), n-gon cap rim closure (valence 3) and fan-triangulated pole cap closure (valence 4, 45 degrees/edge) at Straightness=100, and a performance check on a ~14,200-edge synthetic mesh (topology build ~0.024s, 3-fragment stitch ~0.075s)."
+    ],
+    "hotkey_tests": [
+      "run_smart_loop_hotkey() builds a loop correctly end-to-end using QSettings-loaded options, without the SmartHardEdgeWindow instantiated."
+    ],
+    "confirmed_status": "confirmed_by_mock_tests (offline harness only; no live Maya 2026.3 run of the latest multi-loop change was performed within these materials)"
+  },
+  "worked_solutions": [
+    {
+      "name": "fragment_based_smart_loop_dispatch",
+      "problem": "Repeated Smart Loop presses after Shift-selecting a new seed edge without deselecting a previous result either errored on the already-closed prior loop or incorrectly stitched independent loops into one connected chain.",
+      "solution": "Split the current selection into connected fragments (group_edges_into_fragments), classify each with classify_fragment (closed / chain / branching), and process every fragment independently: closed fragments are kept as-is, chain fragments are (re)traced, results are unioned into one set, and apply_selection() is called exactly once at the end.",
+      "why_it_worked": "Decouples per-fragment tracing decisions from cross-fragment selection application, matching the user's mental model of building up several independent hard-edge loops incrementally.",
+      "confirmed_status": "confirmed_by_mock_tests",
+      "source_evidence": "run_smart_loop() rewrite, code + docstring, plus all 14 required test scenarios passing",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "independent_fragments_instead_of_stitching",
+      "problem": "An earlier iteration automatically stitched all disconnected selected edge fragments into a single continuous path via Dijkstra, which the user confirmed was WRONG behavior specifically for the Smart Loop button.",
+      "solution": "Removed the stitch_fragments() call from run_smart_loop() entirely; independent fragments are now never automatically connected by Smart Loop.",
+      "why_it_worked": "Matches the user's explicit, corrected intent: each seed/fragment should become its own independent loop unless the user deliberately wants a connecting path (a separate future command).",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "User message: 'Для команды Smart Loop это неправильное поведение' with explicit instruction to remove the call but keep the functions.",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "classify_fragment_by_vertex_degree",
+      "problem": "No single, reliable way existed to decide whether a selected group of connected edges was an already-finished loop, an extendable open chain, or an invalid branching shape.",
+      "solution": "Added classify_fragment(topology, frag_edge_ids), which classifies purely by counting vertex degree within the fragment: all degree 2 -> closed; exactly two degree-1 ends -> chain; any degree > 2 -> branching error.",
+      "why_it_worked": "Vertex degree is a simple, purely topological, unambiguous signal that requires no geometric scoring and cannot mis-fire on irregular meshes.",
+      "confirmed_status": "confirmed_by_tests",
+      "source_evidence": "classify_fragment implementation + scenario 10/11 tests",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "order_fragment_as_chain_dual_return",
+      "problem": "order_fragment_as_chain previously returned only an ordered vertex list; callers paired it with the raw DFS-order edge list from group_edges_into_fragments, which did not reliably match the walking order, risking incorrect chain extension.",
+      "solution": "Changed the signature to return (ordered_vertices, ordered_edges) where ordered_edges[i] is guaranteed to connect ordered_vertices[i] and ordered_vertices[i+1].",
+      "why_it_worked": "Removes an implicit ordering assumption that was a latent correctness bug; the two arrays are now produced together by the same walk.",
+      "confirmed_status": "confirmed_by_code_and_tests",
+      "source_evidence": "order_fragment_as_chain rewrite; two existing test call sites updated to destructure the new tuple",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "single_final_apply_selection",
+      "problem": "Applying selection incrementally per-fragment risked partial/inconsistent scene selection state if a later fragment failed.",
+      "solution": "Accumulate all fragment results into a combined_edges set first; call apply_selection() exactly once, only after every fragment succeeded.",
+      "why_it_worked": "Guarantees atomicity from the user's point of view -- either the whole multi-loop result is applied, or (on error) nothing changes at all.",
+      "confirmed_status": "confirmed_by_mock_tests",
+      "source_evidence": "run_smart_loop() implementation + selection-preservation-on-error test",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "result_set_deduplication",
+      "problem": "Overlapping fragment results (e.g. if a closed loop's edges reappear via a later trace) could produce duplicate edge ids in the final selection.",
+      "solution": "Use a Python set (combined_edges) for accumulation instead of a list, then sort before applying.",
+      "why_it_worked": "Set semantics make duplicate-free accumulation trivial and cheap.",
+      "confirmed_status": "confirmed_by_tests",
+      "source_evidence": "combined_edges implementation + duplicate-id test scenario",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "concise_status_message_with_debug_gated_detail",
+      "problem": "Long per-step tracer diagnostics were not useful or readable as the default status message for ordinary users.",
+      "solution": "Collapsed the default status to one short templated line (processed/kept/added counts + total edges); long diagnostic messages are only appended when module-level DEBUG = True.",
+      "why_it_worked": "Keeps the common case readable while preserving full diagnosability for development/debugging.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "run_smart_loop() message formatting + DEBUG flag usage",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "stateful_maya_api_mock_for_multi_call_testing",
+      "problem": "Validating behavior across multiple sequential Smart Loop presses with accumulated selection state required a selection layer that genuinely persists state between mock calls, which the original stateless mock did not support.",
+      "solution": "Extended fake_maya.py with real MSelectionList/MItSelectionList/MGlobal/MFnSingleIndexedComponent objects and module-level current-selection state, plus helper functions to simulate Shift-select (add_to_maya_selection) and read back the resulting selection.",
+      "why_it_worked": "Enabled true end-to-end testing of run_smart_loop() exactly as it would behave across repeated live hotkey presses, without requiring an actual Maya session.",
+      "confirmed_status": "confirmed_by_mock_tests",
+      "source_evidence": "fake_maya.py extensions + all 14 required scenario tests using set_maya_selection/add_to_maya_selection/get_maya_selection_edge_ids",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "deterministic_topology_priority_over_geometric_scoring",
+      "problem": "Pure geometric scoring produced non-deterministic or 'wandering' loops on perfectly regular topology (quads, n-gon cap rims) where vanilla Maya Edge Loop has one obvious answer.",
+      "solution": "Added a hard-priority deterministic pick for quad-crossings (opposite-edge rule) and n-gon-rim boundaries (same-face rule), using a geometric dominance-margin (TOPO_DOMINANCE_MARGIN) only as an escape hatch for warped topology; geometric scoring is used only where no deterministic rule applies.",
+      "why_it_worked": "Matches user expectations built from vanilla Maya Edge Loop on regular topology while still solving the original triangle/pole problem where no such deterministic rule exists.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "Multiple rounds of live-Maya bug reports and fixes prior to the multi-loop change; explicitly NOT modified in the latest change.",
+      "reusable_for_future_tools": true
+    }
+  ],
+  "failed_or_rejected_solutions": [
+    {
+      "name": "dfs_edge_order_as_chain_order",
+      "what_was_tried": "Using the raw edge order returned by group_edges_into_fragments (arbitrary DFS visit order) directly as the walking order for chain tracing.",
+      "why_it_failed": "That order does not correspond to the actual head-to-tail vertex path of the chain, risking edges being handed to trace_chain() in an order that does not match a real walk.",
+      "final_decision": "order_fragment_as_chain was changed to return matched (ordered_vertices, ordered_edges) arrays produced by the same walk.",
+      "lesson": "Never assume a graph traversal's visitation order matches a required geometric/sequential order; produce both together explicitly.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "stitching_independent_fragments_inside_smart_loop",
+      "what_was_tried": "An earlier iteration called stitch_fragments() (Dijkstra shortest-path over (vertex, incoming_edge) states) automatically inside run_smart_loop() whenever the selection contained multiple disconnected fragments, connecting them into one continuous path.",
+      "why_it_failed": "The user explicitly identified this as wrong behavior for the Smart Loop button: independent seed edges should become independent loops, not be force-connected.",
+      "final_decision": "stitch_fragments()/find_path() removed from run_smart_loop()'s call path entirely; reserved unchanged in code for a possible future, separate 'Smart Path' command.",
+      "lesson": "A generically 'smart' behavior (auto-connecting disconnected selections) can be correct for one command and wrong for another purpose-built command using the same underlying mesh/selection primitives; keep them as separate entry points rather than merging the behavior.",
+      "status": "rejected_for_smart_loop_reserved_for_smart_path",
+      "do_not_repeat": true
+    },
+    {
+      "name": "straightness_ceiling_gating_deterministic_topology_pick",
+      "what_was_tried": "The Straightness-derived maximum-direction-cost ceiling was applied uniformly to both the geometric-scoring fallback AND the deterministic topology-priority pick.",
+      "why_it_failed": "On an octagonal n-gon cap rim, the geometrically inherent 45-degrees-per-edge turn was incorrectly treated as 'too sharp' by the ceiling, preventing the loop from closing even though the topology rule unambiguously identified the correct next edge.",
+      "final_decision": "Removed the Straightness ceiling from the deterministic topology-priority branch entirely; it now only gates the geometric-scoring fallback, with TOPO_DOMINANCE_MARGIN as the topology branch's only escape hatch.",
+      "lesson": "Deterministic, topology-derived decisions should not be second-guessed by an angle threshold meant for genuinely ambiguous geometric scoring -- regular topology is not 'too sharp', it is just geometry.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "non_stateful_selection_mock_for_multi_press_testing",
+      "what_was_tried": "Initial offline test harness used a stateless mock of Maya selection APIs (each call independent, no persisted current-selection).",
+      "why_it_failed": "Could not validate the core requirement of the latest fix: behavior across MULTIPLE sequential Smart Loop presses with selection accumulated/persisted between calls (simulating Shift-select + repeat hotkey).",
+      "final_decision": "Rebuilt fake_maya.py's Maya-selection mock to be genuinely stateful (module-level current-selection, real MSelectionList/MItSelectionList/MGlobal objects, Shift-select simulation helpers).",
+      "lesson": "A mock's fidelity requirements are dictated by what the specific bug/feature under test depends on; a mock sufficient for algorithm-only tests can be insufficient for cross-call state-dependent behavior tests.",
+      "status": "rejected_and_replaced",
+      "do_not_repeat": true
+    }
+  ],
+  "red_points": [
+    "run_smart_loop's independent-fragment behavior and stateful-mock end-to-end tests have only been validated offline; no live Maya 2026.3 confirmation of this specific latest change exists in these materials.",
+    "A new seed edge touching a vertex already part of a previously-built closed loop will raise a branching-fragment error instead of extending that loop -- confirm this matches user expectations in real use, since it is a plausible natural action a user might attempt.",
+    "SETTINGS_ORG/SETTINGS_APP QSettings store name was previously a private/project identifier and has been scrubbed from this knowledge base; the actual code value should be reviewed for any residual private naming before wider distribution."
+  ],
+  "automation_candidates": [
+    "userSetup.py-based sys.path registration pattern for hotkey-safe module loading at every Maya startup, reusable for any future single-file Maya tool needing a hotkey entry point.",
+    "QSettings-backed TraceOptions/options container shared identically between window UI and standalone hotkey entry points, reusable for any tool needing 'hotkey behaves exactly like the window's current configuration' without requiring the window to be open."
+  ],
+  "reusable_maya_tool_blocks": [
+    {
+      "name": "singleton_reload_safe_pyside6_window_pattern",
+      "description": "QDialog subclass with fixed OBJECT_NAME, WA_DeleteOnClose, an objectName-based existing-window search/close routine (_close_existing_windows) run before creating a new instance, and a maya_main_window() parenting helper -- survives importlib.reload() safely and never leaves duplicate widgets.",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "api2_selection_component_add_pattern",
+      "description": "MSelectionList.add() in Maya API 2.0 requires the component as a single (MDagPath, MObject) tuple argument, not two positional arguments -- passing two args silently produces \"'OpenMaya.MObject' object cannot be interpreted as an integer\".",
+      "status": "confirmed_by_user_live_run"
+    },
+    {
+      "name": "api2_shape_resolution_without_extendToShapeDirectlyBelow",
+      "description": "MDagPath.extendToShapeDirectlyBelow() is API 1.0-only and does not exist in API 2.0; resolve mesh shapes via childCount()/child(i)/push() instead.",
+      "status": "confirmed_by_user_live_run"
+    },
+    {
+      "name": "dual_selection_apply_for_viewport_refresh",
+      "description": "MGlobal.setActiveSelectionList() does not always visually refresh component highlighting in the viewport; pairing it with a cmds.select(strings, replace=True) call using the selection's own canonical getSelectionStrings() output reliably fixes this without introducing namespace/duplicate-name risk.",
+      "status": "confirmed_by_user_live_run"
+    },
+    {
+      "name": "one_undo_chunk_per_scene_mutating_command",
+      "description": "cmds.undoInfo(openChunk=True) / cmds.undoInfo(closeChunk=True) wrapped tightly around the single cmds.polySoftEdge() call per Hard/Soft/Toggle press, kept out of the selection-only Smart Loop path entirely.",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "fragment_classify_dispatch_pattern",
+      "description": "Generic pattern for tools that must process a heterogeneous multi-part selection: group into connected components, classify each by a cheap topological signal (here: vertex degree), dispatch each independently, accumulate into a set, apply once at the end, never partially mutate scene state on error.",
+      "status": "confirmed_by_mock_tests"
+    }
+  ],
+  "known_limitations": [
+    "Geometric direction/scoring is computed in object space; under strongly non-uniform transform scale, this can slightly diverge from what is visually seen in the viewport (documented, not fixed -- world space is a known trivial alternative if ever needed).",
+    "Toggle Hard/Soft determines state via a live query against the current selection on each press; there is no cached prior-state tracking.",
+    "stitch_fragments() / find_path() are fully implemented and tested but are unreachable from the current UI/hotkey -- reserved for a possible future, separate 'Smart Path' command; they do not affect Smart Loop's current independent-fragment behavior.",
+    "A new seed edge that shares a vertex with a previously-built closed loop currently raises a branching-fragment error rather than extending or merging into that loop.",
+    "No viewport preview, paint-select mode, symmetry mirroring, or alternative-path selection UI exists yet; the architecture is described as ready to extend for these but none are implemented.",
+    "Latest fragment-dispatch rewrite (classify_fragment / order_fragment_as_chain / run_smart_loop) is confirmed only by the offline mock test harness -- not yet confirmed by a live Maya 2026.3 run in these materials.",
+    "Ambiguity detection and Straightness-based stopping are inherent trade-offs of the geometric fallback path: the tool will stop rather than guess at genuinely ambiguous vertices, which is intentional but means some triangulated/pole regions may still require a manual assist."
+  ],
+  "future_blocks": [
+    {
+      "name": "smart_path_command",
+      "description": "A separate future command built on the already-implemented stitch_fragments()/find_path() turn-aware Dijkstra pathfinder, to explicitly connect multiple disconnected selected fragments into one continuous path when the user wants that (as opposed to Smart Loop's independent-fragment behavior).",
+      "status": "future_block"
+    }
+  ],
+  "naming_rules": {
+    "author": "vlad_chok",
+    "prefix": "by_vlad_chok",
+    "forbidden_terms": [
+      "Limbnheim",
+      "any person name other than vlad_chok",
+      "any company name",
+      "any internal/production project name",
+      "private local file paths"
+    ],
+    "replacement_rules": [
+      "smart_hard_edges -> vlad_chok_smart_hard_edge_tool (conceptual/tool identity level; the actual module filename smart_hard_edges.py is a neutral technical filename and was left as-is)",
+      "any private settings-store org string -> described generically as 'by_vlad_chok_settings_org' in this knowledge base, without echoing the real private value",
+      "any private install folder path -> described generically as 'source_script' location"
+    ]
+  },
+  "validation_rules": {
+    "json_validity": true,
+    "evidence_priority": [
+      "confirmed_by_user_live_run",
+      "confirmed_by_code",
+      "confirmed_by_tests / confirmed_by_mock_tests",
+      "final Claude/assistant summary",
+      "code comments",
+      "bug reports",
+      "markdown/review notes",
+      "older chat history",
+      "hypotheses/ideas"
+    ],
+    "status_labels": [
+      "confirmed_by_user_live_run",
+      "confirmed_by_code",
+      "confirmed_by_tests",
+      "confirmed_by_mock_tests",
+      "confirmed_by_maya_live_test",
+      "offline_tested_only",
+      "research_only",
+      "diagnostic_only",
+      "rejected",
+      "archived",
+      "future_block",
+      "reserved_for_future",
+      "unknown",
+      "not_confirmed"
+    ]
+  },
+  "excluded_materials_summary": [
+    "No UV Quick Tools, Texel Density, UV Snapshot, Shell Border Width, Tile Frame Width, Substance Painter, texture pipeline, shader pipeline, ID-map pipeline, viewport UV picking, NURBS curve helpers, or checker/padding tools appeared in the Smart Hard Edge Tool development materials reviewed; nothing was found that needed exclusion."
+  ],
+  "open_questions": [
+    "Whether the branching-fragment error when touching a previously-closed loop's vertex should instead trigger some form of loop extension/merge in a future revision.",
+    "Whether a live Maya 2026.3 confirmation run of the latest fragment-dispatch/multi-loop behavior has since been performed outside of these materials.",
+    "Whether the reserved Smart Path command (stitch_fragments/find_path) will be exposed as a new UI button, a separate hotkey, or both."
+  ],
+  "do_not_assume": [
+    "Do not assume stitch_fragments()/find_path() are called anywhere in the current run_smart_loop() path -- they are explicitly not.",
+    "Do not assume scoring weights, Straightness calibration, Continue Through Triangles behavior, Hard/Soft/Toggle commands, MeshTopology, or the UI were changed during the latest fragment-dispatch rewrite -- they were explicitly left untouched.",
+    "Do not assume any live Maya 2026.3 run confirmed the latest multi-loop fragment-dispatch behavior -- confirmation in these materials is via the offline mock test harness only.",
+    "Do not assume MeshTopology's internal structure beyond what is described here (edge_vertices, vertex adjacency, edge length, face normals, face_side_count) -- no other fields are confirmed by the source code reviewed."
+  ]
+}
