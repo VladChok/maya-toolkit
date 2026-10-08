@@ -1,0 +1,1455 @@
+{
+  "schema": "vlad_chok_maya_uv_padding_visualizer_knowledge_v1",
+  "author": "vlad_chok",
+  "created_from": {
+    "source_type": "claude_chat_exports_source_files_readme_tests_and_bug_reports",
+    "privacy_cleanup": true,
+    "removed_terms": [
+      "local_windows_user_profile_paths",
+      "scene_file_names_from_test_sessions",
+      "third_party_uv_packer_author_and_repository_credits",
+      "unrelated_installed_application_names_seen_in_screenshots"
+    ],
+    "renamed_terms": {
+      "uploaded_third_party_uv_packer_archive": "legacy_script",
+      "uv_packer_core_module": "legacy_script",
+      "aabb_packer_module": "legacy_script",
+      "user_scene_used_for_testing": "by_vlad_chok_padding_test_scene",
+      "generated_diagnostic_png": "by_vlad_chok_debug_padding_texture",
+      "checker_material_network": "by_vlad_chok_temp_padding_material",
+      "production_asset_uv_layout_shown_in_screenshots": "internal_asset"
+    },
+    "source_documents": [
+      {
+        "name": "original_task_request",
+        "role": "initial_requirements",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "final_tool_source_file",
+        "role": "authoritative_implementation",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "tool_readme",
+        "role": "documentation",
+        "status": "confirmed_by_readme"
+      },
+      {
+        "name": "offline_test_scripts",
+        "role": "verification",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "user_bug_reports_with_screenshots",
+        "role": "live_feedback",
+        "status": "confirmed_by_user_live_run"
+      },
+      {
+        "name": "rejected_overlay_prototypes",
+        "role": "historical_context",
+        "status": "rejected"
+      }
+    ]
+  },
+  "environment": {
+    "maya_version": "Autodesk Maya 2026",
+    "python_version": "Python 3",
+    "ui_framework": "PySide6 with PySide2 fallback for Qt raster work; Maya native cmds UI for the tool window",
+    "platform": "Windows",
+    "maya_modules": [
+      "maya.cmds",
+      "maya.api.OpenMaya",
+      "maya.OpenMayaUI",
+      "PySide6.QtCore",
+      "PySide6.QtGui",
+      "PySide6.QtWidgets",
+      "shiboken6",
+      "numpy",
+      "hashlib",
+      "tempfile",
+      "os"
+    ],
+    "confirmed_limitations": [
+      "numpy is required; the tool raises an explicit import error if the Maya install does not ship it",
+      "Maya 2026 exposes no public draw-override or callback mechanism for the 2D UV Editor, unlike MPxDrawOverride/MUIDrawManager for the 3D viewport",
+      "textureWindow has no documented query flag for the UV Editor current pan/zoom; this was checked against the Autodesk flag list and no viewPortion equivalent exists",
+      "the Maya 2026 UV Editor panel contains no QGraphicsView and no QOpenGLWidget in its Qt widget tree"
+    ]
+  },
+  "purpose": "Give a 3D artist a stable, non-destructive way to see UV padding in real texture pixels inside Autodesk Maya 2026. The tool measures how close UV shells are to each other and to the tile border, expresses those distances in pixels at a chosen target texture resolution, bakes the result into a diagnostic texture and shows that texture on the mesh through an ordinary preview material. It never edits, packs or moves UVs.",
+  "core_principles": [
+    "never modify, pack, move or re-layout UVs; the tool is read-only with respect to UV data",
+    "measure padding in pixels at the final target resolution, not in abstract UV units",
+    "a layout packed for 4K can still fail at 512 because the same UV gap is worth eight times fewer pixels; validating at the delivery resolution is the whole point",
+    "display through Maya's ordinary material and texture system, never through undocumented editor calls",
+    "never call textureWindow with loadImage; that route crashed Maya 2026 natively",
+    "never run heavy Qt geometry boolean operations over production face counts",
+    "separate the check resolution from the picture resolution; raising image size must never change pass or fail",
+    "mark failures only where they actually occur rather than repainting a whole island",
+    "keep original material assignments recoverable so lookdev is never permanently damaged"
+  ],
+  "tool_overview": {
+    "tool_name": "vlad_chok_maya_uv_padding_visualizer",
+    "display_name": "Maya UV Padding Visualizer",
+    "prefix": "by_vlad_chok",
+    "main_goal": "bake a per-pixel UV padding diagnostic at a chosen target resolution and preview it on the mesh without touching UVs",
+    "target_user": "3d_character_artist",
+    "main_workflow": "generate_uv_padding_diagnostic_texture_and_preview_shader",
+    "main_sections": [
+      "uv_input_and_selection",
+      "uv_shell_extraction",
+      "rasterization_to_masks",
+      "shell_gap_violation_analysis",
+      "tile_margin_violation_analysis",
+      "stacked_shell_suppression",
+      "diagnostic_texture_rendering",
+      "preview_material_assignment",
+      "restore_and_cleanup",
+      "status_reporting"
+    ],
+    "workflow_steps": [
+      "artist selects one or more polygon meshes",
+      "artist sets the target resolution, required shell gap and required tile margin in pixels",
+      "artist presses the generate action",
+      "the tool reads the current UV set read-only and groups UVs into shells",
+      "shells are rasterized into boolean masks at the target resolution",
+      "stacked islands collapse into one when the ignore option is enabled",
+      "shell-gap and tile-margin violations are computed on the masks",
+      "a diagnostic PNG is rendered and written to disk",
+      "a preview material carrying that PNG is temporarily assigned to the selected meshes",
+      "the artist inspects the result, fixes the layout manually, then regenerates",
+      "the restore action puts the original materials back"
+    ]
+  },
+  "ui_architecture": {
+    "window_type": "Maya native cmds window; internal window name uvPaddingTextureCheckerWindow, title UV Padding Checker; must be renamed to the by_vlad_chok prefix per naming rules",
+    "layout_principles": [
+      "one column of numeric fields followed by the primary generate action",
+      "fixed target-resolution preset buttons with the selected preset highlighted",
+      "the generate button label reflects the currently selected target resolution",
+      "a multi line status field reports the verdict and the output path",
+      "a legend describes the colour meaning of the generated texture"
+    ],
+    "controls": [
+      {
+        "name": "target_resolution",
+        "type": "fixed preset buttons",
+        "purpose": "the resolution at which the padding check is actually performed; all pixel thresholds mean pixels at this resolution",
+        "unit": "pixels",
+        "implemented_default": 512,
+        "original_specification_default": 2048,
+        "validation": "must be between 64 and 8192",
+        "effect_on_preview": "changes the meaning of every pixel threshold and therefore the verdict",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "image_resolution",
+        "type": "int field",
+        "purpose": "size of the generated PNG only, so the picture stays crisp when zoomed in the viewport",
+        "unit": "pixels",
+        "implemented_default": 1024,
+        "validation": "clamped up to at least the target resolution; rejected above 8192",
+        "effect_on_preview": "affects picture sharpness only and never changes pass or fail",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "required_shell_gap",
+        "type": "int field",
+        "purpose": "full required edge to edge clearance between two different UV shells",
+        "unit": "pixels at the target resolution",
+        "implemented_default": 4,
+        "original_specification_default": 16,
+        "validation": "rejected when larger than a quarter of the target resolution",
+        "effect_on_preview": "sets the width of the yellow gap zone and the shell to shell violation threshold",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "required_tile_margin",
+        "type": "int field",
+        "purpose": "required distance from a UV shell to the border of the selected tile",
+        "unit": "pixels at the target resolution",
+        "implemented_default": 2,
+        "original_specification_default": 8,
+        "validation": "rejected when twice the margin leaves no usable tile area",
+        "effect_on_preview": "sets the width of the light blue keep-out band drawn inward from the tile border",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "tile_u",
+        "type": "int field",
+        "purpose": "U index of the UDIM tile being validated",
+        "unit": "tile index",
+        "implemented_default": 0,
+        "validation": "integer",
+        "effect_on_preview": "selects which tile is rasterized and where the margin band is built",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "tile_v",
+        "type": "int field",
+        "purpose": "V index of the UDIM tile being validated",
+        "unit": "tile index",
+        "implemented_default": 0,
+        "validation": "integer",
+        "effect_on_preview": "selects which tile is rasterized and where the margin band is built",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "ignore_stacked_shells",
+        "type": "checkbox",
+        "purpose": "collapse deliberately stacked islands into one so an intentional stack is not reported as an overlap",
+        "unit": "boolean",
+        "implemented_default": true,
+        "final_label": "Ignore stacked shells",
+        "previous_label": "Ignore exact stacked shells",
+        "internal_parameter_name": "ignore_exact_stacks",
+        "validation": "none",
+        "effect_on_preview": "suppresses overlap violations between islands whose masks match above the IoU threshold",
+        "status": "confirmed_by_code",
+        "note": "the internal keyword argument is still named ignore_exact_stacks although the behaviour is no longer exact matching; this is an internal naming leftover"
+      }
+    ],
+    "default_values": {
+      "texture_resolution": 2048,
+      "shell_gap_px": 16,
+      "tile_margin_px": 8,
+      "tile_u": 0,
+      "tile_v": 0
+    },
+    "implemented_default_values": {
+      "target_resolution": 512,
+      "image_resolution": 1024,
+      "shell_gap_px": 4,
+      "tile_margin_px": 2,
+      "tile_u": 0,
+      "tile_v": 0,
+      "ignore_stacked_shells": true
+    },
+    "default_value_note": "The original task specification asked for Texture Resolution 2048, Shell Gap 16 px and Tile Margin 8 px. The delivered texture-based tool ships with 512 / 4 / 2 because the stated production need became validating a 4K or 2K authored layout against the 512 delivery resolution. Both sets are recorded; the implemented values are authoritative.",
+    "actions": [
+      {
+        "name": "generate_refresh",
+        "implemented_label": "GENERATE <target resolution>",
+        "behaviour": "extract shells, rasterize, analyse, write the PNG, build or update the preview material, assign it to the selected meshes, refresh the file node, update the status field",
+        "status": "confirmed_by_user_live_run"
+      },
+      {
+        "name": "restore_original_materials",
+        "implemented_label": "RESTORE",
+        "behaviour": "reassign the original shading groups recorded in a backup string attribute and clear the backup",
+        "status": "confirmed_by_code"
+      },
+      {
+        "name": "open_png_externally",
+        "behaviour": "open the generated diagnostic image outside Maya without touching the UV Editor canvas",
+        "status": "confirmed_by_code"
+      }
+    ],
+    "status_messages": [
+      "PASS — padding is valid",
+      "FAIL — see red/orange shells",
+      "Checked: N shells on N mesh(es), N faces",
+      "Shell-gap failures: N | Tile-margin failures: N",
+      "Ignored exact stack duplicates: N",
+      "PNG: <output path>"
+    ],
+    "open_questions": [
+      "whether the status wording should be updated now that whole shells are no longer filled orange for gap failures",
+      "whether the target-resolution presets should be editable rather than fixed",
+      "whether the stack threshold should be exposed in the UI instead of living as a module constant"
+    ]
+  },
+  "features": {
+    "pixel_to_uv_logic": {
+      "formula": "P / R",
+      "description": "A distance of P pixels at texture resolution R equals P / R in UV space. Every pixel threshold in the UI is converted with this single rule.",
+      "texture_resolution": {
+        "symbol": "R",
+        "meaning": "the target resolution at which the check is performed",
+        "note": "authoring resolution is irrelevant; only the delivery resolution being validated matters"
+      },
+      "shell_gap": {
+        "symbol": "P for the gap",
+        "meaning": "the full required clearance between two different shells",
+        "uv_value": "shell_gap / target_resolution",
+        "per_shell_expansion": "shell_gap / 2",
+        "reason_for_half": "the required clearance is shared between the two neighbouring shells, so each shell owns half of it; expanding every shell by half the gap makes two zones meet exactly when the full gap is used up"
+      },
+      "tile_margin": {
+        "symbol": "P for the margin",
+        "meaning": "required distance from a shell to the tile border",
+        "uv_value": "tile_margin / target_resolution",
+        "direction": "built inward from the borders of the selected tile",
+        "difference_from_shell_gap": "the tile margin is a one sided keep-out band owned entirely by the tile border, so it is not halved; the shell gap is a two sided budget shared between neighbours and therefore is halved per shell"
+      },
+      "tile_selection": {
+        "rule": "tile_u and tile_v select which UDIM tile is rasterized",
+        "uv_to_image_mapping": "x = (u - tile_u) * resolution, y = (tile_v + 1.0 - v) * resolution",
+        "note": "the V axis is flipped because image rows grow downward while V grows upward"
+      },
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": [
+        "the conversion assumes square textures; non square resolutions are not supported",
+        "sub-pixel distances below one texel cannot be resolved by the raster analysis"
+      ]
+    },
+    "uv_input": {
+      "current_uv_set": {
+        "rule": "the current UV set of each mesh is read with MFnMesh.currentUVSetName",
+        "behaviour_when_missing": "a mesh with no UV set, or a UV set containing zero UVs, is skipped silently",
+        "modification": "none; only getUVs, getAssignedUVs and getUvShellsIds are used"
+      },
+      "selected_mesh": {
+        "rule": "selection is read with cmds.ls(selection=True, flatten=True); transforms resolve to their mesh shapes and intermediate objects are skipped",
+        "multi_mesh": "several meshes can be checked at once and are validated against one another in the same tile",
+        "order": "selection order is preserved and duplicates are removed"
+      },
+      "selected_uv_components": {
+        "rule": "a component selection is split on the dot and resolved back to its owning object, so selecting UV components does work as an input",
+        "important_limitation": "the resolved mesh is then processed in full; the selected components do NOT restrict the analysis to only those UVs",
+        "status": "confirmed_by_code",
+        "gap_versus_original_request": "the original specification asked the tool to work with selected UV components; the delivered behaviour resolves them to the owning mesh rather than limiting the check to the component subset"
+      },
+      "udim_tile": {
+        "rule": "tile_u and tile_v choose the tile; shells are rasterized into that tile's pixel space",
+        "outside_shells": "geometry that falls outside the selected tile simply produces an empty mask and is skipped",
+        "error": "an explicit error is raised when no selected shell intersects the chosen tile"
+      },
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": [
+        "component-level restriction of the check is not implemented",
+        "only one tile is validated per run",
+        "MAX_FACES is 500000 and MAX_SHELLS is 10000; larger selections raise an explicit error"
+      ]
+    },
+    "uv_shell_detection": {
+      "purpose": "group the mesh UVs into islands so clearance can be measured between islands rather than between faces",
+      "shell_representation": {
+        "source_calls": [
+          "MFnMesh.getUVs",
+          "MFnMesh.getAssignedUVs",
+          "MFnMesh.getUvShellsIds"
+        ],
+        "grouping_key": "(shape, shell_id) where shell_id comes from getUvShellsIds looked up through the first UV of each face",
+        "stored_fields": [
+          "shape",
+          "uv_set",
+          "shell_id",
+          "faces as lists of (u, v) polygons",
+          "bbox as [min_u, max_u, min_v, max_v]"
+        ],
+        "degenerate_faces": "faces with fewer than three UVs are skipped"
+      },
+      "tile_filtering": {
+        "rule": "membership is decided by rasterization; a shell that produces an empty mask inside the selected tile is dropped",
+        "counters": [
+          "shells_total",
+          "shells_in_tile"
+        ]
+      },
+      "boundary_extraction": {
+        "rule": "boundary segments are those edges that appear exactly once across the faces of a shell",
+        "usage": "used for the vector drawn gap outline and for the tile-margin contour marker",
+        "status": "confirmed_by_code"
+      },
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": [
+        "shell identity comes from Maya's own UV shell ids and is not recomputed",
+        "shells are keyed per shape, so two meshes never merge into one island even when their UVs coincide"
+      ]
+    },
+    "rasterization": {
+      "purpose": "turn UV islands into boolean pixel masks so clearance, overlap and border intrusion become simple set operations at the exact resolution the artist ships",
+      "why_rasterization": "measuring in pixels is the requirement; a raster at the target resolution answers the question directly and avoids fragile geometric boolean operations that previously crashed Maya",
+      "shell_masks": {
+        "method": "each shell is drawn into a QImage grayscale buffer with QPainter using odd-even polygon fill, then converted to a numpy boolean array",
+        "conservative": "a one pixel pen is drawn along with the fill so thin shells still register",
+        "antialiasing": "disabled for the analysis raster so a texel is either occupied or not"
+      },
+      "expanded_masks": {
+        "method": "Euclidean binary dilation implemented with bounded numpy array shifts inside a circular radius",
+        "envelope_radius": "ceil(shell_gap / 2) for the visual half-gap envelope",
+        "forbidden_radius": "shell_gap for the shell to shell violation test"
+      },
+      "violation_masks": {
+        "occupancy": "cover_count accumulates every kept shell mask; occupied is cover_count > 0 and exact_overlap is cover_count > 1",
+        "close_contact": "starts from exact_overlap and grows with every dilated shell intersected against the other shells' occupancy",
+        "margin_band": "four edge strips of tile_margin pixels built inward from the tile border",
+        "margin_intrusion": "occupied AND margin_band"
+      },
+      "diagnostic_texture": {
+        "analysis_resolution": "the target resolution",
+        "render_resolution": "separate and usually larger, default 1024",
+        "renderer": "vector QPainter drawing of shell polygons, a stroked gap outline and rectangular margin bands, plus the boolean violation masks composited on top as RGBA images",
+        "reason_for_vector_gap_zone": "a pen of width shell_gap centred on the shell silhouette extends exactly half the gap outwards, which is what the dilation measured, but stays clean at any output size; the dilated mask produced a ragged stair stepped border when enlarged"
+      },
+      "coordinate_conversion": "x = (u - tile_u) * resolution, y = (tile_v + 1.0 - v) * resolution",
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": [
+        "precision is bounded by the target resolution; a violation thinner than one texel cannot be represented",
+        "dilation cost grows with the square of the radius, so very large gap values at high resolutions get slow",
+        "the display markers are upscaled from the analysis resolution and therefore have a soft edge in the final image"
+      ]
+    },
+    "shell_gap_violation": {
+      "purpose": "find pairs of different shells that sit closer than the required clearance",
+      "gap_rule": {
+        "definition": "shell_gap is the full required edge to edge distance between two different shells",
+        "uv_conversion": "shell_gap / target_resolution"
+      },
+      "gap_half_expansion": {
+        "rule": "each shell owns half of the required clearance",
+        "visual": "the yellow zone is drawn shell_gap / 2 outwards from each shell",
+        "meaning": "when two yellow zones touch, the two shells have consumed the whole shared budget"
+      },
+      "violation_detection": {
+        "method": "for each shell, dilate its mask by the full shell_gap and intersect it with the occupancy of all other shells; a non empty intersection is a failure",
+        "recorded": [
+          "gap_bad_shells count",
+          "the set of offending shell indices",
+          "close_contact mask holding the exact offending texels"
+        ],
+        "stacked_exclusion": "shells collapsed as stacks never enter the occupancy accumulation, so they cannot trigger a gap failure against each other"
+      },
+      "display": {
+        "colour": "bright red on the exact colliding texels",
+        "shell_fill": "the offending shells keep their normal blue fill",
+        "reason": "filling both offending shells solid orange hid the very detail the artist needs and made a one texel contact look identical to a catastrophic overlap"
+      },
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": [
+        "the check is symmetric per shell and does not report which specific neighbour caused the failure",
+        "resolution bound precision as for all raster analysis"
+      ]
+    },
+    "tile_margin_violation": {
+      "purpose": "find shells that intrude into the keep-out band along the border of the selected tile",
+      "margin_rule": {
+        "definition": "tile_margin is the required distance from a shell to the tile border",
+        "uv_conversion": "tile_margin / target_resolution",
+        "direction": "inward from the tile border, not halved, because the whole band belongs to the border"
+      },
+      "tile_boundary_logic": {
+        "band_construction": "four rectangular strips of tile_margin pixels along the top, bottom, left and right of the tile raster",
+        "tile_selection": "tile_u and tile_v decide which tile is rasterized and therefore where the band lies",
+        "continuous_test": "a UV space margin test is also present to catch sub pixel corner crossings that a pure raster test could miss"
+      },
+      "violation_detection": {
+        "method": "intersect the shell occupancy with the margin band; the intersection is the intruding area",
+        "recorded": [
+          "margin_bad_shells count",
+          "the set of offending shell indices",
+          "margin_intrusion mask"
+        ]
+      },
+      "display": {
+        "band_colour": "light blue",
+        "violation_colour": "bright red drawn along the offending shell contour, clipped to the tile band",
+        "single_edge_rule": "the separate white safe-tile line was removed; the band's own inner edge is the boundary line, because stacking a line on top of the band was what made the border look dirty"
+      },
+      "confirmed_status": "confirmed_by_code",
+      "known_limits": [
+        "only the selected tile's borders are considered",
+        "a shell straddling two tiles is evaluated only against the chosen tile"
+      ]
+    },
+    "preview_texture": {
+      "purpose": "carry the diagnostic into Maya as an ordinary image so it can be displayed through the normal material and texture system",
+      "generation": {
+        "renderer": "QPainter into a QImage at the render resolution, with the boolean violation masks composited on top",
+        "colour_legend": {
+          "background": "near black",
+          "tile_margin_band": "light blue",
+          "required_gap_zone": "yellow",
+          "shell_interior": "blue",
+          "shell_to_shell_collision": "bright red",
+          "tile_border_intrusion": "bright red contour clipped to the tile band",
+          "legacy_orange": "retained as a constant for the legend but no longer used to fill whole shells"
+        },
+        "marker_widening": {
+          "constant": "DISPLAY_MARKER_MIN_RADIUS = 3",
+          "rule": "failure markers are dilated by the full shell gap, never less than the minimum radius",
+          "reason": "a one texel intrusion is a real failure but a one texel dot next to the yellow gap band is invisible and reads as an artefact",
+          "guarantee": "the widened marker wipes out the yellow band locally so a red mark never competes with the padding colour",
+          "scope": "display only; verdicts and counters come from the undilated masks"
+        },
+        "opacity": "all colours are fully opaque so Maya colour management cannot wash them out"
+      },
+      "file_output": {
+        "format": "PNG",
+        "location": "a dedicated folder inside the Maya user temp directory",
+        "file_name_pattern": "<scene name>_padding_<resolution>px_tile_<u>_<v>.png",
+        "scene_name_sanitised": true
+      },
+      "refresh": {
+        "rule": "regenerating overwrites the same path for the same scene, resolution and tile, and the file node is refreshed so Maya picks up the new pixels"
+      },
+      "clear": {
+        "rule": "the restore action returns the original shading assignments; the PNG itself remains on disk as an ordinary temp file"
+      },
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "the diagnostic is a static snapshot; after moving UVs the artist must regenerate",
+        "Maya texture caching requires an explicit file node refresh, which the tool performs"
+      ]
+    },
+    "preview_shader": {
+      "purpose": "show the generated diagnostic on the mesh without touching the UV Editor canvas and without damaging the original look",
+      "material_creation": {
+        "shader_type": "surfaceShader",
+        "nodes": [
+          "surface shader used as the preview material",
+          "shading engine for assignment",
+          "file texture node carrying the diagnostic PNG",
+          "place2dTexture node connected to the file node"
+        ],
+        "implemented_node_names": [
+          "UVPaddingCheck_MAT",
+          "UVPaddingCheck_SG",
+          "UVPaddingCheck_FILE",
+          "UVPaddingCheck_PLACE2D"
+        ],
+        "required_renaming": "these must be prefixed with by_vlad_chok per the naming rules",
+        "idempotent": "the network is created only if it does not already exist and is reused afterwards"
+      },
+      "texture_connection": {
+        "rule": "the file node's output colour drives the surface shader's out colour, and the place2dTexture is wired to the file node with the standard connection set"
+      },
+      "assignment": {
+        "rule": "the preview shading group is temporarily assigned to the selected meshes",
+        "uv_editor_display": "in every open UV Editor the tool selects that existing material texture and enables image display using the ordinary material image list, via imageNumber and displayImage",
+        "explicitly_not_used": "textureWindow with loadImage is never called"
+      },
+      "restore_or_cleanup": {
+        "backup": "original shading assignments, including per face assignments, are recorded in a temporary string attribute on the preview shading group",
+        "restore": "the restore action reassigns the recorded shading groups and clears the backup attribute",
+        "scope": "whole object and per face shading assignments are both handled"
+      },
+      "safety_rules": [
+        "do not permanently damage materials",
+        "do not change UV",
+        "do not change topology"
+      ],
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "the preview material is a shared singleton network, so two simultaneous checks would fight over it",
+        "the restore path depends on the backup attribute surviving on the preview shading group"
+      ]
+    },
+    "stacked_shells": {
+      "purpose": "stop deliberately stacked islands from being reported as overlaps, since stacking is a normal and intentional layout technique",
+      "old_exact_hash_logic": {
+        "method": "a blake2b digest of the rasterised mask bytes; a shell whose digest had already been seen was treated as a duplicate stack",
+        "requirement": "the two islands had to rasterise to pixel identical masks",
+        "why_it_failed": [
+          "a sub texel offset changes the raster",
+          "a difference of one to three texels changes the raster",
+          "a rebuilt or lightly edited duplicate changes the raster",
+          "small shape drift between the stacked copies changes the raster"
+        ],
+        "bug_symptom": "some intentional stacks were suppressed correctly while others were painted as violations, with no obvious pattern to the artist",
+        "status": "rejected"
+      },
+      "iou_logic": {
+        "method": "intersection over union of the two rasterised masks",
+        "formula": "intersection / (area_a + area_b - intersection)",
+        "decision": "an island is treated as a stack of an already kept island when the ratio reaches the threshold",
+        "cheap_reject": "pairs whose areas differ by more than the threshold ratio cannot reach it and are skipped before any pixel work",
+        "effect": "anything essentially lying on top of another island is recognised regardless of tiny differences",
+        "status": "confirmed_by_offline_tests"
+      },
+      "threshold": 0.85,
+      "bit_packed_masks": {
+        "method": "numpy packbits stores each boolean mask as one bit per texel",
+        "benefit": "roughly eight times less memory than a byte per texel, which matters because every kept island's mask is retained for comparison"
+      },
+      "popcount": {
+        "method": "a 256 entry lookup table of bit counts indexed by the packed bytes, summed to give the population count",
+        "usage": "area is the popcount of a packed mask and intersection is the popcount of the bitwise AND of two packed masks"
+      },
+      "checkbox_label": "Ignore stacked shells",
+      "previous_checkbox_label": "Ignore exact stacked shells",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "live_run_status": "not_confirmed_in_maya_live_run",
+      "known_limits": [
+        "an asymmetric island mirrored in place is genuinely a different silhouette and correctly remains a violation",
+        "two different islands that merely cross each other remain a violation",
+        "a small island sitting inside a bigger one remains a violation",
+        "the threshold is a module constant and is not exposed in the UI"
+      ]
+    }
+  },
+  "final_state": {
+    "does_not_modify_uv": true,
+    "uses_generated_diagnostic_texture": true,
+    "applies_preview_shader": true,
+    "supports_texture_resolution": true,
+    "supports_shell_gap": true,
+    "supports_tile_margin": true,
+    "supports_tile_u_v": true,
+    "supports_udim_tiles": true,
+    "ignore_stacked_shells_uses_iou": true,
+    "stack_match_threshold": 0.85,
+    "separate_render_resolution": true,
+    "display_marker_min_radius": 3,
+    "checkbox_label": "Ignore stacked shells",
+    "live_maya_test_status": "not_confirmed_in_maya_live_run",
+    "live_maya_test_note": "The texture generation, preview material assignment and the stacked-shell bug report itself were all observed by the user in a live Maya 2026 session. The IoU replacement that fixes that bug was verified only by offline tests and has not been run in live Maya."
+  },
+  "stacked_shell_logic": {
+    "problem": "Deliberately stacked UV islands must not be reported as overlaps, but the original suppression only recognised pixel identical stacks, so real stacks were inconsistently flagged.",
+    "exact_hash_failure": {
+      "mechanism": "blake2b digest over the rasterised mask bytes compared for exact equality",
+      "failure_modes": [
+        "sub texel offset",
+        "one to three texel difference",
+        "small shape drift",
+        "rasterisation is not pixel perfect between near identical islands"
+      ],
+      "observed_symptom": "some stacked islands rendered red as violations while other stacked islands did not",
+      "reported_by": "user, from a live Maya session with a production style layout",
+      "status": "rejected"
+    },
+    "iou_replacement": {
+      "mechanism": "intersection over union of bit packed masks compared against STACK_MATCH_THRESHOLD",
+      "helpers": [
+        "_pack_mask",
+        "_packed_count",
+        "_stacked_match"
+      ],
+      "integration_point": "pass one, where target tile occupancy is accumulated; a matched island is counted as a stack duplicate and never added to the occupancy",
+      "status": "confirmed_by_offline_tests"
+    },
+    "threshold_tuning": {
+      "default": 0.85,
+      "lower_to": "around 0.75 if real stacks in a given layout still differ too much to be recognised",
+      "raise_to": "toward 0.92 if genuine overlaps are being swallowed as stacks",
+      "location": "module level constant STACK_MATCH_THRESHOLD"
+    },
+    "test_cases": [
+      {
+        "case": "identical stack",
+        "iou": 1,
+        "expected": "collapses",
+        "result": "collapses",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "stack shifted by 1 texel",
+        "iou": "not recorded",
+        "expected": "collapses",
+        "result": "collapses",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "stack shifted by 2 texels",
+        "iou": "not recorded",
+        "expected": "collapses",
+        "result": "collapses",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "stack shifted by 3 texels",
+        "iou": "not recorded",
+        "expected": "collapses",
+        "result": "collapses",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "radius 60 versus radius 62",
+        "iou": 0.94,
+        "expected": "collapses",
+        "result": "collapses",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "duplicate with four percent of texels changed",
+        "iou": 0.96,
+        "expected": "collapses",
+        "result": "collapses",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "asymmetric island mirrored in place",
+        "iou": 0.45,
+        "expected": "remains a violation",
+        "result": "remains a violation",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "two different islands crossing",
+        "iou": 0.41,
+        "expected": "remains a violation",
+        "result": "remains a violation",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "case": "small island inside a big island",
+        "iou": "rejected by the area pre-check",
+        "expected": "remains a violation",
+        "result": "remains a violation",
+        "status": "confirmed_by_offline_tests"
+      }
+    ],
+    "threshold_sweep": {
+      "method": "compared a radius 60 island against radii 60, 62, 64, 66, 70, 75 and 80 and checked the decision against the measured IoU",
+      "measurements": [
+        {
+          "pair": "60 vs 60",
+          "iou": 1,
+          "decision": "stack"
+        },
+        {
+          "pair": "60 vs 62",
+          "iou": 0.935,
+          "decision": "stack"
+        },
+        {
+          "pair": "60 vs 64",
+          "iou": 0.878,
+          "decision": "stack"
+        },
+        {
+          "pair": "60 vs 66",
+          "iou": 0.825,
+          "decision": "separate"
+        },
+        {
+          "pair": "60 vs 70",
+          "iou": 0.734,
+          "decision": "separate"
+        },
+        {
+          "pair": "60 vs 75",
+          "iou": 0.639,
+          "decision": "separate"
+        },
+        {
+          "pair": "60 vs 80",
+          "iou": 0.562,
+          "decision": "separate"
+        }
+      ],
+      "boundary": "between 0.878 which collapses and 0.825 which stays separate",
+      "conclusion": "the decision follows the IoU threshold exactly",
+      "status": "confirmed_by_offline_tests"
+    },
+    "performance": {
+      "measurement": "120 islands at 512 compared in 0.32 seconds",
+      "mechanism": "bit packed masks with table driven popcount plus an area based cheap reject",
+      "memory": "roughly eight times less than one byte per texel",
+      "status": "confirmed_by_offline_tests"
+    },
+    "known_limits": [
+      "not verified in a live Maya session",
+      "the threshold may need per project tuning",
+      "asymmetric mirrored islands remain violations by design",
+      "different overlapping islands remain violations by design",
+      "a small island inside a big one remains a violation by design"
+    ]
+  },
+  "testing": {
+    "code_tests": [
+      {
+        "name": "padding pixel arithmetic",
+        "what": "verified that a gap of P pixels at resolution R renders as the expected stroke width, including the half gap outward per shell",
+        "result": "a 16 pixel gap at 2048 over a 512 pixel span produced a 4.0 pixel stroke, that is 2.0 pixels each side",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "render resolution independence",
+        "what": "rendered the same data at 512 and at 1024",
+        "result": "image sizes matched the requested render resolution while the check semantics stayed at the target resolution",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "single clean tile edge",
+        "what": "scanned a pixel column inward from the tile border and counted distinct colour bands",
+        "result": "exactly two bands, the light blue margin band followed by background, proving the extra white line was gone",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "colour legend verification",
+        "what": "sampled the rendered image at known locations",
+        "result": "tile band light blue, gap zone yellow, shell interior blue, collision bright red, border intrusion brick or bright red, and all distinguishable from each other",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "thin violation visibility",
+        "what": "built a contact exactly one texel tall and rendered it",
+        "result": "the marker grew to a nine texel band; a column scanned straight through it contained sixteen red pixels and zero yellow pixels, and seventy two of seventy two samples along the line were red",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "no false markers",
+        "what": "rendered with no contact mask supplied",
+        "result": "zero red pixels anywhere in the image",
+        "status": "confirmed_by_offline_tests"
+      }
+    ],
+    "stack_tests": [
+      {
+        "name": "popcount correctness",
+        "result": "table driven popcount matched a plain numpy sum",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "identical stack",
+        "result": "one island kept, one ignored",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "stack shifted by one to three texels",
+        "result": "one island kept, one ignored in every case; this is the reported bug",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "slightly different outline",
+        "result": "one island kept, one ignored",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "lightly edited duplicate",
+        "result": "one island kept, one ignored",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "genuinely crossing islands",
+        "result": "both kept, none ignored",
+        "status": "confirmed_by_offline_tests"
+      },
+      {
+        "name": "small island inside a big island",
+        "result": "both kept, none ignored",
+        "status": "confirmed_by_offline_tests"
+      }
+    ],
+    "mirror_tests": [
+      {
+        "name": "incorrect mirror test",
+        "what_was_written": "mirrored the mask across the whole image with a slice reversal",
+        "why_it_was_wrong": "flipping the entire image relocates an off centre island to the opposite side, which is a translation, not a stacked mirror; the test was asserting the wrong situation",
+        "outcome": "test corrected, implementation unchanged",
+        "status": "rejected"
+      },
+      {
+        "name": "over asymmetric mirror sample",
+        "what_was_written": "a heavily asymmetric island mirrored about its own centre, expected to collapse",
+        "why_it_was_wrong": "mirroring a strongly asymmetric silhouette genuinely produces a different shape, measured at IoU 0.45, so refusing to collapse it is correct behaviour",
+        "outcome": "expectation corrected and kept as a negative test",
+        "status": "rejected"
+      },
+      {
+        "name": "honest mirror related test",
+        "what": "a duplicate with four percent of its texels edited, standing in for the everyday stacked but not pixel identical case",
+        "result": "IoU 0.96, collapses",
+        "status": "confirmed_by_offline_tests"
+      }
+    ],
+    "threshold_sweep": {
+      "reference": "see stacked_shell_logic.threshold_sweep",
+      "status": "confirmed_by_offline_tests"
+    },
+    "performance_tests": [
+      {
+        "name": "stack comparison scale",
+        "what": "120 islands at 512",
+        "result": "0.32 seconds",
+        "status": "confirmed_by_offline_tests"
+      }
+    ],
+    "test_harness": {
+      "method": "the functions under test were extracted from the shipped source file with the ast module and executed in isolation, so the tests always exercised the real code rather than a copy",
+      "qt_availability": "the sandbox lacked libEGL, so a stub shared library exporting the missing symbols was compiled to allow pure raster QImage and QPainter work offscreen",
+      "status": "confirmed_by_stub_tests"
+    },
+    "maya_live_run": {
+      "confirmed_in_live_maya": [
+        "the tool generates the diagnostic PNG and assigns the preview material",
+        "the diagnostic appears on the mesh and in the UV Editor through the ordinary material image list",
+        "the tile margin band, gap zone and violation colours read correctly on a production style layout",
+        "the stacked shell bug was observed and reported from a live session"
+      ],
+      "not_confirmed_in_live_maya": [
+        "the IoU based stacked shell suppression",
+        "the display marker widening on a dense production layout",
+        "the brick and bright red border intrusion marker on a dense production layout"
+      ],
+      "status": "not_confirmed_in_maya_live_run"
+    },
+    "readme_updates": [
+      "documented the split between target resolution and image resolution",
+      "documented the single clean tile edge and the removal of the separate white boundary line",
+      "documented the final colour legend",
+      "documented that failures are marked only where they occur rather than by repainting whole islands",
+      "documented the deliberate widening of failure markers and that it is display only",
+      "documented that stack detection is tolerant IoU matching rather than exact hashing, and why"
+    ]
+  },
+  "worked_solutions": [
+    {
+      "name": "texture bake preview instead of any live overlay",
+      "problem": "Maya 2026 offers no supported way to draw on top of the 2D UV Editor, and every attempt to do so through Qt fought the operating system or crashed Maya.",
+      "solution": "Bake the diagnostic into an ordinary PNG and display it through a normal material assigned to the mesh.",
+      "why_it_worked": "It uses only documented, stable Maya behaviour, survives version changes, and needs no event filters, timers or transparent windows.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "final tool source file and user screenshots of the diagnostic appearing on the mesh",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "pixel to UV conversion with P over R",
+      "problem": "Artists think in texture pixels but UV data is unitless.",
+      "solution": "Convert every pixel threshold with P / R against the target resolution.",
+      "why_it_worked": "One rule covers gap, margin and rendering, and it makes validating a 4K layout at 512 a matter of changing R.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "generate function and the pixel arithmetic tests",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "half gap expansion per shell",
+      "problem": "A required clearance between two shells has to be attributed to something drawable.",
+      "solution": "Expand each shell by shell_gap / 2 so the two zones meet exactly when the full budget is consumed.",
+      "why_it_worked": "It makes the abstract requirement visible and symmetric, and touching zones read instantly as too close.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "envelope dilation radius and the vector stroked gap outline",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "separating check resolution from image resolution",
+      "problem": "A 512 diagnostic is correct but looks coarse when zoomed in the viewport.",
+      "solution": "Keep the analysis at the target resolution and render the picture at a larger independent resolution.",
+      "why_it_worked": "Sharpness became a display choice that provably cannot change the verdict.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "render resolution field, scale factor in the renderer and the resolution independence test",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "vector drawn gap zone instead of a dilated mask",
+      "problem": "The dilated envelope produced a ragged stair stepped edge when the image was enlarged.",
+      "solution": "Stroke the shell silhouette with a pen of width shell_gap, which extends exactly half the gap outwards.",
+      "why_it_worked": "It measures the same distance as the dilation but stays clean at any output size and is cheaper.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "renderer implementation and edge band colour tests",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "one band, one edge at the tile border",
+      "problem": "A separate white safe tile line drawn on top of the margin band made the border look dirty.",
+      "solution": "Remove the extra line and let the band's own inner edge be the boundary.",
+      "why_it_worked": "The band already encodes the boundary, so the second line was redundant noise.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "column scan test returning exactly two colour bands",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "mark failures only where they occur",
+      "problem": "Filling every offending shell solid orange hid the actual point of failure and made a one texel contact look identical to a catastrophic overlap.",
+      "solution": "Keep shells in their normal colour and paint only the colliding texels and the intruding contour.",
+      "why_it_worked": "The artist sees the precise location instead of a whole repainted island.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "renderer changes and colour sampling tests",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "widen failure markers for display only",
+      "problem": "A genuine one texel violation was invisible next to the yellow gap band and read as an artefact.",
+      "solution": "Dilate the violation masks by the full shell gap, never below a minimum radius, purely for rendering.",
+      "why_it_worked": "The red reliably overpowers the yellow locally while verdicts and counters still come from the undilated masks.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "DISPLAY_MARKER_MIN_RADIUS and the thin violation visibility test",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "tolerant IoU stack matching",
+      "problem": "Exact raster hashing only suppressed pixel identical stacks, so real stacks were inconsistently flagged as overlaps.",
+      "solution": "Compare intersection over union of the rasterised masks against STACK_MATCH_THRESHOLD.",
+      "why_it_worked": "It recognises anything essentially lying on top of another island while leaving genuinely different overlaps untouched.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "_stacked_match and the full stack test suite including the threshold sweep",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "bit packed masks with table driven popcount",
+      "problem": "Comparing every island against every kept island needs the masks retained, which is expensive at texture resolutions.",
+      "solution": "Store masks with packbits and compute area and intersection with a bitwise AND plus a 256 entry popcount table.",
+      "why_it_worked": "Roughly eight times less memory and fast enough to compare 120 islands in 0.32 seconds.",
+      "confirmed_status": "confirmed_by_offline_tests",
+      "source_evidence": "_pack_mask, _packed_count and the performance test",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "displaying through the ordinary material image list",
+      "problem": "Pushing a generated image into the UV Editor crashed Maya 2026.",
+      "solution": "Assign a normal file texture through a preview material and let the UV Editor show that existing material texture via imageNumber and displayImage.",
+      "why_it_worked": "It stays entirely inside documented behaviour and never loads an arbitrary editor image.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "the checker network builder and the UV Editor display helper",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "material assignment backup and restore",
+      "problem": "Temporarily assigning a preview material risks destroying the artist's lookdev.",
+      "solution": "Record the original shading group assignments, including per face assignments, in a temporary string attribute and restore them on demand.",
+      "why_it_worked": "The preview becomes reversible, so the tool is safe to run on a real asset.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "capture and restore functions plus the backup attribute",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "extracting real functions for offline tests",
+      "problem": "Maya cannot be scripted headlessly in the development sandbox, so logic risked being verified against a copy rather than the shipped code.",
+      "solution": "Parse the shipped source with ast, pull out the functions under test and execute them in isolation.",
+      "why_it_worked": "Every test result refers to the code that actually ships, and drift between test and implementation is impossible.",
+      "confirmed_status": "confirmed_by_stub_tests",
+      "source_evidence": "the offline test scripts",
+      "reusable_for_future_tools": true
+    }
+  ],
+  "failed_or_rejected_solutions": [
+    {
+      "name": "exact raster hash for stacked shell detection",
+      "what_was_tried": "A blake2b digest of each rasterised mask, treating a repeated digest as a stack duplicate.",
+      "why_it_failed": "It required pixel identical rasters. Sub texel offsets, one to three texel differences, rebuilt shells and small shape drift all break the digest, so real stacks were reported as overlaps while others were suppressed.",
+      "final_decision": "Replaced with intersection over union matching at STACK_MATCH_THRESHOLD 0.85.",
+      "lesson": "Never use exact equality to decide whether two rasterised shapes are the same thing; use a tolerance measure such as IoU.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "filling whole shells to indicate a failure",
+      "what_was_tried": "Painting every offending island solid orange.",
+      "why_it_failed": "It hid the actual point of failure and made a one texel contact indistinguishable from a catastrophic overlap.",
+      "final_decision": "Shells keep their normal colour; only the colliding texels and the intruding contour are marked.",
+      "lesson": "A diagnostic should point at the defect, not at the object containing it.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "mirror test flipped around the whole image",
+      "what_was_tried": "Producing a mirrored stack by reversing the mask across the entire image.",
+      "why_it_failed": "Flipping the whole image relocates an off centre island to the opposite side, which is a translation rather than a stacked mirror, so the test asserted the wrong situation.",
+      "final_decision": "The test was rewritten; the implementation was not changed.",
+      "lesson": "When testing a spatial predicate, construct the fixture in the same frame of reference the predicate uses.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "expecting a heavily asymmetric mirror to collapse",
+      "what_was_tried": "A strongly asymmetric island mirrored about its own centre, expected to be recognised as a stack.",
+      "why_it_failed": "Mirroring a strongly asymmetric silhouette genuinely produces a different shape, measured at IoU 0.45, so refusing to collapse it is correct.",
+      "final_decision": "The expectation was corrected and the case kept as a negative test.",
+      "lesson": "Verify the expected value of a fixture before treating a disagreement as an implementation bug.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "QPainterPath boolean geometry over UV faces",
+      "what_was_tried": "Building padding zones with QPainterPath united, intersected and simplified plus QPainterPathStroker across per face UV geometry.",
+      "why_it_failed": "Maya closed instantly with no Python traceback on a production mesh; Qt's polygon clipping engine is not dependable at production face counts.",
+      "final_decision": "All path boolean operations were abandoned in favour of raster masks and simple stroked outlines.",
+      "lesson": "Do not run Qt geometry boolean operations over thousands of polygons inside a host application.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "pushing a generated image into the UV Editor",
+      "what_was_tried": "Creating a texture resolution sized QImage and loading it into the UV Editor panel with textureWindow loadImage.",
+      "why_it_failed": "Maya 2026 closed immediately even though the image generation itself completed; the modern UV Editor is not the legacy panel that call was designed for and the route is undocumented.",
+      "final_decision": "Never call textureWindow with loadImage; display through the ordinary material image list instead.",
+      "lesson": "Do not force generated data into an undocumented host editor path.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "tracking the UV Editor internal canvas widget",
+      "what_was_tried": "Locating the UV Editor's internal drawing widget through the Qt widget tree in order to follow its pan and zoom.",
+      "why_it_failed": "The Maya 2026 UV Editor panel contains no QGraphicsView and no QOpenGLWidget. The widget the heuristic did find was transient and was destroyed and recreated roughly once a second, producing an endless find, attach, die and re-find cycle.",
+      "final_decision": "Abandoned; no reference to any internal canvas widget is kept.",
+      "lesson": "Never cache a reference to a host application's internal widget; only top level windows are stable.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "always on top translucent overlay window",
+      "what_was_tried": "A frameless click through window positioned over the UV Editor, reading navigation through an application level event filter.",
+      "why_it_failed": "On Windows, mouse button messages are hit tested so clicks did fall through, but WM_MOUSEWHEEL is routed by window and focus, so the overlay swallowed the wheel and Maya never zoomed. Re-posting the wheel with PostMessage and WindowFromPoint did not restore Maya's zoom.",
+      "final_decision": "The overlay direction was abandoned in favour of the baked texture approach.",
+      "lesson": "An always on top window over a host editor will interfere with input routing in ways that cannot be fully worked around.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "overlay as a child widget of the host window",
+      "what_was_tried": "Reparenting the overlay into the UV Editor top level window so it would not own a separate native window.",
+      "why_it_failed": "A Qt child widget shares one surface with its parent, so it cannot be see through over a native viewport. Clearing it to transparent painted black over the whole editor, and not clearing it left every previous frame ghosting on top of the next.",
+      "final_decision": "Abandoned along with the whole overlay direction.",
+      "lesson": "Child widgets cannot be translucent over a host's native rendering surface.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "reproducing the host editor's navigation",
+      "what_was_tried": "Approximating the UV Editor pan and zoom from observed wheel and drag events with tunable sensitivity constants.",
+      "why_it_failed": "The mapping drifted silently, which is worse than showing nothing, and the constants could not be calibrated reliably.",
+      "final_decision": "Navigation tracking was removed entirely.",
+      "lesson": "A mapping that drifts silently is worse than one that admits it is stale.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "purging stale objects by scanning top level widgets only",
+      "what_was_tried": "Cleaning up leftovers from a previous module reload by iterating top level widgets.",
+      "why_it_failed": "Once the widget became a child of another window it was no longer top level, so every previous instance survived and they stacked on top of one another.",
+      "final_decision": "Scan all widgets by object name instead.",
+      "lesson": "Reload cleanup must search by identity across all widgets, not only top level ones.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "copying an upload over a working file without inspecting it",
+      "what_was_tried": "Copying an uploaded source file straight into the working scripts folder.",
+      "why_it_failed": "The upload had arrived as thirty two thousand null bytes, and the copy destroyed the artist's working file.",
+      "final_decision": "The file was recovered from a separately uploaded archive; a recovered backup copy was left beside it.",
+      "lesson": "Always read and validate a file before overwriting anything with it, and keep a backup before any destructive file operation.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "borrowing logic from an external UV packer",
+      "what_was_tried": "Examining a third party UV packing script for reusable pieces.",
+      "why_it_failed": "It contained the same primitives already in use, namely getUvShellsIds, getUVs and padding_uv equal to padding pixels divided by texture size, and had no overlay or editor synchronisation at all.",
+      "final_decision": "Treated as validation of the existing maths rather than as a source of new code.",
+      "lesson": "A packing tool solves layout, not auditing; confirm the problem domain matches before mining a reference.",
+      "status": "rejected",
+      "do_not_repeat": false
+    }
+  ],
+  "red_points": [
+    {
+      "point": "an uploaded file arrived entirely as null bytes and was copied over the artist's working script, destroying it",
+      "impact": "loss of the working source until it was recovered from a separately uploaded archive",
+      "mitigation": "validate any file's content before copying it anywhere, and back up the destination first",
+      "status": "restored"
+    },
+    {
+      "point": "stray automation clicks in the live Maya session triggered unfold operations on the test cylinder and on a temporary helper object",
+      "impact": "the test mesh UVs were altered during verification",
+      "mitigation": "avoid clicking inside host application toolbars while driving a live session",
+      "status": "confirmed_by_user_live_run"
+    },
+    {
+      "point": "the stacked shell fix that resolved a live reported bug was never itself exercised in live Maya",
+      "impact": "the correction is only as good as its offline tests",
+      "mitigation": "run the tool once on the same production layout that produced the bug report",
+      "status": "not_confirmed_in_maya_live_run"
+    },
+    {
+      "point": "the internal keyword argument is still named ignore_exact_stacks while the behaviour and label are no longer exact",
+      "impact": "misleading for future maintenance",
+      "mitigation": "rename the parameter to match the behaviour",
+      "status": "confirmed_by_code"
+    },
+    {
+      "point": "selected UV components are resolved to their owning mesh and do not restrict the analysis",
+      "impact": "the original requirement to work with selected UV components is only partially met",
+      "mitigation": "either implement component filtering or state the limitation in the UI",
+      "status": "confirmed_by_code"
+    }
+  ],
+  "automation_candidates": [
+    {
+      "name": "batch audit across resolutions",
+      "description": "run the same layout against several target resolutions and report the lowest resolution at which it still passes",
+      "status": "future_block"
+    },
+    {
+      "name": "batch audit across UDIM tiles",
+      "description": "iterate every occupied tile instead of validating one tile per run",
+      "status": "future_block"
+    },
+    {
+      "name": "numeric violation report with UV coordinates",
+      "description": "list each failure with its clearance in pixels and its u and v location, sorted worst first, so the artist can jump straight to it",
+      "status": "future_block"
+    },
+    {
+      "name": "select offending UVs in Maya from the report",
+      "description": "turn a reported violation into a component selection in the scene",
+      "status": "future_block"
+    },
+    {
+      "name": "regression comparison between layout versions",
+      "description": "store the counters per version and flag a layout that got worse",
+      "status": "future_block"
+    }
+  ],
+  "reusable_maya_tool_blocks": [
+    {
+      "name": "read only UV shell extraction",
+      "description": "MFnMesh based reader using currentUVSetName, getUVs, getAssignedUVs and getUvShellsIds, grouping faces per shell with a bounding box and never writing to the scene",
+      "reuse_notes": "the foundation for any UV auditing or visualisation tool",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "boundary edge extraction",
+      "description": "edges appearing exactly once across a shell's faces form its outline",
+      "reuse_notes": "useful for outlines, distance measurement and contour markers",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "UV to tile pixel mapping",
+      "description": "x = (u - tile_u) * resolution and y = (tile_v + 1.0 - v) * resolution, with the V flip",
+      "reuse_notes": "the single conversion any UDIM aware raster tool needs",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "bounded numpy binary dilation",
+      "description": "Euclidean disc dilation built from bounded array shifts, without external dependencies",
+      "reuse_notes": "cost grows with the square of the radius, so keep radii small or work at the analysis resolution",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "bit packed mask comparison",
+      "description": "packbits storage with a 256 entry popcount table for area and intersection, plus an area based cheap reject",
+      "reuse_notes": "makes many to many mask comparison affordable at texture resolutions",
+      "status": "confirmed_by_offline_tests"
+    },
+    {
+      "name": "IoU shape matching",
+      "description": "intersection over union with a tunable threshold to decide whether two rasterised shapes are the same thing",
+      "reuse_notes": "the general replacement for exact hashing anywhere shapes must be compared tolerantly",
+      "status": "confirmed_by_offline_tests"
+    },
+    {
+      "name": "analysis resolution separated from display resolution",
+      "description": "compute verdicts at the semantic resolution and render the picture at an independent size",
+      "reuse_notes": "keeps sharpness a display choice that cannot alter results",
+      "status": "confirmed_by_offline_tests"
+    },
+    {
+      "name": "display only marker widening",
+      "description": "dilate diagnostic markers so small but real defects stay visible, while verdicts use the undilated data",
+      "reuse_notes": "applies to any visual checker where a one texel defect matters",
+      "status": "confirmed_by_offline_tests"
+    },
+    {
+      "name": "temporary preview material with backup and restore",
+      "description": "an idempotent surfaceShader, shading engine, file and place2dTexture network, with original assignments recorded in a string attribute and restorable on demand",
+      "reuse_notes": "the safe pattern for any tool that must show something on a mesh temporarily",
+      "status": "confirmed_by_code"
+    },
+    {
+      "name": "showing a texture in the UV Editor safely",
+      "description": "assign the texture through a material and enable display from the ordinary material image list rather than loading an arbitrary editor image",
+      "reuse_notes": "avoids the documented crash path in Maya 2026",
+      "status": "confirmed_by_user_live_run"
+    },
+    {
+      "name": "ast based extraction of shipped functions for offline testing",
+      "description": "parse the tool source, pull the functions under test and execute them in isolation so tests always exercise shipped code",
+      "reuse_notes": "the practical way to test host application tools without the host",
+      "status": "confirmed_by_stub_tests"
+    },
+    {
+      "name": "stub shared library for headless Qt raster work",
+      "description": "compile a stub exporting the missing symbols so Qt image classes can be imported without a display stack",
+      "reuse_notes": "enables real rendering tests in a headless environment",
+      "status": "confirmed_by_stub_tests"
+    }
+  ],
+  "known_limitations": [
+    "the IoU stacked shell fix has not been run in live Maya and is confirmed only by offline tests",
+    "the IoU threshold is a module constant and may need per project tuning; lower toward 0.75 if real stacks are still missed, raise toward 0.92 if genuine overlaps are being swallowed",
+    "an asymmetric island mirrored in place remains a violation by design",
+    "two genuinely different overlapping islands remain a violation by design",
+    "a small island sitting inside a bigger one remains a violation by design",
+    "precision is bounded by the target resolution; a violation thinner than one texel cannot be represented",
+    "dilation cost grows with the square of the radius, so large gap values at high resolutions are slow",
+    "MAX_FACES is 500000 and MAX_SHELLS is 10000; larger selections raise an explicit error",
+    "only one UDIM tile is validated per run",
+    "selected UV components resolve to the owning mesh and do not restrict the analysis to the selected subset",
+    "the diagnostic is a static snapshot and must be regenerated after any UV edit",
+    "the preview material network is a shared singleton, so concurrent checks would conflict",
+    "the analysis assumes square textures",
+    "display markers are upscaled from the analysis resolution and therefore have a soft edge",
+    "numpy is required and the tool raises an explicit error if it is missing",
+    "no supported way exists to draw over the Maya 2026 UV Editor, so no live overlay variant is viable"
+  ],
+  "future_blocks": [
+    {
+      "name": "component level filtering",
+      "description": "restrict the analysis to the selected UV components instead of the whole owning mesh",
+      "status": "future_block"
+    },
+    {
+      "name": "numeric violation list",
+      "description": "a sortable report of clearances in pixels with u and v locations",
+      "status": "future_block"
+    },
+    {
+      "name": "multi tile audit",
+      "description": "validate every occupied UDIM tile in one run",
+      "status": "future_block"
+    },
+    {
+      "name": "threshold exposed in the UI",
+      "description": "surface STACK_MATCH_THRESHOLD so the artist can tune stack tolerance without editing the module",
+      "status": "future_block"
+    },
+    {
+      "name": "hard edged marker option",
+      "description": "a switch between smooth and nearest upscaling of the violation masks",
+      "status": "future_block"
+    },
+    {
+      "name": "distinguish gap failures from margin failures in the status wording",
+      "description": "update the status text now that whole shells are no longer filled for gap failures",
+      "status": "future_block"
+    },
+    {
+      "name": "rename the internal ignore_exact_stacks parameter",
+      "description": "align the internal keyword with the tolerant behaviour and the new label",
+      "status": "future_block"
+    }
+  ],
+  "naming_rules": {
+    "author": "vlad_chok",
+    "prefix": "by_vlad_chok",
+    "forbidden_terms": [
+      "any personal name other than vlad_chok",
+      "company names",
+      "internal project names",
+      "local user profile paths",
+      "third party author or repository credits"
+    ],
+    "replacement_rules": [
+      {
+        "from": "UVPaddingCheck_MAT",
+        "to": "by_vlad_chok_padding_material"
+      },
+      {
+        "from": "UVPaddingCheck_SG",
+        "to": "by_vlad_chok_padding_shading_group"
+      },
+      {
+        "from": "UVPaddingCheck_FILE",
+        "to": "by_vlad_chok_padding_file"
+      },
+      {
+        "from": "UVPaddingCheck_PLACE2D",
+        "to": "by_vlad_chok_padding_place2d"
+      },
+      {
+        "from": "uvPaddingTextureCheckerWindow",
+        "to": "by_vlad_chok_uv_padding_visualizer_window"
+      },
+      {
+        "from": "uvPaddingOriginalAssignments",
+        "to": "by_vlad_chok_original_assignments"
+      },
+      {
+        "from": "debug_padding_texture",
+        "to": "by_vlad_chok_debug_padding_texture"
+      },
+      {
+        "from": "temp_padding_material",
+        "to": "by_vlad_chok_temp_padding_material"
+      },
+      {
+        "from": "padding_test_scene",
+        "to": "by_vlad_chok_padding_test_scene"
+      },
+      {
+        "from": "uv_padding_visualizer",
+        "to": "vlad_chok_uv_padding_visualizer"
+      }
+    ],
+    "neutral_placeholders": [
+      "production_project",
+      "source_project",
+      "uv_padding_project",
+      "internal_asset",
+      "test_scene",
+      "source_script",
+      "legacy_script",
+      "generated_preview_texture"
+    ]
+  },
+  "validation_rules": {
+    "json_validity": true,
+    "evidence_priority": [
+      "final code",
+      "real live run results in Maya 2026",
+      "working code confirmed by the user",
+      "passing tests and offline tests",
+      "final summary",
+      "readme",
+      "code comments",
+      "bug reports",
+      "markdown notes",
+      "older chats",
+      "hypotheses and ideas"
+    ],
+    "status_labels": [
+      "confirmed_by_user_live_run",
+      "confirmed_by_code",
+      "confirmed_by_tests",
+      "confirmed_by_offline_tests",
+      "confirmed_by_stub_tests",
+      "confirmed_by_maya_live_test",
+      "confirmed_by_readme",
+      "offline_tested_only",
+      "research_only",
+      "diagnostic_only",
+      "rejected",
+      "restored",
+      "archived",
+      "future_block",
+      "unknown",
+      "not_confirmed",
+      "not_confirmed_in_maya_live_run"
+    ],
+    "rules": [
+      "offline and stub tests must never be presented as a Maya live run",
+      "exact raster hashing must never be described as the current stacked shell solution",
+      "Ignore exact stacked shells must never be given as the current checkbox label",
+      "the tool must never be described as modifying, packing or moving UVs"
+    ]
+  },
+  "excluded_materials_summary": [
+    {
+      "topic": "third party UV packing script with a native bitmap packer and an AABB packer",
+      "reason": "it solves UV layout, not padding auditing; it was reviewed only to confirm that the pixel to UV formula and the shell reading calls matched, and contained no overlay or editor synchronisation",
+      "action": "excluded from the tool description, retained as a rejected exploration"
+    },
+    {
+      "topic": "the earlier dockable UV padding viewer and the fullscreen overlay prototypes",
+      "reason": "separate rejected architectures that predate the texture based tool; they are recorded only as failed approaches and lessons",
+      "action": "excluded from the current tool behaviour"
+    },
+    {
+      "topic": "unrelated applications and scripts visible in screenshots of the workstation",
+      "reason": "not part of this tool",
+      "action": "removed"
+    }
+  ],
+  "open_questions": [
+    "does the IoU threshold of 0.85 hold on the production layout that originally produced the inconsistent stack colouring",
+    "is the widened violation marker still readable on a dense layout with many thin diagonal contacts",
+    "does the brick and bright red border marker stay visible against the light blue band for a very thin intrusion",
+    "should selected UV components restrict the analysis, and if so how should partially selected shells be treated",
+    "should the shell gap and tile margin defaults follow the original 16 and 8 specification or the delivered 4 and 2 for a 512 target"
+  ],
+  "do_not_assume": [
+    "do not assume the IoU stacked shell fix works in live Maya; it has only been tested offline",
+    "do not assume selected UV components limit the analysis; they only identify the mesh",
+    "do not assume the tool validates more than one UDIM tile per run",
+    "do not assume any overlay or live UV Editor synchronisation exists in the final tool",
+    "do not assume the tool edits, packs or relayouts UVs",
+    "do not assume non square texture resolutions are supported",
+    "do not assume the generated PNG is deleted automatically; only material assignments are restored",
+    "do not assume the exact hash stack detection is still present",
+    "do not assume the orange whole shell fill is still used for gap failures"
+  ]
+}
