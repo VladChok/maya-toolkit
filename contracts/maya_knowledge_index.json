@@ -102,12 +102,12 @@
     {
       "id": "MAYA-010",
       "name": "Project Checklist",
-      "status": "LEAD",
-      "source_recovered": false,
+      "status": "SOURCE_RECOVERED",
+      "source_recovered": true,
       "maya_verified": false,
       "provenance": "project conversation context",
-      "source_path": null,
-      "notes": null
+      "source_path": "recovery/originals/vlad_project_checklist.py",
+      "notes": "Scene-persistent network-node JSON checklist; Maya 2026 PySide6 with PySide2 fallback. Original code recovered as extracted text. Runtime and byte identity unverified."
     },
     {
       "id": "MAYA-011",
