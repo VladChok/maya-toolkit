@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "RECOVERY_B_SOURCE_IMPORT",
+  "phase": "RECOVERY_C_KNOWLEDGE_IMPORT",
   "evidence_note": "Two source-text reconstructions uploaded from recoverable historical Python file attachments. Text extraction preserved source-level content but original byte hashes are not yet matched. No Maya runtime verification.",
   "entries": [
     {
@@ -21,7 +21,8 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": null
+      "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
+      "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_padding_visualizer_knowledge.json"
     },
     {
       "id": "MAYA-003",
@@ -31,7 +32,8 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": null
+      "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
+      "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_quick_tools_knowledge.json"
     },
     {
       "id": "MAYA-004",
@@ -41,7 +43,8 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": null
+      "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
+      "knowledge_path": "recovery/knowledge/vlad_chok_smart_hard_edge_tool_knowledge.json"
     },
     {
       "id": "MAYA-005",
