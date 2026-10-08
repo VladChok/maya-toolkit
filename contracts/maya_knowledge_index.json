@@ -1,0 +1,137 @@
+{
+  "schema_version": "0.1.0",
+  "phase": "RECOVERY_A",
+  "evidence_note": "Conversation-derived candidate leads only; no source or runtime proof recovered yet.",
+  "entries": [
+    {
+      "id": "MAYA-001",
+      "name": "UV Shell Picker",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-002",
+      "name": "UV Padding Visualizer",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-003",
+      "name": "UV Quick Tools",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-004",
+      "name": "Smart Hard Edge",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-005",
+      "name": "GN Import/Export",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-006",
+      "name": "Viewport Gradient Preview",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-007",
+      "name": "V-Ray HDRI Tools",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-008",
+      "name": "Maya AI Bridge",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-009",
+      "name": "Modeling Pie Menu",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-010",
+      "name": "Project Checklist",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-011",
+      "name": "Substance Shader Generator",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-012",
+      "name": "V-Ray Hair Cards",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    },
+    {
+      "id": "MAYA-013",
+      "name": "Maya Configuration",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "project conversation context",
+      "source_path": null,
+      "notes": null
+    }
+  ]
+}
