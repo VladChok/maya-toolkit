@@ -1,0 +1,692 @@
+{
+  "schema": "vlad_chok_maya_uv_quick_tools_knowledge_v1",
+  "author": "vlad_chok",
+  "created_from": {
+    "source_type": "claude_chat_exports_notes_scripts_and_bug_reports",
+    "privacy_cleanup": true,
+    "removed_terms": [
+      "limbnheim",
+      "Limbnheim",
+      "install-path folder names referencing a private/company project"
+    ],
+    "renamed_terms": {
+      "limbnheim (install path folder segment, e.g. E:\\Opens\\limbnheim\\Scripts\\UV_Quick_Tools)": "source_project"
+    }
+  },
+  "environment": {
+    "maya_version": "Autodesk Maya 2026.3",
+    "python_version": "Python 3",
+    "ui_framework": "PySide6",
+    "platform": "Windows",
+    "maya_modules": [
+      "maya.cmds",
+      "maya.mel",
+      "maya.OpenMayaUI (MQtUtil.mainWindow only, for Qt parenting)",
+      "maya.api.OpenMaya (API 2.0 only - MSelectionList, MDagPath, MFnMesh, MItMeshEdge)",
+      "shiboken6",
+      "PySide6.QtCore",
+      "PySide6.QtGui",
+      "PySide6.QtWidgets"
+    ],
+    "confirmed_limitations": [
+      "legacy maya.OpenMaya (API 1.0) was never used in this tool - only maya.api.OpenMaya (API 2.0) was used, and only for the Shell Border Width feature",
+      "PySide2 is explicitly not used; PySide6/shiboken6 only",
+      "development/testing environment has no live Maya 2026.3 instance; Maya-side behavior could only be validated by the user running it in their own real Maya 2026.3 session",
+      "offline testing of the pure-PySide6 image logic was done in a headless sandbox (QT_QPA_PLATFORM=offscreen, stubbed maya/maya.cmds/maya.mel/maya.api.OpenMaya modules) importing the real shipped module, not a live Maya process"
+    ]
+  },
+  "purpose": "Provide a compact, floating PySide6 utility window in Autodesk Maya 2026.3 that exposes only the small set of UV Editor / UV Toolkit operations the artist uses constantly, because the standard Maya UV Toolkit panel is too long and requires scrolling to reach frequently-used commands; most other UV commands the artist needs are already bound to hotkeys, so this tool intentionally covers only the remaining frequently-used, not-yet-hotkeyed operations.",
+  "core_principles": [
+    "Never reimplement a Maya UV algorithm; every action is a thin wrapper that calls Maya's own public cmds functions, runTimeCommand entries, or shipped MEL global procedures.",
+    "Separate concerns into distinct classes: a command layer (MayaUVCommands, static methods only, no UI) and a UI layer (UVQuickToolsWindow, calls exactly one MayaUVCommands method per button and never calls cmds/mel directly).",
+    "For the custom Snapshot export, keep a third, Maya-independent layer (UVSnapshotProcessor) that does pure PySide6 QImage/QPainter image processing with no maya.cmds/mel calls at all.",
+    "Treat any internal/undocumented MEL or runTimeCommand name as unconfirmed until verified live against the user's real Maya 2026.3 session via Echo All Commands; do not report a guessed command as working.",
+    "When a Maya UI action's real behavior is unclear, capture its actual Echoed command with cmds.commandEcho / Script Editor > Echo All Commands rather than guessing from naming conventions alone.",
+    "Never assume a native whole-object command (e.g. cmds.uvSnapshot) respects a component sub-selection; verify empirically before relying on that behavior for a two-pass design.",
+    "When cross-referencing mesh/UV topology via the OpenMaya API, use only integer edge/face/vertex/UV ids (MDagPath, MFnMesh, MItMeshEdge); avoid building or comparing component-name strings (e.g. \"shape.f[10]\"), since that pattern was a direct cause of prior detection bugs.",
+    "Wrap every UV-editing native call in an undo chunk (cmds.undoInfo openChunk/closeChunk inside try/finally) so a single Ctrl+Z reverts the whole operation and the chunk is never left open on error.",
+    "Raise a single custom exception type (UVToolError) from the command layer for all user-facing failures; catch it at the UI boundary and report via a status line/message box, never let any exception raise into Qt's event loop.",
+    "Any diagnostic/debug-only side effect (e.g. writing an extra file) must be gated behind an explicit flag that defaults to off once the feature it supports is confirmed stable, so a debugging aid does not silently become permanent unwanted output.",
+    "The tool must be duplicate-safe and importlib.reload()-safe: a single show() entry point closes any prior instance before creating a new one."
+  ],
+  "tool_overview": {
+    "file_name": "uv_quick_tools.py",
+    "tool_name": "UV Quick Tools",
+    "main_goal": "Give a 3D character/prop artist one-click access, from a small floating window, to the handful of UV Editor/UV Toolkit operations used constantly, without reimplementing any UV math and without requiring the full UV Toolkit panel to be scrolled.",
+    "target_user": "3d_character_artist",
+    "main_workflow": "compact_access_to_native_maya_uv_commands",
+    "main_sections": [
+      "Selection (Back-Facing constraint toggle)",
+      "Texel Density (Map Size / Density / Get / Set)",
+      "Align (Left / H-Center / Right / Top / V-Center / Bottom / Linear Align)",
+      "Shells (Orient Shells / Orient to Edges / Stack and Orient)",
+      "Snapshot (Native UV Snapshot Options... / Export UV Snapshot with Resolution, Line Width, Shell Border Width, Tile Frame Width, Background, Line Color)",
+      "Diagnostics (gear menu: Enable/Disable Command Echo, help text for command discovery)"
+    ]
+  },
+  "architecture": {
+    "classes": [
+      "UVToolError(Exception) - user-facing error type raised by the command layer, caught by the UI layer",
+      "MayaUVCommands(object) - static methods only, one per action, wrapping native cmds/mel/runTimeCommand calls",
+      "UVSnapshotProcessor(object) - static methods only, pure PySide6 QImage/QPainter image post-processing for the custom Snapshot export; no maya.cmds/mel calls",
+      "_Section(QtWidgets.QWidget) - small titled, compact group-container widget used to lay out each UI block",
+      "UVQuickToolsWindow(QtWidgets.QDialog) - the window itself; UI only, every button handler calls exactly one MayaUVCommands method"
+    ],
+    "entry_points": [
+      "show() - module-level singleton entry point; closes/replaces any prior window instance, importlib.reload-safe"
+    ],
+    "command_layer": {
+      "class": "MayaUVCommands",
+      "pattern": "static methods only, one per artist-facing action, each wrapping native maya.cmds / maya.mel / runTimeCommand calls",
+      "contains_no_ui_code": true
+    },
+    "ui_layer": {
+      "class": "UVQuickToolsWindow(QtWidgets.QDialog)",
+      "pattern": "every button handler calls exactly one MayaUVCommands method and reports errors/success in a status line at the bottom of the window; never raises into Qt's event loop",
+      "parent": "Maya's main window, resolved via maya.OpenMayaUI.MQtUtil.mainWindow() + shiboken6.wrapInstance"
+    },
+    "settings_persistence": {
+      "mechanism": "QSettings(SETTINGS_ORG, SETTINGS_APP)",
+      "confirmed_keys": [
+        "snapshot/resolution",
+        "snapshot/line_width",
+        "snapshot/shell_border_width",
+        "snapshot/frame_width",
+        "snapshot/background",
+        "snapshot/line_color",
+        "snapshot/last_folder"
+      ],
+      "also_persists": [
+        "window geometry/position across sessions"
+      ],
+      "confirmed_status": "confirmed_by_code"
+    },
+    "reload_support": {
+      "mechanism": "show() closes any previous singleton window instance before constructing a new one",
+      "importlib_reload_safe": true,
+      "confirmed_status": "confirmed_by_code"
+    },
+    "undo_strategy": {
+      "operations_wrapped_in_undo_chunks": [
+        "set_texel_density",
+        "the six Align operations (Left/Right/H-Center/Top/Bottom/V-Center)",
+        "linear_align",
+        "orient_to_edges"
+      ],
+      "pattern": "cmds.undoInfo(openChunk=True, ...) / cmds.undoInfo(closeChunk=True) inside try/finally so a single Ctrl+Z reverts the whole operation and the chunk is always closed even on error",
+      "operations_not_chunked": [
+        "Back-Facing toggle (does not edit UVs)",
+        "Native UV Snapshot Options (opens a Maya dialog only)",
+        "Export UV Snapshot (cmds.uvSnapshot is documented as not undoable and is read-only/image-only; no scene-side state to undo)"
+      ]
+    },
+    "error_handling": {
+      "custom_exception": "UVToolError",
+      "pattern": "raised inside MayaUVCommands for user-facing failures, caught in the UI layer, reported via the status line and/or a QMessageBox; never allowed to raise into Qt's event loop",
+      "generic_exception_fallback": "unexpected exceptions are caught separately, reported as 'Unexpected error...' in the status line, and only print a full Python traceback to the Script Editor when the module-level DEBUG flag is True"
+    }
+  },
+  "ui_architecture": {
+    "window_type": "QtWidgets.QDialog",
+    "dockable": false,
+    "floating": true,
+    "layout_principles": [
+      "compact, single-screen footprint, no scrolling required",
+      "grouped into titled sections via a small reusable _Section helper widget",
+      "singleton: reopening never creates a duplicate window",
+      "closes on the window's native close button and on Esc (keyPressEvent override)",
+      "closing the window never changes Maya's selection or the selection constraint on its own"
+    ],
+    "sections": [
+      "Selection (Back-Facing)",
+      "Texel Density",
+      "Align",
+      "Shells",
+      "Snapshot"
+    ],
+    "controls": [
+      "Back-Facing toggle button (OFF/ON label)",
+      "Map Size field (editable, supports presets 256/512/1024/2048/4096/8192, default 1024)",
+      "Density field (default 44.7626)",
+      "Get button (Texel Density)",
+      "Set button (Texel Density)",
+      "Align Left / Align Horizontal Center / Align Right buttons",
+      "Align Top / Align Vertical Center / Align Bottom buttons",
+      "Linear Align button",
+      "Orient Shells button",
+      "Orient to Edges button",
+      "Stack and Orient button",
+      "Native UV Snapshot Options... button",
+      "Export UV Snapshot: Resolution combo (editable, 1024/2048/4096/8192 presets, default 4096)",
+      "Export UV Snapshot: Line Width spin box (1-10 px, default 2)",
+      "Export UV Snapshot: Shell Border Width spin box (0-20 px, default 4, 0 = off)",
+      "Export UV Snapshot: Tile Frame Width spin box (0-10 px, default 1, 0 = off)",
+      "Export UV Snapshot: Background combo (Dark Gray / Transparent / Black, default Dark Gray)",
+      "Export UV Snapshot: Line Color swatch button opening a QColorDialog (default 235,235,235; also reused for the Tile Frame)",
+      "Export UV Snapshot: Export button",
+      "Diagnostics gear-icon menu: Enable/Disable Command Echo toggle, help text describing the command-discovery workflow"
+    ],
+    "tooltips": [],
+    "controls_removed_or_rejected": [],
+    "open_questions": [
+      "The exact final pixel layout/spacing of controls within each _Section is not captured in the available materials beyond the grouping into the listed sections.",
+      "No tooltip text content was captured in the available materials."
+    ]
+  },
+  "features": {
+    "back_facing_constraint": {
+      "purpose": "Toggle Maya's UV-shell-winding-based Back-Facing selection constraint (the same one exposed by the UV Toolkit's Selection Constraint dropdown), so the artist can quickly select UV shells with flipped/mirrored winding.",
+      "ui": {
+        "control": "single toggle button labelled Back-Facing: OFF/ON"
+      },
+      "maya_commands": [
+        {
+          "command": "mel.eval('texSelConstSet \"backFacing\";')",
+          "purpose": "turn the Back-Facing selection constraint on",
+          "status": "confirmed_by_user_live_run",
+          "evidence": "user captured the real MEL transcript for this via Echo All Commands and confirmed the toggle works live in Maya 2026.3"
+        },
+        {
+          "command": "mel.eval('texSelConstSet \"off\";')",
+          "purpose": "turn the selection constraint off",
+          "status": "confirmed_by_user_live_run",
+          "evidence": "same captured transcript / live confirmation"
+        }
+      ],
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "Maya exposes no public getter for the current selection-constraint value, so the button always starts at OFF when the window opens, even if the constraint was already on from a previous session or another UI; this is a documented, accepted limitation, not a bug.",
+        "This is UV-shell winding flip (the shells shown red in the UV Editor), not camera-relative 3D face-normal facing; an earlier implementation guessed the wrong underlying mechanism (see failed_or_rejected_solutions)."
+      ]
+    },
+    "texel_density": {
+      "purpose": "Read and write UV texel density for the current selection, matching the standard UV Toolkit > Transform > Texel Density (px/unit) block.",
+      "ui": {
+        "controls": [
+          "Map Size field",
+          "Density field",
+          "Get button",
+          "Set button"
+        ]
+      },
+      "get_logic": {
+        "command": "mel.eval(\"texGetTexelDensity(<mapSize>)\")",
+        "description": "MEL global procedure used internally by the UV Toolkit's own Get button"
+      },
+      "set_logic": {
+        "command": "mel.eval(\"texSetTexelDensity <density> <mapSize>\")",
+        "description": "MEL global procedure used internally by the UV Toolkit's own Set button; wrapped in an undo chunk"
+      },
+      "maya_commands": [
+        "texGetTexelDensity(mapSize)",
+        "texSetTexelDensity density mapSize"
+      ],
+      "confirmed_status": "confirmed_by_maya_script_source",
+      "known_limits": [
+        "These calls were implemented against the documented/known MEL global-procedure names used by the stock UV Toolkit, but no explicit live-run confirmation by the user in Maya 2026.3 was recorded in the available materials (unlike Back-Facing, UV Snapshot, and Shell Border Width, which were explicitly live-tested and screenshotted)."
+      ]
+    },
+    "align": {
+      "purpose": "Align selected UV points to the min/max/average of the selection along one axis, matching UV Toolkit > Align and Snap > Align.",
+      "commands": [
+        "Align Left",
+        "Align Horizontal Center",
+        "Align Right",
+        "Align Top",
+        "Align Vertical Center",
+        "Align Bottom",
+        "Linear Align"
+      ],
+      "maya_commands": [
+        {
+          "command": "alignUV(...) (native, tried first)",
+          "status": "unknown",
+          "note": "candidate native command; confidence label CANDIDATE - existence/exact signature on the user's Maya 2026.3 build was never explicitly confirmed live"
+        },
+        {
+          "command": "cmds.polyEditUV(u=<delta>) / cmds.polyEditUV(v=<delta>) (public fallback)",
+          "status": "confirmed_by_code",
+          "note": "fully public, documented cmds call; used automatically if the native attempt is unavailable; matches Maya's own documented description of the Align feature"
+        },
+        {
+          "command": "Linear Align: candidate runTimeCommand names (e.g. LinearAlignUV) tried first, else a least-squares line fit + projection via cmds.polyEditUV",
+          "status": "unknown",
+          "note": "fallback is an approximation, explicitly surfaced to the user as such in the UI; not guaranteed pixel-identical to Maya's own Linear Align in edge cases"
+        }
+      ],
+      "confirmed_status": "not_confirmed",
+      "known_limits": [
+        "The 6 Align buttons operate per selected UV point (matching Maya's own documented description of the feature), not per-shell; for a multi-shell selection all selected UV points collapse onto one shared line/point, which is documented Maya behavior but can look different from shell-by-shell alignment tools in other DCCs.",
+        "No explicit live-run confirmation by the user in Maya 2026.3 was recorded in the available materials for the Align buttons.",
+        "Linear Align's fallback is a least-squares approximation, not a native call, when no native runTimeCommand is found."
+      ]
+    },
+    "shell_operations": {
+      "purpose": "Expose the UV Toolkit > Arrange and Layout shell-level operations: Orient Shells, Orient to Edges, Stack and Orient.",
+      "commands": [
+        {
+          "name": "Orient Shells",
+          "maya_commands": [
+            "candidate runTimeCommand names, e.g. OrientUVShells / texOrientShells"
+          ],
+          "status": "unknown",
+          "note": "CANDIDATE only, no custom fallback implemented, specifically to avoid accidentally repacking shells if the wrong command were guessed; reports a clear 'not found' warning if none of the candidates exist on the user's build"
+        },
+        {
+          "name": "Orient to Edges",
+          "maya_commands": [
+            "mel.eval(\"texOrientEdge;\")"
+          ],
+          "status": "confirmed_by_maya_script_source",
+          "note": "requires an existing UV edge selection; the command is blocked with a clear warning before calling Maya if no edge is selected"
+        },
+        {
+          "name": "Stack and Orient",
+          "maya_commands": [
+            "candidate runTimeCommand names, e.g. StackAndOrientUVShells / texStackAndOrient"
+          ],
+          "status": "unknown",
+          "note": "CANDIDATE only, no custom fallback (shell-similarity stacking logic must come from Maya itself, not be reimplemented)"
+        }
+      ],
+      "maya_commands": [
+        "texOrientEdge",
+        "candidate runTimeCommands for Orient Shells / Stack and Orient (unconfirmed on this Maya 2026.3 build)"
+      ],
+      "confirmed_status": "not_confirmed",
+      "known_limits": [
+        "Orient Shells and Stack and Orient only try CANDIDATE runTimeCommand names; if the user's Maya 2026.3 build uses a different internal name, the button shows a clear 'not found' warning rather than silently failing or guessing.",
+        "Orient to Edges requires the artist to have a UV edge selection first; this is enforced before calling Maya."
+      ]
+    },
+    "native_uv_snapshot_options": {
+      "purpose": "Open Maya's own native UV Snapshot Options dialog (UV Editor > Image > UV Snapshot...) without creating any custom dialog or writing a file itself.",
+      "ui": {
+        "control": "single button labelled Native UV Snapshot Options..."
+      },
+      "maya_commands": [
+        {
+          "command": "performUVSnapshot 1; (first guessed signature)",
+          "status": "rejected",
+          "note": "failed live with 'Wrong number of arguments on call to performUVSnapshot' - see failed_or_rejected_solutions"
+        },
+        {
+          "command": "multi-candidate performUVSnapshot call signatures, then a fallback that searches cmds.lsUI(type='menuItem') for the real 'UV Snapshot...' option-box menu item in the running session and invokes its actually-wired command",
+          "status": "confirmed_by_user_live_run",
+          "note": "user explicitly confirmed this works live in Maya 2026.3 ('снапшот работает')"
+        }
+      ],
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "Does not create a file itself and does not change selection or UVs; only opens Maya's native dialog.",
+        "Relies on locating a live menu item in the running Maya session as its fallback path, rather than a single guaranteed direct command."
+      ]
+    },
+    "custom_uv_snapshot_export": {
+      "purpose": "A separate, one-click export distinct from Native UV Snapshot Options, added because cmds.uvSnapshot itself has no line-width flag; produces a finished PNG with adjustable Resolution, Line Width, Background, and Line Color.",
+      "parameters": [
+        "output_path (chosen via QFileDialog.getSaveFileName, pre-filled with last-used folder or scene/workspace-images/home folder)",
+        "resolution (square output, editable combo with 1024/2048/4096/8192 presets, default 4096)",
+        "line_width (1-10 px, default 2)",
+        "line_color (QColorDialog, default 235,235,235)",
+        "background_mode (Dark Gray / Transparent / Black, default Dark Gray)",
+        "shell_border_width (0-20 px, default 4, 0 = off)",
+        "frame_width (0-10 px, default 1, 0 = off)"
+      ],
+      "export_logic": {
+        "step_1": "exactly ONE cmds.uvSnapshot(name=..., fileFormat='png', xResolution=..., yResolution=..., antiAliased=True, overwrite=True, redColor=1.0, greenColor=1.0, blueColor=1.0) call renders the base UV lines (white on whatever background this Maya build produces) into a temp PNG inside a tempfile.TemporaryDirectory()",
+        "step_2": "UVSnapshotProcessor reads that PNG as a QImage and derives a single-channel coverage mask: uses the PNG's own alpha channel if a 64x64 probe shows it varies enough (alpha spread threshold 40), otherwise derives the mask from pixel luminance",
+        "step_3": "the mask is recolored to the requested Line Color via QPainter.CompositionMode_DestinationIn",
+        "step_4": "for Line Width > 1 the colored mask is dilated by stamping it at every integer (dx, dy) offset inside a circle of radius (line_width - 1), then once more at (0,0) for a crisp core",
+        "step_5": "if Shell Border Width > 0, a border layer (see shell_border_width feature) is composited on top",
+        "step_6": "the result is composited over the chosen Background and, if Tile Frame Width > 0, a frame is drawn last on top of everything",
+        "step_7": "saved as PNG; the temp directory is removed automatically on success or failure (tempfile.TemporaryDirectory as a with-block)"
+      },
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "The base mask-detection/dilation/compositing algorithm itself was executed for real only in a headless, sandboxed PySide6 environment against synthetic test PNGs, not against a real Maya-produced PNG (offline_tested_only for the algorithm mechanics specifically), though the end-to-end feature (Line Width changes, Background switching) was separately confirmed live by the user in Maya 2026.3.",
+        "UV range is whatever cmds.uvSnapshot defaults to on this Maya build (no entireUVRange/uMin/uMax/vMin/vMax flags passed) - in practice the standard 0-1 UV tile; multi-UDIM export is not implemented.",
+        "Very thin/small triangles can produce very short line segments that visually merge once thickened, at low Resolution.",
+        "The Tile Frame always reuses the same Line Color; there is no separate frame-color picker.",
+        "Overwrite confirmation for an existing output file relies entirely on the operating system's native Save dialog (confirmed default on Windows)."
+      ]
+    },
+    "shell_border_width": {
+      "purpose": "Optionally emphasize UV shell BORDER/seam edges with their own, usually thicker, width independent of the base Line Width - because cmds.uvSnapshot draws every UV edge identically and has no concept of border vs. interior edge.",
+      "openmaya_logic": {
+        "api": "maya.api.OpenMaya (API 2.0) only: MSelectionList, MDagPath, MFnMesh, MItMeshEdge",
+        "per_edge_rule": "for every mesh edge (endpoints vertex_a, vertex_b), inspect its connected face(s) via MItMeshEdge.getConnectedFaces(); fewer than 2 connected faces = a geometric mesh boundary edge, emit one UV segment from that one face's UVs; 2 connected faces (face_a, face_b) = compare the UV id of vertex_a and of vertex_b as seen separately from each face",
+        "seam_rule": "if uv_a_on_face_a != uv_a_on_face_b OR uv_b_on_face_a != uv_b_on_face_b, the edge is a UV seam; one segment is emitted PER face side (a real seam draws two overlapping copies of the same mesh edge, one from each side of the cut, typically landing in two different UV locations since the shells were split apart)",
+        "no_shell_id_grouping": true,
+        "no_component_name_strings": true
+      },
+      "uv_id_comparison": {
+        "critical_correction": "the second argument to MFnMesh.getPolygonUVid() is the LOCAL, polygon-relative index of the vertex within that specific face, not the global vertex id; the correct value is computed as mesh_fn.getPolygonVertices(face_id).index(global_vertex_id) for each of the edge's two actual endpoint vertices - this was an explicit correction identified by the user after an earlier version always passed local index 0",
+        "dedup_rule": "resulting segments are de-duplicated with a key normalized so A->B and B->A collapse to the same entry, using coordinates rounded to 7 decimal places for the comparison",
+        "per_edge_error_handling": "any exception during a single edge's lookup (missing UV assignment, unresolvable index, etc.) is caught and only that one edge is skipped, never aborting the whole shape or export",
+        "rendering": "UVSnapshotProcessor.render_uv_segments(segments, resolution, line_width, line_color) draws each segment directly with QPainter/QPen (antialiased, RoundCap, RoundJoin) onto a transparent QImage; UV -> pixel mapping is x = u*(resolution-1), y = (1.0-v)*(resolution-1) (V axis inverted)",
+        "no_second_uvsnapshot_call": "the export makes exactly ONE cmds.uvSnapshot call in total (the base pass); shell borders/seams are never rendered via a second cmds.uvSnapshot pass, because cmds.uvSnapshot was found not to reliably restrict its output to a specific component sub-selection (it rendered the whole object's UV layout / produced a blank image regardless of the selected component subset)"
+      },
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "Selection-scope simplification (v1): if only specific components of a mesh are selected, Shell Border Width still uses ALL of that mesh's UV shell borders/seams, the same scope the base cmds.uvSnapshot pass already uses, rather than only the borders touching the selected components.",
+        "Intermediate shapes are excluded from border computation (noIntermediate=True) and multiple selected meshes are supported (looped per distinct shape via _shapes_in_selection).",
+        "Segment count is often roughly double the mesh-edge count on seams (one segment per side of the cut) - documented as expected behavior, not a bug, in the diagnostics text shown to the user.",
+        "No cmds.select call exists anywhere in the export path any more, so Maya's selection is provably unchanged before/after export."
+      ]
+    },
+    "tile_frame_width": {
+      "purpose": "Draw a thin rectangle border at the exact outer canvas edge, representing the 0-1 UV tile boundary, because cmds.uvSnapshot does not render this boundary itself (only actual mesh UV edges), so the square frame would otherwise be invisible/missing whenever no geometry UVs sit exactly on it.",
+      "drawing_logic": {
+        "method": "QPainter drawRect with a QPen of the requested width, using the same Line Color, drawn on top of everything else, last, inset by half the pen width so the stroke sits fully inside the canvas"
+      },
+      "confirmed_status": "confirmed_by_user_live_run",
+      "known_limits": [
+        "Always draws the frame at the literal outer edge of the exported image; correct only as long as the export covers the default 0-1 UV range - not aware of UDIM tile boundaries or any custom U/V range.",
+        "Reuses the same Line Color as the base UV lines; no separate frame-color control."
+      ]
+    }
+  },
+  "command_discovery": {
+    "priority": [
+      "1. a native, public cmds command",
+      "2. a native runTimeCommand",
+      "3. a shipped MEL global procedure (mel.eval)",
+      "4. a diagnostic/fallback helper if nothing above is found or confirmed"
+    ],
+    "methods_used": [
+      "Diagnostics gear-icon menu with an Enable/Disable Command Echo toggle (wraps cmds.commandEcho)",
+      "instructing the user to click the equivalent button in Maya's own UV Toolkit panel while Echo All Commands / Command Echo is on, then read the exact command from the Script Editor history",
+      "searching cmds.lsUI(type='menuItem') at runtime to locate a real, currently-wired menu item's command as a last-resort fallback (used for Native UV Snapshot Options)"
+    ],
+    "confirmed_commands": [
+      "texSelConstSet \"backFacing\" / texSelConstSet \"off\" (Back-Facing)",
+      "texGetTexelDensity(mapSize) / texSetTexelDensity density mapSize (Texel Density)",
+      "texOrientEdge (Orient to Edges)",
+      "cmds.uvSnapshot(...) (base UV lines render, public documented command)",
+      "multi-candidate performUVSnapshot signatures + menu-item-discovery fallback (Native UV Snapshot Options)"
+    ],
+    "rejected_commands": [
+      "cmds.polySelectConstraint with -orient camera-facing semantics (wrong concept for Back-Facing)",
+      "performUVSnapshot 1; as a single fixed call (wrong argument count on this Maya build)",
+      "ConvertSelectionToEdges; + ConvertSelectionToShellBorder; (not a real reusable command - proven to just echo a raw hardcoded select statement)"
+    ],
+    "diagnostic_helpers": [
+      "Enable/Disable Command Echo menu toggle",
+      "Diagnostics help text describing the 4-step command-discovery workflow (Enable Command Echo -> click Maya's equivalent button -> read the Script Editor -> paste the exact command into the matching MayaUVCommands method)"
+    ],
+    "do_not_assume": [
+      "do not assume a UV Toolkit UI action has an underlying reusable command without checking its own Echo All Commands output",
+      "do not assume a guessed MEL/runTimeCommand name or call signature is correct without a live confirmation",
+      "do not assume cmds.uvSnapshot (or any native whole-object render/export command) will respect an arbitrary component sub-selection"
+    ]
+  },
+  "worked_solutions": [
+    {
+      "name": "Back-Facing via texSelConstSet",
+      "problem": "Need to toggle the UV-shell-winding-based Back-Facing selection constraint from a custom button.",
+      "solution": "Call mel.eval('texSelConstSet \"backFacing\";') to turn it on and mel.eval('texSelConstSet \"off\";') to turn it off, matching the UV Editor's own Selection Constraint dropdown.",
+      "why_it_worked": "This is the actual MEL procedure the UV Editor's own dropdown calls internally, captured directly from a live Echo All Commands transcript provided by the user.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "user provided a captured MEL transcript containing texSelConstSet \"backFacing\"; and texSelConstSet \"off\"; and confirmed the toggle works",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Multi-candidate command + menu-item-discovery fallback for Native UV Snapshot Options",
+      "problem": "A single guessed performUVSnapshot 1; call failed with a wrong-argument-count error on the user's Maya 2026.3 build.",
+      "solution": "Try several plausible performUVSnapshot call signatures in order; if none succeed, search cmds.lsUI(type='menuItem') for the real, currently-wired 'UV Snapshot...' option-box menu item in the running session and invoke its actual command.",
+      "why_it_worked": "It stopped relying on a single assumed signature and instead asked Maya's own live UI state for the real command to run.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "user confirmed 'снапшот работает' after this fallback was implemented",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Direct per-edge UV id comparison for shell borders/seams (no shell grouping, no component strings)",
+      "problem": "Two earlier approaches to detecting UV shell border/seam edges (a guessed MEL command pair, and OpenMaya shell-id grouping with manual array indexing) both failed badly (wrong selection semantics, or ~13,000 over-detected 'border' edges on one mesh).",
+      "solution": "For each mesh edge, compare the UV id of each endpoint vertex as seen separately from each of its connected faces (using the correct LOCAL polygon-relative vertex index via getPolygonVertices(face).index(vertex_id), not global vertex id or a hardcoded local index of 0); flag a seam when those UV ids differ, using only integer MItMeshEdge/MFnMesh ids, never component-name strings.",
+      "why_it_worked": "It matches the actual mathematical definition of a UV seam (a mesh edge whose two sides disagree on UV placement) instead of relying on any higher-level grouping or naming assumption, and fixes the specific local-vs-global vertex index bug that caused earlier over/under-detection.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "user confirmed via screenshots that the exported border-only debug image correctly matched the mesh's real UV shell outlines, and that thickness/background controls worked",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Direct QPainter segment rendering instead of a second native render pass",
+      "problem": "Rendering shell-border-only output by selecting border components and re-running cmds.uvSnapshot as a second pass either rendered the whole object's UV layout anyway or produced a blank image for large/complex selections.",
+      "solution": "Compute the border/seam UV-space line segments directly via OpenMaya, then draw them with QPainter/QPen straight onto a transparent QImage (render_uv_segments), and composite that layer on top of the base cmds.uvSnapshot pass - no second uvSnapshot call at all.",
+      "why_it_worked": "It removed the incorrect assumption that a native whole-object render command would respect a component sub-selection, replacing it with data the tool already had full control over.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "user confirmed the border-only export and full composite worked correctly after this rewrite",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Raw-buffer reinterpretation to fix QImage.convertToFormat(Format_Alpha8) from Format_Grayscale8",
+      "problem": "QImage.convertToFormat(Format_Alpha8) called on a Format_Grayscale8 image silently returned fully-opaque alpha everywhere, regardless of source pixel brightness, breaking the luminance-based mask-detection fallback.",
+      "solution": "Reinterpret the grayscale image's raw single-byte-per-pixel buffer directly as a Format_Alpha8 buffer (QImage(bytes(gray_image.constBits()), width, height, bytesPerLine, Format_Alpha8).copy()), since both formats are 1 byte/pixel with the same row layout.",
+      "why_it_worked": "It bypassed the broken Qt conversion path entirely with a direct, verified-correct bulk buffer copy.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "found and verified via a genuine sandboxed PySide6 test (synthetic grayscale bytes correctly preserved as alpha values after the fix, vs. all-255 before)",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Compact PySide6 floating utility window with MayaUVCommands/UI separation",
+      "problem": "Need a small, non-intrusive tool window that never leaves Maya in a bad state and is safe to re-run repeatedly during development.",
+      "solution": "QtWidgets.QDialog parented to Maya's main window via shiboken6, singleton show() entry point that closes any prior instance, strict separation between the MayaUVCommands command layer and the UVQuickToolsWindow UI layer.",
+      "why_it_worked": "Keeps every Maya-calling code path testable/traceable in one place, and makes the tool safe to reload repeatedly during iterative development without leaking duplicate windows.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "used throughout development, including through multiple importlib.reload() cycles during the Shell Border Width iteration",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Gating a debug-only side effect behind a flag that defaults to off once confirmed",
+      "problem": "A module-level DEBUG flag left at True by default caused the tool to always write a second file (a border-layer debug PNG) alongside the main export, which the user flagged as unwanted leftover behavior once the underlying feature was confirmed stable.",
+      "solution": "Flip DEBUG to False as the shipped default once Shell Border Width was confirmed working live, so every export produces exactly one PNG; keep the flag in the code so it can be flipped back on for future debugging.",
+      "why_it_worked": "It matched the user's actual need (one clean output file per export) while preserving the debug capability for future troubleshooting without deleting it.",
+      "confirmed_status": "confirmed_by_user_live_run",
+      "source_evidence": "user explicitly reported the two-file behavior as leftover from the diagnostic version and confirmed the fix",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "UVSnapshotProcessor as a Maya-independent image layer",
+      "problem": "Custom Snapshot export post-processing (mask detection, recoloring, dilation, compositing, frame drawing, segment rendering) needed to be testable without a live Maya session.",
+      "solution": "Keep all of this logic in a separate class (UVSnapshotProcessor) with zero maya.cmds/mel calls, operating purely on QImage/QPainter given already-exported PNG paths or in-memory segment lists.",
+      "why_it_worked": "It allowed the entire image algorithm to be executed and verified in a headless, sandboxed PySide6 environment (stubbed maya modules, QT_QPA_PLATFORM=offscreen) before ever touching a live Maya session.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "used to build and validate two dedicated offline test scripts against the real shipped module",
+      "reusable_for_future_tools": true
+    },
+    {
+      "name": "Sandboxed PySide6 test harness importing the real shipped module",
+      "problem": "Needed to validate PySide6/Qt-level logic changes without access to a live Maya install, while still testing the actual shipped code rather than a hand-copied duplicate.",
+      "solution": "Install real PySide6, run headless with QT_QPA_PLATFORM=offscreen (plus a stub libEGL for the sandbox's missing system library), create tiny stub maya/maya.cmds/maya.mel/maya.OpenMayaUI/maya.api.OpenMaya modules via types.ModuleType, then `import uv_quick_tools` directly so the real class implementations run.",
+      "why_it_worked": "It exercised the real, shipped UVSnapshotProcessor and MayaUVCommands._uv_shell_border_segments code paths (via a synthetic in-memory fake mesh for the OpenMaya-dependent logic) with real assertions, catching real bugs (e.g. the Format_Alpha8 conversion bug) before the user ever had to test live.",
+      "confirmed_status": "confirmed_by_code",
+      "source_evidence": "used for _test_snapshot_processor2.py, including a synthetic 2-triangle fake mesh test that correctly distinguished a seam edge (2 segments) from a non-seam shared edge (0 segments)",
+      "reusable_for_future_tools": true
+    }
+  ],
+  "failed_or_rejected_solutions": [
+    {
+      "name": "polySelectConstraint-based Back-Facing guess",
+      "what_was_tried": "Implemented Back-Facing using cmds.polySelectConstraint with -orient camera-facing semantics, requiring cmds.selectMode(component=True) + cmds.selectType(polymeshFace=True) just to avoid erroring.",
+      "why_it_failed": "It was the wrong underlying concept entirely: the UV Toolkit's Back-Facing means UV-shell winding flip/mirroring, not camera-relative 3D face normals; user reported live that shells still didn't get selected.",
+      "final_decision": "replaced entirely with mel.eval('texSelConstSet \"backFacing\";') / '\"off\";' after the user captured the real command via Echo All Commands",
+      "lesson": "Verify the actual semantic meaning of a UV Toolkit UI term before mapping it to a Maya command family; a plausible-sounding command (polySelectConstraint) can be entirely the wrong concept.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "Guessed performUVSnapshot 1; call signature",
+      "what_was_tried": "Called performUVSnapshot 1; assuming a single fixed argument count would open the native UV Snapshot Options dialog.",
+      "why_it_failed": "Failed live with 'Wrong number of arguments on call to performUVSnapshot.' - the actual signature on this Maya 2026.3 build differed from the guess.",
+      "final_decision": "replaced with a multi-candidate signature list plus a menu-item-discovery fallback that locates the real, live-wired menu item and invokes its actual command",
+      "lesson": "Do not assume an internal MEL procedure's call signature without live verification; provide a fallback that queries Maya's own live UI state instead of hardcoding one guess.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "ConvertSelectionToEdges + ConvertSelectionToShellBorder as a UV shell border selector",
+      "what_was_tried": "Used a MEL command pair seen in a community reference, assuming it was a reusable 'select UV shell border' command.",
+      "why_it_failed": "Live testing via Echo All Commands, capturing the real UV Toolkit > Select By Type > shell-border UI action, showed its actual output was a plain select -r <shape>.e[137] <shape>.e[142] ...; statement listing hundreds of already-resolved, hardcoded edge indices - i.e. there is no underlying reusable command at all; the command pair also behaved more like a 3D open-edge selector and only affected one mesh's shells in a multi-mesh selection (the 'active' object), not all of them.",
+      "final_decision": "abandoned entirely in favor of computing border/seam edges directly via maya.api.OpenMaya",
+      "lesson": "A UI action's Echoed output being a raw select statement with hardcoded indices proves there is no underlying reusable command to call generically for a different mesh; do not assume a plausible-sounding command pair is real without checking what it actually echoes.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "OpenMaya getUvShellsIds() with manual array indexing",
+      "what_was_tried": "Grouped UVs by shell id via MFnMesh.getUvShellsIds(), then determined each face's shell by indexing directly with getPolygonUVid(face, 0, uvSet) into the shell_ids array.",
+      "why_it_failed": "Massively over-detected borders in practice (~13,000 'border' edges reported on one production mesh, essentially the entire model), and the accompanying debug PNG for that pass came out solid black/empty; root cause was an incorrect indexing/array-alignment assumption, compounded by that huge/complex selection also breaking the (then still-used) second cmds.uvSnapshot pass.",
+      "final_decision": "abandoned shell-id grouping and manual indexing entirely in favor of direct per-edge, per-face UV id comparison using the correct local vertex index",
+      "lesson": "Do not assume an OpenMaya array (e.g. shell_ids indexed by UV id) aligns the way you expect without verifying against a small, controlled test case first; large over/under-detection counts on a real mesh are a strong signal of an indexing bug, not a data problem.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "Second cmds.uvSnapshot pass to render only shell-border components",
+      "what_was_tried": "Selected the computed border edge components and ran a second cmds.uvSnapshot call intending to render only those edges to a separate image, to be composited on top of the base pass.",
+      "why_it_failed": "cmds.uvSnapshot was found not to reliably restrict its output to a specific component sub-selection; it rendered the whole object's UV layout regardless of the sub-selection, or produced a blank image for very large/complex selections.",
+      "final_decision": "removed entirely; shell border/seam segments are now computed via OpenMaya and drawn directly with QPainter, with exactly one cmds.uvSnapshot call in the whole export",
+      "lesson": "Never assume a native whole-object render/export command respects an arbitrary component sub-selection; if a sub-selection-only visualization is needed, compute the underlying geometry data yourself and draw it directly instead of re-invoking the native command on a subset.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "Component-name-string-based face/shell cross-referencing",
+      "what_was_tried": "Built component-name strings (e.g. \"shape.f[10]\") to cross-reference faces with shell membership or edge/UV data.",
+      "why_it_failed": "Identified by the user as a direct contributing cause of the earlier border-detection bugs (0-or-all-edges pattern), alongside the wrong local-index math.",
+      "final_decision": "removed entirely; all OpenMaya-based topology cross-referencing now uses only integer edge/face/vertex/UV ids from MDagPath/MFnMesh/MItMeshEdge, never component-name strings",
+      "lesson": "When cross-referencing mesh/UV topology programmatically, prefer integer ids from the OpenMaya API over building and comparing component-name strings; string-based joins are an easy source of subtle mismatches.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "Passing local vertex index 0 (or a global vertex id) to MFnMesh.getPolygonUVid()",
+      "what_was_tried": "Called MFnMesh.getPolygonUVid(face_id, 0, uv_set) using a fixed local index of 0 (or, in another version, a global vertex id) as a stand-in for 'the vertex on this face', rather than the correct local index of the specific vertex being queried.",
+      "why_it_failed": "The second argument to getPolygonUVid() is the LOCAL, polygon-relative index of that vertex within the face, not the global vertex id and not an arbitrary fixed index; using the wrong value produced wrong/misaligned UV id lookups, directly contributing to the earlier over/under-detection bugs.",
+      "final_decision": "corrected to compute the local index per specific global vertex id via mesh_fn.getPolygonVertices(face_id).index(global_vertex_id) before every getPolygonUVid() call",
+      "lesson": "Always resolve the LOCAL polygon-relative index of the exact vertex being queried before calling MFnMesh.getPolygonUVid(); do not substitute a fixed index or a global vertex id.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "QImage.convertToFormat(Format_Alpha8) from Format_Grayscale8 for luminance-to-alpha conversion",
+      "what_was_tried": "Relied on Qt's own convertToFormat(Format_Alpha8) call on a Format_Grayscale8 image to turn pixel brightness into an alpha mask for the luminance-detection fallback path.",
+      "why_it_failed": "This conversion silently produced fully-opaque alpha (255) everywhere regardless of the source image's actual brightness, breaking the luminance-based mask detection without raising any error.",
+      "final_decision": "replaced with a manual raw-buffer reinterpretation of the grayscale image's bytes directly as a Format_Alpha8 buffer",
+      "lesson": "Do not assume a Qt QImage format-conversion call performs the semantic conversion its name implies (grayscale brightness -> alpha); verify with an actual test image before relying on it.",
+      "status": "rejected",
+      "do_not_repeat": true
+    },
+    {
+      "name": "DEBUG flag left True by default after Shell Border Width was confirmed working",
+      "what_was_tried": "Kept the module-level DEBUG flag at True (needed during active diagnosis of Shell Border Width) after the feature was already confirmed working live.",
+      "why_it_failed": "Caused every export to silently produce a second file (a border-layer debug PNG) alongside the intended single output, which the user flagged as unwanted leftover behavior from the diagnostic phase.",
+      "final_decision": "flipped DEBUG back to False as the shipped default once the feature was confirmed stable, while keeping the flag available for future re-enabling",
+      "lesson": "A temporary diagnostic flag/side-effect introduced to debug a specific feature must be explicitly turned back off once that feature is confirmed working, or it becomes permanent unwanted output.",
+      "status": "rejected",
+      "do_not_repeat": true
+    }
+  ],
+  "red_points": [
+    "Guessing internal MEL/runTimeCommand names or call signatures without live verification was the direct root cause of three separate confirmed bugs in this project (Back-Facing, Native UV Snapshot Options, and the early Shell Border Width attempts) - treat any undocumented Maya-internal command as unconfirmed until verified live.",
+    "Assuming a native whole-object render/export command (cmds.uvSnapshot) respects an arbitrary component sub-selection is an easy, high-impact mistake; it was the underlying cause of the two-pass Shell Border Width architecture failing entirely.",
+    "Component-name-string-based cross-referencing between faces/edges/shells is an error-prone pattern that directly contributed to over/under-detection bugs; integer-id-only OpenMaya queries are the more reliable pattern.",
+    "Manual indexing into an OpenMaya array (e.g. shell_ids by UV id) without a small, controlled verification test first is a red point - a wrong alignment assumption produced a ~13,000-edge over-detection on a real production mesh before it was caught.",
+    "Leaving a debug-only side effect (extra file writes, verbose tracebacks) enabled by default after a feature is confirmed stable is a red point that produces confusing, unwanted output for the end user."
+  ],
+  "automation_candidates": [
+    "The Diagnostics gear-menu + Enable Command Echo pattern is a reusable, low-effort way to discover the real command behind any Maya UI action before wiring a button to it.",
+    "The multi-candidate-command-list-plus-fallback pattern (try several plausible native commands in order, warn clearly if none exist) is reusable for any CANDIDATE-confidence Maya command mapping.",
+    "The menu-item-discovery fallback (searching cmds.lsUI(type='menuItem') for a live, currently-wired command as a last resort) is reusable whenever a direct command call is unreliable across Maya builds.",
+    "The sandboxed, headless PySide6 test harness (stub maya modules, QT_QPA_PLATFORM=offscreen, import the real shipped module) is reusable for validating any future Maya/PySide6 tool's pure-Qt logic before a live Maya session is available."
+  ],
+  "reusable_maya_tool_blocks": [
+    "MayaUVCommands-style static-method command-layer wrapper class, fully separated from the UI layer, one method per artist-facing action.",
+    "A Maya-independent image/data post-processing class (like UVSnapshotProcessor) with zero maya.cmds/mel calls, so its logic can be tested headlessly.",
+    "The direct-OpenMaya, integer-id-only, per-edge UV seam/border detection algorithm (compare UV ids of an edge's two endpoints across its connected faces, using the correct local polygon-relative vertex index) as a general-purpose 'find UV shell borders/seams' building block, independent of this specific Snapshot feature.",
+    "The QPainter-segment-direct-draw pattern (compute geometry data yourself, draw it with QPainter) as the preferred alternative whenever a native whole-object render command cannot be trusted to respect a sub-selection.",
+    "A UVToolError custom exception type, raised in the command layer and caught only at the UI boundary, as the standard error-handling seam between Maya-calling code and Qt UI code.",
+    "The singleton show() + importlib.reload-safe window pattern for any future compact Maya utility window."
+  ],
+  "known_limitations": [
+    "Back-Facing state is not read back from Maya on window open, since Maya exposes no public getter for texSelConstSet's current value; the button always starts at OFF.",
+    "Orient Shells and Stack and Orient are CANDIDATE-only command mappings and have not been live-verified on the user's Maya 2026.3 build; a 'not found' warning is shown if the guessed names don't exist.",
+    "Linear Align falls back to a least-squares approximation if no native command is found; not guaranteed pixel-identical to Maya's own Linear Align in edge cases.",
+    "The 6 Align buttons operate per selected UV point, not per-shell, matching Maya's own documented Align behavior but differing from shell-by-shell alignment tools in other DCCs.",
+    "Mixed/incompatible component-type selections are not explicitly detected; Maya's own error surfaces are caught and shown as a warning, with wording that depends on Maya's own messages.",
+    "Custom UV Snapshot export supports only the default 0-1 UV tile range; multi-UDIM export is not implemented.",
+    "Shell Border Width v1 uses ALL of a mesh's UV borders whenever any component of that mesh is selected, rather than only the borders touching the specifically selected components.",
+    "The base UV Snapshot mask-detection algorithm was validated only against synthetic test PNGs in a sandboxed environment, not directly against a real Maya-produced PNG, even though the end-to-end feature was separately confirmed live.",
+    "Overwrite confirmation for an existing export output file relies entirely on the operating system's native Save dialog (confirmed default behavior on Windows only)."
+  ],
+  "future_blocks": [
+    "Narrowing Shell Border Width to only the UV borders touching a specific component sub-selection, instead of the whole mesh's borders (v1 limitation).",
+    "Multi-UDIM / custom U-V range support for the custom Snapshot export.",
+    "A separate frame-color picker for Tile Frame Width, independent of the base Line Color.",
+    "Live-reading Maya's actual current Back-Facing selection-constraint state on window open, if/when Maya ever exposes a public getter for it.",
+    "Confirming the exact CANDIDATE command names for Orient Shells and Stack and Orient on the user's specific Maya 2026.3 build via the Diagnostics workflow, and hard-coding the confirmed names."
+  ],
+  "naming_rules": {
+    "author": "vlad_chok",
+    "prefix": "by_vlad_chok",
+    "forbidden_terms": [
+      "moco",
+      "MoCo",
+      "limbheim",
+      "Limbheim",
+      "limbnheim",
+      "Limbnheim",
+      "personal names other than the author",
+      "company names",
+      "internal project names"
+    ],
+    "replacement_rules": [
+      "any private install-path folder segment referencing a personal/company/internal project name -> source_project",
+      "any private/company/internal script or scene name -> legacy_script / test_scene / internal_asset as appropriate",
+      "sole author designation across all outputs -> vlad_chok, or by_vlad_chok as a prefix for node/temp-geometry/UI objectName style identifiers"
+    ]
+  },
+  "validation_rules": {
+    "json_validity": true,
+    "evidence_priority": [
+      "1. real live-run results from the user in Maya 2026.3",
+      "2. working code explicitly confirmed by the user",
+      "3. Echo All Commands / Maya callback evidence",
+      "4. Maya script source evidence",
+      "5. code comments",
+      "6. markdown/Obsidian notes",
+      "7. older chat history",
+      "8. hypotheses and ideas"
+    ],
+    "status_labels": [
+      "confirmed_by_user_live_run",
+      "confirmed_by_code",
+      "confirmed_by_maya_echo_all_commands",
+      "confirmed_by_maya_script_source",
+      "offline_tested_only",
+      "research_only",
+      "diagnostic_only",
+      "rejected",
+      "archived",
+      "future_block",
+      "unknown",
+      "not_confirmed"
+    ]
+  },
+  "excluded_materials_summary": [
+    "Viewport picking (MGlobal.selectFromScreen, legacy Maya API 1.0), click-to-select-shell workflows, an internal _STATE['shell_faces'] source-of-truth pattern, temporary yellow NURBS shell-border curves, and checker/padding validation tools were never part of uv_quick_tools.py's actual development materials and are intentionally excluded from this file per the requested scope; they belong to a separate, unrelated tool package."
+  ],
+  "open_questions": [
+    "Whether the CANDIDATE runTimeCommand names for Orient Shells and Stack and Orient actually exist on the user's specific Maya 2026.3 build was never confirmed.",
+    "Whether Texel Density Get/Set and the 6 Align buttons were ever exercised live in the user's real Maya 2026.3 session (no explicit confirmation was recorded for these, unlike Back-Facing, UV Snapshot Options, Shell Border Width, and Tile Frame Width).",
+    "Exact tooltip text and final pixel-level control layout within each UI section were not captured in the available materials."
+  ],
+  "do_not_assume": [
+    "Do not assume Orient Shells / Stack and Orient CANDIDATE command names exist on the user's Maya 2026.3 build until confirmed via the Diagnostics workflow.",
+    "Do not assume cmds.uvSnapshot (or any similar native whole-object render/export command) respects an arbitrary component sub-selection.",
+    "Do not assume QImage.convertToFormat(Format_Alpha8) converts a Format_Grayscale8 image's luminance into alpha - it does not, without the raw-buffer reinterpretation fix.",
+    "Do not assume MFnMesh.getPolygonUVid()'s second argument is a global vertex id or a fixed index - it is the local, polygon-relative index of the specific vertex being queried.",
+    "Do not assume a Maya UV Toolkit UI action has an underlying reusable command without checking its actual Echo All Commands output.",
+    "Do not treat the base UV Snapshot mask-detection algorithm as validated against real Maya-produced PNGs - it was validated only against synthetic test images in a sandboxed environment."
+  ]
+}
