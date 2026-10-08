@@ -1,17 +1,17 @@
 {
   "schema_version": "0.1.0",
-  "phase": "RECOVERY_A",
-  "evidence_note": "Conversation-derived candidate leads only; no source or runtime proof recovered yet.",
+  "phase": "RECOVERY_B_SOURCE_IMPORT",
+  "evidence_note": "Two source-text reconstructions uploaded from recoverable historical Python file attachments. Text extraction preserved source-level content but original byte hashes are not yet matched. No Maya runtime verification.",
   "entries": [
     {
       "id": "MAYA-001",
       "name": "UV Shell Picker",
-      "status": "LEAD",
-      "source_recovered": false,
+      "status": "SOURCE_RECOVERED",
+      "source_recovered": true,
       "maya_verified": false,
       "provenance": "project conversation context",
-      "source_path": null,
-      "notes": null
+      "source_path": "recovery/originals/uv_shell_picker_v27_lines_truth_no_pulse.py",
+      "notes": "v27 recovered file; earlier versions v19/v21/v23 and v26 rejection are known but not yet imported. Extracted-text copy, byte identity unproven."
     },
     {
       "id": "MAYA-002",
@@ -61,7 +61,7 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": null
+      "notes": "Viewport gradient shader remains design-only lead; do not conflate with Maya ID Map Picker."
     },
     {
       "id": "MAYA-007",
@@ -132,6 +132,16 @@
       "provenance": "project conversation context",
       "source_path": null,
       "notes": null
+    },
+    {
+      "id": "MAYA-014",
+      "name": "ID Map Picker with UV Shell Picker",
+      "status": "SOURCE_RECOVERED",
+      "source_recovered": true,
+      "maya_verified": false,
+      "provenance": "historical Python file attachment",
+      "source_path": "recovery/originals/id_map_picker_with_uv_shell_picker.py",
+      "notes": "Integrated ID assignment with embedded UV shell picker; source text restored, exact original byte identity unproven. Padding variant known, not yet imported."
     }
   ]
 }
