@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "RECOVERY_C_KNOWLEDGE_IMPORT",
+  "phase": "RECOVERY_D_SOURCE_IMPORT",
   "evidence_note": "Two source-text reconstructions uploaded from recoverable historical Python file attachments. Text extraction preserved source-level content but original byte hashes are not yet matched. No Maya runtime verification.",
   "entries": [
     {
@@ -49,12 +49,15 @@
     {
       "id": "MAYA-005",
       "name": "GN Import/Export",
-      "status": "LEAD",
-      "source_recovered": false,
+      "status": "SOURCE_RECOVERED",
+      "source_recovered": true,
       "maya_verified": false,
       "provenance": "project conversation context",
-      "source_path": null,
-      "notes": null
+      "source_path": "recovery/originals/GN_Import.py",
+      "notes": "Two extracted historical Python variants recovered; code depends on missing GN_source modules (GN_GetSelection, GN_Print, GN_Name, fbx_utils). Neither dependency completeness nor execution in Maya verified. Clean variant filename does not imply runtime verification.",
+      "additional_sources": [
+        "recovery/originals/GN_Import_clean.py"
+      ]
     },
     {
       "id": "MAYA-006",
