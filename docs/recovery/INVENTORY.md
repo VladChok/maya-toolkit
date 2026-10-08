@@ -1,39 +1,50 @@
-# Maya Toolkit — current recovery inventory
+# Maya Toolkit — recovery + intake inventory
 
-**Checkpoint:** RECOVERY_G (2026-10-08)
+**Checkpoints:** RECOVERY_G (2026-10-08) and IMPORT_H initial intake (2026-10-08)
 
-The authoritative machine-readable catalogue is [maya_knowledge_index.json](../../contracts/maya_knowledge_index.json). This document is the human-oriented overview; the original A–F checkpoint documents remain intact.
+Authoritative machine-readable index: [maya_knowledge_index.json](../../contracts/maya_knowledge_index.json).
 
-## Inventory overview
-- **15** candidate tool families
-- **4** with historical Python source recovered (9 source variants)
-- **3** with technical JSON dossiers but no executable source
-- **8** with other leads or workflow notes
-- **0** newly verified via live Maya runtime in this recovery program
+## Current state
+- **22** candidate Maya tool families
+- **4** tool families with nine recovered historical Python variants (no new source in IMPORT_H)
+- **3** large technical knowledge JSON dossiers already recovered before IMPORT_H
+- **7** new tool leads added from supplied archives
+- **0** newly executed live Maya verification tests during these stages
 
-| ID | Tool | Evidence | Current classification |
+## Families and evidence
+
+| ID | Tool | Evidence | Status |
 |---|---|---|---|
-| MAYA-001 | UV Shell Picker | v19/v21/v23/v27 Python | SOURCE_RECOVERED |
-| MAYA-002 | UV Padding Visualizer | knowledge JSON | LEAD + KNOWLEDGE |
-| MAYA-003 | UV Quick Tools | knowledge JSON | LEAD + KNOWLEDGE |
-| MAYA-004 | Smart Hard Edge | knowledge JSON | LEAD + KNOWLEDGE |
-| MAYA-005 | GN Import/Export | GN Import original and clean Python variants, exporter/dependencies missing | SOURCE_RECOVERED + BLOCKED |
-| MAYA-006 | Viewport Gradient Preview | filename lead | LEAD |
-| MAYA-007 | V-Ray HDRI Tools | documented historical workflow | LEAD + WORKFLOW NOTE |
-| MAYA-008 | Maya AI Bridge | past discussion only | LEAD |
-| MAYA-009 | Modeling Pie Menu | custom shelf filename lead | LEAD |
+| MAYA-001 | UV Shell Picker | Four Python variants | SOURCE_RECOVERED |
+| MAYA-002 | UV Padding Visualizer | Knowledge dossier + interop note | LEAD |
+| MAYA-003 | UV Quick Tools | Knowledge dossier + L3 card | LEAD |
+| MAYA-004 | Smart Hard Edge | Knowledge dossier + L3 card | LEAD |
+| MAYA-005 | GN Import/Export | Two importer Python variants; package incomplete | SOURCE_RECOVERED + BLOCKED |
+| MAYA-006 | Viewport Gradient Preview | Filename lead | LEAD |
+| MAYA-007 | V-Ray HDRI Tools | Historical workflow | LEAD |
+| MAYA-008 | Maya AI Bridge | Discussion only | LEAD |
+| MAYA-009 | Modeling Pie Menu | Filename lead + L3 card | LEAD |
 | MAYA-010 | Project Checklist | Python source | SOURCE_RECOVERED |
-| MAYA-011 | Substance Shader Generator | historic design | LEAD; review cross-DCC scope |
-| MAYA-012 | V-Ray Hair Cards | historical design | LEAD |
-| MAYA-013 | Maya Configuration | settings/history | LEAD |
-| MAYA-014 | ID Map Picker + UV Shell Picker | two Python variants | SOURCE_RECOVERED |
-| MAYA-015 | RizomUV Bridge | filename lead | LEAD |
+| MAYA-011 | Substance Shader Generator | History only; cross-DCC scope | LEAD |
+| MAYA-012 | V-Ray Hair Cards | History only | LEAD |
+| MAYA-013 | Maya Configuration | Historical UI/hotkeys/viewport L3 cards | LEAD |
+| MAYA-014 | ID Map Picker / UV Shell Picker | Two Python variants | SOURCE_RECOVERED |
+| MAYA-015 | RizomUV Bridge | Filename lead | LEAD |
+| MAYA-016 | Custom UV Snapshot | L3 knowledge card | LEAD |
+| MAYA-017 | One-click Maya Screenshots | L3 knowledge card | LEAD |
+| MAYA-018 | Rig Ref Loader | L3 knowledge card | LEAD |
+| MAYA-019 | Center Pivot | L3 knowledge card | LEAD |
+| MAYA-020 | Final Uber Shader Tool | L3 card + material conventions | LEAD |
+| MAYA-021 | Live Thickness | L3 knowledge card | LEAD |
+| MAYA-022 | Clipping Checker | Knowledge JSON in uploaded ZIP | LEAD |
 
-**Distinction:** SOURCE_RECOVERED ≠ AST_PASS ≠ MAYA_VERIFIED ≠ production-ready.
+Status of newly added records is **LEAD**, regardless of source's own earlier claims of an active implementation. Neither source recovery nor runtime verification may be inferred from a summary.
 
-## Next
-- [Final audit](RECOVERY-G.md)
-- [Additional MD intake protocol](IMPORT-H.md)
-- [Static audit](../../contracts/recovery_f_audit.json)
+## References
+- [Final initial-archive audit](RECOVERY-G.md)
+- [IMPORT_H intake report](IMPORT-H-REPORT.md)
+- [Curated import manifest](../../contracts/import_h_manifest.json)
+- [Maya viewport/selection methodology](../maya-api/viewport_selection_patterns.md)
+- [Prior static audit](../../contracts/recovery_f_audit.json)
 
-No production scripts were promoted. Keep all archived originals intact.
+Keep source archives separate from reviewed production code and maintain provenance.
