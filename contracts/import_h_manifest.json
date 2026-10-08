@@ -1,0 +1,198 @@
+{
+  "schema_version": "0.1.0",
+  "stage": "IMPORT_H_INITIAL",
+  "review_state": "CURATED_METADATA_ONLY",
+  "source_archives": [
+    {
+      "label": "MAYA.zip",
+      "sha256": "09620897b120b45180e27faf8d3af19cd560c2ca0d6360148c38397656e466da",
+      "records": 72
+    },
+    {
+      "label": "Maya(1).zip",
+      "sha256": "fc23ad353611dc770bf5690143a9a476a6b21387bd58d29c089f1e438555cf02",
+      "records": 6
+    }
+  ],
+  "privacy": "Original archives were not committed. Curated technical descriptions only. Source materials contain local paths, profile references, and unreviewed imported memory snapshots.",
+  "source_type": "historical reference/knowledge records, not standalone executable Maya source",
+  "cards": [
+    {
+      "archive_member": "maya_GPT/full/custom-artist-environment.json",
+      "title": "AI-assisted artist environment",
+      "artifact_kind": "research",
+      "source_claim": "research-only",
+      "summary": "Production-layer strategy; not a script",
+      "maya_id": null,
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/custom-uv-snapshot.json",
+      "title": "Custom UV Snapshot",
+      "artifact_kind": "tool",
+      "source_claim": "historical implementation claim; latest border fix runtime unconfirmed",
+      "summary": "Configurable UV line and shell-border thickness, tile frame, palette",
+      "maya_id": "MAYA-016",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/maya-ui-hotkeys.json",
+      "title": "Maya UI recovery and hotkeys",
+      "artifact_kind": "workflow",
+      "source_claim": "commands require live verification",
+      "summary": "Viewport modes and UI reset patterns",
+      "maya_id": "MAYA-013",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/one-click-screenshots.json",
+      "title": "One-click Maya Screenshots",
+      "artifact_kind": "tool",
+      "source_claim": "historical user-reported runtime success",
+      "summary": "Timestamped viewport PNG via shelf, Shift-click destination",
+      "maya_id": "MAYA-017",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/rig-ref-loader.json",
+      "title": "Rig Ref Loader",
+      "artifact_kind": "tool",
+      "source_claim": "historical implementation claim, latest fix unconfirmed",
+      "summary": "Temporary transparent, non-selectable FBX ghost reference",
+      "maya_id": "MAYA-018",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/smart-hard-edges.json",
+      "title": "Smart Hard Edges",
+      "artifact_kind": "tool",
+      "source_claim": "historical partial runtime verification claim",
+      "summary": "Topology-aware Smart Loop with explicit hard/soft actions",
+      "maya_id": "MAYA-004",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/uv-quick-tools.json",
+      "title": "UV Quick Tools",
+      "artifact_kind": "tool",
+      "source_claim": "historical partial runtime verification claim",
+      "summary": "Compact PySide6 Maya UV Toolkit command window",
+      "maya_id": "MAYA-003",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_GPT/full/viewport-wireframe-clipping.json",
+      "title": "Viewport Wireframe & Depth Clipping",
+      "artifact_kind": "workflow",
+      "source_claim": "historical user-reported success",
+      "summary": "Orthographic viewport clean wireframe presentation",
+      "maya_id": "MAYA-013",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-center-pivot-001.json",
+      "title": "Center Pivot",
+      "artifact_kind": "tool",
+      "source_claim": "active in historical notes; no source attached",
+      "summary": "Single-command centered pivot operation",
+      "maya_id": "MAYA-019",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-final-shader-tool-001.json",
+      "title": "Final Uber Shader Tool",
+      "artifact_kind": "tool",
+      "source_claim": "review; no executable source attached",
+      "summary": "Maya-uber material assignment UI history; distinct from VALUE/ID gradient preview",
+      "maya_id": "MAYA-020",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-live-thickness-001.json",
+      "title": "Live Thickness",
+      "artifact_kind": "tool",
+      "source_claim": "active in historical notes; no source attached",
+      "summary": "Editable source mesh and protected nonselectable dynamic solid preview",
+      "maya_id": "MAYA-021",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-modeling-pie-001.json",
+      "title": "Modeling Pie Menu",
+      "artifact_kind": "tool",
+      "source_claim": "active in historical notes; no source attached",
+      "summary": "Alt+A followed by LMB radial modeling menu",
+      "maya_id": "MAYA-009",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-uber-conventions-001.json",
+      "title": "Maya-uber Materials Conventions",
+      "artifact_kind": "contract",
+      "source_claim": "historical naming scheme; client-specific details deliberately omitted",
+      "summary": "Material texture stems and optional map names",
+      "maya_id": "MAYA-020",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-ui-hotkeys-icons-001.json",
+      "title": "Maya UI/Hotkeys/Shelf Icons",
+      "artifact_kind": "workflow",
+      "source_claim": "historical technical notes",
+      "summary": "DPI-aware UI, hotkey diagnostics, shelf icon dimensions",
+      "maya_id": "MAYA-013",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "MAYA_cloude/full/maya-uv-checker-interop-001.json",
+      "title": "UV Checker Shader Interoperability",
+      "artifact_kind": "workflow",
+      "source_claim": "historical technical notes",
+      "summary": "Temporarily override and later restore existing shader assignment",
+      "maya_id": "MAYA-002",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "vlad_chok_maya_clipping_checker_tool_knowledge.json",
+      "title": "Clipping Checker",
+      "artifact_kind": "tool",
+      "source_claim": "knowledge dossier; no executable code recovered",
+      "summary": "Knowledge dossier for geometry clipping QA, with historical test claims not independently validated",
+      "maya_id": "MAYA-022",
+      "source_recovered": false,
+      "current_maya_verified": false
+    },
+    {
+      "archive_member": "maya_tool_dev_knowledge.md",
+      "title": "Maya Tool Development Knowledge",
+      "artifact_kind": "methodology",
+      "source_claim": "source MD not committed pending final privacy and provenance review",
+      "summary": "Maya API selection, viewport picking, ID maps, UV shell picker and offline test patterns",
+      "maya_id": null,
+      "source_recovered": false,
+      "current_maya_verified": false
+    }
+  ],
+  "duplicate_candidates": [
+    "vlad_chok_maya_uv_padding_visualizer_knowledge.json",
+    "vlad_chok_maya_uv_quick_tools_knowledge.json",
+    "vlad_chok_smart_hard_edge_tool_knowledge.json"
+  ],
+  "no_source_uploaded": true,
+  "note": "Full documents remain in uploaded archives, not in GitHub. Text content was not yet copied as original files due to privacy review; this file indexes safe topics."
+}
