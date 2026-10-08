@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "RECOVERY_D_SOURCE_IMPORT",
+  "phase": "RECOVERY_E_DEPENDENCY_DISCOVERY",
   "evidence_note": "Two source-text reconstructions uploaded from recoverable historical Python file attachments. Text extraction preserved source-level content but original byte hashes are not yet matched. No Maya runtime verification.",
   "entries": [
     {
@@ -57,6 +57,18 @@
       "notes": "Two extracted historical Python variants recovered; code depends on missing GN_source modules (GN_GetSelection, GN_Print, GN_Name, fbx_utils). Neither dependency completeness nor execution in Maya verified. Clean variant filename does not imply runtime verification.",
       "additional_sources": [
         "recovery/originals/GN_Import_clean.py"
+      ],
+      "missing_file_leads": [
+        "GN_Export.py",
+        "GN_ImportExport.mel",
+        "GN_GetSelection.py",
+        "GN_Name.py",
+        "GN_Print.py",
+        "get_element.py",
+        "parse_fbx.py",
+        "data_types.py",
+        "GN_CheckMeshIntegrity.py",
+        "GN_FixMeshIntegrity.py"
       ]
     },
     {
@@ -67,7 +79,8 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": "Viewport gradient shader remains design-only lead; do not conflate with Maya ID Map Picker."
+      "notes": "Historical local diagnostic listing confirms filename only; original executable source not recovered.",
+      "file_lead": "vlad_value_gradient_preview.py"
     },
     {
       "id": "MAYA-007",
@@ -87,7 +100,7 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": null
+      "notes": "Maya AI Bridge source not recovered. Generic bridge.py filename found in historical listing but cannot be attributed to AI Bridge."
     },
     {
       "id": "MAYA-009",
@@ -97,7 +110,8 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": null,
-      "notes": null
+      "notes": null,
+      "file_lead": "shelf_VLAD_CHOK.mel"
     },
     {
       "id": "MAYA-010",
@@ -148,6 +162,17 @@
       "provenance": "historical Python file attachment",
       "source_path": "recovery/originals/id_map_picker_with_uv_shell_picker.py",
       "notes": "Two recovered source-text variants: id_map_picker_with_uv_shell_picker.py and id_map_picker_with_uv_shell_picker_padding.py. Byte-identity and Maya tests pending."
+    },
+    {
+      "id": "MAYA-015",
+      "name": "RizomUV Bridge",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "sanitized historical file listing",
+      "file_lead": "RizomUVBridge.py",
+      "source_path": null,
+      "notes": "Filename only, no source."
     }
   ]
 }
