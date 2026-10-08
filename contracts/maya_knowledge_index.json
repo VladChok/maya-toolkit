@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0",
-  "phase": "RECOVERY_F_STATIC_AUDIT",
-  "evidence_note": "Two source-text reconstructions uploaded from recoverable historical Python file attachments. Text extraction preserved source-level content but original byte hashes are not yet matched. No Maya runtime verification.",
+  "phase": "RECOVERY_G_ARCHIVE_AUDITED",
+  "evidence_note": "Final archival reconciliation: 9 historical Python files representing 4 tools are source-recovered; 3 knowledge JSON dossiers; 8/9 historical source files pass Python AST, with GN_Import.py failing at line 300; 9/9 GitHub blobs match historical attachments after documented newline normalization, not raw-byte identity; no current Maya runtime validation.",
   "entries": [
     {
       "id": "MAYA-001",
@@ -11,8 +11,9 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": "recovery/originals/uv_shell_picker_v27_lines_truth_no_pulse.py",
-      "notes": "Recovered extracted-source revisions v19, v21, v23, v27 under recovery/originals/; v26 pulse variant mentioned but not imported. Byte-for-byte equality and Maya runtime tests pending.",
-      "static_audit": "AST_PASS"
+      "notes": "Recovered extracted-source revisions v19, v21, v23, v27 under recovery/originals/; v26 pulse variant mentioned but not imported. Raw-byte equality is false; normalized text match is confirmed; Maya runtime tests pending.",
+      "static_audit": "AST_PASS",
+      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ"
     },
     {
       "id": "MAYA-002",
@@ -75,7 +76,8 @@
       "blockers": [
         "historical syntax error",
         "missing package dependencies"
-      ]
+      ],
+      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ"
     },
     {
       "id": "MAYA-006",
@@ -127,8 +129,9 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": "recovery/originals/vlad_project_checklist.py",
-      "notes": "Scene-persistent network-node JSON checklist; Maya 2026 PySide6 with PySide2 fallback. Original code recovered as extracted text. Runtime and byte identity unverified.",
-      "static_audit": "AST_PASS"
+      "notes": "Scene-persistent network-node JSON checklist; Maya 2026 PySide6 with PySide2 fallback. Original code recovered as extracted text. Normalized text match confirmed, raw bytes differ; runtime unverified.",
+      "static_audit": "AST_PASS",
+      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ"
     },
     {
       "id": "MAYA-011",
@@ -168,8 +171,9 @@
       "maya_verified": false,
       "provenance": "historical Python file attachment",
       "source_path": "recovery/originals/id_map_picker_with_uv_shell_picker.py",
-      "notes": "Two recovered source-text variants: id_map_picker_with_uv_shell_picker.py and id_map_picker_with_uv_shell_picker_padding.py. Byte-identity and Maya tests pending.",
-      "static_audit": "AST_PASS"
+      "notes": "Two recovered source-text variants: id_map_picker_with_uv_shell_picker.py and id_map_picker_with_uv_shell_picker_padding.py. Normalized text match confirmed; raw bytes differ and Maya tests pending.",
+      "static_audit": "AST_PASS",
+      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ"
     },
     {
       "id": "MAYA-015",
@@ -183,5 +187,18 @@
       "notes": "Filename only, no source."
     }
   ],
-  "audit_path": "contracts/recovery_f_audit.json"
+  "audit_path": "contracts/recovery_f_audit.json",
+  "final_audit_path": "docs/recovery/RECOVERY-G.md",
+  "intake_protocol_path": "docs/recovery/IMPORT-H.md",
+  "recovery_summary": {
+    "candidates": 15,
+    "candidates_with_source": 4,
+    "candidates_without_source": 11,
+    "python_variants": 9,
+    "knowledge_dossiers": 3,
+    "python_ast_pass": 8,
+    "python_ast_fail": 1,
+    "maya_runtime_verified": 0,
+    "production_promotions": 0
+  }
 }
