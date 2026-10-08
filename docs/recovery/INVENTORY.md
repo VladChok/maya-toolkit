@@ -1,31 +1,39 @@
-# Recovery candidates — unverified discovery list
+# Maya Toolkit — current recovery inventory
 
-**Scope:** Initial leads from project conversation context only. These are not assertions that code has been found, installed or tested.
+**Checkpoint:** RECOVERY_G (2026-10-08)
 
-| ID | Candidate | Recovery focus | Current state |
+The authoritative machine-readable catalogue is [maya_knowledge_index.json](../../contracts/maya_knowledge_index.json). This document is the human-oriented overview; the original A–F checkpoint documents remain intact.
+
+## Inventory overview
+- **15** candidate tool families
+- **4** with historical Python source recovered (9 source variants)
+- **3** with technical JSON dossiers but no executable source
+- **8** with other leads or workflow notes
+- **0** newly verified via live Maya runtime in this recovery program
+
+| ID | Tool | Evidence | Current classification |
 |---|---|---|---|
-| MAYA-001 | UV Shell Picker | viewport shell selection, ID palette, overlays, v19–v21 references | LEAD |
-| MAYA-002 | UV Padding Visualizer | UV spacing visualization in pixels | LEAD |
-| MAYA-003 | UV Quick Tools | command/UI/UV-processing separation | LEAD |
-| MAYA-004 | Smart Hard Edge | topology-aware edge loop selection | LEAD |
-| MAYA-005 | GN Import/Export | Maya ↔ ZBrush / GoZ, MEL and Python | LEAD |
-| MAYA-006 | Viewport Gradient Preview | grayscale/value input + ID mask → gradient colors in Maya viewport | LEAD |
-| MAYA-007 | V-Ray HDRI Tools | dome light / HDRI rotation controls | LEAD |
-| MAYA-008 | Maya AI Bridge | local agent-to-Maya control architecture | LEAD |
-| MAYA-009 | Modeling Pie Menu | marking menus, hotkeys, shelves | LEAD |
-| MAYA-010 | Project Checklist | Maya scene checks and persisted state | LEAD |
-| MAYA-011 | Substance Shader Generator | investigate v1.8.0 reference, Maya relevance | LEAD |
-| MAYA-012 | V-Ray Hair Cards | material/viewport/render pipeline | LEAD |
-| MAYA-013 | Maya Configuration | Maya 2026.2 portability/configuration | LEAD |
+| MAYA-001 | UV Shell Picker | v19/v21/v23/v27 Python | SOURCE_RECOVERED |
+| MAYA-002 | UV Padding Visualizer | knowledge JSON | LEAD + KNOWLEDGE |
+| MAYA-003 | UV Quick Tools | knowledge JSON | LEAD + KNOWLEDGE |
+| MAYA-004 | Smart Hard Edge | knowledge JSON | LEAD + KNOWLEDGE |
+| MAYA-005 | GN Import/Export | GN Import original and clean Python variants, exporter/dependencies missing | SOURCE_RECOVERED + BLOCKED |
+| MAYA-006 | Viewport Gradient Preview | filename lead | LEAD |
+| MAYA-007 | V-Ray HDRI Tools | documented historical workflow | LEAD + WORKFLOW NOTE |
+| MAYA-008 | Maya AI Bridge | past discussion only | LEAD |
+| MAYA-009 | Modeling Pie Menu | custom shelf filename lead | LEAD |
+| MAYA-010 | Project Checklist | Python source | SOURCE_RECOVERED |
+| MAYA-011 | Substance Shader Generator | historic design | LEAD; review cross-DCC scope |
+| MAYA-012 | V-Ray Hair Cards | historical design | LEAD |
+| MAYA-013 | Maya Configuration | settings/history | LEAD |
+| MAYA-014 | ID Map Picker + UV Shell Picker | two Python variants | SOURCE_RECOVERED |
+| MAYA-015 | RizomUV Bridge | filename lead | LEAD |
 
-## Known design brief: MAYA-006
-Goal: lightweight hand-painted diffuse/color preview in **Maya viewport**, avoiding the need to switch to Blender for basic texture inspection. Inputs discussed: grayscale/value texture, ID mask and configurable color gradient (roughly 3–4 stops). Exact implementation, renderer restrictions, texture interpretation and shader source are not yet recovered.
+**Distinction:** SOURCE_RECOVERED ≠ AST_PASS ≠ MAYA_VERIFIED ≠ production-ready.
 
-## Required evidence for promotion
-- Original source, link, or explicit user-provided file
-- Date/version and provenance (if known)
-- Dependencies and Maya environment
-- Current working behavior vs unresolved limitations
-- Test procedure and result
+## Next
+- [Final audit](RECOVERY-G.md)
+- [Additional MD intake protocol](IMPORT-H.md)
+- [Static audit](../../contracts/recovery_f_audit.json)
 
-Do not guess missing evidence.
+No production scripts were promoted. Keep all archived originals intact.
