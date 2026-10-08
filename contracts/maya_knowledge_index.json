@@ -11,7 +11,7 @@
       "maya_verified": false,
       "provenance": "project conversation context",
       "source_path": "recovery/originals/uv_shell_picker_v27_lines_truth_no_pulse.py",
-      "notes": "v27 recovered file; earlier versions v19/v21/v23 and v26 rejection are known but not yet imported. Extracted-text copy, byte identity unproven."
+      "notes": "Recovered extracted-source revisions v19, v21, v23, v27 under recovery/originals/; v26 pulse variant mentioned but not imported. Byte-for-byte equality and Maya runtime tests pending."
     },
     {
       "id": "MAYA-002",
@@ -141,7 +141,7 @@
       "maya_verified": false,
       "provenance": "historical Python file attachment",
       "source_path": "recovery/originals/id_map_picker_with_uv_shell_picker.py",
-      "notes": "Integrated ID assignment with embedded UV shell picker; source text restored, exact original byte identity unproven. Padding variant known, not yet imported."
+      "notes": "Two recovered source-text variants: id_map_picker_with_uv_shell_picker.py and id_map_picker_with_uv_shell_picker_padding.py. Byte-identity and Maya tests pending."
     }
   ]
 }
