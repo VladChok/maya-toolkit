@@ -46,3 +46,18 @@ Upload just the JSON report for review. Before running, save important work or o
 Any crash, unexpected scene mutation, persistent hotkey change, undo stack anomaly, reference deletion, unclosed UI/selection callback, or uncontrolled file write => stop and record exact action and Maya console output.
 
 No test has been run inside Maya by ChatGPT; user-provided report is needed to classify per-tool runtime status.
+
+
+## K1 — User-executed Maya evidence (2026-10-09, 17:35 local)
+
+Evidence type: user-pasted Maya Script Editor output from `maya_smoke_k.py`; JSON file itself not uploaded. Do not mark output as independently reviewed from JSON.
+
+**17/17 printed checks PASS**:
+- Dependency presence (5): PIL, PySide6, maya, numpy, shiboken6.
+- Sources AST (10): Center Pivot local original + repo variant, Clipping Checker + launcher, Gradient Preview, Live Thickness, Modeling Pie, UV Padding fullscreen/texture checker/viewer.
+- Runtime (1): `runtime_center_pivot_original` PASS — temp cube.
+- Scene-path check (1): `scene_path_unchanged` PASS.
+
+Report was written locally to `maya_smoke_k_20261009_173529.json` in Windows Temp. Output gives no evidence of runtime behavior for the other nine source modules or full functional QA. No automatic production promotion or merge into `main`.
+
+**K1 verdict: PASS (bounded).** Proceed to **K2 controlled UI/runtime verification** in throwaway scenes; avoid installing Modeling Pie hotkeys or modifying production scenes.
