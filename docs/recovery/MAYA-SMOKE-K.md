@@ -76,3 +76,7 @@ Evidence classification:
 - Current Maya 2026.3 full functional cycle including PNG output + material assignment + Viewport 2.0: **NOT RE-EXECUTED IN THIS SESSION**.
 - Decision: **KEEP AS BASELINE**, do not refactor preemptively. Future additions (ID masks, RGB group gradients) must be implemented in separate feature branches, retaining this stable MVP.
 - No automatic promotion to production based only on historical verification.
+
+## K2 / UV Padding Viewer — UI_OPEN PASS
+
+User reports `maya_uv_padding_viewer.show_ui()` successfully opens the UI inside Maya. Evidence: current user observation. **UI_OPEN PASS**; actual UV drawing, live overlays, docking behavior, padding measurement, teardown and scene stability are **NOT YET TESTED** in this session. Do not promote to functional PASS or production-ready based on UI opening alone.
