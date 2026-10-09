@@ -61,3 +61,15 @@ All eight package sources passed Python 3 syntax parsing and 8/8 package content
 The separate uploaded full 163-file Maya ZIP remains the archival source. Third-party scripts, icon packs and files with paths/credentials stay outside this GitHub import.
 
 **Next step:** extract `maya-source-import-J2-ready.zip` locally and run `import_to_github.ps1` to push the seven still-missing source files into `recovery/local-intake`. Verify the PR diff before any merge.
+
+## J2 verified completion — 2026-10-09
+
+The previously pending local import **was executed and pushed** by the user.
+
+- User-reported pushed commit: `a8c1b51` (`recovery J2: preserve original Maya tools`).
+- GitHub read-back independently confirmed the existence of **all nine** files under `intake/own/scripts/`: eight historical originals including `center_pivot_fast_local_original.py`, plus the previously staged `center_pivot_fast.py`.
+- Eight files were added in this commit; earlier `center_pivot_fast.py` was preserved unchanged.
+- `center_pivot_fast.py` and `center_pivot_fast_local_original.py` differ and must be compared before any promotion.
+- Git line-ending warnings are not push errors. Do not infer byte identity of working-tree files from Git normalization.
+- The earlier section stating the seven files are pending is superseded by this completion record.
+- No live Maya tests were conducted; the review branch must not be merged automatically.
