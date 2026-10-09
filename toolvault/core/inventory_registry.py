@@ -28,7 +28,7 @@ VERIFICATION = {"REPORTED", "STATIC_CHECKED", "VERIFIED", "UNKNOWN"}
 SOURCE_KINDS = {"PURCHASED", "OWN", "EXTERNAL", "UNKNOWN"}
 SUBJECT_TABLE = {"family": "tool_family", "package": "tool_package",
                  "candidate": "file_candidate"}
-ABSOLUTE = re.compile(r"(?i)(?:[a-z]:[\\/]|\\\\|/(?:Users|home)/)")
+ABSOLUTE = re.compile(r"(?i)(?:(?<![A-Za-z0-9])[a-z]:[\\/]|\\\\)")
 MAX_ROWS = 25000
 
 
@@ -48,13 +48,34 @@ def _id(value: object, label: str) -> str:
     return value
 
 
-def _text(value: object, label: str, maximum: int = 512) -> str:
+def _has_absolute_path(value: str) -> bool:
+    # Drive-absolute and UNC paths can appear in the middle of prose.
+    if ABSOLUTE.search(value):
+        return True
+    for index, char in enumerate(value):
+        if char not in ("/", chr(92)):
+            continue
+        boundary = index == 0 or value[index - 1].isspace() or value[index - 1] in "([{'\"=,:;"
+        if (boundary and index + 1 < len(value)
+                and not value[index + 1].isspace()
+                and value[index + 1] not in ("/", chr(92))):
+            return True
+    return False
+
+
+def _free_text(value: object, label: str, maximum: int = 512) -> str:
     if (not isinstance(value, str) or len(value) > maximum
-            or "\x00" in value or "\r" in value or "\n" in value
-            or ABSOLUTE.search(value) or "/" in value or chr(92) in value):
+            or any(char in value for char in ("\x00", "\r", "\n"))
+            or _has_absolute_path(value)):
         raise RegistryError(f"invalid or local path in {label}")
     return value
 
+
+def _token_text(value: object, label: str, maximum: int = 512) -> str:
+    value = _free_text(value, label, maximum)
+    if "/" in value or chr(92) in value:
+        raise RegistryError(f"invalid {label}")
+    return value
 
 def _enum(value: object, allowed: set[str], label: str) -> str:
     if not isinstance(value, str) or value not in allowed:
@@ -106,7 +127,7 @@ def _prepare(records: dict, root_id: str) -> dict[str, list[tuple]]:
             unique("provenance", row["provenance_id"]),
             _enum(row["origin_kind"], {"filesystem_metadata", "manual_record", "manifest"}, "origin kind"),
             _id(row["local_ref_id"], "local reference"),
-            _text(row["observed_at"], "observed at", 40),
+            _token_text(row["observed_at"], "observed at", 40),
             _enum(row["trust_level"], {"FACT", "REPORTED", "UNKNOWN"}, "trust level"),
         ))
 
@@ -119,7 +140,7 @@ def _prepare(records: dict, root_id: str) -> dict[str, list[tuple]]:
             unique("candidate", row["candidate_id"]), row["root_id"],
             _relative(row["relative_path"]), _integer(row["size_bytes"], "size"),
             _integer(row["mtime_ns"], "mtime"),
-            _text(row["suffix"], "suffix", 20),
+            _token_text(row["suffix"], "suffix", 20),
             _enum(row["inventory_status"], INVENTORY, "inventory status"),
             _id(row["provenance_id"], "provenance ID"),
         ))
@@ -128,8 +149,8 @@ def _prepare(records: dict, root_id: str) -> dict[str, list[tuple]]:
         row = _fields(row, ("family_id", "display_name", "description", "category_ids",
                             "inventory_status", "verification_status", "provenance_id"), "family")
         family_id = unique("family", row["family_id"])
-        name = _text(row["display_name"], "display name", 120)
-        description = _text(row["description"], "description")
+        name = _free_text(row["display_name"], "display name", 120)
+        description = _free_text(row["description"], "description")
         categories = row["category_ids"]
         if (not isinstance(categories, list) or not categories or len(categories) > 32
                 or len(set(map(str, categories))) != len(categories)):
@@ -152,7 +173,7 @@ def _prepare(records: dict, root_id: str) -> dict[str, list[tuple]]:
                             "license_status", "provenance_id"), "package")
         output["tool_package"].append((
             unique("package", row["package_id"]), _id(row["family_id"], "family ID"),
-            _text(row["version_label"], "version", 80),
+            _free_text(row["version_label"], "version", 80),
             _enum(row["source_kind"], SOURCE_KINDS, "source kind"),
             _enum(row["license_status"], {"cleared", "restricted", "unknown"}, "license"),
             _id(row["provenance_id"], "provenance ID"),
@@ -166,15 +187,15 @@ def _prepare(records: dict, root_id: str) -> dict[str, list[tuple]]:
         limitations = row["limitations"]
         if not isinstance(limitations, list) or len(limitations) > 32:
             raise RegistryError("invalid evidence limitations")
-        limitations = [_text(value, "evidence limitation") for value in limitations]
+        limitations = [_free_text(value, "evidence limitation") for value in limitations]
         output["evidence"].append((
             unique("evidence", row["evidence_id"]), subject_type,
             _id(row["subject_id"], "evidence subject"),
             _enum(row["grade"], GRADES, "evidence grade"),
-            _text(row["claim"], "evidence claim"),
+            _free_text(row["claim"], "evidence claim"),
             _id(row["local_ref_id"], "evidence local reference"),
             json.dumps(limitations, ensure_ascii=False, separators=(",", ":")),
-            _text(row["recorded_at"], "recorded at", 40),
+            _token_text(row["recorded_at"], "recorded at", 40),
             _id(row["provenance_id"], "provenance ID"),
         ))
 
@@ -194,7 +215,7 @@ def _prepare(records: dict, root_id: str) -> dict[str, list[tuple]]:
         output["claim"].append((
             unique("claim", row["claim_id"]), subject_type,
             _id(row["subject_id"], "claim subject"),
-            _id(row["field"], "claim field"), _text(row["value"], "claim value"),
+            _id(row["field"], "claim field"), _free_text(row["value"], "claim value"),
             _enum(row["claim_class"], {"FACT", "ANALYZER_INFERENCE", "REPORTED", "RUNTIME_RESULT"}, "claim class"),
             None if row["evidence_id"] is None else _id(row["evidence_id"], "evidence ID"),
             _id(row["provenance_id"], "provenance ID"),
@@ -266,7 +287,7 @@ def build_registry(path: Path, records: dict, *, generation_id: str = "synthetic
     """Build one new synthetic generation; never scan source directories."""
     generation_id = _id(generation_id, "generation ID")
     root_id = _id(root_id, "root ID")
-    built_at = _text(built_at, "built at", 40)
+    built_at = _token_text(built_at, "built at", 40)
     prepared = _prepare(records, root_id)
     path = Path(path)
     if path.exists() or path.is_symlink():
@@ -394,9 +415,9 @@ class InventoryRegistry:
                 cursor: str | None = None, limit: int = 30) -> dict:
         if not isinstance(query, str) or len(query) > 128:
             raise CatalogError(400, "bad_query", "Query too long")
-        if category and (not isinstance(category, str) or not ID.fullmatch(category)):
+        if not isinstance(category, str) or (category and not ID.fullmatch(category)):
             raise CatalogError(400, "bad_category", "Invalid category")
-        if sort not in {"name", "category"}:
+        if not isinstance(sort, str) or sort not in {"name", "category"}:
             raise CatalogError(400, "bad_sort", "Invalid sort")
         if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 100:
             raise CatalogError(400, "bad_limit", "Limit out of range")

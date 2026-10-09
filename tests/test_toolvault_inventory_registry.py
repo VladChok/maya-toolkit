@@ -224,6 +224,71 @@ class RegistryFoundationTests(unittest.TestCase):
             self.assertNotIn("fixture/tool.py", payload)
             self.assertNotIn(str(self.root), payload)
 
+    def test_free_text_allows_safe_separators_and_keeps_revision_stable(self):
+        records = synthetic_registry()
+        records["tool_families"][0]["display_name"] = "Shelf/Tools"
+        records["tool_families"][0]["description"] = (
+            "Maps A/B and Ctrl" + chr(92) + "Shift; see https://example.test/help"
+        )
+        records["tool_packages"][0]["version_label"] = "2026/1"
+        records["evidence"][0]["claim"] = "Synthetic input/output report"
+        records["evidence"][0]["limitations"] = ["A" + chr(92) + "B is only notation"]
+        records["claims"][0]["value"] = "A/B"
+        revision = self.build(records)
+        another = self.root / "same.sqlite"
+        self.assertEqual(revision, build_registry(another, copy.deepcopy(records)))
+        with InventoryRegistry(self.path) as registry:
+            result = registry.catalog(query="A/B")
+            self.assertEqual(len(result["items"]), 1)
+            self.assertEqual(result["items"][0]["description"],
+                             records["tool_families"][0]["description"])
+            self.assertEqual(registry.connection.execute(
+                "SELECT version_label FROM tool_package WHERE package_id='package-000'"
+            ).fetchone()[0], "2026/1")
+
+    def test_free_text_rejects_absolute_paths_inside_prose(self):
+        backslash = chr(92)
+        examples = (
+            "Open C:" + backslash + "Users" + backslash + "private",
+            "See " + backslash * 2 + "server" + backslash + "share",
+            "Read /tmp/private",
+            "See (" + backslash + "Windows" + backslash + "private)",
+        )
+        for value in examples:
+            with self.subTest(value=value):
+                records = synthetic_registry()
+                records["tool_families"][0]["description"] = value
+                with self.assertRaisesRegex(RegistryError, "local path"):
+                    self.build(records)
+                self.assertFalse(self.path.exists())
+
+    def test_catalog_invalid_types_return_400(self):
+        self.build()
+        cases = (
+            ({"query": []}, "bad_query"),
+            ({"query": None}, "bad_query"),
+            ({"category": []}, "bad_category"),
+            ({"category": {}}, "bad_category"),
+            ({"category": 0}, "bad_category"),
+            ({"category": False}, "bad_category"),
+            ({"category": None}, "bad_category"),
+            ({"sort": []}, "bad_sort"),
+            ({"sort": {}}, "bad_sort"),
+            ({"cursor": []}, "bad_cursor"),
+            ({"cursor": {}}, "bad_cursor"),
+            ({"cursor": 0}, "bad_cursor"),
+            ({"limit": []}, "bad_limit"),
+            ({"limit": False}, "bad_limit"),
+            ({"limit": "1"}, "bad_limit"),
+        )
+        with InventoryRegistry(self.path) as registry:
+            for arguments, code in cases:
+                with self.subTest(arguments=arguments):
+                    with self.assertRaises(CatalogError) as caught:
+                        registry.catalog(**arguments)
+                    self.assertEqual((caught.exception.status, caught.exception.code),
+                                     (400, code))
+
     def test_reader_rejects_tampered_revision(self):
         self.build()
         connection = sqlite3.connect(self.path)
