@@ -65,3 +65,14 @@ Report was written locally to `maya_smoke_k_20261009_173529.json` in Windows Tem
 ## K2 / Gradient Preview UI first result — 2026-10-09
 
 User confirmed that `vlad_value_gradient_preview.show_ui()` opened the UI in Maya without error. **Result: UI_OPEN PASS (user-observed)**. This does not establish successful VALUE texture loading, gradient generation, material assignment, viewport appearance, or scene-save behavior. Continue with a disposable scene and a non-production grayscale fixture. No runtime tests for those downstream operations have yet been reported.
+
+## K2 / Gradient Preview historical functional verification
+
+User reports that the Gradient Preview worked in previous hands-on testing and **its code has not been changed since those tests**. Current-session observation: `show_ui()` opened without error.
+
+Evidence classification:
+- UI open: **PASS / CURRENT USER OBSERVED**.
+- Gradient/texture generation and overall tool functioning: **HISTORICALLY VERIFIED / USER REPORTED**.
+- Current Maya 2026.3 full functional cycle including PNG output + material assignment + Viewport 2.0: **NOT RE-EXECUTED IN THIS SESSION**.
+- Decision: **KEEP AS BASELINE**, do not refactor preemptively. Future additions (ID masks, RGB group gradients) must be implemented in separate feature branches, retaining this stable MVP.
+- No automatic promotion to production based only on historical verification.
