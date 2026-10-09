@@ -61,3 +61,7 @@ Evidence type: user-pasted Maya Script Editor output from `maya_smoke_k.py`; JSO
 Report was written locally to `maya_smoke_k_20261009_173529.json` in Windows Temp. Output gives no evidence of runtime behavior for the other nine source modules or full functional QA. No automatic production promotion or merge into `main`.
 
 **K1 verdict: PASS (bounded).** Proceed to **K2 controlled UI/runtime verification** in throwaway scenes; avoid installing Modeling Pie hotkeys or modifying production scenes.
+
+## K2 / Gradient Preview UI first result — 2026-10-09
+
+User confirmed that `vlad_value_gradient_preview.show_ui()` opened the UI in Maya without error. **Result: UI_OPEN PASS (user-observed)**. This does not establish successful VALUE texture loading, gradient generation, material assignment, viewport appearance, or scene-save behavior. Continue with a disposable scene and a non-production grayscale fixture. No runtime tests for those downstream operations have yet been reported.
