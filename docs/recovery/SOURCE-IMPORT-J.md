@@ -38,3 +38,26 @@ The full local ZIP (163 files) is preserved as the user's source-of-truth collec
 
 ## Intended next operation
 Transfer the eight-file local reviewed subset using authenticated local git (or individual connector writes), then submit branch review. No assertion that these eight files are currently all uploaded to GitHub.
+
+
+## SOURCE_IMPORT_J2 — review package (2026-10-09)
+
+**State: LOCAL PACKAGE PREPARED; GitHub push of remaining seven files NOT YET EXECUTED.**
+
+The pre-existing review branch contains `intake/own/scripts/center_pivot_fast.py`. A ready-to-import package was built locally with **eight historical files**, SHA256 manifest and `import_to_github.ps1`, targeting this exact branch. The importer verifies SHA256, requires a clean Git worktree, refuses overwriting different existing files, and only creates a commit when something changed.
+
+Source paths:
+- `scripts/by_vlad_chok_measure_cylinder_tool.py`
+- `scripts/center_pivot_fast.py`
+- `scripts/live_thickness_tool.py`
+- `scripts/select_missing_single_hard_edges.py`
+- `scripts/single_hard_edges.py`
+- `scripts/double_hard_edges.py`
+- `scripts/test_by_vlad_chok_measure_cylinder_tool.py`
+- `scripts/vlad_project_checklist.py`
+
+All eight package sources passed Python 3 syntax parsing and 8/8 package content hashes matched the embedded manifest. **No Maya runtime test performed.** Original content was not modified. This pass does not certify copyright ownership or redistribution rights.
+
+The separate uploaded full 163-file Maya ZIP remains the archival source. Third-party scripts, icon packs and files with paths/credentials stay outside this GitHub import.
+
+**Next step:** extract `maya-source-import-J2-ready.zip` locally and run `import_to_github.ps1` to push the seven still-missing source files into `recovery/local-intake`. Verify the PR diff before any merge.
