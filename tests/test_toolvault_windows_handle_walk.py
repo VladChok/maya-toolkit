@@ -1,6 +1,7 @@
 """Real Windows/NTFS synthetic-tree proof and explicitly labeled mock checks."""
 import ctypes
 import os
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -165,6 +166,61 @@ class WindowsHandleWalkProof(unittest.TestCase):
         rows = walker.walk_handle(self.handle)
         self.assertEqual([item.relative_path for item in rows], [name])
 
+    def test_handle_closes_after_recursive_enumeration_error(self):
+        (self.root / "nested").mkdir()
+        opened = []
+        original_open = walker._open_relative
+        original_entries = walker._entries
+
+        def track_open(parent, name, directory):
+            handle = original_open(parent, name, directory)
+            opened.append(handle)
+            return handle
+
+        def fail_in_child(handle):
+            if handle != self.handle:
+                raise walker.WalkError("synthetic_enumeration_error")
+            yield from original_entries(handle)
+
+        with mock.patch.object(walker, "_open_relative", side_effect=track_open), \
+                mock.patch.object(walker, "_entries", side_effect=fail_in_child), \
+                mock.patch.object(walker, "_close", wraps=walker._close) as closed:
+            with self.assertRaises(walker.WalkError) as caught:
+                walker.walk_handle(self.handle)
+        self.assertEqual(caught.exception.reason, "synthetic_enumeration_error")
+        self.assertEqual(len(opened), 1)
+        closed.assert_called_once_with(opened[0])
+        self.assertTrue(walker._info(self.handle)["directory"])
+
+    def test_child_handle_closes_after_recursive_depth_error(self):
+        (self.root / "nested").mkdir()
+        opened = []
+        original_open = walker._open_relative
+
+        def track_open(parent, name, directory):
+            handle = original_open(parent, name, directory)
+            opened.append(handle)
+            return handle
+
+        with mock.patch.object(walker, "_open_relative", side_effect=track_open), \
+                mock.patch.object(walker, "_close", wraps=walker._close) as closed:
+            with self.assertRaises(walker.WalkError) as caught:
+                walker.walk_handle(self.handle, max_depth=0)
+        self.assertEqual(caught.exception.reason, "depth_limit")
+        self.assertEqual(len(opened), 1)
+        closed.assert_called_once_with(opened[0])
+        self.assertTrue(walker._info(self.handle)["directory"])
+
+    def test_new_root_handle_closes_after_validation_error(self):
+        with mock.patch.object(walker, "_info",
+                               side_effect=walker.WalkError("synthetic_info_error")), \
+                mock.patch.object(walker, "_close", wraps=walker._close) as closed:
+            with self.assertRaises(walker.WalkError) as caught:
+                walker.open_root(self.root)
+        self.assertEqual(caught.exception.reason, "synthetic_info_error")
+        closed.assert_called_once()
+        self.assertTrue(walker._info(self.handle)["directory"])
+
     def test_mocked_identity_and_volume_mismatch_fail_closed(self):
         (self.root / "item.py").write_text("synthetic", encoding="utf-8")
         original = walker._info
@@ -179,6 +235,79 @@ class WindowsHandleWalkProof(unittest.TestCase):
             with self.assertRaises(walker.WalkError) as caught:
                 walker.walk_handle(self.handle)
         self.assertEqual(caught.exception.reason, "volume_mismatch")
+
+
+@unittest.skipUnless(os.name == "nt", "Windows ABI requires Windows")
+class DirectoryBufferParserTests(unittest.TestCase):
+    @staticmethod
+    def record(name="a", *, next_offset=0, total=None):
+        encoded = name.encode("utf-16-le")
+        size = total if total is not None else (next_offset or 104 + len(encoded))
+        data = bytearray(size)
+        struct.pack_into("<I", data, 0, next_offset)
+        struct.pack_into("<II", data, 56, walker.FILE_ATTRIBUTE_DIRECTORY,
+                         len(encoded))
+        struct.pack_into("<Q", data, 96, 42)
+        data[104:104 + len(encoded)] = encoded
+        return data
+
+    def reject(self, data):
+        with self.assertRaises(walker.WalkError) as caught:
+            walker._parse_dir_buffer(bytes(data))
+        self.assertEqual(caught.exception.reason, "malformed_enumeration")
+
+    def test_exact_windows_abi_layout(self):
+        walker._validate_dir_info_abi()
+        self.assertEqual(ctypes.sizeof(ctypes.c_wchar), 2)
+        self.assertEqual(ctypes.alignment(walker._DirInfo), 8)
+        self.assertEqual(ctypes.sizeof(walker._DirInfo), 112)
+        self.assertEqual({name: getattr(walker._DirInfo, name).offset
+                          for name, _ in walker._DirInfo._fields_}, {
+            "NextEntryOffset": 0, "FileIndex": 4, "CreationTime": 8,
+            "LastAccessTime": 16, "LastWriteTime": 24, "ChangeTime": 32,
+            "EndOfFile": 40, "AllocationSize": 48, "FileAttributes": 56,
+            "FileNameLength": 60, "EaSize": 64, "ShortNameLength": 68,
+            "ShortName": 70, "FileId": 96, "FileName": 104})
+
+    def test_valid_final_without_padding_and_two_record_chain(self):
+        last = self.record("z")  # 106 bytes: no final padding is required.
+        self.assertEqual(len(last), 106)
+        self.assertEqual([row[0] for row in walker._parse_dir_buffer(last)], ["z"])
+        first = self.record("a", next_offset=112, total=112)
+        self.assertEqual([row[0] for row in walker._parse_dir_buffer(first + last)],
+                         ["a", "z"])
+
+    def test_truncated_header_and_name_lengths(self):
+        self.reject(bytes(105))
+        for name_length in (0, 1, 4, 65536):
+            data = self.record()
+            struct.pack_into("<I", data, 60, name_length)
+            self.reject(data)
+
+    def test_name_cannot_cross_next_record_boundary(self):
+        first = self.record("a", next_offset=112, total=112)
+        second = self.record("b")
+        struct.pack_into("<I", first, 60, 10)
+        self.reject(first + second)
+
+    def test_next_offset_alignment_progress_and_buffer_bounds(self):
+        for next_offset in (1, 104, 106, 120):
+            data = self.record("a", next_offset=112, total=112)
+            struct.pack_into("<I", data, 0, next_offset)
+            self.reject(data)
+        self.reject(self.record("a", next_offset=112, total=112))
+
+    def test_bad_utf16_nul_and_short_name_length(self):
+        data = self.record()
+        data[104:106] = b"\x00\xd8"  # lone high surrogate
+        self.reject(data)
+        data = self.record()
+        data[104:106] = b"\x00\x00"
+        self.reject(data)
+        for short_length in (-1, 1, 25):
+            data = self.record()
+            struct.pack_into("<b", data, 68, short_length)
+            self.reject(data)
 
 
 if __name__ == "__main__":

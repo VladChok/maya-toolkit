@@ -2,11 +2,13 @@
 
 No source data stream is opened. The caller must supply an approved root handle;
 open_root is only a bootstrap helper and does not prove ancestor confinement.
+A completed result is bounded observations, not an atomic filesystem snapshot.
 """
 from __future__ import annotations
 
 import ctypes
 import os
+import struct
 import time
 from ctypes import wintypes
 from dataclasses import dataclass
@@ -218,41 +220,85 @@ def _info(handle: int) -> dict:
     }
 
 
+def _validate_dir_info_abi() -> None:
+    """Fail closed unless ctypes matches FILE_ID_BOTH_DIR_INFO on Windows."""
+    offsets = {
+        "NextEntryOffset": 0, "FileIndex": 4, "CreationTime": 8,
+        "LastAccessTime": 16, "LastWriteTime": 24, "ChangeTime": 32,
+        "EndOfFile": 40, "AllocationSize": 48, "FileAttributes": 56,
+        "FileNameLength": 60, "EaSize": 64, "ShortNameLength": 68,
+        "ShortName": 70, "FileId": 96, "FileName": 104,
+    }
+    if (ctypes.sizeof(ctypes.c_wchar) != 2 or ctypes.alignment(_DirInfo) != 8
+            or ctypes.sizeof(_DirInfo) != 112 or any(
+                getattr(_DirInfo, field).offset != offset
+                for field, offset in offsets.items())):
+        raise WalkError("unsupported_directory_abi")
+
+
+def _parse_dir_buffer(data: bytes) -> list[tuple[str, int, int]]:
+    """Parse one bounded directory reply; the API does not return byte count."""
+    _validate_dir_info_abi()
+    name_offset = _DirInfo.FileName.offset
+    minimum = name_offset + 2
+    result = []
+    offset = 0
+    while True:
+        if offset % 8 or offset + minimum > len(data):
+            raise WalkError("malformed_enumeration")
+        next_offset = struct.unpack_from("<I", data, offset)[0]
+        attributes, name_length = struct.unpack_from("<II", data, offset + 56)
+        short_length = struct.unpack_from("<b", data, offset + 68)[0]
+        file_id = struct.unpack_from("<Q", data, offset + 96)[0]
+        if short_length < 0 or short_length > 24 or short_length % 2:
+            raise WalkError("malformed_enumeration")
+        if next_offset:
+            if next_offset % 8 or next_offset < minimum:
+                raise WalkError("malformed_enumeration")
+            record_end = offset + next_offset
+            if record_end + minimum > len(data):
+                raise WalkError("malformed_enumeration")
+        else:
+            record_end = len(data)
+        name_start = offset + name_offset
+        name_end = name_start + name_length
+        if not name_length or name_length % 2 or name_end > record_end:
+            raise WalkError("malformed_enumeration")
+        try:
+            name = data[name_start:name_end].decode("utf-16-le", errors="strict")
+        except UnicodeDecodeError as exc:
+            raise WalkError("malformed_enumeration") from exc
+        if not name or chr(0) in name:
+            raise WalkError("malformed_enumeration")
+        if name not in {".", ".."}:
+            result.append((name, attributes, file_id))
+        if not next_offset:
+            return result
+        offset = record_end
+
+
 def _entries(handle: int):
-    buffer = ctypes.create_string_buffer(BUFFER_SIZE)
+    _validate_dir_info_abi()
+    # A uint64 array guarantees the documented eight-byte buffer alignment.
+    buffer = (ctypes.c_uint64 * (BUFFER_SIZE // 8))()
     first = True
     while True:
         kind = FILE_ID_BOTH_DIR_RESTART_CLASS if first else FILE_ID_BOTH_DIR_INFO_CLASS
         first = False
+        ctypes.memset(buffer, 0, BUFFER_SIZE)
         if not _kernel.GetFileInformationByHandleEx(
                 wintypes.HANDLE(handle), kind, buffer, BUFFER_SIZE):
             error = ctypes.get_last_error()
             if error == ERROR_NO_MORE_FILES:
                 return
             raise WalkError("enumeration_failed", win32_error=error)
-        offset = 0
-        while True:
-            if offset + ctypes.sizeof(_DirInfo) > BUFFER_SIZE:
-                raise WalkError("malformed_enumeration")
-            item = _DirInfo.from_buffer_copy(buffer, offset)
-            name_start = offset + _DirInfo.FileName.offset
-            length = item.FileNameLength
-            if length == 0 or length % 2 or name_start + length > BUFFER_SIZE:
-                raise WalkError("malformed_enumeration")
-            name = bytes(buffer[name_start:name_start + length]).decode(
-                "utf-16-le", errors="strict")
-            if name not in {".", ".."}:
-                yield name, item.FileAttributes, item.FileId & ((1 << 64) - 1)
-            if item.NextEntryOffset == 0:
-                break
-            if item.NextEntryOffset < ctypes.sizeof(_DirInfo) or item.NextEntryOffset % 8:
-                raise WalkError("malformed_enumeration")
-            offset += item.NextEntryOffset
+        reply = ctypes.string_at(ctypes.addressof(buffer), BUFFER_SIZE)
+        yield from _parse_dir_buffer(reply)
 
 
 def walk_handle(root_handle: int, *, max_depth: int = 20,
                 max_entries: int = 25000, max_seconds: float = 30.0) -> list[Entry]:
-    """Metadata-only traversal under an already trusted open directory handle."""
+    """Bounded metadata observations under a trusted handle, not an atomic snapshot."""
     _windows()
     if (not isinstance(max_depth, int) or isinstance(max_depth, bool) or max_depth < 0
             or not isinstance(max_entries, int) or isinstance(max_entries, bool)
