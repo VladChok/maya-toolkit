@@ -6,7 +6,7 @@ import json
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlencode, urlsplit
 
 from toolvault.core.catalog import Catalog, CatalogError
 
@@ -15,6 +15,8 @@ FIXTURE = HERE / "fixtures" / "catalog-v0.1.json"
 SOURCES = HERE / "fixtures" / "sources"
 UI = HERE / "ui"
 MAX_URL = 2048
+CATALOG_PATH = "/api/v1/catalog"
+MAX_CATALOG_QUERY = MAX_URL - len(CATALOG_PATH) - 1
 MAX_RESPONSE = 256 * 1024
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
 
@@ -93,7 +95,8 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
             self._check_request()
             parsed = urlsplit(self.path)
             path = unquote(parsed.path)
-            if len(parsed.query) > 1024:
+            query_limit = MAX_CATALOG_QUERY if path == CATALOG_PATH else 1024
+            if len(parsed.query) > query_limit:
                 raise CatalogError(414, "uri_too_long", "Query is too long")
             try:
                 params = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True,
@@ -126,8 +129,15 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
                 result = catalog.catalog(
                     query=_one(params, "query"), category=_one(params, "category"),
                     sort=_one(params, "sort", "name"),
-                    cursor=_one(params, "cursor") or None,
+                    cursor=_one(params, "cursor") if "cursor" in params else None,
                     limit=_number(_one(params, "limit", "30"), "limit"))
+                if result["next_cursor"] is not None:
+                    next_params = {name: _one(params, name) for name in params if name != "cursor"}
+                    next_params["cursor"] = result["next_cursor"]
+                    next_query = urlencode(next_params)
+                    if (len(next_query) > MAX_CATALOG_QUERY
+                            or len(CATALOG_PATH) + 1 + len(next_query) > MAX_URL):
+                        raise CatalogError(414, "uri_too_long", "Next page URI is too long")
             elif len(parts) >= 4 and parts[:3] == ["api", "v1", "tools"]:
                 tool_id = parts[3]
                 if len(parts) == 4:
@@ -137,8 +147,9 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
                 elif len(parts) == 5 and parts[4] == "evidence":
                     if set(params) - {"cursor", "limit"}:
                         raise CatalogError(400, "bad_parameter", "Unexpected parameter")
-                    result = catalog.evidence(tool_id, _one(params, "cursor") or None,
-                                              _number(_one(params, "limit", "30"), "limit"))
+                    result = catalog.evidence(
+                        tool_id, _one(params, "cursor") if "cursor" in params else None,
+                        _number(_one(params, "limit", "30"), "limit"))
                 elif len(parts) == 7 and parts[4] == "sources" and parts[6] == "preview":
                     if set(params) - {"offset_line", "limit"}:
                         raise CatalogError(400, "bad_parameter", "Unexpected parameter")

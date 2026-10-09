@@ -10,8 +10,11 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
+from urllib.parse import urlencode, urlsplit
 
-from toolvault.backend.read_api import FIXTURE, SOURCES, make_server
+from toolvault.backend.read_api import (
+    FIXTURE, SOURCES, MAX_CATALOG_QUERY, MAX_URL, make_server,
+)
 from toolvault.core.catalog import Catalog, CatalogError, _is_link_or_reparse
 
 
@@ -248,6 +251,82 @@ class HTTPTests(unittest.TestCase):
         self.assertLess(int(headers["Content-Length"]), 1024)
         self.assertNotIn("C:\\Users", json.dumps(body))
         self.assertNotIn("/Users/", json.dumps(body))
+
+    def test_unicode_pagination_http_boundaries_and_cursor_contract(self):
+        emoji = "🧰"
+        category = "a" * 64
+        fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        for tool in fixture["tools"]:
+            tool["summary"] = emoji * 128 + " " + tool["summary"]
+            tool["category_ids"].append(category)
+        with tempfile.TemporaryDirectory() as directory:
+            fixture_path = Path(directory) / "synthetic-catalog.json"
+            fixture_path.write_text(json.dumps(fixture, ensure_ascii=False), encoding="utf-8")
+            catalog = Catalog(fixture_path, SOURCES)
+            server = make_server(0, catalog)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            def get(params):
+                uri = "/api/v1/catalog?" + urlencode(params)
+                connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                try:
+                    connection.request("GET", uri)
+                    response = connection.getresponse()
+                    return uri, response.status, json.loads(response.read())
+                finally:
+                    connection.close()
+            try:
+                for count in (70, 100, 128):
+                    with self.subTest(query_length=count):
+                        base = {"query": emoji * count, "category": category,
+                                "sort": "name", "limit": 1}
+                        cursor = None
+                        seen = []
+                        while True:
+                            params = {**base, **({"cursor": cursor} if cursor else {})}
+                            uri, status, body = get(params)
+                            self.assertEqual(status, 200, body)
+                            self.assertLessEqual(len(uri), MAX_URL)
+                            self.assertLessEqual(len(urlsplit(uri).query), MAX_CATALOG_QUERY)
+                            if count == 128 and cursor is not None:
+                                self.assertGreater(len(uri), 1800)
+                            seen.append(body["items"][0]["tool_id"])
+                            cursor = body["next_cursor"]
+                            if cursor is None:
+                                break
+                            self.assertLessEqual(len(cursor), 512)
+                        self.assertEqual(len(seen), 3)
+                        self.assertEqual(len(seen), len(set(seen)))
+                base = {"query": emoji * 70, "category": category,
+                        "sort": "name", "limit": 1}
+                cursor = get(base)[2]["next_cursor"]
+                for change in ({"query": emoji * 69}, {"category": "python"},
+                               {"sort": "category"}):
+                    with self.subTest(change=next(iter(change))):
+                        _, status, body = get({**base, "cursor": cursor, **change})
+                        self.assertEqual((status, body["error"]["code"]),
+                                         (400, "bad_cursor"))
+                for malformed in ("", "!", "A" * 513):
+                    with self.subTest(malformed=malformed[:10]):
+                        _, status, body = get({**base, "cursor": malformed})
+                        self.assertEqual((status, body["error"]["code"]),
+                                         (400, "bad_cursor"))
+                with mock.patch("toolvault.backend.read_api.MAX_URL", 1024), mock.patch(
+                        "toolvault.backend.read_api.MAX_CATALOG_QUERY", 1008):
+                    _, status, body = get(base)
+                    self.assertEqual((status, body["error"]["code"]),
+                                     (414, "uri_too_long"))
+                catalog.revision = "0" * 64
+                _, status, body = get({**base, "cursor": cursor})
+                self.assertEqual((status, body["error"]["code"]),
+                                 (409, "stale_cursor"))
+                _, status, body = get({"query": "x" * MAX_URL})
+                self.assertEqual((status, body["error"]["code"]),
+                                 (414, "uri_too_long"))
+            finally:
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=3)
 
     def test_traversal_encoded_separator_denied(self):
         for path in ("/api/v1/tools/..", "/api/v1/tools/%2e%2e",
