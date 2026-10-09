@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import binascii
 import hashlib
 import json
 import os
@@ -86,25 +87,42 @@ class Catalog:
         self.licenses = {item["package_version_id"]: item for item in self.data["license_assessments"]}
         self.installed = {item["package_version_id"]: item for item in self.data["installed_states"]}
 
+    @staticmethod
+    def _signature_fingerprint(signature: dict) -> str:
+        encoded = json.dumps(signature, sort_keys=True, separators=(",", ":")).encode()
+        return hashlib.sha256(encoded).hexdigest()
+
     def _cursor(self, index: int, signature: dict) -> str:
-        payload = {"index": index, "signature": signature, "revision": self.revision}
+        payload = {
+            "index": index,
+            "signature": self._signature_fingerprint(signature),
+            "revision": self.revision,
+        }
         return base64.urlsafe_b64encode(json.dumps(
             payload, sort_keys=True, separators=(",", ":")
         ).encode()).decode().rstrip("=")
 
     def _decode_cursor(self, cursor: str, signature: dict) -> int:
-        if not isinstance(cursor, str) or len(cursor) > 512:
+        if not isinstance(cursor, str) or not 1 <= len(cursor) <= 512:
             raise CatalogError(400, "bad_cursor", "Invalid cursor")
         try:
-            raw = base64.urlsafe_b64decode(cursor + "=" * (-len(cursor) % 4))
+            raw = base64.b64decode(cursor + "=" * (-len(cursor) % 4),
+                                   altchars=b"-_", validate=True)
+            if base64.urlsafe_b64encode(raw).decode().rstrip("=") != cursor:
+                raise ValueError("noncanonical cursor")
             payload = json.loads(raw)
+            if not isinstance(payload, dict) or set(payload) != {"index", "signature", "revision"}:
+                raise ValueError("invalid cursor payload")
             index = payload["index"]
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, UnicodeError, binascii.Error):
             raise CatalogError(400, "bad_cursor", "Invalid cursor") from None
+        revision = payload["revision"]
         if (not isinstance(index, int) or isinstance(index, bool) or index < 0
-                or payload.get("signature") != signature):
+                or payload["signature"] != self._signature_fingerprint(signature)
+                or not isinstance(revision, str) or len(revision) != 64
+                or any(char not in "0123456789abcdef" for char in revision)):
             raise CatalogError(400, "bad_cursor", "Invalid cursor")
-        if payload.get("revision") != self.revision:
+        if revision != self.revision:
             raise CatalogError(409, "stale_cursor", "Catalog changed; restart pagination")
         return index
 
@@ -115,7 +133,7 @@ class Catalog:
         return value
 
     def _page(self, rows: list, cursor: str | None, limit: int, signature: dict) -> tuple[list, str | None]:
-        start = self._decode_cursor(cursor, signature) if cursor else 0
+        start = self._decode_cursor(cursor, signature) if cursor is not None else 0
         if start > len(rows):
             raise CatalogError(400, "bad_cursor", "Invalid cursor")
         stop = min(start + limit, len(rows))

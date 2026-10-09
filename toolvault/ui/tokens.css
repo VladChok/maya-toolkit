@@ -50,7 +50,7 @@ p { margin: 0; }
 .eyebrow { color: var(--tv-color-muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; }
 .subtitle, .pane-heading p { color: var(--tv-color-muted); }
 .readonly-badge { border: 1px solid var(--tv-color-border); border-radius: 999px; padding: var(--tv-space-2) var(--tv-space-3); white-space: nowrap; font-size: .85rem; }
-.workspace { display: grid; grid-template-columns: minmax(18rem, 1fr) minmax(20rem, 1.12fr) minmax(23rem, 1.3fr); gap: var(--tv-space-3); padding: var(--tv-space-3); min-height: calc(100vh - 6rem); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1.3fr); gap: var(--tv-space-3); padding: var(--tv-space-3); min-height: calc(100vh - 6rem); }
 .pane { background: var(--tv-color-surface); border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-md); min-width: 0; overflow: auto; }
 .pane-heading { padding: var(--tv-space-4); border-bottom: 1px solid var(--tv-color-border); }
 .pane-heading p { margin-top: var(--tv-space-1); font-size: .9rem; }

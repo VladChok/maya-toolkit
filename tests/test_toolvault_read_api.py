@@ -1,8 +1,10 @@
 """Read-only API, confinement, pagination and evidence tests."""
+import base64
 import hashlib
 import http.client
 import json
 import stat
+import tempfile
 import threading
 import unittest
 from pathlib import Path
@@ -50,6 +52,55 @@ class CatalogBehaviorTests(unittest.TestCase):
         with self.assertRaises(CatalogError) as stale:
             self.catalog.catalog(limit=1, cursor=cursor)
         self.assertEqual(stale.exception.status, 409)
+
+    def test_long_unicode_cursor_round_trip_and_binding(self):
+        query = "🧰" * 100
+        fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        for index, tool in enumerate(fixture["tools"]):
+            tool["display_name"] = f"{query} {index}"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic-catalog.json"
+            path.write_text(json.dumps(fixture, ensure_ascii=False), encoding="utf-8")
+            catalog = Catalog(path, SOURCES)
+            found = []
+            cursor = None
+            while True:
+                page = catalog.catalog(query=query, limit=1, cursor=cursor)
+                found.extend(item["tool_id"] for item in page["items"])
+                cursor = page["next_cursor"]
+                if cursor is None:
+                    break
+                self.assertLessEqual(len(cursor), 512)
+            self.assertEqual(len(found), len(fixture["tools"]))
+            self.assertEqual(len(found), len(set(found)))
+            self.assertEqual(found, [item["tool_id"] for item in
+                                     catalog.catalog(query=query)["items"]])
+
+            cursor = catalog.catalog(query=query, limit=1)["next_cursor"]
+            for changes in ({"query": query[:-1]}, {"category": "python"},
+                            {"sort": "category"}):
+                request = {"query": query, "limit": 1, "cursor": cursor, **changes}
+                with self.subTest(field=next(iter(changes))), self.assertRaises(CatalogError) as error:
+                    catalog.catalog(**request)
+                self.assertEqual((error.exception.status, error.exception.code),
+                                 (400, "bad_cursor"))
+            payload = json.loads(base64.urlsafe_b64decode(cursor + "=" * (-len(cursor) % 4)))
+            invalid_revision = {**payload, "revision": None}
+            extra_field = {**payload, "extra": 1}
+            def encoded_cursor(value):
+                return base64.urlsafe_b64encode(
+                    json.dumps(value).encode("utf-8")).decode("ascii").rstrip("=")
+            for malformed in ("", "!", "a", "A" * 513, cursor + "!",
+                              encoded_cursor(invalid_revision), encoded_cursor(extra_field)):
+                with self.subTest(malformed=malformed[:20]), self.assertRaises(CatalogError) as error:
+                    catalog.catalog(query=query, limit=1, cursor=malformed)
+                self.assertEqual((error.exception.status, error.exception.code),
+                                 (400, "bad_cursor"))
+            catalog.revision = "0" * 64
+            with self.assertRaises(CatalogError) as stale:
+                catalog.catalog(query=query, limit=1, cursor=cursor)
+            self.assertEqual((stale.exception.status, stale.exception.code),
+                             (409, "stale_cursor"))
 
     def test_preview_is_literal_and_digest_checked(self):
         preview = self.catalog.preview("synthetic-python", "source-python")

@@ -51,6 +51,27 @@ class UITests(unittest.TestCase):
         self.assertIn("Home", script)
         self.assertIn("Escape", script)
 
+    def test_desktop_grid_tracks_fit_narrow_viewports(self):
+        css = (UI / "tokens.css").read_text(encoding="utf-8")
+        workspace = re.search(r"\.workspace\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(workspace)
+        columns = re.search(r"grid-template-columns:\s*([^;]+);", workspace.group(1))
+        self.assertIsNotNone(columns)
+        tracks = re.findall(r"minmax\(\s*([^,]+)\s*,\s*[^)]+\)", columns.group(1))
+        self.assertEqual(len(tracks), 3)
+        min_widths = []
+        for track in tracks:
+            if track.strip() == "0":
+                min_widths.append(0)
+            elif track.strip().endswith("rem"):
+                min_widths.append(float(track.strip()[:-3]) * 16)
+            else:
+                self.fail(f"Unexpected minimum track size: {track}")
+        # Two 12px gaps and 12px padding on each side leave 853px at 901px.
+        for viewport in (901, 920, 1011):
+            with self.subTest(viewport=viewport):
+                self.assertLessEqual(sum(min_widths) + 48, viewport)
+
     def test_responsive_tokens_and_fixture_privacy(self):
         css = (UI / "tokens.css").read_text(encoding="utf-8")
         for token in ("--tv-color-bg", "--tv-color-text", "--tv-color-focus",
