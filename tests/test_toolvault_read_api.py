@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 from toolvault.backend.read_api import (
     FIXTURE, SOURCES, MAX_CATALOG_QUERY, MAX_URL, make_server,
@@ -266,8 +266,7 @@ class HTTPTests(unittest.TestCase):
             server = make_server(0, catalog)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
-            def get(params):
-                uri = "/api/v1/catalog?" + urlencode(params)
+            def get_raw(uri):
                 connection = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=3)
                 try:
                     connection.request("GET", uri)
@@ -275,6 +274,8 @@ class HTTPTests(unittest.TestCase):
                     return uri, response.status, json.loads(response.read())
                 finally:
                     connection.close()
+            def get(params):
+                return get_raw("/api/v1/catalog?" + urlencode(params))
             try:
                 for count in (70, 100, 128):
                     with self.subTest(query_length=count):
@@ -297,6 +298,57 @@ class HTTPTests(unittest.TestCase):
                             self.assertLessEqual(len(cursor), 512)
                         self.assertEqual(len(seen), 3)
                         self.assertEqual(len(seen), len(set(seen)))
+                def escaped(value):
+                    return "".join(f"%{ord(char):02x}" for char in value)
+                encoded_query = quote(emoji * 128, safe="").lower()
+                fully_encoded = "&".join((
+                    escaped("limit") + "=" + escaped("1"),
+                    escaped("sort") + "=" + escaped("name"),
+                    escaped("category") + "=" + escaped(category),
+                    escaped("query") + "=" + encoded_query,
+                ))
+                uri, status, body = get_raw("/api/v1/catalog?" + fully_encoded)
+                self.assertLess(len(uri), MAX_URL)
+                self.assertEqual((status, body["error"]["code"]),
+                                 (414, "uri_too_long"))
+
+                mixed = ("l%69mit=1&s%6frt=name&c%61tegory=" + "%61" * 64
+                         + "&q%75ery=" + encoded_query)
+                reordered = ("sort=category&limit=1&query=" + encoded_query
+                             + "&category=" + category)
+                encoded_path = escaped("/api/v1/catalog")
+                for label, request_path, raw in (
+                        ("mixed", "/api/v1/catalog", mixed),
+                        ("mixed_path", encoded_path, mixed),
+                        ("reordered", "/api/v1/catalog", reordered),
+                        ("optional_omitted", "/api/v1/catalog", "limit=1")):
+                    with self.subTest(encoding=label):
+                        first_uri, status, body = get_raw(request_path + "?" + raw)
+                        self.assertEqual(status, 200, body)
+                        cursor = body["next_cursor"]
+                        cursor_name = "c%75rsor" if label == "mixed" else "cursor"
+                        if label == "reordered":
+                            second_uri = request_path + "?cursor=" + cursor + "&" + raw
+                        else:
+                            second_uri = first_uri + "&" + cursor_name + "=" + cursor
+                        _, status, body = get_raw(second_uri)
+                        self.assertEqual(status, 200, body)
+                        replacement = body["next_cursor"]
+                        self.assertIsNotNone(replacement)
+                        if label == "reordered":
+                            third_uri = request_path + "?cursor=" + replacement + "&" + raw
+                        else:
+                            third_uri = first_uri + "&" + cursor_name + "=" + replacement
+                        self.assertEqual(third_uri.count(cursor_name + "="), 1)
+                        self.assertLessEqual(len(third_uri), MAX_URL)
+                        _, status, body = get_raw(third_uri)
+                        self.assertEqual(status, 200, body)
+                        self.assertIsNone(body["next_cursor"])
+                        if label == "mixed":
+                            self.assertGreater(len(second_uri), 2000)
+                        if label == "mixed_path":
+                            self.assertEqual(len(second_uri), MAX_URL)
+
                 base = {"query": emoji * 70, "category": category,
                         "sort": "name", "limit": 1}
                 cursor = get(base)[2]["next_cursor"]

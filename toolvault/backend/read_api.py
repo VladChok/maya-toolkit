@@ -6,7 +6,7 @@ import json
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlencode, urlsplit
+from urllib.parse import parse_qs, unquote, unquote_plus, urlsplit
 
 from toolvault.core.catalog import Catalog, CatalogError
 
@@ -34,6 +34,30 @@ def _number(value: str, name: str) -> int:
     if not value.isascii() or not value.isdecimal() or len(value) > 9:
         raise CatalogError(400, "bad_parameter", f"Invalid {name}")
     return int(value)
+
+
+def _next_catalog_target(request_target: str, cursor: str) -> tuple[str, str]:
+    """Replace or append a cursor without changing the incoming request encoding."""
+    before_fragment, fragment_mark, fragment = request_target.partition("#")
+    path, _, query = before_fragment.partition("?")
+    fields = query.split("&") if query else []
+    cursor_fields = [
+        index for index, field in enumerate(fields)
+        if unquote_plus(field.partition("=")[0]) == "cursor"
+    ]
+    if len(cursor_fields) > 1:
+        raise CatalogError(400, "bad_parameter", "Duplicate parameter")
+    if cursor_fields:
+        index = cursor_fields[0]
+        raw_name = fields[index].partition("=")[0]
+        fields[index] = raw_name + "=" + cursor
+    else:
+        fields.append("cursor=" + cursor)
+    next_query = "&".join(fields)
+    next_target = path + "?" + next_query
+    if fragment_mark:
+        next_target += fragment_mark + fragment
+    return next_target, next_query
 
 
 def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHTTPServer:
@@ -132,11 +156,9 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
                     cursor=_one(params, "cursor") if "cursor" in params else None,
                     limit=_number(_one(params, "limit", "30"), "limit"))
                 if result["next_cursor"] is not None:
-                    next_params = {name: _one(params, name) for name in params if name != "cursor"}
-                    next_params["cursor"] = result["next_cursor"]
-                    next_query = urlencode(next_params)
-                    if (len(next_query) > MAX_CATALOG_QUERY
-                            or len(CATALOG_PATH) + 1 + len(next_query) > MAX_URL):
+                    next_target, next_query = _next_catalog_target(
+                        self.path, result["next_cursor"])
+                    if len(next_query) > MAX_CATALOG_QUERY or len(next_target) > MAX_URL:
                         raise CatalogError(414, "uri_too_long", "Next page URI is too long")
             elif len(parts) >= 4 and parts[:3] == ["api", "v1", "tools"]:
                 tool_id = parts[3]
