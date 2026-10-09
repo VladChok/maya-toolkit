@@ -90,3 +90,21 @@ User clarification (2026-10-09):
 - Native UV Editor overlay/replacement remains an optional independent research track. It is **deferred**, not a blocker for Maya Toolkit recovery.
 - Do not refactor or promise complete UV Editor replacement as part of K2.
 - Next priority: test the `live_thickness_tool.py` UI, followed by controlled geometry operations in a disposable Maya scene.
+
+## K2 / Live Thickness — promising prototype, needs refinement
+
+User tested the Live Thickness tool directly in Maya and reports that the **core thickness preview/display principle works**, but usability and functionality require further development.
+
+Evidence classification:
+- Thickness visualisation concept: **WORKING IN USER TEST**.
+- Overall quality: **PROTOTYPE / NEEDS REFINEMENT**, not production-ready.
+- Precise create/update/apply/remove outcomes, undo/history correctness, scene cleanup and regression suite: **NOT VERIFIED**.
+- Decision: **PRESERVE CURRENT SOURCE AS REFERENCE; DEFER REFACTORING**. Avoid treating early working behavior as a full PASS.
+
+## Deferred intake / purchased scripts
+
+User has a separate folder containing purchased Maya scripts and plugins for future examination. That folder has not yet been supplied or inventoried. Scope it as a *separate vendor/third-party intake*, not automatically as first-party sources.
+
+Purchased licenses commonly allow usage but do not automatically grant public or private GitHub redistribution. Inspect per-package license, author, attribution, dependencies, Python/Maya version and potential reusable patterns. Retain original packages as local backups and share only permissions-cleared code or derived documentation in repo.
+
+Next: continue bounded runtime triage of remaining existing staged utilities; do not block progress on UV overlay or Live Thickness polish.
