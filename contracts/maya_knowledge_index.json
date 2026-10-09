@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "IMPORT_H2_CONSOLIDATED_PARTIAL",
+  "phase": "SOURCE_RECOVERY_I_LOCAL_ARCHIVE_AUDITED",
   "evidence_note": "Final archival reconciliation: 9 historical Python files representing 4 tools are source-recovered; 3 knowledge JSON dossiers; 8/9 historical source files pass Python AST, with GN_Import.py failing at line 300; 9/9 GitHub blobs match historical attachments after documented newline normalization, not raw-byte identity; no current Maya runtime validation.",
   "entries": [
     {
@@ -25,7 +25,13 @@
       "source_path": null,
       "notes": "Recovered sanitized technical knowledge JSON; original executable .py source not located. Maya verification claims in dossier remain historical and must be validated against corresponding code/evidence.",
       "knowledge_path": "recovery/knowledge/vlad_chok_maya_uv_padding_visualizer_knowledge.json",
-      "import_h2_duplication": "archive JSON differs from existing canonical JSON; field-level review pending"
+      "import_h2_duplication": "archive JSON differs from existing canonical JSON; field-level review pending",
+      "local_archive_sources": [
+        "scripts/maya_uv_padding_viewer.py",
+        "scripts/maya_uv_padding_fullscreen.py",
+        "scripts/maya_uv_padding_texture_checker.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-003",
@@ -80,7 +86,12 @@
         "historical syntax error",
         "missing package dependencies"
       ],
-      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ"
+      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ",
+      "local_archive_sources": [
+        "scripts/GN_ImportExport/GN_scripts/GN_Export.py",
+        "scripts/GN_ImportExport/GN_source/GN_GetSelection.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-006",
@@ -91,7 +102,11 @@
       "provenance": "project conversation context",
       "source_path": null,
       "notes": "Historical local diagnostic listing confirms filename only; original executable source not recovered.",
-      "file_lead": "vlad_value_gradient_preview.py"
+      "file_lead": "vlad_value_gradient_preview.py",
+      "local_archive_sources": [
+        "scripts/vlad_value_gradient_preview.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-007",
@@ -122,7 +137,11 @@
       "provenance": "project conversation context",
       "source_path": null,
       "notes": null,
-      "file_lead": "shelf_VLAD_CHOK.mel"
+      "file_lead": "shelf_VLAD_CHOK.mel",
+      "local_archive_sources": [
+        "scripts/vlad_modeling_pie.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-010",
@@ -134,7 +153,11 @@
       "source_path": "recovery/originals/vlad_project_checklist.py",
       "notes": "Scene-persistent network-node JSON checklist; Maya 2026 PySide6 with PySide2 fallback. Original code recovered as extracted text. Normalized text match confirmed, raw bytes differ; runtime unverified.",
       "static_audit": "AST_PASS",
-      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ"
+      "provenance_audit": "GitHub text normalized to source attachment per recovery_f_audit.json; raw bytes differ",
+      "local_archive_sources": [
+        "scripts/vlad_project_checklist.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-011",
@@ -187,7 +210,11 @@
       "provenance": "sanitized historical file listing",
       "file_lead": "RizomUVBridge.py",
       "source_path": null,
-      "notes": "Filename only, no source."
+      "notes": "Filename only, no source.",
+      "local_archive_sources": [
+        "scripts/RizomBridge/RizomUVBridge.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-016",
@@ -231,7 +258,11 @@
       "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
       "archive_member": "MAYA_cloude/full/maya-center-pivot-001.json",
       "source_path": null,
-      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated.",
+      "local_archive_sources": [
+        "scripts/center_pivot_fast.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-020",
@@ -253,7 +284,11 @@
       "provenance": "user-provided Maya archives; sanitized metadata recorded in import_h_manifest.json",
       "archive_member": "MAYA_cloude/full/maya-live-thickness-001.json",
       "source_path": null,
-      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated."
+      "notes": "Knowledge/reference in provided ZIP; original source code has not been recovered. Historical claims not independently validated.",
+      "local_archive_sources": [
+        "scripts/live_thickness_tool.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
     },
     {
       "id": "MAYA-022",
@@ -265,7 +300,26 @@
       "archive_member": "vlad_chok_maya_clipping_checker_tool_knowledge.json",
       "source_path": null,
       "notes": "Source ZIP contains full technical JSON dossier (v0.7), curated architecture imported; no actual Python source or live Maya validation. Raw full dossier held for privacy/provenance review.",
-      "knowledge_summary_path": "docs/tools/MAYA-022-clipping-checker.md"
+      "knowledge_summary_path": "docs/tools/MAYA-022-clipping-checker.md",
+      "local_archive_sources": [
+        "scripts/clipping_checker.py",
+        "scripts/launch_clipping_checker.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+    },
+    {
+      "id": "MAYA-023",
+      "name": "Cylinder Measure Tool",
+      "status": "LEAD",
+      "source_recovered": false,
+      "maya_verified": false,
+      "provenance": "local Maya archive",
+      "local_archive_sources": [
+        "scripts/by_vlad_chok_measure_cylinder_tool.py",
+        "scripts/test_by_vlad_chok_measure_cylinder_tool.py"
+      ],
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "source_path": null
     }
   ],
   "audit_path": "contracts/recovery_f_audit.json",
@@ -284,5 +338,16 @@
   },
   "import_manifest_path": "contracts/import_h_manifest.json",
   "import_note": "New user ZIPs are reviewed as historical reference, original archives not stored in GitHub. Seven new tool leads; source not recovered. Historical runtime claims ≠ current Maya verification.",
-  "import_h2_report_path": "docs/recovery/IMPORT-H2-REPORT.md"
+  "import_h2_report_path": "docs/recovery/IMPORT-H2-REPORT.md",
+  "local_archive_audit_path": "docs/recovery/SOURCE-RECOVERY-I-COMPLETE.md",
+  "local_archive_stats": {
+    "candidate_files": 163,
+    "python": 54,
+    "mel": 41,
+    "png": 68,
+    "hashes_matched": 163,
+    "python_ast_pass": 50,
+    "python_ast_fail": 4,
+    "repository_source_imported_from_archive": 0
+  }
 }
