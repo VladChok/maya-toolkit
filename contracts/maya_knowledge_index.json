@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "SOURCE_IMPORT_J3_PREPARED",
+  "phase": "SOURCE_IMPORT_J4_INVENTORY_COMPLETE",
   "evidence_note": "Final archival reconciliation: 9 historical Python files representing 4 tools are source-recovered; 3 knowledge JSON dossiers; 8/9 historical source files pass Python AST, with GN_Import.py failing at line 300; 9/9 GitHub blobs match historical attachments after documented newline normalization, not raw-byte identity; no current Maya runtime validation.",
   "entries": [
     {
@@ -32,7 +32,7 @@
         "scripts/maya_uv_padding_texture_checker.py"
       ],
       "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
-      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_portable_package_state": "PUSHED_REVIEW_BRANCH_980bbd9",
       "j3_runtime_verified": false
     },
     {
@@ -93,7 +93,10 @@
         "scripts/GN_ImportExport/GN_scripts/GN_Export.py",
         "scripts/GN_ImportExport/GN_source/GN_GetSelection.py"
       ],
-      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "j4_status": "HOLD_PROVENANCE_LICENSE",
+      "j4_python_ast": "15/15 PASS",
+      "j4_dependencies": "GN_source.fbx_utils includes GPL-2.0-or-later Blender/assimp-derived files"
     },
     {
       "id": "MAYA-006",
@@ -109,7 +112,7 @@
         "scripts/vlad_value_gradient_preview.py"
       ],
       "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
-      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_portable_package_state": "PUSHED_REVIEW_BRANCH_980bbd9",
       "j3_runtime_verified": false,
       "j3_scope_note": "Observed source implements VALUE->gradient PNG->Lambert. It explicitly excludes ID-mask support."
     },
@@ -147,7 +150,7 @@
         "scripts/vlad_modeling_pie.py"
       ],
       "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
-      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_portable_package_state": "PUSHED_REVIEW_BRANCH_980bbd9",
       "j3_runtime_verified": false
     },
     {
@@ -221,7 +224,15 @@
       "local_archive_sources": [
         "scripts/RizomBridge/RizomUVBridge.py"
       ],
-      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "j4_status": "HOLD_PROVENANCE_MISSING_LUA",
+      "j4_python_ast": "3/3 PASS",
+      "j4_missing_dependencies": [
+        "box_algorithm.lua",
+        "mosaic_algorithm.lua",
+        "pelt_algorithm.lua",
+        "sharp_edge_algorithm.lua"
+      ]
     },
     {
       "id": "MAYA-016",
@@ -313,7 +324,7 @@
         "scripts/launch_clipping_checker.py"
       ],
       "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
-      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_portable_package_state": "PUSHED_REVIEW_BRANCH_980bbd9",
       "j3_runtime_verified": false
     },
     {
@@ -359,5 +370,6 @@
     "python_ast_fail": 4,
     "repository_source_imported_from_archive": 0
   },
-  "j3_report_path": "docs/recovery/SOURCE-IMPORT-J3.md"
+  "j3_report_path": "docs/recovery/SOURCE-IMPORT-J3.md",
+  "j4_report_path": "docs/recovery/SOURCE-IMPORT-J4.md"
 }
