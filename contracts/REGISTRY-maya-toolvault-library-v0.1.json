@@ -1,7 +1,7 @@
 {
   "title": "Maya ToolVault — Reusable Component Library v0.1",
   "schema_version": "0.1",
-  "status": "PARTIAL_SOURCE_VERIFIED_NO_IMPLEMENTATION",
+  "status": "P9_3_SOURCE_RECOVERY_ARCHIVE_ADMITTED_CONDITIONAL_NO_MERGE_NO_EXECUTION",
   "date": "2026-10-09",
   "take": 0,
   "commit_pins": {
@@ -179,10 +179,10 @@
     }
   ],
   "missing": [
-    "P8.9 transactional installer",
-    "P8 dry-run and staging proof",
+    "P8.9 source FOUND at PR #1, runtime NOT PROVEN",
+    "P8.5/P8.6 source FOUND at PR #1, original reports NOT RECOVERED",
     "P8.10-P8.20 runtime logs",
-    "P8 sandbox/fault tests",
+    "P8.7/P8.8 source FOUND at PR #1, execution logs NOT RECOVERED",
     "P8 rollback journal",
     "read-only local CLEAN inventory",
     "complete license audit"
@@ -211,6 +211,125 @@
   "notes": [
     "Source-level verification does not prove runtime.",
     "Historical reports are not independently re-executed.",
-    "No personal paths, identifiers, raw proprietary code or license files are included."
-  ]
+    "No personal paths, identifiers, raw proprietary code or license files are included.",
+    "P8 PR #1 is NOT merged and archive admission is not code integration permission.",
+    "Original raw SHA256 values and redacted export SHA256 mapping need independent evidence reconciliation."
+  ],
+  "p8_source_recovery": {
+    "id": "P8-SOURCE-RECOVERY-SET",
+    "status": "SOURCE_VERIFIED_ARCHIVE_ONLY_ADMISSION_REVIEW",
+    "pr_url": "https://github.com/VladChok/maya-toolkit/pull/1",
+    "source_branch": "recovery/toolvault-p8-sources",
+    "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+    "source_directory": "toolvault/recovery/p8/scripts",
+    "contained_files": 11,
+    "python_scripts": 10,
+    "original_sha256": "ATTESTED_PRE_EXPORT_NOT_RECORDED_IN_PR_README",
+    "redactions": "8 machine-specific path substitutions reported",
+    "ast_result": "10/10 PASS as reported in recovery README, not independently run",
+    "runtime": "NOT_PROVEN_REDACTED_COPY",
+    "license": "NOT_CLEARED",
+    "code_origin": "NOT_ESTABLISHED",
+    "take": 0,
+    "merge_authorized": false,
+    "execute_authorized": false,
+    "decision": "ACCEPT_WITH_CONDITIONS_ARCHIVE_REGISTRATION_ONLY",
+    "related_donors": [
+      "MAYA-COLLECTOR",
+      "MAYA-INDEX",
+      "MAYA-RECOVERY-I"
+    ],
+    "files": [
+      {
+        "name": "maya_toolvault_p82_preflight_fixed.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p82_preflight_fixed.py",
+        "git_blob_sha": "ebfa77acef65cf44e0a27b889ca03582977f4b5f",
+        "architecture_reuse": "ADAPT",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p83_static_audit.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p83_static_audit.py",
+        "git_blob_sha": "016bde8a8892f9080e43fecc2023a9015a2f8819",
+        "architecture_reuse": "ADAPT",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p84_plan.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p84_plan.py",
+        "git_blob_sha": "7540c5168070d8cdaa0a9f64ac54b22b0f9a4c59",
+        "architecture_reuse": "ADAPT",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p85_staging.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p85_staging.py",
+        "git_blob_sha": "443957e377f2f75f4b9412fb29f8876a156f0e2d",
+        "architecture_reuse": "REFERENCE",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p86_dry_run.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p86_dry_run.py",
+        "git_blob_sha": "7d304f0d4102aa4e78c991ccee2b3dec3ac354f4",
+        "architecture_reuse": "ADAPT",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p87_transaction_test.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p87_transaction_test.py",
+        "git_blob_sha": "73cd349960726dd85d2e12e310273c69e793e93f",
+        "architecture_reuse": "REFERENCE",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p88_fault_tests.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p88_fault_tests.py",
+        "git_blob_sha": "b360c999ed737a10b9590f7853d5b98a4692bef0",
+        "architecture_reuse": "REFERENCE",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p89_installer.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p89_installer.py",
+        "git_blob_sha": "071202448b39dea3d60045593728bdad09b23b1c",
+        "architecture_reuse": "REFERENCE",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p810_validate.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p810_validate.py",
+        "git_blob_sha": "185cc4f1d3cd48a966da99e22d5839ffe022fb36",
+        "architecture_reuse": "REFERENCE",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      },
+      {
+        "name": "maya_toolvault_p811_final_gate.py",
+        "path": "toolvault/recovery/p8/scripts/maya_toolvault_p811_final_gate.py",
+        "git_blob_sha": "76b8bdb6088a84290ffaf7480a4362a5a89230d4",
+        "architecture_reuse": "REFERENCE",
+        "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+        "execution_status": "NOT_RUN",
+        "license": "NOT_CLEARED"
+      }
+    ]
+  }
 }
