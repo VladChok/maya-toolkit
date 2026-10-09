@@ -1,7 +1,7 @@
 {
   "title": "Maya ToolVault — Reusable Component Library v0.1",
   "schema_version": "0.1",
-  "status": "P9_3_SOURCE_RECOVERY_ARCHIVE_ADMITTED_CONDITIONAL_NO_MERGE_NO_EXECUTION",
+  "status": "P9_4_EVIDENCE_LEDGER_LINKED_ARCHIVE_ONLY_NO_MERGE_NO_EXECUTION",
   "date": "2026-10-09",
   "take": 0,
   "commit_pins": {
@@ -213,7 +213,8 @@
     "Historical reports are not independently re-executed.",
     "No personal paths, identifiers, raw proprietary code or license files are included.",
     "P8 PR #1 is NOT merged and archive admission is not code integration permission.",
-    "Original raw SHA256 values and redacted export SHA256 mapping need independent evidence reconciliation."
+    "Original raw SHA256 values and redacted export SHA256 mapping need independent evidence reconciliation.",
+    "P9.4 ledger references existing P8 source-set (no duplicate donor entry). Test-reported and user-observed states must not promote runtime verification."
   ],
   "p8_source_recovery": {
     "id": "P8-SOURCE-RECOVERY-SET",
@@ -331,5 +332,27 @@
         "license": "NOT_CLEARED"
       }
     ]
+  },
+  "p8_evidence_linkage": {
+    "stage": "P9.4",
+    "status": "SOURCE_VERIFIED_TEST_REPORTED_RUNTIME_USER_OBSERVED_HASH_LINK_NOT_PROVEN",
+    "take": 0,
+    "ledger_path": "contracts/P8-EVIDENCE-LEDGER-v0.1.json",
+    "ledger_commit": "8da7682c28d0b4b53a048b09a3961f8fc345888d",
+    "report_path": "docs/research/REPORT-maya-toolvault-p9-4-evidence-linkage.md",
+    "report_commit": "c5ac0b3c194f180921b65d4844cdb6f909ed3179",
+    "source_set_id": "P8-SOURCE-RECOVERY-SET",
+    "source_commit": "9c64efe6cc28da33f694effbcdebd72838070852",
+    "original_sha256_pairs_verified": 0,
+    "git_blob_sha1_verified": 10,
+    "test_reported": 4,
+    "test_reproduced": 0,
+    "journal_metadata_user_reported": 3,
+    "journal_state_independently_verified": 0,
+    "maya_runtime_user_observed_tools": 3,
+    "maya_runtime_independently_verified": 0,
+    "license_cleared": false,
+    "merge_authorized": false,
+    "execution_authorized": false
   }
 }
