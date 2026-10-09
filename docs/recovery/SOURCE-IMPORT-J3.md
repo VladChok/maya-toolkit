@@ -38,3 +38,19 @@ The prepared derivative sources are in a local package named `maya-source-import
 2. Verify all seven new files by reading GitHub branch and record commit SHA.
 3. Review and resolve missing icon/dependency paths.
 4. Run actual Maya 2026.3 per-tool tests before any promotion/merge.
+
+## J3 GitHub verification — CLOSED (2026-10-09)
+
+- User confirmed `git push` of `980bbd9`.
+- Independent GitHub compare `3255d99...980bbd9` confirms one commit containing **seven added source files** in `intake/own/portable/`:
+  - `clipping_checker.py`
+  - `launch_clipping_checker.py`
+  - `maya_uv_padding_fullscreen.py`
+  - `maya_uv_padding_texture_checker.py`
+  - `maya_uv_padding_viewer.py`
+  - `vlad_modeling_pie.py`
+  - `vlad_value_gradient_preview.py`
+- The earlier heading `GITHUB PUSH PENDING` is superseded: **J3 SOURCE IMPORT COMPLETE**.
+- In combination with the nine J2 script files, the review branch now contains **16 imported Python source files**.
+- Import != verified runtime. Maya tests, dependencies, asset/icon paths, and upstream code rights still need separate verification.
+- Original source ZIP remains preserved locally and no files were copied into production `scripts/`.
