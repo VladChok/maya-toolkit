@@ -1,0 +1,216 @@
+{
+  "title": "Maya ToolVault — Reusable Component Library v0.1",
+  "schema_version": "0.1",
+  "status": "PARTIAL_SOURCE_VERIFIED_NO_IMPLEMENTATION",
+  "date": "2026-10-09",
+  "take": 0,
+  "commit_pins": {
+    "maya": "be58e1a7011865c00724a5bab3d1b8288b275058",
+    "intake": "b700e4c924b797dd38ff80d7840ab63d90d2184e",
+    "ka": "86c1717f61584e1d845bfd0d78ff50996fec7997",
+    "md": "ccc96f63da32ed1de152aaa4df29c810ab0eb184",
+    "pd": "31448c9c82b6c2a96dcfed160488148f63da3dea",
+    "graph": "23bb4ba2b5ec069713f40da2de6d20fa4af34b3e",
+    "struct": "d3d17cf38f7cdb0fa25e0d4d23ab6118ff79ab78"
+  },
+  "evidence_registry": [
+    {
+      "id": "MAYA-COLLECTOR",
+      "repo": "VladChok/maya-toolkit",
+      "path": "tools/recovery/collect_maya_sources.ps1",
+      "commit": "be58e1a7011865c00724a5bab3d1b8288b275058",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "ADAPT",
+      "capabilities": [
+        "recursive file discovery",
+        "SHA256",
+        "review CSV",
+        "staged ZIP",
+        "sensitive flags"
+      ],
+      "gaps": [
+        "authorized source root not validated",
+        "not transactional",
+        "not executed"
+      ],
+      "dependencies": [
+        "Windows PowerShell 5.1"
+      ]
+    },
+    {
+      "id": "MAYA-INDEX",
+      "repo": "VladChok/maya-toolkit",
+      "path": "contracts/maya_knowledge_index.json",
+      "commit": "be58e1a7011865c00724a5bab3d1b8288b275058",
+      "status": [
+        "FOUND"
+      ],
+      "reuse": "DIRECT",
+      "capabilities": [
+        "historical tool inventory"
+      ],
+      "gaps": [
+        "P8 installed-state not proven"
+      ]
+    },
+    {
+      "id": "MAYA-RECOVERY-I",
+      "repo": "VladChok/maya-toolkit",
+      "path": "docs/recovery/SOURCE-RECOVERY-I-COMPLETE.md",
+      "commit": "be58e1a7011865c00724a5bab3d1b8288b275058",
+      "status": [
+        "FOUND",
+        "TESTED_HISTORICAL_REPORT"
+      ],
+      "reuse": "REFERENCE",
+      "capabilities": [
+        "historical SHA/syntax audit evidence"
+      ],
+      "gaps": [
+        "not live Maya proof"
+      ]
+    },
+    {
+      "id": "KA-ATOMIC",
+      "repo": "VladChok/knowledge_app",
+      "path": "knowledge_app/storage/atomic.py",
+      "commit": "86c1717f61584e1d845bfd0d78ff50996fec7997",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "ADAPT",
+      "capabilities": [
+        "atomic metadata writes"
+      ],
+      "gaps": [
+        "not installer rollback"
+      ]
+    },
+    {
+      "id": "KA-WORKSPACE",
+      "repo": "VladChok/knowledge_app",
+      "path": "knowledge_app/storage/workspace.py",
+      "commit": "86c1717f61584e1d845bfd0d78ff50996fec7997",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "ADAPT",
+      "capabilities": [
+        "file_sha256",
+        "source integrity"
+      ]
+    },
+    {
+      "id": "KA-FTS",
+      "repo": "VladChok/knowledge_app",
+      "path": "knowledge_app/context/search.py",
+      "commit": "86c1717f61584e1d845bfd0d78ff50996fec7997",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "ADAPT",
+      "capabilities": [
+        "SQLite FTS5 catalog search"
+      ]
+    },
+    {
+      "id": "MD-HASH",
+      "repo": "VladChok/md_converter",
+      "path": "knowledge_core/hashing.py",
+      "commit": "ccc96f63da32ed1de152aaa4df29c810ab0eb184",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "DIRECT_CONTRACT",
+      "capabilities": [
+        "raw file SHA256",
+        "normalized text SHA256"
+      ]
+    },
+    {
+      "id": "POISK-EVIDENCE",
+      "repo": "VladChok/poisk-dvizhok",
+      "path": "tools/research-map.mjs",
+      "commit": "31448c9c82b6c2a96dcfed160488148f63da3dea",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "ADAPT",
+      "capabilities": [
+        "evidence pointer validation",
+        "atomic report write"
+      ]
+    },
+    {
+      "id": "GRAPH-DISPLAY",
+      "repo": "VladChok/Graph_UI",
+      "path": "lib/display-tree.mjs",
+      "commit": "23bb4ba2b5ec069713f40da2de6d20fa4af34b3e",
+      "status": [
+        "FOUND",
+        "IMPLEMENTED"
+      ],
+      "reuse": "ADAPT",
+      "capabilities": [
+        "display tree projection",
+        "inverse UI operations"
+      ]
+    },
+    {
+      "id": "STRUCTURA-HANDOFF",
+      "repo": "VladChok/structura",
+      "path": "handoffs",
+      "commit": "d3d17cf38f7cdb0fa25e0d4d23ab6118ff79ab78",
+      "status": [
+        "FOUND"
+      ],
+      "reuse": "REFERENCE",
+      "capabilities": [
+        "research handoff and review conventions"
+      ]
+    }
+  ],
+  "missing": [
+    "P8.9 transactional installer",
+    "P8 dry-run and staging proof",
+    "P8.10-P8.20 runtime logs",
+    "P8 sandbox/fault tests",
+    "P8 rollback journal",
+    "read-only local CLEAN inventory",
+    "complete license audit"
+  ],
+  "proposed_modules": [
+    "InventoryAdapter",
+    "StaticAuditAdapter",
+    "CompatibilityAssessment",
+    "SourceFingerprint",
+    "InstallPlan",
+    "DryRunProof",
+    "TransactionJournal",
+    "OwnershipGuard",
+    "MayaRuntimeVerification",
+    "CatalogProjection"
+  ],
+  "safety": {
+    "code_import": false,
+    "execution": false,
+    "install": false,
+    "rollback": false,
+    "source_project_modification": false,
+    "local_scan_performed": false,
+    "licenses_audited": false
+  },
+  "notes": [
+    "Source-level verification does not prove runtime.",
+    "Historical reports are not independently re-executed.",
+    "No personal paths, identifiers, raw proprietary code or license files are included."
+  ]
+}
