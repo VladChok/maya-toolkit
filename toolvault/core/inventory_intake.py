@@ -1,8 +1,9 @@
 """Synthetic-only typed metadata intake; no filesystem walk or database write.
 
-Hash v1 uses SHA256(domain || framed scalar sequence). Domains are
-``toolvault.synthetic-intake.v1\0receipt\0`` and
-``toolvault.synthetic-intake.v1\0content\0``. Each scalar is framed by an
+Hashes use SHA256(domain || framed scalar sequence). Receipt and candidate
+domains remain v1; the content domain is
+``toolvault.synthetic-intake.v2\0content\0``. The v2 content hash is not
+interchangeable with a v1 content hash. Each scalar is framed by an
 8-byte unsigned big-endian length. A string is b"S" plus strict UTF-8, an
 integer is b"I" plus canonical ASCII decimal, and None is b"N". Collection
 counts are framed integers. Receipt field order: source_id, root_id,
@@ -12,13 +13,15 @@ generation_provenance_id, provenance count then input-order provenance
 observed_at, trust_level), observation count then input-order observations
 (observation_id, ordinal, source_id, root_id, relative_path, kind,
 volume_serial, file_id, size_bytes, mtime_ticks, source_provenance_id).
-Content field order: source_id, root_id, producer_kind, policy_version,
-referenced SOURCE provenance count then provenance sorted by ID
-(provenance_id, scope, origin_kind, local_ref_id, trust_level), observation
+Content v2 field order: source_id, root_id, producer_kind, policy_version,
+generation_provenance_id, all provenance count then provenance sorted by ID
+(provenance_id, scope, origin_kind, local_ref_id, observed_at, trust_level), observation
 count then observations sorted by (relative_path, kind, volume_serial,
 file_id), each (relative_path, kind, volume_serial, file_id, size_bytes,
-mtime_ticks, source_provenance_id). Receipt-only IDs, ordinals, parent,
-generation provenance and observation time are excluded from content.
+mtime_ticks, source_provenance_id). All provenance values projected to Registry
+v1 are semantic, including SOURCE observed_at and GENERATION provenance.
+Provenance input order, operation ID, expected parent, observation IDs and
+ordinals are audit-only and affect the receipt, not content.
 """
 from __future__ import annotations
 
@@ -44,7 +47,7 @@ _DEVICES.update(f"{stem}{number}" for stem in ("COM", "LPT") for number in range
 _FORBIDDEN = set('<>:"\\|?*')
 _DOMAINS = {
     "receipt": b"toolvault.synthetic-intake.v1\0receipt\0",
-    "content": b"toolvault.synthetic-intake.v1\0content\0",
+    "content": b"toolvault.synthetic-intake.v2\0content\0",
     "candidate": b"toolvault.synthetic-intake.v1\0candidate\0",
 }
 
@@ -213,15 +216,13 @@ def _receipt_values(batch: Batch):
                     o.size_bytes, o.mtime_ticks, o.source_provenance_id)
 
 
-def _content_values(batch: Batch, provenance_by_id: dict[str, Provenance]):
+def _content_values(batch: Batch):
     yield from (batch.source_id, batch.root_id, batch.producer_kind,
-                batch.policy_version)
-    source_ids = sorted({o.source_provenance_id for o in batch.observations})
-    yield len(source_ids)
-    for identifier in source_ids:
-        p = provenance_by_id[identifier]
+                batch.policy_version, batch.generation_provenance_id)
+    yield len(batch.provenance)
+    for p in sorted(batch.provenance, key=lambda row: row.provenance_id):
         yield from (p.provenance_id, p.scope, p.origin_kind,
-                    p.local_ref_id, p.trust_level)
+                    p.local_ref_id, p.observed_at, p.trust_level)
     ordered = sorted(batch.observations, key=lambda o: (
         o.relative_path, o.kind, o.volume_serial, o.file_id))
     yield len(ordered)
@@ -336,16 +337,26 @@ def validate_batch(batch: Batch) -> AcceptedBatch:
             if parent not in paths or paths[parent].kind != "DIRECTORY":
                 raise IntakeError("missing or non-directory ancestor")
     receipt = _hash("receipt", _receipt_values(batch), cap=MAX_ENVELOPE_BYTES)
-    content = _hash("content", _content_values(batch, provenance_by_id))
+    content = _hash("content", _content_values(batch))
     by_path = tuple(sorted(((path, identifier) for identifier, path in candidate_ids.items())))
     return AcceptedBatch(batch, receipt, content, by_path, _VALIDATION_TOKEN)
 
 
 def to_registry_records(accepted: AcceptedBatch) -> dict[str, list[dict]]:
-    """Pure Registry v1 projection; directories and claims never become tools."""
+    """Pure Registry v1 projection; revalidation guards in-process mutation.
+
+    The validation token is an accidental-misuse guard, not a cryptographic
+    security boundary. This bounded recheck rejects altered AcceptedBatch
+    copies before any records are projected.
+    """
     if (type(accepted) is not AcceptedBatch
             or accepted._validation_token is not _VALIDATION_TOKEN):
         raise IntakeError("expected accepted batch")
+    checked = validate_batch(accepted.batch)
+    if (accepted.input_receipt_sha256 != checked.input_receipt_sha256
+            or accepted.content_sha256 != checked.content_sha256
+            or accepted.candidate_ids != checked.candidate_ids):
+        raise IntakeError("accepted batch changed after validation")
     batch = accepted.batch
     ids = dict(accepted.candidate_ids)
     candidates = []

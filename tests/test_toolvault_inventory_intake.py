@@ -201,7 +201,54 @@ class SyntheticIntakeTests(unittest.TestCase):
         expected = hashlib.sha256(
             b"toolvault.synthetic-intake.v1\0receipt\0" + frame).hexdigest()
         self.assertEqual(intake._hash("receipt", values), expected)
+        content_expected = hashlib.sha256(
+            b"toolvault.synthetic-intake.v2\0content\0" + frame).hexdigest()
+        self.assertEqual(intake._hash("content", values), content_expected)
         self.assertEqual(len(intake.validate_batch(batch(source=False)).content_sha256), 64)
+
+    def test_registry_visible_provenance_is_semantic(self):
+        original = batch(observation())
+        first = intake.validate_batch(original)
+        for scope, changes in (
+                ("SOURCE", {"observed_at": "2026-10-10T00:00:00Z"}),
+                ("SOURCE", {"local_ref_id": "ref-revised"}),
+                ("GENERATION", {"observed_at": "2026-10-10T00:00:00Z"}),
+                ("GENERATION", {"local_ref_id": "ref-generation-revised"})):
+            with self.subTest(scope=scope, changes=changes):
+                updated = replace(original, provenance=tuple(
+                    replace(p, **changes) if p.scope == scope else p
+                    for p in original.provenance))
+                second = intake.validate_batch(updated)
+                self.assertNotEqual(first.input_receipt_sha256,
+                                    second.input_receipt_sha256)
+                self.assertNotEqual(first.content_sha256, second.content_sha256)
+                self.assertNotEqual(intake.to_registry_records(first),
+                                    intake.to_registry_records(second))
+        renamed = replace(original, generation_provenance_id="prov-new",
+                          provenance=tuple(
+                              replace(p, provenance_id="prov-new")
+                              if p.scope == "GENERATION" else p
+                              for p in original.provenance))
+        second = intake.validate_batch(renamed)
+        self.assertNotEqual(first.content_sha256, second.content_sha256)
+        self.assertNotEqual(intake.to_registry_records(first),
+                            intake.to_registry_records(second))
+
+    def test_replaced_accepted_batch_cannot_be_projected(self):
+        accepted = intake.validate_batch(batch(observation()))
+        invalid = replace(accepted.batch, observations=(
+            replace(accepted.batch.observations[0], relative_path="../escape.py"),))
+        changed = replace(accepted.batch, observations=(
+            replace(accepted.batch.observations[0], size_bytes=13),))
+        candidates = (("tool.py", "inv-" + "0" * 60),)
+        for altered in (replace(accepted, batch=invalid),
+                        replace(accepted, batch=changed),
+                        replace(accepted, candidate_ids=candidates)):
+            with self.subTest(altered=repr(altered)):
+                with self.assertRaises(intake.IntakeError):
+                    intake.to_registry_records(altered)
+        self.assertEqual(intake.to_registry_records(accepted)["file_candidates"][0]
+                         ["size_bytes"], 12)
 
     def test_deterministic_candidate_id_and_collision_rejection(self):
         first = intake.validate_batch(batch(observation()))
