@@ -1,0 +1,196 @@
+"""Loopback-only, fixture-backed read API. Run: python -m toolvault.backend.read_api."""
+from __future__ import annotations
+
+import argparse
+import json
+import secrets
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from toolvault.core.catalog import Catalog, CatalogError
+
+HERE = Path(__file__).resolve().parents[1]
+FIXTURE = HERE / "fixtures" / "catalog-v0.1.json"
+SOURCES = HERE / "fixtures" / "sources"
+UI = HERE / "ui"
+MAX_URL = 2048
+MAX_RESPONSE = 256 * 1024
+CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+
+
+def _one(params: dict, name: str, default: str = "") -> str:
+    values = params.get(name)
+    if values is None:
+        return default
+    if len(values) != 1:
+        raise CatalogError(400, "bad_parameter", "Duplicate parameter")
+    return values[0]
+
+
+def _number(value: str, name: str) -> int:
+    if not value.isascii() or not value.isdecimal() or len(value) > 9:
+        raise CatalogError(400, "bad_parameter", f"Invalid {name}")
+    return int(value)
+
+
+def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHTTPServer:
+    catalog = catalog or Catalog(FIXTURE, SOURCES)
+
+    class Handler(BaseHTTPRequestHandler):
+        server_version = "ToolVault/0.1"
+        sys_version = ""
+        protocol_version = "HTTP/1.1"
+
+        def log_message(self, format, *args):
+            # Avoid logging request paths and inspected content.
+            pass
+
+        def _headers(self, status: int, content_type: str, size: int):
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(size))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", CSP)
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Frame-Options", "DENY")
+            self.end_headers()
+
+        def _send(self, status: int, data: object, head: bool = False):
+            raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            if len(raw) > MAX_RESPONSE:
+                raise CatalogError(413, "response_too_large", "Response exceeds limit")
+            self._headers(status, "application/json; charset=utf-8", len(raw))
+            if not head:
+                self.wfile.write(raw)
+
+        def _error(self, status: int, code: str, message: str, head: bool = False):
+            self._send(status, {"error": {"code": code, "message": message,
+                                           "request_id": secrets.token_hex(8)}}, head)
+
+        def _check_request(self):
+            if len(self.path) > MAX_URL:
+                raise CatalogError(414, "uri_too_long", "Request URI too long")
+            host = self.headers.get("Host", "").lower()
+            permitted = {f"127.0.0.1:{self.server.server_port}",
+                         f"localhost:{self.server.server_port}"}
+            if host not in permitted:
+                raise CatalogError(403, "host_denied", "Host is not allowed")
+            origin = self.headers.get("Origin")
+            if origin is not None and origin.lower() not in {
+                    f"http://{host}"}:
+                raise CatalogError(403, "origin_denied", "Origin is not allowed")
+            if self.headers.get("Transfer-Encoding"):
+                raise CatalogError(400, "body_denied", "Request body is not allowed")
+            content_length = self.headers.get("Content-Length", "0")
+            if not content_length.isascii() or not content_length.isdecimal():
+                raise CatalogError(400, "body_denied", "Invalid body length")
+            if int(content_length) != 0:
+                raise CatalogError(413, "body_denied", "Request body is not allowed")
+
+        def _route(self, head: bool = False):
+            self._check_request()
+            parsed = urlsplit(self.path)
+            path = unquote(parsed.path)
+            if len(parsed.query) > 1024:
+                raise CatalogError(414, "uri_too_long", "Query is too long")
+            try:
+                params = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True,
+                                  max_num_fields=8)
+            except ValueError:
+                raise CatalogError(400, "bad_parameter", "Invalid query") from None
+            if path in {"/", "/index.html", "/app.js", "/tokens.css"}:
+                if params:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                filename = {"": "index.html", "/": "index.html", "/index.html": "index.html",
+                            "/app.js": "app.js", "/tokens.css": "tokens.css"}[path]
+                raw = (UI / filename).read_bytes()
+                media = {"index.html": "text/html", "app.js": "text/javascript",
+                         "tokens.css": "text/css"}[filename]
+                self._headers(200, media + "; charset=utf-8", len(raw))
+                if not head:
+                    self.wfile.write(raw)
+                return
+            if not path.startswith("/api/v1/"):
+                raise CatalogError(404, "not_found", "Unknown resource")
+            parts = path.strip("/").split("/")
+            if parts == ["api", "v1", "health"]:
+                if params:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                result = {"status": "ok", "api_version": "0.1",
+                          "catalog_revision": catalog.revision}
+            elif parts == ["api", "v1", "catalog"]:
+                if set(params) - {"query", "category", "sort", "cursor", "limit"}:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                result = catalog.catalog(
+                    query=_one(params, "query"), category=_one(params, "category"),
+                    sort=_one(params, "sort", "name"),
+                    cursor=_one(params, "cursor") or None,
+                    limit=_number(_one(params, "limit", "30"), "limit"))
+            elif len(parts) >= 4 and parts[:3] == ["api", "v1", "tools"]:
+                tool_id = parts[3]
+                if len(parts) == 4:
+                    if params:
+                        raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                    result = catalog.detail(tool_id)
+                elif len(parts) == 5 and parts[4] == "evidence":
+                    if set(params) - {"cursor", "limit"}:
+                        raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                    result = catalog.evidence(tool_id, _one(params, "cursor") or None,
+                                              _number(_one(params, "limit", "30"), "limit"))
+                elif len(parts) == 7 and parts[4] == "sources" and parts[6] == "preview":
+                    if set(params) - {"offset_line", "limit"}:
+                        raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                    result = catalog.preview(
+                        tool_id, parts[5],
+                        _number(_one(params, "offset_line", "1"), "offset_line"),
+                        _number(_one(params, "limit", "80"), "limit"))
+                else:
+                    raise CatalogError(404, "not_found", "Unknown resource")
+            else:
+                raise CatalogError(404, "not_found", "Unknown resource")
+            self._send(200, result, head)
+
+        def _handle(self, head: bool = False):
+            try:
+                self._route(head)
+            except CatalogError as exc:
+                self._error(exc.status, exc.code, exc.message, head)
+            except (OSError, ValueError):
+                self._error(500, "internal_error", "Request failed", head)
+
+        def do_GET(self):
+            self._handle()
+
+        def do_HEAD(self):
+            self._handle(True)
+
+        def _no_mutation(self):
+            try:
+                self._check_request()
+                self._error(405, "method_not_allowed", "Read-only service")
+            except CatalogError as exc:
+                self._error(exc.status, exc.code, exc.message)
+
+        do_POST = do_PUT = do_PATCH = do_DELETE = do_OPTIONS = _no_mutation
+
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="ToolVault read-only fixture server")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    server = make_server(args.port)
+    print(f"ToolVault read-only: http://127.0.0.1:{server.server_port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

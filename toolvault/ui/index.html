@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ToolVault — Read-only fixture catalog</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Maya Toolkit · synthetic fixtures</p>
+      <h1>ToolVault</h1>
+      <p class="subtitle">Read-only catalog and source evidence</p>
+    </div>
+    <span class="readonly-badge">Read-only · no Maya connection</span>
+  </header>
+  <main class="workspace" id="workspace" data-mobile-tab="catalog">
+    <section class="pane catalog-pane" aria-labelledby="catalog-title">
+      <div class="pane-heading">
+        <h2 id="catalog-title" data-icon="tool">Catalog</h2>
+        <p>Find and select a synthetic tool.</p>
+      </div>
+      <div class="controls">
+        <label for="search">Search tools</label>
+        <input id="search" type="search" placeholder="Name, summary, category" autocomplete="off">
+        <div class="control-row">
+          <div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
+          <div><label for="sort">Sort</label><select id="sort"><option value="name">Name</option><option value="category">Category</option></select></div>
+        </div>
+      </div>
+      <p id="catalog-state" class="state" role="status" aria-live="polite">Loading catalog…</p>
+      <p id="hidden-selection" class="state" hidden></p>
+      <ul id="catalog-list" class="catalog-list" role="listbox" aria-label="Tools"></ul>
+    </section>
+    <section class="pane inspector-pane" aria-labelledby="inspector-title">
+      <div class="pane-heading">
+        <button type="button" id="back" class="back-button">← Back to catalog</button>
+        <h2 id="inspector-title" data-icon="evidence">Inspector</h2>
+        <p>Claims and observations are shown separately.</p>
+      </div>
+      <div id="inspector" class="pane-content"><p class="state">Select a tool to inspect its metadata.</p></div>
+    </section>
+    <section class="pane preview-pane" aria-labelledby="preview-title">
+      <div class="pane-heading">
+        <h2 id="preview-title" data-icon="source">Code Preview</h2>
+        <p>Bounded plain text. Source is never executed.</p>
+      </div>
+      <div id="preview" class="pane-content"><p class="state">Select a tool with an available source.</p></div>
+    </section>
+  </main>
+  <nav class="mobile-nav" aria-label="Detail views">
+    <button type="button" data-tab="catalog" aria-current="page">Catalog</button>
+    <button type="button" data-tab="inspector">Inspector</button>
+    <button type="button" data-tab="preview">Preview</button>
+  </nav>
+</body>
+</html>
