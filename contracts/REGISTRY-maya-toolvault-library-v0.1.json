@@ -354,5 +354,18 @@
     "license_cleared": false,
     "merge_authorized": false,
     "execution_authorized": false
+  },
+  "ui_donor_catalog": {
+    "stage": "P10.UI.1",
+    "status": "INTERNAL_14_SOURCE_LOCATED_EXTERNAL_19_PENDING_REPORT",
+    "take": 0,
+    "registry_path": "contracts/REGISTRY-maya-toolvault-ui-donors-v0.1.json",
+    "registry_commit": "8476fceaf1e025297774d26d51888ce5129b6ca8",
+    "architecture_report_path": "docs/research/REPORT-maya-toolvault-p10-ui-1-architecture.md",
+    "architecture_report_commit": "0ea69537ce937ecf31bd66d4e997d86a689ec2f6",
+    "external_report_missing": true,
+    "external_entries_admitted": 0,
+    "internal_entries_registered": 14,
+    "code_import": false
   }
 }
