@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "phase": "SOURCE_RECOVERY_I_LOCAL_ARCHIVE_AUDITED",
+  "phase": "SOURCE_IMPORT_J3_PREPARED",
   "evidence_note": "Final archival reconciliation: 9 historical Python files representing 4 tools are source-recovered; 3 knowledge JSON dossiers; 8/9 historical source files pass Python AST, with GN_Import.py failing at line 300; 9/9 GitHub blobs match historical attachments after documented newline normalization, not raw-byte identity; no current Maya runtime validation.",
   "entries": [
     {
@@ -31,7 +31,9 @@
         "scripts/maya_uv_padding_fullscreen.py",
         "scripts/maya_uv_padding_texture_checker.py"
       ],
-      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_runtime_verified": false
     },
     {
       "id": "MAYA-003",
@@ -106,7 +108,10 @@
       "local_archive_sources": [
         "scripts/vlad_value_gradient_preview.py"
       ],
-      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_runtime_verified": false,
+      "j3_scope_note": "Observed source implements VALUE->gradient PNG->Lambert. It explicitly excludes ID-mask support."
     },
     {
       "id": "MAYA-007",
@@ -141,7 +146,9 @@
       "local_archive_sources": [
         "scripts/vlad_modeling_pie.py"
       ],
-      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_runtime_verified": false
     },
     {
       "id": "MAYA-010",
@@ -305,7 +312,9 @@
         "scripts/clipping_checker.py",
         "scripts/launch_clipping_checker.py"
       ],
-      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO"
+      "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
+      "j3_portable_package_state": "PREPARED_LOCALLY_NOT_PUSHED",
+      "j3_runtime_verified": false
     },
     {
       "id": "MAYA-023",
@@ -349,5 +358,6 @@
     "python_ast_pass": 50,
     "python_ast_fail": 4,
     "repository_source_imported_from_archive": 0
-  }
+  },
+  "j3_report_path": "docs/recovery/SOURCE-IMPORT-J3.md"
 }
