@@ -80,3 +80,13 @@ Evidence classification:
 ## K2 / UV Padding Viewer — UI_OPEN PASS
 
 User reports `maya_uv_padding_viewer.show_ui()` successfully opens the UI inside Maya. Evidence: current user observation. **UI_OPEN PASS**; actual UV drawing, live overlays, docking behavior, padding measurement, teardown and scene stability are **NOT YET TESTED** in this session. Do not promote to functional PASS or production-ready based on UI opening alone.
+
+## K2 / UV Padding — corrected functional scope
+
+User clarification (2026-10-09):
+- UV Padding Viewer window opens in Maya, but the interactive overlay in the native UV Editor was **not completed to a satisfactory level**. Classify as **EXPERIMENTAL / UI_OPEN PASS / FUNCTIONAL INCOMPLETE** rather than a stable padding viewer.
+- The workflow shifted toward **generating a diagnostic texture** that depicts padding and highlights seam/join problem areas in red.
+- Treat `maya_uv_padding_texture_checker.py` as the **preferred direction**, **not as current-session runtime PASS**; specific generated output still needs to be validated when prioritised.
+- Native UV Editor overlay/replacement remains an optional independent research track. It is **deferred**, not a blocker for Maya Toolkit recovery.
+- Do not refactor or promise complete UV Editor replacement as part of K2.
+- Next priority: test the `live_thickness_tool.py` UI, followed by controlled geometry operations in a disposable Maya scene.
