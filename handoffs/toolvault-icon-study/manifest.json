@@ -1,0 +1,171 @@
+{
+  "version": "0.1",
+  "status": "DESIGN_REVIEW_ONLY",
+  "productionImported": false,
+  "style": {
+    "canvas": 24,
+    "stroke": 2,
+    "linecap": "round",
+    "linejoin": "round",
+    "color": "currentColor",
+    "defaultControlSize": [
+      20,
+      24
+    ],
+    "categorySize": 32,
+    "size16": "comparison_only_not_accepted"
+  },
+  "provenance": "Original SVG drawing in this task; no donor SVG paths or third-party code imported",
+  "icons": [
+    {
+      "id": "home",
+      "title": "Home",
+      "labelRu": "Домой",
+      "path": "svg/home.svg"
+    },
+    {
+      "id": "library",
+      "title": "All Tools",
+      "labelRu": "Все инструменты",
+      "path": "svg/library.svg"
+    },
+    {
+      "id": "categories",
+      "title": "Categories",
+      "labelRu": "Категории",
+      "path": "svg/categories.svg"
+    },
+    {
+      "id": "modeling",
+      "title": "Modeling",
+      "labelRu": "Моделирование",
+      "path": "svg/modeling.svg"
+    },
+    {
+      "id": "animation",
+      "title": "Animation",
+      "labelRu": "Анимация",
+      "path": "svg/animation.svg"
+    },
+    {
+      "id": "rigging",
+      "title": "Rigging",
+      "labelRu": "Риггинг",
+      "path": "svg/rigging.svg"
+    },
+    {
+      "id": "workflow",
+      "title": "Workflow",
+      "labelRu": "Рабочий процесс",
+      "path": "svg/workflow.svg"
+    },
+    {
+      "id": "search",
+      "title": "Search",
+      "labelRu": "Поиск",
+      "path": "svg/search.svg"
+    },
+    {
+      "id": "grid",
+      "title": "Grid",
+      "labelRu": "Карточки",
+      "path": "svg/grid.svg"
+    },
+    {
+      "id": "list",
+      "title": "Compact List",
+      "labelRu": "Список",
+      "path": "svg/list.svg"
+    },
+    {
+      "id": "back",
+      "title": "Back",
+      "labelRu": "Назад",
+      "path": "svg/back.svg"
+    },
+    {
+      "id": "close",
+      "title": "Dismiss",
+      "labelRu": "Закрыть сообщение",
+      "path": "svg/close.svg"
+    },
+    {
+      "id": "filter",
+      "title": "Category Filter",
+      "labelRu": "Фильтр категории",
+      "path": "svg/filter.svg"
+    },
+    {
+      "id": "sort",
+      "title": "Sort",
+      "labelRu": "Сортировка",
+      "path": "svg/sort.svg"
+    },
+    {
+      "id": "chevron-down",
+      "title": "Expand",
+      "labelRu": "Развернуть",
+      "path": "svg/chevron-down.svg"
+    },
+    {
+      "id": "load-more",
+      "title": "Load Next Page",
+      "labelRu": "Следующая страница",
+      "path": "svg/load-more.svg"
+    },
+    {
+      "id": "versions",
+      "title": "Registered Versions",
+      "labelRu": "Версии пакетов",
+      "path": "svg/versions.svg"
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory",
+      "labelRu": "Учёт в Registry",
+      "path": "svg/inventory.svg"
+    },
+    {
+      "id": "verification",
+      "title": "Verification",
+      "labelRu": "Проверка",
+      "path": "svg/verification.svg"
+    },
+    {
+      "id": "evidence",
+      "title": "Family Evidence",
+      "labelRu": "Свидетельства",
+      "path": "svg/evidence.svg"
+    },
+    {
+      "id": "provenance",
+      "title": "Provenance",
+      "labelRu": "Происхождение",
+      "path": "svg/provenance.svg"
+    },
+    {
+      "id": "unknown",
+      "title": "UNKNOWN",
+      "labelRu": "Неизвестно",
+      "path": "svg/unknown.svg"
+    },
+    {
+      "id": "error",
+      "title": "Request Error",
+      "labelRu": "Ошибка запроса",
+      "path": "svg/error.svg"
+    },
+    {
+      "id": "empty",
+      "title": "Empty State",
+      "labelRu": "Нет записей",
+      "path": "svg/empty.svg"
+    },
+    {
+      "id": "loading",
+      "title": "Loading",
+      "labelRu": "Загрузка",
+      "path": "svg/loading.svg"
+    }
+  ]
+}
