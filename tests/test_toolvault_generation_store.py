@@ -1,6 +1,8 @@
 """Synthetic SQLite generation, publication and recovery tests."""
+import ctypes
 import json
 import os
+import queue
 import shutil
 import sqlite3
 import subprocess
@@ -43,6 +45,99 @@ def control(store):
     return sqlite3.connect(store.control_path)
 
 
+# Test-only child scripts. READY is emitted only after reaching the named phase;
+# the parent terminates that exact child, then a different process reopens SQLite.
+CRASH_CHILD = r"""
+import json, sys, threading
+from pathlib import Path
+from toolvault.core.generation_store import GenerationStore
+from toolvault.core.inventory_intake import Batch
+store = GenerationStore.open(Path(sys.argv[1]), sys.argv[2])
+batch = Batch.from_mapping(json.loads(sys.argv[3]))
+phase = sys.argv[4]
+def stop_at(name):
+    if name == phase:
+        print('READY:' + name, flush=True)
+        threading.Event().wait()
+if phase == 'before_build':
+    original = store._seal
+    def before_build(*args):
+        stop_at('before_build')
+        return original(*args)
+    store._seal = before_build
+elif phase == 'after_verified_file':
+    original = store._verify_file
+    reached = [False]
+    def after_verified_file(row):
+        result = original(row)
+        if row['state'] == 'SEALED' and not reached[0]:
+            reached[0] = True
+            stop_at('after_verified_file')
+        return result
+    store._verify_file = after_verified_file
+store.ingest(batch, fault=stop_at)
+"""
+
+PINNED_READER_CHILD = r"""
+import json, sys
+from pathlib import Path
+from toolvault.core.generation_store import GenerationStore
+store = GenerationStore.open(Path(sys.argv[1]), sys.argv[2])
+with store.pin() as pinned:
+    print('READY:' + pinned.result.generation_id, flush=True)
+    if sys.stdin.readline().strip() != 'CONTINUE':
+        raise SystemExit(3)
+    size = pinned.registry.connection.execute(
+        'SELECT size_bytes FROM file_candidate').fetchone()[0]
+    print(json.dumps({'generation_id': pinned.result.generation_id,
+                      'revision': pinned.registry.revision, 'size': size}),
+          flush=True)
+"""
+
+REJECTED_READER_CHILD = r"""
+import json, sys
+from pathlib import Path
+from toolvault.core.generation_store import GenerationStore
+store = GenerationStore.open(Path(sys.argv[1]), sys.argv[2])
+try:
+    with store.pin():
+        result = 'UNEXPECTED_READ'
+except Exception as exc:
+    result = type(exc).__name__
+print(json.dumps({'result': result}), flush=True)
+"""
+
+RESTART_CHILD = r"""
+import json, sqlite3, sys
+from contextlib import closing
+from pathlib import Path
+from toolvault.core.generation_store import GenerationStore
+store = GenerationStore.open(Path(sys.argv[1]), sys.argv[2])
+report = store.recover()
+with closing(sqlite3.connect(store.control_path)) as db:
+    pointer = db.execute('SELECT generation_id,epoch FROM active_pointer').fetchone()
+    rows = db.execute('SELECT state,count(*) FROM generation GROUP BY state').fetchall()
+    event_count = db.execute('SELECT count(*) FROM generation_event').fetchone()[0]
+    publications = db.execute(
+        "SELECT generation_id,pointer_epoch FROM generation_event "
+        "WHERE event_kind='PUBLISHED' ORDER BY event_id").fetchall()
+    integrity = db.execute('PRAGMA integrity_check').fetchone()[0]
+    foreign_keys = db.execute('PRAGMA foreign_key_check').fetchall()
+with closing(store._connect()) as db:
+    journal_mode = db.execute('PRAGMA journal_mode').fetchone()[0]
+    synchronous = db.execute('PRAGMA synchronous').fetchone()[0]
+with store.pin() as pinned:
+    selected = pinned.result.generation_id
+sidecars = sorted(entry.name for entry in store.root.iterdir()
+                  if entry.name.endswith(('-journal', '-wal', '-shm')))
+print(json.dumps({'pointer': pointer, 'states': rows, 'events': event_count,
+                  'publications': publications, 'journal_mode': journal_mode,
+                  'synchronous': synchronous, 'sidecars': sidecars,
+                  'integrity': integrity, 'foreign_keys': foreign_keys,
+                  'selected': selected, 'recovery': report}), flush=True)
+"""
+
+
 class GenerationStoreTests(unittest.TestCase):
     def setUp(self):
         self.store = GenerationStore.create()
@@ -65,6 +160,24 @@ class GenerationStoreTests(unittest.TestCase):
             return db.execute(
                 "SELECT generation_id,parent_id,state,content_sha256,registry_revision "
                 "FROM generation ORDER BY created_at,generation_id").fetchall()
+
+    def _require_windows_ntfs_fixture(self):
+        if os.name != "nt":
+            self.skipTest("Windows NTFS process proof")
+        root = self.store.root.resolve(strict=True)
+        self.assertEqual(root.parent, Path(tempfile.gettempdir()).resolve())
+        filesystem = ctypes.create_unicode_buffer(64)
+        volume = ctypes.create_unicode_buffer(128)
+        serial = ctypes.c_ulong()
+        maximum = ctypes.c_ulong()
+        flags = ctypes.c_ulong()
+        ok = ctypes.windll.kernel32.GetVolumeInformationW(
+            str(root.anchor), volume, len(volume), ctypes.byref(serial),
+            ctypes.byref(maximum), ctypes.byref(flags), filesystem,
+            len(filesystem))
+        self.assertTrue(ok, "fixture filesystem could not be identified")
+        if filesystem.value.upper() != "NTFS":
+            self.skipTest("disposable fixture is not on NTFS")
 
     def test_first_publication_and_registry_v1_projection(self):
         first = self.store.ingest(synthetic_batch())
@@ -501,6 +614,215 @@ class GenerationStoreTests(unittest.TestCase):
         with closing(control(self.store)) as db:
             self.assertEqual(db.execute(
                 "SELECT count(*) FROM generation WHERE state='ACTIVE'").fetchone()[0], 1)
+
+    def _externally_kill_at_phase(self, store, batch, phase):
+        process = subprocess.Popen(
+            [sys.executable, "-B", "-c", CRASH_CHILD, str(store.root),
+             store.store_id, json.dumps(asdict(batch)), phase],
+            cwd=Path(__file__).resolve().parents[1],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        messages = queue.Queue(maxsize=1)
+        reader = threading.Thread(target=lambda: messages.put(process.stdout.readline()),
+                                  daemon=True)
+        reader.start()
+        try:
+            line = messages.get(timeout=12).strip()
+            self.assertEqual(line, "READY:" + phase)
+            self.assertIsNone(process.poll())
+            self.assertGreater(process.pid, 0)
+            process.kill()  # On Windows this terminates only this test-owned child.
+            _, stderr = process.communicate(timeout=12)
+            self.assertNotEqual(process.returncode, 0, stderr)
+            reader.join(timeout=2)
+            self.assertFalse(reader.is_alive())
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate(timeout=12)
+            process.stdout.close()
+            process.stderr.close()
+
+    def _fresh_process_snapshot(self, store):
+        result = subprocess.run(
+            [sys.executable, "-B", "-c", RESTART_CHILD, str(store.root),
+             store.store_id], cwd=Path(__file__).resolve().parents[1],
+            capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        snapshot = json.loads(result.stdout)
+        self.assertEqual(snapshot["integrity"], "ok")
+        self.assertEqual(snapshot["foreign_keys"], [])
+        self.assertEqual(snapshot["journal_mode"], "delete")
+        self.assertEqual(snapshot["synchronous"], 3)
+        self.assertFalse(any(name.endswith(("-wal", "-shm"))
+                             or (name.endswith("-journal")
+                                 and name != "control.sqlite-journal")
+                             for name in snapshot["sidecars"]))
+        self.assertEqual(snapshot["selected"], snapshot["pointer"][0])
+        return snapshot
+
+    def _exercise_external_crash(self, phase, expected_state):
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        batch = synthetic_batch("op-b", a.generation_id, 20)
+        self._externally_kill_at_phase(self.store, batch, phase)
+        snapshot = self._fresh_process_snapshot(self.store)
+        self.assertEqual(snapshot["states"].count(["ACTIVE", 1]), 1)
+        self.assertEqual(snapshot["events"], 7 if expected_state == "ACTIVE" else 5)
+        self.assertEqual(snapshot["publications"][-1], snapshot["pointer"])
+        self.assertEqual(len(snapshot["publications"]),
+                         2 if expected_state == "ACTIVE" else 1)
+        if expected_state == "ACTIVE":
+            self.assertEqual(snapshot["pointer"][1], 2)
+            self.assertNotEqual(snapshot["pointer"][0], a.generation_id)
+            b = self.store.ingest(batch)
+            self.assertEqual(b.generation_id, snapshot["pointer"][0])
+            self.assertEqual(b.pointer_epoch, 2)
+            with closing(control(self.store)) as db:
+                self.assertEqual(db.execute(
+                    "SELECT count(*) FROM generation WHERE operation_id='op-b'"
+                ).fetchone()[0], 1)
+                self.assertEqual(db.execute(
+                    "SELECT count(*) FROM generation_event WHERE "
+                    "operation_id='op-b' AND event_kind='PUBLISHED'"
+                ).fetchone()[0], 1)
+        else:
+            self.assertEqual(snapshot["pointer"], [a.generation_id, 1])
+            self.assertEqual(snapshot["states"].count([expected_state, 1]), 1)
+            if expected_state == "ABORTED":
+                self.assertEqual(len(snapshot["recovery"]["aborted"]), 1)
+                with closing(control(self.store)) as db:
+                    name = db.execute(
+                        "SELECT file_name FROM generation WHERE operation_id='op-b'"
+                    ).fetchone()[0]
+                self.assertEqual((self.store.root / name).exists(),
+                                 phase != "before_build")
+                with self.assertRaisesRegex(GenerationError, "recovery or is terminal"):
+                    self.store.ingest(batch)
+            else:
+                self.assertEqual(len(snapshot["recovery"]["sealed_pending"]), 1)
+                published = self.store.ingest(batch)
+                self.assertEqual(published.pointer_epoch, 2)
+                self.assertEqual(self.active_id(), published.generation_id)
+
+    def test_external_kill_before_build_d02(self):
+        self._exercise_external_crash("before_build", "ABORTED")
+
+    def test_external_kill_after_build_d03(self):
+        self._exercise_external_crash("after_build", "ABORTED")
+
+    def test_external_kill_after_file_verification_d05(self):
+        self._exercise_external_crash("after_verified_file", "ABORTED")
+
+    def test_external_kill_after_seal_d06(self):
+        self._exercise_external_crash("after_seal", "SEALED")
+
+    def test_external_kill_during_pointer_transaction_d08(self):
+        self._exercise_external_crash("before_pointer_commit", "SEALED")
+
+    def test_external_kill_after_pointer_commit_d09(self):
+        self._exercise_external_crash("after_pointer_commit", "ACTIVE")
+
+    def test_file_flush_failure_rolls_back_without_publication_d04(self):
+        a = self.store.ingest(synthetic_batch())
+        batch = synthetic_batch("op-b", a.generation_id, 20)
+        with mock.patch("toolvault.core.generation_store.os.fsync",
+                        side_effect=OSError("injected file flush failure")):
+            with self.assertRaisesRegex(OSError, "flush failure"):
+                self.store.ingest(batch)
+        self.assertEqual(self.active_id(), a.generation_id)
+        with closing(control(self.store)) as db:
+            self.assertEqual(db.execute(
+                "SELECT state FROM generation WHERE operation_id='op-b'"
+            ).fetchone()[0], "ABORTED")
+            self.assertEqual(db.execute(
+                "SELECT count(*) FROM generation_event WHERE "
+                "operation_id='op-b' AND event_kind IN ('SEALED','PUBLISHED')"
+            ).fetchone()[0], 0)
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(db.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_multiprocess_reader_stays_pinned_d11(self):
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        process = subprocess.Popen(
+            [sys.executable, "-B", "-c", PINNED_READER_CHILD,
+             str(self.store.root), self.store.store_id],
+            cwd=Path(__file__).resolve().parents[1], stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        messages = queue.Queue(maxsize=1)
+        reader = threading.Thread(target=lambda: messages.put(process.stdout.readline()),
+                                  daemon=True)
+        reader.start()
+        try:
+            self.assertEqual(messages.get(timeout=12).strip(),
+                             "READY:" + a.generation_id)
+            self.assertIsNone(process.poll())
+            b = self.store.ingest(synthetic_batch("op-b", a.generation_id, 20))
+            process.stdin.write("CONTINUE\n")
+            process.stdin.flush()
+            output, error = process.communicate(timeout=12)
+            self.assertEqual(process.returncode, 0, error)
+            pinned = json.loads(output)
+            self.assertEqual(pinned,
+                             {"generation_id": a.generation_id,
+                              "revision": a.registry_revision, "size": 10})
+            with self.store.pin() as current:
+                self.assertEqual(current.result.generation_id, b.generation_id)
+                self.assertEqual(current.registry.connection.execute(
+                    "SELECT size_bytes FROM file_candidate").fetchone()[0], 20)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate(timeout=12)
+            reader.join(timeout=2)
+            process.stdin.close()
+            process.stdout.close()
+            process.stderr.close()
+
+    def test_missing_and_truncated_active_fail_on_fresh_process_d13_d14(self):
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        path = self.store.root / (a.generation_id + ".sqlite")
+        original = path.read_bytes()
+        for mutation in ("truncated", "missing"):
+            with self.subTest(mutation=mutation):
+                if mutation == "missing":
+                    path.unlink()
+                else:
+                    path.write_bytes(original[:128])
+                result = subprocess.run(
+                    [sys.executable, "-B", "-c", REJECTED_READER_CHILD,
+                     str(self.store.root), self.store.store_id],
+                    cwd=Path(__file__).resolve().parents[1],
+                    capture_output=True, text=True, timeout=12)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(json.loads(result.stdout)["result"],
+                                 "GenerationError")
+                with closing(control(self.store)) as db:
+                    self.assertEqual(db.execute(
+                        "SELECT generation_id FROM active_pointer"
+                    ).fetchone()[0], a.generation_id)
+                    self.assertEqual(db.execute(
+                        "PRAGMA integrity_check").fetchone()[0], "ok")
+                path.write_bytes(original)
+
+    def test_missing_and_truncated_control_fail_on_reopen_d18(self):
+        self._require_windows_ntfs_fixture()
+        self.store.ingest(synthetic_batch())
+        path = self.store.control_path
+        original = path.read_bytes()
+        for mutation in ("truncated", "missing"):
+            with self.subTest(mutation=mutation):
+                if mutation == "missing":
+                    path.unlink()
+                else:
+                    path.write_bytes(original[:128])
+                with self.assertRaises((GenerationError, sqlite3.DatabaseError)):
+                    GenerationStore.open(self.store.root, self.store.store_id)
+                if path.exists():
+                    self.assertEqual(path.read_bytes(), original[:128])
+                    path.unlink()
+                path.write_bytes(original)
 
     def test_process_crashes_before_seal_after_seal_and_during_pointer(self):
         child = (
