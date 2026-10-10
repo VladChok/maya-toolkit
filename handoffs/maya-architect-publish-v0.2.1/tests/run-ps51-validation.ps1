@@ -44,8 +44,11 @@ function Setup([string]$Name) {
 function Run($Case, [string]$Mode, [string[]]$Extra) {
     $args2 = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $Script, '-Mode', $Mode, '-RepoPath', $Case.Repo,
                '-PackageDir', $Pkg, '-BackupRoot', $Case.Backup, '-ExpectedBase', $Case.Base) + $Extra
-    $out = & powershell.exe @args2 2>&1 | Out-String
-    return New-Object PSObject -Property @{ Code = $LASTEXITCODE; Out = $out }
+    # Child stderr must not become a terminating NativeCommandError in PS 5.1 (same trap the publish script avoids).
+    $saved = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $out = & powershell.exe @args2 2>&1 | ForEach-Object { "$_" } | Out-String; $code = $LASTEXITCODE }
+    finally { $ErrorActionPreference = $saved }
+    return New-Object PSObject -Property @{ Code = $code; Out = $out }
 }
 
 function Check([string]$Name, $R, [int]$Code, [string]$Pattern, [scriptblock]$Extra) {
