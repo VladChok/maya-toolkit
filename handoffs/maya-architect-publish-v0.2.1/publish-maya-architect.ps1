@@ -1,4 +1,4 @@
-# publish-maya-architect.ps1 - v0.2.1
+# publish-maya-architect.ps1 - v0.2.2
 # Publishes the Maya Architect profile documents to the feature branch.
 # Compatible with Windows PowerShell 5.1 and PowerShell 7+. Source is ASCII-only on purpose.
 #
@@ -8,7 +8,8 @@
 #   Publish Stage + explicit confirmation + commit + push (no force) + independent remote verification.
 #
 # Exit codes: 0 ok / plan / already published, 2 precondition STOP, 3 conflict with local drafts,
-#             4 git operation failed (incl. push), 5 post-push verification failed, 6 cancelled by user.
+#             4 git operation failed (incl. push), 5 post-push verification failed, 6 cancelled by user,
+#             7 already published but the local checkout has changes (reported, never touched).
 
 [CmdletBinding()]
 param(
@@ -132,7 +133,7 @@ function Remote-Has-Package([string]$Ref) {
 }
 
 function Check-Status([string]$Phase, [string[]]$AllowedCodes) {
-    $lines = Get-Lines (Git-Ok @('status', '--porcelain=v1', '--untracked-files=all'))
+    $lines = @(Get-Lines (Git-Ok @('status', '--porcelain=v1', '--untracked-files=all')))
     foreach ($line in $lines) {
         if ($line.Length -lt 4) { Stop-Run 2 "[$Phase] unparsable status line: $line" }
         $code = $line.Substring(0, 2); $path = $line.Substring(3)
@@ -149,22 +150,43 @@ if (-not (Test-Path -LiteralPath $RepoPath -PathType Container)) { Stop-Run 2 "R
 $script:RepoFull = Full (Resolve-Path -LiteralPath $RepoPath).Path
 $script:PkgFull = Full (Resolve-Path -LiteralPath $PackageDir).Path
 if (-not $BackupRoot) { $BackupRoot = Join-Path $script:PkgFull 'backup' }
-Write-Host "publish-maya-architect v0.2.1 | mode=$Mode | branch=$Branch" -ForegroundColor Cyan
+Write-Host "publish-maya-architect v0.2.2 | mode=$Mode | branch=$Branch" -ForegroundColor Cyan
 
 # ---------------------------------------------------------------- 1. package integrity (manifest)
-$manifest = Join-Path $script:PkgFull 'MANIFEST.sha256'
-if (-not (Test-Path -LiteralPath $manifest)) { Stop-Run 2 "Missing MANIFEST.sha256 in $script:PkgFull" }
-$listed = @()
-foreach ($line in (Get-Content -LiteralPath $manifest)) {
-    if ($line.Trim() -eq '') { continue }
-    if ($line -notmatch '^([0-9a-f]{64})  (\S+)$') { Stop-Run 2 "Bad manifest line: $line" }
-    $hash = $Matches[1]; $rel = $Matches[2]
-    $src = Pkg-File $rel
-    if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { Stop-Run 2 "Package file missing: $rel" }
-    if ((Get-Sha $src) -ne $hash) { Stop-Run 2 "Package file hash mismatch: $rel" }
-    $listed += $rel
+function Verify-Package([string]$Phase) {
+    $manifest = Join-Path $script:PkgFull 'MANIFEST.sha256'
+    if (-not (Test-Path -LiteralPath $manifest)) { Stop-Run 2 "[$Phase] missing MANIFEST.sha256 in $script:PkgFull" }
+    $listed = @()
+    foreach ($line in (Get-Content -LiteralPath $manifest)) {
+        if ($line.Trim() -eq '') { continue }
+        if ($line -notmatch '^([0-9a-f]{64})  (\S+)$') { Stop-Run 2 "[$Phase] bad manifest line: $line" }
+        $hash = $Matches[1]; $rel = $Matches[2]
+        $src = Pkg-File $rel
+        if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { Stop-Run 2 "[$Phase] package file missing: $rel" }
+        if ((Get-Sha $src) -ne $hash) { Stop-Run 2 "[$Phase] package file hash mismatch: $rel" }
+        $listed += $rel
+    }
+    if (-not (Same-Set $listed $Files)) { Stop-Run 2 "[$Phase] manifest file list differs from the expected 5 documents." }
 }
-if (-not (Same-Set $listed $Files)) { Stop-Run 2 'Manifest file list differs from the expected 5 documents.' }
+
+# FIX A: index blobs, working-tree bytes and status must all equal the package. Used after staging,
+# immediately before commit, and on the commit tree before push.
+function Verify-StagedIntegrity([string]$Phase) {
+    Verify-Package $Phase
+    $staged = @(Get-Lines (Git-Ok @('diff', '--cached', '--name-only')))
+    if (-not (Same-Set $staged $Files)) { Stop-Run 2 ("[$Phase] staged set differs from the 5 documents: " + ($staged -join ', ')) }
+    [void](Check-Status $Phase @('A '))
+    foreach ($rel in $Files) {
+        $expected = Pkg-Blob $rel
+        $indexBlob = (Git-Ok @('rev-parse', ":$rel")).Trim()
+        if ($indexBlob -ne $expected) { Stop-Run 2 "[$Phase] index blob for $rel ($indexBlob) differs from package ($expected). Nothing committed." }
+        $wt = Repo-File $rel
+        if (-not (Test-Path -LiteralPath $wt -PathType Leaf)) { Stop-Run 2 "[$Phase] working-tree file missing: $rel" }
+        if ((Get-Sha $wt) -ne (Get-Sha (Pkg-File $rel))) { Stop-Run 2 "[$Phase] working-tree file differs from package: $rel. Nothing committed." }
+    }
+}
+
+Verify-Package 'package'
 Write-Host 'Package: 5/5 files match MANIFEST.sha256'
 
 # ---------------------------------------------------------------- 2. repository identity and refs
@@ -186,8 +208,16 @@ Write-Host "Remote HEAD: $remoteHead"
 if ($remoteHead -ne $ExpectedBase) {
     if (Remote-Has-Package $remoteRef) {
         if ($head -eq $remoteHead) {
-            Write-Host 'ALREADY PUBLISHED: remote branch already contains these exact 5 documents. Nothing to do.' -ForegroundColor Green
-            exit 0
+            # FIX B: report the real state of the checkout; never touch it.
+            $local = @(Get-Lines (Git-Ok @('status', '--porcelain=v1', '--untracked-files=all')))
+            if ($local.Count -eq 0) {
+                Write-Host 'ALREADY PUBLISHED / CLEAN: remote contains these exact 5 documents; local HEAD = remote; working tree clean.' -ForegroundColor Green
+                exit 0
+            }
+            Write-Host 'ALREADY PUBLISHED / LOCAL CHANGES: remote contains these exact 5 documents and local HEAD = remote,' -ForegroundColor Yellow
+            Write-Host 'but the checkout is NOT clean. Nothing was deleted, reset, stashed or overwritten:' -ForegroundColor Yellow
+            foreach ($line in $local) { Write-Host "  $line" }
+            exit 7
         }
         Stop-Run 2 'Remote already contains the package, but local HEAD differs from remote. Sync manually first.'
     }
@@ -247,14 +277,9 @@ foreach ($item in $plan) {
 
 # ---------------------------------------------------------------- 5. stage + verify index
 [void](Git-Ok (@('add', '--') + $Files))
-$staged = Get-Lines (Git-Ok @('diff', '--cached', '--name-only'))
-if (-not (Same-Set $staged $Files)) { Stop-Run 2 ("Staged set differs from the 5 documents: " + ($staged -join ', ')) }
-[void](Check-Status 'staged' @('A '))
+Verify-StagedIntegrity 'staged'
 $check = Invoke-Git @('diff', '--cached', '--check')
 if ($check.Code -ne 0) { Stop-Run 2 ("Whitespace check failed:`n" + $check.Out) }
-foreach ($rel in $Files) {
-    if ((Git-Ok @('rev-parse', ":$rel")).Trim() -ne (Pkg-Blob $rel)) { Stop-Run 2 "Index blob differs from package for $rel" }
-}
 Write-Host "`nSTAGED: 5 files in the index, nothing else changed. Review with: git diff --cached" -ForegroundColor Green
 if ($Mode -eq 'Stage') { exit 0 }
 
@@ -268,16 +293,17 @@ if (((Git-Ok @('branch', '--show-current')).Trim()) -cne $Branch) { Stop-Run 2 '
 [void](Git-Ok @('fetch', '--no-tags', $Remote, "+refs/heads/${Branch}:refs/remotes/$Remote/$Branch"))
 if ((Git-Ok @('rev-parse', 'HEAD')).Trim() -ne $ExpectedBase) { Stop-Run 2 'Local HEAD changed before commit.' }
 if ((Git-Ok @('rev-parse', $remoteRef)).Trim() -ne $ExpectedBase) { Stop-Run 2 'Remote HEAD changed before commit. Nothing committed; files stay staged.' }
-$staged = Get-Lines (Git-Ok @('diff', '--cached', '--name-only'))
-if (-not (Same-Set $staged $Files)) { Stop-Run 2 'Staged set changed before commit.' }
-[void](Check-Status 'pre-commit' @('A '))
+Verify-StagedIntegrity 'pre-commit'
 
 # ---------------------------------------------------------------- 8. commit + push (no force)
 [void](Git-Ok @('commit', '-m', $CommitMessage))
 $newHead = (Git-Ok @('rev-parse', 'HEAD')).Trim()
 if ((Git-Ok @('rev-parse', 'HEAD^')).Trim() -ne $ExpectedBase) { Stop-Run 2 'New commit parent is not the baseline.' }
-$changed = Get-Lines (Git-Ok @('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD'))
+$changed = @(Get-Lines (Git-Ok @('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD')))
 if (-not (Same-Set $changed $Files)) { Stop-Run 2 'Commit contains unexpected paths. It was NOT pushed; inspect it locally.' }
+foreach ($rel in $Files) {
+    if ((Git-Ok @('rev-parse', "HEAD:$rel")).Trim() -ne (Pkg-Blob $rel)) { Stop-Run 2 "Commit blob for $rel differs from package. It was NOT pushed; inspect it locally." }
+}
 Write-Host "Committed: $newHead"
 
 $push = Invoke-Git @('push', $Remote, "HEAD:refs/heads/$Branch")
