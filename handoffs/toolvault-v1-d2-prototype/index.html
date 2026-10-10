@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ToolVault · Graphite design prototype</title><link rel="stylesheet" href="styles.css"></head>
+<body><a class="skip" href="#catalog">Skip to catalog</a>
+<header class="top"><a class="brand" href="#home"><span class="brand-icon">◇</span> ToolVault <small>LIBRARY WORKSPACE</small></a><nav aria-label="Main"><button data-nav="home">Home</button><button data-nav="categories">Categories</button><button data-nav="catalog">All Tools</button></nav><span class="readonly">Read-only · design prototype</span></header>
+<div class="notice">SYNTHETIC DATA · No Registry connection · Inventory ≠ Verification ≠ evidence grade</div>
+<div class="demo"><label>Review state <select id="scenario"><option value="normal">Normal catalog</option><option value="unknown">UNKNOWN + zero packages</option><option value="loading">Loading</option><option value="empty">Empty library</option><option value="error">Request error</option><option value="409">409 · revision changed</option><option value="503">503 · Registry unavailable</option><option value="413">413 · detail limit</option></select></label><span>V1-D2 · Graphite · synthetic taxonomy</span></div>
+<main id="workspace"><section id="catalog" tabindex="-1" aria-label="Library"><div id="catalog-content"></div></section><aside id="inspector" hidden aria-label="Tool Inspector" tabindex="-1"></aside></main><div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="fixture.js"></script><script src="app.js"></script></body></html>
