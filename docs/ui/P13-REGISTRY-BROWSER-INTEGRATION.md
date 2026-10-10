@@ -88,6 +88,11 @@ Browser matrix (real C.2, genuine synthetic Registry v1 files; B13 uses intercep
 
 Defect found and fixed during testing: after a 503 recovery, the catalog Retry reloaded only the catalog, while categories and the status bar stayed "unavailable". Retry now also reloads categories that are not ready; B11 asserts this and fails on the previous code.
 
+Stability checks after publication of the first P13 commit (fresh clone from GitHub):
+
+- **P13 test flake, fixed:** string predicates in `page.wait_for_function` are evaluated via `eval`, which the page CSP (`script-src 'self'`) occasionally refused after a second navigation. All waits now use Playwright `expect()` (utility world, no `eval`); the CSP is not bypassed. Soak: 32 consecutive runs of the browser module, all OK.
+- **Pre-existing C.2 test flake, not fixed (outside the write-set):** `test_toolvault_read_api.RegistryHTTPTests.test_all_routes_zero_package_and_private_data` asserts `store.open_pins == 0` right after reading a response, while the server thread releases the pin after writing it. Measured on baseline `6e78c57` with the same test file: 2 failures in 92 runs of `RegistryHTTPTests`. Seen once in 16 full-suite runs on P13. Fixing it needs a separate decision to change an existing C.2 test.
+
 Screenshots were taken from the synthetic test environment and kept outside the repository. **Visual acceptance: NOT PROVEN.**
 
 ## Known issues and limitations

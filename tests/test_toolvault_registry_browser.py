@@ -22,9 +22,9 @@ from toolvault.core.inventory_registry import InventoryRegistry, build_registry
 from tests.test_toolvault_registry_catalog_adapter import add_evidence, add_packages, records
 
 try:
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import expect, sync_playwright
 except ImportError:  # pragma: no cover - environment dependent
-    sync_playwright = None
+    expect = sync_playwright = None
 
 _AVAILABLE = None
 
@@ -151,7 +151,8 @@ class RegistryBrowserTests(unittest.TestCase):
     def open(self, mode="main"):
         self.store.mode = mode
         self.page.goto(self.base + "/")
-        self.page.wait_for_function("document.getElementById('catalog-state').textContent !== 'Loading catalog…'")
+        # expect() polls in Playwright's utility world: no eval, so the page CSP stays fully enforced.
+        expect(self.page.locator("#catalog-state")).not_to_have_text("Loading catalog…", timeout=5000)
 
     def text(self, selector):
         return self.page.inner_text(selector)
@@ -163,9 +164,7 @@ class RegistryBrowserTests(unittest.TestCase):
         self.rows().filter(has_text=name).first.click()
 
     def wait_text(self, selector, pattern, timeout=5000):
-        self.page.wait_for_function(
-            "([s, p]) => new RegExp(p).test(document.querySelector(s)?.textContent || '')",
-            arg=[selector, pattern], timeout=timeout)
+        expect(self.page.locator(selector)).to_have_text(re.compile(pattern), timeout=timeout)
 
     # ------------------------------------------------------------ B1-B2 loading and semantics
     def test_b01_modules_load_from_allow_list_without_errors(self):
