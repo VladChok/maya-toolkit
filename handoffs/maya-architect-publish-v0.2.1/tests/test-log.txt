@@ -25,7 +25,7 @@ pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
       stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
       stderr: 
     
-    PUBLISHED and verified on remote: 1e91df3a442c1d8eb7df8f4e8b71a8349fb90bad
+    PUBLISHED and verified on remote: 0b144cf2ff117153ee0843f9e80b3a80c1956154
 === [PASS] S6 git stderr on successful push is not an error (exit 0)
     VERBOSE: git rev-parse --verify --quiet refs/remotes/origin/codex/p10-3-fixture-readonly-manager:docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 0
       stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
@@ -34,12 +34,12 @@ pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
       stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
       stderr: 
     
-    PUBLISHED and verified on remote: 1e91df3a442c1d8eb7df8f4e8b71a8349fb90bad
+    PUBLISHED and verified on remote: 0b144cf2ff117153ee0843f9e80b3a80c1956154
 === [PASS] S8/B1 rerun after publication -> ALREADY PUBLISHED / CLEAN (exit 0)
-    publish-maya-architect v0.2.2 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 1e91df3a442c1d8eb7df8f4e8b71a8349fb90bad
-    Remote HEAD: 1e91df3a442c1d8eb7df8f4e8b71a8349fb90bad
+    Local HEAD : 0b144cf2ff117153ee0843f9e80b3a80c1956154
+    Remote HEAD: 0b144cf2ff117153ee0843f9e80b3a80c1956154
     ALREADY PUBLISHED / CLEAN: remote contains these exact 5 documents; local HEAD = remote; working tree clean.
 === [PASS] S2 untracked identical drafts in new folders (exit 0)
       SAME      docs/roles/MAYA-ARCHITECT.md
@@ -47,7 +47,7 @@ pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
       SAME      docs/roles/MAYA-ARCHITECT-LESSONS.md
       SAME      docs/roles/MAYA-ARCHITECT-LAUNCH.md
       SAME      docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
-    Backup of 5 existing file(s): /tmp/maya-publish-tests.q7Qg9M/case/backup/20261010-190232
+    Backup of 5 existing file(s): /tmp/maya-publish-tests.9JE7RU/case/backup/20261010-191847
     
     STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
 === [PASS] S3a differing draft / Plan (exit 3)
@@ -74,41 +74,41 @@ pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
       NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
       NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
       NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
-    Backup of 1 existing file(s): /tmp/maya-publish-tests.q7Qg9M/case/backup/20261010-190235
+    Backup of 1 existing file(s): /tmp/maya-publish-tests.9JE7RU/case/backup/20261010-191850
     
     STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
 === [PASS] S4 package content not as expected -> stop before any change (exit 2)
-    publish-maya-architect v0.2.2 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
     STOP [2]: [package] package file hash mismatch: docs/roles/MAYA-ARCHITECT-LAUNCH.md
 === [PASS] S5a remote HEAD changed before start (exit 2)
-    publish-maya-architect v0.2.2 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : ee99f1d527ab9072a0f364d8d32db90c0b3aa374
-    Remote HEAD: fe1b18dd2dcf0e53dfad592a1401173090eefbcf
-    STOP [2]: Remote HEAD changed from the expected baseline ee99f1d527ab9072a0f364d8d32db90c0b3aa374. Review new commits before publication.
+    Local HEAD : 757e40065dcf7b26d786c0db68f6e26ac33ced03
+    Remote HEAD: 47117ba4a455832777ac788e36aba4b0a7b08dfe
+    STOP [2]: Remote HEAD changed from the expected baseline 757e40065dcf7b26d786c0db68f6e26ac33ced03. Review new commits before publication.
 === [PASS] S5b remote changed between Stage and Publish (exit 2)
-    publish-maya-architect v0.2.2 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 8e35ec3e25ac24536bfbe88bf039f1eaf5b35793
-    Remote HEAD: 00bdb3510f281f2e2adcaf58eef3b05cd9bb0f4f
-    STOP [2]: Remote HEAD changed from the expected baseline 8e35ec3e25ac24536bfbe88bf039f1eaf5b35793. Review new commits before publication.
+    Local HEAD : 52d81b9d525268b2222edb04937b1ac21223d462
+    Remote HEAD: 64ff49270254c8e7fcdfe82ba3cbe663c36d172b
+    STOP [2]: Remote HEAD changed from the expected baseline 52d81b9d525268b2222edb04937b1ac21223d462. Review new commits before publication.
 === [PASS] S7 push rejected -> exit 4, local commit kept, remote unchanged (exit 4)
       NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
     
     STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
-    Committed: 958d80c755df7c6e13b322f23278fedd29c89197
-    STOP [4]: Push failed (exit 1). Local commit 958d80c755df7c6e13b322f23278fedd29c89197 is kept, nothing deleted. git said: remote: rejected by test hook        
-    To /tmp/maya-publish-tests.q7Qg9M/case/origin.git
+    Committed: 009a12f2beb618088f6b2ee3ecf377507437e62a
+    STOP [4]: Push failed (exit 1). Local commit 009a12f2beb618088f6b2ee3ecf377507437e62a is kept, nothing deleted. git said: remote: rejected by test hook        
+    To /tmp/maya-publish-tests.9JE7RU/case/origin.git
      ! [remote rejected] HEAD -> codex/p10-3-fixture-readonly-manager (pre-receive hook declined)
-    error: failed to push some refs to '/tmp/maya-publish-tests.q7Qg9M/case/origin.git'
+    error: failed to push some refs to '/tmp/maya-publish-tests.9JE7RU/case/origin.git'
 === [PASS] X1 unexpected untracked file -> stop (exit 2)
-    publish-maya-architect v0.2.2 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 0b22bc329110d69a658a95424c8ce60e7522e4a2
-    Remote HEAD: 0b22bc329110d69a658a95424c8ce60e7522e4a2
+    Local HEAD : 5454985c074841e77b48b1283345923a8937cc0c
+    Remote HEAD: 5454985c074841e77b48b1283345923a8937cc0c
     STOP [2]: [pre] unexpected repository change: '?? notes.txt'. Inspect it manually; nothing was modified.
 === [PASS] X2 wrong branch -> stop (exit 2)
-    publish-maya-architect v0.2.2 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
     STOP [2]: Wrong branch: 'other' (expected 'codex/p10-3-fixture-readonly-manager').
 === [PASS] X3 confirmation not PUBLISH -> cancel, staged only (exit 6)
@@ -119,12 +119,12 @@ pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
     
     STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
     Type PUBLISH to commit and push these 5 files: no
-    CANCELLED: files stay staged locally, nothing committed or pushed.
+    CANCELLED: confirmation was not PUBLISH. Files stay staged locally; nothing committed or pushed.
 === [PASS] X4 file edited after Stage -> stop, nothing committed (exit 2)
-    publish-maya-architect v0.2.2 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 20b8ca0dc051a0bbdb6e222fc3658064f1c2089d
-    Remote HEAD: 20b8ca0dc051a0bbdb6e222fc3658064f1c2089d
+    Local HEAD : 986cca452fc07853064c833ba278369d2c82f5e0
+    Remote HEAD: 986cca452fc07853064c833ba278369d2c82f5e0
     STOP [2]: [pre] unexpected repository change: 'AM docs/roles/MAYA-ARCHITECT.md'. Inspect it manually; nothing was modified.
 === [PASS] A1 staged doc replaced AND re-staged before commit -> STOP, no commit (exit 2)
       NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
@@ -163,31 +163,89 @@ pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
     Type PUBLISH to commit and push these 5 files: PUBLISH
     STOP [2]: [pre-commit] package file hash mismatch: docs/roles/MAYA-ARCHITECT-LAUNCH.md
 === [PASS] B2 already published + untracked file -> LOCAL CHANGES (exit 7), file kept (exit 7)
-    publish-maya-architect v0.2.2 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 5e81220f10d725db0eee4a24d7979174f3b5100f
-    Remote HEAD: 5e81220f10d725db0eee4a24d7979174f3b5100f
+    Local HEAD : d7a497831dcf41af4eeba4ad094d2c25d715c4ae
+    Remote HEAD: d7a497831dcf41af4eeba4ad094d2c25d715c4ae
     ALREADY PUBLISHED / LOCAL CHANGES: remote contains these exact 5 documents and local HEAD = remote,
     but the checkout is NOT clean. Nothing was deleted, reset, stashed or overwritten:
       ?? notes-local.txt
 === [PASS] B3 already published + modified tracked doc -> LOCAL CHANGES (exit 7), edit kept, nothing pushed (exit 7)
-    publish-maya-architect v0.2.2 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 5e81220f10d725db0eee4a24d7979174f3b5100f
-    Remote HEAD: 5e81220f10d725db0eee4a24d7979174f3b5100f
+    Local HEAD : d7a497831dcf41af4eeba4ad094d2c25d715c4ae
+    Remote HEAD: d7a497831dcf41af4eeba4ad094d2c25d715c4ae
     ALREADY PUBLISHED / LOCAL CHANGES: remote contains these exact 5 documents and local HEAD = remote,
     but the checkout is NOT clean. Nothing was deleted, reset, stashed or overwritten:
        M docs/roles/MAYA-ARCHITECT.md
 === [PASS] B4 already published + staged change -> LOCAL CHANGES (exit 7), index kept (exit 7)
-    publish-maya-architect v0.2.2 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Stage | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 5e81220f10d725db0eee4a24d7979174f3b5100f
-    Remote HEAD: 5e81220f10d725db0eee4a24d7979174f3b5100f
+    Local HEAD : d7a497831dcf41af4eeba4ad094d2c25d715c4ae
+    Remote HEAD: d7a497831dcf41af4eeba4ad094d2c25d715c4ae
     ALREADY PUBLISHED / LOCAL CHANGES: remote contains these exact 5 documents and local HEAD = remote,
     but the checkout is NOT clean. Nothing was deleted, reset, stashed or overwritten:
       M  docs/roles/MAYA-ARCHITECT.md
+=== [PASS] N1 -NonInteractive, no -ConfirmPublish -> CANCELLED (6), HEAD/remote unchanged, staged kept (exit 6)
+      SAME      docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+      SAME      docs/roles/MAYA-ARCHITECT-LESSONS.md
+      SAME      docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      SAME      docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+    Backup of 5 existing file(s): /tmp/maya-publish-tests.9JE7RU/case/backup/20261010-191910
+    
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    CANCELLED: no interactive input available (use -ConfirmPublish PUBLISH for a non-interactive run). Files stay staged locally; nothing committed or pushed.
+=== [PASS] N2 wrong -ConfirmPublish -> CANCELLED (6) without prompting, HEAD/remote unchanged, staged kept (exit 6)
+      NEW       docs/roles/MAYA-ARCHITECT.md
+      NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+    
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    CANCELLED: -ConfirmPublish is not PUBLISH. Files stay staged locally; nothing committed or pushed.
+=== [PASS] N3 interactive host, stdin at EOF -> CANCELLED (6), staged kept (exit 6)
+      NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+    
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    Type PUBLISH to commit and push these 5 files: 
+    CANCELLED: confirmation was not PUBLISH. Files stay staged locally; nothing committed or pushed.
+=== [PASS] N4 explicit -ConfirmPublish PUBLISH -> normal publish to local bare remote (exit 0)
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+    
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    Committed: 2d405774f2f47ca8a9a3ef844c31f8f923bd67f7
+    
+    PUBLISHED and verified on remote: 2d405774f2f47ca8a9a3ef844c31f8f923bd67f7
+=== [PASS] C1 target repo core.autocrlf=true -> published blobs byte-identical to MANIFEST (exit 0)
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+    
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    Committed: c18e4b88abe918c614b8480052f03ddfec79d55c
+    
+    PUBLISHED and verified on remote: c18e4b88abe918c614b8480052f03ddfec79d55c
+=== [PASS] C2 package checkout with core.autocrlf=true (committed .gitattributes) -> manifest OK (exit 0)
+    docs/roles/MAYA-ARCHITECT.md: OK
+    docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md: OK
+    docs/roles/MAYA-ARCHITECT-LESSONS.md: OK
+    docs/roles/MAYA-ARCHITECT-LAUNCH.md: OK
+    docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md: OK
+=== [PASS] C3 negative control: same checkout with text conversion forced -> manifest FAILS (exit 1)
+    docs/roles/MAYA-ARCHITECT.md: FAILED
+    docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md: FAILED
+    docs/roles/MAYA-ARCHITECT-LESSONS.md: FAILED
+    docs/roles/MAYA-ARCHITECT-LAUNCH.md: FAILED
+    docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md: FAILED
+    sha256sum: WARNING: 5 computed checksums did NOT match
 
-SUMMARY (24/24 PASS)
+SUMMARY (31/31 PASS)
 PASS | S1a clean / Plan | exit=0 (expected 0)
 PASS | S1b clean / Stage | exit=0 (expected 0)
 PASS | S1c clean / Publish + remote verify | exit=0 (expected 0)
@@ -212,3 +270,10 @@ PASS | A4 package file modified during pause -> STOP on manifest | exit=2 (expec
 PASS | B2 already published + untracked file -> LOCAL CHANGES (exit 7), file kept | exit=7 (expected 7)
 PASS | B3 already published + modified tracked doc -> LOCAL CHANGES (exit 7), edit kept, nothing pushed | exit=7 (expected 7)
 PASS | B4 already published + staged change -> LOCAL CHANGES (exit 7), index kept | exit=7 (expected 7)
+PASS | N1 -NonInteractive, no -ConfirmPublish -> CANCELLED (6), HEAD/remote unchanged, staged kept | exit=6 (expected 6)
+PASS | N2 wrong -ConfirmPublish -> CANCELLED (6) without prompting, HEAD/remote unchanged, staged kept | exit=6 (expected 6)
+PASS | N3 interactive host, stdin at EOF -> CANCELLED (6), staged kept | exit=6 (expected 6)
+PASS | N4 explicit -ConfirmPublish PUBLISH -> normal publish to local bare remote | exit=0 (expected 0)
+PASS | C1 target repo core.autocrlf=true -> published blobs byte-identical to MANIFEST | exit=0 (expected 0)
+PASS | C2 package checkout with core.autocrlf=true (committed .gitattributes) -> manifest OK | exit=0 (expected 0)
+PASS | C3 negative control: same checkout with text conversion forced -> manifest FAILS | exit=1 (expected 1)

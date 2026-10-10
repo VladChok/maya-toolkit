@@ -1,5 +1,24 @@
 # CHANGELOG — Maya Architect publish package
 
+## v0.2.3 — 2026-10-10 · Release candidate: non-interactive confirmation (Friday TASK v0.2.3)
+
+### Script `publish-maya-architect.ps1`
+- **Confirmation contract:**
+  - `-ConfirmPublish PUBLISH` → continue (non-interactive release run).
+  - `-ConfirmPublish <anything else>` (incl. empty) → `CANCELLED`, exit **6**, no prompt. (v0.2.2 fell back to `Read-Host`.)
+  - no `-ConfirmPublish`, interactive host → `Read-Host`; any answer other than `PUBLISH` (incl. EOF) → exit 6.
+  - no `-ConfirmPublish`, host without interactive input (`-NonInteractive`) → exit 6 instead of an unhandled exception (exit 1).
+- Only the Read-Host `PSInvalidOperationException` (`…ReadHostCommand`) maps to CANCELLED; every other error still propagates.
+- On every cancel path staged files are kept; no commit, no push.
+- FIX A (pre-commit integrity) and FIX B (already-published state) unchanged.
+
+### Tests
+- Linux: N1 `-NonInteractive` without confirmation, N2 wrong confirmation, N3 interactive host with stdin at EOF, N4 explicit `PUBLISH`; C1 publish from a `core.autocrlf=true` checkout (remote blobs = MANIFEST), C2 package checkout with `core.autocrlf=true`, C3 negative control (forced text conversion breaks the manifest — proves C2 is meaningful).
+- Windows PowerShell 5.1 driver: W5a/W5b (both exit 6, staged kept, HEAD/remote unchanged), W9 package bytes = MANIFEST, W10 published blobs = MANIFEST under system `core.autocrlf=true`.
+
+### Documents
+- Five profile documents and `MANIFEST.sha256` unchanged.
+
 ## v0.2.2 — 2026-10-10 · Targeted fix after Friday review of v0.2.1 (PASS WITH CONDITIONS)
 
 ### Script `publish-maya-architect.ps1`

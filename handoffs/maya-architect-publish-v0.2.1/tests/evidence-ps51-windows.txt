@@ -1,9 +1,10 @@
-# Windows PowerShell 5.1 validation - run-ps51-validation.ps1 against review commit f53339e
+# Windows PowerShell 5.1 validation - run-ps51-validation.ps1 (v0.2.3) against review commit 7e9aa71
 # Machine: user's Windows 10 workstation (linked device). Package obtained by `git clone --depth 1 -b review/...`
-# into a fresh %TEMP% folder; system git config has core.autocrlf=true. Synthetic repo + LOCAL bare remote only.
-# GitHub was not a publish target. User-specific path prefix redacted to %TEMP%\maya-ps51-<run>.
-# Earlier attempt on 16330d6 stopped in W1/W2 with "[package] package file hash mismatch" (82 CR bytes in a
-# package document after autocrlf checkout) -> fixed by .gitattributes (* -text) in 7b765e6.
+# into a fresh %TEMP% folder; system git config (C:/Program Files/Git/etc/gitconfig) has core.autocrlf=true.
+# Synthetic repo + LOCAL bare remote only; GitHub was not a publish target.
+# User-specific path prefix redacted to %TEMP%\maya-ps51-<run>.
+# History: v0.2.2 run (f53339e) 9/9 PASS; first v0.2.2 attempt (16330d6) stopped on manifest because of the
+# autocrlf checkout -> fixed by .gitattributes (* -text) in 7b765e6. Earlier logs are in git history of this file.
 
 PowerShell 5.1.19041.4957 Desktop | git version 2.55.0.windows.4
 === [PASS] W1 Plan on clean checkout (exit 0)
@@ -40,18 +41,27 @@ PowerShell 5.1.19041.4957 Desktop | git version 2.55.0.windows.4
       NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
       NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
       NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
-    Backup of 1 existing file(s): %TEMP%\maya-ps51-<run>\work\w4\backup\20261010-190650
+    Backup of 1 existing file(s): %TEMP%\maya-ps51-<run>\work\w4\backup\20261010-192030
 
     STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
 
-=== [PASS] W5 Publish without valid confirmation -> no commit, no push (exit 1)
-    At %TEMP%\maya-ps51-<run>\src\handoffs\maya-architect-publish-v0.2.1\publish-maya-archit
-    ect.ps1:288 char:41
-    + ... { $answer = Read-Host 'Type PUBLISH to commit and push these 5 files' ...
-    +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        + CategoryInfo          : InvalidOperation: (:) [Read-Host], PSInvalidOperationException
-        + FullyQualifiedErrorId : InvalidOperation,Microsoft.PowerShell.Commands.ReadHostCommand
+=== [PASS] W5a wrong -ConfirmPublish -> CANCELLED (6), staged kept, HEAD/remote unchanged (exit 6)
+      NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
 
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    CANCELLED: -ConfirmPublish is not PUBLISH. Files stay staged locally; nothing committed or pushed.
+
+=== [PASS] W5b -NonInteractive without -ConfirmPublish -> CANCELLED (6), staged kept, HEAD/remote unchanged (exit 6)
+      NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    CANCELLED: no interactive input available (use -ConfirmPublish PUBLISH for a non-interactive run). Files stay staged locally; nothing committed or pushed.
 
 === [PASS] W6 Publish to LOCAL bare remote: push stderr not an error, remote verified (exit 0)
     VERBOSE: git hash-object --path=docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md --
@@ -60,32 +70,39 @@ PowerShell 5.1.19041.4957 Desktop | git version 2.55.0.windows.4
       stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
       stderr:
 
-    PUBLISHED and verified on remote: 57eb846ea6b348a4085d67554f9fa619a54979a9
+    PUBLISHED and verified on remote: ddd6092d9b8f00b5206751e74212069bca908354
 
 === [PASS] W7 rerun -> ALREADY PUBLISHED / CLEAN (exit 0)
-    publish-maya-architect v0.2.2 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 57eb846ea6b348a4085d67554f9fa619a54979a9
-    Remote HEAD: 57eb846ea6b348a4085d67554f9fa619a54979a9
+    Local HEAD : ddd6092d9b8f00b5206751e74212069bca908354
+    Remote HEAD: ddd6092d9b8f00b5206751e74212069bca908354
     ALREADY PUBLISHED / CLEAN: remote contains these exact 5 documents; local HEAD = remote; working tree clean.
 
 === [PASS] W8 rerun with untracked file -> ALREADY PUBLISHED / LOCAL CHANGES (7), file kept (exit 7)
-    publish-maya-architect v0.2.2 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
+    publish-maya-architect v0.2.3 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
     Package: 5/5 files match MANIFEST.sha256
-    Local HEAD : 57eb846ea6b348a4085d67554f9fa619a54979a9
-    Remote HEAD: 57eb846ea6b348a4085d67554f9fa619a54979a9
+    Local HEAD : ddd6092d9b8f00b5206751e74212069bca908354
+    Remote HEAD: ddd6092d9b8f00b5206751e74212069bca908354
     ALREADY PUBLISHED / LOCAL CHANGES: remote contains these exact 5 documents and local HEAD = remote,
     but the checkout is NOT clean. Nothing was deleted, reset, stashed or overwritten:
       ?? notes-local.txt
 
+=== [PASS] W9 package checkout bytes = MANIFEST (Get-FileHash) (exit 0)
+    core.autocrlf=true
+=== [PASS] W10 blobs published from a core.autocrlf checkout are byte-identical to MANIFEST (exit 0)
+    core.autocrlf=true
 
-SUMMARY (9/9 PASS)
+SUMMARY (12/12 PASS)
 PASS | W1 Plan on clean checkout | exit=0 (expected 0)
 PASS | W2 Stage | exit=0 (expected 0)
 PASS | W3 staged paths = 5 authorized, index blobs = package, no commit, no push | exit=0 (expected 0)
 PASS | W4a differing draft -> STOP 3, draft untouched, nothing staged | exit=3 (expected 3)
 PASS | W4b explicit overwrite -> backup holds original, file = package, no commit | exit=0 (expected 0)
-PASS | W5 Publish without valid confirmation -> no commit, no push | exit=1 (expected 1)
+PASS | W5a wrong -ConfirmPublish -> CANCELLED (6), staged kept, HEAD/remote unchanged | exit=6 (expected 6)
+PASS | W5b -NonInteractive without -ConfirmPublish -> CANCELLED (6), staged kept, HEAD/remote unchanged | exit=6 (expected 6)
 PASS | W6 Publish to LOCAL bare remote: push stderr not an error, remote verified | exit=0 (expected 0)
 PASS | W7 rerun -> ALREADY PUBLISHED / CLEAN | exit=0 (expected 0)
 PASS | W8 rerun with untracked file -> ALREADY PUBLISHED / LOCAL CHANGES (7), file kept | exit=7 (expected 7)
+PASS | W9 package checkout bytes = MANIFEST (Get-FileHash) | exit=0 (expected 0)
+PASS | W10 blobs published from a core.autocrlf checkout are byte-identical to MANIFEST | exit=0 (expected 0)
