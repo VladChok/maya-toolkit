@@ -118,6 +118,9 @@ with closing(sqlite3.connect(store.control_path)) as db:
     pointer = db.execute('SELECT generation_id,epoch FROM active_pointer').fetchone()
     rows = db.execute('SELECT state,count(*) FROM generation GROUP BY state').fetchall()
     event_count = db.execute('SELECT count(*) FROM generation_event').fetchone()[0]
+    generations = db.execute(
+        'SELECT generation_id,parent_id,registry_revision,content_sha256,state '
+        'FROM generation ORDER BY created_at,generation_id').fetchall()
     publications = db.execute(
         "SELECT generation_id,pointer_epoch FROM generation_event "
         "WHERE event_kind='PUBLISHED' ORDER BY event_id").fetchall()
@@ -131,10 +134,33 @@ with store.pin() as pinned:
 sidecars = sorted(entry.name for entry in store.root.iterdir()
                   if entry.name.endswith(('-journal', '-wal', '-shm')))
 print(json.dumps({'pointer': pointer, 'states': rows, 'events': event_count,
-                  'publications': publications, 'journal_mode': journal_mode,
+                  'generations': generations, 'publications': publications,
+                  'journal_mode': journal_mode,
                   'synchronous': synchronous, 'sidecars': sidecars,
                   'integrity': integrity, 'foreign_keys': foreign_keys,
                   'selected': selected, 'recovery': report}), flush=True)
+"""
+
+
+HOT_JOURNAL_CHILD = r"""
+import sqlite3, sys, threading
+from pathlib import Path
+db = sqlite3.connect(Path(sys.argv[1]), isolation_level=None)
+db.execute('PRAGMA foreign_keys=ON')
+db.execute('PRAGMA journal_mode=DELETE')
+db.execute('PRAGMA synchronous=EXTRA')
+db.execute('PRAGMA cache_size=1')
+db.execute('PRAGMA cache_spill=ON')
+db.execute('BEGIN IMMEDIATE')
+for index in range(1500):
+    db.execute(
+        'INSERT INTO generation_event(generation_id,operation_id,event_kind,'
+        'expected_parent_id,input_receipt_sha256,content_sha256,pointer_epoch) '
+        'VALUES(?,?,?,?,?,?,?)',
+        (sys.argv[2], 'hot-' + str(index), 'STAGED', None, '0' * 64,
+         '0' * 64, None))
+print('READY:hot', flush=True)
+threading.Event().wait()
 """
 
 
@@ -178,6 +204,52 @@ class GenerationStoreTests(unittest.TestCase):
         self.assertTrue(ok, "fixture filesystem could not be identified")
         if filesystem.value.upper() != "NTFS":
             self.skipTest("disposable fixture is not on NTFS")
+
+    def test_fresh_process_after_first_publication_d01(self):
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        snapshot = self._fresh_process_snapshot(self.store)
+        self.assertEqual(snapshot["pointer"], [a.generation_id, 1])
+        self.assertEqual(snapshot["states"], [["ACTIVE", 1]])
+        self.assertEqual(snapshot["events"], 3)
+        self.assertEqual(snapshot["publications"], [[a.generation_id, 1]])
+        self.assertEqual(snapshot["generations"], [[
+            a.generation_id, None, a.registry_revision,
+            a.content_sha256, "ACTIVE"]])
+
+    def test_fresh_process_after_every_lineage_publication_d10(self):
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        after_a = self._fresh_process_snapshot(self.store)
+        self.assertEqual(after_a["pointer"], [a.generation_id, 1])
+        self.assertEqual(after_a["generations"], [[
+            a.generation_id, None, a.registry_revision,
+            a.content_sha256, "ACTIVE"]])
+        b = self.store.ingest(synthetic_batch("op-b", a.generation_id, 20))
+        after_b = self._fresh_process_snapshot(self.store)
+        self.assertEqual(after_b["pointer"], [b.generation_id, 2])
+        self.assertEqual({row[0]: row[1:] for row in after_b["generations"]}, {
+            a.generation_id: [None, a.registry_revision, a.content_sha256,
+                              "RETIRED"],
+            b.generation_id: [a.generation_id, b.registry_revision,
+                              b.content_sha256, "ACTIVE"],
+        })
+        a2 = self.store.ingest(synthetic_batch("op-a2", b.generation_id, 10))
+        after_a2 = self._fresh_process_snapshot(self.store)
+        self.assertEqual(after_a2["pointer"], [a2.generation_id, 3])
+        self.assertEqual(len({row[0] for row in after_a2["generations"]}), 3)
+        self.assertEqual({row[0]: row[1:] for row in after_a2["generations"]}, {
+            a.generation_id: [None, a.registry_revision, a.content_sha256,
+                              "RETIRED"],
+            b.generation_id: [a.generation_id, b.registry_revision,
+                              b.content_sha256, "RETIRED"],
+            a2.generation_id: [b.generation_id, a2.registry_revision,
+                               a2.content_sha256, "ACTIVE"],
+        })
+        self.assertEqual(a.content_sha256, a2.content_sha256)
+        self.assertNotEqual(a.registry_revision, a2.registry_revision)
+        self.assertEqual(after_a2["publications"], [
+            [a.generation_id, 1], [b.generation_id, 2], [a2.generation_id, 3]])
 
     def test_first_publication_and_registry_v1_projection(self):
         first = self.store.ingest(synthetic_batch())
@@ -320,6 +392,32 @@ class GenerationStoreTests(unittest.TestCase):
         c = self.store.ingest(c_batch)
         self.assertEqual(self.active_id(), c.generation_id)
         self.assertEqual(c.pointer_epoch, 3)
+
+    def test_fresh_process_rejects_damaged_sealed_intent_d17(self):
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        batch = synthetic_batch("op-b", a.generation_id, 20)
+        def stop(phase):
+            if phase == "before_pointer_commit":
+                raise RuntimeError("synthetic interruption")
+        with self.assertRaisesRegex(RuntimeError, "synthetic interruption"):
+            self.store.ingest(batch, fault=stop)
+        with closing(control(self.store)) as db:
+            generation_id, name = db.execute(
+                "SELECT generation_id,file_name FROM generation "
+                "WHERE operation_id='op-b'").fetchone()
+        path = self.store.root / name
+        path.write_bytes(path.read_bytes() + b"damaged-sealed-fixture")
+        snapshot = self._fresh_process_snapshot(self.store)
+        self.assertEqual(snapshot["pointer"], [a.generation_id, 1])
+        self.assertEqual(snapshot["selected"], a.generation_id)
+        self.assertEqual(snapshot["recovery"]["invalid_sealed"], [generation_id])
+        self.assertEqual(snapshot["recovery"]["sealed_pending"], [])
+        self.assertEqual(snapshot["events"], 5)
+        self.assertEqual(snapshot["publications"], [[a.generation_id, 1]])
+        with self.assertRaises(GenerationError):
+            self.store.ingest(batch)
+        self.assertEqual(self.active_id(), a.generation_id)
 
     def test_recovery_reports_corrupt_sealed_intent_without_publishing(self):
         a = self.store.ingest(synthetic_batch())
@@ -541,6 +639,23 @@ class GenerationStoreTests(unittest.TestCase):
             db.rollback()
         finally:
             db.close()
+
+    def test_read_only_registry_rejects_all_mutations_d22(self):
+        self.store.ingest(synthetic_batch())
+        with self.store.pin() as pinned:
+            connection = pinned.registry.connection
+            self.assertEqual(connection.execute("PRAGMA query_only").fetchone()[0], 1)
+            statements = (
+                "INSERT INTO file_candidate SELECT * FROM file_candidate",
+                "UPDATE file_candidate SET size_bytes=size_bytes",
+                "DELETE FROM file_candidate",
+            )
+            for statement in statements:
+                with self.subTest(statement=statement):
+                    with self.assertRaisesRegex(sqlite3.OperationalError, "readonly"):
+                        connection.execute(statement)
+            self.assertEqual(connection.execute(
+                "SELECT count(*) FROM file_candidate").fetchone()[0], 1)
 
     def test_direct_sql_immutability_and_replace_guards(self):
         a = self.store.ingest(synthetic_batch())
@@ -805,6 +920,98 @@ class GenerationStoreTests(unittest.TestCase):
                     self.assertEqual(db.execute(
                         "PRAGMA integrity_check").fetchone()[0], "ok")
                 path.write_bytes(original)
+
+    def test_damaged_hot_journal_on_disposable_copies_d18(self):
+        """Damage only copies of a proven hot journal; observe raw SQLite."""
+        self._require_windows_ntfs_fixture()
+        a = self.store.ingest(synthetic_batch())
+        process = subprocess.Popen(
+            [sys.executable, "-B", "-c", HOT_JOURNAL_CHILD,
+             str(self.store.control_path), a.generation_id],
+            cwd=Path(__file__).resolve().parents[1],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        messages = queue.Queue(maxsize=1)
+        reader = threading.Thread(target=lambda: messages.put(process.stdout.readline()),
+                                  daemon=True)
+        reader.start()
+        try:
+            self.assertEqual(messages.get(timeout=12).strip(), "READY:hot")
+            self.assertIsNone(process.poll())
+            self.assertGreater(process.pid, 0)
+            process.kill()
+            _, stderr = process.communicate(timeout=12)
+            self.assertNotEqual(process.returncode, 0, stderr)
+            reader.join(timeout=2)
+            self.assertFalse(reader.is_alive())
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.communicate(timeout=12)
+            process.stdout.close()
+            process.stderr.close()
+        journal = self.store.root / "control.sqlite-journal"
+        self.assertTrue(journal.is_file())
+        journal_bytes = journal.read_bytes()
+        self.assertGreater(len(journal_bytes), 512)
+        self.assertEqual(journal_bytes[:8], bytes.fromhex("d9d505f920a163d7"))
+        # The killed child is reaped; no connection opens the original here.
+        # A copied control DB fails GenerationStore's identity check, so the
+        # damaged-copy observations below are SQLite evidence only.
+        with tempfile.TemporaryDirectory(prefix="toolvault-journal-copy-") as temp:
+            copy_root = Path(temp).resolve(strict=True)
+            self.assertEqual(copy_root.parent,
+                             Path(tempfile.gettempdir()).resolve())
+            for mutation in ("intact", "truncated", "damaged_header"):
+                with self.subTest(mutation=mutation):
+                    case = copy_root / mutation
+                    case.mkdir()
+                    shutil.copy2(self.store.control_path,
+                                 case / "control.sqlite")
+                    copy_journal = case / "control.sqlite-journal"
+                    if mutation == "intact":
+                        copy_journal.write_bytes(journal_bytes)
+                        self.assertEqual(copy_journal.read_bytes(), journal_bytes)
+                    elif mutation == "truncated":
+                        copy_journal.write_bytes(
+                            journal_bytes[:len(journal_bytes) // 2])
+                        self.assertNotEqual(copy_journal.read_bytes(), journal_bytes)
+                    else:
+                        copy_journal.write_bytes(
+                            b"\x00" * 8 + journal_bytes[8:])
+                        self.assertNotEqual(copy_journal.read_bytes(), journal_bytes)
+                    try:
+                        with closing(sqlite3.connect(
+                                case / "control.sqlite")) as db:
+                            integrity = db.execute(
+                                "PRAGMA integrity_check").fetchone()[0]
+                            foreign_keys = db.execute(
+                                "PRAGMA foreign_key_check").fetchall()
+                            pointer = db.execute(
+                                "SELECT generation_id,epoch FROM active_pointer"
+                            ).fetchone()
+                            states = db.execute(
+                                "SELECT state,count(*) FROM generation "
+                                "GROUP BY state").fetchall()
+                            publications = db.execute(
+                                "SELECT count(*) FROM generation_event "
+                                "WHERE event_kind='PUBLISHED'"
+                            ).fetchone()[0]
+                            event_count = db.execute(
+                                "SELECT count(*) FROM generation_event"
+                            ).fetchone()[0]
+                    except sqlite3.DatabaseError:
+                        if mutation == "intact":
+                            raise
+                        print("D18 damaged copy", mutation, "SQLite rejected")
+                        continue
+                    print("D18 copy", mutation, "integrity", integrity,
+                          "events", event_count)
+                    self.assertEqual(integrity, "ok")
+                    self.assertEqual(foreign_keys, [])
+                    self.assertEqual(pointer, (a.generation_id, 1))
+                    self.assertEqual(states, [("ACTIVE", 1)])
+                    self.assertEqual(publications, 1)
+                    self.assertEqual(event_count, 3)
 
     def test_missing_and_truncated_control_fail_on_reopen_d18(self):
         self._require_windows_ntfs_fixture()
