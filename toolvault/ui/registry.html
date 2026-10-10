@@ -9,12 +9,18 @@
   <script type="module" src="/registry-app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#view-root">Skip to library</a>
   <header class="site-header">
-    <div>
+    <div class="brand-block">
       <p class="eyebrow">Maya Toolkit · published Registry</p>
       <h1>ToolVault</h1>
-      <p class="subtitle">Registry browser: tool families, statuses and family-scoped evidence</p>
+      <p class="subtitle">Library workspace: tool families, statuses and family-scoped evidence</p>
     </div>
+    <nav class="library-nav" aria-label="Library">
+      <button type="button" data-view="home" id="nav-home">Home</button>
+      <button type="button" data-view="categories" id="nav-categories">Categories</button>
+      <button type="button" data-view="catalog" id="nav-catalog">All Tools</button>
+    </nav>
     <span class="readonly-badge">Read-only · no Maya connection · nothing is installed or run</span>
   </header>
   <div class="status-bar" id="status-bar">
@@ -22,39 +28,74 @@
     <button type="button" id="reload" class="action reload-action" hidden>Reload from current Registry</button>
   </div>
   <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
-  <main class="registry-workspace">
-    <section class="pane catalog-pane" aria-labelledby="catalog-title">
-      <div class="pane-heading">
-        <h2 id="catalog-title" data-icon="tool" tabindex="-1">Catalog</h2>
-        <p>Tool families published in the Registry.</p>
-      </div>
-      <div class="controls">
-        <label for="search">Search families</label>
-        <input id="search" type="search" maxlength="128" placeholder="Name, summary" autocomplete="off">
-        <div class="control-row">
-          <div><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
-          <div><label for="sort">Sort</label><select id="sort"><option value="name">Name</option><option value="category">Category</option></select></div>
-        </div>
-        <p id="category-state" class="hint">Loading categories…</p>
-      </div>
-      <p id="catalog-state" class="state" role="status" aria-live="polite" tabindex="-1">Loading catalog…</p>
-      <p id="hidden-selection" class="state" hidden></p>
-      <ul id="catalog-list" class="catalog-list" role="listbox" aria-label="Tool families"></ul>
-      <div class="list-actions">
-        <button type="button" id="catalog-more" class="action" hidden>Load more families</button>
-        <button type="button" id="catalog-retry" class="action" hidden>Retry loading the catalog</button>
+  <div id="view-root" tabindex="-1">
+    <section id="library-home" class="library-view" aria-labelledby="home-title" hidden>
+      <p class="eyebrow">Library</p>
+      <h2 id="home-title" tabindex="-1">Find the right tool</h2>
+      <p class="intro">Start from a category or browse every published family. Categories are shown by their Registry id until a reviewed taxonomy exists.</p>
+      <p id="home-state" class="state" tabindex="-1">Loading categories…</p>
+      <ul id="home-tiles" class="tile-grid" aria-label="Categories"></ul>
+      <div class="home-actions">
+        <button type="button" class="all-tools" data-view="catalog" id="home-all">
+          <strong>All Tools</strong>
+          <span>Browse every published family, including families without a category</span>
+        </button>
+        <button type="button" class="action" data-view="categories" id="home-categories">Browse all categories</button>
       </div>
     </section>
-    <section class="pane inspector-pane" aria-labelledby="inspector-title">
-      <div class="pane-heading inspector-heading" id="inspector-heading">
-        <div class="heading-row">
-          <h2 id="inspector-title" data-icon="evidence" tabindex="-1">Inspector</h2>
-          <button type="button" id="inspector-back" class="action back-action">Back to Catalog</button>
-        </div>
-        <p>Registry fields as published. Nothing is inferred.</p>
+    <section id="category-browser" class="library-view" aria-labelledby="categories-title" hidden>
+      <p class="eyebrow">Library / Categories</p>
+      <h2 id="categories-title" tabindex="-1">Categories</h2>
+      <p class="intro">Category ids as published in the Registry. Counts are per category and are not summed.</p>
+      <p id="categories-view-state" class="state" tabindex="-1">Loading categories…</p>
+      <ul id="category-tiles" class="tile-grid" aria-label="All categories"></ul>
+      <div class="home-actions">
+        <button type="button" class="action" id="categories-retry" hidden>Retry loading categories</button>
       </div>
-      <div id="inspector" class="pane-content" aria-live="polite"><p class="state">Select a family to inspect its Registry record.</p></div>
     </section>
-  </main>
+    <main class="registry-workspace library-view" id="catalog-view">
+      <section class="pane catalog-pane" aria-labelledby="catalog-title">
+        <div class="pane-heading">
+          <p class="eyebrow" id="catalog-crumb">Library / All Tools</p>
+          <h2 id="catalog-title" data-icon="tool" tabindex="-1">All Tools</h2>
+          <p>Tool families published in the Registry.</p>
+        </div>
+        <div class="controls toolbar">
+          <div class="toolbar-field search-field">
+            <label for="search">Search families</label>
+            <input id="search" type="search" maxlength="128" placeholder="Name, summary (optional)" autocomplete="off">
+          </div>
+          <div class="toolbar-field"><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
+          <div class="toolbar-field"><label for="sort">Sort</label><select id="sort"><option value="name">Name</option><option value="category">Category</option></select></div>
+          <div class="toolbar-field">
+            <span class="field-label" id="layout-label">Layout</span>
+            <div class="segmented" role="group" aria-labelledby="layout-label">
+              <button type="button" id="layout-grid" data-layout="grid" aria-pressed="true">Grid</button>
+              <button type="button" id="layout-compact" data-layout="compact" aria-pressed="false">Compact list</button>
+            </div>
+          </div>
+          <div class="toolbar-field"><label for="density">Density</label><select id="density"><option value="comfortable">Comfortable</option><option value="dense">Dense</option></select></div>
+          <p id="category-state" class="hint">Loading categories…</p>
+        </div>
+        <p id="catalog-state" class="state" role="status" aria-live="polite" tabindex="-1">Loading catalog…</p>
+        <p id="hidden-selection" class="state" hidden></p>
+        <ul id="catalog-list" class="catalog-list layout-grid" role="listbox" aria-label="Tool families"></ul>
+        <div class="list-actions">
+          <button type="button" id="catalog-more" class="action" hidden>Load more families</button>
+          <button type="button" id="catalog-retry" class="action" hidden>Retry loading the catalog</button>
+        </div>
+      </section>
+      <section class="pane inspector-pane" aria-labelledby="inspector-title" hidden>
+        <div class="pane-heading inspector-heading" id="inspector-heading">
+          <div class="heading-row">
+            <h2 id="inspector-title" data-icon="evidence" tabindex="-1">Inspector</h2>
+            <button type="button" id="inspector-back" class="action back-action">Back to Catalog</button>
+          </div>
+          <p>Registry fields as published. Nothing is inferred.</p>
+        </div>
+        <div id="inspector" class="pane-content" aria-live="polite"><p class="state">Select a family to inspect its Registry record.</p></div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

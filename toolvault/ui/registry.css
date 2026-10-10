@@ -1,5 +1,35 @@
-/* ToolVault P13 Registry browser - layout only. Colors and type come from tokens.css (no new palette).
-   M1 overrides are scoped to this page; tokens.css (shared with P10) is unchanged. */
+/* ToolVault Registry browser (P13 + M1 + V1-I1.1 Graphite Library). Scoped to registry.html only:
+   tokens.css (shared with P10) is unchanged; the Graphite values below override its custom properties on this page. */
+:root {
+  color-scheme: dark;
+  --tv-color-bg: #14171b;
+  --tv-color-surface: #1b2026;
+  --tv-color-raised: #242b32;
+  --tv-color-text: #edf1f5;
+  --tv-color-muted: #b2bdc8;
+  --tv-color-border: #39424d;
+  --tv-color-accent: #83d9cb;
+  --tv-color-focus: #ffcc79;
+  --tv-color-danger: #ffb6b6;
+  --card-pad: 1.25rem;
+  --card-gap: .75rem;
+}
+.skip-link { position: absolute; left: .75rem; top: -6rem; z-index: 20; padding: .75rem 1rem; background: var(--tv-color-surface); color: var(--tv-color-text); border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-sm); }
+.skip-link:focus { top: .75rem; }
+#view-root:focus { outline: none; }
+
+/* ---------------------------------------------------------------- header and library navigation */
+.site-header { flex-wrap: wrap; }
+.brand-block { min-width: 0; }
+.library-nav { display: flex; flex-wrap: wrap; gap: .4rem; margin-right: auto; }
+.library-nav button {
+  min-height: 2.75rem; padding: .5rem .9rem; border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-sm);
+  background: var(--tv-color-surface); color: var(--tv-color-text);
+}
+.library-nav button:hover { background: var(--tv-color-raised); }
+.library-nav button[aria-current="page"] { border-color: var(--tv-color-accent); background: color-mix(in srgb, var(--tv-color-accent) 16%, var(--tv-color-surface)); font-weight: 650; }
+
+/* ---------------------------------------------------------------- status bar (M1) */
 .status-bar {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--tv-space-2) var(--tv-space-3);
   min-height: 3rem; padding: var(--tv-space-2) var(--tv-space-4);
@@ -10,13 +40,44 @@
 .status-bar .error { padding-left: var(--tv-space-2); border-left: 4px solid var(--tv-color-danger); }
 .status-bar strong { display: block; }
 .reload-action { margin-top: 0; font-weight: 650; }
+
+/* ---------------------------------------------------------------- Library Home and Category Browser */
+.library-view:not(.registry-workspace) { padding: var(--tv-space-6) var(--tv-space-6) var(--tv-space-8); max-width: 90rem; }
+.library-view .eyebrow { color: var(--tv-color-accent); font-weight: 650; }
+.library-view h2 { font-size: 1.75rem; line-height: 1.2; margin: var(--tv-space-1) 0 var(--tv-space-2); }
+.library-view .intro { max-width: 44rem; color: var(--tv-color-muted); margin-bottom: var(--tv-space-4); }
+.library-view :is(h2, p, strong, small, span, button) { min-width: 0; overflow-wrap: anywhere; }
+.tile-grid { list-style: none; margin: var(--tv-space-4) 0; padding: 0; display: grid; gap: var(--tv-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.category-tile {
+  width: 100%; min-height: 9rem; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; text-align: left;
+  padding: 1.4rem; border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-md);
+  background: var(--tv-color-surface); color: var(--tv-color-text);
+}
+.category-tile:hover { background: var(--tv-color-raised); border-color: #71818e; }
+.tile-mark { width: 1.6rem; height: 1.6rem; border: 2px solid var(--tv-color-accent); border-radius: .3rem; transform: rotate(45deg) scale(.75); }
+.tile-label { font-size: 1.15rem; }
+.tile-note { color: var(--tv-color-muted); font-size: .8rem; }
+.tile-count { margin-top: auto; color: var(--tv-color-muted); font-size: .85rem; }
+.home-actions { display: flex; flex-wrap: wrap; gap: var(--tv-space-3); align-items: stretch; }
+.all-tools {
+  flex: 1 1 22rem; min-height: 3.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; text-align: left;
+  padding: 1.1rem 1.4rem; border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-md);
+  background: var(--tv-color-raised); color: var(--tv-color-text);
+}
+.all-tools span { color: var(--tv-color-muted); font-size: .9rem; }
+.home-actions .action { margin-top: 0; min-height: 2.75rem; }
+
+/* ---------------------------------------------------------------- workspace: Catalog + (when selected) Inspector */
 .registry-workspace {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  display: grid; grid-template-columns: minmax(0, 1fr);
   gap: var(--tv-space-3); padding: var(--tv-space-3); align-items: start;
 }
-.registry-workspace .pane { min-height: 32rem; }
+.registry-workspace.with-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 24.5rem); }
+.registry-workspace .pane { min-height: 32rem; background: var(--tv-color-surface); }
 .registry-workspace .catalog-list { min-height: 12rem; }
 .registry-workspace .pane-content { min-height: 20rem; }
+.pane-heading .eyebrow { color: var(--tv-color-accent); font-weight: 650; margin-bottom: var(--tv-space-1); }
 .hint { color: var(--tv-color-muted); font-size: .9rem; margin-top: var(--tv-space-2); }
 .state.warning, .hint.warning { color: var(--tv-color-text); border-left: 4px solid var(--tv-color-focus); }
 .visually-hidden {
@@ -24,10 +85,22 @@
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
+/* toolbar */
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--tv-space-3); }
+.toolbar-field { display: flex; flex-direction: column; min-width: 0; flex: 0 1 auto; }
+.search-field { flex: 1 1 16rem; }
+.toolbar select, .toolbar input { min-height: 2.75rem; }
+.field-label { display: block; margin-bottom: var(--tv-space-1); font-weight: 650; }
+.segmented { display: flex; gap: .25rem; }
+.segmented button {
+  min-height: 2.75rem; padding: .5rem .85rem; border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-sm);
+  background: var(--tv-color-surface); color: var(--tv-color-text);
+}
+.segmented button[aria-pressed="true"] { border-color: var(--tv-color-accent); background: color-mix(in srgb, var(--tv-color-accent) 16%, var(--tv-color-surface)); font-weight: 650; }
+.toolbar .hint { flex: 1 1 100%; margin: 0; }
+
 /* R0.1 / R0.2 - text containment. Long tokens wrap; nothing is hidden, clamped or ellipsised. */
 .registry-workspace :is(h2, h3, p, strong, small, span, dt, dd, li, label, button) { min-width: 0; overflow-wrap: anywhere; }
-.registry-workspace .catalog-item button { grid-template-columns: minmax(0, 1fr); }
-.registry-workspace .catalog-item button > * { min-width: 0; max-width: 100%; }
 .status-line { display: flex; flex-wrap: wrap; gap: var(--tv-space-1) var(--tv-space-2); min-width: 0; }
 .status-chip {
   display: inline-block; max-width: 100%; padding: 0 var(--tv-space-2); border: 1px solid var(--tv-color-border);
@@ -36,23 +109,52 @@
 .registry-workspace .meta { grid-template-columns: minmax(8rem, .55fr) minmax(0, 1fr); }
 .registry-workspace .action { max-width: 100%; white-space: normal; text-align: left; }
 
+/* ---------------------------------------------------------------- Graphite tool cards: Grid / Compact list, Comfortable / Dense */
+.registry-workspace .catalog-list { list-style: none; margin: 0; padding: 0 var(--tv-space-4) var(--tv-space-4); display: grid; gap: var(--tv-space-4); }
+.catalog-list.layout-grid { grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
+.catalog-list.layout-compact { grid-template-columns: minmax(0, 1fr); gap: var(--tv-space-2); }
+.catalog-list.density-dense { --card-pad: .85rem; --card-gap: .45rem; gap: var(--tv-space-2); }
+.registry-workspace .catalog-item { border: 0; min-width: 0; }
+.registry-workspace .catalog-item button.tool-card {
+  width: 100%; height: 100%; min-height: 2.75rem; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start;
+  gap: var(--card-gap); padding: var(--card-pad); text-align: left; color: var(--tv-color-text);
+  background: var(--tv-color-surface); border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-md);
+  box-shadow: 0 2px 8px #0003;
+}
+.registry-workspace .catalog-item button.tool-card > * { min-width: 0; max-width: 100%; }
+.card-name { font-size: 1.05rem; }
+.card-categories { color: var(--tv-color-accent); font-size: .8rem; letter-spacing: .02em; }
+.card-summary { color: var(--tv-color-muted); }
+.card-summary.empty { font-style: italic; }
+.tool-card .status-line { padding-top: var(--tv-space-2); border-top: 1px solid var(--tv-color-border); }
+.tool-card small:last-child { color: var(--tv-color-muted); }
+.layout-compact .tool-card { grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem); column-gap: var(--tv-space-4); }
+.layout-compact .tool-card > :not(.status-line) { grid-column: 1; }
+.layout-compact .tool-card .status-line { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: flex-start;
+  padding: 0 0 0 var(--tv-space-4); border-top: 0; border-left: 1px solid var(--tv-color-border); }
+.density-dense .card-summary { font-size: .9rem; }
+
 .list-actions { display: flex; flex-wrap: wrap; gap: var(--tv-space-2); padding: 0 var(--tv-space-4) var(--tv-space-4); }
 .list-actions .action, .pane-content .action, .reload-action, .back-action { min-height: 2.75rem; }
+#catalog-more { flex: 1 1 100%; text-align: center; }
 .action[aria-disabled="true"] { cursor: progress; opacity: .75; }
 .family-title { margin: 0 0 var(--tv-space-2); font-size: 1.15rem; }
-.catalog-item button { min-height: 2.75rem; }
 
-/* R1.3 - idle / hover / selected / focus are distinct. Selected keeps a leading marker (no geometry change). */
-.registry-workspace .catalog-item button:hover { background: color-mix(in srgb, var(--tv-color-accent) 5%, var(--tv-color-surface)); }
-.registry-workspace .catalog-item button[aria-selected="true"],
-.registry-workspace .catalog-item button[aria-selected="true"]:hover {
-  background: color-mix(in srgb, var(--tv-color-accent) 14%, var(--tv-color-surface));
-  box-shadow: inset 6px 0 0 var(--tv-color-accent);
+/* R1.3 - idle / hover / selected / focus are distinct. Selected keeps a leading marker plus an outer ring
+   (box-shadow only, no geometry change); keyboard focus keeps the 3 px outline. */
+.registry-workspace .catalog-item button.tool-card:hover { background: var(--tv-color-raised); border-color: #71818e; }
+.registry-workspace .catalog-item button.tool-card[aria-selected="true"],
+.registry-workspace .catalog-item button.tool-card[aria-selected="true"]:hover {
+  background: color-mix(in srgb, var(--tv-color-accent) 12%, var(--tv-color-surface)); border-color: var(--tv-color-accent);
+  box-shadow: inset 6px 0 0 var(--tv-color-accent), 0 0 0 1px var(--tv-color-accent);
 }
 .catalog-item button:focus-visible, .evidence-list li:focus-visible, h2:focus-visible,
-#catalog-state:focus-visible, #registry-status:focus-visible, #inspector-message:focus-visible {
+#catalog-state:focus-visible, #registry-status:focus-visible, #inspector-message:focus-visible,
+#home-state:focus-visible, #categories-view-state:focus-visible {
   outline: 3px solid var(--tv-color-focus); outline-offset: -3px;
 }
+/* D2 - visible cue for focus handed over after a pointer-activated Load next (not :focus-visible); removed on blur. */
+.registry-workspace .catalog-item button.tool-card.focus-transfer { outline: 3px dashed var(--tv-color-focus); outline-offset: -3px; }
 
 /* R2.2 - persistent boundary where newly loaded evidence starts (pointer and keyboard). */
 .evidence-list li.new-evidence-start { border-top: 3px solid var(--tv-color-accent); }
@@ -66,8 +168,16 @@
 .heading-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tv-space-2); }
 .back-action { display: none; margin-top: 0; font-weight: 650; }
 
+@media (min-width: 1400px) {
+  .registry-workspace.with-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .registry-workspace.with-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+  .with-detail .catalog-list.layout-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 900px) {
-  .registry-workspace { grid-template-columns: minmax(0, 1fr); padding: var(--tv-space-2); }
+  .registry-workspace, .registry-workspace.with-detail { grid-template-columns: minmax(0, 1fr); padding: var(--tv-space-2); }
+  .library-view:not(.registry-workspace) { padding: var(--tv-space-4) var(--tv-space-4) var(--tv-space-6); }
   .registry-workspace .pane { min-height: 0; }
   /* the Inspector fills at least one viewport so its heading can always sit at the top inset (R1.1) */
   .registry-workspace .inspector-pane { overflow: visible; min-height: calc(100vh - 1rem); }
@@ -76,15 +186,21 @@
     border-radius: var(--tv-radius-md) var(--tv-radius-md) 0 0;
   }
   .back-action { display: inline-block; }
-  .control-row { grid-template-columns: minmax(0, 1fr); }
   .registry-workspace .meta { grid-template-columns: minmax(0, 1fr); }
   .meta dd { margin-bottom: var(--tv-space-2); }
+  .layout-compact .tool-card { grid-template-columns: minmax(0, 1fr); }
+  .layout-compact .tool-card .status-line { grid-column: 1; grid-row: auto; flex-direction: row; padding: var(--tv-space-2) 0 0; border-left: 0; border-top: 1px solid var(--tv-color-border); }
   /* R2.3 - bounded rectangular badge with normal wrapping */
   .readonly-badge { white-space: normal; border-radius: var(--tv-radius-sm); max-width: 22rem; }
 }
 @media (max-width: 640px) {
   .site-header { flex-direction: column; align-items: stretch; gap: var(--tv-space-2); padding: var(--tv-space-4); }
+  .library-nav { margin-right: 0; }
+  .library-nav button { flex: 1 1 0; }
   .readonly-badge { max-width: none; align-self: flex-start; }
+  .registry-workspace .catalog-list { padding: 0 var(--tv-space-2) var(--tv-space-3); }
+  .toolbar-field { flex: 1 1 100%; }
+  .segmented button { flex: 1 1 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

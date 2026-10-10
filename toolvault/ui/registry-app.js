@@ -1,6 +1,9 @@
 // ToolVault P13 - Registry browser. Read-only view of P12 controller snapshots.
 // DOM is built with createElement/textContent only. Same-origin GET requests to /api/v1/ only.
 // M1 (UI2-B): view-only return context, focus lifecycle and messaging are layered over the unchanged P12 controller.
+// V1-I1.1: Library Home, Category Browser and the Graphite card catalog (Grid / Compact list, Comfortable / Dense)
+// are local presentation over the same P12 snapshots. D1 keeps the selected card visible after a reflow; D2 hands
+// focus to the first newly appended card after an explicit Load next page.
 import { STATUS, createRegistryController } from "./browser/adapters/registry/index.js";
 
 const $ = (id) => document.getElementById(id);
@@ -21,6 +24,8 @@ const UNAVAILABLE_FIELDS = Object.freeze([
 ]);
 const NARROW = "(max-width: 900px)";
 const INSET = 16;   // CSS px between the viewport top and a positioned heading or row
+const REVEAL_MARGIN = 8;   // D1/D2: breathing room for the card and its focus outline inside the scroll owner
+const VIEWS = Object.freeze(["home", "categories", "catalog"]);
 
 // ---------------------------------------------------------------- transport (same origin, GET only)
 async function transport(path, { signal } = {}) {
@@ -40,12 +45,17 @@ const ui = {
   origin: null,          // view-only return record (R1.2): ids and offsets, never DOM nodes or Registry data
   recovery: null,        // active Retry/Reload intent (R1.4)
   newEvidence: null,     // first record of the latest evidence append (R2.2)
-  catalogAppendFrom: null,
   evidenceRequest: null, // pending evidence continuation, used to place the boundary marker
   region: null,          // "catalog" | "inspector": where the user last interacted
   holdFocus: false,      // a recovery is placing focus itself
+  view: "home",          // V1-I1.1 library view: home | categories | catalog (local, no request)
+  layout: "grid",        // grid | compact (local presentation, no request)
+  density: "comfortable",// comfortable | dense (local presentation, no request)
+  append: null,          // D2: explicit Load next activation {from, ids, signature, revision}
+  epoch: 0,              // D1: bumps on every navigation so stale post-layout reveals are ignored
+  selectedVisible: false,// D1: whether the selected card was on screen at the last scroll/layout
 };
-const rendered = { catalog: "", categories: "", inspector: "", status: "" };
+const rendered = { catalog: "", categories: "", inspector: "", status: "", library: "" };
 let searchTimer;
 
 // ---------------------------------------------------------------- DOM helpers
@@ -74,6 +84,31 @@ function announce(text) {
   const target = $("announcer");
   target.textContent = "";
   window.setTimeout(() => { target.textContent = text; }, 30);
+}
+
+// D1/D2: the M1 layout scrolls the document at every width (no independent panes before V1-I1.3), so the
+// document is the scroll owner. The effective interval is the viewport minus a small margin for the outline.
+function scrollOwner() {
+  return { top: REVEAL_MARGIN, bottom: window.innerHeight - REVEAL_MARGIN };
+}
+
+function revealMinimal(node) {
+  if (!visible(node)) return 0;
+  const box = scrollOwner();
+  const r = node.getBoundingClientRect();
+  let delta = 0;
+  if (r.height > box.bottom - box.top) delta = r.top - box.top;            // taller than the pane: leading edge
+  else if (r.top < box.top) delta = r.top - box.top;
+  else if (r.bottom > box.bottom) delta = r.bottom - box.bottom;
+  if (delta) window.scrollTo(0, window.scrollY + delta);
+  return Math.round(delta);
+}
+
+function cardOnScreen(familyId) {
+  const node = rowButton(familyId);
+  if (!visible(node)) return false;
+  const r = node.getBoundingClientRect();
+  return r.bottom > 0 && r.top < window.innerHeight;
 }
 
 function rowButton(familyId) {
@@ -144,8 +179,14 @@ function selectFamily(familyId, source) {
   }
   ui.selectedId = familyId;
   ui.newEvidence = null;
+  ui.epoch += 1;
   controller.detail.select(familyId).catch((error) => setInspectorMessage(errorText(error, "Inspector"), "error"));
-  if (narrow()) {
+  if (!narrow()) {
+    // D1: the controller emit rendered the Inspector column synchronously; the grid has reflowed. Resolve the
+    // selected card by family id in the new layout and reveal it minimally in the document (the scroll owner).
+    revealMinimal(rowButton(familyId));
+    ui.selectedVisible = cardOnScreen(familyId);
+  } else {
     // The loading shell is rendered synchronously by the controller emit; position it once, then focus without scrolling.
     const pane = document.querySelector(".inspector-pane");
     window.scrollTo(0, window.scrollY + pane.getBoundingClientRect().top - INSET);
@@ -189,6 +230,53 @@ function goBack() {
   window.scrollTo(0, window.scrollY + document.querySelector(".catalog-pane").getBoundingClientRect().top - INSET);
   target.focus({ preventScroll: true });
   if (ui.selectedId) announce("The previous family is not in the current list.");
+}
+
+// ---------------------------------------------------------------- V1-I1.1 library views (local, no request)
+function setView(view, { focus = true } = {}) {
+  if (!VIEWS.includes(view)) view = "home";
+  ui.view = view;
+  ui.epoch += 1;
+  $("library-home").hidden = view !== "home";
+  $("category-browser").hidden = view !== "categories";
+  $("catalog-view").hidden = view !== "catalog";
+  for (const button of document.querySelectorAll(".library-nav [data-view]")) {
+    if (button.dataset.view === view) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
+  }
+  try { history.replaceState(null, "", `#${view}`); } catch { /* view still works without the fragment */ }
+  if (focus) {
+    window.scrollTo(0, 0);
+    $({ home: "home-title", categories: "categories-title", catalog: "catalog-title" }[view]).focus({ preventScroll: true });
+  }
+}
+
+function openCategory(categoryId) {
+  ui.category = categoryId;
+  $("category").value = categoryId;
+  renderCatalogHeading();
+  setView("catalog");
+  loadCatalog();
+}
+
+function renderCatalogHeading() {
+  const label = ui.category ? `Category ${ui.category}` : "All Tools";
+  $("catalog-title").textContent = label;
+  $("catalog-crumb").textContent = ui.category ? `Library / Categories / ${ui.category}` : "Library / All Tools";
+}
+
+// Grid / Compact and Comfortable / Dense: presentation only. D1: if the selected card was visible, reveal it after layout.
+function applyPresentation(change) {
+  const wasVisible = ui.selectedId && cardOnScreen(ui.selectedId);
+  change();
+  const list = $("catalog-list");
+  list.classList.toggle("layout-grid", ui.layout === "grid");
+  list.classList.toggle("layout-compact", ui.layout === "compact");
+  list.classList.toggle("density-dense", ui.density === "dense");
+  $("layout-grid").setAttribute("aria-pressed", String(ui.layout === "grid"));
+  $("layout-compact").setAttribute("aria-pressed", String(ui.layout === "compact"));
+  $("density").value = ui.density;
+  if (wasVisible) revealMinimal(rowButton(ui.selectedId));
+  ui.selectedVisible = Boolean(ui.selectedId) && cardOnScreen(ui.selectedId);
 }
 
 async function reloadAll() {
@@ -272,6 +360,8 @@ function regionOf(node) {
   if (node.closest?.(".catalog-pane")) return "catalog";
   if (node.closest?.(".inspector-pane")) return "inspector";
   if (node.closest?.(".status-bar")) return "status";
+  if (node.closest?.("#library-home")) return "home";
+  if (node.closest?.("#category-browser")) return "categories";
   return null;
 }
 
@@ -281,6 +371,8 @@ function keepFocus(before, region) {
   if (now && now !== document.body && visible(now)) return;
   let target;
   if (region === "catalog") target = $("catalog-state");
+  else if (region === "home") target = $("home-state");
+  else if (region === "categories") target = $("categories-view-state");
   else if (region === "inspector") target = $("inspector-message") || $("inspector-title");
   else target = visible($("reload")) ? $("reload") : $("registry-status");
   if (before !== target) target.focus();
@@ -351,6 +443,50 @@ function renderCategories(state) {
   else setText(hint, errorText(c.error, "Categories"), c.status === STATUS.STALE ? "warning" : "error");
 }
 
+// V1-I1.1: category tiles use the Registry category id as a neutral label until a reviewed taxonomy exists.
+function categoryTile(tile) {
+  const li = el("li", "tile-item");
+  const button = el("button", "category-tile");
+  button.type = "button";
+  button.dataset.category = tile.categoryId;
+  button.append(el("span", "tile-mark", ""));
+  button.firstChild.setAttribute("aria-hidden", "true");
+  button.append(el("strong", "tile-label", tile.presentation.label));
+  if (!tile.presentation.reviewed) button.append(el("small", "tile-note", "Registry id · no reviewed label yet"));
+  button.append(el("span", "tile-count", `${tile.familyCount} ${tile.familyCount === 1 ? "family" : "families"} in this category`));
+  button.addEventListener("click", () => openCategory(tile.categoryId));
+  li.append(button);
+  return li;
+}
+
+function renderLibrary(state) {
+  const c = state.categories;
+  const shared = sharedUnavailable(state);
+  const key = [c.status, c.revision, c.items.map((t) => `${t.categoryId}:${t.familyCount}`).join(","), c.error?.code, shared].join("|");
+  if (key === rendered.library) return;
+  rendered.library = key;
+  const home = $("home-tiles"), all = $("category-tiles");
+  const homeState = $("home-state"), allState = $("categories-view-state");
+  const retry = $("categories-retry");
+  retry.hidden = true;
+  if (c.status === STATUS.READY) {
+    home.replaceChildren(...c.items.slice(0, 8).map(categoryTile));
+    all.replaceChildren(...c.items.map(categoryTile));
+    setText(homeState, c.items.length > 8 ? "Showing the first 8 categories. Browse all categories for the rest." : "Choose a category or browse all tools.");
+    setText(allState, "Counts are per category and are not summed. Labels are Registry ids until a taxonomy is reviewed.");
+  } else {
+    home.replaceChildren();
+    all.replaceChildren();
+    let text, kind = "";
+    if (c.status === STATUS.LOADING || c.status === STATUS.IDLE) text = "Loading categories…";
+    else if (c.status === STATUS.EMPTY) text = "No categories are published in this Registry revision. All Tools lists every family.";
+    else if (shared) { text = "Categories unavailable."; kind = "error"; }
+    else { text = errorText(c.error, "Categories"); kind = c.status === STATUS.STALE ? "warning" : "error"; retry.hidden = c.status === STATUS.STALE; }
+    setText(homeState, text, kind);
+    setText(allState, text, kind);
+  }
+}
+
 // ---------------------------------------------------------------- catalog
 function catalogRow(card, selected, focusable) {
   const row = el("li", "catalog-item");
@@ -360,8 +496,11 @@ function catalogRow(card, selected, focusable) {
   button.setAttribute("aria-selected", String(selected));
   button.dataset.familyId = card.familyId;
   button.tabIndex = focusable ? 0 : -1;
-  button.append(el("strong", "", card.displayName));
-  button.append(el("small", "", `Categories: ${card.categoryIds.join(" · ") || "none listed"}`));
+  button.className = "tool-card";
+  button.append(el("strong", "card-name", card.displayName));
+  button.append(el("small", "card-categories", `Categories: ${card.categoryIds.join(" · ") || "none listed"}`));
+  button.append(el("span", card.summaryState === "empty" ? "card-summary empty" : "card-summary",
+    card.summaryState === "empty" ? "No summary recorded." : card.summary));
   const statuses = el("span", "status-line");
   statuses.append(el("span", "status-chip", `Inventory: ${statusWord(INVENTORY_LABEL, card.inventoryStatus)}`));
   statuses.append(el("span", "status-chip", `Verification: ${statusWord(VERIFICATION_LABEL, card.verificationStatus)}`));
@@ -370,6 +509,7 @@ function catalogRow(card, selected, focusable) {
   button.append(el("small", "", `Registered package versions: ${card.versionCount} · Family evidence grades: ${grades}`));
   button.addEventListener("click", (event) => selectFamily(card.familyId, event.detail === 0 ? "keyboard" : "pointer"));
   button.addEventListener("focus", () => { ui.focusedRowId = card.familyId; });
+  button.addEventListener("blur", () => button.classList.remove("focus-transfer"));
   row.append(button);
   return row;
 }
@@ -389,7 +529,7 @@ function renderCatalog(state) {
   const busy = c.status === STATUS.LOADING || c.status === STATUS.LOADING_MORE;
   if (busy) list.setAttribute("aria-busy", "true"); else list.removeAttribute("aria-busy");
   const stateLine = $("catalog-state");
-  more.hidden = true; more.removeAttribute("aria-disabled");
+  let moreShown = false;                 // the Load next control is hidden or shown once per render, never toggled
   retry.hidden = !retrying; retry.textContent = retrying ? "Retrying the catalog…" : "Retry loading the catalog";
 
   if (c.status === STATUS.LOADING) {
@@ -407,28 +547,58 @@ function renderCatalog(state) {
     list.replaceChildren(...c.items.map((card) => catalogRow(card, card.familyId === ui.selectedId, card.familyId === focusId)));
     setText(stateLine, `${c.items.length} ${c.items.length === 1 ? "family" : "families"} shown${c.hasMore ? " · more are available" : ""}.`);
     if (c.status === STATUS.LOADING_MORE) {
-      more.hidden = false; more.setAttribute("aria-disabled", "true"); more.textContent = "Loading more families…";
+      moreShown = true; more.setAttribute("aria-disabled", "true"); more.textContent = "Loading more families…";
     } else if (c.hasMore) {
-      more.hidden = false; more.textContent = "Load next page of families (adds to this list)";
+      moreShown = true; more.removeAttribute("aria-disabled"); more.textContent = "Load next page of families (adds to this list)";
     }
+    more.hidden = !moreShown;
     if (hadFocus) rowButton(focusId)?.focus({ preventScroll: true });
-    if (moreHadFocus && c.status === STATUS.READY && more.hidden && ui.catalogAppendFrom !== null) {
-      const first = list.querySelectorAll("button[role=option]")[ui.catalogAppendFrom];
-      if (first) focusRow(first);
-    }
-    if (c.status === STATUS.READY) ui.catalogAppendFrom = null;
+    if (c.status === STATUS.READY && ui.append) finishAppend(state, moreHadFocus);
   } else {
     list.replaceChildren();
+    ui.append = null;                    // D2: a failed, stale or unavailable continuation never moves focus to old items
     if (shared) setText(stateLine, "No Registry data shown.", "error");
     else {
       setText(stateLine, errorText(c.error, "Catalog"), c.status === STATUS.STALE ? "warning" : "error");
       retry.hidden = c.status === STATUS.STALE;
     }
   }
+  if (c.status !== STATUS.READY && c.status !== STATUS.LOADING_MORE) more.hidden = true;
+  if (c.status === STATUS.LOADING || c.status === STATUS.EMPTY || c.status === STATUS.NO_MATCH) ui.append = null;
   const hidden = $("hidden-selection");
   const shown = c.items.some((x) => x.familyId === ui.selectedId);
   hidden.hidden = !ui.selectedId || shown || state.detail.status !== STATUS.READY;
   hidden.textContent = hidden.hidden ? "" : "The selected family is not in the current list. Its Inspector stays open.";
+}
+
+// D2: after an explicit Load next, focus the first newly appended card (focus is not selection).
+function finishAppend(state, moreHadFocus) {
+  const request = ui.append;
+  ui.append = null;
+  const c = state.catalog;
+  if (request.revision !== c.revision || request.signature !== signature(c.params)) return;   // context changed
+  const added = c.items.filter((card) => !request.ids.has(card.familyId));
+  const active = document.activeElement;
+  const userMoved = !moreHadFocus && active && active !== document.body && visible(active) && active !== $("catalog-more");
+  if (added.length) {
+    announce(`${added.length} additional ${added.length === 1 ? "tool" : "tools"} loaded.`);
+    if (userMoved) return;                                    // never steal focus the user placed elsewhere
+    const first = rowButton(added[0].familyId);
+    focusRow(first);
+    if (!first.matches(":focus-visible")) first.classList.add("focus-transfer");   // pointer activation: visible cue
+    revealMinimal(first);
+    ui.selectedVisible = Boolean(ui.selectedId) && cardOnScreen(ui.selectedId);
+    return;
+  }
+  if (userMoved) return;
+  if (visible($("catalog-more"))) {
+    $("catalog-more").focus({ preventScroll: true });
+    announce("No additional tools on this page.");
+  } else {
+    $("catalog-state").focus({ preventScroll: true });
+    revealMinimal($("catalog-state"));
+    announce("End of the catalog. No additional tools were returned.");
+  }
 }
 
 // ---------------------------------------------------------------- inspector
@@ -627,11 +797,21 @@ function renderBack(state) {
 }
 
 // ---------------------------------------------------------------- wiring
+// V1-I1.1: the Inspector column exists only while a family is selected or its detail state is active.
+function renderWorkspace(state) {
+  const open = Boolean(ui.selectedId) || state.detail.status !== STATUS.IDLE;
+  const pane = document.querySelector(".inspector-pane");
+  if (pane.hidden === open) pane.hidden = !open;
+  $("catalog-view").classList.toggle("with-detail", open);
+}
+
 function render(state) {
   const before = document.activeElement;
   const region = regionOf(before);
   renderStatus(state);
   renderCategories(state);
+  renderLibrary(state);
+  renderWorkspace(state);
   renderCatalog(state);
   renderInspector(state);
   renderBack(state);
@@ -646,6 +826,12 @@ document.addEventListener("focusin", (event) => {
 });
 window.addEventListener("resize", () => {
   if (ui.origin && ui.origin.width !== window.innerWidth) ui.origin.rowTop = null;   // re-anchor in the new layout
+  // D1: a selected card that was visible before the resize is revealed again once the new layout has settled.
+  const epoch = ui.epoch, wasVisible = ui.selectedVisible;
+  requestAnimationFrame(() => {
+    if (epoch !== ui.epoch || !wasVisible || !ui.selectedId || ui.view !== "catalog" || narrow()) return;
+    revealMinimal(rowButton(ui.selectedId));
+  });
 });
 
 $("search").addEventListener("input", (event) => {
@@ -653,13 +839,34 @@ $("search").addEventListener("input", (event) => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(loadCatalog, 150);
 });
-$("category").addEventListener("change", (event) => { ui.category = event.target.value; loadCatalog(); });
+$("category").addEventListener("change", (event) => { ui.category = event.target.value; renderCatalogHeading(); loadCatalog(); });
 $("sort").addEventListener("change", (event) => { ui.sort = event.target.value; loadCatalog(); });
 $("catalog-more").addEventListener("click", () => {
   if ($("catalog-more").getAttribute("aria-disabled") === "true") return;
-  ui.catalogAppendFrom = controller.getState().catalog.items.length;
-  controller.catalog.loadMore().catch(showInputError);
+  const c = controller.getState().catalog;
+  ui.append = { ids: new Set(c.items.map((card) => card.familyId)), revision: c.revision, signature: signature(c.params) };
+  controller.catalog.loadMore().catch((error) => { ui.append = null; showInputError(error); });
 });
+for (const button of document.querySelectorAll("[data-view]")) {
+  button.addEventListener("click", () => {
+    if (button.dataset.view === "catalog" && button.closest(".library-nav, .home-actions") && ui.category) {
+      ui.category = "";                                     // All Tools clears the category filter
+      $("category").value = "";
+      renderCatalogHeading();
+      loadCatalog();
+    }
+    setView(button.dataset.view);
+  });
+}
+$("categories-retry").addEventListener("click", () => runRecovery($("categories-retry"), () => controller.categories.loadAll()));
+$("layout-grid").addEventListener("click", () => applyPresentation(() => { ui.layout = "grid"; }));
+$("layout-compact").addEventListener("click", () => applyPresentation(() => { ui.layout = "compact"; }));
+$("density").addEventListener("change", (event) => applyPresentation(() => { ui.density = event.target.value; }));
+let layoutFrame = 0;
+window.addEventListener("scroll", () => {
+  if (layoutFrame) return;
+  layoutFrame = requestAnimationFrame(() => { layoutFrame = 0; ui.selectedVisible = Boolean(ui.selectedId) && cardOnScreen(ui.selectedId); });
+}, { passive: true });
 $("catalog-retry").addEventListener("click", () => runRecovery($("catalog-retry"), retryCatalog, "catalog"));
 $("reload").addEventListener("click", () => runRecovery($("reload"), reloadAll));
 $("inspector-back").addEventListener("click", goBack);
@@ -683,6 +890,8 @@ $("catalog-list").addEventListener("keydown", (event) => {
   buttons[next].focus();
 });
 
+const initialView = location.hash.replace("#", "");
+setView(VIEWS.includes(initialView) ? initialView : "home", { focus: false });
 render(controller.getState());
 loadCatalog();
 controller.categories.loadAll().catch(() => {});

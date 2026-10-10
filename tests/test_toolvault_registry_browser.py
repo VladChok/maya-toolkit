@@ -150,7 +150,7 @@ class RegistryBrowserTests(unittest.TestCase):
     # ------------------------------------------------------------ helpers
     def open(self, mode="main"):
         self.store.mode = mode
-        self.page.goto(self.base + "/")
+        self.page.goto(self.base + "/#catalog")   # V1-I1.1: Home is the default view
         # expect() polls in Playwright's utility world: no eval, so the page CSP stays fully enforced.
         expect(self.page.locator("#catalog-state")).not_to_have_text("Loading catalog…", timeout=5000)
 
@@ -193,7 +193,7 @@ class RegistryBrowserTests(unittest.TestCase):
 
     def test_b03_loading_state_is_explicit_and_layout_is_reserved(self):
         self.store.delay = 1.0
-        self.page.goto(self.base + "/")
+        self.page.goto(self.base + "/#catalog")   # V1-I1.1: Home is the default view
         self.wait_text("#catalog-state", "^Loading catalog…$")
         self.assertEqual(self.page.get_attribute("#catalog-list", "aria-busy"), "true")
         loading_height = self.page.locator(".catalog-pane").bounding_box()["height"]
@@ -369,12 +369,13 @@ class RegistryBrowserTests(unittest.TestCase):
         self.page.set_viewport_size({"width": 390, "height": 844})
         self.open()
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 390)
+        self.assertEqual(self.page.locator("[role=tab], .mobile-nav").count(), 0)
+        self.assertTrue(self.page.is_hidden(".inspector-pane"))      # V1-I1.1: Inspector appears on selection
+        self.select("Tool 001")
+        self.assertEqual(self.page.evaluate("document.activeElement.id"), "inspector-title")
         catalog = self.page.locator(".catalog-pane").bounding_box()
         inspector = self.page.locator(".inspector-pane").bounding_box()
         self.assertGreater(inspector["y"], catalog["y"] + catalog["height"] - 1)
-        self.assertEqual(self.page.locator("[role=tab], .mobile-nav").count(), 0)
-        self.select("Tool 001")
-        self.assertEqual(self.page.evaluate("document.activeElement.id"), "inspector-title")
         self.wait_text("#inspector", "Registered package versions \\(2\\)")
 
     # ------------------------------------------------------------ B17 fixture compatibility

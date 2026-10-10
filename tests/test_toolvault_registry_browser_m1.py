@@ -143,7 +143,7 @@ class RegistryBrowserM1Tests(unittest.TestCase):
         self.page.on("pageerror", lambda error: self.page_errors.append(str(error)))
         self.page.on("request", lambda r: self.requests.append(r.url))
         self.store.mode = mode
-        self.page.goto(self.base + "/")
+        self.page.goto(self.base + "/#catalog")   # V1-I1.1: Home is the default view
         expect(self.page.locator("#catalog-state")).not_to_have_text("Loading catalog…", timeout=5000)
         return self.page
 
@@ -198,7 +198,9 @@ class RegistryBrowserM1Tests(unittest.TestCase):
         self.wait_text("#catalog-state", "^60 families shown")
         target = self.row("family-020")
         target.scroll_into_view_if_needed()
-        page.mouse.wheel(0, 120)
+        # V1-I1.1 cards are taller; place the origin fully visible (a partly visible origin is revealed fully by design)
+        target.evaluate("(el) => { const r = el.getBoundingClientRect(); const top = Math.max(24, Math.min(120, innerHeight - r.height - 24));"
+                        " window.scrollBy(0, r.top - top); }")
         page.wait_for_timeout(150)
         before = target.bounding_box()["y"]
         (target.tap() if width < 600 else target.click())
@@ -232,13 +234,13 @@ class RegistryBrowserM1Tests(unittest.TestCase):
     def test_m04_breakpoint_899_900_901_layout_matches_back_control(self):
         for width, stacked in ((899, True), (900, True), (901, False)):
             page = self.open(width, 900)
+            self.row("family-001").click()               # V1-I1.1: the Inspector exists once a family is selected
+            self.wait_text("#inspector", "Registered package versions")
+            self.assertEqual(self.active(), "inspector-title" if stacked else "family-001", width)
             catalog = page.locator(".catalog-pane").bounding_box()
             inspector = page.locator(".inspector-pane").bounding_box()
             self.assertEqual(inspector["y"] > catalog["y"] + 10, stacked, width)
             self.assertEqual(page.is_visible("#inspector-back"), stacked, width)
-            self.row("family-001").click()
-            self.wait_text("#inspector", "Registered package versions")
-            self.assertEqual(self.active(), "inspector-title" if stacked else "family-001", width)
             page.context.close()
             self.page = None
 
@@ -261,8 +263,7 @@ class RegistryBrowserM1Tests(unittest.TestCase):
 
     def test_m06_resize_reanchors_and_no_selection_gives_catalog(self):
         page = self.open(900, 900)
-        page.click("#inspector-back")
-        self.assertEqual(self.active(), "catalog-state")
+        self.assertTrue(page.is_hidden(".inspector-pane"))   # V1-I1.1: no Inspector (and no Back) without a selection
         self.row("family-010").click()
         self.wait_text("#inspector", "Registered package versions")
         page.set_viewport_size({"width": 390, "height": 844})
@@ -283,7 +284,7 @@ class RegistryBrowserM1Tests(unittest.TestCase):
         hover = self.row("family-002").evaluate(style)
         selected_while_other_hovered = self.row("family-001").evaluate(style)
         self.assertNotEqual(hover[0], selected[0])
-        self.assertEqual(hover[1], "none")
+        self.assertNotIn("inset", hover[1])             # Graphite cards keep a drop shadow; the marker is the inset
         self.assertIn("inset", selected[1])
         self.assertEqual(selected_while_other_hovered, selected)
         self.row("family-001").hover()
