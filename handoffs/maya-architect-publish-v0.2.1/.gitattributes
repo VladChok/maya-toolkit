@@ -1,0 +1,3 @@
+# Package files are verified byte-for-byte against MANIFEST.sha256.
+# Disable end-of-line conversion so a Windows checkout (core.autocrlf=true) keeps the exact bytes.
+* -text

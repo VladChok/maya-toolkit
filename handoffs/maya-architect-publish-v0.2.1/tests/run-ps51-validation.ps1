@@ -50,7 +50,7 @@ function Run($Case, [string]$Mode, [string[]]$Extra) {
 
 function Check([string]$Name, $R, [int]$Code, [string]$Pattern, [scriptblock]$Extra) {
     $ok = ($R.Code -eq $Code) -and ($R.Out -match $Pattern)
-    if ($ok -and $Extra) { $ok = [bool](& $Extra) }
+    if ($ok -and $Extra) { try { $ok = [bool](& $Extra) } catch { $ok = $false; Write-Host ('    check error: ' + $_.Exception.Message) } }
     $verdict = 'FAIL'; if ($ok) { $verdict = 'PASS' }
     [void]$Results.Add(('{0} | {1} | exit={2} (expected {3})' -f $verdict, $Name, $R.Code, $Code))
     Write-Host ('=== [{0}] {1} (exit {2})' -f $verdict, $Name, $R.Code)
