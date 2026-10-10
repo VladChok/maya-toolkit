@@ -300,7 +300,9 @@ def build_registry(path: Path, records: dict, *, generation_id: str = "synthetic
         connection.row_factory = sqlite3.Row
         try:
             connection.executescript(SCHEMA.read_text(encoding="utf-8-sig"))
-            connection.execute("BEGIN")
+            connection.execute("PRAGMA journal_mode=DELETE")
+            connection.execute("PRAGMA synchronous=EXTRA")
+            connection.execute("BEGIN IMMEDIATE")
             for table in TABLES:
                 rows = prepared[table]
                 if rows:
@@ -320,8 +322,12 @@ def build_registry(path: Path, records: dict, *, generation_id: str = "synthetic
             if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
                 raise RegistryError("registry integrity check failed")
             return revision
-        except (sqlite3.Error, OSError) as exc:
-            raise RegistryError("registry build failed") from exc
+        except BaseException as exc:
+            if connection.in_transaction:
+                connection.rollback()
+            if isinstance(exc, (sqlite3.Error, OSError)):
+                raise RegistryError("registry build failed") from exc
+            raise
         finally:
             connection.close()
     except BaseException:
@@ -361,6 +367,8 @@ class InventoryRegistry:
             if computed != meta["revision_sha256"]:
                 raise RegistryError("registry revision mismatch")
             self.revision = computed
+            self.generation_id = meta["generation_id"]
+            self.root_id = meta["root_id"]
         except (sqlite3.Error, OSError, ValueError) as exc:
             if hasattr(self, "connection"):
                 self.connection.close()

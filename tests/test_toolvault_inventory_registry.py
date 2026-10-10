@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from toolvault.core.catalog import CatalogError
 from toolvault.core.inventory_registry import (
@@ -317,6 +318,19 @@ class RegistryFoundationTests(unittest.TestCase):
                     connection.rollback()
         finally:
             connection.close()
+
+    def test_builder_rolls_back_and_closes_on_revision_failure(self):
+        with mock.patch("toolvault.core.inventory_registry._revision",
+                        side_effect=RegistryError("injected revision failure")):
+            with self.assertRaisesRegex(RegistryError, "revision failure"):
+                self.build()
+        self.assertFalse(self.path.exists())
+        self.assertEqual(list(self.root.iterdir()), [])
+        revision = self.build()
+        with InventoryRegistry(self.path) as registry:
+            self.assertEqual(registry.revision, revision)
+            self.assertEqual(registry.generation_id, "synthetic")
+            self.assertEqual(registry.root_id, "synthetic")
 
     def test_target_exclusive_and_no_extra_files(self):
         self.build()
