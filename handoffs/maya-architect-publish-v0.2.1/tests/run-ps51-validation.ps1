@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1 validation driver for publish-maya-architect.ps1 (v0.2.2).
+# Windows PowerShell 5.1 validation driver for publish-maya-architect.ps1 (v0.2.3).
 # ASCII-only. Uses a synthetic repository and a LOCAL bare remote inside $WorkRoot. Never touches GitHub.
 #
 # Usage (Windows PowerShell 5.1):
@@ -92,11 +92,16 @@ $r = Run $c 'Stage' @('-AllowOverwriteDrafts'); Check 'W4b explicit overwrite ->
     ($bak.Count -eq 1) -and ([System.IO.File]::ReadAllText($bak[0].FullName) -eq "my v0.1 draft`n") -and
     ((Get-FileHash $draft).Hash -eq (Get-FileHash (Join-Path $Pkg 'docs\roles\MAYA-ARCHITECT.md')).Hash) -and ((G $c.Repo @('rev-parse', 'HEAD')) -eq $c.Base) }
 
-# W5: cancel at confirmation -> nothing committed
-$c = Setup 'w5'
+# W5: confirmation (v0.2.3) - every cancel path is exit 6, staged files kept, nothing committed or pushed
+function Staged5($Case) { return @((G $Case.Repo @('diff', '--cached', '--name-only')) -split "`n" | Where-Object { $_.Trim() }).Count -eq 5 }
+$c = Setup 'w5a'
 $r = Run $c 'Publish' @('-ConfirmPublish', 'no-thanks')
-# -NonInteractive makes Read-Host fail closed; either way nothing may be committed or pushed.
-Check 'W5 Publish without valid confirmation -> no commit, no push' $r $r.Code '.' { ($r.Code -ne 0) -and ((G $c.Repo @('rev-parse', 'HEAD')) -eq $c.Base) -and ((RemoteHead $c) -eq $c.Base) }
+Check 'W5a wrong -ConfirmPublish -> CANCELLED (6), staged kept, HEAD/remote unchanged' $r 6 'CANCELLED: -ConfirmPublish is not PUBLISH' {
+    (Staged5 $c) -and ((G $c.Repo @('rev-parse', 'HEAD')) -eq $c.Base) -and ((RemoteHead $c) -eq $c.Base) }
+$c = Setup 'w5b'
+$r = Run $c 'Publish' @()
+Check 'W5b -NonInteractive without -ConfirmPublish -> CANCELLED (6), staged kept, HEAD/remote unchanged' $r 6 'CANCELLED: no interactive input' {
+    (Staged5 $c) -and ((G $c.Repo @('rev-parse', 'HEAD')) -eq $c.Base) -and ((RemoteHead $c) -eq $c.Base) }
 
 # W6-W8: LOCAL bare remote only - push stderr handling, remote verification, already-published states
 $c = Setup 'w6'
@@ -107,6 +112,27 @@ $r = Run $c 'Plan' @(); Check 'W7 rerun -> ALREADY PUBLISHED / CLEAN' $r 0 'ALRE
 [System.IO.File]::WriteAllText((Join-Path $c.Repo 'notes-local.txt'), "scratch`n")
 $r = Run $c 'Plan' @(); Check 'W8 rerun with untracked file -> ALREADY PUBLISHED / LOCAL CHANGES (7), file kept' $r 7 'LOCAL CHANGES' {
     (Test-Path -LiteralPath (Join-Path $c.Repo 'notes-local.txt')) -and ($r.Out -notmatch '/ CLEAN') }
+
+# W9-W10: byte integrity under the system core.autocrlf setting of this machine
+function ManifestMap() {
+    $m = @{}
+    foreach ($line in (Get-Content -LiteralPath (Join-Path $Pkg 'MANIFEST.sha256'))) { if ($line -match '^([0-9a-f]{64})  (\S+)$') { $m[$Matches[2]] = $Matches[1] } }
+    return $m
+}
+$autocrlf = ''; try { $autocrlf = G $WorkRoot @('config', '--get', 'core.autocrlf') } catch { $autocrlf = '(unset)' }
+$r = New-Object PSObject -Property @{ Code = 0; Out = "core.autocrlf=$autocrlf" }
+Check 'W9 package checkout bytes = MANIFEST (Get-FileHash)' $r 0 'core.autocrlf' {
+    $m = ManifestMap; $ok = ($m.Count -eq 5)
+    foreach ($k in $m.Keys) { if ((Get-FileHash (Join-Path $Pkg ($k -replace '/', '\')) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $m[$k]) { $ok = $false } }
+    $ok }
+$c6 = Join-Path $WorkRoot 'w6'
+Check 'W10 blobs published from a core.autocrlf checkout are byte-identical to MANIFEST' $r 0 'core.autocrlf' {
+    $m = ManifestMap; $ok = ($m.Count -eq 5); $tmp = Join-Path $WorkRoot 'blob.bin'
+    foreach ($k in $m.Keys) {
+        & cmd.exe /c ('git --git-dir="' + (Join-Path $c6 'origin.git') + '" cat-file blob "' + $Branch + ':' + $k + '" > "' + $tmp + '"')
+        if ((Get-FileHash $tmp -Algorithm SHA256).Hash.ToLowerInvariant() -ne $m[$k]) { $ok = $false }
+    }
+    $ok }
 
 Write-Host ''
 $pass = @($Results | Where-Object { $_ -like 'PASS*' }).Count

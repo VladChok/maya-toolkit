@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Synthetic regression harness for publish-maya-architect.ps1 (v0.2.2).
+# Synthetic regression harness for publish-maya-architect.ps1 (v0.2.3).
 #
 # Requirements: bash, git >= 2.28, PowerShell 7+ as `pwsh` on PATH (or PWSH=/path/to/pwsh), mkfifo.
 # Usage:        tests/run-tests.sh            (from anywhere; paths are derived from this file)
@@ -143,6 +143,45 @@ check "B3 already published + modified tracked doc -> LOCAL CHANGES (exit 7), ed
 git -C "$T/repo" add -- docs/roles/MAYA-ARCHITECT.md
 run Stage
 check "B4 already published + staged change -> LOCAL CHANGES (exit 7), index kept" 7 "M  docs/roles/MAYA-ARCHITECT.md" '[ -n "$(git -C $T/repo diff --cached --name-only)" ] && [ "$(remote_head)" = "$PUB" ]'
+
+# ---- v0.2.3: non-interactive confirmation -----------------------------------------------
+staged5() { [ "$(git -C "$T/repo" diff --cached --name-only | wc -l)" = 5 ]; }
+unchanged() { [ "$(git -C "$T/repo" rev-parse HEAD)" = "$BASE" ] && [ "$(remote_head)" = "$BASE" ]; }
+setup; run Stage >/dev/null
+run Publish
+check "N1 -NonInteractive, no -ConfirmPublish -> CANCELLED (6), HEAD/remote unchanged, staged kept" 6 "CANCELLED: no interactive input" 'unchanged && staged5'
+setup
+run Publish -ConfirmPublish nope
+check "N2 wrong -ConfirmPublish -> CANCELLED (6) without prompting, HEAD/remote unchanged, staged kept" 6 "CANCELLED: -ConfirmPublish is not PUBLISH" 'unchanged && staged5 && ! printf "%s" "$OUT" | grep -q "Type PUBLISH"'
+setup
+OUT=$(cd "$T/repo" && "$PWSH" -NoProfile -File "$SCRIPT" -Mode Publish -RepoPath "$T/repo" -PackageDir "$PKG" -BackupRoot "$T/backup" -ExpectedBase "$BASE" 2>&1 </dev/null); CODE=$?
+check "N3 interactive host, stdin at EOF -> CANCELLED (6), staged kept" 6 "CANCELLED: confirmation was not PUBLISH" 'unchanged && staged5'
+setup
+run Publish -ConfirmPublish PUBLISH
+check "N4 explicit -ConfirmPublish PUBLISH -> normal publish to local bare remote" 0 "PUBLISHED and verified" '[ "$(remote_head)" = "$(git -C $T/repo rev-parse HEAD)" ] && [ "$(git -C $T/repo rev-parse HEAD^)" = "$BASE" ]'
+
+# ---- v0.2.3: core.autocrlf=true byte integrity --------------------------------------------
+manifest_vs_ref() {  # every package doc at <ref> in origin has exactly the manifest SHA-256 bytes
+  local ok=0; while read -r h f; do
+    [ "$(git --git-dir="$T/origin.git" cat-file blob "$1:$f" | sha256sum | cut -d' ' -f1)" = "$h" ] || ok=1
+  done < "$PKG/MANIFEST.sha256"; return $ok; }
+setup; git -C "$T/repo" config core.autocrlf true
+run Publish -ConfirmPublish PUBLISH
+check "C1 target repo core.autocrlf=true -> published blobs byte-identical to MANIFEST" 0 "PUBLISHED and verified" 'manifest_vs_ref "$BR"'
+SRC=$(git -C "$PKG" rev-parse --show-toplevel 2>/dev/null || true)
+REL=${PKG#"$SRC"/}
+if [ -n "$SRC" ] && git -C "$SRC" cat-file -e "HEAD:$REL/.gitattributes" 2>/dev/null; then
+  rm -rf "$WORK/crlf"; git -c core.autocrlf=true clone -q --no-hardlinks "$SRC" "$WORK/crlf" 2>/dev/null
+  git -C "$WORK/crlf" config core.autocrlf true
+  OUT=$(cd "$WORK/crlf/$REL" && sha256sum -c MANIFEST.sha256 2>&1); CODE=$?
+  check "C2 package checkout with core.autocrlf=true (committed .gitattributes) -> manifest OK" 0 "MAYA-ARCHITECT.md: OK" 'true'
+  printf '* text\n' > "$WORK/crlf/.git/info/attributes"; rm -f "$WORK/crlf/.git/index"
+  git -C "$WORK/crlf" checkout -q -f HEAD -- . 2>/dev/null
+  OUT=$(cd "$WORK/crlf/$REL" && sha256sum -c MANIFEST.sha256 2>&1); CODE=$?
+  check "C3 negative control: same checkout with text conversion forced -> manifest FAILS" 1 "FAILED" 'true'
+else
+  RESULTS+=("SKIP | C2/C3 package-checkout autocrlf tests | harness not run from a git checkout with committed .gitattributes")
+fi
 
 echo; echo "SUMMARY ($(( ${#RESULTS[@]} - FAILS ))/${#RESULTS[@]} PASS)"; printf '%s\n' "${RESULTS[@]}"
 exit $FAILS

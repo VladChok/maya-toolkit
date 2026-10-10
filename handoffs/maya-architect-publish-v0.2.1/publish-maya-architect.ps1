@@ -1,4 +1,4 @@
-# publish-maya-architect.ps1 - v0.2.2
+# publish-maya-architect.ps1 - v0.2.3
 # Publishes the Maya Architect profile documents to the feature branch.
 # Compatible with Windows PowerShell 5.1 and PowerShell 7+. Source is ASCII-only on purpose.
 #
@@ -8,7 +8,8 @@
 #   Publish Stage + explicit confirmation + commit + push (no force) + independent remote verification.
 #
 # Exit codes: 0 ok / plan / already published, 2 precondition STOP, 3 conflict with local drafts,
-#             4 git operation failed (incl. push), 5 post-push verification failed, 6 cancelled by user,
+#             4 git operation failed (incl. push), 5 post-push verification failed,
+#             6 cancelled: wrong confirmation, or no interactive input and no -ConfirmPublish PUBLISH,
 #             7 already published but the local checkout has changes (reported, never touched).
 
 [CmdletBinding()]
@@ -150,7 +151,7 @@ if (-not (Test-Path -LiteralPath $RepoPath -PathType Container)) { Stop-Run 2 "R
 $script:RepoFull = Full (Resolve-Path -LiteralPath $RepoPath).Path
 $script:PkgFull = Full (Resolve-Path -LiteralPath $PackageDir).Path
 if (-not $BackupRoot) { $BackupRoot = Join-Path $script:PkgFull 'backup' }
-Write-Host "publish-maya-architect v0.2.2 | mode=$Mode | branch=$Branch" -ForegroundColor Cyan
+Write-Host "publish-maya-architect v0.2.3 | mode=$Mode | branch=$Branch" -ForegroundColor Cyan
 
 # ---------------------------------------------------------------- 1. package integrity (manifest)
 function Verify-Package([string]$Phase) {
@@ -284,9 +285,27 @@ Write-Host "`nSTAGED: 5 files in the index, nothing else changed. Review with: g
 if ($Mode -eq 'Stage') { exit 0 }
 
 # ---------------------------------------------------------------- 6. explicit confirmation
-$answer = $ConfirmPublish
-if ($answer -cne 'PUBLISH') { $answer = Read-Host 'Type PUBLISH to commit and push these 5 files' }
-if ($answer -cne 'PUBLISH') { Write-Host 'CANCELLED: files stay staged locally, nothing committed or pushed.' -ForegroundColor Yellow; exit 6 }
+# -ConfirmPublish given (even empty) is the answer: only the exact word PUBLISH continues, nothing else prompts.
+# Without it the user is asked interactively. If no interactive input exists (-NonInteractive host),
+# the run is CANCELLED (exit 6). Only that specific Read-Host failure maps to CANCELLED; any other error propagates.
+function Cancel-Run([string]$Why) {
+    Write-Host ("CANCELLED: {0}. Files stay staged locally; nothing committed or pushed." -f $Why) -ForegroundColor Yellow
+    exit 6
+}
+if ($PSBoundParameters.ContainsKey('ConfirmPublish')) {
+    if ($ConfirmPublish -cne 'PUBLISH') { Cancel-Run '-ConfirmPublish is not PUBLISH' }
+} else {
+    $answer = $null
+    try {
+        $answer = Read-Host 'Type PUBLISH to commit and push these 5 files' -ErrorAction Stop
+    } catch {
+        $isNoInput = ($_.Exception -is [System.Management.Automation.PSInvalidOperationException]) -and
+                     ($_.FullyQualifiedErrorId -like '*ReadHostCommand*')
+        if (-not $isNoInput) { throw }
+        Cancel-Run 'no interactive input available (use -ConfirmPublish PUBLISH for a non-interactive run)'
+    }
+    if ($answer -cne 'PUBLISH') { Cancel-Run 'confirmation was not PUBLISH' }
+}
 
 # ---------------------------------------------------------------- 7. re-sync before commit/push
 if (((Git-Ok @('branch', '--show-current')).Trim()) -cne $Branch) { Stop-Run 2 'Branch changed before commit.' }
