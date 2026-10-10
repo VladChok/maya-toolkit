@@ -1,14 +1,18 @@
-"""Loopback-only, fixture-backed read API. Run: python -m toolvault.backend.read_api."""
+"""Loopback-only read API with an explicit fixture or synthetic Registry provider."""
 from __future__ import annotations
 
 import argparse
 import json
 import secrets
+import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, unquote_plus, urlsplit
 
 from toolvault.core.catalog import Catalog, CatalogError
+from toolvault.core.generation_store import GenerationError, GenerationStore
+from toolvault.core.inventory_registry import RegistryError
+from toolvault.core.registry_catalog_adapter import RegistryCatalogAdapter
 
 HERE = Path(__file__).resolve().parents[1]
 FIXTURE = HERE / "fixtures" / "catalog-v0.1.json"
@@ -60,8 +64,17 @@ def _next_catalog_target(request_target: str, cursor: str) -> tuple[str, str]:
     return next_target, next_query
 
 
-def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHTTPServer:
-    catalog = catalog or Catalog(FIXTURE, SOURCES)
+def make_server(port: int = 8765, catalog: Catalog | None = None, *,
+                provider: str = "fixture",
+                registry_store: GenerationStore | None = None) -> ThreadingHTTPServer:
+    if provider not in {"fixture", "registry"}:
+        raise ValueError("invalid provider")
+    if provider == "fixture":
+        if registry_store is not None:
+            raise ValueError("Registry store requires Registry provider")
+        catalog = catalog or Catalog(FIXTURE, SOURCES)
+    elif catalog is not None or registry_store is None:
+        raise ValueError("Registry provider requires one explicit store")
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "ToolVault/0.1"
@@ -115,6 +128,82 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
             if int(content_length) != 0:
                 raise CatalogError(413, "body_denied", "Request body is not allowed")
 
+        def _registry_route(self, parts: list[str], params: dict,
+                            head: bool) -> None:
+            """Project and serialize under exactly one verified generation pin."""
+            if parts == ["api", "v1", "health"]:
+                if params:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                route = "health"
+                args = {}
+            elif parts == ["api", "v1", "catalog"]:
+                if set(params) - {"query", "category", "sort", "cursor", "limit"}:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                route = "catalog"
+                args = {
+                    "query": _one(params, "query"),
+                    "category": _one(params, "category"),
+                    "sort": _one(params, "sort", "name"),
+                    "cursor": _one(params, "cursor") if "cursor" in params else None,
+                    "limit": _number(_one(params, "limit", "30"), "limit"),
+                }
+            elif parts == ["api", "v1", "categories"]:
+                if set(params) - {"cursor", "limit", "expected_revision"}:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                route = "categories"
+                args = {
+                    "cursor": _one(params, "cursor") if "cursor" in params else None,
+                    "limit": _number(_one(params, "limit", "30"), "limit"),
+                    "expected_revision": (
+                        _one(params, "expected_revision")
+                        if "expected_revision" in params else None),
+                }
+            elif len(parts) == 4 and parts[:3] == ["api", "v1", "tools"]:
+                if set(params) - {"expected_revision"}:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                route = "detail"
+                args = {
+                    "family_id": parts[3],
+                    "expected_revision": (
+                        _one(params, "expected_revision")
+                        if "expected_revision" in params else None),
+                }
+            elif (len(parts) == 5 and parts[:3] == ["api", "v1", "tools"]
+                  and parts[4] == "evidence"):
+                if set(params) - {"cursor", "limit", "expected_revision"}:
+                    raise CatalogError(400, "bad_parameter", "Unexpected parameter")
+                route = "evidence"
+                args = {
+                    "family_id": parts[3],
+                    "cursor": _one(params, "cursor") if "cursor" in params else None,
+                    "limit": _number(_one(params, "limit", "30"), "limit"),
+                    "expected_revision": (
+                        _one(params, "expected_revision")
+                        if "expected_revision" in params else None),
+                }
+            else:
+                # Registry mode never reads real candidate source files.
+                raise CatalogError(404, "not_found", "Unknown resource")
+
+            with registry_store.pin() as pinned:
+                adapter = RegistryCatalogAdapter(pinned.registry)
+                if route == "health":
+                    result = {"status": "ok", "api_version": "0.1",
+                              "catalog_revision": adapter.revision}
+                else:
+                    result = getattr(adapter, route)(**args)
+                    if route in {"catalog", "categories", "evidence"}:
+                        cursor = result["next_cursor"]
+                        if cursor is not None:
+                            target, query = _next_catalog_target(self.path, cursor)
+                            query_cap = (MAX_CATALOG_QUERY if route == "catalog"
+                                         else 1024)
+                            if len(target) > MAX_URL or len(query) > query_cap:
+                                raise CatalogError(414, "uri_too_long",
+                                                   "Next page URI is too long")
+                # Serialization, size check and socket write occur before pin closes.
+                self._send(200, result, head)
+
         def _route(self, head: bool = False):
             self._check_request()
             parsed = urlsplit(self.path)
@@ -142,6 +231,9 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
             if not path.startswith("/api/v1/"):
                 raise CatalogError(404, "not_found", "Unknown resource")
             parts = path.strip("/").split("/")
+            if provider == "registry":
+                self._registry_route(parts, params, head)
+                return
             if parts == ["api", "v1", "health"]:
                 if params:
                     raise CatalogError(400, "bad_parameter", "Unexpected parameter")
@@ -190,8 +282,12 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
                 self._route(head)
             except CatalogError as exc:
                 self._error(exc.status, exc.code, exc.message, head)
-            except (OSError, ValueError):
-                self._error(500, "internal_error", "Request failed", head)
+            except (GenerationError, RegistryError, sqlite3.Error, OSError, ValueError):
+                if provider == "registry":
+                    self._error(503, "catalog_unavailable",
+                                "Published catalog is unavailable", head)
+                else:
+                    self._error(500, "internal_error", "Request failed", head)
 
         def do_GET(self):
             self._handle()
@@ -212,10 +308,21 @@ def make_server(port: int = 8765, catalog: Catalog | None = None) -> ThreadingHT
 
 
 def main():
-    parser = argparse.ArgumentParser(description="ToolVault read-only fixture server")
+    parser = argparse.ArgumentParser(description="ToolVault read-only server")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--provider", choices=("fixture", "registry"), default="fixture")
+    parser.add_argument("--registry-root", type=Path)
+    parser.add_argument("--registry-id")
     args = parser.parse_args()
-    server = make_server(args.port)
+    if args.provider == "registry":
+        if args.registry_root is None or args.registry_id is None:
+            parser.error("Registry provider requires --registry-root and --registry-id")
+        store = GenerationStore.open(args.registry_root, args.registry_id)
+        server = make_server(args.port, provider="registry", registry_store=store)
+    else:
+        if args.registry_root is not None or args.registry_id is not None:
+            parser.error("Registry options require --provider registry")
+        server = make_server(args.port)
     print(f"ToolVault read-only: http://127.0.0.1:{server.server_port}/", flush=True)
     try:
         server.serve_forever()

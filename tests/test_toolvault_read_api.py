@@ -3,10 +3,12 @@ import base64
 import hashlib
 import http.client
 import json
+import shutil
 import stat
 import tempfile
 import threading
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -16,6 +18,10 @@ from toolvault.backend.read_api import (
     FIXTURE, SOURCES, MAX_CATALOG_QUERY, MAX_URL, make_server,
 )
 from toolvault.core.catalog import Catalog, CatalogError, _is_link_or_reparse
+from toolvault.core.generation_store import GenerationStore
+from toolvault.core.inventory_registry import InventoryRegistry, build_registry
+from tests.test_toolvault_generation_store import synthetic_batch
+from tests.test_toolvault_registry_catalog_adapter import records, add_packages, add_evidence
 
 
 class CatalogBehaviorTests(unittest.TestCase):
@@ -385,6 +391,314 @@ class HTTPTests(unittest.TestCase):
                      "/api/v1/tools/synthetic-python/sources/%2fetc/preview"):
             with self.subTest(path=path):
                 self.assertIn(self.request("GET", path)[0], (400, 404))
+
+
+class _SelectedRegistryStore:
+    """Test-only selection over genuine, synthetic Registry v1 files."""
+
+    def __init__(self, path):
+        self.path = path
+        self.pin_calls = 0
+        self.open_pins = 0
+
+    @contextmanager
+    def pin(self):
+        self.pin_calls += 1
+        registry = InventoryRegistry(self.path)
+        self.open_pins += 1
+        try:
+            yield SimpleNamespace(registry=registry)
+        finally:
+            registry.close()
+            self.open_pins -= 1
+
+
+class RegistryHTTPTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="toolvault-c2-")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.number = 0
+
+    def registry(self, data=None, generation="gen-a"):
+        self.number += 1
+        path = self.root / f"registry-{self.number}.sqlite"
+        build_registry(path, records(3) if data is None else data,
+                       generation_id=generation, root_id="synthetic")
+        return path
+
+    def serve(self, store):
+        server = make_server(0, provider="registry", registry_store=store)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(lambda: (server.shutdown(), server.server_close(),
+                                 thread.join(timeout=3)))
+        return server
+
+    def request(self, server, method, path, headers=None):
+        connection = http.client.HTTPConnection("127.0.0.1", server.server_port,
+                                                timeout=5)
+        try:
+            connection.request(method, path, headers=headers or {})
+            response = connection.getresponse()
+            raw = response.read()
+            body = (json.loads(raw) if raw and
+                    response.getheader("Content-Type", "").startswith("application/json")
+                    else raw)
+            return response.status, dict(response.getheaders()), body
+        finally:
+            connection.close()
+
+    def test_explicit_provider_and_fixture_default(self):
+        with self.assertRaises(ValueError):
+            make_server(0, provider="registry")
+        with self.assertRaises(ValueError):
+            make_server(0, provider="fixture", registry_store=object())
+        with self.assertRaises(ValueError):
+            make_server(0, provider="unexpected")
+        fixture = make_server(0)
+        fixture.server_close()
+        store = _SelectedRegistryStore(self.registry())
+        server = self.serve(store)
+        self.assertEqual(self.request(server, "GET", "/api/v1/catalog?provider=fixture")[0], 400)
+        self.assertEqual(store.pin_calls, 0)
+
+    def test_all_routes_zero_package_and_private_data(self):
+        data = records(3)
+        add_evidence(data, 21)
+        path = self.registry(data)
+        store = _SelectedRegistryStore(path)
+        server = self.serve(store)
+        status, headers, health = self.request(server, "GET", "/api/v1/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Cache-Control"], "no-store")
+        self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
+        revision = health["catalog_revision"]
+        status, _, page = self.request(server, "GET", "/api/v1/catalog?limit=1")
+        self.assertEqual(status, 200)
+        self.assertEqual(page["items"][0]["tool_id"], "family-000")
+        self.assertTrue(page["next_cursor"])
+        status, _, categories = self.request(server, "GET", "/api/v1/categories")
+        self.assertEqual(status, 200)
+        self.assertEqual(categories["items"], [
+            {"category_id": "first", "family_count": 2},
+            {"category_id": "second", "family_count": 3},
+        ])
+        status, _, detail = self.request(
+            server, "GET", "/api/v1/tools/family-000?expected_revision=" + revision)
+        self.assertEqual(status, 200)
+        self.assertEqual(detail["package_versions"], [])
+        self.assertEqual(detail["sources"], [])
+        self.assertEqual(detail["license"]["status"], "unknown")
+        self.assertEqual(len(detail["evidence_summary"]), 20)
+        evidence_uri = ("/api/v1/tools/family-000/evidence?cursor=" +
+                        detail["evidence_next_cursor"])
+        status, _, evidence = self.request(server, "GET", evidence_uri)
+        self.assertEqual(status, 200)
+        self.assertEqual(len(evidence["items"]), 1)
+        self.assertIsNone(evidence["next_cursor"])
+        self.assertEqual(self.request(server, "GET", "/api/v1/tools/family-000/sources/x/preview")[0], 404)
+        combined = json.dumps([health, page, categories, detail, evidence])
+        for secret in ("private-ref", "private-evidence", "hidden/file.py", str(path)):
+            self.assertNotIn(secret, combined)
+        self.assertEqual(store.pin_calls, 5)
+        self.assertEqual(store.open_pins, 0)
+
+    def test_candidate_only_real_generation_store_and_fail_closed(self):
+        store = GenerationStore.create()
+        self.addCleanup(lambda: shutil.rmtree(store.root))
+        server = self.serve(store)
+        self.assertEqual(self.request(server, "GET", "/api/v1/health")[0], 503)
+        publication = store.ingest(synthetic_batch())
+        status, _, catalog = self.request(server, "GET", "/api/v1/catalog")
+        self.assertEqual(status, 200)
+        self.assertEqual(catalog["items"], [])
+        self.assertEqual(self.request(server, "GET", "/api/v1/categories")[2]["items"], [])
+        path = store.root / (publication.generation_id + ".sqlite")
+        path.write_bytes(b"corrupt synthetic registry")
+        for route in ("/api/v1/health", "/api/v1/catalog", "/api/v1/categories"):
+            status, _, body = self.request(server, "GET", route)
+            self.assertEqual((status, body["error"]["code"]),
+                             (503, "catalog_unavailable"))
+            self.assertNotIn(str(store.root), json.dumps(body))
+        path.unlink()
+        self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 503)
+
+    def test_revision_cursor_binding_and_a_b_a2(self):
+        data = records(3)
+        a = self.registry(data, "gen-a")
+        altered = records(3)
+        altered["tool_families"][0]["description"] = "Changed"
+        b = self.registry(altered, "gen-b")
+        a2 = self.registry(data, "gen-a2")
+        store = _SelectedRegistryStore(a)
+        server = self.serve(store)
+        status, _, page = self.request(server, "GET", "/api/v1/catalog?limit=1")
+        self.assertEqual(status, 200)
+        cursor = page["next_cursor"]
+        revision = page["catalog_revision"]
+        status, _, next_page = self.request(server, "GET", "/api/v1/catalog?limit=1&cursor=" + cursor)
+        self.assertEqual(status, 200)
+        self.assertEqual(next_page["items"][0]["tool_id"], "family-001")
+        for suffix in ("&query=changed", "&category=first", "&sort=category"):
+            status, _, body = self.request(server, "GET", "/api/v1/catalog?limit=1&cursor=" + cursor + suffix)
+            self.assertEqual((status, body["error"]["code"]), (400, "bad_cursor"))
+        self.assertEqual(self.request(server, "GET", "/api/v1/catalog?cursor=bad!")[0], 400)
+        self.assertEqual(self.request(server, "GET", "/api/v1/categories?expected_revision=BAD")[0], 400)
+        self.assertEqual(self.request(server, "GET", "/api/v1/tools/family-000?expected_revision=" + revision)[0], 200)
+        category_cursor = self.request(server, "GET", "/api/v1/categories?limit=1")[2]["next_cursor"]
+        self.assertIsNotNone(category_cursor)
+        for path in (b, a2):
+            store.path = path
+            status, _, body = self.request(server, "GET", "/api/v1/catalog?limit=1&cursor=" + cursor)
+            self.assertEqual((status, body["error"]["code"]), (409, "stale_cursor"))
+            status, _, body = self.request(server, "GET", "/api/v1/tools/family-000?expected_revision=" + revision)
+            self.assertEqual((status, body["error"]["code"]), (409, "stale_revision"))
+            status, _, body = self.request(server, "GET", "/api/v1/categories?limit=1&cursor=" + category_cursor)
+            self.assertEqual((status, body["error"]["code"]), (409, "stale_cursor"))
+        self.assertEqual(store.open_pins, 0)
+
+    def test_pin_alive_during_serialization_and_closed_on_errors(self):
+        store = _SelectedRegistryStore(self.registry())
+        server = self.serve(store)
+        handler = server.RequestHandlerClass
+        original = handler._send
+        observed = []
+        def checked(instance, status, data, head=False):
+            if status == 200:
+                observed.append(store.open_pins)
+            return original(instance, status, data, head)
+        with mock.patch.object(handler, "_send", checked):
+            self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 200)
+            self.assertEqual(self.request(server, "GET", "/api/v1/tools/missing")[0], 404)
+            with mock.patch("toolvault.backend.read_api.MAX_RESPONSE", 200):
+                self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 413)
+        self.assertEqual(observed, [1, 1])
+        self.assertEqual(store.open_pins, 0)
+        self.assertEqual(store.pin_calls, 3)
+
+    def test_limits_head_methods_and_validation(self):
+        data = records(3)
+        add_packages(data, 31)
+        server = self.serve(_SelectedRegistryStore(self.registry(data)))
+        catalog_uri = "/api/v1/catalog?limit=1"
+        get_status, get_headers, get_body = self.request(server, "GET", catalog_uri)
+        head_status, head_headers, head_body = self.request(server, "HEAD", catalog_uri)
+        self.assertEqual((get_status, head_status), (200, 200))
+        self.assertEqual(get_headers["Content-Length"], head_headers["Content-Length"])
+        self.assertEqual(head_body, b"")
+        self.assertTrue(get_body["next_cursor"])
+        for uri, expected in (
+            ("/api/v1/catalog?limit=no", 400),
+            ("/api/v1/catalog?limit=101", 400),
+            ("/api/v1/catalog?query=" + "x" * 129, 400),
+            ("/api/v1/categories?limit=101", 400),
+            ("/api/v1/categories?expected_revision=INVALID", 400),
+            ("/api/v1/tools/family-000/evidence?limit=101", 400),
+            ("/api/v1/catalog?cursor=bad!", 400),
+            ("/api/v1/catalog?" + "x" * 2050, 414),
+            ("/api/v1/tools/family-000", 413),
+        ):
+            with self.subTest(uri=uri[:80]):
+                self.assertEqual(self.request(server, "GET", uri)[0], expected)
+        for method in ("POST", "PUT", "PATCH", "DELETE", "OPTIONS"):
+            self.assertEqual(self.request(server, method, "/api/v1/catalog")[0], 405)
+        self.assertEqual(self.request(server, "GET", "/api/v1/health", {"Host": "evil.example"})[0], 403)
+        self.assertEqual(self.request(server, "GET", "/api/v1/health", {"Origin": "http://evil.example"})[0], 403)
+
+    def test_actual_256k_response_cap_has_no_partial_json(self):
+        data = records()
+        add_evidence(data, 100)
+        for row in data["evidence"]:
+            row["limitations"] = ["x" * 512] * 8
+        server = self.serve(_SelectedRegistryStore(self.registry(data)))
+        uri = "/api/v1/tools/family-000/evidence?limit=100"
+        status, headers, body = self.request(server, "GET", uri)
+        self.assertEqual((status, body["error"]["code"]),
+                         (413, "response_too_large"))
+        self.assertLess(int(headers["Content-Length"]), 1024)
+        head_status, head_headers, head_body = self.request(server, "HEAD", uri)
+        self.assertEqual(head_status, 413)
+        self.assertEqual(head_headers["Content-Length"], headers["Content-Length"])
+        self.assertEqual(head_body, b"")
+
+    def test_continuation_preserves_raw_request_encoding(self):
+        data = records(3)
+        for row in data["tool_families"]:
+            row["description"] = "🧰" * 128
+            row["category_ids"] = ["a" * 64]
+        server = self.serve(_SelectedRegistryStore(self.registry(data)))
+        emoji = "🧰"
+        for count in (70, 100, 128):
+            with self.subTest(count=count):
+                base = {"query": emoji * count, "category": "a" * 64,
+                        "sort": "name", "limit": 1}
+                cursor = None
+                seen = []
+                while True:
+                    uri = "/api/v1/catalog?" + urlencode({**base, **({"cursor": cursor} if cursor else {})})
+                    status, _, body = self.request(server, "GET", uri)
+                    self.assertEqual(status, 200, body)
+                    self.assertLessEqual(len(uri), MAX_URL)
+                    seen.extend(row["tool_id"] for row in body["items"])
+                    cursor = body["next_cursor"]
+                    if cursor is None:
+                        break
+                self.assertEqual(seen, ["family-000", "family-001", "family-002"])
+        escaped = lambda value: "".join(f"%{ord(char):02x}" for char in value)
+        encoded_query = quote(emoji * 128, safe="").lower()
+        raw = "&".join((escaped("limit") + "=" + escaped("1"),
+                        escaped("sort") + "=" + escaped("name"),
+                        escaped("category") + "=" + escaped("a" * 64),
+                        escaped("query") + "=" + encoded_query))
+        uri = "/api/v1/catalog?" + raw
+        status, _, body = self.request(server, "GET", uri)
+        self.assertLess(len(uri), MAX_URL)
+        self.assertEqual((status, body["error"]["code"]), (414, "uri_too_long"))
+        mixed = "l%69mit=1&q%75ery=" + encoded_query + "&category=" + "a" * 64
+        uri = "/api/v1/catalog?" + mixed
+        status, _, body = self.request(server, "GET", uri)
+        self.assertEqual(status, 200, body)
+        for _ in range(2):
+            cursor = body["next_cursor"]
+            self.assertIsNotNone(cursor)
+            uri = uri + ("&c%75rsor=" if "cursor=" not in uri and "c%75rsor=" not in uri else "") + cursor
+            self.assertLessEqual(len(uri), MAX_URL)
+            status, _, body = self.request(server, "GET", uri)
+            self.assertEqual(status, 200, body)
+            if body["next_cursor"]:
+                uri = uri[:uri.rfind("=") + 1]
+
+    def test_concurrent_publication_real_store_pins_one_generation(self):
+        store = GenerationStore.create()
+        self.addCleanup(lambda: shutil.rmtree(store.root))
+        first = store.ingest(synthetic_batch())
+        server = self.serve(store)
+        entered = threading.Event()
+        release = threading.Event()
+        handler = server.RequestHandlerClass
+        original = handler._send
+        def blocked(instance, status, data, head=False):
+            if status == 200 and isinstance(data, dict) and "catalog_revision" in data:
+                entered.set()
+                self.assertTrue(release.wait(5))
+            return original(instance, status, data, head)
+        result = {}
+        def reader():
+            result["response"] = self.request(server, "GET", "/api/v1/catalog")
+        with mock.patch.object(handler, "_send", blocked):
+            worker = threading.Thread(target=reader)
+            worker.start()
+            try:
+                self.assertTrue(entered.wait(5))
+                second = store.ingest(synthetic_batch("op-b", first.generation_id, 20))
+            finally:
+                release.set()
+                worker.join(timeout=5)
+        self.assertEqual(result["response"][0], 200)
+        self.assertEqual(result["response"][2]["catalog_revision"], first.registry_revision)
+        self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[2]["catalog_revision"], second.registry_revision)
+
 
 
 if __name__ == "__main__":
