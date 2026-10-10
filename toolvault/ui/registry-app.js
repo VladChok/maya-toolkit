@@ -4,6 +4,8 @@
 // V1-I1.1: Library Home, Category Browser and the Graphite card catalog (Grid / Compact list, Comfortable / Dense)
 // are local presentation over the same P12 snapshots. D1 keeps the selected card visible after a reflow; D2 hands
 // focus to the first newly appended card after an explicit Load next page.
+// V1-I1.3: in the catalog view at >900 px with enough height, Catalog and Inspector are independent scroll owners;
+// every scroll operation goes through owner(region). Narrow and low windows keep M1 document scrolling.
 import { STATUS, createRegistryController } from "./browser/adapters/registry/index.js";
 
 const $ = (id) => document.getElementById(id);
@@ -23,6 +25,7 @@ const UNAVAILABLE_FIELDS = Object.freeze([
   ["installedState", "Installed state"], ["license", "Family license"],
 ]);
 const NARROW = "(max-width: 900px)";
+const SPLIT = "(min-width: 901px) and (min-height: 650px)";   // must match the split block in registry.css
 const INSET = 16;   // CSS px between the viewport top and a positioned heading or row
 const REVEAL_MARGIN = 8;   // D1/D2: breathing room for the card and its focus outline inside the scroll owner
 const VIEWS = Object.freeze(["home", "categories", "catalog"]);
@@ -54,6 +57,9 @@ const ui = {
   append: null,          // D2: explicit Load next activation {from, ids, signature, revision}
   epoch: 0,              // D1: bumps on every navigation so stale post-layout reveals are ignored
   selectedVisible: false,// D1: whether the selected card was on screen at the last scroll/layout
+  anchors: { catalog: null, inspector: null },   // I1.3: per-pane reading anchors (ids + offsets, never nodes)
+  freezeAnchors: false,  // I1.3: keep the pre-resize anchors until they have been restored
+  mode: "document",      // I1.3: current scroll mode, "split" or "document"
 };
 const rendered = { catalog: "", categories: "", inspector: "", status: "", library: "" };
 let searchTimer;
@@ -86,29 +92,96 @@ function announce(text) {
   window.setTimeout(() => { target.textContent = text; }, 30);
 }
 
-// D1/D2: the M1 layout scrolls the document at every width (no independent panes before V1-I1.3), so the
-// document is the scroll owner. The effective interval is the viewport minus a small margin for the outline.
-function scrollOwner() {
-  return { top: REVEAL_MARGIN, bottom: window.innerHeight - REVEAL_MARGIN };
+// ---------------------------------------------------------------- I1.3 scroll owners
+function splitMode() {
+  return ui.view === "catalog" && window.matchMedia(SPLIT).matches;
 }
 
-function revealMinimal(node) {
+// The element that scrolls a region, and its effective visible interval (below any sticky pane heading).
+function owner(region = "catalog") {
+  if (splitMode()) {
+    const pane = document.querySelector(region === "inspector" ? ".inspector-pane" : ".catalog-pane");
+    const r = pane.getBoundingClientRect();
+    const sticky = pane.querySelector(region === "inspector" ? ".inspector-heading" : ".pane-heading");
+    const paneTop = r.top + pane.clientTop;
+    const top = Math.max(paneTop, sticky && visible(sticky) ? sticky.getBoundingClientRect().bottom : paneTop);
+    return { pane, top: top + REVEAL_MARGIN, bottom: paneTop + pane.clientHeight - REVEAL_MARGIN,
+      scrollBy(delta) { pane.scrollTop += delta; } };
+  }
+  const sticky = region === "inspector" && narrow() && visible($("inspector-heading")) ? $("inspector-heading").offsetHeight : 0;
+  return { pane: null, top: sticky + REVEAL_MARGIN, bottom: window.innerHeight - REVEAL_MARGIN,
+    scrollBy(delta) { window.scrollTo(0, window.scrollY + delta); } };
+}
+
+// Native focus scrolling (Tab, arrows, programmatic focus) must not park the focused element under a sticky pane
+// heading: each split pane gets a scroll-padding equal to its measured sticky heading (plus the reveal margin).
+function updateScrollPadding() {
+  const split = splitMode();
+  for (const [paneSel, headSel] of [[".catalog-pane", ".pane-heading"], [".inspector-pane", ".inspector-heading"]]) {
+    const pane = document.querySelector(paneSel);
+    const head = pane.querySelector(headSel);
+    const value = split && visible(head) ? `${head.offsetHeight + REVEAL_MARGIN}px` : "";
+    if (pane.style.scrollPaddingTop !== value) pane.style.scrollPaddingTop = value;
+  }
+}
+
+function revealMinimal(node, region = "catalog") {
   if (!visible(node)) return 0;
-  const box = scrollOwner();
+  const box = owner(region);
   const r = node.getBoundingClientRect();
   let delta = 0;
   if (r.height > box.bottom - box.top) delta = r.top - box.top;            // taller than the pane: leading edge
   else if (r.top < box.top) delta = r.top - box.top;
   else if (r.bottom > box.bottom) delta = r.bottom - box.bottom;
-  if (delta) window.scrollTo(0, window.scrollY + delta);
+  if (delta) box.scrollBy(delta);
   return Math.round(delta);
 }
 
 function cardOnScreen(familyId) {
   const node = rowButton(familyId);
   if (!visible(node)) return false;
+  const box = owner("catalog");
   const r = node.getBoundingClientRect();
-  return r.bottom > 0 && r.top < window.innerHeight;
+  return r.bottom > box.top && r.top < box.bottom;
+}
+
+// Anchors: the first visible element of a region and its offset from the region's top.
+function anchorCandidates(region) {
+  if (region === "catalog") return [...$("catalog-list").querySelectorAll("button[role=option]")];
+  return [...$("inspector").children, ...$("inspector").querySelectorAll("#evidence-list > li")];
+}
+
+function anchorKey(region, node) {
+  if (region === "catalog") return { id: node.dataset.familyId };
+  if (node.parentElement && node.parentElement.id === "evidence-list") return { evidence: node.dataset.index };
+  return { child: [...$("inspector").children].indexOf(node) };
+}
+
+function anchorNode(region, key) {
+  if (!key) return null;
+  if (key.id) return rowButton(key.id);
+  if (key.evidence !== undefined) return $("inspector").querySelector(`#evidence-list > li[data-index="${CSS.escape(key.evidence)}"]`);
+  return $("inspector").children[key.child] || null;
+}
+
+function captureAnchors() {
+  if (ui.freezeAnchors || ui.view !== "catalog") return;
+  for (const region of ["catalog", "inspector"]) {
+    if (region === "inspector" && document.querySelector(".inspector-pane").hidden) { ui.anchors.inspector = null; continue; }
+    const box = owner(region);
+    const node = anchorCandidates(region).filter(visible).find((n) => n.getBoundingClientRect().bottom > box.top);
+    ui.anchors[region] = node ? { key: anchorKey(region, node), offset: node.getBoundingClientRect().top - box.top,
+      familyId: region === "inspector" ? ui.selectedId : null } : null;
+  }
+}
+
+function restoreAnchor(region, anchor) {
+  if (!anchor || (region === "inspector" && anchor.familyId !== ui.selectedId)) return;
+  const node = anchorNode(region, anchor.key);
+  if (!visible(node)) return;
+  const box = owner(region);
+  const delta = node.getBoundingClientRect().top - box.top - anchor.offset;
+  if (Math.abs(delta) > 0.5) box.scrollBy(delta);
 }
 
 function rowButton(familyId) {
@@ -183,8 +256,10 @@ function selectFamily(familyId, source) {
   controller.detail.select(familyId).catch((error) => setInspectorMessage(errorText(error, "Inspector"), "error"));
   if (!narrow()) {
     // D1: the controller emit rendered the Inspector column synchronously; the grid has reflowed. Resolve the
-    // selected card by family id in the new layout and reveal it minimally in the document (the scroll owner).
-    revealMinimal(rowButton(familyId));
+    // selected card by family id in the new layout and reveal it minimally in its scroll owner (the Catalog pane
+    // in split mode, the document otherwise). I1.3: the Inspector opens at its own start; the document never moves.
+    if (splitMode()) document.querySelector(".inspector-pane").scrollTop = 0;
+    revealMinimal(rowButton(familyId), "catalog");
     ui.selectedVisible = cardOnScreen(familyId);
   } else {
     // The loading shell is rendered synchronously by the controller emit; position it once, then focus without scrolling.
@@ -240,6 +315,9 @@ function setView(view, { focus = true } = {}) {
   $("library-home").hidden = view !== "home";
   $("category-browser").hidden = view !== "categories";
   $("catalog-view").hidden = view !== "catalog";
+  document.body.classList.toggle("view-catalog", view === "catalog");   // I1.3: split panes exist only in the catalog view
+  ui.mode = splitMode() ? "split" : "document";
+  updateScrollPadding();
   for (const button of document.querySelectorAll(".library-nav [data-view]")) {
     if (button.dataset.view === view) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
   }
@@ -737,11 +815,11 @@ function recoverDetail(action) {
 
 // Bring the first new evidence record into readable view below the (sticky) Inspector heading.
 function revealRecord(node) {
-  const header = narrow() ? $("inspector-heading").offsetHeight : 0;
-  const inset = INSET + header;
+  const box = owner("inspector");
+  const inset = splitMode() ? box.top : INSET + (narrow() ? $("inspector-heading").offsetHeight : 0);
   const rect = node.getBoundingClientRect();
-  const fits = rect.height <= window.innerHeight - inset;
-  if (rect.top < inset || !fits || rect.bottom > window.innerHeight) window.scrollTo(0, window.scrollY + rect.top - inset);
+  const fits = rect.height <= box.bottom - inset;
+  if (rect.top < inset || !fits || rect.bottom > box.bottom) box.scrollBy(rect.top - inset);
 }
 
 function renderInspector(state) {
@@ -792,6 +870,18 @@ function renderInspector(state) {
   }
 }
 
+// I1.3: the sticky Inspector heading names the selected tool, so identity stays visible while reading.
+function renderIdentity(state) {
+  const target = $("inspector-identity");
+  const id = ui.selectedId || state.detail.familyId;
+  if (!id) { target.hidden = true; target.textContent = ""; return; }
+  const name = state.detail.model && state.detail.model.familyId === id ? state.detail.model.displayName
+    : (state.catalog.items.find((card) => card.familyId === id) || {}).displayName;
+  const text = name ? `${name} · ${id}` : id;
+  if (target.textContent !== text) target.textContent = text;
+  target.hidden = false;
+}
+
 function renderBack(state) {
   $("inspector-back").textContent = originValid(state) ? "Back to selected family" : "Back to Catalog";
 }
@@ -805,6 +895,12 @@ function renderWorkspace(state) {
   $("catalog-view").classList.toggle("with-detail", open);
 }
 
+let anchorFrame = 0;
+function scheduleAnchorCapture() {
+  if (anchorFrame) return;
+  anchorFrame = requestAnimationFrame(() => { anchorFrame = 0; captureAnchors(); });
+}
+
 function render(state) {
   const before = document.activeElement;
   const region = regionOf(before);
@@ -814,23 +910,71 @@ function render(state) {
   renderWorkspace(state);
   renderCatalog(state);
   renderInspector(state);
+  renderIdentity(state);
   renderBack(state);
+  updateScrollPadding();
+  scheduleAnchorCapture();
   keepFocus(before, region);
 }
 
 controller.subscribe(render);
 
+let pointerFocus = false;
+document.addEventListener("pointerdown", () => { pointerFocus = true; }, true);
+document.addEventListener("keydown", () => { pointerFocus = false; }, true);
 document.addEventListener("focusin", (event) => {
   const region = regionOf(event.target);
   if (region === "catalog" || region === "inspector") ui.region = region;
+  // I1.3: a focused element must not sit under a sticky pane heading (Tab into a tall card, recovery focus).
+  // Pointer focus is excluded: the user just clicked a visible element, and a following reveal must win.
+  const fromPointer = pointerFocus;
+  pointerFocus = false;                     // one focus per pointer press; later programmatic focus is checked
+  if ((region === "catalog" || region === "inspector") && splitMode() && !fromPointer) {
+    const target = event.target;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== target || !visible(target) || target.matches(".pane")) return;
+      const box = owner(region), r = target.getBoundingClientRect();
+      if (r.top < box.top - REVEAL_MARGIN + 1 || r.top >= box.bottom) revealMinimal(target, region);
+    });
+  }
 });
+let resizeFrame = 0;
+let resizeSnapshot = null;
 window.addEventListener("resize", () => {
   if (ui.origin && ui.origin.width !== window.innerWidth) ui.origin.rowTop = null;   // re-anchor in the new layout
-  // D1: a selected card that was visible before the resize is revealed again once the new layout has settled.
-  const epoch = ui.epoch, wasVisible = ui.selectedVisible;
-  requestAnimationFrame(() => {
-    if (epoch !== ui.epoch || !wasVisible || !ui.selectedId || ui.view !== "catalog" || narrow()) return;
-    revealMinimal(rowButton(ui.selectedId));
+  // I1.3: keep the anchors and focus context from before the resize; restore them in the new scroll owners once.
+  if (!resizeSnapshot) {
+    resizeSnapshot = { anchors: { ...ui.anchors }, wasVisible: ui.selectedVisible, epoch: ui.epoch, region: ui.region, mode: ui.mode };
+    ui.freezeAnchors = true;
+  }
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    const snap = resizeSnapshot;
+    resizeSnapshot = null;
+    ui.mode = splitMode() ? "split" : "document";
+    updateScrollPadding();
+    if (ui.view === "catalog" && snap.epoch === ui.epoch) {
+      if (ui.mode === "split") {
+        restoreAnchor("catalog", snap.anchors.catalog);
+        restoreAnchor("inspector", snap.anchors.inspector);
+      } else if (snap.region === "inspector" && ui.selectedId) {
+        restoreAnchor("inspector", snap.anchors.inspector);          // one document: keep the active reading region
+      } else {
+        restoreAnchor("catalog", snap.anchors.catalog);
+      }
+      // D1: a selected card that was visible before the resize is revealed again in the new layout (wide only).
+      if (snap.wasVisible && ui.selectedId && !narrow()) revealMinimal(rowButton(ui.selectedId), "catalog");
+      // the focused element stays the focus owner and must stay visible in its own scroll owner
+      const active = document.activeElement;
+      const region = regionOf(active);
+      if ((region === "catalog" || region === "inspector") && visible(active) && !active.matches("#catalog-list, .pane")) {
+        const box = owner(region), r = active.getBoundingClientRect();
+        if (r.bottom <= box.top || r.top >= box.bottom) revealMinimal(active, region);
+      }
+    }
+    ui.freezeAnchors = false;
+    captureAnchors();
+    ui.selectedVisible = Boolean(ui.selectedId) && cardOnScreen(ui.selectedId);
   });
 });
 
@@ -863,10 +1007,16 @@ $("layout-grid").addEventListener("click", () => applyPresentation(() => { ui.la
 $("layout-compact").addEventListener("click", () => applyPresentation(() => { ui.layout = "compact"; }));
 $("density").addEventListener("change", (event) => applyPresentation(() => { ui.density = event.target.value; }));
 let layoutFrame = 0;
-window.addEventListener("scroll", () => {
+// I1.3: the document and both panes scroll; scroll events do not bubble, so listen in the capture phase.
+document.addEventListener("scroll", () => {
   if (layoutFrame) return;
-  layoutFrame = requestAnimationFrame(() => { layoutFrame = 0; ui.selectedVisible = Boolean(ui.selectedId) && cardOnScreen(ui.selectedId); });
-}, { passive: true });
+  layoutFrame = requestAnimationFrame(() => {
+    layoutFrame = 0;
+    if (ui.freezeAnchors) return;
+    ui.selectedVisible = Boolean(ui.selectedId) && cardOnScreen(ui.selectedId);
+    captureAnchors();
+  });
+}, { passive: true, capture: true });
 $("catalog-retry").addEventListener("click", () => runRecovery($("catalog-retry"), retryCatalog, "catalog"));
 $("reload").addEventListener("click", () => runRecovery($("reload"), reloadAll));
 $("inspector-back").addEventListener("click", goBack);
@@ -887,7 +1037,8 @@ $("catalog-list").addEventListener("keydown", (event) => {
   event.preventDefault();
   buttons.forEach((button) => { button.tabIndex = -1; });
   buttons[next].tabIndex = 0;
-  buttons[next].focus();
+  buttons[next].focus({ preventScroll: true });
+  revealMinimal(buttons[next], "catalog");      // I1.3: same placement rule as D1 in the actual scroll owner
 });
 
 const initialView = location.hash.replace("#", "");

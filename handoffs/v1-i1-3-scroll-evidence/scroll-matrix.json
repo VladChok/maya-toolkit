@@ -1,0 +1,4339 @@
+{
+  "pack": "V1-I1.3 independent pane scroll & context — browser evidence",
+  "baseline": "dc68319c7fd54e673707da1851f204fb7552fee5",
+  "baseline_d1h_inspector_heading_top_px": {
+    "1500x900": [
+      -5364,
+      -4078
+    ],
+    "1180x820": [
+      -6825,
+      -5349
+    ],
+    "901x900": [
+      -9764,
+      -8133
+    ],
+    "note": "comfortable, dense; from the V1-I1.1 evidence-matrix.json at dc68319"
+  },
+  "head_at_capture": "dc68319c7fd54e673707da1851f204fb7552fee5",
+  "product_file_sha256": {
+    "toolvault/ui/registry.html": "95e7490e2f78c4c533f1130b4b4b69533654bece33d308e83a207c113bb06a3a",
+    "toolvault/ui/registry.css": "7f364d57fa4ffedfe8c32f93c4605a1fb36bf032aca47bd9baab0027e90df850",
+    "toolvault/ui/registry-app.js": "5a5ad4d5e8f8616ae9e5d17849f596a3272881b29a5fd0af2c992fb686a7e3bf"
+  },
+  "captured_at_utc": "2026-10-10T21:58:03Z",
+  "environment": {
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37",
+    "python": "3.13.16",
+    "os": "Linux 6.18.44-fc-v114",
+    "device_scale_factor": 1,
+    "color_scheme": "dark (Graphite)",
+    "headless": true
+  },
+  "data": "Synthetic Registry v1 only: long (60 families), long2 (61, new revision), missing file (503); intercepted HTTP 500 for the generic error",
+  "counts": {
+    "PASS": 48,
+    "FAIL": 0,
+    "BLOCKED": 2,
+    "NOT RUN": 3
+  },
+  "observations": [
+    {
+      "id": "A-1500x900-grid-comfortable",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 4715,
+            "scrollHeight": 5637,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 179,
+            "bottom": 1000,
+            "height": 821
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "body",
+          "activeBox": null,
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5554,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 528,
+            "bottom": 880,
+            "height": 352
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 528,
+            "bottom": 880,
+            "height": 352
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1500x900-grid-comfortable-1-before-select.png",
+        "screenshots/A-1500x900-grid-comfortable-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1500x900-grid-dense",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 3439,
+            "scrollHeight": 4255,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 286,
+            "bottom": 894,
+            "height": 608
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "body",
+          "activeBox": null,
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 4269,
+            "scrollHeight": 5070,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 586,
+            "bottom": 879,
+            "height": 292
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 586,
+            "bottom": 879,
+            "height": 292
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1500x900-grid-dense-1-before-select.png",
+        "screenshots/A-1500x900-grid-dense-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1500x900-compact-comfortable",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5563,
+            "scrollHeight": 6284,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 633,
+            "bottom": 799,
+            "height": 166
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "layout-compact",
+          "activeBox": {
+            "top": -5235,
+            "bottom": -5191,
+            "height": 44
+          },
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 6296,
+            "scrollHeight": 7097,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 713,
+            "bottom": 879,
+            "height": 166
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 713,
+            "bottom": 879,
+            "height": 166
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1500x900-compact-comfortable-1-before-select.png",
+        "screenshots/A-1500x900-compact-comfortable-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1500x900-compact-dense",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 4578,
+            "scrollHeight": 5299,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 662,
+            "bottom": 799,
+            "height": 137
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "layout-compact",
+          "activeBox": {
+            "top": -4250,
+            "bottom": -4206,
+            "height": 44
+          },
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5133,
+            "scrollHeight": 5934,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 742,
+            "bottom": 879,
+            "height": 137
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 742,
+            "bottom": 879,
+            "height": 137
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1500x900-compact-dense-1-before-select.png",
+        "screenshots/A-1500x900-compact-dense-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1180x820-grid-comfortable",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 5826,
+            "scrollHeight": 6479,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 368,
+            "bottom": 785,
+            "height": 418
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "body",
+          "activeBox": null,
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7072,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 471,
+            "bottom": 798,
+            "height": 327
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 471,
+            "bottom": 798,
+            "height": 327
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1180x820-grid-comfortable-1-before-select.png",
+        "screenshots/A-1180x820-grid-comfortable-2-after-select.png",
+        "recordings/A-D1H-1180x820-grid-comfortable.webm"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1180x820-grid-dense",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 4501,
+            "scrollHeight": 5137,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 385,
+            "bottom": 769,
+            "height": 383
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "body",
+          "activeBox": null,
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 5595,
+            "scrollHeight": 6261,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 527,
+            "bottom": 799,
+            "height": 272
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 527,
+            "bottom": 799,
+            "height": 272
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1180x820-grid-dense-1-before-select.png",
+        "screenshots/A-1180x820-grid-dense-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1180x820-compact-comfortable",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 6204,
+            "scrollHeight": 6790,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 552,
+            "bottom": 719,
+            "height": 166
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "layout-compact",
+          "activeBox": {
+            "top": -5738,
+            "bottom": -5694,
+            "height": 44
+          },
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 8636,
+            "scrollHeight": 9302,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 612,
+            "bottom": 799,
+            "height": 186
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 612,
+            "bottom": 799,
+            "height": 186
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1180x820-compact-comfortable-1-before-select.png",
+        "screenshots/A-1180x820-compact-comfortable-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-1180x820-compact-dense",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 5117,
+            "scrollHeight": 5703,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 582,
+            "bottom": 719,
+            "height": 137
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "layout-compact",
+          "activeBox": {
+            "top": -4651,
+            "bottom": -4607,
+            "height": 44
+          },
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7186,
+            "scrollHeight": 7852,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 642,
+            "bottom": 799,
+            "height": 157
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 642,
+            "bottom": 799,
+            "height": 157
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-1180x820-compact-dense-1-before-select.png",
+        "screenshots/A-1180x820-compact-dense-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-901x900-grid-comfortable",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 6953,
+            "scrollHeight": 7646,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 408,
+            "bottom": 826,
+            "height": 418
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "body",
+          "activeBox": null,
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10010,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 623,
+            "bottom": 879,
+            "height": 256
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 623,
+            "bottom": 879,
+            "height": 256
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-901x900-grid-comfortable-1-before-select.png",
+        "screenshots/A-901x900-grid-comfortable-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-901x900-grid-dense",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 5504,
+            "scrollHeight": 6180,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 425,
+            "bottom": 808,
+            "height": 383
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "body",
+          "activeBox": null,
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 8380,
+            "scrollHeight": 9126,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 657,
+            "bottom": 878,
+            "height": 222
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 657,
+            "bottom": 878,
+            "height": 222
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-901x900-grid-dense-1-before-select.png",
+        "screenshots/A-901x900-grid-dense-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-901x900-compact-comfortable",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 7686,
+            "scrollHeight": 8352,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 612,
+            "bottom": 798,
+            "height": 186
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "layout-compact",
+          "activeBox": {
+            "top": -7136,
+            "bottom": -7092,
+            "height": 44
+          },
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 9778,
+            "scrollHeight": 10524,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 623,
+            "bottom": 879,
+            "height": 256
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 623,
+            "bottom": 879,
+            "height": 256
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-901x900-compact-comfortable-1-before-select.png",
+        "screenshots/A-901x900-compact-comfortable-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "A-901x900-compact-dense",
+      "area": "D1H",
+      "title": "Deep selection: card fully in the Catalog pane AND Inspector heading + identity visible",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Card inside the Catalog pane interval (top-aligned if taller); Inspector heading in the viewport; identity names the family; Inspector at its start; document not scrolled; focus on the card",
+      "measured": {
+        "family": "family-029",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 6181,
+            "scrollHeight": 6847,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": null,
+          "card": {
+            "top": 642,
+            "bottom": 798,
+            "height": 157
+          },
+          "heading": {
+            "top": 0,
+            "bottom": 0
+          },
+          "identity": "",
+          "active": "layout-compact",
+          "activeBox": {
+            "top": -5631,
+            "bottom": -5587,
+            "height": 44
+          },
+          "activeSelected": null,
+          "selectedId": null,
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 8380,
+            "scrollHeight": 9126,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 657,
+            "bottom": 878,
+            "height": 222
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 029 · family-029",
+          "active": "family-029",
+          "activeBox": {
+            "top": 657,
+            "bottom": 878,
+            "height": 222
+          },
+          "activeSelected": "true",
+          "selectedId": "family-029",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-901x900-compact-dense-1-before-select.png",
+        "screenshots/A-901x900-compact-dense-2-after-select.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B-1500x900",
+      "area": "independent",
+      "title": "Catalog and Inspector scroll independently; no scroll chaining",
+      "viewport": "1500x900",
+      "input": "mouse wheel",
+      "expected": "Wheel over a pane moves only that pane; the document stays at 0 even past the Inspector end; sticky heading stays",
+      "measured": {
+        "start": {
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 2768,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1255,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "afterInspectorWheel": {
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 2768,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 534,
+            "scrollHeight": 1255,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "afterCatalogWheel": {
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 3668,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 534,
+            "scrollHeight": 1255,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "inspectorPastEnd": {
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 3668,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 534,
+            "scrollHeight": 1255,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-1500x900-both-panes-scrolled.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B-1180x820",
+      "area": "independent",
+      "title": "Catalog and Inspector scroll independently; no scroll chaining",
+      "viewport": "1180x820",
+      "input": "mouse wheel",
+      "expected": "Wheel over a pane moves only that pane; the document stays at 0 even past the Inspector end; sticky heading stays",
+      "measured": {
+        "start": {
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 3516,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "afterInspectorWheel": {
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 3516,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 693,
+            "scrollHeight": 1279,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "afterCatalogWheel": {
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 4416,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 693,
+            "scrollHeight": 1279,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "inspectorPastEnd": {
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 4416,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 693,
+            "scrollHeight": 1279,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-1180x820-both-panes-scrolled.png",
+        "recordings/B-independent-1180x820.webm"
+      ],
+      "note": ""
+    },
+    {
+      "id": "B-901x900",
+      "area": "independent",
+      "title": "Catalog and Inspector scroll independently; no scroll chaining",
+      "viewport": "901x900",
+      "input": "mouse wheel",
+      "expected": "Wheel over a pane moves only that pane; the document stays at 0 even past the Inspector end; sticky heading stays",
+      "measured": {
+        "start": {
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 4389,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "afterInspectorWheel": {
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 4389,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 700,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "afterCatalogWheel": {
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 5289,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 700,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        },
+        "inspectorPastEnd": {
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 5289,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 824,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "windowScrollY": 0
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-901x900-both-panes-scrolled.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1500x900-pointer-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1500x900",
+      "input": "pointer",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5634,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -5080,
+            "bottom": -4365,
+            "height": 716
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 6158,
+            "scrollHeight": 12002,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 292,
+            "bottom": 932,
+            "height": 640
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 292,
+            "bottom": 932,
+            "height": 640
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": true
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1500x900-pointer-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1500x900-enter-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1500x900",
+      "input": "enter",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5634,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -5080,
+            "bottom": -4365,
+            "height": 716
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 6158,
+            "scrollHeight": 12002,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 292,
+            "bottom": 932,
+            "height": 640
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 292,
+            "bottom": 932,
+            "height": 640
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1500x900-enter-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1500x900-space-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1500x900",
+      "input": "space",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5634,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -5080,
+            "bottom": -4365,
+            "height": 716
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 6158,
+            "scrollHeight": 12002,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 292,
+            "bottom": 932,
+            "height": 640
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 292,
+            "bottom": 932,
+            "height": 640
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1500x900-space-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1500x900-pointer-compact-dense",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1500x900",
+      "input": "pointer",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5213,
+            "scrollHeight": 5934,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -4381,
+            "bottom": -4245,
+            "height": 137
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 5385,
+            "scrollHeight": 11227,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 635,
+            "bottom": 880,
+            "height": 245
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 635,
+            "bottom": 880,
+            "height": 245
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": true
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1500x900-pointer-compact-dense-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1180x820-pointer-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1180x820",
+      "input": "pointer",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7152,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -6438,
+            "bottom": -5796,
+            "height": 643
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7540,
+            "scrollHeight": 14671,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 346,
+            "bottom": 938,
+            "height": 592
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 346,
+            "bottom": 938,
+            "height": 592
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": true
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1180x820-pointer-grid-comfortable-after-load-next.png",
+        "recordings/C-D2-1180x820-pointer-grid-comfortable.webm"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1180x820-enter-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1180x820",
+      "input": "enter",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7152,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -6438,
+            "bottom": -5796,
+            "height": 643
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7540,
+            "scrollHeight": 14671,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 346,
+            "bottom": 938,
+            "height": 592
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 346,
+            "bottom": 938,
+            "height": 592
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1180x820-enter-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1180x820-space-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1180x820",
+      "input": "space",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7152,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -6438,
+            "bottom": -5796,
+            "height": 643
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7540,
+            "scrollHeight": 14671,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 346,
+            "bottom": 938,
+            "height": 592
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 346,
+            "bottom": 938,
+            "height": 592
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1180x820-space-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-1180x820-pointer-compact-dense",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "1180x820",
+      "input": "pointer",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7266,
+            "scrollHeight": 7852,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -6143,
+            "bottom": -5986,
+            "height": 157
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1180,
+            820
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 7524,
+            "scrollHeight": 14689,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 350,
+            "bottom": 807,
+            "scrollTop": 0,
+            "scrollHeight": 1303,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 469,
+            "bottom": 798,
+            "height": 330
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 469,
+            "bottom": 798,
+            "height": 330
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": true
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-1180x820-pointer-compact-dense-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-901x900-pointer-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "901x900",
+      "input": "pointer",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10090,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -8838,
+            "bottom": -8582,
+            "height": 256
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10499,
+            "scrollHeight": 20614,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 406,
+            "bottom": 878,
+            "height": 472
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 406,
+            "bottom": 878,
+            "height": 472
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": true
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-901x900-pointer-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-901x900-enter-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "901x900",
+      "input": "enter",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10090,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -8838,
+            "bottom": -8582,
+            "height": 256
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10499,
+            "scrollHeight": 20614,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 406,
+            "bottom": 878,
+            "height": 472
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 406,
+            "bottom": 878,
+            "height": 472
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-901x900-enter-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-901x900-space-grid-comfortable",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "901x900",
+      "input": "space",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10090,
+            "scrollHeight": 10756,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -8838,
+            "bottom": -8582,
+            "height": 256
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 10499,
+            "scrollHeight": 20614,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 406,
+            "bottom": 878,
+            "height": 472
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 406,
+            "bottom": 878,
+            "height": 472
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-901x900-space-grid-comfortable-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "C-901x900-pointer-compact-dense",
+      "area": "D2",
+      "title": "Load next focuses the first new card in the Catalog pane, without selecting it",
+      "viewport": "901x900",
+      "input": "pointer",
+      "expected": "Focus = first new card, aria-selected=false, selection family-001 unchanged, cue visible, card inside the pane; Inspector scroll unchanged; document not scrolled",
+      "measured": {
+        "firstNew": "family-030",
+        "before": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 8460,
+            "scrollHeight": 9126,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": -7293,
+            "bottom": -7072,
+            "height": 222
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            901,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 338,
+            "bottom": 887,
+            "scrollTop": 8782,
+            "scrollHeight": 17451,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 372,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1490,
+            "clientHeight": 666,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 484,
+            "bottom": 879,
+            "height": 395
+          },
+          "heading": {
+            "top": 241,
+            "bottom": 274
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-030",
+          "activeBox": {
+            "top": 484,
+            "bottom": 879,
+            "height": 395
+          },
+          "activeSelected": "false",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": true
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-901x900-pointer-compact-dense-after-load-next.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-evidence-pointer",
+      "area": "evidence",
+      "title": "Load more evidence: New evidence record focused inside the Inspector pane",
+      "viewport": "1500x900",
+      "input": "pointer",
+      "expected": "Focus on record 21 below the sticky heading; 'New evidence' label; Catalog and document not moved",
+      "measured": {
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 262,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 339,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 12699,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 000 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets · family-000",
+          "active": "family-000",
+          "activeBox": {
+            "top": 292,
+            "bottom": 1007,
+            "height": 716
+          },
+          "activeSelected": "true",
+          "selectedId": "family-000",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 262,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 339,
+            "bottom": 887,
+            "scrollTop": 12192,
+            "scrollHeight": 13212,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 000 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets · family-000",
+          "active": "evidence-20",
+          "activeBox": {
+            "top": 348,
+            "bottom": 909,
+            "height": 561
+          },
+          "activeSelected": null,
+          "selectedId": "family-000",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-1500x900-evidence-pointer.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "D-evidence-enter",
+      "area": "evidence",
+      "title": "Load more evidence: New evidence record focused inside the Inspector pane",
+      "viewport": "1500x900",
+      "input": "enter",
+      "expected": "Focus on record 21 below the sticky heading; 'New evidence' label; Catalog and document not moved",
+      "measured": {
+        "before": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 262,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 339,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 12699,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 000 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets · family-000",
+          "active": "family-000",
+          "activeBox": {
+            "top": 292,
+            "bottom": 1007,
+            "height": 716
+          },
+          "activeSelected": "true",
+          "selectedId": "family-000",
+          "focusVisible": false,
+          "transferCue": false
+        },
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 262,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 339,
+            "bottom": 887,
+            "scrollTop": 12192,
+            "scrollHeight": 13212,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": null,
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 000 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets · family-000",
+          "active": "evidence-20",
+          "activeBox": {
+            "top": 348,
+            "bottom": 909,
+            "height": 561
+          },
+          "activeSelected": null,
+          "selectedId": "family-000",
+          "focusVisible": true,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-1500x900-evidence-enter.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "E-back-ordinary-390x844",
+      "area": "back",
+      "title": "M1 Back rule (ordinary)",
+      "viewport": "390x844",
+      "input": "pointer/tap",
+      "expected": "±4 px of the original offset; focus on the originating card; one selection",
+      "measured": {
+        "before": {
+          "x": 17,
+          "y": 120.5,
+          "width": 356,
+          "height": 588.5
+        },
+        "after": {
+          "x": 17,
+          "y": 120.5,
+          "width": 356,
+          "height": 588.5
+        },
+        "state": {
+          "viewport": [
+            390,
+            844
+          ],
+          "windowScrollY": 8762,
+          "docScrollable": true,
+          "catalog": {
+            "top": -8309,
+            "bottom": 3952,
+            "scrollTop": 0,
+            "scrollHeight": 12387,
+            "clientHeight": 12387,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 4147,
+            "bottom": 5975,
+            "scrollTop": 0,
+            "scrollHeight": 2009,
+            "clientHeight": 2009,
+            "overflowY": "visible"
+          },
+          "card": {
+            "top": 120,
+            "bottom": 709,
+            "height": 589
+          },
+          "heading": {
+            "top": 3986,
+            "bottom": 4019
+          },
+          "identity": "Tool 020 · family-020",
+          "active": "family-020",
+          "activeBox": {
+            "top": 120,
+            "bottom": 709,
+            "height": 589
+          },
+          "activeSelected": "true",
+          "selectedId": "family-020",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-back-ordinary-390x844.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "E-back-ordinary-900x900",
+      "area": "back",
+      "title": "M1 Back rule (ordinary)",
+      "viewport": "900x900",
+      "input": "pointer/tap",
+      "expected": "±4 px of the original offset; focus on the originating card; one selection",
+      "measured": {
+        "before": {
+          "x": 602.3,
+          "y": 54.9,
+          "width": 272.7,
+          "height": 820.9
+        },
+        "after": {
+          "x": 602.3,
+          "y": 54.9,
+          "width": 272.7,
+          "height": 820.9
+        },
+        "state": {
+          "viewport": [
+            900,
+            900
+          ],
+          "windowScrollY": 5223,
+          "docScrollable": true,
+          "catalog": {
+            "top": -4860,
+            "bottom": 2668,
+            "scrollTop": 0,
+            "scrollHeight": 7654,
+            "clientHeight": 7654,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 2812,
+            "bottom": 4264,
+            "scrollTop": 0,
+            "scrollHeight": 1582,
+            "clientHeight": 1582,
+            "overflowY": "visible"
+          },
+          "card": {
+            "top": 55,
+            "bottom": 876,
+            "height": 821
+          },
+          "heading": {
+            "top": 2702,
+            "bottom": 2736
+          },
+          "identity": "Tool 020 · family-020",
+          "active": "family-020",
+          "activeBox": {
+            "top": 55,
+            "bottom": 876,
+            "height": 821
+          },
+          "activeSelected": "true",
+          "selectedId": "family-020",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-back-ordinary-900x900.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "E-back-partial-390x844",
+      "area": "back",
+      "title": "M1 Back rule (partial)",
+      "viewport": "390x844",
+      "input": "pointer/tap",
+      "expected": "fully visible; focus on the originating card; one selection",
+      "measured": {
+        "before": {
+          "x": 17,
+          "y": 1017.7,
+          "width": 356,
+          "height": 618.5
+        },
+        "after": {
+          "x": 17,
+          "y": 112.7,
+          "width": 356,
+          "height": 618.5
+        },
+        "state": {
+          "viewport": [
+            390,
+            844
+          ],
+          "windowScrollY": 905,
+          "docScrollable": true,
+          "catalog": {
+            "top": -452,
+            "bottom": 11809,
+            "scrollTop": 0,
+            "scrollHeight": 12387,
+            "clientHeight": 12387,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 12048,
+            "bottom": 26020,
+            "scrollTop": 0,
+            "scrollHeight": 14197,
+            "clientHeight": 14197,
+            "overflowY": "visible"
+          },
+          "card": {
+            "top": 113,
+            "bottom": 731,
+            "height": 619
+          },
+          "heading": {
+            "top": 11843,
+            "bottom": 11876
+          },
+          "identity": "Tool 000 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets · family-000",
+          "active": "family-000",
+          "activeBox": {
+            "top": 113,
+            "bottom": 731,
+            "height": 619
+          },
+          "activeSelected": "true",
+          "selectedId": "family-000",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-back-partial-390x844.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "E-back-tall-390x240",
+      "area": "back",
+      "title": "M1 Back rule (tall)",
+      "viewport": "390x240",
+      "input": "pointer/tap",
+      "expected": "taller than the viewport: top aligned at 16 px; focus on the originating card; one selection",
+      "measured": {
+        "before": {
+          "x": 17,
+          "y": -111.1,
+          "width": 356,
+          "height": 461.2
+        },
+        "after": {
+          "x": 17,
+          "y": 15.9,
+          "width": 356,
+          "height": 461.2
+        },
+        "state": {
+          "viewport": [
+            390,
+            240
+          ],
+          "windowScrollY": 6544,
+          "docScrollable": true,
+          "catalog": {
+            "top": -6091,
+            "bottom": 6170,
+            "scrollTop": 0,
+            "scrollHeight": 12387,
+            "clientHeight": 12387,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 6409,
+            "bottom": 8195,
+            "scrollTop": 0,
+            "scrollHeight": 2011,
+            "clientHeight": 2011,
+            "overflowY": "visible"
+          },
+          "card": {
+            "top": 16,
+            "bottom": 477,
+            "height": 461
+          },
+          "heading": {
+            "top": 6204,
+            "bottom": 6237
+          },
+          "identity": "Tool 014 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets · family-014",
+          "active": "family-014",
+          "activeBox": {
+            "top": 16,
+            "bottom": 477,
+            "height": 461
+          },
+          "activeSelected": "true",
+          "selectedId": "family-014",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-back-tall-390x240.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "F-transitions",
+      "area": "transitions",
+      "title": "901→900→899→901→1180→1500→1180×600→1180×820 with a selection",
+      "viewport": "variable",
+      "input": "resize",
+      "expected": "Correct mode at every step; selection kept; focus never on body; in split mode card and Inspector heading visible",
+      "measured": {
+        "steps": [
+          {
+            "viewport": "900x900",
+            "split": false,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                900,
+                900
+              ],
+              "windowScrollY": 5482,
+              "docScrollable": true,
+              "catalog": {
+                "top": -5119,
+                "bottom": 2409,
+                "scrollTop": 0,
+                "scrollHeight": 7654,
+                "clientHeight": 7654,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": 2553,
+                "bottom": 4005,
+                "scrollTop": 0,
+                "scrollHeight": 1582,
+                "clientHeight": 1582,
+                "overflowY": "visible"
+              },
+              "card": {
+                "top": -204,
+                "bottom": 617,
+                "height": 821
+              },
+              "heading": {
+                "top": 2443,
+                "bottom": 2477
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": -204,
+                "bottom": 617,
+                "height": 821
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          },
+          {
+            "viewport": "899x900",
+            "split": false,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                899,
+                900
+              ],
+              "windowScrollY": 5482,
+              "docScrollable": true,
+              "catalog": {
+                "top": -5119,
+                "bottom": 2409,
+                "scrollTop": 0,
+                "scrollHeight": 7654,
+                "clientHeight": 7654,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": 2553,
+                "bottom": 4005,
+                "scrollTop": 0,
+                "scrollHeight": 1582,
+                "clientHeight": 1582,
+                "overflowY": "visible"
+              },
+              "card": {
+                "top": -204,
+                "bottom": 617,
+                "height": 821
+              },
+              "heading": {
+                "top": 2443,
+                "bottom": 2477
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": -204,
+                "bottom": 617,
+                "height": 821
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          },
+          {
+            "viewport": "901x900",
+            "split": true,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                901,
+                900
+              ],
+              "windowScrollY": 0,
+              "docScrollable": false,
+              "catalog": {
+                "top": 338,
+                "bottom": 887,
+                "scrollTop": 7194,
+                "scrollHeight": 10756,
+                "clientHeight": 666,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": 372,
+                "bottom": 887,
+                "scrollTop": 0,
+                "scrollHeight": 1802,
+                "clientHeight": 666,
+                "overflowY": "auto"
+              },
+              "card": {
+                "top": 407,
+                "bottom": 879,
+                "height": 472
+              },
+              "heading": {
+                "top": 241,
+                "bottom": 274
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": 407,
+                "bottom": 879,
+                "height": 472
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          },
+          {
+            "viewport": "1180x820",
+            "split": true,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                1180,
+                820
+              ],
+              "windowScrollY": 0,
+              "docScrollable": false,
+              "catalog": {
+                "top": 338,
+                "bottom": 807,
+                "scrollTop": 5314,
+                "scrollHeight": 7738,
+                "clientHeight": 586,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": 350,
+                "bottom": 807,
+                "scrollTop": 0,
+                "scrollHeight": 1567,
+                "clientHeight": 586,
+                "overflowY": "auto"
+              },
+              "card": {
+                "top": 347,
+                "bottom": 959,
+                "height": 613
+              },
+              "heading": {
+                "top": 241,
+                "bottom": 274
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": 347,
+                "bottom": 959,
+                "height": 613
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          },
+          {
+            "viewport": "1500x900",
+            "split": true,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                1500,
+                900
+              ],
+              "windowScrollY": 0,
+              "docScrollable": false,
+              "catalog": {
+                "top": 284,
+                "bottom": 887,
+                "scrollTop": 4048,
+                "scrollHeight": 6355,
+                "clientHeight": 721,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": 296,
+                "bottom": 887,
+                "scrollTop": 0,
+                "scrollHeight": 1519,
+                "clientHeight": 721,
+                "overflowY": "auto"
+              },
+              "card": {
+                "top": 292,
+                "bottom": 953,
+                "height": 661
+              },
+              "heading": {
+                "top": 186,
+                "bottom": 220
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": 292,
+                "bottom": 953,
+                "height": 661
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          },
+          {
+            "viewport": "1180x600",
+            "split": false,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                1180,
+                600
+              ],
+              "windowScrollY": 5661,
+              "docScrollable": true,
+              "catalog": {
+                "top": -5315,
+                "bottom": 2306,
+                "scrollTop": 0,
+                "scrollHeight": 7746,
+                "clientHeight": 7746,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": -5311,
+                "bottom": -3873,
+                "scrollTop": 0,
+                "scrollHeight": 1567,
+                "clientHeight": 1567,
+                "overflowY": "auto"
+              },
+              "card": {
+                "top": 8,
+                "bottom": 620,
+                "height": 613
+              },
+              "heading": {
+                "top": -5420,
+                "bottom": -5387
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": 8,
+                "bottom": 620,
+                "height": 613
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          },
+          {
+            "viewport": "1180x820",
+            "split": true,
+            "ok": true,
+            "geo": {
+              "viewport": [
+                1180,
+                820
+              ],
+              "windowScrollY": 0,
+              "docScrollable": false,
+              "catalog": {
+                "top": 338,
+                "bottom": 807,
+                "scrollTop": 5314,
+                "scrollHeight": 7738,
+                "clientHeight": 586,
+                "overflowY": "auto"
+              },
+              "inspector": {
+                "top": 350,
+                "bottom": 807,
+                "scrollTop": 0,
+                "scrollHeight": 1567,
+                "clientHeight": 586,
+                "overflowY": "auto"
+              },
+              "card": {
+                "top": 347,
+                "bottom": 959,
+                "height": 613
+              },
+              "heading": {
+                "top": 241,
+                "bottom": 274
+              },
+              "identity": "Tool 020 · family-020",
+              "active": "family-020",
+              "activeBox": {
+                "top": 347,
+                "bottom": 959,
+                "height": 613
+              },
+              "activeSelected": "true",
+              "selectedId": "family-020",
+              "focusVisible": false,
+              "transferCue": false
+            }
+          }
+        ]
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/F-transition-900x900.png",
+        "screenshots/F-transition-899x900.png",
+        "screenshots/F-transition-901x900.png",
+        "screenshots/F-transition-1180x820.png",
+        "recordings/F-transitions.webm"
+      ],
+      "note": ""
+    },
+    {
+      "id": "G-low-1180x600",
+      "area": "fallback",
+      "title": "Low window: document scrolling (I1.1 behaviour)",
+      "viewport": "1180x600",
+      "input": "mouse",
+      "expected": "Panes are not scroll containers; the document scrolls; the selected card is revealed in the document",
+      "measured": {
+        "viewport": [
+          1180,
+          600
+        ],
+        "windowScrollY": 7286,
+        "docScrollable": true,
+        "catalog": {
+          "top": -6940,
+          "bottom": 681,
+          "scrollTop": 0,
+          "scrollHeight": 7746,
+          "clientHeight": 7746,
+          "overflowY": "auto"
+        },
+        "inspector": {
+          "top": -6936,
+          "bottom": -5762,
+          "scrollTop": 0,
+          "scrollHeight": 1303,
+          "clientHeight": 1303,
+          "overflowY": "auto"
+        },
+        "card": {
+          "top": 265,
+          "bottom": 592,
+          "height": 327
+        },
+        "heading": {
+          "top": -7045,
+          "bottom": -7012
+        },
+        "identity": "Tool 029 · family-029",
+        "active": "family-029",
+        "activeBox": {
+          "top": 265,
+          "bottom": 592,
+          "height": 327
+        },
+        "activeSelected": "true",
+        "selectedId": "family-029",
+        "focusVisible": false,
+        "transferCue": false
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/G-low-1180x600.png"
+      ],
+      "note": "Inspector heading beside a deep card is not expected in this fallback."
+    },
+    {
+      "id": "G-low-1500x640",
+      "area": "fallback",
+      "title": "Low window: document scrolling (I1.1 behaviour)",
+      "viewport": "1500x640",
+      "input": "mouse",
+      "expected": "Panes are not scroll containers; the document scrolls; the selected card is revealed in the document",
+      "measured": {
+        "viewport": [
+          1500,
+          640
+        ],
+        "windowScrollY": 5810,
+        "docScrollable": true,
+        "catalog": {
+          "top": -5518,
+          "bottom": 719,
+          "scrollTop": 0,
+          "scrollHeight": 6363,
+          "clientHeight": 6363,
+          "overflowY": "auto"
+        },
+        "inspector": {
+          "top": -5514,
+          "bottom": -4365,
+          "scrollTop": 0,
+          "scrollHeight": 1279,
+          "clientHeight": 1279,
+          "overflowY": "auto"
+        },
+        "card": {
+          "top": 280,
+          "bottom": 632,
+          "height": 352
+        },
+        "heading": {
+          "top": -5624,
+          "bottom": -5590
+        },
+        "identity": "Tool 029 · family-029",
+        "active": "family-029",
+        "activeBox": {
+          "top": 280,
+          "bottom": 632,
+          "height": 352
+        },
+        "activeSelected": "true",
+        "selectedId": "family-029",
+        "focusVisible": false,
+        "transferCue": false
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/G-low-1500x640.png"
+      ],
+      "note": "Inspector heading beside a deep card is not expected in this fallback."
+    },
+    {
+      "id": "H-1500x900-loading-error",
+      "area": "states",
+      "title": "Loading state and a generic (HTTP 500) continuation error",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Loading text with aria-busy; generic error text with Retry; focus not on body",
+      "measured": {
+        "ariaBusy": "true",
+        "error": {
+          "text": "Catalog: unexpected response (HTTP 500 · internal).",
+          "focus": "catalog-state"
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-1500x900-1-loading.png",
+        "screenshots/H-1500x900-2-generic-error.png"
+      ],
+      "note": "The HTTP 500 is an intercepted response (generic error appearance)."
+    },
+    {
+      "id": "H-1180x820-loading-error",
+      "area": "states",
+      "title": "Loading state and a generic (HTTP 500) continuation error",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Loading text with aria-busy; generic error text with Retry; focus not on body",
+      "measured": {
+        "ariaBusy": "true",
+        "error": {
+          "text": "Catalog: unexpected response (HTTP 500 · internal).",
+          "focus": "catalog-state"
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-1180x820-1-loading.png",
+        "screenshots/H-1180x820-2-generic-error.png"
+      ],
+      "note": "The HTTP 500 is an intercepted response (generic error appearance)."
+    },
+    {
+      "id": "H-901x900-loading-error",
+      "area": "states",
+      "title": "Loading state and a generic (HTTP 500) continuation error",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Loading text with aria-busy; generic error text with Retry; focus not on body",
+      "measured": {
+        "ariaBusy": "true",
+        "error": {
+          "text": "Catalog: unexpected response (HTTP 500 · internal).",
+          "focus": "catalog-state"
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-901x900-1-loading.png",
+        "screenshots/H-901x900-2-generic-error.png"
+      ],
+      "note": "The HTTP 500 is an intercepted response (generic error appearance)."
+    },
+    {
+      "id": "H-900x900-loading-error",
+      "area": "states",
+      "title": "Loading state and a generic (HTTP 500) continuation error",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Loading text with aria-busy; generic error text with Retry; focus not on body",
+      "measured": {
+        "ariaBusy": "true",
+        "error": {
+          "text": "Catalog: unexpected response (HTTP 500 · internal).",
+          "focus": "catalog-state"
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-900x900-1-loading.png",
+        "screenshots/H-900x900-2-generic-error.png"
+      ],
+      "note": "The HTTP 500 is an intercepted response (generic error appearance)."
+    },
+    {
+      "id": "H-899x900-loading-error",
+      "area": "states",
+      "title": "Loading state and a generic (HTTP 500) continuation error",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Loading text with aria-busy; generic error text with Retry; focus not on body",
+      "measured": {
+        "ariaBusy": "true",
+        "error": {
+          "text": "Catalog: unexpected response (HTTP 500 · internal).",
+          "focus": "catalog-state"
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-899x900-1-loading.png",
+        "screenshots/H-899x900-2-generic-error.png"
+      ],
+      "note": "The HTTP 500 is an intercepted response (generic error appearance)."
+    },
+    {
+      "id": "H-390x844-loading-error",
+      "area": "states",
+      "title": "Loading state and a generic (HTTP 500) continuation error",
+      "viewport": "390x844",
+      "input": "touch",
+      "expected": "Loading text with aria-busy; generic error text with Retry; focus not on body",
+      "measured": {
+        "ariaBusy": "true",
+        "error": {
+          "text": "Catalog: unexpected response (HTTP 500 · internal).",
+          "focus": "catalog-state"
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-390x844-1-loading.png",
+        "screenshots/H-390x844-2-generic-error.png"
+      ],
+      "note": "The HTTP 500 is an intercepted response (generic error appearance)."
+    },
+    {
+      "id": "H-409-split",
+      "area": "recovery",
+      "title": "409 in split mode: recovery focus, then the selected card focused inside the Catalog pane",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Stale focus on a recovery target; after Reload focus on family-001 within the pane; document at 0",
+      "measured": {
+        "stale": "catalog-state",
+        "after": {
+          "viewport": [
+            1500,
+            900
+          ],
+          "windowScrollY": 0,
+          "docScrollable": false,
+          "catalog": {
+            "top": 284,
+            "bottom": 887,
+            "scrollTop": 261,
+            "scrollHeight": 6355,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "inspector": {
+            "top": 296,
+            "bottom": 887,
+            "scrollTop": 0,
+            "scrollHeight": 1279,
+            "clientHeight": 721,
+            "overflowY": "auto"
+          },
+          "card": {
+            "top": 293,
+            "bottom": 1008,
+            "height": 716
+          },
+          "heading": {
+            "top": 186,
+            "bottom": 220
+          },
+          "identity": "Tool 001 · family-001",
+          "active": "family-001",
+          "activeBox": {
+            "top": 293,
+            "bottom": 1008,
+            "height": 716
+          },
+          "activeSelected": "true",
+          "selectedId": "family-001",
+          "focusVisible": false,
+          "transferCue": false
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-1500-409-stale.png",
+        "screenshots/H-1500-409-after-reload.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "H-503-split",
+      "area": "recovery",
+      "title": "Shared 503 in the catalog view",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "One 503 detail and one Retry Registry",
+      "measured": {
+        "http503": 1
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/H-1500-503.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "I-keyboard",
+      "area": "keyboard",
+      "title": "Arrow and Tab focus stay visible below the sticky heading; Tab leaves the Catalog pane (no trap)",
+      "viewport": "1180x820",
+      "input": "keyboard",
+      "expected": "ArrowDown target placed inside the pane; Tab sequence leaves the Catalog pane",
+      "measured": {
+        "arrow": {
+          "active": "family-004",
+          "box": {
+            "top": 346,
+            "bottom": 979,
+            "height": 633
+          },
+          "pane": {
+            "top": 338,
+            "bottom": 807,
+            "scrollTop": 1663,
+            "scrollHeight": 7738,
+            "clientHeight": 586,
+            "overflowY": "auto"
+          }
+        },
+        "tab": [
+          {
+            "active": "catalog-more",
+            "inCatalog": true
+          },
+          {
+            "active": "evidence-undefined",
+            "inCatalog": false
+          },
+          {
+            "active": "body",
+            "inCatalog": null
+          },
+          {
+            "active": "evidence-undefined",
+            "inCatalog": false
+          },
+          {
+            "active": "nav-home",
+            "inCatalog": false
+          }
+        ]
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I-1180-keyboard.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "J-1500x900",
+      "area": "containment",
+      "title": "No horizontal clipping; Inspector end reachable inside its pane",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "0 clipped/offscreen; last Inspector block bottom ≤ pane bottom after scrolling to the end; heading visible",
+      "measured": {
+        "clipping": {},
+        "lastBottom": 855,
+        "pane": {
+          "top": 339,
+          "bottom": 887,
+          "scrollTop": 1784,
+          "scrollHeight": 2505,
+          "clientHeight": 721,
+          "overflowY": "auto"
+        },
+        "heading": {
+          "top": 186,
+          "bottom": 220
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/J-1500x900-inspector-end.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "J-1180x820",
+      "area": "containment",
+      "title": "No horizontal clipping; Inspector end reachable inside its pane",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "0 clipped/offscreen; last Inspector block bottom ≤ pane bottom after scrolling to the end; heading visible",
+      "measured": {
+        "clipping": {},
+        "lastBottom": 775,
+        "pane": {
+          "top": 394,
+          "bottom": 807,
+          "scrollTop": 2015,
+          "scrollHeight": 2601,
+          "clientHeight": 586,
+          "overflowY": "auto"
+        },
+        "heading": {
+          "top": 241,
+          "bottom": 274
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/J-1180x820-inspector-end.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "J-901x900",
+      "area": "containment",
+      "title": "No horizontal clipping; Inspector end reachable inside its pane",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "0 clipped/offscreen; last Inspector block bottom ≤ pane bottom after scrolling to the end; heading visible",
+      "measured": {
+        "clipping": {},
+        "lastBottom": 855,
+        "pane": {
+          "top": 415,
+          "bottom": 887,
+          "scrollTop": 2294,
+          "scrollHeight": 2960,
+          "clientHeight": 666,
+          "overflowY": "auto"
+        },
+        "heading": {
+          "top": 241,
+          "bottom": 274
+        }
+      },
+      "result": "PASS",
+      "evidence": [
+        "screenshots/J-901x900-inspector-end.png"
+      ],
+      "note": ""
+    },
+    {
+      "id": "X-swipe",
+      "area": "limits",
+      "title": "Real touch swipe / momentum in panes",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "measured": "Headless touch emulation covers taps only.",
+      "result": "BLOCKED",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "X-screen-reader",
+      "area": "limits",
+      "title": "Screen-reader speech",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "measured": "No screen reader in the environment.",
+      "result": "BLOCKED",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "X-real-zoom",
+      "area": "limits",
+      "title": "Browser zoom 200 %",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "measured": "Viewport emulation only (low-height fallback measured at 1180x600).",
+      "result": "NOT RUN",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "X-browsers",
+      "area": "limits",
+      "title": "Firefox, Safari, Edge",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "measured": "Chromium only.",
+      "result": "NOT RUN",
+      "evidence": [],
+      "note": ""
+    },
+    {
+      "id": "X-live",
+      "area": "limits",
+      "title": "Live Registry / real collection",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "measured": "Synthetic Registry only.",
+      "result": "NOT RUN",
+      "evidence": [],
+      "note": ""
+    }
+  ],
+  "recordings": [
+    {
+      "file": "recordings/A-D1H-1180x820-grid-comfortable.webm",
+      "sha256": "ac4d2edef6036c232f88c506b574fe66bf2cd635e65a59821ee364de8cea3c12",
+      "bytes": 118823
+    },
+    {
+      "file": "recordings/B-independent-1180x820.webm",
+      "sha256": "92c736c6a5925a895fdd4c3520351029a1a71b27576825380fce2f72191610d8",
+      "bytes": 248826
+    },
+    {
+      "file": "recordings/C-D2-1180x820-pointer-grid-comfortable.webm",
+      "sha256": "c8ed7d81725faf9a5558c27ab3c20b27125ff52c97c57f5d29d9cfb0df6f021c",
+      "bytes": 172917
+    },
+    {
+      "file": "recordings/F-transitions.webm",
+      "sha256": "f5bc4ddee43735d28493439621d90328d11a6bd7367e8db2d8aaaa9fd2ff30e5",
+      "bytes": 575261
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/A-1180x820-compact-comfortable-1-before-select.png",
+      "sha256": "e90843381d9f334a07ab60feeb8b424557ec2d14f93e3e63576eb5a5d9321ec8"
+    },
+    {
+      "file": "screenshots/A-1180x820-compact-comfortable-2-after-select.png",
+      "sha256": "be628d761ed109cf147d81496b66576338d2488fd0524a53bc1217a090976fe7"
+    },
+    {
+      "file": "screenshots/A-1180x820-compact-dense-1-before-select.png",
+      "sha256": "2263eb320529bfca911a8788e3f65aba32110dc92545b30e9ac92c7ef3fc8b2a"
+    },
+    {
+      "file": "screenshots/A-1180x820-compact-dense-2-after-select.png",
+      "sha256": "85ac197f1df5b0d5583b61f184620e918483ba65235544526bce64decc41c155"
+    },
+    {
+      "file": "screenshots/A-1180x820-grid-comfortable-1-before-select.png",
+      "sha256": "4cb88f7026c23961955dab718182288f0e1107e41d8ddbc268afea933832920b"
+    },
+    {
+      "file": "screenshots/A-1180x820-grid-comfortable-2-after-select.png",
+      "sha256": "57b7a6511f1d5d3bb1399459ab96a26d8095c8119e1b53c25f8f566321db3463"
+    },
+    {
+      "file": "screenshots/A-1180x820-grid-dense-1-before-select.png",
+      "sha256": "f3b9c3925ea82c46860754b315bdabdc72bdc58577d6e2ad7fe993477fa1eff9"
+    },
+    {
+      "file": "screenshots/A-1180x820-grid-dense-2-after-select.png",
+      "sha256": "9571abaab3dfb8a9d08364beb559a519d768a2ee926190548446f61c6a0f0880"
+    },
+    {
+      "file": "screenshots/A-1500x900-compact-comfortable-1-before-select.png",
+      "sha256": "da042da5efae02038dab5c844532ea20ca3ee6675533e1b1ead16cc90625c4ba"
+    },
+    {
+      "file": "screenshots/A-1500x900-compact-comfortable-2-after-select.png",
+      "sha256": "9ba75195de19357885328a73ab7614740f78889546bb23243ab4c59633456fb2"
+    },
+    {
+      "file": "screenshots/A-1500x900-compact-dense-1-before-select.png",
+      "sha256": "7de6e8707879f77c8e510b9859bcd0dd9e48233627764e33335afb8f781e03ab"
+    },
+    {
+      "file": "screenshots/A-1500x900-compact-dense-2-after-select.png",
+      "sha256": "5167eb0dd98f3d350aafccb2bc5ae2ca502d6726fccb6156f0b8cda286bd3c2f"
+    },
+    {
+      "file": "screenshots/A-1500x900-grid-comfortable-1-before-select.png",
+      "sha256": "55d748a350aa7c907315f0e47ffdbf2fc9f99567373fab094dc500cf516cc15a"
+    },
+    {
+      "file": "screenshots/A-1500x900-grid-comfortable-2-after-select.png",
+      "sha256": "14bbc63a28073683872b630177a82bb451195045630835163ddfea9ccd7d12ac"
+    },
+    {
+      "file": "screenshots/A-1500x900-grid-dense-1-before-select.png",
+      "sha256": "de7dd41a3cd4fe0c04332d18c082fbd9bd30d0dddce3c3422bc00a2bbfb8c4fe"
+    },
+    {
+      "file": "screenshots/A-1500x900-grid-dense-2-after-select.png",
+      "sha256": "484f0319a2ed3758f9f77131362812af23dbf3fbf068d5e64d0dbc403cd044b6"
+    },
+    {
+      "file": "screenshots/A-901x900-compact-comfortable-1-before-select.png",
+      "sha256": "de0cc1bf6c6af10cbacd9f1670ab92a81525dc052b652198c40c2719eacc622a"
+    },
+    {
+      "file": "screenshots/A-901x900-compact-comfortable-2-after-select.png",
+      "sha256": "689a5b55a3bbe3e719ee9deec743822d188655f1b8e576ba3b68dceb4b2de667"
+    },
+    {
+      "file": "screenshots/A-901x900-compact-dense-1-before-select.png",
+      "sha256": "1e72ab282a77acd5248241e5802fc9bcd9e53d34f0f16845e5dc4b97396e1814"
+    },
+    {
+      "file": "screenshots/A-901x900-compact-dense-2-after-select.png",
+      "sha256": "7cb201c26083b6c2ef504f96c20ebc89988c7387a3970bce632a2570c282c36f"
+    },
+    {
+      "file": "screenshots/A-901x900-grid-comfortable-1-before-select.png",
+      "sha256": "c59317704c986c28d1a99e0772fb6bb7174863fe3eef79a7f0538ad1c9d8c176"
+    },
+    {
+      "file": "screenshots/A-901x900-grid-comfortable-2-after-select.png",
+      "sha256": "cfc4f1f8829f016ae6ea266c7800aea6e13118037ae41dda3dbc2a175f942abd"
+    },
+    {
+      "file": "screenshots/A-901x900-grid-dense-1-before-select.png",
+      "sha256": "6552152ddafe5eddf456841fd45a85f4f5a36d29680d620f38130ff248a5c654"
+    },
+    {
+      "file": "screenshots/A-901x900-grid-dense-2-after-select.png",
+      "sha256": "3e08ed6f0c2b99ed2f763e03a4119f7f44171d261a6c9d161db42e9b6785c8ff"
+    },
+    {
+      "file": "screenshots/B-1180x820-both-panes-scrolled.png",
+      "sha256": "e79660dcbdf458b91e5c35186af3c8b2327751f29035c67479a80a7ea859ad22"
+    },
+    {
+      "file": "screenshots/B-1500x900-both-panes-scrolled.png",
+      "sha256": "45fb5dc9e8f94c4cfd9aa4c75784ec832d5239771976fcd9a04a620c5b828d5a"
+    },
+    {
+      "file": "screenshots/B-901x900-both-panes-scrolled.png",
+      "sha256": "1bbd528ce5fa35b61f7d5cdc457e148e97ce3d066fc0fcf94274be550f88e67a"
+    },
+    {
+      "file": "screenshots/C-1180x820-enter-grid-comfortable-after-load-next.png",
+      "sha256": "c43bc6f1928dd3374b53f620bf9986bc646f54db7865b76f8536ca7aae325f98"
+    },
+    {
+      "file": "screenshots/C-1180x820-pointer-compact-dense-after-load-next.png",
+      "sha256": "90367eef35b86e11350a82a41f537e805e1c5b35f9e6cc9b62617a587f0a9360"
+    },
+    {
+      "file": "screenshots/C-1180x820-pointer-grid-comfortable-after-load-next.png",
+      "sha256": "6d1ef618c126619594217eae76dfd292d727e12536335680cee1b3370cac5d06"
+    },
+    {
+      "file": "screenshots/C-1180x820-space-grid-comfortable-after-load-next.png",
+      "sha256": "c43bc6f1928dd3374b53f620bf9986bc646f54db7865b76f8536ca7aae325f98"
+    },
+    {
+      "file": "screenshots/C-1500x900-enter-grid-comfortable-after-load-next.png",
+      "sha256": "561f8b47ee8a06aa7cd30b63034caa5d0f756f763a233668bb826727254ca477"
+    },
+    {
+      "file": "screenshots/C-1500x900-pointer-compact-dense-after-load-next.png",
+      "sha256": "75809dc3397102dfe3a28ce380fd19a5aa241816f3afbc5e4bba3933098c812d"
+    },
+    {
+      "file": "screenshots/C-1500x900-pointer-grid-comfortable-after-load-next.png",
+      "sha256": "b5005cf84c1a07086399340c91b9971117400c2c70897ed1735473fa53726519"
+    },
+    {
+      "file": "screenshots/C-1500x900-space-grid-comfortable-after-load-next.png",
+      "sha256": "561f8b47ee8a06aa7cd30b63034caa5d0f756f763a233668bb826727254ca477"
+    },
+    {
+      "file": "screenshots/C-901x900-enter-grid-comfortable-after-load-next.png",
+      "sha256": "92cc401c5d8b172574bf538b9bfb823029481f38e7066df19baf5f64c0b4bd41"
+    },
+    {
+      "file": "screenshots/C-901x900-pointer-compact-dense-after-load-next.png",
+      "sha256": "f7aacec5d72c3f284b3316de574f681ab24aa64a06b403393d5eb5fae15d6fb0"
+    },
+    {
+      "file": "screenshots/C-901x900-pointer-grid-comfortable-after-load-next.png",
+      "sha256": "2c8a4ba87c057755ae1d994114a143f277b0a96276efb44195001955b71a0253"
+    },
+    {
+      "file": "screenshots/C-901x900-space-grid-comfortable-after-load-next.png",
+      "sha256": "92cc401c5d8b172574bf538b9bfb823029481f38e7066df19baf5f64c0b4bd41"
+    },
+    {
+      "file": "screenshots/D-1500x900-evidence-enter.png",
+      "sha256": "96e906bf8fd98dd9dc1c358e46cdc81970d23d66b56df045af89db26f2f7b0aa"
+    },
+    {
+      "file": "screenshots/D-1500x900-evidence-pointer.png",
+      "sha256": "37999345e86c45213470c850d0559ad32135c6ce24dec08e91aed7770510f12a"
+    },
+    {
+      "file": "screenshots/E-back-ordinary-390x844.png",
+      "sha256": "0c1118754c0bb33fa17da664a984791e12d15ca5e061fe4c7dd5273768cbef85"
+    },
+    {
+      "file": "screenshots/E-back-ordinary-900x900.png",
+      "sha256": "fee93c77f443fddc14e97cd2f7bbdefa091365517b0939edd3be077846a3ffdc"
+    },
+    {
+      "file": "screenshots/E-back-partial-390x844.png",
+      "sha256": "fe08d3cda6cb82491eb0905c27751237935a28bf46687fb1dba9efba393b6504"
+    },
+    {
+      "file": "screenshots/E-back-tall-390x240.png",
+      "sha256": "d52703004036df30179055cb4cc81a4a5cbf7117230c28c187c81fa13484aa72"
+    },
+    {
+      "file": "screenshots/F-transition-1180x600.png",
+      "sha256": "e0072d4c3428420523d0f83ab9b63abd072b50ea0c190e2955296859151aa361"
+    },
+    {
+      "file": "screenshots/F-transition-1180x820.png",
+      "sha256": "98a7209f6787de328497cf133b61a69eeab358e57b27427ebab0d1e98d95a4e2"
+    },
+    {
+      "file": "screenshots/F-transition-1500x900.png",
+      "sha256": "62a95c64a3b9f19a26354724c8c5b29c72b6f9e0bea71906d30c4f8f5a9565fd"
+    },
+    {
+      "file": "screenshots/F-transition-899x900.png",
+      "sha256": "ceab3729d455872f68ec0c4afbf38c3f12149c11c6b3cc363f241d772bc9d881"
+    },
+    {
+      "file": "screenshots/F-transition-900x900.png",
+      "sha256": "c8f84c65a505eeaff56fc8bf0dc3998d176531946e07812e9750675f13751346"
+    },
+    {
+      "file": "screenshots/F-transition-901x900.png",
+      "sha256": "dd75eda12525ebd2b811ecedc57e4e5a162bb1b192a2871919afd82d7e04b09d"
+    },
+    {
+      "file": "screenshots/G-low-1180x600.png",
+      "sha256": "6068d0bc36ed1f2982435b4f49c75ce2b49ea1866d4adbd8fe6483b161be102c"
+    },
+    {
+      "file": "screenshots/G-low-1500x640.png",
+      "sha256": "058a0ea13b2fe06513bfa661e5f1a8299edb5a7f81b03243d65a78f568033862"
+    },
+    {
+      "file": "screenshots/H-1180x820-1-loading.png",
+      "sha256": "9e37b5dcd36393458cc52b5c62d844c08ea69ef24c3253793ef4bcc022799409"
+    },
+    {
+      "file": "screenshots/H-1180x820-2-generic-error.png",
+      "sha256": "d683009947899e4d7c2eef8ef6485087056905a344d8b82b75cc731fad4489c1"
+    },
+    {
+      "file": "screenshots/H-1500-409-after-reload.png",
+      "sha256": "e76cc513dfab1fdcdba9b994812c898ff11bf6868653abd706325eec20d0a074"
+    },
+    {
+      "file": "screenshots/H-1500-409-stale.png",
+      "sha256": "612780c47a0cee5c588a88a0b87ddaa4f46c3f614a58ebb085d27ae6572cc466"
+    },
+    {
+      "file": "screenshots/H-1500-503.png",
+      "sha256": "19d79ab01253a6898c368aa21d41eacfbd04a7125c307307da0e40e7e2619b3e"
+    },
+    {
+      "file": "screenshots/H-1500x900-1-loading.png",
+      "sha256": "572699cf3c424360679503e1bcf03217c22d1ca4153619902f795f8032f8f484"
+    },
+    {
+      "file": "screenshots/H-1500x900-2-generic-error.png",
+      "sha256": "83ebebbe530ad63a6639ee3eee2f88bb428352fd516ea5416766cf4c2e2fa76f"
+    },
+    {
+      "file": "screenshots/H-390x844-1-loading.png",
+      "sha256": "fb7bb57488a118460ba2d046b8dae1115c9b6014b3f3046f10f26d3329d9fad1"
+    },
+    {
+      "file": "screenshots/H-390x844-2-generic-error.png",
+      "sha256": "7ae8c492c7e2efb438f41dc8b9157839fad2e759429fafd4b35bd48dab5d53a9"
+    },
+    {
+      "file": "screenshots/H-899x900-1-loading.png",
+      "sha256": "57cab4ed5a979a6cfa6644124bb94ba30e57a19e656d8add9af40865bf267d56"
+    },
+    {
+      "file": "screenshots/H-899x900-2-generic-error.png",
+      "sha256": "f88214bd70ffdfff5c5e3e2b0b71e129f5900fd7a71388a9f4aa464b9096ed3a"
+    },
+    {
+      "file": "screenshots/H-900x900-1-loading.png",
+      "sha256": "a1099a6a818aaf4c9dfcbb341c58ec822f595ce45726824406d52b83c490fe98"
+    },
+    {
+      "file": "screenshots/H-900x900-2-generic-error.png",
+      "sha256": "3a3b1279a96a2ca62133eb0f049cb6bfcd1dc033e633dfdcadfdd01eeea26d2c"
+    },
+    {
+      "file": "screenshots/H-901x900-1-loading.png",
+      "sha256": "a5c6669890473e0baeb991d9d9b6d2496a0ce041089db6702f20129d27868d2e"
+    },
+    {
+      "file": "screenshots/H-901x900-2-generic-error.png",
+      "sha256": "daae6483ea76e6b93c28cce8527ca711a5ba32bd5a63641b8895998f40ae0c88"
+    },
+    {
+      "file": "screenshots/I-1180-keyboard.png",
+      "sha256": "31e5c678a8a7707560344b53834ace9ef3b58ea1afeef759732a338a17c84290"
+    },
+    {
+      "file": "screenshots/J-1180x820-inspector-end.png",
+      "sha256": "c7d3140bc097c3263d2da430d3788415a098fe9e59716b452ff9e1f6ed3eb8c4"
+    },
+    {
+      "file": "screenshots/J-1500x900-inspector-end.png",
+      "sha256": "ea8d7e2178975e8ed34f0423341ac0169480c780bcf99bf4e1f9379904eb838b"
+    },
+    {
+      "file": "screenshots/J-901x900-inspector-end.png",
+      "sha256": "8a69777d372e78befaa4761ce7a85b81851f8b0e7383a2aaa0958e6d2660aecf"
+    }
+  ]
+}

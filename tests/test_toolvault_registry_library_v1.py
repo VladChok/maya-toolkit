@@ -31,7 +31,8 @@ STATE_JS = """() => { const a = document.activeElement, sel = document.querySele
            activeIsCard: !!(a && a.matches && a.matches('#catalog-list button')), activeSelected: a && a.getAttribute ? a.getAttribute('aria-selected') : null,
            focusVisible: a && a.matches ? a.matches(':focus-visible') : false, transferCue: !!(a && a.classList && a.classList.contains('focus-transfer')),
            selectedId: sel ? sel.dataset.familyId : null, selectedBox: box(sel), activeBox: box(a === document.body ? null : a),
-           scrollY: Math.round(scrollY), viewport: [innerWidth, innerHeight], cards: document.querySelectorAll('#catalog-list button').length }; }"""
+           scrollY: Math.round(scrollY), paneScroll: Math.round(document.querySelector('.catalog-pane').scrollTop),
+           viewport: [innerWidth, innerHeight], cards: document.querySelectorAll('#catalog-list button').length }; }"""
 
 
 def many_categories():
@@ -109,8 +110,24 @@ class RegistryLibraryV1Tests(unittest.TestCase):
     def api(self):
         return [u for u in self.requests if "/api/v1/" in u]
 
-    def fully_inside(self, box, height):
-        return box is not None and box["top"] >= REVEAL - 1 and box["bottom"] <= height - REVEAL + 1
+    def interval(self):
+        """The Catalog scroll owner's visible interval: the Catalog pane below its sticky heading in the V1-I1.3
+        split mode, otherwise the viewport (document scrolling)."""
+        return self.page.evaluate("""() => { const p = document.querySelector('.catalog-pane');
+            if (getComputedStyle(p).overflowY !== 'auto') return [0, innerHeight];
+            const r = p.getBoundingClientRect(), h = p.querySelector('.pane-heading').getBoundingClientRect();
+            return [Math.max(r.top + p.clientTop, h.bottom), r.top + p.clientTop + p.clientHeight]; }""")
+
+    def fully_inside(self, box, height=None):
+        top, bottom = self.interval()
+        return box is not None and box["top"] >= top + REVEAL - 1 and box["bottom"] <= bottom - REVEAL + 1
+
+    def placed(self, box):
+        """D1/D2 placement rule: fully inside the owner interval if it fits, else leading edge at the interval top."""
+        top, bottom = self.interval()
+        if box["height"] <= bottom - top - 2 * REVEAL:
+            return self.fully_inside(box)
+        return abs(box["top"] - (top + REVEAL)) <= 1
 
     # ------------------------------------------------------------ Home and categories
     def test_l01_home_is_default_with_real_category_ids(self):
@@ -208,12 +225,8 @@ class RegistryLibraryV1Tests(unittest.TestCase):
         heading = page.locator("#inspector-title").bounding_box()
         record = {"width": width, "density": density, "family": family, "before": before, "after": after,
                   "inspectorHeadingTop": round(heading["y"])}
-        fits = after["selectedBox"]["height"] <= height - 2 * REVEAL
         self.assertEqual(after["selectedId"], family, json.dumps(record))
-        if fits:
-            self.assertTrue(self.fully_inside(after["selectedBox"], height), json.dumps(record))
-        else:
-            self.assertLessEqual(abs(after["selectedBox"]["top"] - REVEAL), 1, json.dumps(record))
+        self.assertTrue(self.placed(after["selectedBox"]), json.dumps(record))
         self.assertEqual(after["active"], family, json.dumps(record))         # wide: focus stays on the card (M1)
         self.close()
         return record
@@ -230,7 +243,7 @@ class RegistryLibraryV1Tests(unittest.TestCase):
         self.wait_text("#inspector", "Registered package versions")
         page.click("#layout-compact")                     # selected card visible while the toolbar is used
         s = self.state()
-        self.assertTrue(self.fully_inside(s["selectedBox"], 820) or s["selectedBox"]["top"] <= REVEAL + 1, json.dumps(s))
+        self.assertTrue(self.placed(s["selectedBox"]), json.dumps(s))
         expect(page.locator("#layout-compact")).to_be_focused()
         far = page.locator("#catalog-list button").nth(25)
         far_id = far.get_attribute("data-family-id")
@@ -247,6 +260,7 @@ class RegistryLibraryV1Tests(unittest.TestCase):
         self.assertEqual(after["selectedId"], far_id)
         self.assertEqual(after["active"], "density")
         self.assertLessEqual(abs(after["scrollY"] - away["scrollY"]), 40, "no jump back to an off-screen selection")
+        self.assertLessEqual(abs(after["paneScroll"] - away["paneScroll"]), 40, "no Catalog pane jump either (V1-I1.3)")
 
     def test_l08_d1_resize_reveals_visible_selection(self):
         page = self.open(1500, 900, view="catalog")
@@ -261,7 +275,7 @@ class RegistryLibraryV1Tests(unittest.TestCase):
             s = self.state()
             self.assertEqual(s["selectedId"], family)
             box = s["selectedBox"]
-            self.assertTrue(self.fully_inside(box, height) or abs(box["top"] - REVEAL) <= 1, json.dumps(s))
+            self.assertTrue(self.placed(box), json.dumps(s))
 
     # ------------------------------------------------------------ D2
     def _d2(self, width, height, method, layout="grid", density="comfortable"):
@@ -294,7 +308,7 @@ class RegistryLibraryV1Tests(unittest.TestCase):
         self.assertIn("Tool 001", page.inner_text("#inspector"))
         self.assertTrue(s["focusVisible"] or s["transferCue"], json.dumps(record))
         box = s["activeBox"]
-        self.assertTrue(self.fully_inside(box, height) or abs(box["top"] - REVEAL) <= 1, json.dumps(record))
+        self.assertTrue(self.placed(box), json.dumps(record))
         expect(page.locator("#announcer")).to_have_text("30 additional tools loaded.")
         self.close()
         return record
