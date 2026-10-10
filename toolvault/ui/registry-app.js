@@ -929,10 +929,13 @@ document.addEventListener("focusin", (event) => {
   // Pointer focus is excluded: the user just clicked a visible element, and a following reveal must win.
   const fromPointer = pointerFocus;
   pointerFocus = false;                     // one focus per pointer press; later programmatic focus is checked
-  if ((region === "catalog" || region === "inspector") && splitMode() && !fromPointer) {
+  // I1.3.1: applies in document mode too (a tall card focused by Shift+Tab could keep its leading edge above the
+  // viewport); elements inside a sticky heading are always visible and are skipped.
+  if ((region === "catalog" || region === "inspector") && !fromPointer && ui.view === "catalog") {
     const target = event.target;
     requestAnimationFrame(() => {
-      if (document.activeElement !== target || !visible(target) || target.matches(".pane")) return;
+      if (document.activeElement !== target || !visible(target) || target.matches(".pane")
+          || target.closest(".pane-heading, .inspector-heading")) return;
       const box = owner(region), r = target.getBoundingClientRect();
       if (r.top < box.top - REVEAL_MARGIN + 1 || r.top >= box.bottom) revealMinimal(target, region);
     });
@@ -962,14 +965,19 @@ window.addEventListener("resize", () => {
       } else {
         restoreAnchor("catalog", snap.anchors.catalog);
       }
-      // D1: a selected card that was visible before the resize is revealed again in the new layout (wide only).
-      if (snap.wasVisible && ui.selectedId && !narrow()) revealMinimal(rowButton(ui.selectedId), "catalog");
-      // the focused element stays the focus owner and must stay visible in its own scroll owner
+      // D1 / I1.3.1 (A1.3-02): a selected card that was visible before the resize is revealed again in the new layout:
+      // fully if it fits, else its leading edge. In split mode the Catalog pane owns it; in document mode only while the
+      // Catalog is the active region (an active Inspector keeps its reading anchor instead of jumping to the card).
+      const catalogActive = !(snap.region === "inspector" && ui.selectedId);
+      if (snap.wasVisible && ui.selectedId && (ui.mode === "split" || catalogActive)) revealMinimal(rowButton(ui.selectedId), "catalog");
+      // The focused element stays the focus owner; its leading edge must be visible in its own scroll owner.
+      // Elements inside a sticky heading are always visible and are not scrolled to.
       const active = document.activeElement;
       const region = regionOf(active);
-      if ((region === "catalog" || region === "inspector") && visible(active) && !active.matches("#catalog-list, .pane")) {
+      if ((region === "catalog" || region === "inspector") && visible(active) && !active.matches("#catalog-list, .pane")
+          && !active.closest(".pane-heading, .inspector-heading")) {
         const box = owner(region), r = active.getBoundingClientRect();
-        if (r.bottom <= box.top || r.top >= box.bottom) revealMinimal(active, region);
+        if (r.top < box.top - REVEAL_MARGIN || r.top >= box.bottom) revealMinimal(active, region);
       }
     }
     ui.freezeAnchors = false;
