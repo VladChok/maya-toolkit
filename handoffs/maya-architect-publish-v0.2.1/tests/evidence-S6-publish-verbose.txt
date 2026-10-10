@@ -1,0 +1,187 @@
+publish-maya-architect v0.2.1 | mode=Publish | branch=codex/p10-3-fixture-readonly-manager
+Package: 5/5 files match MANIFEST.sha256
+VERBOSE: git rev-parse --show-toplevel -> exit 0
+  stdout: /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/tests/ev/repo
+  stderr: 
+VERBOSE: git branch --show-current -> exit 0
+  stdout: codex/p10-3-fixture-readonly-manager
+  stderr: 
+VERBOSE: git fetch --no-tags origin +refs/heads/codex/p10-3-fixture-readonly-manager:refs/remotes/origin/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: 
+  stderr: 
+VERBOSE: git rev-parse HEAD -> exit 0
+  stdout: 8b13175a37b3bd6033b9a285621205ff0724dcb0
+  stderr: 
+VERBOSE: git rev-parse refs/remotes/origin/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: 8b13175a37b3bd6033b9a285621205ff0724dcb0
+  stderr: 
+Local HEAD : 8b13175a37b3bd6033b9a285621205ff0724dcb0
+Remote HEAD: 8b13175a37b3bd6033b9a285621205ff0724dcb0
+VERBOSE: git cat-file -e HEAD:docs/roles/MAYA-ARCHITECT.md -> exit 128
+  stdout: 
+  stderr: fatal: path 'docs/roles/MAYA-ARCHITECT.md' does not exist in 'HEAD'
+VERBOSE: git cat-file -e HEAD:docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -> exit 128
+  stdout: 
+  stderr: fatal: path 'docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md' does not exist in 'HEAD'
+VERBOSE: git cat-file -e HEAD:docs/roles/MAYA-ARCHITECT-LESSONS.md -> exit 128
+  stdout: 
+  stderr: fatal: path 'docs/roles/MAYA-ARCHITECT-LESSONS.md' does not exist in 'HEAD'
+VERBOSE: git cat-file -e HEAD:docs/roles/MAYA-ARCHITECT-LAUNCH.md -> exit 128
+  stdout: 
+  stderr: fatal: path 'docs/roles/MAYA-ARCHITECT-LAUNCH.md' does not exist in 'HEAD'
+VERBOSE: git cat-file -e HEAD:docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 128
+  stdout: 
+  stderr: fatal: path 'docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md' does not exist in 'HEAD'
+VERBOSE: git status --porcelain=v1 --untracked-files=all -> exit 0
+  stdout: 
+  stderr: 
+
+Planned changes:
+  NEW       docs/roles/MAYA-ARCHITECT.md
+  NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+  NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+  NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+  NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+VERBOSE: git add -- docs/roles/MAYA-ARCHITECT.md docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md docs/roles/MAYA-ARCHITECT-LESSONS.md docs/roles/MAYA-ARCHITECT-LAUNCH.md docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 0
+  stdout: 
+  stderr: 
+VERBOSE: git diff --cached --name-only -> exit 0
+  stdout: docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+docs/roles/MAYA-ARCHITECT-LAUNCH.md
+docs/roles/MAYA-ARCHITECT-LESSONS.md
+docs/roles/MAYA-ARCHITECT.md
+  stderr: 
+VERBOSE: git status --porcelain=v1 --untracked-files=all -> exit 0
+  stdout: A  docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+A  docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+A  docs/roles/MAYA-ARCHITECT-LAUNCH.md
+A  docs/roles/MAYA-ARCHITECT-LESSONS.md
+A  docs/roles/MAYA-ARCHITECT.md
+  stderr: 
+VERBOSE: git diff --cached --check -> exit 0
+  stdout: 
+  stderr: 
+VERBOSE: git rev-parse :docs/roles/MAYA-ARCHITECT.md -> exit 0
+  stdout: 5b7dae3366dd7c7bfdeac4d247ff04c38e5c44d1
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT.md -> exit 0
+  stdout: 5b7dae3366dd7c7bfdeac4d247ff04c38e5c44d1
+  stderr: 
+VERBOSE: git rev-parse :docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -> exit 0
+  stdout: c91a771b3f2b98371aeca4cb3595cd357da3fd09
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -> exit 0
+  stdout: c91a771b3f2b98371aeca4cb3595cd357da3fd09
+  stderr: 
+VERBOSE: git rev-parse :docs/roles/MAYA-ARCHITECT-LESSONS.md -> exit 0
+  stdout: 3351e7db5d74ae08eb404e88dd3b5bf253386aed
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT-LESSONS.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT-LESSONS.md -> exit 0
+  stdout: 3351e7db5d74ae08eb404e88dd3b5bf253386aed
+  stderr: 
+VERBOSE: git rev-parse :docs/roles/MAYA-ARCHITECT-LAUNCH.md -> exit 0
+  stdout: e9ed5a34f84e264c2f5f91d917ed52de48817cd6
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT-LAUNCH.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT-LAUNCH.md -> exit 0
+  stdout: e9ed5a34f84e264c2f5f91d917ed52de48817cd6
+  stderr: 
+VERBOSE: git rev-parse :docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 0
+  stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
+  stderr: 
+VERBOSE: git hash-object --path=docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 0
+  stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
+  stderr: 
+
+STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+VERBOSE: git branch --show-current -> exit 0
+  stdout: codex/p10-3-fixture-readonly-manager
+  stderr: 
+VERBOSE: git fetch --no-tags origin +refs/heads/codex/p10-3-fixture-readonly-manager:refs/remotes/origin/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: 
+  stderr: 
+VERBOSE: git rev-parse HEAD -> exit 0
+  stdout: 8b13175a37b3bd6033b9a285621205ff0724dcb0
+  stderr: 
+VERBOSE: git rev-parse refs/remotes/origin/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: 8b13175a37b3bd6033b9a285621205ff0724dcb0
+  stderr: 
+VERBOSE: git diff --cached --name-only -> exit 0
+  stdout: docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+docs/roles/MAYA-ARCHITECT-LAUNCH.md
+docs/roles/MAYA-ARCHITECT-LESSONS.md
+docs/roles/MAYA-ARCHITECT.md
+  stderr: 
+VERBOSE: git status --porcelain=v1 --untracked-files=all -> exit 0
+  stdout: A  docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+A  docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+A  docs/roles/MAYA-ARCHITECT-LAUNCH.md
+A  docs/roles/MAYA-ARCHITECT-LESSONS.md
+A  docs/roles/MAYA-ARCHITECT.md
+  stderr: 
+VERBOSE: git commit -m docs(maya): publish architect profile v0.2 -> exit 0
+  stdout: [codex/p10-3-fixture-readonly-manager a58c500] docs(maya): publish architect profile v0.2
+ 5 files changed, 218 insertions(+)
+ create mode 100644 docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+ create mode 100644 docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+ create mode 100644 docs/roles/MAYA-ARCHITECT-LAUNCH.md
+ create mode 100644 docs/roles/MAYA-ARCHITECT-LESSONS.md
+ create mode 100644 docs/roles/MAYA-ARCHITECT.md
+  stderr: 
+VERBOSE: git rev-parse HEAD -> exit 0
+  stdout: a58c5007a042425a30899d254d556338ec0c28b7
+  stderr: 
+VERBOSE: git rev-parse HEAD^ -> exit 0
+  stdout: 8b13175a37b3bd6033b9a285621205ff0724dcb0
+  stderr: 
+VERBOSE: git diff-tree --no-commit-id --name-only -r HEAD -> exit 0
+  stdout: docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+docs/roles/MAYA-ARCHITECT-LAUNCH.md
+docs/roles/MAYA-ARCHITECT-LESSONS.md
+docs/roles/MAYA-ARCHITECT.md
+  stderr: 
+Committed: a58c5007a042425a30899d254d556338ec0c28b7
+VERBOSE: git push origin HEAD:refs/heads/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: 
+  stderr: To /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/tests/ev/origin.git
+   8b13175..a58c500  HEAD -> codex/p10-3-fixture-readonly-manager
+VERBOSE: git ls-remote origin refs/heads/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: a58c5007a042425a30899d254d556338ec0c28b7	refs/heads/codex/p10-3-fixture-readonly-manager
+  stderr: 
+VERBOSE: git fetch --no-tags origin +refs/heads/codex/p10-3-fixture-readonly-manager:refs/remotes/origin/codex/p10-3-fixture-readonly-manager -> exit 0
+  stdout: 
+  stderr: 
+VERBOSE: git rev-parse --verify --quiet refs/remotes/origin/codex/p10-3-fixture-readonly-manager:docs/roles/MAYA-ARCHITECT.md -> exit 0
+  stdout: 5b7dae3366dd7c7bfdeac4d247ff04c38e5c44d1
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT.md -> exit 0
+  stdout: 5b7dae3366dd7c7bfdeac4d247ff04c38e5c44d1
+  stderr: 
+VERBOSE: git rev-parse --verify --quiet refs/remotes/origin/codex/p10-3-fixture-readonly-manager:docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -> exit 0
+  stdout: c91a771b3f2b98371aeca4cb3595cd357da3fd09
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md -> exit 0
+  stdout: c91a771b3f2b98371aeca4cb3595cd357da3fd09
+  stderr: 
+VERBOSE: git rev-parse --verify --quiet refs/remotes/origin/codex/p10-3-fixture-readonly-manager:docs/roles/MAYA-ARCHITECT-LESSONS.md -> exit 0
+  stdout: 3351e7db5d74ae08eb404e88dd3b5bf253386aed
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT-LESSONS.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT-LESSONS.md -> exit 0
+  stdout: 3351e7db5d74ae08eb404e88dd3b5bf253386aed
+  stderr: 
+VERBOSE: git rev-parse --verify --quiet refs/remotes/origin/codex/p10-3-fixture-readonly-manager:docs/roles/MAYA-ARCHITECT-LAUNCH.md -> exit 0
+  stdout: e9ed5a34f84e264c2f5f91d917ed52de48817cd6
+  stderr: 
+VERBOSE: git hash-object --path=docs/roles/MAYA-ARCHITECT-LAUNCH.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/roles/MAYA-ARCHITECT-LAUNCH.md -> exit 0
+  stdout: e9ed5a34f84e264c2f5f91d917ed52de48817cd6
+  stderr: 
+VERBOSE: git rev-parse --verify --quiet refs/remotes/origin/codex/p10-3-fixture-readonly-manager:docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 0
+  stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
+  stderr: 
+VERBOSE: git hash-object --path=docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -- /tmp/claude-0/-home-claude/066491a9-a1f6-5014-b0f1-64a94ba9f808/scratchpad/pkg/docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md -> exit 0
+  stdout: d6bcc2a8cb4f77f022382815e01b71bd2f4490b6
+  stderr: 
+
+PUBLISHED and verified on remote: a58c5007a042425a30899d254d556338ec0c28b7

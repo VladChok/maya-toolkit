@@ -1,0 +1,12 @@
+publish-maya-architect v0.2.1 | mode=Plan | branch=codex/p10-3-fixture-readonly-manager
+Package: 5/5 files match MANIFEST.sha256
+Local HEAD : afba5b6970b6f6f3b365816a8e616b708944159d
+Remote HEAD: afba5b6970b6f6f3b365816a8e616b708944159d
+
+Planned changes:
+  NEW       docs/roles/MAYA-ARCHITECT.md
+  NEW       docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md
+  NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+  NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+  NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+PLAN ONLY: nothing was changed.
