@@ -1,0 +1,202 @@
+{
+  "pack": "P13.UI-E1 visual evidence",
+  "status_note": "Evidence for independent visual acceptance. This pack does NOT claim visual acceptance.",
+  "captured_at_utc": "2026-10-10T14:16:54Z",
+  "source_p13_branch": "codex/p13-registry-browser",
+  "source_p13_sha": "d647a5b5557f291086f5d7dfd941bec0f440fe43",
+  "source_note": "Captured from a checkout whose product files are identical to source_p13_sha; this pack adds only handoffs/p13-ui-visual-evidence/.",
+  "environment": {
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37",
+    "python": "3.13.16",
+    "os": "Linux",
+    "device_scale_factor": 1,
+    "screenshot": "viewport only (full_page=False); pointer moved to (0,0) before capture",
+    "color_scheme": "browser default (light)"
+  },
+  "server": "toolvault.backend.read_api.make_server(provider='registry') on 127.0.0.1, test-only switchable store",
+  "data": "Synthetic Registry v1 files built with repository test helpers; no user library, no Maya runtime, no live intake",
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 python3 handoffs/p13-ui-visual-evidence/capture.py  (repository root, Playwright with Chromium installed)",
+  "frames": [
+    {
+      "file": "screenshots/01-desktop-catalog.png",
+      "requested": [
+        1500,
+        900
+      ],
+      "state": "Catalog with several families",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "Catalog loaded with 4 families; nothing selected.",
+      "status": "CAPTURED",
+      "size": [
+        1500,
+        900
+      ],
+      "sha256": "d138bc548e0ac453ffa72489df6cf7cd52f2006f9587b6f29349f7a8d70b28d5",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    },
+    {
+      "file": "screenshots/02-desktop-inspector.png",
+      "requested": [
+        1500,
+        900
+      ],
+      "state": "Selected family with packages and evidence",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "Select 'Tool 000' (2 registered packages + 21 family evidence); scroll the page so the package and evidence sections are in view.",
+      "status": "CAPTURED",
+      "size": [
+        1500,
+        900
+      ],
+      "sha256": "15de94aa5cfe1e601f38e3c0e89ef9d7d5481fb7b7017e4f7cc28b258c0ac07b",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    },
+    {
+      "file": "screenshots/03-laptop.png",
+      "requested": [
+        1180,
+        820
+      ],
+      "state": "Catalog and Inspector",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "Select 'Tool 003' (METADATA_RECORDED / VERIFIED, runtime claim); catalog and Inspector side by side.",
+      "status": "CAPTURED",
+      "size": [
+        1180,
+        820
+      ],
+      "sha256": "6f3cb077831a84c85bddfd6cc1ee323c58ea3074e9a1b75851c6fc8f178a9b8f",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    },
+    {
+      "file": "screenshots/04-tablet.png",
+      "requested": [
+        900,
+        900
+      ],
+      "state": "Adaptive layout",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "900 px wide (single-column breakpoint); select 'Tool 001'; view stays at the top of the page.",
+      "status": "CAPTURED",
+      "size": [
+        900,
+        900
+      ],
+      "sha256": "d1a665fea2831f7625d188471d1f541594e07f66321407b754907e652ece34e7",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    },
+    {
+      "file": "screenshots/05-mobile.png",
+      "requested": [
+        390,
+        844
+      ],
+      "state": "Catalog",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "Catalog at 390 px; nothing selected.",
+      "status": "CAPTURED",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "1dfa7ef3145e2d02893c520e698776f413762ae4a838e07fdfd389aa5ab700ab",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    },
+    {
+      "file": "screenshots/06-mobile-inspector.png",
+      "requested": [
+        390,
+        844
+      ],
+      "state": "Selected family",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "Tap 'Tool 001'; focus moves to the Inspector heading, which scrolls it into view.",
+      "status": "CAPTURED",
+      "size": [
+        390,
+        844
+      ],
+      "sha256": "73bb3a45d9969f64fd0a2fee973f5d3fb414cee4efa7bd3d5e5bfe3ff194234f",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    },
+    {
+      "file": "screenshots/07-empty.png",
+      "requested": [
+        1500,
+        900
+      ],
+      "state": "Empty Registry",
+      "registry_mode": "empty",
+      "dataset": "candidate-only Registry v1 (0 families)",
+      "steps": "Candidate-only Registry: no families published.",
+      "status": "CAPTURED",
+      "size": [
+        1500,
+        900
+      ],
+      "sha256": "164d24271acb9f5e0d3bea1206fd21c8e747a748e1e58d9b69ba43fee500fdbc",
+      "revision_shown": "Registry revision 18a6fc3b84be · read-only"
+    },
+    {
+      "file": "screenshots/08-unavailable-503.png",
+      "requested": [
+        1500,
+        900
+      ],
+      "state": "Registry unavailable",
+      "registry_mode": "broken",
+      "dataset": "missing Registry file -> HTTP 503",
+      "steps": "Registry file missing: the server answers HTTP 503 catalog_unavailable.",
+      "status": "CAPTURED",
+      "size": [
+        1500,
+        900
+      ],
+      "sha256": "fba82631646212caf3491d8e8b1e6578e9ecca5458956563fc95e455ef746f41",
+      "revision_shown": "The Registry is unavailable. No Registry data is shown."
+    },
+    {
+      "file": "screenshots/09-stale-409.png",
+      "requested": [
+        1500,
+        900
+      ],
+      "state": "Stale revision",
+      "registry_mode": "big",
+      "dataset": "35 synthetic families",
+      "steps": "35-family Registry; select 'Tool 000'; switch the server to a 36-family Registry (new revision); click 'Load next page' -> HTTP 409 stale_cursor; state shown before any reload.",
+      "status": "CAPTURED",
+      "size": [
+        1500,
+        900
+      ],
+      "sha256": "c46b8280d10fa9819bf39eb0f0c5d2f1402c4ff75b1965cb154ac1324f4df9cf",
+      "revision_shown": "The Registry changed while you were browsing. Discarded lists and records are no longer shown."
+    },
+    {
+      "file": "screenshots/10-evidence-pagination.png",
+      "requested": [
+        1500,
+        900
+      ],
+      "state": "Evidence after loading the next page",
+      "registry_mode": "capture",
+      "dataset": "P13 browser-test main collection (4 families: statuses UNKNOWN/UNKNOWN, DISCOVERED/REPORTED, BLOCKED/STATIC_CHECKED, METADATA_RECORDED/VERIFIED; 21 family evidence on family-000; 2 packages on family-001; 3 package-scoped evidence on package-000) + 2 capture packages on family-000",
+      "steps": "Select 'Tool 000'; click 'Load more evidence (20 of 21 shown)'; focus moves to record 21, which scrolls into view.",
+      "status": "CAPTURED",
+      "size": [
+        1500,
+        900
+      ],
+      "sha256": "cb1612db3d58368a99013659870615ddcf8e32675c9a097b305b6c581e4256c5",
+      "revision_shown": "Registry revision 7256554159a3 · read-only"
+    }
+  ]
+}
