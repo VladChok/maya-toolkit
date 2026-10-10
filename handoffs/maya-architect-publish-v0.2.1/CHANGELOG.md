@@ -1,5 +1,24 @@
 # CHANGELOG — Maya Architect publish package
 
+## v0.2.2 — 2026-10-10 · Targeted fix after Friday review of v0.2.1 (PASS WITH CONDITIONS)
+
+### Script `publish-maya-architect.ps1`
+- **FIX A — pre-commit integrity.** New `Verify-StagedIntegrity` runs after staging and again **immediately before commit**: manifest re-check of the package, exactly the 5 authorized staged paths, status only `A ` for those paths, every index blob = package blob (`hash-object --path`), every working-tree file = package bytes. Any mismatch → STOP 2 before commit. Before push, every blob of the new commit tree is also compared to the package. Branch, local HEAD and fresh remote HEAD re-check retained.
+- **FIX B — already-published state.** When the remote already holds the exact package and local HEAD = remote, the script now reads `git status --porcelain --untracked-files=all`: clean → `ALREADY PUBLISHED / CLEAN` (exit 0); otherwise → `ALREADY PUBLISHED / LOCAL CHANGES` with the list (exit **7**). Nothing is deleted, reset, stashed or overwritten.
+- PowerShell empty-pipeline fix: results of `Get-Lines` are wrapped in `@()` (found by B1: `.Count` on `$null`).
+
+### Package
+- **New `.gitattributes` (`* -text`) in the package folder.** Windows PowerShell 5.1 validation showed that a clone with `core.autocrlf=true` rewrites package documents to CRLF; the manifest check stopped correctly (fail-closed). The attribute keeps the bytes exact for any checkout.
+
+### Tests
+- `tests/run-tests.sh` is portable: no machine paths; `mktemp` work folder removed on exit; `pwsh` from PATH or `PWSH=`; requirements documented in the header; exit code = number of failures.
+- New: A1 staged doc replaced and re-staged during the confirmation pause; A2 working-tree edit; A3 index blob swapped while working tree matches; A4 package edited during the pause; B2 untracked / B3 modified tracked / B4 staged change after publication. All v0.2.1 scenarios retained.
+- New `tests/run-ps51-validation.ps1` (ASCII, Windows PowerShell 5.1): Plan, Stage, staged-path/blob check, drafts + backups, cancel, publish to a LOCAL bare remote, both already-published states.
+- Evidence: `test-log.txt` (Linux pwsh 7, 24/24), `evidence-ps51-windows.txt` (Windows PS 5.1, 9/9), `evidence-A1-v0.2.1-regression.txt` (old script commits and pushes the tampered document).
+
+### Documents
+- The five profile documents and `MANIFEST.sha256` are **unchanged** from v0.2.1 (byte-identical).
+
 ## v0.2.1 — 2026-10-10 · Publish hardening (TASK MAYA ARCHITECT PUBLISH HARDENING v0.2.1)
 
 ### Script `publish-maya-architect.ps1`

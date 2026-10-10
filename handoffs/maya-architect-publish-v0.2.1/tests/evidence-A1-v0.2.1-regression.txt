@@ -1,0 +1,15 @@
+# A1 reproduced against the OLD v0.2.1 script (commit 640a9e7): tampered document is committed AND pushed;
+# the defect is only noticed by post-push verification (exit 5). Same scenario on v0.2.2: STOP 2 before commit (test-log.txt, A1).
+pwsh: 7.4.6 | git: git version 2.43.0 | work: <mktemp>
+=== [FAIL] A1 staged doc replaced AND re-staged before commit -> STOP, no commit (exit 5)
+      NEW       docs/roles/MAYA-ARCHITECT-LESSONS.md
+      NEW       docs/roles/MAYA-ARCHITECT-LAUNCH.md
+      NEW       docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md
+    
+    STAGED: 5 files in the index, nothing else changed. Review with: git diff --cached
+    Type PUBLISH to commit and push these 5 files: PUBLISH
+    Committed: 7e4e52164cbb956ec86cbdafdd4dfaba0544b8aa
+    STOP [5]: Remote tree does not match the package. Publication NOT confirmed.
+
+SUMMARY
+FAIL | A1 staged doc replaced AND re-staged before commit -> STOP, no commit | exit=5 (expected 2)
