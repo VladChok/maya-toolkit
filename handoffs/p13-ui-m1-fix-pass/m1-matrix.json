@@ -1,0 +1,4273 @@
+{
+  "pack": "P13 M1 fix pass — UI2-A replay and M1 acceptance",
+  "baseline": "d647a5b5557f291086f5d7dfd941bec0f440fe43",
+  "source_head": "d647a5b5557f291086f5d7dfd941bec0f440fe43",
+  "product_files_uncommitted": true,
+  "captured_at_utc": "2026-10-10T15:35:23Z",
+  "environment": {
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37",
+    "python": "3.13.16",
+    "os": "Linux 6.18.44-fc-v114",
+    "device_scale_factor": 1,
+    "color_scheme": "light (R1.3 also dark)",
+    "headless": true,
+    "video": "Playwright context recording, WebM (VP8), viewport size",
+    "slow_mo_ms": 150
+  },
+  "server": "toolvault.backend.read_api.make_server(provider='registry'), 127.0.0.1, test-only switchable store",
+  "data": {
+    "long": "UI2-A long catalog (60 families, 120-char names, 66-char unbroken word, 512-char summaries, 6 long category ids, 21 evidence on family-000, 2 packages) + R0.2 long Inspector fields on family-003 + 25 evidence on family-007",
+    "long2": "same with 61 families (new revision, used to trigger HTTP 409)",
+    "empty": "Registry with no families",
+    "broken": "missing Registry file -> HTTP 503"
+  },
+  "registry_semantics": "Statuses are the Registry values; no VERIFIED family (requires runtime claim); package count is registered versions only",
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 python3 handoffs/p13-ui-m1-fix-pass/capture_m1.py",
+  "counts": {
+    "ui2a_replay": {
+      "PASS": 50,
+      "FAIL": 3,
+      "BLOCKED": 0,
+      "NOT RUN": 0
+    },
+    "m1": {
+      "PASS": 47,
+      "FAIL": 0,
+      "BLOCKED": 2,
+      "NOT RUN": 2
+    }
+  },
+  "observations": [
+    {
+      "id": "A1-390x844",
+      "area": "navigation",
+      "title": "Inspector visible immediately after selecting a family",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "Open Catalog (60 families, 30 loaded)",
+        "Scroll with 600px wheel steps until family-020 is fully visible (7 steps)",
+        "Select family-020",
+        "Wait 400 ms"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 4200,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 7765,
+          "focused": "body",
+          "focusVisible": false,
+          "inspectorTitleTop": 2754,
+          "inspectorTitleInView": false,
+          "selected": null,
+          "selectedRowTop": null,
+          "selectedRowInView": null
+        },
+        "after": {
+          "scrollY": 6913,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 8869,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 41,
+          "inspectorTitleInView": true,
+          "selected": "family-020",
+          "selectedRowTop": -2074,
+          "selectedRowInView": false
+        },
+        "scrollsToReachRow": 7
+      },
+      "expected": "Inspector heading inside the viewport without further scrolling",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-390x844-1-before-select.png",
+        "screenshots/A-390x844-2-after-select.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A2-390x844",
+      "area": "navigation",
+      "title": "Return from Inspector to the selected catalog row",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "From the Inspector position after A1",
+        "Look for a visible back/return control",
+        "Scroll up with 600px wheel steps until the selected row is visible"
+      ],
+      "measurements": {
+        "visibleReturnControls": 1,
+        "scrollsToReturn": 0,
+        "scrollDistancePx": 2713,
+        "returned": {
+          "scrollY": 4200,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 8869,
+          "focused": "button[family=family-020]",
+          "focusVisible": false,
+          "inspectorTitleTop": 2754,
+          "inspectorTitleInView": false,
+          "selected": "family-020",
+          "selectedRowTop": 639,
+          "selectedRowInView": true
+        }
+      },
+      "expected": "A visible return control, or the selected row reachable with at most one scroll action",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-390x844-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "M1 adaptation: the visible return control is activated (one action); detector matches 'back to'.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A3-390x844",
+      "area": "navigation",
+      "title": "Selection preserved after returning",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "After A2, read aria-selected in the catalog"
+      ],
+      "measurements": {
+        "selected": "family-020"
+      },
+      "expected": "family-020 still selected",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-390x844-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A4-390x844",
+      "area": "navigation",
+      "title": "Catalog scroll position restored on return",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "Compare page scroll before selection (A1) with scroll after manual return (A2)"
+      ],
+      "measurements": {
+        "scrollBeforeSelect": 4200,
+        "scrollAfterReturn": 4200,
+        "note": "page scrollY before selection vs after return; wheel steps used only when no return control exists"
+      },
+      "expected": "Position restored automatically (within 60 px) without manual scrolling",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-390x844-1-before-select.png",
+        "screenshots/A-390x844-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A5-390x844",
+      "area": "navigation",
+      "title": "Keyboard return path from the Inspector heading (Shift+Tab)",
+      "viewport": "390x844",
+      "input": "keyboard",
+      "steps": [
+        "Select family-020 (focus moves to the Inspector heading)",
+        "Press Shift+Tab three times"
+      ],
+      "measurements": {
+        "focusSequence": [
+          "button#catalog-more",
+          "button[family=family-020]",
+          "select#sort"
+        ]
+      },
+      "expected": "Focus returns to the selected catalog row within three presses",
+      "result": "PASS",
+      "evidence": [],
+      "e2_ref": "E2-03",
+      "note": "The Inspector heading has tabindex=-1; Shift+Tab continues from the previous focusable element in DOM order.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A1-900x900",
+      "area": "navigation",
+      "title": "Inspector visible immediately after selecting a family",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Open Catalog (60 families, 30 loaded)",
+        "Scroll with 600px wheel steps until family-020 is fully visible (5 steps)",
+        "Select family-020",
+        "Wait 400 ms"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 3000,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 5479,
+          "focused": "body",
+          "focusVisible": false,
+          "inspectorTitleTop": 1612,
+          "inspectorTitleInView": false,
+          "selected": null,
+          "selectedRowTop": null,
+          "selectedRowInView": null
+        },
+        "after": {
+          "scrollY": 4571,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 6152,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 41,
+          "inspectorTitleInView": true,
+          "selected": "family-020",
+          "selectedRowTop": -1350,
+          "selectedRowInView": false
+        },
+        "scrollsToReachRow": 5
+      },
+      "expected": "Inspector heading inside the viewport without further scrolling",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-900x900-1-before-select.png",
+        "screenshots/A-900x900-2-after-select.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A2-900x900",
+      "area": "navigation",
+      "title": "Return from Inspector to the selected catalog row",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "From the Inspector position after A1",
+        "Look for a visible back/return control",
+        "Scroll up with 600px wheel steps until the selected row is visible"
+      ],
+      "measurements": {
+        "visibleReturnControls": 1,
+        "scrollsToReturn": 0,
+        "scrollDistancePx": 1571,
+        "returned": {
+          "scrollY": 3000,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 6152,
+          "focused": "button[family=family-020]",
+          "focusVisible": false,
+          "inspectorTitleTop": 1612,
+          "inspectorTitleInView": false,
+          "selected": "family-020",
+          "selectedRowTop": 221,
+          "selectedRowInView": true
+        }
+      },
+      "expected": "A visible return control, or the selected row reachable with at most one scroll action",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-900x900-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "M1 adaptation: the visible return control is activated (one action); detector matches 'back to'.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A3-900x900",
+      "area": "navigation",
+      "title": "Selection preserved after returning",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "After A2, read aria-selected in the catalog"
+      ],
+      "measurements": {
+        "selected": "family-020"
+      },
+      "expected": "family-020 still selected",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-900x900-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A4-900x900",
+      "area": "navigation",
+      "title": "Catalog scroll position restored on return",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Compare page scroll before selection (A1) with scroll after manual return (A2)"
+      ],
+      "measurements": {
+        "scrollBeforeSelect": 3000,
+        "scrollAfterReturn": 3000,
+        "note": "page scrollY before selection vs after return; wheel steps used only when no return control exists"
+      },
+      "expected": "Position restored automatically (within 60 px) without manual scrolling",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-900x900-1-before-select.png",
+        "screenshots/A-900x900-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "A5-900x900",
+      "area": "navigation",
+      "title": "Keyboard return path from the Inspector heading (Shift+Tab)",
+      "viewport": "900x900",
+      "input": "keyboard",
+      "steps": [
+        "Select family-020 (focus moves to the Inspector heading)",
+        "Press Shift+Tab three times"
+      ],
+      "measurements": {
+        "focusSequence": [
+          "button#catalog-more",
+          "button[family=family-020]",
+          "select#sort"
+        ]
+      },
+      "expected": "Focus returns to the selected catalog row within three presses",
+      "result": "PASS",
+      "evidence": [],
+      "e2_ref": "E2-03",
+      "note": "The Inspector heading has tabindex=-1; Shift+Tab continues from the previous focusable element in DOM order.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B1",
+      "area": "states",
+      "title": "Hover on an unselected row is distinguishable from the selected row",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select row 1 (Tool 000)",
+        "Hover row 2 (unselected)",
+        "Compare computed styles"
+      ],
+      "measurements": {
+        "base": {
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "false"
+        },
+        "hoverNoSelection": {
+          "background": "color(srgb 0.951373 0.967647 0.972353)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": true,
+          "selected": "false"
+        },
+        "selected": {
+          "background": "color(srgb 0.863843 0.909412 0.922588)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "true"
+        },
+        "hoverWhileSelected": {
+          "background": "color(srgb 0.951373 0.967647 0.972353)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": true,
+          "selected": "false"
+        },
+        "selectedWhileOtherHovered": {
+          "background": "color(srgb 0.863843 0.909412 0.922588)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "true"
+        }
+      },
+      "expected": "At least one visual property differs between hover and selected (background, outline, border, weight, shadow)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-1-hover-unselected-no-selection.png",
+        "screenshots/B-2-selected-pointer-away.png",
+        "screenshots/B-3-hover-other-row-while-selected.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B2",
+      "area": "states",
+      "title": "Persistent selection remains when the pointer leaves",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select row 1, move the pointer to the page corner"
+      ],
+      "measurements": {
+        "selected": {
+          "background": "color(srgb 0.863843 0.909412 0.922588)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "true"
+        }
+      },
+      "expected": "aria-selected=true and a visible selected background without hover",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-2-selected-pointer-away.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B3",
+      "area": "states",
+      "title": "Tab order from Search reaches the catalog list",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Click Search",
+        "Press Tab until a catalog row has focus (max 6), logging each focused element"
+      ],
+      "measurements": {
+        "tabSequence": [
+          "select#category",
+          "select#sort",
+          "button[family=family-000]"
+        ]
+      },
+      "expected": "Search → Category → Sort → (one) catalog row (roving tabindex)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-4-keyboard-tab-into-list.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B4",
+      "area": "states",
+      "title": "Keyboard focus on a row has a visible indicator",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After B3, read the computed outline of the focused row"
+      ],
+      "measurements": {
+        "focusedRow": "family-000",
+        "style": {
+          "outline": "solid 3px",
+          "focusVisible": true,
+          "background": "color(srgb 0.863843 0.909412 0.922588)",
+          "selected": "true"
+        }
+      },
+      "expected": "Outline width > 0 and :focus-visible matches",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-4-keyboard-tab-into-list.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B5",
+      "area": "states",
+      "title": "Shift+Tab reverses the order",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "From the focused row press Shift+Tab three times"
+      ],
+      "measurements": {
+        "shiftTabSequence": [
+          "select#sort",
+          "select#category",
+          "input#search"
+        ]
+      },
+      "expected": "Row → Sort → Category → Search",
+      "result": "PASS",
+      "evidence": [],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B6",
+      "area": "states",
+      "title": "Arrow keys move focus; Enter and Space select",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Tab into the list",
+        "ArrowDown ×2",
+        "Enter",
+        "ArrowDown",
+        "Space"
+      ],
+      "measurements": {
+        "start": "button[family=family-000]",
+        "afterArrows": "button[family=family-002]",
+        "enterSelected": "family-002",
+        "enterInspector": "Tool 002",
+        "spaceSelected": "family-003",
+        "focusAfterSpace": {
+          "focused": "family-003",
+          "outline": "solid 3px",
+          "background": "color(srgb 0.863843 0.909412 0.922588)",
+          "selected": "true",
+          "focusVisible": true
+        }
+      },
+      "expected": "Focus moves by one row per arrow; Enter and Space each select the focused family",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-5-keyboard-focus-on-selected-row.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "B7",
+      "area": "states",
+      "title": "Focused + selected row shows both states",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After B6, inspect the focused selected row"
+      ],
+      "measurements": {
+        "style": {
+          "focused": "family-003",
+          "outline": "solid 3px",
+          "background": "color(srgb 0.863843 0.909412 0.922588)",
+          "selected": "true",
+          "focusVisible": true
+        }
+      },
+      "expected": "Outline (focus) and selected background together",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-5-keyboard-focus-on-selected-row.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "C1-mouse",
+      "area": "evidence",
+      "title": "Focus moves to evidence record 21 after Load more",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select Tool 000",
+        "Click 'Load more evidence (20 of 21 shown)'"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 6664,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7564,
+          "focused": "button[family=family-000]",
+          "focusVisible": false,
+          "inspectorTitleTop": -6482,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6116,
+          "selectedRowInView": false
+        },
+        "after": {
+          "scrollY": 6937,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7837,
+          "focused": "li[evidence-index=20]",
+          "focusVisible": false,
+          "inspectorTitleTop": -6755,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6389,
+          "selectedRowInView": false
+        },
+        "tabPresses": 0
+      },
+      "expected": "document.activeElement is record 21",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-mouse-1-before-load-more.png",
+        "screenshots/C-mouse-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "C2-mouse",
+      "area": "evidence",
+      "title": "Record 21 is visible in the viewport",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After C1"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "none 0px rgb(28, 37, 40)",
+          "focusVisible": false,
+          "top": 289,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Record 21 top inside the viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-mouse-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "C3-mouse",
+      "area": "evidence",
+      "title": "Visible focus indicator on record 21",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After C1, read computed outline and :focus-visible"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "none 0px rgb(28, 37, 40)",
+          "focusVisible": false,
+          "top": 289,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Outline width > 0 and :focus-visible matches",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/C-mouse-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "C1-keyboard",
+      "area": "evidence",
+      "title": "Focus moves to evidence record 21 after Load more",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Tab from Search to the first row, Enter",
+        "Tab 2× to 'Load more evidence'",
+        "Enter"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 6664,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7564,
+          "focused": "button#evidence-more",
+          "focusVisible": true,
+          "inspectorTitleTop": -6482,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6116,
+          "selectedRowInView": false
+        },
+        "after": {
+          "scrollY": 6937,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7837,
+          "focused": "li[evidence-index=20]",
+          "focusVisible": true,
+          "inspectorTitleTop": -6755,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6389,
+          "selectedRowInView": false
+        },
+        "tabPresses": 2
+      },
+      "expected": "document.activeElement is record 21",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-keyboard-1-before-load-more.png",
+        "screenshots/C-keyboard-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "C2-keyboard",
+      "area": "evidence",
+      "title": "Record 21 is visible in the viewport",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After C1"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "solid 3px rgb(163, 68, 10)",
+          "focusVisible": true,
+          "top": 289,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Record 21 top inside the viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-keyboard-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "C3-keyboard",
+      "area": "evidence",
+      "title": "Visible focus indicator on record 21",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After C1, read computed outline and :focus-visible"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "solid 3px rgb(163, 68, 10)",
+          "focusVisible": true,
+          "top": 289,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Outline width > 0 and :focus-visible matches",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-keyboard-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D1-mouse",
+      "area": "recovery",
+      "title": "HTTP 503 explained once",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Open with the Registry file missing"
+      ],
+      "measurements": {
+        "occurrencesOf_HTTP503_detail": 1,
+        "statusBar": "Registry unavailable — HTTP 503 · catalog_unavailable\nNo Registry data is shown. Retry when the Registry is available.",
+        "rows": 0
+      },
+      "expected": "One detailed explanation plus one retry action",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-mouse-1-unavailable.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": "M1 adaptation: waits for the explanation in the document-level block instead of #catalog-state.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D2-mouse",
+      "area": "recovery",
+      "title": "Retry restores catalog, categories and status bar without fixture data",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Server switched to the long Registry",
+        "Activate 'Retry Registry' (M1 adaptation: was 'Retry loading the catalog')"
+      ],
+      "measurements": {
+        "rows": 30,
+        "categoryHint": "8 categories · 8 shown by Registry id (no reviewed label yet). Counts are per category and are not summed.",
+        "statusBar": "Registry revision 172f715ccd73 · read-only",
+        "fixtureRequests": []
+      },
+      "expected": "Rows shown, status bar shows the revision, no fixture requests",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-mouse-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D3-mouse",
+      "area": "recovery",
+      "title": "Focus after Retry",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After D2, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "body",
+        "after": "p#catalog-state"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Retry button disappears",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-mouse-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D1-keyboard",
+      "area": "recovery",
+      "title": "HTTP 503 explained once",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Open with the Registry file missing"
+      ],
+      "measurements": {
+        "occurrencesOf_HTTP503_detail": 1,
+        "statusBar": "Registry unavailable — HTTP 503 · catalog_unavailable\nNo Registry data is shown. Retry when the Registry is available.",
+        "rows": 0
+      },
+      "expected": "One detailed explanation plus one retry action",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-keyboard-1-unavailable.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": "M1 adaptation: waits for the explanation in the document-level block instead of #catalog-state.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D2-keyboard",
+      "area": "recovery",
+      "title": "Retry restores catalog, categories and status bar without fixture data",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Server switched to the long Registry",
+        "Activate 'Retry Registry' (M1 adaptation: was 'Retry loading the catalog')"
+      ],
+      "measurements": {
+        "rows": 30,
+        "categoryHint": "8 categories · 8 shown by Registry id (no reviewed label yet). Counts are per category and are not summed.",
+        "statusBar": "Registry revision 172f715ccd73 · read-only",
+        "fixtureRequests": []
+      },
+      "expected": "Rows shown, status bar shows the revision, no fixture requests",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-keyboard-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D3-keyboard",
+      "area": "recovery",
+      "title": "Focus after Retry",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After D2, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "body",
+        "after": "p#catalog-state"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Retry button disappears",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-keyboard-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D4-mouse",
+      "area": "recovery",
+      "title": "409 discards old data; Reload shows the new revision and keeps the selection",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select Tool 001",
+        "Server switches to a new revision",
+        "Load next page → 409 stale_cursor",
+        "Activate 'Reload from current Registry'"
+      ],
+      "measurements": {
+        "revisionBefore": "Registry revision 172f715ccd73 · read-only",
+        "staleView": {
+          "rows": 0,
+          "catalogState": "Catalog was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry.",
+          "inspector": "Inspector (family-001) was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry."
+        },
+        "revisionAfter": "Registry revision 34bce863f6e0 · read-only",
+        "selectedAfter": "family-001"
+      },
+      "expected": "Stale view has 0 rows and no record; after Reload the revision changes and family-001 is selected again",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-409-mouse-1-stale.png",
+        "screenshots/D-409-mouse-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D5-mouse",
+      "area": "recovery",
+      "title": "Focus after Reload",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After D4, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "p#catalog-state",
+        "after": "button[family=family-001]"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Reload button disappears",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-409-mouse-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D4-keyboard",
+      "area": "recovery",
+      "title": "409 discards old data; Reload shows the new revision and keeps the selection",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Select Tool 001",
+        "Server switches to a new revision",
+        "Load next page → 409 stale_cursor",
+        "Activate 'Reload from current Registry'"
+      ],
+      "measurements": {
+        "revisionBefore": "Registry revision 172f715ccd73 · read-only",
+        "staleView": {
+          "rows": 0,
+          "catalogState": "Catalog was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry.",
+          "inspector": "Inspector (family-001) was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry."
+        },
+        "revisionAfter": "Registry revision 34bce863f6e0 · read-only",
+        "selectedAfter": "family-001"
+      },
+      "expected": "Stale view has 0 rows and no record; after Reload the revision changes and family-001 is selected again",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-409-keyboard-1-stale.png",
+        "screenshots/D-409-keyboard-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "D5-keyboard",
+      "area": "recovery",
+      "title": "Focus after Reload",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After D4, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "p#catalog-state",
+        "after": "button[family=family-001]"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Reload button disappears",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-409-keyboard-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E1-1500x900",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 1500,
+          "scrollWidth": 1500,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 5,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 206,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 4788
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 512,
+            "left": 675
+          },
+          "docHeight": 4965
+        },
+        "inspector": {
+          "clientWidth": 1500,
+          "scrollWidth": 1500,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 5,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 206,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 4788
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 7387,
+            "left": 675
+          },
+          "docHeight": 7564
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-1-top.png",
+        "screenshots/E-1500x900-2-inspector-long-family.png",
+        "screenshots/E-1500x900-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E2-1500x900",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 662,
+          "nameRight": 646,
+          "nameScrollWidth": 617,
+          "nameClientWidth": 617
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E3-1500x900",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 5,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 5,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-1-top.png",
+        "screenshots/E-1500x900-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E4-1500x900",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClippedCount": [
+          0,
+          0,
+          0
+        ],
+        "paneHorizontalScroll": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-1-top.png",
+        "screenshots/E-1500x900-2-inspector-long-family.png",
+        "screenshots/E-1500x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E5-1500x900",
+      "area": "overflow",
+      "title": "Inspector scrolling: page scroll only, no independent pane scroll",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Compare pane heights with a long Inspector"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 165,
+          "height": 4788
+        },
+        "inspectorPane": {
+          "top": 165,
+          "height": 7387,
+          "left": 675
+        },
+        "docHeight": 7564,
+        "badge": {
+          "width": 408,
+          "height": 38
+        },
+        "firstRowTop": 548,
+        "rowHeights": [
+          122,
+          206
+        ],
+        "inspectorTallerByPx": 2599
+      },
+      "expected": "Long Inspector does not leave a catalog gap larger than one viewport height",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-1500x900-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E1-1180x820",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 1180,
+          "scrollWidth": 1180,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 4,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 273,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 5346
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 512,
+            "left": 532
+          },
+          "docHeight": 5523
+        },
+        "inspector": {
+          "clientWidth": 1180,
+          "scrollWidth": 1180,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 4,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 273,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 5346
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 8969,
+            "left": 532
+          },
+          "docHeight": 9146
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1180x820-1-top.png",
+        "screenshots/E-1180x820-2-inspector-long-family.png",
+        "screenshots/E-1180x820-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E2-1180x820",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 519,
+          "nameRight": 503,
+          "nameScrollWidth": 474,
+          "nameClientWidth": 474
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1180x820-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E3-1180x820",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 4,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 4,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1180x820-1-top.png",
+        "screenshots/E-1180x820-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E4-1180x820",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClippedCount": [
+          0,
+          0,
+          0
+        ],
+        "paneHorizontalScroll": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1180x820-1-top.png",
+        "screenshots/E-1180x820-2-inspector-long-family.png",
+        "screenshots/E-1180x820-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E5-1180x820",
+      "area": "overflow",
+      "title": "Inspector scrolling: page scroll only, no independent pane scroll",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Compare pane heights with a long Inspector"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 165,
+          "height": 5346
+        },
+        "inspectorPane": {
+          "top": 165,
+          "height": 8969,
+          "left": 532
+        },
+        "docHeight": 9146,
+        "badge": {
+          "width": 408,
+          "height": 38
+        },
+        "firstRowTop": 548,
+        "rowHeights": [
+          122,
+          273
+        ],
+        "inspectorTallerByPx": 3623
+      },
+      "expected": "Long Inspector does not leave a catalog gap larger than one viewport height",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-1180x820-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E1-900x900",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 5,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 352,
+            "height": 59
+          },
+          "firstRowTop": 622,
+          "rowHeightMax": 186,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 185,
+            "height": 4390
+          },
+          "inspectorPane": {
+            "top": 4587,
+            "height": 884,
+            "left": 8
+          },
+          "docHeight": 5479
+        },
+        "inspector": {
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 0,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 352,
+            "height": 59
+          },
+          "firstRowTop": 622,
+          "rowHeightMax": 186,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 185,
+            "height": 4390
+          },
+          "inspectorPane": {
+            "top": 4587,
+            "height": 7338,
+            "left": 8
+          },
+          "docHeight": 11933
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png",
+        "screenshots/E-900x900-2-inspector-long-family.png",
+        "screenshots/E-900x900-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E2-900x900",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 891,
+          "nameRight": 875,
+          "nameScrollWidth": 850,
+          "nameClientWidth": 850
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E3-900x900",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 5,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 0,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png",
+        "screenshots/E-900x900-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E4-900x900",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClippedCount": [
+          0,
+          0,
+          0
+        ],
+        "paneHorizontalScroll": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png",
+        "screenshots/E-900x900-2-inspector-long-family.png",
+        "screenshots/E-900x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E5-900x900",
+      "area": "overflow",
+      "title": "First catalog row position on the narrow layout",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Measure document position of the first family row"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 185,
+          "height": 4390
+        },
+        "inspectorPane": {
+          "top": 4587,
+          "height": 7338,
+          "left": 8
+        },
+        "docHeight": 11933,
+        "badge": {
+          "width": 352,
+          "height": 59
+        },
+        "firstRowTop": 622,
+        "rowHeights": [
+          122,
+          186
+        ]
+      },
+      "expected": "First family row starts within the first viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png"
+      ],
+      "e2_ref": "E2-04",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E1-390x844",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 3,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 358,
+            "height": 59
+          },
+          "firstRowTop": 732,
+          "rowHeightMax": 377,
+          "rowHeightMin": 169,
+          "catalogPane": {
+            "top": 252,
+            "height": 6665
+          },
+          "inspectorPane": {
+            "top": 6929,
+            "height": 828,
+            "left": 8
+          },
+          "docHeight": 7765
+        },
+        "inspector": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 0,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 358,
+            "height": 59
+          },
+          "firstRowTop": 732,
+          "rowHeightMax": 377,
+          "rowHeightMin": 169,
+          "catalogPane": {
+            "top": 252,
+            "height": 6665
+          },
+          "inspectorPane": {
+            "top": 6929,
+            "height": 14076,
+            "left": 8
+          },
+          "docHeight": 21013
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png",
+        "screenshots/E-390x844-2-inspector-long-family.png",
+        "screenshots/E-390x844-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E2-390x844",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 381,
+          "nameRight": 365,
+          "nameScrollWidth": 340,
+          "nameClientWidth": 340
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E3-390x844",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 3,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 0,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png",
+        "screenshots/E-390x844-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E4-390x844",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClippedCount": [
+          0,
+          0,
+          0
+        ],
+        "paneHorizontalScroll": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png",
+        "screenshots/E-390x844-2-inspector-long-family.png",
+        "screenshots/E-390x844-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area.",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "E5-390x844",
+      "area": "overflow",
+      "title": "First catalog row position on the narrow layout",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Measure document position of the first family row"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 252,
+          "height": 6665
+        },
+        "inspectorPane": {
+          "top": 6929,
+          "height": 14076,
+          "left": 8
+        },
+        "docHeight": 21013,
+        "badge": {
+          "width": 358,
+          "height": 59
+        },
+        "firstRowTop": 732,
+        "rowHeights": [
+          169,
+          377
+        ]
+      },
+      "expected": "First family row starts within the first viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png"
+      ],
+      "e2_ref": "E2-04",
+      "note": "",
+      "part": "ui2a-replay"
+    },
+    {
+      "id": "R0.1-1500x900",
+      "area": "containment",
+      "title": "All 60 rows: names, categories, both statuses, counts fit row and pane",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Load the second page (60 rows)",
+        "Scan descendants of every row and pane, and the viewport"
+      ],
+      "measurements": {
+        "catalog": {
+          "paneClipped": [],
+          "rowClipped": [],
+          "offscreen": [],
+          "paneScroll": [],
+          "scrollWidth": 1500,
+          "clientWidth": 1500
+        },
+        "family003Chips": [
+          {
+            "text": "Inventory: Unknown (not recorded) · UNKNOWN",
+            "right": 357,
+            "rowRight": 662,
+            "inside": true
+          },
+          {
+            "text": "Verification: Reported · REPORTED",
+            "right": 606,
+            "rowRight": 662,
+            "inside": true
+          }
+        ]
+      },
+      "expected": "0 paneClipped, 0 row overflow, 0 offscreen-x, no pane horizontal scroll; full Verification chip inside the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-1500x900-1-unbroken-row.png"
+      ],
+      "e2_ref": "R0.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.2-1500x900",
+      "area": "containment",
+      "title": "Inspector long fields readable, wrapped, reachable by vertical scroll",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-003 (long unbroken summary, categories, package id/label, claim, evidence)",
+        "Scroll the Inspector top to bottom in viewport steps, scanning each step"
+      ],
+      "measurements": {
+        "steps": 2,
+        "failingSteps": [],
+        "tokensPresent": {
+          "packageId": true,
+          "claimValue": true,
+          "unavailableFields": true
+        }
+      },
+      "expected": "Every step: 0 paneClipped, 0 offscreen-x, no pane horizontal scroll; long values present in full",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-1500x900-2-inspector-01.png"
+      ],
+      "e2_ref": "R0.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.1-1180x820",
+      "area": "containment",
+      "title": "All 60 rows: names, categories, both statuses, counts fit row and pane",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Load the second page (60 rows)",
+        "Scan descendants of every row and pane, and the viewport"
+      ],
+      "measurements": {
+        "catalog": {
+          "paneClipped": [],
+          "rowClipped": [],
+          "offscreen": [],
+          "paneScroll": [],
+          "scrollWidth": 1180,
+          "clientWidth": 1180
+        },
+        "family003Chips": [
+          {
+            "text": "Inventory: Unknown (not recorded) · UNKNOWN",
+            "right": 357,
+            "rowRight": 519,
+            "inside": true
+          },
+          {
+            "text": "Verification: Reported · REPORTED",
+            "right": 270,
+            "rowRight": 519,
+            "inside": true
+          }
+        ]
+      },
+      "expected": "0 paneClipped, 0 row overflow, 0 offscreen-x, no pane horizontal scroll; full Verification chip inside the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-1180x820-1-unbroken-row.png"
+      ],
+      "e2_ref": "R0.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.2-1180x820",
+      "area": "containment",
+      "title": "Inspector long fields readable, wrapped, reachable by vertical scroll",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Select family-003 (long unbroken summary, categories, package id/label, claim, evidence)",
+        "Scroll the Inspector top to bottom in viewport steps, scanning each step"
+      ],
+      "measurements": {
+        "steps": 3,
+        "failingSteps": [],
+        "tokensPresent": {
+          "packageId": true,
+          "claimValue": true,
+          "unavailableFields": true
+        }
+      },
+      "expected": "Every step: 0 paneClipped, 0 offscreen-x, no pane horizontal scroll; long values present in full",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-1180x820-2-inspector-01.png",
+        "screenshots/M-R0-1180x820-2-inspector-02.png",
+        "screenshots/M-R0-1180x820-2-inspector-03.png"
+      ],
+      "e2_ref": "R0.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.1-901x900",
+      "area": "containment",
+      "title": "All 60 rows: names, categories, both statuses, counts fit row and pane",
+      "viewport": "901x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Load the second page (60 rows)",
+        "Scan descendants of every row and pane, and the viewport"
+      ],
+      "measurements": {
+        "catalog": {
+          "paneClipped": [],
+          "rowClipped": [],
+          "offscreen": [],
+          "paneScroll": [],
+          "scrollWidth": 901,
+          "clientWidth": 901
+        },
+        "family003Chips": [
+          {
+            "text": "Inventory: Unknown (not recorded) · UNKNOWN",
+            "right": 357,
+            "rowRight": 395,
+            "inside": true
+          },
+          {
+            "text": "Verification: Reported · REPORTED",
+            "right": 270,
+            "rowRight": 395,
+            "inside": true
+          }
+        ]
+      },
+      "expected": "0 paneClipped, 0 row overflow, 0 offscreen-x, no pane horizontal scroll; full Verification chip inside the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-901x900-1-unbroken-row.png"
+      ],
+      "e2_ref": "R0.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.2-901x900",
+      "area": "containment",
+      "title": "Inspector long fields readable, wrapped, reachable by vertical scroll",
+      "viewport": "901x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-003 (long unbroken summary, categories, package id/label, claim, evidence)",
+        "Scroll the Inspector top to bottom in viewport steps, scanning each step"
+      ],
+      "measurements": {
+        "steps": 3,
+        "failingSteps": [],
+        "tokensPresent": {
+          "packageId": true,
+          "claimValue": true,
+          "unavailableFields": true
+        }
+      },
+      "expected": "Every step: 0 paneClipped, 0 offscreen-x, no pane horizontal scroll; long values present in full",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-901x900-2-inspector-01.png"
+      ],
+      "e2_ref": "R0.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.1-900x900",
+      "area": "containment",
+      "title": "All 60 rows: names, categories, both statuses, counts fit row and pane",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Load the second page (60 rows)",
+        "Scan descendants of every row and pane, and the viewport"
+      ],
+      "measurements": {
+        "catalog": {
+          "paneClipped": [],
+          "rowClipped": [],
+          "offscreen": [],
+          "paneScroll": [],
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "family003Chips": [
+          {
+            "text": "Inventory: Unknown (not recorded) · UNKNOWN",
+            "right": 353,
+            "rowRight": 891,
+            "inside": true
+          },
+          {
+            "text": "Verification: Reported · REPORTED",
+            "right": 602,
+            "rowRight": 891,
+            "inside": true
+          }
+        ]
+      },
+      "expected": "0 paneClipped, 0 row overflow, 0 offscreen-x, no pane horizontal scroll; full Verification chip inside the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-900x900-1-unbroken-row.png"
+      ],
+      "e2_ref": "R0.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.2-900x900",
+      "area": "containment",
+      "title": "Inspector long fields readable, wrapped, reachable by vertical scroll",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-003 (long unbroken summary, categories, package id/label, claim, evidence)",
+        "Scroll the Inspector top to bottom in viewport steps, scanning each step"
+      ],
+      "measurements": {
+        "steps": 3,
+        "failingSteps": [],
+        "tokensPresent": {
+          "packageId": true,
+          "claimValue": true,
+          "unavailableFields": true
+        }
+      },
+      "expected": "Every step: 0 paneClipped, 0 offscreen-x, no pane horizontal scroll; long values present in full",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-900x900-2-inspector-01.png"
+      ],
+      "e2_ref": "R0.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.1-899x900",
+      "area": "containment",
+      "title": "All 60 rows: names, categories, both statuses, counts fit row and pane",
+      "viewport": "899x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Load the second page (60 rows)",
+        "Scan descendants of every row and pane, and the viewport"
+      ],
+      "measurements": {
+        "catalog": {
+          "paneClipped": [],
+          "rowClipped": [],
+          "offscreen": [],
+          "paneScroll": [],
+          "scrollWidth": 899,
+          "clientWidth": 899
+        },
+        "family003Chips": [
+          {
+            "text": "Inventory: Unknown (not recorded) · UNKNOWN",
+            "right": 353,
+            "rowRight": 890,
+            "inside": true
+          },
+          {
+            "text": "Verification: Reported · REPORTED",
+            "right": 602,
+            "rowRight": 890,
+            "inside": true
+          }
+        ]
+      },
+      "expected": "0 paneClipped, 0 row overflow, 0 offscreen-x, no pane horizontal scroll; full Verification chip inside the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-899x900-1-unbroken-row.png"
+      ],
+      "e2_ref": "R0.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.2-899x900",
+      "area": "containment",
+      "title": "Inspector long fields readable, wrapped, reachable by vertical scroll",
+      "viewport": "899x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-003 (long unbroken summary, categories, package id/label, claim, evidence)",
+        "Scroll the Inspector top to bottom in viewport steps, scanning each step"
+      ],
+      "measurements": {
+        "steps": 3,
+        "failingSteps": [],
+        "tokensPresent": {
+          "packageId": true,
+          "claimValue": true,
+          "unavailableFields": true
+        }
+      },
+      "expected": "Every step: 0 paneClipped, 0 offscreen-x, no pane horizontal scroll; long values present in full",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-899x900-2-inspector-01.png"
+      ],
+      "e2_ref": "R0.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.1-390x844",
+      "area": "containment",
+      "title": "All 60 rows: names, categories, both statuses, counts fit row and pane",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Open long catalog",
+        "Load the second page (60 rows)",
+        "Scan descendants of every row and pane, and the viewport"
+      ],
+      "measurements": {
+        "catalog": {
+          "paneClipped": [],
+          "rowClipped": [],
+          "offscreen": [],
+          "paneScroll": [],
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "family003Chips": [
+          {
+            "text": "Inventory: Unknown (not recorded) · UNKNOWN",
+            "right": 353,
+            "rowRight": 381,
+            "inside": true
+          },
+          {
+            "text": "Verification: Reported · REPORTED",
+            "right": 266,
+            "rowRight": 381,
+            "inside": true
+          }
+        ]
+      },
+      "expected": "0 paneClipped, 0 row overflow, 0 offscreen-x, no pane horizontal scroll; full Verification chip inside the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-390x844-1-unbroken-row.png"
+      ],
+      "e2_ref": "R0.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R0.2-390x844",
+      "area": "containment",
+      "title": "Inspector long fields readable, wrapped, reachable by vertical scroll",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Select family-003 (long unbroken summary, categories, package id/label, claim, evidence)",
+        "Scroll the Inspector top to bottom in viewport steps, scanning each step"
+      ],
+      "measurements": {
+        "steps": 4,
+        "failingSteps": [],
+        "tokensPresent": {
+          "packageId": true,
+          "claimValue": true,
+          "unavailableFields": true
+        }
+      },
+      "expected": "Every step: 0 paneClipped, 0 offscreen-x, no pane horizontal scroll; long values present in full",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R0-390x844-2-inspector-01.png",
+        "screenshots/M-R0-390x844-2-inspector-02.png",
+        "screenshots/M-R0-390x844-2-inspector-03.png",
+        "screenshots/M-R0-390x844-2-inspector-04.png"
+      ],
+      "e2_ref": "R0.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "BP-899",
+      "area": "breakpoint",
+      "title": "CSS layout, Back control and JS focus agree at the breakpoint",
+      "viewport": "899x900",
+      "input": "mouse",
+      "steps": [
+        "Open",
+        "Read layout and Back visibility",
+        "Select family-001",
+        "Read focus"
+      ],
+      "measurements": {
+        "stacked": true,
+        "backVisible": true,
+        "focusAfterSelect": "inspector-title"
+      },
+      "expected": "≤900: stacked + Back + focus on Inspector heading; 901: two columns, no Back, focus stays on the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-BP-899x900-after-select.png"
+      ],
+      "e2_ref": "§5",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "BP-900",
+      "area": "breakpoint",
+      "title": "CSS layout, Back control and JS focus agree at the breakpoint",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Open",
+        "Read layout and Back visibility",
+        "Select family-001",
+        "Read focus"
+      ],
+      "measurements": {
+        "stacked": true,
+        "backVisible": true,
+        "focusAfterSelect": "inspector-title"
+      },
+      "expected": "≤900: stacked + Back + focus on Inspector heading; 901: two columns, no Back, focus stays on the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-BP-900x900-after-select.png"
+      ],
+      "e2_ref": "§5",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "BP-901",
+      "area": "breakpoint",
+      "title": "CSS layout, Back control and JS focus agree at the breakpoint",
+      "viewport": "901x900",
+      "input": "mouse",
+      "steps": [
+        "Open",
+        "Read layout and Back visibility",
+        "Select family-001",
+        "Read focus"
+      ],
+      "measurements": {
+        "stacked": false,
+        "backVisible": false,
+        "focusAfterSelect": "family-001"
+      },
+      "expected": "≤900: stacked + Back + focus on Inspector heading; 901: two columns, no Back, focus stays on the row",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-BP-901x900-after-select.png"
+      ],
+      "e2_ref": "§5",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.1-entry-390x844",
+      "area": "return",
+      "title": "After selection the Inspector heading and Back are visible without scrolling",
+      "viewport": "390x844",
+      "input": "touch (tap)",
+      "steps": [
+        "60 rows loaded",
+        "Scroll family-020 into view",
+        "Select it"
+      ],
+      "measurements": {
+        "inspectorPaneTop": 16,
+        "backVisible": true,
+        "backLabel": "Back to selected family",
+        "focused": "inspector-title",
+        "state": {
+          "scrollY": 12706,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 14661,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 40,
+          "inspectorTitleInView": true,
+          "selected": "family-020",
+          "selectedRowTop": -7867,
+          "selectedRowInView": false
+        }
+      },
+      "expected": "Inspector pane top at the 16 px inset (±4); Back visible; focus on the Inspector heading",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1-390x844-1-before-select.png",
+        "screenshots/M-R1-390x844-2-after-select.png"
+      ],
+      "e2_ref": "R1.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.1-back-390x844",
+      "area": "return",
+      "title": "One action returns to the selected row from deep in the Inspector",
+      "viewport": "390x844",
+      "input": "touch (tap)",
+      "steps": [
+        "Scroll 1800px into the Inspector",
+        "Back is still visible (sticky)",
+        "Activate Back once"
+      ],
+      "measurements": {
+        "deep": {
+          "scrollY": 13817,
+          "backTop": 16,
+          "backVisible": true
+        },
+        "requestsDuringBack": 0,
+        "focused": "family-020",
+        "selected": "true",
+        "selectedCount": 1,
+        "rowTopBefore": 177.1,
+        "rowTopAfter": 177.1,
+        "scrollBefore": 4662,
+        "scrollAfter": 4662,
+        "catalogState": "60 families shown."
+      },
+      "expected": "0 wheel steps, 0 requests; focus on family-020 option; aria-selected=true (only one); 60 rows kept",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1-390x844-3-deep-in-inspector.png",
+        "screenshots/M-R1-390x844-4-after-back.png"
+      ],
+      "e2_ref": "R1.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-anchor-390x844",
+      "area": "return",
+      "title": "Row anchor restored within ±4 px of its offset before selection",
+      "viewport": "390x844",
+      "input": "touch (tap)",
+      "steps": [
+        "Compare family-020 viewport top before selection and after Back"
+      ],
+      "measurements": {
+        "before": 177.1,
+        "after": 177.1
+      },
+      "expected": "|after − before| ≤ 4 CSS px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1-390x844-1-before-select.png",
+        "screenshots/M-R1-390x844-4-after-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.1-entry-900x900",
+      "area": "return",
+      "title": "After selection the Inspector heading and Back are visible without scrolling",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "60 rows loaded",
+        "Scroll family-020 into view",
+        "Select it"
+      ],
+      "measurements": {
+        "inspectorPaneTop": 16,
+        "backVisible": true,
+        "backLabel": "Back to selected family",
+        "focused": "inspector-title",
+        "state": {
+          "scrollY": 8312,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 9893,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 40,
+          "inspectorTitleInView": true,
+          "selected": "family-020",
+          "selectedRowTop": -5091,
+          "selectedRowInView": false
+        }
+      },
+      "expected": "Inspector pane top at the 16 px inset (±4); Back visible; focus on the Inspector heading",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1-900x900-1-before-select.png",
+        "screenshots/M-R1-900x900-2-after-select.png"
+      ],
+      "e2_ref": "R1.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.1-back-900x900",
+      "area": "return",
+      "title": "One action returns to the selected row from deep in the Inspector",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Scroll 1800px into the Inspector",
+        "Back is still visible (sticky)",
+        "Activate Back once"
+      ],
+      "measurements": {
+        "deep": {
+          "scrollY": 8993,
+          "backTop": 16,
+          "backVisible": true
+        },
+        "requestsDuringBack": 0,
+        "focused": "family-020",
+        "selected": "true",
+        "selectedCount": 1,
+        "rowTopBefore": 238.4,
+        "rowTopAfter": 238.4,
+        "scrollBefore": 2983,
+        "scrollAfter": 2983,
+        "catalogState": "60 families shown."
+      },
+      "expected": "0 wheel steps, 0 requests; focus on family-020 option; aria-selected=true (only one); 60 rows kept",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1-900x900-3-deep-in-inspector.png",
+        "screenshots/M-R1-900x900-4-after-back.png"
+      ],
+      "e2_ref": "R1.1",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-anchor-900x900",
+      "area": "return",
+      "title": "Row anchor restored within ±4 px of its offset before selection",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Compare family-020 viewport top before selection and after Back"
+      ],
+      "measurements": {
+        "before": 238.4,
+        "after": 238.4
+      },
+      "expected": "|after − before| ≤ 4 CSS px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1-900x900-1-before-select.png",
+        "screenshots/M-R1-900x900-4-after-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-partial-origin",
+      "area": "return",
+      "title": "Origin row only partly visible: returned row is fully visible",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Open; family-000 is cut by the viewport bottom",
+        "Select it",
+        "Back"
+      ],
+      "measurements": {
+        "originTopBottom": [
+          732.2,
+          949.0
+        ],
+        "returnedTop": 627.2,
+        "returnedBottom": 844.0,
+        "focused": "family-000"
+      },
+      "expected": "Row fully inside the viewport (R1.1); the ±4 px offset rule is applied only to fully visible origins",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-0-partial-origin-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "Interpretation for Friday: R1.1 'fully visible if it fits' vs R1.2 '±4 px' conflict only for partly visible origins.",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-evidence-pagination",
+      "area": "return",
+      "title": "Anchor restored after Inspector evidence pagination",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Select family-000",
+        "Load more evidence (Inspector grows)",
+        "Back"
+      ],
+      "measurements": {
+        "before": 327.2,
+        "after": 327.2,
+        "focused": "family-000"
+      },
+      "expected": "±4 px; focus on family-000",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-a-after-evidence-pagination-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-row-gone",
+      "area": "return",
+      "title": "Back when the origin row is not in the current list",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Select family-020",
+        "Search 'Tool 001' (row leaves the list)",
+        "Back"
+      ],
+      "measurements": {
+        "backLabel": "Back to Catalog",
+        "focused": "catalog-state",
+        "announcement": "The previous family is not in the current list."
+      },
+      "expected": "Label 'Back to Catalog'; focus on Catalog results; announces the missing family; no replacement family",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-b-row-gone-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-filter-change",
+      "area": "return",
+      "title": "After a filter change the row is re-anchored at the inset",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Clear the search",
+        "Back"
+      ],
+      "measurements": {
+        "rowTop": 16.1,
+        "focused": "family-020"
+      },
+      "expected": "Row top at 16 px (±4); focus on family-020",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-c-after-filter-change-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-new-revision",
+      "area": "return",
+      "title": "After a revision change Back uses fresh content and a new anchor",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Server switches revision",
+        "Select family-020 → 409",
+        "Reload",
+        "Back"
+      ],
+      "measurements": {
+        "rowTop": 16.1,
+        "focused": "family-020",
+        "status": "Registry revision 34bce863f6e0 · read-only"
+      },
+      "expected": "Row top at 16 px (±4); focus on family-020; new revision shown",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-d-new-revision-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-resize",
+      "area": "return",
+      "title": "After a resize the row is re-anchored and fully visible",
+      "viewport": "900→390",
+      "input": "mouse",
+      "steps": [
+        "Select family-010 at 900×900",
+        "Resize to 390×844",
+        "Back"
+      ],
+      "measurements": {
+        "row": {
+          "x": 9,
+          "y": 15.890625,
+          "width": 372,
+          "height": 216.734375
+        },
+        "focused": "family-010"
+      },
+      "expected": "Row fully inside the viewport; focus on family-010",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-e-resize-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.2-tall-row",
+      "area": "return",
+      "title": "A row taller than the viewport is aligned at the inset",
+      "viewport": "390x240",
+      "input": "mouse",
+      "steps": [
+        "Viewport 390×240",
+        "Select family-014 (6 long categories)",
+        "Back"
+      ],
+      "measurements": {
+        "rowHeight": 377,
+        "rowTop": 15.6,
+        "focused": "family-014"
+      },
+      "expected": "Row taller than the viewport; its top at 16 px (±4)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R1v-f-tall-row-back.png"
+      ],
+      "e2_ref": "R1.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.3-states-light",
+      "area": "states",
+      "title": "Six row states distinct; one selection; marker is a non-colour cue",
+      "viewport": "1500x900",
+      "input": "mouse+keyboard",
+      "steps": [
+        "idle",
+        "hover",
+        "selected (pointer away)",
+        "hover other while selected",
+        "selected+hover",
+        "keyboard focus unselected",
+        "keyboard focus selected"
+      ],
+      "measurements": {
+        "states": {
+          "idle": {
+            "background": "rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "outline": "none 0px",
+            "outlineColor": "rgb(28, 37, 40)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "false",
+            "focusVisible": false
+          },
+          "hover": {
+            "background": "color(srgb 0.951373 0.967647 0.972353)",
+            "shadow": "none",
+            "outline": "none 0px",
+            "outlineColor": "rgb(28, 37, 40)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "false",
+            "focusVisible": false
+          },
+          "selected": {
+            "background": "color(srgb 0.863843 0.909412 0.922588)",
+            "shadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+            "outline": "none 0px",
+            "outlineColor": "rgb(28, 37, 40)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "true",
+            "focusVisible": false
+          },
+          "selectedWhileOtherHovered": {
+            "background": "color(srgb 0.863843 0.909412 0.922588)",
+            "shadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+            "outline": "none 0px",
+            "outlineColor": "rgb(28, 37, 40)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "true",
+            "focusVisible": false
+          },
+          "hoverWhileSelected": {
+            "background": "color(srgb 0.951373 0.967647 0.972353)",
+            "shadow": "none",
+            "outline": "none 0px",
+            "outlineColor": "rgb(28, 37, 40)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "false",
+            "focusVisible": false
+          },
+          "selectedHover": {
+            "background": "color(srgb 0.863843 0.909412 0.922588)",
+            "shadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+            "outline": "none 0px",
+            "outlineColor": "rgb(28, 37, 40)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "true",
+            "focusVisible": false
+          },
+          "focusUnselected": {
+            "background": "rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "outline": "solid 3px",
+            "outlineColor": "rgb(163, 68, 10)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "false",
+            "focusVisible": true
+          },
+          "focusSelected": {
+            "background": "color(srgb 0.863843 0.909412 0.922588)",
+            "shadow": "rgb(7, 90, 114) 6px 0px 0px 0px inset",
+            "outline": "solid 3px",
+            "outlineColor": "rgb(163, 68, 10)",
+            "color": "rgb(28, 37, 40)",
+            "selected": "true",
+            "focusVisible": true
+          }
+        },
+        "ariaSelectedCount": 1
+      },
+      "expected": "Hover has no marker; selected keeps the inset marker in every combination; arrow focus does not select; 3 px outline; one aria-selected",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R13-light-1-idle.png",
+        "screenshots/M-R13-light-2-hover.png",
+        "screenshots/M-R13-light-3-selected.png",
+        "screenshots/M-R13-light-4-hover-other-while-selected.png",
+        "screenshots/M-R13-light-5-keyboard-focus-unselected.png",
+        "screenshots/M-R13-light-6-keyboard-focus-selected.png"
+      ],
+      "e2_ref": "R1.3",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.3-contrast-light",
+      "area": "states",
+      "title": "Contrast of state cues (input to token review, not token approval)",
+      "viewport": "1500x900",
+      "input": "computed",
+      "steps": [
+        "Compute WCAG contrast ratios from computed colours"
+      ],
+      "measurements": {
+        "markerVsSelectedBg": 6.18,
+        "markerVsSurface": 7.74,
+        "textOnSelected": 12.48,
+        "textOnHover": 14.45,
+        "focusOutlineVsSelectedBg": 4.95,
+        "hoverVsSelectedBg": 1.16
+      },
+      "expected": "Non-text cues ≥ 3:1 (marker vs surface, focus outline vs selected background); text ≥ 4.5:1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R13-light-3-selected.png"
+      ],
+      "e2_ref": "R1.3",
+      "note": "Palette and dark tokens remain a separate visual decision (spec R1.3); this records measured values only.",
+      "part": "m1"
+    },
+    {
+      "id": "R1.3-states-dark",
+      "area": "states",
+      "title": "Six row states distinct; one selection; marker is a non-colour cue",
+      "viewport": "1500x900",
+      "input": "mouse+keyboard",
+      "steps": [
+        "idle",
+        "hover",
+        "selected (pointer away)",
+        "hover other while selected",
+        "selected+hover",
+        "keyboard focus unselected",
+        "keyboard focus selected"
+      ],
+      "measurements": {
+        "states": {
+          "idle": {
+            "background": "rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "outline": "none 0px",
+            "outlineColor": "rgb(243, 246, 247)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "false",
+            "focusVisible": false
+          },
+          "hover": {
+            "background": "color(srgb 0.127843 0.198039 0.228627)",
+            "shadow": "none",
+            "outline": "none 0px",
+            "outlineColor": "rgb(243, 246, 247)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "false",
+            "focusVisible": false
+          },
+          "selected": {
+            "background": "color(srgb 0.167373 0.258039 0.294274)",
+            "shadow": "rgb(139, 212, 235) 6px 0px 0px 0px inset",
+            "outline": "none 0px",
+            "outlineColor": "rgb(243, 246, 247)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "true",
+            "focusVisible": false
+          },
+          "selectedWhileOtherHovered": {
+            "background": "color(srgb 0.167373 0.258039 0.294274)",
+            "shadow": "rgb(139, 212, 235) 6px 0px 0px 0px inset",
+            "outline": "none 0px",
+            "outlineColor": "rgb(243, 246, 247)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "true",
+            "focusVisible": false
+          },
+          "hoverWhileSelected": {
+            "background": "color(srgb 0.127843 0.198039 0.228627)",
+            "shadow": "none",
+            "outline": "none 0px",
+            "outlineColor": "rgb(243, 246, 247)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "false",
+            "focusVisible": false
+          },
+          "selectedHover": {
+            "background": "color(srgb 0.167373 0.258039 0.294274)",
+            "shadow": "rgb(139, 212, 235) 6px 0px 0px 0px inset",
+            "outline": "none 0px",
+            "outlineColor": "rgb(243, 246, 247)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "true",
+            "focusVisible": false
+          },
+          "focusUnselected": {
+            "background": "rgba(0, 0, 0, 0)",
+            "shadow": "none",
+            "outline": "solid 3px",
+            "outlineColor": "rgb(255, 210, 135)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "false",
+            "focusVisible": true
+          },
+          "focusSelected": {
+            "background": "color(srgb 0.167373 0.258039 0.294274)",
+            "shadow": "rgb(139, 212, 235) 6px 0px 0px 0px inset",
+            "outline": "solid 3px",
+            "outlineColor": "rgb(255, 210, 135)",
+            "color": "rgb(243, 246, 247)",
+            "selected": "true",
+            "focusVisible": true
+          }
+        },
+        "ariaSelectedCount": 1
+      },
+      "expected": "Hover has no marker; selected keeps the inset marker in every combination; arrow focus does not select; 3 px outline; one aria-selected",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R13-dark-1-idle.png",
+        "screenshots/M-R13-dark-2-hover.png",
+        "screenshots/M-R13-dark-3-selected.png",
+        "screenshots/M-R13-dark-4-hover-other-while-selected.png",
+        "screenshots/M-R13-dark-5-keyboard-focus-unselected.png",
+        "screenshots/M-R13-dark-6-keyboard-focus-selected.png"
+      ],
+      "e2_ref": "R1.3",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.3-contrast-dark",
+      "area": "states",
+      "title": "Contrast of state cues (input to token review, not token approval)",
+      "viewport": "1500x900",
+      "input": "computed",
+      "steps": [
+        "Compute WCAG contrast ratios from computed colours"
+      ],
+      "measurements": {
+        "markerVsSelectedBg": 6.43,
+        "markerVsSurface": 8.94,
+        "textOnSelected": 9.78,
+        "textOnHover": 12.16,
+        "focusOutlineVsSelectedBg": 7.49,
+        "hoverVsSelectedBg": 1.24
+      },
+      "expected": "Non-text cues ≥ 3:1 (marker vs surface, focus outline vs selected background); text ≥ 4.5:1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R13-dark-3-selected.png"
+      ],
+      "e2_ref": "R1.3",
+      "note": "Palette and dark tokens remain a separate visual decision (spec R1.3); this records measured values only.",
+      "part": "m1"
+    },
+    {
+      "id": "R1.5-single",
+      "area": "recovery",
+      "title": "Shared 503: one explanation, one primary action, one live region with the detail",
+      "viewport": "1500x900",
+      "input": "-",
+      "steps": [
+        "Open with the Registry missing"
+      ],
+      "measurements": {
+        "detailCount": 1,
+        "visibleRecoveryButtons": [
+          "Retry Registry"
+        ],
+        "liveRegionsWithDetail": [
+          "registry-status"
+        ],
+        "categoryHint": "Categories unavailable.",
+        "catalogState": "No Registry data shown.",
+        "ariaSnapshotExcerpt": "- banner:\n  - paragraph: Maya Toolkit · published Registry\n  - heading \"ToolVault\" [level=1]\n  - paragraph: \"Registry browser: tool families, statuses and family-scoped evidence\"\n  - text: Read-only · no Maya connection · nothing is installed or run\n- status:\n  - strong: Registry unavailable — HTTP 503 · catalog_unavailable\n  - text: No Registry data is shown. Retry when the Registry is available.\n- button \"Retry Registry\"\n- status\n- main:\n  - region \"▣Catalog\":\n    - heading \"▣Catalog\" [level=2]\n    - paragraph: Tool families published in the Registry.\n    - text: Search families\n    - search"
+      },
+      "expected": "1 detail, 1 'Retry Registry', 1 live region (#registry-status)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R14-1-shared-503.png"
+      ],
+      "e2_ref": "R1.5",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.4-repeat-503",
+      "area": "recovery",
+      "title": "Recovery fails again: the persistent Retry action keeps focus",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Activate Retry Registry while the Registry is still missing"
+      ],
+      "measurements": {
+        "focused": "reload",
+        "label": "Retry Registry"
+      },
+      "expected": "Focus on #reload labelled 'Retry Registry'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R14-2-repeat-503.png"
+      ],
+      "e2_ref": "R1.4",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.4-user-moves",
+      "area": "recovery",
+      "title": "Duplicate activation ignored; focus the user chose is preserved",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Retry Registry (slow)",
+        "Activate again while busy",
+        "Move focus to Search",
+        "Wait for completion"
+      ],
+      "measurements": {
+        "ariaDisabledWhileBusy": "true",
+        "extraCatalogRequests": 0,
+        "focused": "search",
+        "announcement": "Registry data loaded."
+      },
+      "expected": "aria-disabled while busy; 0 extra requests; focus stays on Search",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R14-3-user-moved-focus.png"
+      ],
+      "e2_ref": "R1.4",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R1.4-404-after-reload",
+      "area": "recovery",
+      "title": "Previous family returns 404 after Reload (Inspector origin)",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-000",
+        "Revision changes; Load more evidence → 409",
+        "Reload; detail answers 404 (intercepted)"
+      ],
+      "measurements": {
+        "focusAtOnset": "inspector-message",
+        "focused": "inspector-message",
+        "message": "Inspector (Tool 000 production UV unwrapping seam optimisation and texel density balancing helper for large asset sets (family-000)): not found in the current Registry revision (HTTP 404 · not_found).",
+        "retryVisible": true
+      },
+      "expected": "Onset focus not body; after Reload focus on the detail error heading; Retry reachable; no replacement family",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R14-4-404-after-reload.png"
+      ],
+      "e2_ref": "R1.4",
+      "note": "404 is an intercepted response (route); the 409 is real.",
+      "part": "m1"
+    },
+    {
+      "id": "R1.4-empty",
+      "area": "recovery",
+      "title": "Recovery into an empty Registry focuses the empty-state heading",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Registry missing → empty Registry",
+        "Retry Registry by keyboard"
+      ],
+      "measurements": {
+        "focused": "catalog-state",
+        "focusVisible": true
+      },
+      "expected": "Focus on #catalog-state with a visible indicator",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R14-5-empty-after-retry.png"
+      ],
+      "e2_ref": "R1.4",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.2-multiple",
+      "area": "evidence",
+      "title": "Several records in one append: one boundary at the first new record; list exhausted",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-007 (25 records)",
+        "Load more"
+      ],
+      "measurements": {
+        "labelAt": [
+          "20"
+        ],
+        "focused": "evidence-20",
+        "announcement": "5 new evidence records loaded; 25 of 25 shown.",
+        "loadMoreVisible": false
+      },
+      "expected": "Label on index 20 only; focus on it; announcement '5 new evidence records loaded; 25 of 25 shown.'; no Load more",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R22-1-multiple-append.png"
+      ],
+      "e2_ref": "R2.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.2-failed",
+      "area": "evidence",
+      "title": "Failed continuation: error and recovery shown, no boundary marker",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select family-000",
+        "Load more → intercepted 503"
+      ],
+      "measurements": {
+        "labels": 0,
+        "focused": "inspector-title",
+        "text": "e grades do not set the verification status.\n\nThe Registry is unavailable (HTTP 503 · catalog_unavailable). No data is shown. Retry later.\n\nReload this record\nNot provided by the Registry\nSources\nUnavailable in Registry mode\nSource preview\nUnavailable in Registry mode\nCompatibility\nUnavailable in Registry mode\nInstalled state\nUnavailable in Registry mode\nFamily license\nUnavailable in Registry mode"
+      },
+      "expected": "0 labels; Reload this record visible; focus not body",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R22-2-failed-continuation.png"
+      ],
+      "e2_ref": "R2.2",
+      "note": "503 on the evidence route is intercepted.",
+      "part": "m1"
+    },
+    {
+      "id": "R2.2-selection-change",
+      "area": "evidence",
+      "title": "Selection change during a continuation: no marker on the new family",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Load more (slow)",
+        "Select family-001 before it returns"
+      ],
+      "measurements": {
+        "labels": 0,
+        "title": "Tool 001",
+        "focused": "family-001"
+      },
+      "expected": "0 labels; Inspector shows Tool 001",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R22-3-selection-change.png"
+      ],
+      "e2_ref": "R2.2",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-1500x900",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "1500x900",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          1069,
+          33,
+          408,
+          38
+        ],
+        "title": [
+          24,
+          16,
+          520,
+          72
+        ],
+        "radius": 999,
+        "fontSize": "13.6px",
+        "vw": 1500,
+        "overlap": false,
+        "ownRow": false,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-1500x900-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-1180x820",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "1180x820",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          749,
+          33,
+          408,
+          38
+        ],
+        "title": [
+          24,
+          16,
+          520,
+          72
+        ],
+        "radius": 999,
+        "fontSize": "13.6px",
+        "vw": 1180,
+        "overlap": false,
+        "ownRow": false,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-1180x820-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-900x900",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "900x900",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          524,
+          16,
+          352,
+          59
+        ],
+        "title": [
+          24,
+          16,
+          484,
+          96
+        ],
+        "radius": 5.6,
+        "fontSize": "13.6px",
+        "vw": 900,
+        "overlap": false,
+        "ownRow": false,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-900x900-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-390x844",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "390x844",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          16,
+          120,
+          358,
+          59
+        ],
+        "title": [
+          16,
+          16,
+          358,
+          96
+        ],
+        "radius": 5.6,
+        "fontSize": "13.6px",
+        "vw": 390,
+        "overlap": false,
+        "ownRow": true,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-390x844-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-750x450-1500@200%",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "750x450 (1500@200% equivalent)",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          421,
+          16,
+          305,
+          59
+        ],
+        "title": [
+          24,
+          16,
+          381,
+          96
+        ],
+        "radius": 5.6,
+        "fontSize": "13.6px",
+        "vw": 750,
+        "overlap": false,
+        "ownRow": false,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-750x450-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "Zoom emulated by the equivalent CSS viewport; browser zoom itself not driven.",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-450x450-900@200%",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "450x450 (900@200% equivalent)",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          16,
+          120,
+          408,
+          38
+        ],
+        "title": [
+          16,
+          16,
+          418,
+          96
+        ],
+        "radius": 5.6,
+        "fontSize": "13.6px",
+        "vw": 450,
+        "overlap": false,
+        "ownRow": true,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-450x450-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "Zoom emulated by the equivalent CSS viewport; browser zoom itself not driven.",
+      "part": "m1"
+    },
+    {
+      "id": "R2.3-195x422-390@200%",
+      "area": "badge",
+      "title": "Read-only badge coherent: no overlap, no offscreen text",
+      "viewport": "195x422 (390@200% equivalent)",
+      "input": "-",
+      "steps": [
+        "Open",
+        "Measure badge and title block"
+      ],
+      "measurements": {
+        "badge": [
+          16,
+          187,
+          163,
+          79
+        ],
+        "title": [
+          16,
+          16,
+          163,
+          163
+        ],
+        "radius": 5.6,
+        "fontSize": "13.6px",
+        "vw": 195,
+        "overlap": false,
+        "ownRow": true,
+        "offscreen": false,
+        "text": "Read-only · no Maya connection · nothing is installed or run"
+      },
+      "expected": "No overlap/offscreen; text and size unchanged; ≤900 rectangular; ≤640 own row under the title",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/M-R23-195x422-header.png"
+      ],
+      "e2_ref": "R2.3",
+      "note": "Zoom emulated by the equivalent CSS viewport; browser zoom itself not driven.",
+      "part": "m1"
+    },
+    {
+      "id": "X-swipe",
+      "area": "limits",
+      "title": "Real touch swipe and momentum scrolling",
+      "viewport": "-",
+      "input": "-",
+      "steps": [],
+      "measurements": {},
+      "expected": "-",
+      "result": "BLOCKED",
+      "evidence": [],
+      "e2_ref": "R1.1",
+      "note": "Headless Chromium has no real swipe; touch emulation covers tap only, scrolling used the wheel.",
+      "part": "m1"
+    },
+    {
+      "id": "X-screen-reader",
+      "area": "limits",
+      "title": "Screen-reader announcement of recovery and evidence messages",
+      "viewport": "-",
+      "input": "-",
+      "steps": [],
+      "measurements": {},
+      "expected": "-",
+      "result": "BLOCKED",
+      "evidence": [],
+      "e2_ref": "R1.5/R2.2",
+      "note": "No screen reader in this environment; live regions were checked in the DOM/ARIA snapshot only.",
+      "part": "m1"
+    },
+    {
+      "id": "X-other-browsers",
+      "area": "limits",
+      "title": "Firefox, Safari, Windows Edge",
+      "viewport": "-",
+      "input": "-",
+      "steps": [],
+      "measurements": {},
+      "expected": "-",
+      "result": "NOT RUN",
+      "evidence": [],
+      "e2_ref": "§7",
+      "note": "Out of scope of this run; Chromium 141 only.",
+      "part": "m1"
+    },
+    {
+      "id": "X-real-zoom",
+      "area": "limits",
+      "title": "Browser zoom 200 % (not viewport emulation)",
+      "viewport": "-",
+      "input": "-",
+      "steps": [],
+      "measurements": {},
+      "expected": "-",
+      "result": "NOT RUN",
+      "evidence": [],
+      "e2_ref": "R2.3",
+      "note": "Only equivalent CSS viewports were measured.",
+      "part": "m1"
+    }
+  ],
+  "recordings": [
+    {
+      "file": "recordings/A-navigation-390x844.webm",
+      "sha256": "6760515bf9931bd96cd4daea27de9d4f2ea00bb413f66bf44822cbe9a02b9d55",
+      "bytes": 801538
+    },
+    {
+      "file": "recordings/A-navigation-900x900.webm",
+      "sha256": "49ce5ef35aa1a3a625e2db022009a3f05203d8d77421442737732cd08a676c62",
+      "bytes": 993781
+    },
+    {
+      "file": "recordings/B-hover-selected-focus-1500x900.webm",
+      "sha256": "c43675ce04443afd1e87f2fcc104f581dccfadc054cec8cb38ecd8d9a421b066",
+      "bytes": 1183177
+    },
+    {
+      "file": "recordings/C-evidence-mouse-1500x900.webm",
+      "sha256": "ae8e0fd94eeacf516ea8da9f9d1c34c7b9cae17018d5c23e17abcedd06015528",
+      "bytes": 354200
+    },
+    {
+      "file": "recordings/C-evidence-keyboard-1500x900.webm",
+      "sha256": "533243122145e1f850cacdb8593dced0c45ecf2892ae7471908af75956e175f6",
+      "bytes": 525899
+    },
+    {
+      "file": "recordings/D-503-retry-mouse-1500x900.webm",
+      "sha256": "9402f6383d1166880b0c3c322aa7d157338c12db2456d3d55a2f9a173e29fd9c",
+      "bytes": 214551
+    },
+    {
+      "file": "recordings/D-503-retry-keyboard-1500x900.webm",
+      "sha256": "8d0c2d768091de0a4bcfe9f2d317a8aeaf9d34177a3ff369ec34203dde1cb994",
+      "bytes": 235503
+    },
+    {
+      "file": "recordings/D-409-reload-mouse-1500x900.webm",
+      "sha256": "27b8d247143e70e33d2680261e78d4e93451fa6c132c21e366c9423a01c0e4fa",
+      "bytes": 347571
+    },
+    {
+      "file": "recordings/D-409-reload-keyboard-1500x900.webm",
+      "sha256": "71ee1b6b00f4b64da52dc62eff339fc731e45f95776373715c1a8a3a2208d29d",
+      "bytes": 353445
+    },
+    {
+      "file": "recordings/E-overflow-1500x900.webm",
+      "sha256": "63aa320a98752b239ca8e06a05b053fdca622cb641ee678a75e8c849614ad055",
+      "bytes": 751644
+    },
+    {
+      "file": "recordings/E-overflow-1180x820.webm",
+      "sha256": "17aadb47eb7d74935ecf8d6d11531009623da0ccb1d1aaac3384b0e1281a76ae",
+      "bytes": 479748
+    },
+    {
+      "file": "recordings/E-overflow-900x900.webm",
+      "sha256": "9a2074ff25eb4f9239805dbf1abed063f04bf0e764e3998fded3c304dc85bcc4",
+      "bytes": 362173
+    },
+    {
+      "file": "recordings/E-overflow-390x844.webm",
+      "sha256": "e578beb845248d24625609dd0a05fc4dc3aae621a227128963eb1184a225428f",
+      "bytes": 301841
+    },
+    {
+      "file": "recordings/M-R0-containment-1500x900.webm",
+      "sha256": "bb86c6f944c5047239e3df14d833e91b107308829a64507aa9d3608b1f7c9e73",
+      "bytes": 450053
+    },
+    {
+      "file": "recordings/M-R0-containment-1180x820.webm",
+      "sha256": "5b6aa534c84408127b6616be65e5f6c4de9bc10d8448f7881ff47268410bf6be",
+      "bytes": 590312
+    },
+    {
+      "file": "recordings/M-R0-containment-901x900.webm",
+      "sha256": "23d0d0a367a5fcd60f69080635f469dda8fc536f252c3345d3a14bd95ff2899f",
+      "bytes": 421190
+    },
+    {
+      "file": "recordings/M-R0-containment-900x900.webm",
+      "sha256": "2f631acffaee9a52c4ece90ffd2aefe8517b3e6982e9e68dbbcc23f27ac586dd",
+      "bytes": 431671
+    },
+    {
+      "file": "recordings/M-R0-containment-899x900.webm",
+      "sha256": "8a3decae0c1a23fbfda4c325d7171a9d3aa3250201cab858094bdea516542ba4",
+      "bytes": 410913
+    },
+    {
+      "file": "recordings/M-R0-containment-390x844.webm",
+      "sha256": "545e97218f748ae0a7f2cccdd020c62bb9747e9a630217f7c1a8c5546651d89d",
+      "bytes": 427663
+    },
+    {
+      "file": "recordings/M-breakpoint-899x900.webm",
+      "sha256": "01f89c59054b632be4527907ac00eb144a0aba9ccae3416f0de2f1d693ab039e",
+      "bytes": 102072
+    },
+    {
+      "file": "recordings/M-breakpoint-900x900.webm",
+      "sha256": "fc5d203d21c0f821686ca7427a76fc29429d16f2db3c5126ce584e21766e0d34",
+      "bytes": 113254
+    },
+    {
+      "file": "recordings/M-breakpoint-901x900.webm",
+      "sha256": "f8d7dd8270bd7142aeb49ab13789fc7f80dc7cc2fb97f0386cda3bcbe6d98025",
+      "bytes": 129067
+    },
+    {
+      "file": "recordings/M-R1-return-390x844.webm",
+      "sha256": "2c1df296c7b16e2bb0e9957a10b2a7ffff3cb0a2580c0830042f87d875569e08",
+      "bytes": 359166
+    },
+    {
+      "file": "recordings/M-R1-return-900x900.webm",
+      "sha256": "5ecdd32a76398a3e55201d4e4a2d52f7c8c7f2c730e849b447f6e105f40016b8",
+      "bytes": 471339
+    },
+    {
+      "file": "recordings/M-R1-variants-390x844.webm",
+      "sha256": "7f376421b09b498049e7f387102a7c9a3bfc6d60710b033752a176d87feff2b4",
+      "bytes": 888780
+    },
+    {
+      "file": "recordings/M-R1-resize-tall.webm",
+      "sha256": "3d557dec9d112b619ebaf0d75ec0d431290ba9dcfb8d4f0b1aba5c1218c76776",
+      "bytes": 287433
+    },
+    {
+      "file": "recordings/M-R13-states-light.webm",
+      "sha256": "64bf42c27c340e61f7da4c7215fb179d29f4036d72bd82a80f7212f85187c13d",
+      "bytes": 679200
+    },
+    {
+      "file": "recordings/M-R13-states-dark.webm",
+      "sha256": "d7ac8fef4d0bb1eede1a059b08d865b6f9db1696953ac0146dfee66f0305acac",
+      "bytes": 742373
+    },
+    {
+      "file": "recordings/M-R14-recovery-variants.webm",
+      "sha256": "efb3564feb3028b40c3040403dd07dd9c9745a32ad4cdd415a80698bcdfd3052",
+      "bytes": 700779
+    },
+    {
+      "file": "recordings/M-R14-empty.webm",
+      "sha256": "8972343dbbf088f231d5390c766e75a1a98f058132ad31045df288f8a1c2c0e3",
+      "bytes": 163302
+    },
+    {
+      "file": "recordings/M-R22-evidence-variants.webm",
+      "sha256": "66cf630c8b43bbdf0dc3af085c2d4556f7beddd32a10708c5a739d7ce3a1406d",
+      "bytes": 975846
+    },
+    {
+      "file": "recordings/M-R23-badge-1500x900.webm",
+      "sha256": "d39e7e47730f3d9298897f83e174f891eefb59e000f9b4d917ae6b233db4fa41",
+      "bytes": 77999
+    },
+    {
+      "file": "recordings/M-R23-badge-1180x820.webm",
+      "sha256": "6bda427f5613fe62b818decc7539dbb126725fe663256d458b48333e358f87a8",
+      "bytes": 78119
+    },
+    {
+      "file": "recordings/M-R23-badge-900x900.webm",
+      "sha256": "d56b2e27cea9c62f6fb3a05b2f0e60dfae9be35b9a315c2300566cb9dd14d5de",
+      "bytes": 94073
+    },
+    {
+      "file": "recordings/M-R23-badge-390x844.webm",
+      "sha256": "47ce2cadc3e144e33bf19f03415436e23f9efc7f3a23d147182b46590e4304b9",
+      "bytes": 55840
+    },
+    {
+      "file": "recordings/M-R23-badge-750x450.webm",
+      "sha256": "6ba987a2927b4ce9b398685f0388ad5c3a0a8e83b28dea6282544d802463392d",
+      "bytes": 43085
+    },
+    {
+      "file": "recordings/M-R23-badge-450x450.webm",
+      "sha256": "f8ab6cd03c3cf343410db604a770e51bc35a445e3ca95d2da33538469b3e6a57",
+      "bytes": 40606
+    },
+    {
+      "file": "recordings/M-R23-badge-195x422.webm",
+      "sha256": "50c1e56e74d297c6c7fc18efb0a1891f446ece3ac023358140bb9a5d86189f85",
+      "bytes": 26151
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/A-390x844-1-before-select.png",
+      "sha256": "cca4f1e5dcab7fca8571825ea813d7187de8eba8c4194da601882fd5f5da4858"
+    },
+    {
+      "file": "screenshots/A-390x844-2-after-select.png",
+      "sha256": "e563a95a1dbd1f84923bdb7eb54732398c14e80449a12595c4b73dd2c024efb4"
+    },
+    {
+      "file": "screenshots/A-390x844-3-after-return.png",
+      "sha256": "ea16842a4d45f431c13922b42f91ea03fbd439dc5e80f6fe4c849f8cfc7cf0be"
+    },
+    {
+      "file": "screenshots/A-900x900-1-before-select.png",
+      "sha256": "9609ff4d77f05670786d651ae4d93817da6f4cf65820d4ad7e23b398e6ba403f"
+    },
+    {
+      "file": "screenshots/A-900x900-2-after-select.png",
+      "sha256": "6c1d30091f27b00871a7c5618c993c5fc2e0963ab1e2d9b5884bf9f8be2a4230"
+    },
+    {
+      "file": "screenshots/A-900x900-3-after-return.png",
+      "sha256": "0aa45a81da57f79388239fa64f587d87ce6b9ec5f7ac4e9aee18b64a52f7a953"
+    },
+    {
+      "file": "screenshots/B-1-hover-unselected-no-selection.png",
+      "sha256": "82a72259d985e4af9e6d1f7e4e1720ccfbec704223e565ce7be7390e7f1a21b7"
+    },
+    {
+      "file": "screenshots/B-2-selected-pointer-away.png",
+      "sha256": "f206e91473531d230491694140265fbeedb92317ce0e5cf920109f3a789feddb"
+    },
+    {
+      "file": "screenshots/B-3-hover-other-row-while-selected.png",
+      "sha256": "a99b816f718e8f64084e09fdb8ae8c3f285cfb488e2f57fe1fbae4ef2c9f14b5"
+    },
+    {
+      "file": "screenshots/B-4-keyboard-tab-into-list.png",
+      "sha256": "418338a0df84c43b8df722b8022ca91db06fc1538793a2901841581f90a02fd9"
+    },
+    {
+      "file": "screenshots/B-5-keyboard-focus-on-selected-row.png",
+      "sha256": "ca98e25838ca3088a8c79353717f212671a6f1c8aeda803ae2f073578e81fecc"
+    },
+    {
+      "file": "screenshots/C-keyboard-1-before-load-more.png",
+      "sha256": "c3144ec868904f1892fe030e7270b2dd2a68ddf5df84484394fddd1eb6cd414f"
+    },
+    {
+      "file": "screenshots/C-keyboard-2-after-load-more.png",
+      "sha256": "daefad937236223f8797a6add31a9cdf31b4c8329e6cea8c07c5718d33076817"
+    },
+    {
+      "file": "screenshots/C-mouse-1-before-load-more.png",
+      "sha256": "418f26b6ff99531caa56bc208851ad30c2dadcc6192f3ae9e76e50e9fe9d6c32"
+    },
+    {
+      "file": "screenshots/C-mouse-2-after-load-more.png",
+      "sha256": "080686e013abb49b36d922f9f04e05df1f939bac99c36bc711228c5e0e2306cd"
+    },
+    {
+      "file": "screenshots/D-409-keyboard-1-stale.png",
+      "sha256": "b86029a6694d1b1724f24f1b0b41f5b793801420c12c46dd84a3df6180129b80"
+    },
+    {
+      "file": "screenshots/D-409-keyboard-2-after-reload.png",
+      "sha256": "1b2da11a44b3c301f01546e911fb6671aa858bca0516ff9f5bb3ebe66adb3e3b"
+    },
+    {
+      "file": "screenshots/D-409-mouse-1-stale.png",
+      "sha256": "b86029a6694d1b1724f24f1b0b41f5b793801420c12c46dd84a3df6180129b80"
+    },
+    {
+      "file": "screenshots/D-409-mouse-2-after-reload.png",
+      "sha256": "53eb6c16be4b67bf2a2fbcb85c1897e39bcac5b21f7743a2de7ecad21500b398"
+    },
+    {
+      "file": "screenshots/D-503-keyboard-1-unavailable.png",
+      "sha256": "828037c12987c45505ab70176c0a7b55345d11f09a36fb4e5bdf6f1524ee670e"
+    },
+    {
+      "file": "screenshots/D-503-keyboard-2-after-retry.png",
+      "sha256": "44cc5f16b9b459fcc02523a44517ecf60d916fb52c073d4e995bd3772a697c7e"
+    },
+    {
+      "file": "screenshots/D-503-mouse-1-unavailable.png",
+      "sha256": "1f710ac1ceb3f0a425b01bc46135a5bb0de5ea180f942830abdafaf87ad90f9c"
+    },
+    {
+      "file": "screenshots/D-503-mouse-2-after-retry.png",
+      "sha256": "99a7164d3ecf61f7f3531323ebf7cc17ad2ab3003b8cb56826fa8bc7d7e5749c"
+    },
+    {
+      "file": "screenshots/E-1180x820-1-top.png",
+      "sha256": "1ebd1f043f35515b8cf3a6cdd275b9af550f0789d23b509b488643cfc540a111"
+    },
+    {
+      "file": "screenshots/E-1180x820-2-inspector-long-family.png",
+      "sha256": "672c8a8bd1cd6213cb7c1ce4582f1e2c9dc27d492c46a17d386e63b12c089994"
+    },
+    {
+      "file": "screenshots/E-1180x820-3-unbroken-name-row.png",
+      "sha256": "d8e1c28083dc8b54167664d486587eb2f54470eeafc29fc90874df41ae13f8d1"
+    },
+    {
+      "file": "screenshots/E-1180x820-4-full-page.png",
+      "sha256": "4c88f3f26f9b86e6399c976b20a754b9ce437d37ff6318a75cd0d1041dacc87f"
+    },
+    {
+      "file": "screenshots/E-1500x900-1-top.png",
+      "sha256": "99a7164d3ecf61f7f3531323ebf7cc17ad2ab3003b8cb56826fa8bc7d7e5749c"
+    },
+    {
+      "file": "screenshots/E-1500x900-2-inspector-long-family.png",
+      "sha256": "f206e91473531d230491694140265fbeedb92317ce0e5cf920109f3a789feddb"
+    },
+    {
+      "file": "screenshots/E-1500x900-3-unbroken-name-row.png",
+      "sha256": "eeeea72972c64f99be9f2e5d0bccf61cc60e2df1debcc807a6852e2d828af617"
+    },
+    {
+      "file": "screenshots/E-1500x900-4-full-page.png",
+      "sha256": "9eacbd5945d945a580293c7372d1359b0e93c14105659f4394c743319a7f03d5"
+    },
+    {
+      "file": "screenshots/E-390x844-1-top.png",
+      "sha256": "25c7cb048f2033ab5df7a96cfbecb981bed753863ef778e8f00400073ffda88a"
+    },
+    {
+      "file": "screenshots/E-390x844-2-inspector-long-family.png",
+      "sha256": "94bdb77827763c5efff60baabd1109ae73ce4d13fa00db08fc5309aaab5cf78c"
+    },
+    {
+      "file": "screenshots/E-390x844-3-unbroken-name-row.png",
+      "sha256": "057b09b37c649488aac8d463934eb33d005087a5f40385b13b454f6ea41ebb84"
+    },
+    {
+      "file": "screenshots/E-390x844-4-full-page.png",
+      "sha256": "17dea75217cb70b98a9993430a8eeafa9735cb745550b9d8eccbe968b23eb650"
+    },
+    {
+      "file": "screenshots/E-900x900-1-top.png",
+      "sha256": "1e8f7ea8c0c9fd4decd34533fa9ff7119b965b8c8e1c80b40a15e7bddcf852b0"
+    },
+    {
+      "file": "screenshots/E-900x900-2-inspector-long-family.png",
+      "sha256": "a0a7d5dc5a224c9b41fd5105fbc2ad5bd2c4c30f35db40e427219bec93a41f84"
+    },
+    {
+      "file": "screenshots/E-900x900-3-unbroken-name-row.png",
+      "sha256": "89d8867648d3636276b230762d09026c18b816c3221d27271a8fae113496ff25"
+    },
+    {
+      "file": "screenshots/E-900x900-4-full-page.png",
+      "sha256": "41efac7eaff0081a1534b13bd0d87bfeda374ba5ba24d3b783cfae9cc51fff51"
+    },
+    {
+      "file": "screenshots/M-BP-899x900-after-select.png",
+      "sha256": "565cecdfb4e5734a9439597bf114fdc18b56bf8036dbff06cf18c5262c35c31d"
+    },
+    {
+      "file": "screenshots/M-BP-900x900-after-select.png",
+      "sha256": "a6ecfd00326fb3ddb98320f93adac3870c711400773f86e9d693fde1237d6be8"
+    },
+    {
+      "file": "screenshots/M-BP-901x900-after-select.png",
+      "sha256": "49d13f24aaac9af068ce6efb393ab2fb21b96ba2ebfc9aa11055419ed6ba170e"
+    },
+    {
+      "file": "screenshots/M-R0-1180x820-1-unbroken-row.png",
+      "sha256": "17ddfdcbd54468726430dde445768a19d76719299ddf1f0d4428a40a54fb39a1"
+    },
+    {
+      "file": "screenshots/M-R0-1180x820-2-inspector-01.png",
+      "sha256": "a7d4201b11ac4e663e0411fa42dd3c437fb1c704663ec807ab9b37e057ef8d95"
+    },
+    {
+      "file": "screenshots/M-R0-1180x820-2-inspector-02.png",
+      "sha256": "f8ac04048bfed4ea62f0464044785af077868fe0a6ee5195bb9c897375799d91"
+    },
+    {
+      "file": "screenshots/M-R0-1180x820-2-inspector-03.png",
+      "sha256": "a57f4c0af4d1b7071a66669fcee38390093227cbf63508489b866a166fd8e315"
+    },
+    {
+      "file": "screenshots/M-R0-1500x900-1-unbroken-row.png",
+      "sha256": "0b3dd7dff1dea18237ee719717314d4b9b4329f62f4c5c62aa173cdaa1bf089a"
+    },
+    {
+      "file": "screenshots/M-R0-1500x900-2-inspector-01.png",
+      "sha256": "d7fcda5f1d834a049698923b751ed6526bd1e3c3c153f098f41771d6f11c5d4e"
+    },
+    {
+      "file": "screenshots/M-R0-390x844-1-unbroken-row.png",
+      "sha256": "057b09b37c649488aac8d463934eb33d005087a5f40385b13b454f6ea41ebb84"
+    },
+    {
+      "file": "screenshots/M-R0-390x844-2-inspector-01.png",
+      "sha256": "62c70e99a968d61f365caf89b0feaef332f063fd3431dba08a61861a9bbc19e8"
+    },
+    {
+      "file": "screenshots/M-R0-390x844-2-inspector-02.png",
+      "sha256": "97ab9bdb92060c0f5a0e94759dfc220f7b3264016ab8edb0dacdff3202770c90"
+    },
+    {
+      "file": "screenshots/M-R0-390x844-2-inspector-03.png",
+      "sha256": "9cf683b08f137cc9af1dd9cd358d0e1454224b239c3bfb45597b6de785f5a7a8"
+    },
+    {
+      "file": "screenshots/M-R0-390x844-2-inspector-04.png",
+      "sha256": "590f1b99998ab93ea1222e7b68bedc1aa23e8815a0df02b98526be13cb1ac9e9"
+    },
+    {
+      "file": "screenshots/M-R0-899x900-1-unbroken-row.png",
+      "sha256": "cca803ef7c02f858e80648ffefc94d7cceeb1ad33c95f8cb5aed4ca04f3d47d9"
+    },
+    {
+      "file": "screenshots/M-R0-899x900-2-inspector-01.png",
+      "sha256": "a2ad54a37ca3cab95f3aa4118508a9ead464408b505ea5a36c5b357cd5fe46bb"
+    },
+    {
+      "file": "screenshots/M-R0-900x900-1-unbroken-row.png",
+      "sha256": "3f2f437e909adc098683e271dda9f12b006b952512fa4ff37164f49b13a84581"
+    },
+    {
+      "file": "screenshots/M-R0-900x900-2-inspector-01.png",
+      "sha256": "787f9e5ac823a75444b770fbee867dce77cf81744f103a82953d5df7e50f9baa"
+    },
+    {
+      "file": "screenshots/M-R0-901x900-1-unbroken-row.png",
+      "sha256": "d8c54eac71b935d055faf90b79bf0bf30de62737b15b483d82242d639f892775"
+    },
+    {
+      "file": "screenshots/M-R0-901x900-2-inspector-01.png",
+      "sha256": "23ea0d26acb9de049a8fad839cbdd04f7cbabd7438fc9ba815d4ce98e2c5cadf"
+    },
+    {
+      "file": "screenshots/M-R1-390x844-1-before-select.png",
+      "sha256": "eab795c030ab5516e8333b868df1bbd905f23f23207d6ef4d7944223a27fc15c"
+    },
+    {
+      "file": "screenshots/M-R1-390x844-2-after-select.png",
+      "sha256": "d020e6ac8fe50faf5981ecb4c7743a88c284f76203b40b9139dd3000ca133b2e"
+    },
+    {
+      "file": "screenshots/M-R1-390x844-3-deep-in-inspector.png",
+      "sha256": "e38c65b37f05e98ee955cc18de592817a06ebf2a78b801a6d24b5291e10b2754"
+    },
+    {
+      "file": "screenshots/M-R1-390x844-4-after-back.png",
+      "sha256": "e1f71de149a51f953a30f25a08b19511b02635c791b89eacfc53a7d52fa9c4ab"
+    },
+    {
+      "file": "screenshots/M-R1-900x900-1-before-select.png",
+      "sha256": "a28972d166b82a96c71246972ac22d8a657afc46b1a30cbda1e6103d39a26a99"
+    },
+    {
+      "file": "screenshots/M-R1-900x900-2-after-select.png",
+      "sha256": "d942b85b40d5035ab1d6e09b9a756f3dd11c149cf933920853055e62253132ec"
+    },
+    {
+      "file": "screenshots/M-R1-900x900-3-deep-in-inspector.png",
+      "sha256": "2a1d485582d9fd9ad4a7116c3a5549cc400f0d87d206e0980fbc32dd9a1bbfa3"
+    },
+    {
+      "file": "screenshots/M-R1-900x900-4-after-back.png",
+      "sha256": "f3799c45eb3c54c031b886f634ff431306ab048ff4daa742415c030422b86799"
+    },
+    {
+      "file": "screenshots/M-R13-dark-1-idle.png",
+      "sha256": "7e79cf09afc8a88fc9f5e8c6c82a9f637f3d0bc02ccc1915c3d22713857e72ab"
+    },
+    {
+      "file": "screenshots/M-R13-dark-2-hover.png",
+      "sha256": "3a4694af068bbb39df7689bab152da93c28ec0f43e44b1d98471006329e23263"
+    },
+    {
+      "file": "screenshots/M-R13-dark-3-selected.png",
+      "sha256": "f04422009ed3c1a5020d00620372de2004b621ace9c2cb8a296541f5c851630a"
+    },
+    {
+      "file": "screenshots/M-R13-dark-4-hover-other-while-selected.png",
+      "sha256": "ce08ca88377ef163eea87524ed29f6105e07fd697922f8a605af6309a166001e"
+    },
+    {
+      "file": "screenshots/M-R13-dark-5-keyboard-focus-unselected.png",
+      "sha256": "1f0536a98df0fda752167c028391f208dc95366058bb6d7bdb8152c565434c4c"
+    },
+    {
+      "file": "screenshots/M-R13-dark-6-keyboard-focus-selected.png",
+      "sha256": "fd9e549de726edce6419cf58698c3a1103675010141b08366f32ae5d447da6be"
+    },
+    {
+      "file": "screenshots/M-R13-light-1-idle.png",
+      "sha256": "99a7164d3ecf61f7f3531323ebf7cc17ad2ab3003b8cb56826fa8bc7d7e5749c"
+    },
+    {
+      "file": "screenshots/M-R13-light-2-hover.png",
+      "sha256": "82a72259d985e4af9e6d1f7e4e1720ccfbec704223e565ce7be7390e7f1a21b7"
+    },
+    {
+      "file": "screenshots/M-R13-light-3-selected.png",
+      "sha256": "f206e91473531d230491694140265fbeedb92317ce0e5cf920109f3a789feddb"
+    },
+    {
+      "file": "screenshots/M-R13-light-4-hover-other-while-selected.png",
+      "sha256": "a99b816f718e8f64084e09fdb8ae8c3f285cfb488e2f57fe1fbae4ef2c9f14b5"
+    },
+    {
+      "file": "screenshots/M-R13-light-5-keyboard-focus-unselected.png",
+      "sha256": "44a360a210f93d06b332415d16ee297b0b8a2b993279ffd7306cd449b2246b02"
+    },
+    {
+      "file": "screenshots/M-R13-light-6-keyboard-focus-selected.png",
+      "sha256": "2f6847b1db21173667caeb26cd9245e4948118e98f7268d011b6e6843a41976a"
+    },
+    {
+      "file": "screenshots/M-R14-1-shared-503.png",
+      "sha256": "6e9d78e82b2c3dd7aa518855c2fd7921ec1cdf4e854bf0b3bcf832c712db0ae3"
+    },
+    {
+      "file": "screenshots/M-R14-2-repeat-503.png",
+      "sha256": "6e9d78e82b2c3dd7aa518855c2fd7921ec1cdf4e854bf0b3bcf832c712db0ae3"
+    },
+    {
+      "file": "screenshots/M-R14-3-user-moved-focus.png",
+      "sha256": "8068d4e6732316bdef15ea75bf5c1deee58ad77e6cf60ce03cd9c736345b831c"
+    },
+    {
+      "file": "screenshots/M-R14-4-404-after-reload.png",
+      "sha256": "173b7b89bcdd379787db3e39d56b99ed287e085289b11e15b08d27bae9d00b96"
+    },
+    {
+      "file": "screenshots/M-R14-5-empty-after-retry.png",
+      "sha256": "81731a6e5116540c855887636f7c6b85b508d0129184272a9868bc0bfded23e8"
+    },
+    {
+      "file": "screenshots/M-R1v-0-partial-origin-back.png",
+      "sha256": "2d1a5eea39139b2842d940abe13e4dc675f8e021265a50c77b93c1d622e10e5c"
+    },
+    {
+      "file": "screenshots/M-R1v-a-after-evidence-pagination-back.png",
+      "sha256": "7bb224b4029d989cdc158104805a1e42ec0706dcadb3812c385c481e3a6e6390"
+    },
+    {
+      "file": "screenshots/M-R1v-b-row-gone-back.png",
+      "sha256": "f9431591a7562b1383d6a60defa60a7aa68de0727bd8c59924977f69a8eb9ad4"
+    },
+    {
+      "file": "screenshots/M-R1v-c-after-filter-change-back.png",
+      "sha256": "bfe29aeb50bc1a53cb03aa8b427f08ac8a7a11cdcfbe3fb534bed576df829ab3"
+    },
+    {
+      "file": "screenshots/M-R1v-d-new-revision-back.png",
+      "sha256": "bfe29aeb50bc1a53cb03aa8b427f08ac8a7a11cdcfbe3fb534bed576df829ab3"
+    },
+    {
+      "file": "screenshots/M-R1v-e-resize-back.png",
+      "sha256": "4173413061d4cf15329753cba799e279567cb8e2cbd1952befb4385a61f19ed9"
+    },
+    {
+      "file": "screenshots/M-R1v-f-tall-row-back.png",
+      "sha256": "8044a12c2d9b2e15fa7e8e19a494f69388fc6263013091dcbcd03990f70afd51"
+    },
+    {
+      "file": "screenshots/M-R22-1-multiple-append.png",
+      "sha256": "9e59ae477b73d885a328e997715f8ef3f8d21d9c09eb25926382ff2b90a69d4f"
+    },
+    {
+      "file": "screenshots/M-R22-2-failed-continuation.png",
+      "sha256": "cbf2669daf6b9f4baae6ea8ed413eecb2165ffd8a4b0feec18652cb24a8e5de7"
+    },
+    {
+      "file": "screenshots/M-R22-3-selection-change.png",
+      "sha256": "807a101013bd733be5b993b70f8493dcd395278b819aa754960d5c8964305470"
+    },
+    {
+      "file": "screenshots/M-R23-1180x820-header.png",
+      "sha256": "1ebd1f043f35515b8cf3a6cdd275b9af550f0789d23b509b488643cfc540a111"
+    },
+    {
+      "file": "screenshots/M-R23-1500x900-header.png",
+      "sha256": "99a7164d3ecf61f7f3531323ebf7cc17ad2ab3003b8cb56826fa8bc7d7e5749c"
+    },
+    {
+      "file": "screenshots/M-R23-195x422-header.png",
+      "sha256": "f5c0453bacb87eb0ee0d2cc2a27ca862d2a2f51874dc482ec588a636688a2c63"
+    },
+    {
+      "file": "screenshots/M-R23-390x844-header.png",
+      "sha256": "25c7cb048f2033ab5df7a96cfbecb981bed753863ef778e8f00400073ffda88a"
+    },
+    {
+      "file": "screenshots/M-R23-450x450-header.png",
+      "sha256": "2498e78e243e3dfbc92630009baba498be8fe78f358b44f184273bafc9132cb2"
+    },
+    {
+      "file": "screenshots/M-R23-750x450-header.png",
+      "sha256": "63bf25978e228dd78566ac2ddc9eda80727fb7843ab479a9f6b7a073b4e64b85"
+    },
+    {
+      "file": "screenshots/M-R23-900x900-header.png",
+      "sha256": "9fd777264b2a1e1d02dcd0abb7eba917f7a71f5dd14f6d1aabc2f8dc25a5c8a1"
+    }
+  ]
+}

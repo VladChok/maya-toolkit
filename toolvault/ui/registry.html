@@ -18,13 +18,14 @@
     <span class="readonly-badge">Read-only · no Maya connection · nothing is installed or run</span>
   </header>
   <div class="status-bar" id="status-bar">
-    <p id="registry-status" role="status" aria-live="polite">Connecting to the Registry…</p>
+    <p id="registry-status" role="status" aria-live="polite" tabindex="-1">Connecting to the Registry…</p>
     <button type="button" id="reload" class="action reload-action" hidden>Reload from current Registry</button>
   </div>
+  <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
   <main class="registry-workspace">
     <section class="pane catalog-pane" aria-labelledby="catalog-title">
       <div class="pane-heading">
-        <h2 id="catalog-title" data-icon="tool">Catalog</h2>
+        <h2 id="catalog-title" data-icon="tool" tabindex="-1">Catalog</h2>
         <p>Tool families published in the Registry.</p>
       </div>
       <div class="controls">
@@ -36,7 +37,7 @@
         </div>
         <p id="category-state" class="hint">Loading categories…</p>
       </div>
-      <p id="catalog-state" class="state" role="status" aria-live="polite">Loading catalog…</p>
+      <p id="catalog-state" class="state" role="status" aria-live="polite" tabindex="-1">Loading catalog…</p>
       <p id="hidden-selection" class="state" hidden></p>
       <ul id="catalog-list" class="catalog-list" role="listbox" aria-label="Tool families"></ul>
       <div class="list-actions">
@@ -45,8 +46,11 @@
       </div>
     </section>
     <section class="pane inspector-pane" aria-labelledby="inspector-title">
-      <div class="pane-heading">
-        <h2 id="inspector-title" data-icon="evidence" tabindex="-1">Inspector</h2>
+      <div class="pane-heading inspector-heading" id="inspector-heading">
+        <div class="heading-row">
+          <h2 id="inspector-title" data-icon="evidence" tabindex="-1">Inspector</h2>
+          <button type="button" id="inspector-back" class="action back-action">Back to Catalog</button>
+        </div>
         <p>Registry fields as published. Nothing is inferred.</p>
       </div>
       <div id="inspector" class="pane-content" aria-live="polite"><p class="state">Select a family to inspect its Registry record.</p></div>

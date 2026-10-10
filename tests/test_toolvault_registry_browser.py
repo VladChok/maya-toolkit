@@ -299,13 +299,17 @@ class RegistryBrowserTests(unittest.TestCase):
     # ------------------------------------------------------------ B11-B13 failures
     def test_b11_unavailable_registry_shows_no_data_and_no_fallback(self):
         self.open("broken")
-        self.assertIn("HTTP 503 · catalog_unavailable", self.text("#catalog-state"))
-        self.assertEqual(self.text("#registry-status"), "The Registry is unavailable. No Registry data is shown.")
+        # M1 R1.5: one document-level explanation and one primary action for the shared failure.
+        self.wait_text("#category-state", "^Categories unavailable\\.$")
+        self.assertIn("Registry unavailable — HTTP 503 · catalog_unavailable", self.text("#registry-status"))
+        self.assertEqual(self.text("#catalog-state"), "No Registry data shown.")
+        self.assertEqual(self.text("body").count("HTTP 503"), 1)
         self.assertEqual(self.rows().count(), 0)
         self.assertNotIn("Tool 0", self.text("body"))
-        self.assertTrue(self.page.is_visible("#catalog-retry"))
+        self.assertTrue(self.page.is_hidden("#catalog-retry"))
+        self.assertEqual(self.text("#reload"), "Retry Registry")
         self.store.mode = "main"
-        self.page.click("#catalog-retry")
+        self.page.click("#reload")
         self.wait_text("#catalog-state", "^4 families shown\\.$")
         self.wait_text("#category-state", "not summed")
         self.wait_text("#registry-status", "^Registry revision [0-9a-f]{12} · read-only$")

@@ -1,5 +1,6 @@
 // ToolVault P13 - Registry browser. Read-only view of P12 controller snapshots.
 // DOM is built with createElement/textContent only. Same-origin GET requests to /api/v1/ only.
+// M1 (UI2-B): view-only return context, focus lifecycle and messaging are layered over the unchanged P12 controller.
 import { STATUS, createRegistryController } from "./browser/adapters/registry/index.js";
 
 const $ = (id) => document.getElementById(id);
@@ -19,6 +20,7 @@ const UNAVAILABLE_FIELDS = Object.freeze([
   ["installedState", "Installed state"], ["license", "Family license"],
 ]);
 const NARROW = "(max-width: 900px)";
+const INSET = 16;   // CSS px between the viewport top and a positioned heading or row
 
 // ---------------------------------------------------------------- transport (same origin, GET only)
 async function transport(path, { signal } = {}) {
@@ -33,7 +35,16 @@ async function transport(path, { signal } = {}) {
 }
 
 const controller = createRegistryController({ transport });
-const ui = { query: "", category: "", sort: "name", selectedId: null, focusedRowId: null, focusAfterEvidence: false };
+const ui = {
+  query: "", category: "", sort: "name", selectedId: null, focusedRowId: null, focusAfterEvidence: false,
+  origin: null,          // view-only return record (R1.2): ids and offsets, never DOM nodes or Registry data
+  recovery: null,        // active Retry/Reload intent (R1.4)
+  newEvidence: null,     // first record of the latest evidence append (R2.2)
+  catalogAppendFrom: null,
+  evidenceRequest: null, // pending evidence continuation, used to place the boundary marker
+  region: null,          // "catalog" | "inspector": where the user last interacted
+  holdFocus: false,      // a recovery is placing focus itself
+};
 const rendered = { catalog: "", categories: "", inspector: "", status: "" };
 let searchTimer;
 
@@ -49,6 +60,24 @@ function setText(target, text, kind = "") {
   target.textContent = text;
   target.classList.toggle("error", kind === "error");
   target.classList.toggle("warning", kind === "warning");
+}
+
+function visible(node) {
+  return Boolean(node && node.isConnected && node.getClientRects().length > 0);
+}
+
+function narrow() {
+  return window.matchMedia(NARROW).matches;
+}
+
+function announce(text) {
+  const target = $("announcer");
+  target.textContent = "";
+  window.setTimeout(() => { target.textContent = text; }, 30);
+}
+
+function rowButton(familyId) {
+  return familyId ? $("catalog-list").querySelector(`button[data-family-id="${CSS.escape(familyId)}"]`) : null;
 }
 
 function errorText(error, subject) {
@@ -67,6 +96,10 @@ function errorText(error, subject) {
   }
 }
 
+function refOf(error) {
+  return error ? (error.httpStatus ? `HTTP ${error.httpStatus} · ${error.code}` : error.code) : "";
+}
+
 function statusWord(map, code) {
   return `${map[code] ?? code} · ${code}`;
 }
@@ -75,8 +108,23 @@ function short(revision) {
   return revision ? revision.slice(0, 12) : "none";
 }
 
+function signature(params) {
+  return params ? JSON.stringify([params.query, params.category, params.sort]) : "";
+}
+
+const pending = (r) => r.status === STATUS.LOADING || r.status === STATUS.LOADING_MORE;
+
+// R1.5: Catalog and Categories failing with the same Registry-unavailable error are one document problem.
+function sharedUnavailable(state) {
+  const c = state.catalog, g = state.categories;
+  const u = (r) => r.status === STATUS.UNAVAILABLE;
+  if (u(c) && u(g)) return c.error?.code === g.error?.code;
+  return (u(c) && pending(g)) || (u(g) && pending(c));
+}
+
 // ---------------------------------------------------------------- actions
 function loadCatalog() {
+  if (ui.origin) ui.origin.rowTop = null;          // a parameter change invalidates the old position snapshot
   controller.catalog.load({ query: ui.query, category: ui.category, sort: ui.sort }).catch(showInputError);
 }
 
@@ -84,41 +132,194 @@ function showInputError(error) {
   setText($("catalog-state"), errorText(error, "Catalog"), "error");
 }
 
-function selectFamily(familyId) {
+// Catalog-origin activation: record where the row was, then show the Inspector (R1.1 / R1.2).
+function selectFamily(familyId, source) {
+  const state = controller.getState();
+  const row = rowButton(familyId);
+  if (row) {
+    ui.origin = {
+      familyId, signature: signature(state.catalog.params), revision: state.catalog.revision,
+      rowTop: row.getBoundingClientRect().top, width: window.innerWidth, input: source,
+    };
+  }
   ui.selectedId = familyId;
+  ui.newEvidence = null;
   controller.detail.select(familyId).catch((error) => setInspectorMessage(errorText(error, "Inspector"), "error"));
-  if (window.matchMedia(NARROW).matches) $("inspector-title").focus();
+  if (narrow()) {
+    // The loading shell is rendered synchronously by the controller emit; position it once, then focus without scrolling.
+    const pane = document.querySelector(".inspector-pane");
+    window.scrollTo(0, window.scrollY + pane.getBoundingClientRect().top - INSET);
+    $("inspector-title").focus({ preventScroll: true });
+  }
+}
+
+function originValid(state) {
+  const o = ui.origin;
+  const c = state.catalog;
+  if (!o || !ui.selectedId || o.familyId !== ui.selectedId) return false;
+  if (c.status !== STATUS.READY && c.status !== STATUS.LOADING_MORE) return false;
+  return c.items.some((card) => card.familyId === o.familyId);
+}
+
+function focusRow(button, scroll = false) {
+  for (const other of $("catalog-list").querySelectorAll("button[role=option]")) other.tabIndex = -1;
+  button.tabIndex = 0;
+  ui.focusedRowId = button.dataset.familyId;
+  button.focus({ preventScroll: !scroll });
+}
+
+// Back is a view action: no reload, no page append, no selection change, no detail refetch.
+function goBack() {
+  const state = controller.getState();
+  const o = ui.origin;
+  const button = originValid(state) ? rowButton(o.familyId) : null;
+  if (button) {
+    const sameContext = o.revision === state.catalog.revision && o.signature === signature(state.catalog.params)
+      && o.width === window.innerWidth && o.rowTop !== null;
+    const rect = button.getBoundingClientRect();
+    const room = window.innerHeight - INSET;
+    let top = sameContext ? o.rowTop : INSET;
+    if (rect.height > room) top = INSET;
+    else top = Math.min(Math.max(top, INSET), window.innerHeight - rect.height);
+    window.scrollTo(0, window.scrollY + rect.top - top);
+    focusRow(button);
+    return;
+  }
+  const target = $("catalog-state");
+  window.scrollTo(0, window.scrollY + document.querySelector(".catalog-pane").getBoundingClientRect().top - INSET);
+  target.focus({ preventScroll: true });
+  if (ui.selectedId) announce("The previous family is not in the current list.");
 }
 
 async function reloadAll() {
   const state = controller.getState();
-  if (state.catalog.params) await controller.catalog.restart();
-  else await controller.catalog.load({ query: ui.query, category: ui.category, sort: ui.sort });
-  await controller.categories.loadAll();
+  const catalog = state.catalog.params ? controller.catalog.restart()
+    : controller.catalog.load({ query: ui.query, category: ui.category, sort: ui.sort });
+  await Promise.all([catalog, controller.categories.loadAll()]);   // both restart together: no partial-failure flash
   if (ui.selectedId) await controller.detail.select(ui.selectedId);
+}
+
+async function retryCatalog() {
+  const jobs = [controller.catalog.load({ query: ui.query, category: ui.category, sort: ui.sort })];
+  const categories = controller.getState().categories.status;
+  if (categories !== STATUS.READY && categories !== STATUS.EMPTY && categories !== STATUS.LOADING) {
+    jobs.push(controller.categories.loadAll());
+  }
+  await Promise.all(jobs);
+}
+
+// ---------------------------------------------------------------- recovery focus lifecycle (R1.4)
+const RECOVERY_TARGETS = ["registry-status", "catalog-state", "catalog-title", "inspector-title", "inspector-message"];
+
+function ownsFocus(action) {
+  const active = document.activeElement;
+  if (!active || active === document.body || !visible(active)) return true;
+  if (active === action) return true;
+  return RECOVERY_TARGETS.includes(active.id);
+}
+
+function recoveryDestination(state, origin) {
+  const c = state.catalog, d = state.detail;
+  if (sharedUnavailable(state) || c.status === STATUS.STALE || state.categories.status === STATUS.STALE) {
+    return visible($("reload")) ? $("reload") : $("registry-status");
+  }
+  if (c.status === STATUS.ERROR || c.status === STATUS.UNAVAILABLE) {
+    return visible($("catalog-retry")) ? $("catalog-retry") : $("catalog-state");
+  }
+  if (ui.selectedId && origin === "inspector") {
+    if (d.status === STATUS.READY) return $("inspector-title");
+    return $("inspector-message") || $("inspector-title");
+  }
+  if (ui.selectedId) {
+    const row = rowButton(ui.selectedId);
+    if (row) return row;
+  }
+  return $("catalog-state");
+}
+
+async function runRecovery(action, work, origin) {
+  if (ui.recovery) return;                           // duplicate activation while busy
+  ui.recovery = { action: action.id || null, origin: origin ?? ui.region };
+  action.setAttribute("aria-disabled", "true");
+  announce("Loading from the Registry…");
+  try {
+    await work();
+  } catch {
+    // errors are rendered from controller state
+  }
+  const state = controller.getState();
+  const owned = ownsFocus(action);
+  const from = ui.recovery.origin;
+  ui.recovery = null;
+  action.removeAttribute("aria-disabled");
+  rendered.status = ""; rendered.catalog = "";
+  ui.holdFocus = true;
+  render(state);
+  ui.holdFocus = false;
+  const target = recoveryDestination(state, from);
+  if (owned && visible(target)) {
+    if (target.matches("#catalog-list button")) focusRow(target, true);
+    else target.focus();
+  } else if (owned) keepFocus(null, ui.region || "catalog");
+  const failed = sharedUnavailable(state) || [state.catalog, state.categories].some((r) => r.status === STATUS.STALE
+    || r.status === STATUS.UNAVAILABLE || r.status === STATUS.ERROR);
+  announce(failed ? "The Registry could not be loaded." : "Registry data loaded.");
+}
+
+// Focus never stays on a node that was removed or hidden by a render: move it to the region's stable heading.
+function regionOf(node) {
+  if (!node || node === document.body) return null;
+  if (node.closest?.(".catalog-pane")) return "catalog";
+  if (node.closest?.(".inspector-pane")) return "inspector";
+  if (node.closest?.(".status-bar")) return "status";
+  return null;
+}
+
+function keepFocus(before, region) {
+  if (!region || ui.recovery || ui.holdFocus) return;
+  const now = document.activeElement;
+  if (now && now !== document.body && visible(now)) return;
+  let target;
+  if (region === "catalog") target = $("catalog-state");
+  else if (region === "inspector") target = $("inspector-message") || $("inspector-title");
+  else target = visible($("reload")) ? $("reload") : $("registry-status");
+  if (before !== target) target.focus();
 }
 
 // ---------------------------------------------------------------- status bar (document state)
 function renderStatus(state) {
   const resources = [state.catalog, state.categories, state.detail, state.evidence];
   const stale = resources.some((r) => r.status === STATUS.STALE);
+  const shared = sharedUnavailable(state);
   const unavailable = resources.some((r) => r.status === STATUS.UNAVAILABLE);
   const revision = state.catalog.revision || state.categories.revision || state.detail.revision;
-  const key = [stale, unavailable, revision].join("|");
+  const busy = Boolean(ui.recovery && ui.recovery.action === "reload");
+  const sharedError = state.catalog.status === STATUS.UNAVAILABLE ? state.catalog.error : state.categories.error;
+  const key = [stale, shared, unavailable, revision, busy, refOf(sharedError)].join("|");
   if (key === rendered.status) return;
   rendered.status = key;
   const target = $("registry-status");
-  if (stale) setText(target, "The Registry changed while you were browsing. Discarded lists and records are no longer shown.", "warning");
-  else if (unavailable) setText(target, "The Registry is unavailable. No Registry data is shown.", "error");
-  else if (revision) setText(target, `Registry revision ${short(revision)} · read-only`);
+  const reload = $("reload");
+  if (stale) {
+    setText(target, "The Registry changed while you were browsing. Discarded lists and records are no longer shown.", "warning");
+    reload.textContent = busy ? "Reloading from current Registry…" : "Reload from current Registry";
+  } else if (shared) {
+    target.replaceChildren(el("strong", "", `Registry unavailable — ${refOf(sharedError)}`),
+      el("span", "", "No Registry data is shown. Retry when the Registry is available."));
+    target.classList.add("error"); target.classList.remove("warning");
+    reload.textContent = busy ? "Retrying Registry…" : "Retry Registry";
+  } else if (unavailable) {
+    setText(target, "Part of the Registry is unavailable. Details are shown where it applies.", "error");
+  } else if (revision) setText(target, `Registry revision ${short(revision)} · read-only`);
   else setText(target, "Connecting to the Registry…");
-  $("reload").hidden = !(stale || unavailable);
+  reload.hidden = !(stale || shared || busy);
 }
 
 // ---------------------------------------------------------------- categories
 function renderCategories(state) {
   const c = state.categories;
-  const key = [c.status, c.revision, c.items.map((t) => `${t.categoryId}:${t.familyCount}`).join(","), c.error?.code].join("|");
+  const shared = sharedUnavailable(state);
+  const key = [c.status, c.revision, c.items.map((t) => `${t.categoryId}:${t.familyCount}`).join(","), c.error?.code, shared].join("|");
   if (key === rendered.categories) return;
   rendered.categories = key;
   const select = $("category");
@@ -142,7 +343,8 @@ function renderCategories(state) {
   }
   select.value = chosen;
   const hint = $("category-state");
-  if (c.status === STATUS.LOADING) setText(hint, "Loading categories…");
+  if (shared && (c.status === STATUS.UNAVAILABLE || c.status === STATUS.LOADING)) setText(hint, "Categories unavailable.", "error");
+  else if (c.status === STATUS.LOADING) setText(hint, "Loading categories…");
   else if (c.status === STATUS.READY) setText(hint, `${c.items.length} categories${unreviewed ? ` · ${unreviewed} shown by Registry id (no reviewed label yet)` : ""}. Counts are per category and are not summed.`);
   else if (c.status === STATUS.EMPTY) setText(hint, "No categories are published in this Registry revision.");
   else if (c.status === STATUS.IDLE) setText(hint, "");
@@ -166,7 +368,7 @@ function catalogRow(card, selected, focusable) {
   button.append(statuses);
   const grades = card.evidenceGrades.map((g) => GRADE_LABEL[g] ?? g).join(", ") || "none recorded";
   button.append(el("small", "", `Registered package versions: ${card.versionCount} · Family evidence grades: ${grades}`));
-  button.addEventListener("click", () => selectFamily(card.familyId));
+  button.addEventListener("click", (event) => selectFamily(card.familyId, event.detail === 0 ? "keyboard" : "pointer"));
   button.addEventListener("focus", () => { ui.focusedRowId = card.familyId; });
   row.append(button);
   return row;
@@ -174,17 +376,21 @@ function catalogRow(card, selected, focusable) {
 
 function renderCatalog(state) {
   const c = state.catalog;
-  const key = [c.status, c.revision, c.items.map((x) => x.familyId).join(","), ui.selectedId, c.hasMore, c.error?.code].join("|");
+  const shared = sharedUnavailable(state);
+  const retrying = Boolean(ui.recovery && ui.recovery.action === "catalog-retry");
+  const key = [c.status, c.revision, c.items.map((x) => x.familyId).join(","), ui.selectedId, c.hasMore, c.error?.code, shared, retrying].join("|");
   if (key === rendered.catalog) return;
   rendered.catalog = key;
   const list = $("catalog-list");
+  const more = $("catalog-more");
+  const retry = $("catalog-retry");
   const hadFocus = list.contains(document.activeElement);
+  const moreHadFocus = document.activeElement === more;
   const busy = c.status === STATUS.LOADING || c.status === STATUS.LOADING_MORE;
   if (busy) list.setAttribute("aria-busy", "true"); else list.removeAttribute("aria-busy");
   const stateLine = $("catalog-state");
-  const more = $("catalog-more");
-  const retry = $("catalog-retry");
-  more.hidden = true; more.disabled = false; retry.hidden = true;
+  more.hidden = true; more.removeAttribute("aria-disabled");
+  retry.hidden = !retrying; retry.textContent = retrying ? "Retrying the catalog…" : "Retry loading the catalog";
 
   if (c.status === STATUS.LOADING) {
     list.replaceChildren();
@@ -201,25 +407,35 @@ function renderCatalog(state) {
     list.replaceChildren(...c.items.map((card) => catalogRow(card, card.familyId === ui.selectedId, card.familyId === focusId)));
     setText(stateLine, `${c.items.length} ${c.items.length === 1 ? "family" : "families"} shown${c.hasMore ? " · more are available" : ""}.`);
     if (c.status === STATUS.LOADING_MORE) {
-      more.hidden = false; more.disabled = true; more.textContent = "Loading more families…";
+      more.hidden = false; more.setAttribute("aria-disabled", "true"); more.textContent = "Loading more families…";
     } else if (c.hasMore) {
       more.hidden = false; more.textContent = "Load next page of families (adds to this list)";
     }
-    if (hadFocus) list.querySelector(`button[data-family-id="${CSS.escape(focusId ?? "")}"]`)?.focus();
+    if (hadFocus) rowButton(focusId)?.focus({ preventScroll: true });
+    if (moreHadFocus && c.status === STATUS.READY && more.hidden && ui.catalogAppendFrom !== null) {
+      const first = list.querySelectorAll("button[role=option]")[ui.catalogAppendFrom];
+      if (first) focusRow(first);
+    }
+    if (c.status === STATUS.READY) ui.catalogAppendFrom = null;
   } else {
     list.replaceChildren();
-    setText(stateLine, errorText(c.error, "Catalog"), c.status === STATUS.STALE ? "warning" : "error");
-    retry.hidden = c.status === STATUS.STALE;
+    if (shared) setText(stateLine, "No Registry data shown.", "error");
+    else {
+      setText(stateLine, errorText(c.error, "Catalog"), c.status === STATUS.STALE ? "warning" : "error");
+      retry.hidden = c.status === STATUS.STALE;
+    }
   }
   const hidden = $("hidden-selection");
-  const visible = c.items.some((x) => x.familyId === ui.selectedId);
-  hidden.hidden = !ui.selectedId || visible || state.detail.status !== STATUS.READY;
+  const shown = c.items.some((x) => x.familyId === ui.selectedId);
+  hidden.hidden = !ui.selectedId || shown || state.detail.status !== STATUS.READY;
   hidden.textContent = hidden.hidden ? "" : "The selected family is not in the current list. Its Inspector stays open.";
 }
 
 // ---------------------------------------------------------------- inspector
 function setInspectorMessage(text, kind = "") {
   const p = el("p", "state", text);
+  p.id = "inspector-message";
+  p.tabIndex = -1;
   if (kind) p.classList.add(kind);
   $("inspector").replaceChildren(p);
 }
@@ -235,6 +451,11 @@ function provenanceText(p) {
 
 function section(target, title) {
   target.append(el("h3", "section-title", title));
+}
+
+function familyLabel(state, familyId) {
+  const card = state.catalog.items.find((x) => x.familyId === familyId);
+  return card ? `${card.displayName} (${familyId})` : familyId;
 }
 
 function renderModel(model, evidence) {
@@ -286,6 +507,8 @@ function renderModel(model, evidence) {
   section(holder, "Family-scoped evidence");
   holder.append(el("p", "hint", "Evidence recorded for this family only. Package-scoped evidence is not part of this view. Evidence grades do not set the verification status."));
   const evState = evidence.status;
+  const boundary = ui.newEvidence && ui.newEvidence.familyId === evidence.familyId && ui.newEvidence.revision === evidence.revision
+    ? ui.newEvidence.index : null;
   if (evState === STATUS.READY || evState === STATUS.LOADING_MORE) {
     if (evidence.items.length === 0) {
       holder.append(el("p", "state", "No family-scoped evidence is recorded."));
@@ -296,6 +519,10 @@ function renderModel(model, evidence) {
         const li = el("li", "");
         li.tabIndex = -1;
         li.dataset.index = String(index);
+        if (index === boundary) {
+          li.classList.add("new-evidence-start");
+          li.append(el("span", "new-evidence-label", "New evidence"));
+        }
         li.append(el("strong", "", `${GRADE_LABEL[item.grade] ?? item.grade} · ${item.grade}`));
         li.append(el("p", "", item.claim));
         li.append(el("small", "", `Recorded ${item.recordedAt} · Limitations: ${item.limitations.join("; ") || "none recorded"}`));
@@ -308,9 +535,11 @@ function renderModel(model, evidence) {
       const more = el("button", "action", evState === STATUS.LOADING_MORE ? "Loading more evidence…" : `Load more evidence (${evidence.loaded} of ${evidence.total} shown)`);
       more.type = "button";
       more.id = "evidence-more";
-      more.disabled = evState === STATUS.LOADING_MORE;
+      if (evState === STATUS.LOADING_MORE) more.setAttribute("aria-disabled", "true");
       more.addEventListener("click", () => {
+        if (more.getAttribute("aria-disabled") === "true") return;
         ui.focusAfterEvidence = evidence.loaded;
+        ui.evidenceRequest = { familyId: evidence.familyId, revision: evidence.revision, from: evidence.loaded };
         controller.evidence.loadMore().catch((error) => setInspectorMessage(errorText(error, "Evidence"), "error"));
       });
       holder.append(more);
@@ -319,7 +548,8 @@ function renderModel(model, evidence) {
     holder.append(el("p", "state error", errorText(evidence.error, "Evidence")));
     const retry = el("button", "action", "Reload this record");
     retry.type = "button";
-    retry.addEventListener("click", () => controller.detail.restart().catch(() => {}));
+    retry.id = "inspector-retry";
+    retry.addEventListener("click", () => recoverDetail(retry));
     holder.append(retry);
   }
 
@@ -330,46 +560,93 @@ function renderModel(model, evidence) {
   target.replaceChildren(...nodes);
 }
 
+function recoverDetail(action) {
+  $("inspector-title").focus({ preventScroll: true });   // successor chosen before the action is replaced
+  runRecovery(action, () => controller.detail.restart(), "inspector");
+}
+
+// Bring the first new evidence record into readable view below the (sticky) Inspector heading.
+function revealRecord(node) {
+  const header = narrow() ? $("inspector-heading").offsetHeight : 0;
+  const inset = INSET + header;
+  const rect = node.getBoundingClientRect();
+  const fits = rect.height <= window.innerHeight - inset;
+  if (rect.top < inset || !fits || rect.bottom > window.innerHeight) window.scrollTo(0, window.scrollY + rect.top - inset);
+}
+
 function renderInspector(state) {
   const d = state.detail;
   const e = state.evidence;
-  const key = [d.status, d.familyId, d.revision, d.error?.code, e.status, e.loaded, e.hasMore, e.error?.code].join("|");
+  const key = [d.status, d.familyId, d.revision, d.error?.code, e.status, e.loaded, e.hasMore, e.error?.code,
+    ui.newEvidence?.index, ui.recovery?.origin].join("|");
   if (key === rendered.inspector) return;
   rendered.inspector = key;
   const target = $("inspector");
+  if (d.status !== STATUS.READY || (e.status !== STATUS.READY && e.status !== STATUS.LOADING_MORE)) {
+    ui.evidenceRequest = null;          // a discarded or failed continuation never moves focus or marks records later
+    ui.focusAfterEvidence = false;
+  }
+  if (d.status !== STATUS.READY || (ui.newEvidence && ui.newEvidence.familyId !== d.familyId)) ui.newEvidence = null;
   if (d.status === STATUS.LOADING) target.setAttribute("aria-busy", "true"); else target.removeAttribute("aria-busy");
   if (d.status === STATUS.IDLE) setInspectorMessage("Select a family to inspect its Registry record.");
-  else if (d.status === STATUS.LOADING) setInspectorMessage("Loading the Registry record…");
+  else if (d.status === STATUS.LOADING) setInspectorMessage(`Loading the Registry record for ${familyLabel(state, d.familyId)}…`);
   else if (d.status === STATUS.READY && d.model) {
     const hadFocus = target.contains(document.activeElement);
+    const request = ui.evidenceRequest;
+    if (request && e.status === STATUS.READY && request.familyId === e.familyId && request.revision === e.revision && e.loaded > request.from) {
+      ui.newEvidence = { familyId: e.familyId, revision: e.revision, index: request.from };
+      const added = e.loaded - request.from;
+      announce(`${added} new evidence ${added === 1 ? "record" : "records"} loaded; ${e.loaded} of ${e.total} shown.`);
+    }
+    if (e.status !== STATUS.LOADING_MORE) ui.evidenceRequest = null;
     renderModel(d.model, e);
     if (ui.focusAfterEvidence !== false && e.status === STATUS.READY) {
       const firstNew = target.querySelector(`#evidence-list li[data-index="${ui.focusAfterEvidence}"]`);
-      (firstNew || $("evidence-more") || $("inspector-title")).focus();
+      const next = firstNew || $("evidence-more") || $("inspector-title");
+      next.focus({ preventScroll: true });
+      if (firstNew) revealRecord(firstNew);
       ui.focusAfterEvidence = false;
     } else if (hadFocus) {
-      ($("evidence-more") || $("inspector-title")).focus();
+      ($("evidence-more") || $("inspector-title")).focus({ preventScroll: Boolean($("evidence-more")) && e.status === STATUS.LOADING_MORE });
     }
   } else {
-    setInspectorMessage(errorText(d.error, "Inspector"), d.status === STATUS.STALE ? "warning" : "error");
+    const subject = d.familyId ? `Inspector (${familyLabel(state, d.familyId)})` : "Inspector";
+    setInspectorMessage(errorText(d.error, subject), d.status === STATUS.STALE ? "warning" : "error");
     if (d.status !== STATUS.STALE && d.familyId) {
       const retry = el("button", "action", "Retry loading this record");
       retry.type = "button";
-      retry.addEventListener("click", () => controller.detail.restart().catch(() => {}));
+      retry.id = "inspector-retry";
+      retry.addEventListener("click", () => recoverDetail(retry));
       target.append(retry);
     }
   }
 }
 
+function renderBack(state) {
+  $("inspector-back").textContent = originValid(state) ? "Back to selected family" : "Back to Catalog";
+}
+
 // ---------------------------------------------------------------- wiring
 function render(state) {
+  const before = document.activeElement;
+  const region = regionOf(before);
   renderStatus(state);
   renderCategories(state);
   renderCatalog(state);
   renderInspector(state);
+  renderBack(state);
+  keepFocus(before, region);
 }
 
 controller.subscribe(render);
+
+document.addEventListener("focusin", (event) => {
+  const region = regionOf(event.target);
+  if (region === "catalog" || region === "inspector") ui.region = region;
+});
+window.addEventListener("resize", () => {
+  if (ui.origin && ui.origin.width !== window.innerWidth) ui.origin.rowTop = null;   // re-anchor in the new layout
+});
 
 $("search").addEventListener("input", (event) => {
   ui.query = event.target.value;
@@ -378,15 +655,14 @@ $("search").addEventListener("input", (event) => {
 });
 $("category").addEventListener("change", (event) => { ui.category = event.target.value; loadCatalog(); });
 $("sort").addEventListener("change", (event) => { ui.sort = event.target.value; loadCatalog(); });
-$("catalog-more").addEventListener("click", () => controller.catalog.loadMore().catch(showInputError));
-$("catalog-retry").addEventListener("click", () => {
-  loadCatalog();
-  const categories = controller.getState().categories.status;
-  if (categories !== STATUS.READY && categories !== STATUS.EMPTY && categories !== STATUS.LOADING) {
-    controller.categories.loadAll().catch(() => {});
-  }
+$("catalog-more").addEventListener("click", () => {
+  if ($("catalog-more").getAttribute("aria-disabled") === "true") return;
+  ui.catalogAppendFrom = controller.getState().catalog.items.length;
+  controller.catalog.loadMore().catch(showInputError);
 });
-$("reload").addEventListener("click", () => { reloadAll().catch(showInputError); });
+$("catalog-retry").addEventListener("click", () => runRecovery($("catalog-retry"), retryCatalog, "catalog"));
+$("reload").addEventListener("click", () => runRecovery($("reload"), reloadAll));
+$("inspector-back").addEventListener("click", goBack);
 $("catalog-list").addEventListener("keydown", (event) => {
   if (!event.target.matches("button[role=option]")) return;
   const buttons = [...$("catalog-list").querySelectorAll("button[role=option]")];
@@ -398,7 +674,7 @@ $("catalog-list").addEventListener("keydown", (event) => {
   else if (event.key === "End") next = buttons.length - 1;
   else if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
-    selectFamily(event.target.dataset.familyId);
+    selectFamily(event.target.dataset.familyId, "keyboard");
     return;
   } else return;
   event.preventDefault();
