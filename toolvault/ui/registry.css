@@ -1,0 +1,40 @@
+/* ToolVault P13 Registry browser - layout only. Colors and type come from tokens.css (no new palette). */
+.status-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--tv-space-2) var(--tv-space-3);
+  min-height: 3rem; padding: var(--tv-space-2) var(--tv-space-4);
+  border-bottom: 1px solid var(--tv-color-border); background: var(--tv-color-surface);
+}
+.status-bar p { flex: 1 1 20rem; }
+.status-bar .warning { padding-left: var(--tv-space-2); border-left: 4px solid var(--tv-color-focus); }
+.reload-action { margin-top: 0; font-weight: 650; min-height: 2.5rem; }
+.registry-workspace {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--tv-space-3); padding: var(--tv-space-3); align-items: start;
+}
+.registry-workspace .pane { min-height: 32rem; }
+.registry-workspace .catalog-list { min-height: 12rem; }
+.registry-workspace .pane-content { min-height: 20rem; }
+.hint { color: var(--tv-color-muted); font-size: .9rem; margin-top: var(--tv-space-2); }
+.state.warning, .hint.warning { color: var(--tv-color-text); border-left: 4px solid var(--tv-color-focus); }
+.status-line { display: flex; flex-wrap: wrap; gap: var(--tv-space-1) var(--tv-space-2); }
+.status-chip {
+  display: inline-block; padding: 0 var(--tv-space-2); border: 1px solid var(--tv-color-border);
+  border-radius: var(--tv-radius-sm); font-size: .85rem; color: var(--tv-color-text);
+}
+.list-actions { display: flex; flex-wrap: wrap; gap: var(--tv-space-2); padding: 0 var(--tv-space-4) var(--tv-space-4); }
+.list-actions .action, .pane-content .action { min-height: 2.5rem; }
+.family-title { margin: 0 0 var(--tv-space-2); font-size: 1.15rem; }
+.catalog-item button { min-height: 2.75rem; }
+.catalog-item button:focus-visible, .evidence-list li:focus-visible, h2:focus-visible {
+  outline: 3px solid var(--tv-color-focus); outline-offset: -3px;
+}
+@media (max-width: 900px) {
+  .registry-workspace { grid-template-columns: minmax(0, 1fr); padding: var(--tv-space-2); }
+  .registry-workspace .pane { min-height: 0; }
+  .control-row { grid-template-columns: minmax(0, 1fr); }
+  .meta { grid-template-columns: minmax(0, 1fr); }
+  .meta dd { margin-bottom: var(--tv-space-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

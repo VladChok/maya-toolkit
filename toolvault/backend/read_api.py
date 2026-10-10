@@ -22,6 +22,18 @@ MAX_URL = 2048
 CATALOG_PATH = "/api/v1/catalog"
 MAX_CATALOG_QUERY = MAX_URL - len(CATALOG_PATH) - 1
 MAX_RESPONSE = 256 * 1024
+# Exact static allow-lists. Fixture mode keeps the P10 routes byte-for-byte; Registry mode serves the
+# P13 Registry Browser and the P12 adapter modules. Paths are matched exactly; nothing else is served.
+FIXTURE_STATIC = {"/": "index.html", "/index.html": "index.html",
+                  "/app.js": "app.js", "/tokens.css": "tokens.css"}
+REGISTRY_STATIC = {
+    "/": "registry.html", "/index.html": "registry.html", "/registry.html": "registry.html",
+    "/registry-app.js": "registry-app.js", "/registry.css": "registry.css", "/tokens.css": "tokens.css",
+    "/browser/adapters/registry/index.js": "browser/adapters/registry/index.js",
+    "/browser/adapters/registry/view-models.js": "browser/adapters/registry/view-models.js",
+    "/browser/adapters/registry/request-controller.js": "browser/adapters/registry/request-controller.js",
+}
+STATIC_MEDIA = {".html": "text/html", ".js": "text/javascript", ".css": "text/css"}
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
 
 
@@ -216,14 +228,13 @@ def make_server(port: int = 8765, catalog: Catalog | None = None, *,
                                   max_num_fields=8)
             except ValueError:
                 raise CatalogError(400, "bad_parameter", "Invalid query") from None
-            if path in {"/", "/index.html", "/app.js", "/tokens.css"}:
+            static = REGISTRY_STATIC if provider == "registry" else FIXTURE_STATIC
+            if path in static:
                 if params:
                     raise CatalogError(400, "bad_parameter", "Unexpected parameter")
-                filename = {"": "index.html", "/": "index.html", "/index.html": "index.html",
-                            "/app.js": "app.js", "/tokens.css": "tokens.css"}[path]
+                filename = static[path]
                 raw = (UI / filename).read_bytes()
-                media = {"index.html": "text/html", "app.js": "text/javascript",
-                         "tokens.css": "text/css"}[filename]
+                media = STATIC_MEDIA[Path(filename).suffix]
                 self._headers(200, media + "; charset=utf-8", len(raw))
                 if not head:
                     self.wfile.write(raw)
