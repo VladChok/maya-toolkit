@@ -3,6 +3,11 @@
 The store is created in a fresh OS temporary directory. Its directory and
 database identities are checked on each open; same-privilege hostile replacement
 between a path check and sqlite3's path open is outside this synthetic proof.
+The separately verified Python file handle does not bind SQLite's path-based
+connection to that same object. Checks before and after the SQLite open detect
+observed identity changes, but a same-account writer can race between checks or
+replace the path after the final check. Pinned reads are not a security boundary
+against that writer.
 SQLite transactions provide control-pointer atomicity. Separate-file and
 power-loss durability are not proven by this module.
 """
@@ -36,6 +41,13 @@ BUSY_SECONDS = 5
 MAX_PRIVATE_ENTRIES = 50_000
 MAX_GENERATIONS = 128
 MAX_EVENTS = 4096
+IMMUTABILITY_TRIGGERS = frozenset({
+    "control_meta_singleton_insert", "control_meta_no_update",
+    "control_meta_no_delete", "pointer_singleton_insert", "pointer_no_delete",
+    "generation_no_replace", "generation_no_delete", "observation_no_replace",
+    "observation_no_delete", "event_no_replace", "event_no_update",
+    "event_no_delete",
+})
 
 
 class GenerationError(ValueError):
@@ -44,6 +56,8 @@ class GenerationError(ValueError):
 
 @dataclass(frozen=True)
 class GenerationResult:
+    """Historical publication evidence, not a promise that its file is readable."""
+
     generation_id: str
     registry_revision: str
     content_sha256: str
@@ -52,7 +66,7 @@ class GenerationResult:
 
 
 class PinnedGeneration:
-    """Keep the validated file and SQLite reader open for a complete read."""
+    """Keep separate file and SQLite handles open for a complete synthetic read."""
 
     def __init__(self, file_handle, registry: InventoryRegistry, result: GenerationResult):
         self.file_handle = file_handle
@@ -227,6 +241,10 @@ class GenerationStore:
 
     @staticmethod
     def _check_control(db):
+        present = {row[0] for row in db.execute(
+            "SELECT name FROM sqlite_master WHERE type='trigger'")}
+        if not IMMUTABILITY_TRIGGERS.issubset(present):
+            raise GenerationError("control schema lacks immutability guards")
         if db.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise GenerationError("control database corrupt")
         if db.execute("PRAGMA foreign_key_check").fetchone() is not None:
@@ -288,6 +306,7 @@ class GenerationStore:
         return _private_path(self.root, name)
 
     def _verify_file(self, row) -> tuple[object, InventoryRegistry]:
+        """Reject detectable replacement; separate handles cannot prove object binding."""
         if row["state"] not in {"SEALED", "ACTIVE", "RETIRED"}:
             raise GenerationError("generation is not sealed")
         if not row["registry_revision"] or not row["file_sha256"]:
@@ -518,6 +537,11 @@ class GenerationStore:
 
     def ingest(self, batch: Batch, *, action: str = "INTAKE",
                fault: Callable[[str], None] | None = None) -> GenerationResult:
+        """Publish or return historical evidence for an identical completed operation.
+
+        A retry validates the current active generation but does not verify the
+        retired operation's file. Call pin() to verify current read availability.
+        """
         if action != "INTAKE":
             raise GenerationError("use rollback for rollback publication")
         accepted = validate_batch(batch)

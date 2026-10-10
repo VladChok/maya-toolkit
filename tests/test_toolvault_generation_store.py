@@ -121,6 +121,23 @@ class GenerationStoreTests(unittest.TestCase):
         self.assertEqual(self.store.ingest(no_op_batch), noop)
         self.assertNotEqual(b.generation_id, a.generation_id)
 
+    def test_historical_retry_does_not_claim_retired_file_availability(self):
+        a_batch = synthetic_batch()
+        a = self.store.ingest(a_batch)
+        b = self.store.ingest(synthetic_batch("op-b", a.generation_id, 20))
+        path = self.store.root / (a.generation_id + ".sqlite")
+        original = path.read_bytes()
+        path.write_bytes(original + b"corrupt")
+        self.assertEqual(self.store.ingest(a_batch), a)
+        path.unlink()
+        self.assertEqual(self.store.ingest(a_batch), a)
+        replacement = self.store.root / "retired-replacement.tmp"
+        replacement.write_bytes(original)
+        os.replace(replacement, path)
+        self.assertEqual(self.store.ingest(a_batch), a)
+        with self.store.pin() as pinned:
+            self.assertEqual(pinned.result.generation_id, b.generation_id)
+
     def test_operation_reuse_and_expected_parent_conflict(self):
         a = self.store.ingest(synthetic_batch())
         with self.assertRaisesRegex(GenerationError, "different input"):
@@ -249,6 +266,79 @@ class GenerationStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(GenerationError, "identity mismatch"):
             self.store.pin()
 
+    def test_replacement_before_sqlite_open_is_detected(self):
+        a = self.store.ingest(synthetic_batch())
+        path = self.store.root / (a.generation_id + ".sqlite")
+        actual_registry = InventoryRegistry
+        replaced = []
+
+        def replace_then_open(candidate):
+            replacement = self.store.root / "during-open.tmp"
+            replacement.write_bytes(candidate.read_bytes())
+            os.replace(replacement, candidate)
+            replaced.append(True)
+            return actual_registry(candidate)
+
+        with mock.patch("toolvault.core.generation_store.InventoryRegistry",
+                        side_effect=replace_then_open):
+            with self.assertRaises((GenerationError, OSError)) as raised:
+                self.store.pin()
+        if replaced:
+            self.assertIsInstance(raised.exception, GenerationError)
+            self.assertIn("identity", str(raised.exception))
+
+    def test_replacement_after_sqlite_open_is_detected(self):
+        a = self.store.ingest(synthetic_batch())
+        actual_registry = InventoryRegistry
+        replaced = []
+
+        def open_then_replace(candidate):
+            registry = actual_registry(candidate)
+            replacement = self.store.root / "after-open.tmp"
+            replacement.write_bytes(candidate.read_bytes())
+            try:
+                os.replace(replacement, candidate)
+                replaced.append(True)
+            except BaseException:
+                registry.close()
+                raise
+            return registry
+
+        with mock.patch("toolvault.core.generation_store.InventoryRegistry",
+                        side_effect=open_then_replace):
+            with self.assertRaises((GenerationError, OSError)) as raised:
+                self.store.pin()
+        if replaced:
+            self.assertIsInstance(raised.exception, GenerationError)
+            self.assertIn("identity", str(raised.exception))
+
+    def test_post_open_identity_mismatch_fails_closed(self):
+        a = self.store.ingest(synthetic_batch())
+        path = self.store.root / (a.generation_id + ".sqlite")
+        actual_registry = InventoryRegistry
+        from toolvault.core import generation_store as module
+        actual_identity = module._identity
+        opened = []
+
+        def open_then_mark(candidate):
+            registry = actual_registry(candidate)
+            opened.append(True)
+            return registry
+
+        def changed_identity(candidate, *, directory=False):
+            identity = actual_identity(candidate, directory=directory)
+            if opened and candidate == path:
+                return identity[0], identity[1] + 1
+            return identity
+
+        with mock.patch("toolvault.core.generation_store.InventoryRegistry",
+                        side_effect=open_then_mark), mock.patch(
+                            "toolvault.core.generation_store._identity",
+                            side_effect=changed_identity):
+            with self.assertRaisesRegex(GenerationError, "identity"):
+                self.store.pin()
+        self.assertTrue(opened)
+
     def test_same_byte_control_replacement_is_rejected(self):
         self.store.ingest(synthetic_batch())
         replacement = self.store.root / "replacement.tmp"
@@ -339,6 +429,45 @@ class GenerationStoreTests(unittest.TestCase):
         finally:
             db.close()
 
+    def test_direct_sql_immutability_and_replace_guards(self):
+        a = self.store.ingest(synthetic_batch())
+        with closing(control(self.store)) as db:
+            statements = (
+                "DELETE FROM active_pointer",
+                "DELETE FROM control_meta",
+                "DELETE FROM generation",
+                "DELETE FROM observation",
+                "UPDATE control_meta SET store_id='other'",
+                "INSERT OR REPLACE INTO active_pointer "
+                "SELECT * FROM active_pointer",
+                "INSERT OR REPLACE INTO control_meta "
+                "SELECT * FROM control_meta",
+                "INSERT OR REPLACE INTO generation "
+                "SELECT * FROM generation",
+                "INSERT OR REPLACE INTO observation "
+                "SELECT * FROM observation",
+                "INSERT OR REPLACE INTO generation_event "
+                "SELECT * FROM generation_event",
+            )
+            for statement in statements:
+                with self.subTest(statement=statement):
+                    with self.assertRaises(sqlite3.IntegrityError):
+                        db.execute(statement)
+                    db.rollback()
+            self.assertEqual(db.execute(
+                "SELECT generation_id FROM active_pointer").fetchone()[0],
+                a.generation_id)
+            self.assertEqual(db.execute(
+                "SELECT count(*) FROM observation").fetchone()[0], 2)
+
+    def test_open_rejects_missing_sql_immutability_guard(self):
+        self.store.ingest(synthetic_batch())
+        with closing(control(self.store)) as db:
+            db.execute("DROP TRIGGER generation_no_delete")
+            db.commit()
+        with self.assertRaisesRegex(GenerationError, "immutability guards"):
+            GenerationStore.open(self.store.root, self.store.store_id)
+
     def test_restart_recovery_and_store_identity(self):
         a = self.store.ingest(synthetic_batch())
         reopened = GenerationStore.open(self.store.root, self.store.store_id)
@@ -348,6 +477,11 @@ class GenerationStoreTests(unittest.TestCase):
         with self.assertRaises(GenerationError):
             GenerationStore.open(self.store.root, "store-" + "0" * 32)
         with closing(control(self.store)) as db:
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute("UPDATE control_meta SET content_hash_version=1")
+            db.rollback()
+            # Simulate a damaged control DB after explicitly removing the guard.
+            db.execute("DROP TRIGGER control_meta_no_update")
             db.execute("PRAGMA ignore_check_constraints=ON")
             db.execute("UPDATE control_meta SET content_hash_version=1")
             db.commit()
@@ -419,7 +553,8 @@ class GenerationStoreTests(unittest.TestCase):
         a = self.store.ingest(synthetic_batch())
         path = self.store.root / (a.generation_id + ".sqlite")
         path.write_bytes(path.read_bytes() + b"tampered")
-        for value in (synthetic_batch("op-noop", a.generation_id),
+        for value in (synthetic_batch(),
+                      synthetic_batch("op-noop", a.generation_id),
                       synthetic_batch("op-b", a.generation_id, 20)):
             with self.subTest(operation=value.operation_id):
                 with self.assertRaises(GenerationError):

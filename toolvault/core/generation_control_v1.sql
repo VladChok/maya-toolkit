@@ -67,13 +67,46 @@ CREATE TABLE generation_event (
 );
 CREATE UNIQUE INDEX noop_operation ON generation_event(operation_id)
     WHERE event_kind='NOOP';
+-- INSERT OR REPLACE can bypass DELETE triggers when recursive_triggers is OFF.
+-- Reject colliding INSERTs before SQLite can replace immutable rows.
+CREATE TRIGGER control_meta_singleton_insert BEFORE INSERT ON control_meta
+WHEN EXISTS(SELECT 1 FROM control_meta)
+BEGIN SELECT RAISE(ABORT,'control metadata singleton already exists'); END;
+CREATE TRIGGER control_meta_no_update BEFORE UPDATE ON control_meta
+BEGIN SELECT RAISE(ABORT,'control metadata is immutable'); END;
+CREATE TRIGGER control_meta_no_delete BEFORE DELETE ON control_meta
+BEGIN SELECT RAISE(ABORT,'control metadata is immutable'); END;
+CREATE TRIGGER pointer_singleton_insert BEFORE INSERT ON active_pointer
+WHEN EXISTS(SELECT 1 FROM active_pointer)
+BEGIN SELECT RAISE(ABORT,'active pointer singleton already exists'); END;
+CREATE TRIGGER pointer_no_delete BEFORE DELETE ON active_pointer
+BEGIN SELECT RAISE(ABORT,'active pointer cannot be removed'); END;
+CREATE TRIGGER generation_no_replace BEFORE INSERT ON generation
+WHEN EXISTS(SELECT 1 FROM generation WHERE generation_id=NEW.generation_id
+    OR operation_id=NEW.operation_id OR file_name=NEW.file_name)
+BEGIN SELECT RAISE(ABORT,'generation lineage is append-only'); END;
+CREATE TRIGGER generation_no_delete BEFORE DELETE ON generation
+BEGIN SELECT RAISE(ABORT,'generation lineage is append-only'); END;
+CREATE TRIGGER observation_no_replace BEFORE INSERT ON observation
+WHEN EXISTS(SELECT 1 FROM observation WHERE generation_id=NEW.generation_id
+    AND (ordinal=NEW.ordinal OR observation_id=NEW.observation_id
+         OR relative_path=NEW.relative_path
+         OR (volume_serial_hex=NEW.volume_serial_hex AND file_id=NEW.file_id)))
+BEGIN SELECT RAISE(ABORT,'observations are immutable'); END;
+CREATE TRIGGER event_no_replace BEFORE INSERT ON generation_event
+WHEN (NEW.event_id IS NOT NULL AND EXISTS(
+          SELECT 1 FROM generation_event WHERE event_id=NEW.event_id))
+  OR (NEW.event_kind='NOOP' AND EXISTS(
+          SELECT 1 FROM generation_event
+          WHERE operation_id=NEW.operation_id AND event_kind='NOOP'))
+BEGIN SELECT RAISE(ABORT,'events are append-only'); END;
 CREATE TRIGGER event_no_update BEFORE UPDATE ON generation_event
 BEGIN SELECT RAISE(ABORT,'events are append-only'); END;
 CREATE TRIGGER event_no_delete BEFORE DELETE ON generation_event
 BEGIN SELECT RAISE(ABORT,'events are append-only'); END;
 CREATE TRIGGER observation_no_update AFTER UPDATE ON observation
 BEGIN SELECT RAISE(ABORT,'observations are immutable'); END;
-CREATE TRIGGER observation_no_delete AFTER DELETE ON observation
+CREATE TRIGGER observation_no_delete BEFORE DELETE ON observation
 BEGIN SELECT RAISE(ABORT,'observations are immutable'); END;
 CREATE TRIGGER generation_state_guard BEFORE UPDATE OF state ON generation
 WHEN NOT (
