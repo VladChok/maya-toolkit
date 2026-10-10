@@ -1,0 +1,2841 @@
+{
+  "pack": "P13.UI.2-A interaction evidence",
+  "evidence_only": true,
+  "source_p13_branch": "codex/p13-registry-browser",
+  "source_p13_sha": "d647a5b5557f291086f5d7dfd941bec0f440fe43",
+  "captured_at_utc": "2026-10-10T14:39:50Z",
+  "environment": {
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37",
+    "python": "3.13.16",
+    "os": "Linux 6.18.44-fc-v114",
+    "device_scale_factor": 1,
+    "color_scheme": "browser default (light)",
+    "headless": true,
+    "video": "Playwright context recording, WebM (VP8), viewport size",
+    "slow_mo_ms": 300
+  },
+  "server": "toolvault.backend.read_api.make_server(provider='registry'), 127.0.0.1, test-only switchable store",
+  "data": {
+    "long": "60 synthetic families: names up to 120 chars, one 66-char unbroken word, 512-char summaries, 6 long category ids on family-014, 21 family evidence with 512-char claims on family-000, 2 packages on family-000",
+    "long2": "same with 61 families (new revision, used to trigger HTTP 409)",
+    "broken": "missing Registry file -> HTTP 503"
+  },
+  "registry_semantics": "Statuses are the Registry values; no VERIFIED family (requires runtime claim); package count is registered versions only",
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 python3 handoffs/p13-ui2a-interaction-evidence/capture_interactions.py",
+  "counts": {
+    "PASS": 34,
+    "FAIL": 19,
+    "BLOCKED": 0
+  },
+  "observations": [
+    {
+      "id": "A1-390x844",
+      "area": "navigation",
+      "title": "Inspector visible immediately after selecting a family",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "Open Catalog (60 families, 30 loaded)",
+        "Scroll with 600px wheel steps until family-020 is fully visible (7 steps)",
+        "Select family-020",
+        "Wait 400 ms"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 4200,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 6991,
+          "focused": "body",
+          "focusVisible": false,
+          "inspectorTitleTop": 2391,
+          "inspectorTitleInView": false,
+          "selected": null,
+          "selectedRowTop": null,
+          "selectedRowInView": null
+        },
+        "after": {
+          "scrollY": 6147,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 8498,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 444,
+          "inspectorTitleInView": true,
+          "selected": "family-020",
+          "selectedRowTop": -1593,
+          "selectedRowInView": false
+        },
+        "scrollsToReachRow": 7
+      },
+      "expected": "Inspector heading inside the viewport without further scrolling",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-390x844-1-before-select.png",
+        "screenshots/A-390x844-2-after-select.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A2-390x844",
+      "area": "navigation",
+      "title": "Return from Inspector to the selected catalog row",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "From the Inspector position after A1",
+        "Look for a visible back/return control",
+        "Scroll up with 600px wheel steps until the selected row is visible"
+      ],
+      "measurements": {
+        "visibleReturnControls": 0,
+        "scrollsToReturn": 3,
+        "scrollDistancePx": 1800,
+        "returned": {
+          "scrollY": 4347,
+          "viewport": [
+            390,
+            844
+          ],
+          "docHeight": 8498,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 2244,
+          "inspectorTitleInView": false,
+          "selected": "family-020",
+          "selectedRowTop": 207,
+          "selectedRowInView": true
+        }
+      },
+      "expected": "A visible return control, or the selected row reachable with at most one scroll action",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/A-390x844-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A3-390x844",
+      "area": "navigation",
+      "title": "Selection preserved after returning",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "After A2, read aria-selected in the catalog"
+      ],
+      "measurements": {
+        "selected": "family-020"
+      },
+      "expected": "family-020 still selected",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-390x844-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A4-390x844",
+      "area": "navigation",
+      "title": "Catalog scroll position restored on return",
+      "viewport": "390x844",
+      "input": "touch (tap, has_touch/is_mobile)",
+      "steps": [
+        "Compare page scroll before selection (A1) with scroll after manual return (A2)"
+      ],
+      "measurements": {
+        "scrollBeforeSelect": 4200,
+        "scrollAfterReturn": 4347,
+        "note": "the page has no restore mechanism; the value reflects manual wheel steps"
+      },
+      "expected": "Position restored automatically (within 60 px) without manual scrolling",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/A-390x844-1-before-select.png",
+        "screenshots/A-390x844-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A5-390x844",
+      "area": "navigation",
+      "title": "Keyboard return path from the Inspector heading (Shift+Tab)",
+      "viewport": "390x844",
+      "input": "keyboard",
+      "steps": [
+        "Select family-020 (focus moves to the Inspector heading)",
+        "Press Shift+Tab three times"
+      ],
+      "measurements": {
+        "focusSequence": [
+          "button#catalog-more",
+          "button[family=family-020]",
+          "select#sort"
+        ]
+      },
+      "expected": "Focus returns to the selected catalog row within three presses",
+      "result": "PASS",
+      "evidence": [],
+      "e2_ref": "E2-03",
+      "note": "The Inspector heading has tabindex=-1; Shift+Tab continues from the previous focusable element in DOM order."
+    },
+    {
+      "id": "A1-900x900",
+      "area": "navigation",
+      "title": "Inspector visible immediately after selecting a family",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Open Catalog (60 families, 30 loaded)",
+        "Scroll with 600px wheel steps until family-020 is fully visible (5 steps)",
+        "Select family-020",
+        "Wait 400 ms"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 3000,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 4982,
+          "focused": "body",
+          "focusVisible": false,
+          "inspectorTitleTop": 1582,
+          "inspectorTitleInView": false,
+          "selected": null,
+          "selectedRowTop": null,
+          "selectedRowInView": null
+        },
+        "after": {
+          "scrollY": 4082,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 6115,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 500,
+          "inspectorTitleInView": true,
+          "selected": "family-020",
+          "selectedRowTop": -881,
+          "selectedRowInView": false
+        },
+        "scrollsToReachRow": 5
+      },
+      "expected": "Inspector heading inside the viewport without further scrolling",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-900x900-1-before-select.png",
+        "screenshots/A-900x900-2-after-select.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A2-900x900",
+      "area": "navigation",
+      "title": "Return from Inspector to the selected catalog row",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "From the Inspector position after A1",
+        "Look for a visible back/return control",
+        "Scroll up with 600px wheel steps until the selected row is visible"
+      ],
+      "measurements": {
+        "visibleReturnControls": 0,
+        "scrollsToReturn": 2,
+        "scrollDistancePx": 1200,
+        "returned": {
+          "scrollY": 2882,
+          "viewport": [
+            900,
+            900
+          ],
+          "docHeight": 6115,
+          "focused": "h2#inspector-title",
+          "focusVisible": false,
+          "inspectorTitleTop": 1700,
+          "inspectorTitleInView": false,
+          "selected": "family-020",
+          "selectedRowTop": 319,
+          "selectedRowInView": true
+        }
+      },
+      "expected": "A visible return control, or the selected row reachable with at most one scroll action",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/A-900x900-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A3-900x900",
+      "area": "navigation",
+      "title": "Selection preserved after returning",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "After A2, read aria-selected in the catalog"
+      ],
+      "measurements": {
+        "selected": "family-020"
+      },
+      "expected": "family-020 still selected",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/A-900x900-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A4-900x900",
+      "area": "navigation",
+      "title": "Catalog scroll position restored on return",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Compare page scroll before selection (A1) with scroll after manual return (A2)"
+      ],
+      "measurements": {
+        "scrollBeforeSelect": 3000,
+        "scrollAfterReturn": 2882,
+        "note": "the page has no restore mechanism; the value reflects manual wheel steps"
+      },
+      "expected": "Position restored automatically (within 60 px) without manual scrolling",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/A-900x900-1-before-select.png",
+        "screenshots/A-900x900-3-after-return.png"
+      ],
+      "e2_ref": "E2-03",
+      "note": ""
+    },
+    {
+      "id": "A5-900x900",
+      "area": "navigation",
+      "title": "Keyboard return path from the Inspector heading (Shift+Tab)",
+      "viewport": "900x900",
+      "input": "keyboard",
+      "steps": [
+        "Select family-020 (focus moves to the Inspector heading)",
+        "Press Shift+Tab three times"
+      ],
+      "measurements": {
+        "focusSequence": [
+          "button#catalog-more",
+          "button[family=family-020]",
+          "select#sort"
+        ]
+      },
+      "expected": "Focus returns to the selected catalog row within three presses",
+      "result": "PASS",
+      "evidence": [],
+      "e2_ref": "E2-03",
+      "note": "The Inspector heading has tabindex=-1; Shift+Tab continues from the previous focusable element in DOM order."
+    },
+    {
+      "id": "B1",
+      "area": "states",
+      "title": "Hover on an unselected row is distinguishable from the selected row",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select row 1 (Tool 000)",
+        "Hover row 2 (unselected)",
+        "Compare computed styles"
+      ],
+      "measurements": {
+        "base": {
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "false"
+        },
+        "hoverNoSelection": {
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": true,
+          "selected": "false"
+        },
+        "selected": {
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "true"
+        },
+        "hoverWhileSelected": {
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": true,
+          "selected": "false"
+        },
+        "selectedWhileOtherHovered": {
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "true"
+        }
+      },
+      "expected": "At least one visual property differs between hover and selected (background, outline, border, weight, shadow)",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/B-1-hover-unselected-no-selection.png",
+        "screenshots/B-2-selected-pointer-away.png",
+        "screenshots/B-3-hover-other-row-while-selected.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": ""
+    },
+    {
+      "id": "B2",
+      "area": "states",
+      "title": "Persistent selection remains when the pointer leaves",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select row 1, move the pointer to the page corner"
+      ],
+      "measurements": {
+        "selected": {
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "outline": "none 0px rgb(28, 37, 40)",
+          "border": "none 0px",
+          "fontWeight": "400",
+          "boxShadow": "none",
+          "focusVisible": false,
+          "hover": false,
+          "selected": "true"
+        }
+      },
+      "expected": "aria-selected=true and a visible selected background without hover",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-2-selected-pointer-away.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": ""
+    },
+    {
+      "id": "B3",
+      "area": "states",
+      "title": "Tab order from Search reaches the catalog list",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Click Search",
+        "Press Tab until a catalog row has focus (max 6), logging each focused element"
+      ],
+      "measurements": {
+        "tabSequence": [
+          "select#category",
+          "select#sort",
+          "button[family=family-000]"
+        ]
+      },
+      "expected": "Search → Category → Sort → (one) catalog row (roving tabindex)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-4-keyboard-tab-into-list.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "B4",
+      "area": "states",
+      "title": "Keyboard focus on a row has a visible indicator",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After B3, read the computed outline of the focused row"
+      ],
+      "measurements": {
+        "focusedRow": "family-000",
+        "style": {
+          "outline": "solid 3px",
+          "focusVisible": true,
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "selected": "true"
+        }
+      },
+      "expected": "Outline width > 0 and :focus-visible matches",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-4-keyboard-tab-into-list.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": ""
+    },
+    {
+      "id": "B5",
+      "area": "states",
+      "title": "Shift+Tab reverses the order",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "From the focused row press Shift+Tab three times"
+      ],
+      "measurements": {
+        "shiftTabSequence": [
+          "select#sort",
+          "select#category",
+          "input#search"
+        ]
+      },
+      "expected": "Row → Sort → Category → Search",
+      "result": "PASS",
+      "evidence": [],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "B6",
+      "area": "states",
+      "title": "Arrow keys move focus; Enter and Space select",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Tab into the list",
+        "ArrowDown ×2",
+        "Enter",
+        "ArrowDown",
+        "Space"
+      ],
+      "measurements": {
+        "start": "button[family=family-000]",
+        "afterArrows": "button[family=family-002]",
+        "enterSelected": "family-002",
+        "enterInspector": "Tool 002",
+        "spaceSelected": "family-003",
+        "focusAfterSpace": {
+          "focused": "family-003",
+          "outline": "solid 3px",
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "selected": "true",
+          "focusVisible": true
+        }
+      },
+      "expected": "Focus moves by one row per arrow; Enter and Space each select the focused family",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-5-keyboard-focus-on-selected-row.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": ""
+    },
+    {
+      "id": "B7",
+      "area": "states",
+      "title": "Focused + selected row shows both states",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After B6, inspect the focused selected row"
+      ],
+      "measurements": {
+        "style": {
+          "focused": "family-003",
+          "outline": "solid 3px",
+          "background": "color(srgb 0.873569 0.915882 0.928118)",
+          "selected": "true",
+          "focusVisible": true
+        }
+      },
+      "expected": "Outline (focus) and selected background together",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/B-5-keyboard-focus-on-selected-row.png"
+      ],
+      "e2_ref": "E2-05",
+      "note": ""
+    },
+    {
+      "id": "C1-mouse",
+      "area": "evidence",
+      "title": "Focus moves to evidence record 21 after Load more",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select Tool 000",
+        "Click 'Load more evidence (20 of 21 shown)'"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 6662,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7562,
+          "focused": "button[family=family-000]",
+          "focusVisible": false,
+          "inspectorTitleTop": -6480,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6114,
+          "selectedRowInView": false
+        },
+        "after": {
+          "scrollY": 6910,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7810,
+          "focused": "li[evidence-index=20]",
+          "focusVisible": false,
+          "inspectorTitleTop": -6728,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6362,
+          "selectedRowInView": false
+        },
+        "tabPresses": 0
+      },
+      "expected": "document.activeElement is record 21",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-mouse-1-before-load-more.png",
+        "screenshots/C-mouse-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": ""
+    },
+    {
+      "id": "C2-mouse",
+      "area": "evidence",
+      "title": "Record 21 is visible in the viewport",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After C1"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "none 0px rgb(28, 37, 40)",
+          "focusVisible": false,
+          "top": 316,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Record 21 top inside the viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-mouse-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": ""
+    },
+    {
+      "id": "C3-mouse",
+      "area": "evidence",
+      "title": "Visible focus indicator on record 21",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After C1, read computed outline and :focus-visible"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "none 0px rgb(28, 37, 40)",
+          "focusVisible": false,
+          "top": 316,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Outline width > 0 and :focus-visible matches",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/C-mouse-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": ""
+    },
+    {
+      "id": "C1-keyboard",
+      "area": "evidence",
+      "title": "Focus moves to evidence record 21 after Load more",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Tab from Search to the first row, Enter",
+        "Tab 2× to 'Load more evidence'",
+        "Enter"
+      ],
+      "measurements": {
+        "before": {
+          "scrollY": 6662,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7562,
+          "focused": "button#evidence-more",
+          "focusVisible": true,
+          "inspectorTitleTop": -6480,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6114,
+          "selectedRowInView": false
+        },
+        "after": {
+          "scrollY": 6910,
+          "viewport": [
+            1500,
+            900
+          ],
+          "docHeight": 7810,
+          "focused": "li[evidence-index=20]",
+          "focusVisible": true,
+          "inspectorTitleTop": -6728,
+          "inspectorTitleInView": false,
+          "selected": "family-000",
+          "selectedRowTop": -6362,
+          "selectedRowInView": false
+        },
+        "tabPresses": 2
+      },
+      "expected": "document.activeElement is record 21",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-keyboard-1-before-load-more.png",
+        "screenshots/C-keyboard-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": ""
+    },
+    {
+      "id": "C2-keyboard",
+      "area": "evidence",
+      "title": "Record 21 is visible in the viewport",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After C1"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "solid 3px rgb(163, 68, 10)",
+          "focusVisible": true,
+          "top": 316,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Record 21 top inside the viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-keyboard-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": ""
+    },
+    {
+      "id": "C3-keyboard",
+      "area": "evidence",
+      "title": "Visible focus indicator on record 21",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After C1, read computed outline and :focus-visible"
+      ],
+      "measurements": {
+        "record": {
+          "outline": "solid 3px rgb(163, 68, 10)",
+          "focusVisible": true,
+          "top": 316,
+          "bottom": 610,
+          "inView": true
+        }
+      },
+      "expected": "Outline width > 0 and :focus-visible matches",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/C-keyboard-2-after-load-more.png"
+      ],
+      "e2_ref": "E2-08",
+      "note": ""
+    },
+    {
+      "id": "D1-mouse",
+      "area": "recovery",
+      "title": "HTTP 503 explained once",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Open with the Registry file missing"
+      ],
+      "measurements": {
+        "occurrencesOf_HTTP503_detail": 2,
+        "statusBar": "The Registry is unavailable. No Registry data is shown.",
+        "rows": 0
+      },
+      "expected": "One detailed explanation plus one retry action",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/D-503-mouse-1-unavailable.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": ""
+    },
+    {
+      "id": "D2-mouse",
+      "area": "recovery",
+      "title": "Retry restores catalog, categories and status bar without fixture data",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Server switched to the long Registry",
+        "Activate 'Retry loading the catalog'"
+      ],
+      "measurements": {
+        "rows": 30,
+        "categoryHint": "8 categories · 8 shown by Registry id (no reviewed label yet). Counts are per category and are not summed.",
+        "statusBar": "Registry revision 2d8becc04312 · read-only",
+        "fixtureRequests": []
+      },
+      "expected": "Rows shown, status bar shows the revision, no fixture requests",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-mouse-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": ""
+    },
+    {
+      "id": "D3-mouse",
+      "area": "recovery",
+      "title": "Focus after Retry",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After D2, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "body",
+        "after": "body"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Retry button disappears",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/D-503-mouse-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": ""
+    },
+    {
+      "id": "D1-keyboard",
+      "area": "recovery",
+      "title": "HTTP 503 explained once",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Open with the Registry file missing"
+      ],
+      "measurements": {
+        "occurrencesOf_HTTP503_detail": 2,
+        "statusBar": "The Registry is unavailable. No Registry data is shown.",
+        "rows": 0
+      },
+      "expected": "One detailed explanation plus one retry action",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/D-503-keyboard-1-unavailable.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": ""
+    },
+    {
+      "id": "D2-keyboard",
+      "area": "recovery",
+      "title": "Retry restores catalog, categories and status bar without fixture data",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Server switched to the long Registry",
+        "Activate 'Retry loading the catalog'"
+      ],
+      "measurements": {
+        "rows": 30,
+        "categoryHint": "8 categories · 8 shown by Registry id (no reviewed label yet). Counts are per category and are not summed.",
+        "statusBar": "Registry revision 2d8becc04312 · read-only",
+        "fixtureRequests": []
+      },
+      "expected": "Rows shown, status bar shows the revision, no fixture requests",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-503-keyboard-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": ""
+    },
+    {
+      "id": "D3-keyboard",
+      "area": "recovery",
+      "title": "Focus after Retry",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After D2, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "body",
+        "after": "body"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Retry button disappears",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/D-503-keyboard-2-after-retry.png"
+      ],
+      "e2_ref": "E2-07",
+      "note": ""
+    },
+    {
+      "id": "D4-mouse",
+      "area": "recovery",
+      "title": "409 discards old data; Reload shows the new revision and keeps the selection",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Select Tool 001",
+        "Server switches to a new revision",
+        "Load next page → 409 stale_cursor",
+        "Activate 'Reload from current Registry'"
+      ],
+      "measurements": {
+        "revisionBefore": "Registry revision 2d8becc04312 · read-only",
+        "staleView": {
+          "rows": 0,
+          "catalogState": "Catalog was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry.",
+          "inspector": "Inspector was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry."
+        },
+        "revisionAfter": "Registry revision 8943d8100061 · read-only",
+        "selectedAfter": "family-001"
+      },
+      "expected": "Stale view has 0 rows and no record; after Reload the revision changes and family-001 is selected again",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-409-mouse-1-stale.png",
+        "screenshots/D-409-mouse-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "D5-mouse",
+      "area": "recovery",
+      "title": "Focus after Reload",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "After D4, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "body",
+        "after": "body"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Reload button disappears",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/D-409-mouse-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "D4-keyboard",
+      "area": "recovery",
+      "title": "409 discards old data; Reload shows the new revision and keeps the selection",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "Select Tool 001",
+        "Server switches to a new revision",
+        "Load next page → 409 stale_cursor",
+        "Activate 'Reload from current Registry'"
+      ],
+      "measurements": {
+        "revisionBefore": "Registry revision 2d8becc04312 · read-only",
+        "staleView": {
+          "rows": 0,
+          "catalogState": "Catalog was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry.",
+          "inspector": "Inspector was discarded because the Registry changed (HTTP 409 · stale_cursor). Reload from the current Registry."
+        },
+        "revisionAfter": "Registry revision 8943d8100061 · read-only",
+        "selectedAfter": "family-001"
+      },
+      "expected": "Stale view has 0 rows and no record; after Reload the revision changes and family-001 is selected again",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/D-409-keyboard-1-stale.png",
+        "screenshots/D-409-keyboard-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "D5-keyboard",
+      "area": "recovery",
+      "title": "Focus after Reload",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "steps": [
+        "After D4, read document.activeElement"
+      ],
+      "measurements": {
+        "before": "body",
+        "after": "body"
+      },
+      "expected": "Focus stays on a meaningful element (not <body>) after the Reload button disappears",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/D-409-keyboard-2-after-reload.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E1-1500x900",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 1500,
+          "scrollWidth": 1500,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 5,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 206,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 4746
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 512,
+            "left": 675
+          },
+          "docHeight": 4923
+        },
+        "inspector": {
+          "clientWidth": 1500,
+          "scrollWidth": 1500,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 5,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 206,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 4746
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 7385,
+            "left": 675
+          },
+          "docHeight": 7562
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-1-top.png",
+        "screenshots/E-1500x900-2-inspector-long-family.png",
+        "screenshots/E-1500x900-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": ""
+    },
+    {
+      "id": "E2-1500x900",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 662,
+          "nameRight": 646,
+          "nameScrollWidth": 617,
+          "nameClientWidth": 617
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E3-1500x900",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 5,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 5,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-1-top.png",
+        "screenshots/E-1500x900-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E4-1500x900",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClippedCount": [
+          0,
+          0,
+          0
+        ],
+        "paneHorizontalScroll": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1500x900-1-top.png",
+        "screenshots/E-1500x900-2-inspector-long-family.png",
+        "screenshots/E-1500x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area."
+    },
+    {
+      "id": "E5-1500x900",
+      "area": "overflow",
+      "title": "Inspector scrolling: page scroll only, no independent pane scroll",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "steps": [
+        "Compare pane heights with a long Inspector"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 165,
+          "height": 4746
+        },
+        "inspectorPane": {
+          "top": 165,
+          "height": 7385,
+          "left": 675
+        },
+        "docHeight": 7562,
+        "badge": {
+          "width": 408,
+          "height": 38
+        },
+        "firstRowTop": 548,
+        "rowHeights": [
+          122,
+          206
+        ],
+        "inspectorTallerByPx": 2639
+      },
+      "expected": "Long Inspector does not leave a catalog gap larger than one viewport height",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-1500x900-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": ""
+    },
+    {
+      "id": "E1-1180x820",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 1180,
+          "scrollWidth": 1180,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 87
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 53
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            }
+          ],
+          "paneClippedCount": 19,
+          "paneHorizontalScroll": true,
+          "hitTestedTargets": 4,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 273,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 5129
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 512,
+            "left": 532
+          },
+          "docHeight": 5306
+        },
+        "inspector": {
+          "clientWidth": 1180,
+          "scrollWidth": 1180,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 87
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 53
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            }
+          ],
+          "paneClippedCount": 19,
+          "paneHorizontalScroll": true,
+          "hitTestedTargets": 4,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 408,
+            "height": 38
+          },
+          "firstRowTop": 548,
+          "rowHeightMax": 273,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 165,
+            "height": 5129
+          },
+          "inspectorPane": {
+            "top": 165,
+            "height": 8967,
+            "left": 532
+          },
+          "docHeight": 9144
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1180x820-1-top.png",
+        "screenshots/E-1180x820-2-inspector-long-family.png",
+        "screenshots/E-1180x820-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": ""
+    },
+    {
+      "id": "E2-1180x820",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 519,
+          "nameRight": 612,
+          "nameScrollWidth": 583,
+          "nameClientWidth": 583
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-1180x820-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E3-1180x820",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 4,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 4,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-1180x820-1-top.png",
+        "screenshots/E-1180x820-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E4-1180x820",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 87
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 53
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            }
+          ],
+          "inspector": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 87
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 53
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            }
+          ],
+          "unbrokenRow": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 87
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 93
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 53
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 93
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 93
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 93
+            }
+          ]
+        },
+        "paneClippedCount": [
+          19,
+          19,
+          19
+        ],
+        "paneHorizontalScroll": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-1180x820-1-top.png",
+        "screenshots/E-1180x820-2-inspector-long-family.png",
+        "screenshots/E-1180x820-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area."
+    },
+    {
+      "id": "E5-1180x820",
+      "area": "overflow",
+      "title": "Inspector scrolling: page scroll only, no independent pane scroll",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "steps": [
+        "Compare pane heights with a long Inspector"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 165,
+          "height": 5129
+        },
+        "inspectorPane": {
+          "top": 165,
+          "height": 8967,
+          "left": 532
+        },
+        "docHeight": 9144,
+        "badge": {
+          "width": 408,
+          "height": 38
+        },
+        "firstRowTop": 548,
+        "rowHeights": [
+          122,
+          273
+        ],
+        "inspectorTallerByPx": 3838
+      },
+      "expected": "Long Inspector does not leave a catalog gap larger than one viewport height",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-1180x820-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": ""
+    },
+    {
+      "id": "E1-900x900",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 5,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 369,
+            "height": 59
+          },
+          "firstRowTop": 622,
+          "rowHeightMax": 186,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 185,
+            "height": 4368
+          },
+          "inspectorPane": {
+            "top": 4565,
+            "height": 409,
+            "left": 8
+          },
+          "docHeight": 4982
+        },
+        "inspector": {
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "horizontalOverflow": false,
+          "offenders": [],
+          "offenderCount": 0,
+          "clippedText": [],
+          "paneClipped": [],
+          "paneClippedCount": 0,
+          "paneHorizontalScroll": false,
+          "hitTestedTargets": 4,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 369,
+            "height": 59
+          },
+          "firstRowTop": 622,
+          "rowHeightMax": 186,
+          "rowHeightMin": 122,
+          "catalogPane": {
+            "top": 185,
+            "height": 4368
+          },
+          "inspectorPane": {
+            "top": 4565,
+            "height": 7321,
+            "left": 8
+          },
+          "docHeight": 11894
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png",
+        "screenshots/E-900x900-2-inspector-long-family.png",
+        "screenshots/E-900x900-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": ""
+    },
+    {
+      "id": "E2-900x900",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 891,
+          "nameRight": 875,
+          "nameScrollWidth": 850,
+          "nameClientWidth": 850
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E3-900x900",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 5,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 4,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png",
+        "screenshots/E-900x900-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E4-900x900",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClippedCount": [
+          0,
+          0,
+          0
+        ],
+        "paneHorizontalScroll": [
+          false,
+          false,
+          false
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png",
+        "screenshots/E-900x900-2-inspector-long-family.png",
+        "screenshots/E-900x900-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area."
+    },
+    {
+      "id": "E5-900x900",
+      "area": "overflow",
+      "title": "First catalog row position on the narrow layout",
+      "viewport": "900x900",
+      "input": "mouse",
+      "steps": [
+        "Measure document position of the first family row"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 185,
+          "height": 4368
+        },
+        "inspectorPane": {
+          "top": 4565,
+          "height": 7321,
+          "left": 8
+        },
+        "docHeight": 11894,
+        "badge": {
+          "width": 369,
+          "height": 59
+        },
+        "firstRowTop": 622,
+        "rowHeights": [
+          122,
+          186
+        ]
+      },
+      "expected": "First family row starts within the first viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-900x900-1-top.png"
+      ],
+      "e2_ref": "E2-04",
+      "note": ""
+    },
+    {
+      "id": "E1-390x844",
+      "area": "overflow",
+      "title": "No horizontal page overflow with long names, summaries and evidence",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Open long catalog",
+        "Measure",
+        "Select family-000 (long name, 512-char summary and evidence)",
+        "Measure"
+      ],
+      "measurements": {
+        "catalogTop": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "horizontalOverflow": false,
+          "offenders": [
+            {
+              "el": "strong.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-line",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-chip",
+              "left": 361,
+              "right": 602
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "strong.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-line",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-chip",
+              "left": 246,
+              "right": 568
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            }
+          ],
+          "offenderCount": 20,
+          "clippedText": [],
+          "paneClipped": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 221
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 187
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            }
+          ],
+          "paneClippedCount": 20,
+          "paneHorizontalScroll": true,
+          "hitTestedTargets": 3,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 153,
+            "height": 100
+          },
+          "firstRowTop": 733,
+          "rowHeightMax": 377,
+          "rowHeightMin": 146,
+          "catalogPane": {
+            "top": 252,
+            "height": 6309
+          },
+          "inspectorPane": {
+            "top": 6574,
+            "height": 409,
+            "left": 8
+          },
+          "docHeight": 6991
+        },
+        "inspector": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "horizontalOverflow": false,
+          "offenders": [
+            {
+              "el": "strong.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-line",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-chip",
+              "left": 361,
+              "right": 602
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "strong.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-line",
+              "left": 25,
+              "right": 608
+            },
+            {
+              "el": "span.status-chip",
+              "left": 246,
+              "right": 568
+            },
+            {
+              "el": "small.",
+              "left": 25,
+              "right": 608
+            }
+          ],
+          "offenderCount": 20,
+          "clippedText": [],
+          "paneClipped": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 221
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 187
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            }
+          ],
+          "paneClippedCount": 20,
+          "paneHorizontalScroll": true,
+          "hitTestedTargets": 2,
+          "hitTestMisses": [],
+          "badge": {
+            "width": 153,
+            "height": 100
+          },
+          "firstRowTop": 733,
+          "rowHeightMax": 377,
+          "rowHeightMin": 146,
+          "catalogPane": {
+            "top": 252,
+            "height": 6309
+          },
+          "inspectorPane": {
+            "top": 6574,
+            "height": 14059,
+            "left": 8
+          },
+          "docHeight": 20641
+        }
+      },
+      "expected": "documentElement.scrollWidth ≤ clientWidth; no element beyond the right edge",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png",
+        "screenshots/E-390x844-2-inspector-long-family.png",
+        "screenshots/E-390x844-4-full-page.png"
+      ],
+      "e2_ref": "E2-06",
+      "note": ""
+    },
+    {
+      "id": "E2-390x844",
+      "area": "overflow",
+      "title": "Long unbroken family name stays inside its row",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Scroll to family-003 (66-character word without spaces)"
+      ],
+      "measurements": {
+        "row": {
+          "rowRight": 381,
+          "nameRight": 608,
+          "nameScrollWidth": 583,
+          "nameClientWidth": 583
+        }
+      },
+      "expected": "Name right edge ≤ row right edge (wrapped, not clipped or overflowing)",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-390x844-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E3-390x844",
+      "area": "overflow",
+      "title": "Visible controls are hit-testable with the mouse",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "elementFromPoint at the centre of every visible row/control"
+      ],
+      "measurements": {
+        "top": {
+          "tested": 3,
+          "misses": []
+        },
+        "inspector": {
+          "tested": 2,
+          "misses": []
+        }
+      },
+      "expected": "No misses",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png",
+        "screenshots/E-390x844-2-inspector-long-family.png"
+      ],
+      "e2_ref": null,
+      "note": ""
+    },
+    {
+      "id": "E4-390x844",
+      "area": "overflow",
+      "title": "No content clipped by a box or by a pane's scroll area",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Scan elements with overflow hidden/clip/ellipsis wider than their box",
+        "Scan every element inside a .pane whose right edge passes the pane's visible area (top view, Inspector view, family-003 view)"
+      ],
+      "measurements": {
+        "overflowHidden": {
+          "top": [],
+          "inspector": [],
+          "unbrokenRow": []
+        },
+        "paneClipped": {
+          "top": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 221
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 187
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            }
+          ],
+          "inspector": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 221
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 187
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            }
+          ],
+          "unbrokenRow": [
+            {
+              "el": "strong.",
+              "text": "Tool 003 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Unknown (not recorded) · UNKNOWNVerification: Rep",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Reported · REPORTED",
+              "overBy": 221
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 010 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: first · second",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-line",
+              "text": "Inventory: Blocked · BLOCKEDVerification: Static checked · S",
+              "overBy": 227
+            },
+            {
+              "el": "span.status-chip",
+              "text": "Verification: Static checked · STATIC_CHECKED",
+              "overBy": 187
+            },
+            {
+              "el": "small.",
+              "text": "Registered package versions: 0 · Family evidence grades: non",
+              "overBy": 227
+            },
+            {
+              "el": "strong.",
+              "text": "Tool 017 UVSeamOptimiserTexelDensityBalancerForLargeProducti",
+              "overBy": 227
+            },
+            {
+              "el": "small.",
+              "text": "Categories: second",
+              "overBy": 227
+            }
+          ]
+        },
+        "paneClippedCount": [
+          20,
+          20,
+          20
+        ],
+        "paneHorizontalScroll": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": "No clipped element in any of the three views",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png",
+        "screenshots/E-390x844-2-inspector-long-family.png",
+        "screenshots/E-390x844-3-unbroken-name-row.png"
+      ],
+      "e2_ref": null,
+      "note": "Detector extended after visual review: the first run counted only overflow:hidden and missed clipping by the pane's scroll area."
+    },
+    {
+      "id": "E5-390x844",
+      "area": "overflow",
+      "title": "First catalog row position on the narrow layout",
+      "viewport": "390x844",
+      "input": "touch",
+      "steps": [
+        "Measure document position of the first family row"
+      ],
+      "measurements": {
+        "catalogPane": {
+          "top": 252,
+          "height": 6309
+        },
+        "inspectorPane": {
+          "top": 6574,
+          "height": 14059,
+          "left": 8
+        },
+        "docHeight": 20641,
+        "badge": {
+          "width": 153,
+          "height": 100
+        },
+        "firstRowTop": 733,
+        "rowHeights": [
+          146,
+          377
+        ]
+      },
+      "expected": "First family row starts within the first viewport",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/E-390x844-1-top.png"
+      ],
+      "e2_ref": "E2-04",
+      "note": ""
+    }
+  ],
+  "recordings": [
+    {
+      "file": "recordings/A-navigation-390x844.webm",
+      "sha256": "944e437d25ba932beece67af113d94f0086b2d3079201ab9380bc44de731fcce",
+      "bytes": 931316
+    },
+    {
+      "file": "recordings/A-navigation-900x900.webm",
+      "sha256": "37b43fef43e44d8282a32f2548123113d4270b331919f4ef35a861793435eb44",
+      "bytes": 1076161
+    },
+    {
+      "file": "recordings/B-hover-selected-focus-1500x900.webm",
+      "sha256": "2080e48fbb9b88c97e23d44393d0f8e6a21eebc1f14ee38fdcb8618ad7735b6d",
+      "bytes": 1333922
+    },
+    {
+      "file": "recordings/C-evidence-mouse-1500x900.webm",
+      "sha256": "1aa8662acc3e12d3b3e75970a860d672feaca98e36126c78a334ad63f00be3fc",
+      "bytes": 445900
+    },
+    {
+      "file": "recordings/C-evidence-keyboard-1500x900.webm",
+      "sha256": "7d1cdd05e6ac556fda3f814e1d4b1f8d90ed9c082f9a44be781e6a8585c7c92e",
+      "bytes": 764240
+    },
+    {
+      "file": "recordings/D-503-retry-mouse-1500x900.webm",
+      "sha256": "b25131ee1c7aaac1f0890f78e464dc8a4e31472d863b054876bf9fc0af968677",
+      "bytes": 267436
+    },
+    {
+      "file": "recordings/D-503-retry-keyboard-1500x900.webm",
+      "sha256": "10f0ce1170ef6c58e726bf4cdfb0fee600d6cb55e533c46e09ff08e0459a9802",
+      "bytes": 335167
+    },
+    {
+      "file": "recordings/D-409-reload-mouse-1500x900.webm",
+      "sha256": "fa47d25293a0af3f5595f690ad846576ce02522ab4445072959968230c5834d3",
+      "bytes": 397358
+    },
+    {
+      "file": "recordings/D-409-reload-keyboard-1500x900.webm",
+      "sha256": "7b01f4cff8a28f5736b009220bfaf55fc082849bb2c7867994cdf1aa4b693bf8",
+      "bytes": 489817
+    },
+    {
+      "file": "recordings/E-overflow-1500x900.webm",
+      "sha256": "d18e043427d6b18be141be22b72befcb7b06e1564dcd190c39a76c9e62250f66",
+      "bytes": 923191
+    },
+    {
+      "file": "recordings/E-overflow-1180x820.webm",
+      "sha256": "b36c0c478d4ac5445147649760f5d2017d1431c7b81c29ae9132ba1fb6d3f6fa",
+      "bytes": 707055
+    },
+    {
+      "file": "recordings/E-overflow-900x900.webm",
+      "sha256": "465eb499965658ced4529079bf770f0387eb02f885c431ae3b5f3673d57d1e3d",
+      "bytes": 529736
+    },
+    {
+      "file": "recordings/E-overflow-390x844.webm",
+      "sha256": "de37e86afa3a2ada1429e91de971bb8a0655de7111d0aae90b15669ef1a2ab79",
+      "bytes": 347910
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/A-390x844-1-before-select.png",
+      "sha256": "fb1a835ca71853faef5775ab3cd56101622ecf0f431be5193f5904b232d38cb4"
+    },
+    {
+      "file": "screenshots/A-390x844-2-after-select.png",
+      "sha256": "a7a7a23f2bcec94e4f6e6d67716bee5362a6a751aca0b94f45b79fafabed53a3"
+    },
+    {
+      "file": "screenshots/A-390x844-3-after-return.png",
+      "sha256": "b4e6a1da6f1a7d787dac0d7266b7ccda2982e609374c4eb543abb9b4253f2554"
+    },
+    {
+      "file": "screenshots/A-900x900-1-before-select.png",
+      "sha256": "dc4cd6a7193c95a57f59ace50a300e872ff21381675de17242f77143add2689c"
+    },
+    {
+      "file": "screenshots/A-900x900-2-after-select.png",
+      "sha256": "ef5bcc8645e419d33dfa3425121a974580868efb8e0a99c0e45a8bd11e976de0"
+    },
+    {
+      "file": "screenshots/A-900x900-3-after-return.png",
+      "sha256": "fb2a11bf007283e8d83c56f05ac53c3ccc215ba13f8bfbf1d70c94f5d5cbd237"
+    },
+    {
+      "file": "screenshots/B-1-hover-unselected-no-selection.png",
+      "sha256": "d440f78eb5a1068af1b75a26932393d94edc0281e9f3d68a33d7dbd484dd71d6"
+    },
+    {
+      "file": "screenshots/B-2-selected-pointer-away.png",
+      "sha256": "9c321e68daaa2bbeea8a911b486f87fda10ab5cd38351cd63b7c8acdc23fcb15"
+    },
+    {
+      "file": "screenshots/B-3-hover-other-row-while-selected.png",
+      "sha256": "bd287bc8bf2183e5ced4ad50a4768a5a0ed5b8ccbe4c615e1bd8c97875668fb7"
+    },
+    {
+      "file": "screenshots/B-4-keyboard-tab-into-list.png",
+      "sha256": "20d6b1a7bc245b242d76f91831d7fd8d3a4b0119b4f587b64e85b7c1d86801f9"
+    },
+    {
+      "file": "screenshots/B-5-keyboard-focus-on-selected-row.png",
+      "sha256": "2a5aa13f54916b7225682c02808675c5513d67520075fe800b65564894d73f92"
+    },
+    {
+      "file": "screenshots/C-keyboard-1-before-load-more.png",
+      "sha256": "d7f952dba69f27989ecf49528fff67c4ab1a4f93df83b924a850300c43c372b1"
+    },
+    {
+      "file": "screenshots/C-keyboard-2-after-load-more.png",
+      "sha256": "71befa1e1421dfbb082d7937089c5cf44dad4e86a0ca4d33e801d30ea35d05c5"
+    },
+    {
+      "file": "screenshots/C-mouse-1-before-load-more.png",
+      "sha256": "1629fde4c25c4f4a585c8355fc3c253eafadbef4d8870769ec3e08463bf17a0f"
+    },
+    {
+      "file": "screenshots/C-mouse-2-after-load-more.png",
+      "sha256": "52056d8c0c205f53ad27036f74535574b091a83421a28bddd68968b7886b92c3"
+    },
+    {
+      "file": "screenshots/D-409-keyboard-1-stale.png",
+      "sha256": "f70faf30c196a135b7f00541d9ad810fd22a30c4623a32e278855814ad6da158"
+    },
+    {
+      "file": "screenshots/D-409-keyboard-2-after-reload.png",
+      "sha256": "6ec2de5fbd0ecff335273512889685b076b95ae05bcb14126cd2e426f0b3e63f"
+    },
+    {
+      "file": "screenshots/D-409-mouse-1-stale.png",
+      "sha256": "f70faf30c196a135b7f00541d9ad810fd22a30c4623a32e278855814ad6da158"
+    },
+    {
+      "file": "screenshots/D-409-mouse-2-after-reload.png",
+      "sha256": "6ec2de5fbd0ecff335273512889685b076b95ae05bcb14126cd2e426f0b3e63f"
+    },
+    {
+      "file": "screenshots/D-503-keyboard-1-unavailable.png",
+      "sha256": "fba82631646212caf3491d8e8b1e6578e9ecca5458956563fc95e455ef746f41"
+    },
+    {
+      "file": "screenshots/D-503-keyboard-2-after-retry.png",
+      "sha256": "1880f66e993e8200d768495353f077d48455a4e64a0386275b00a973b1773505"
+    },
+    {
+      "file": "screenshots/D-503-mouse-1-unavailable.png",
+      "sha256": "fba82631646212caf3491d8e8b1e6578e9ecca5458956563fc95e455ef746f41"
+    },
+    {
+      "file": "screenshots/D-503-mouse-2-after-retry.png",
+      "sha256": "1880f66e993e8200d768495353f077d48455a4e64a0386275b00a973b1773505"
+    },
+    {
+      "file": "screenshots/E-1180x820-1-top.png",
+      "sha256": "9a1dcf0eaff4b9d914ae2da901bdf1ec35c17d8f74f9d04ba5e92189a0412562"
+    },
+    {
+      "file": "screenshots/E-1180x820-2-inspector-long-family.png",
+      "sha256": "16f03965bfdf0c3fcd19a4bc1a04dc1ab261e681bdf461f783f98ed7f3d6926b"
+    },
+    {
+      "file": "screenshots/E-1180x820-3-unbroken-name-row.png",
+      "sha256": "2ac6902ad8d45ee35c012b0e7ee8bee2de3442367384ec0f54cb006963f5026f"
+    },
+    {
+      "file": "screenshots/E-1180x820-4-full-page.png",
+      "sha256": "6e5842a2fbccad9bf25a174efb54514d5039b1d78923b731f02d2e89a756c0fd"
+    },
+    {
+      "file": "screenshots/E-1500x900-1-top.png",
+      "sha256": "1880f66e993e8200d768495353f077d48455a4e64a0386275b00a973b1773505"
+    },
+    {
+      "file": "screenshots/E-1500x900-2-inspector-long-family.png",
+      "sha256": "cbc7be3f0e6e204d6eb67b4b5194ae742af4c2c0a020a98e6259c1f89602e5da"
+    },
+    {
+      "file": "screenshots/E-1500x900-3-unbroken-name-row.png",
+      "sha256": "c9a05d956be1f018feeecd0f097c54654b923ad61b2f32910d4243839e07b920"
+    },
+    {
+      "file": "screenshots/E-1500x900-4-full-page.png",
+      "sha256": "cea62250c83748129c08c4a97d5127680bd37599e48eeba0f8c3748cc467ce32"
+    },
+    {
+      "file": "screenshots/E-390x844-1-top.png",
+      "sha256": "bfbfb9d1eabaa5441e19278c753d893c7715768d4f3f47623b9ac6d7239c3522"
+    },
+    {
+      "file": "screenshots/E-390x844-2-inspector-long-family.png",
+      "sha256": "98634c1a84de925357048a2319371b8ef183f0055876c86fac19249468bbb531"
+    },
+    {
+      "file": "screenshots/E-390x844-3-unbroken-name-row.png",
+      "sha256": "61a03131fed58a9eb3de169dbaee1a6cb16db49e7d534cdb198d9dfd3bbe1ef6"
+    },
+    {
+      "file": "screenshots/E-390x844-4-full-page.png",
+      "sha256": "692810471e4a5a132b243b685704cc39d1b81fc82154b7d84da35e6a679d8895"
+    },
+    {
+      "file": "screenshots/E-900x900-1-top.png",
+      "sha256": "a7bce982b18780b9db01f82f3aa241c1160a2fea6d9f8cb78d343cc7ad032b3a"
+    },
+    {
+      "file": "screenshots/E-900x900-2-inspector-long-family.png",
+      "sha256": "40b4a5ccf08d994d941b4f8bd85a8e7604ac6b99e198badf00da912617d2dc08"
+    },
+    {
+      "file": "screenshots/E-900x900-3-unbroken-name-row.png",
+      "sha256": "b67e4a6742aac8bef04fa0bd7ae012fe9f747c51a1eb08702f8b285042f7fbed"
+    },
+    {
+      "file": "screenshots/E-900x900-4-full-page.png",
+      "sha256": "8d2763cac4b3a10de1ecb9dc139e203b416b4a1d32956fea2319845cb32920c7"
+    }
+  ]
+}
