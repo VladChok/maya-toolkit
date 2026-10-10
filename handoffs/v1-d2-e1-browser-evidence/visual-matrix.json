@@ -1,0 +1,5561 @@
+{
+  "pack": "TOOLVAULT V1-D2.E1 browser evidence",
+  "evidence_only": true,
+  "source_commit": "d437ea71ff50130defd9de23f0d6cdfe21f19850",
+  "source_path": "handoffs/v1-d2-visual-prototype/standalone.html",
+  "source_sha256_before": "f00789847040e70f5416a1bcbd911b5f119ae47d8b46d8fb81c6a3c2909c1798",
+  "source_sha256_after": "f00789847040e70f5416a1bcbd911b5f119ae47d8b46d8fb81c6a3c2909c1798",
+  "source_unchanged": true,
+  "branch_head_at_capture": "d437ea71ff50130defd9de23f0d6cdfe21f19850",
+  "captured_at_utc": "2026-10-10T18:47:46Z",
+  "environment": {
+    "playwright": "1.56.0",
+    "chromium": "141.0.7390.37",
+    "python": "3.13.16",
+    "os": "Linux 6.18.44-fc-v114",
+    "device_scale_factor": 1,
+    "color_scheme": "prototype forces dark (color-scheme: dark)",
+    "headless": true,
+    "slow_mo_ms": 120,
+    "load": "file:// URL of the unchanged standalone.html (no server, no network)",
+    "video": "Playwright context recording, WebM (VP8), viewport size"
+  },
+  "viewports": [
+    "1500x900",
+    "1180x820",
+    "901x900",
+    "900x900",
+    "899x900",
+    "390x844"
+  ],
+  "low_windows": [
+    "1180x600",
+    "1500x640"
+  ],
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 python3 handoffs/v1-d2-e1-browser-evidence/capture.py",
+  "counts": {
+    "geometry": {
+      "PASS": 42,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT RUN": 0
+    },
+    "interaction": {
+      "PASS": 21,
+      "FAIL": 4,
+      "BLOCKED": 0,
+      "NOT RUN": 0
+    },
+    "limits": {
+      "PASS": 0,
+      "FAIL": 0,
+      "BLOCKED": 2,
+      "NOT RUN": 3
+    },
+    "screens": {
+      "PASS": 84,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT RUN": 0
+    },
+    "supplementary": {
+      "PASS": 3,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT RUN": 0
+    },
+    "total_without_supplementary": {
+      "PASS": 147,
+      "FAIL": 4,
+      "BLOCKED": 2,
+      "NOT RUN": 3
+    }
+  },
+  "observations": [
+    {
+      "id": "S01-1500x900",
+      "group": "screens",
+      "scenario": "Library Home",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Home intro, 4 category tiles, All Tools entry",
+      "actual": "4 tiles; All Tools visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S01-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S02-1500x900",
+      "group": "screens",
+      "scenario": "Category Browser",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Heading 'Browse categories.' and 4 tiles",
+      "actual": "h1='Browse categories.'; 4 tiles",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S02-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S03-1500x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Comfortable",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "12 cards loaded, grid, --space 20px",
+      "actual": "12 cards; catalog class=''",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1516,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S04-1500x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Dense",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "12 cards, dense class, density select = Dense",
+      "actual": "catalog class='dense'; density=dense",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S04-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1375,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S05-1500x900",
+      "group": "screens",
+      "scenario": "Compact List",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Compact class, cards in one column",
+      "actual": "catalog class='compact '",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S05-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 3056,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S06-1500x900",
+      "group": "screens",
+      "scenario": "Catalog + selected Inspector",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Inspector shows synthetic-family-2 with Back; card marked Selected",
+      "actual": "heading='Motion Offset'; layout withDetail=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1090,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1832,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 1090,
+            "top": 177,
+            "width": 410,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4318,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S07-1500x900",
+      "group": "screens",
+      "scenario": "Inspector: long name, 3 versions, claims, 27 evidence",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Long name wraps in the Inspector; 3 versions, claim and all 27 evidence records reachable",
+      "actual": "records in Inspector=31",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-1500x900-1-long-name.png",
+        "screenshots/S07-1500x900-2-after-load-more-evidence.png",
+        "screenshots/S07-1500x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1090,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1832,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 1090,
+            "top": 177,
+            "width": 410,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 5340,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08a-1500x900",
+      "group": "screens",
+      "scenario": "Loading",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Loading heading, aria-busy, skeletons",
+      "actual": "h1='Loading library'; skeletons=3",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08a-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08b-1500x900",
+      "group": "screens",
+      "scenario": "Empty library",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Empty heading and recovery action",
+      "actual": "h1='The library is empty'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08b-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08c-1500x900",
+      "group": "screens",
+      "scenario": "No results",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "'No matching tools' with Clear search",
+      "actual": "clear visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08c-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09a-1500x900",
+      "group": "screens",
+      "scenario": "HTTP 409",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "State heading mentions 409; one message",
+      "actual": "h1='Library revision changed · 409'; occurrences of 409 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09a-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09b-1500x900",
+      "group": "screens",
+      "scenario": "HTTP 503",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "State heading mentions 503; one message",
+      "actual": "h1='Registry unavailable · 503'; occurrences of 503 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09b-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1500,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09c-1500x900",
+      "group": "screens",
+      "scenario": "HTTP 413 (detail limit)",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Inspector shows 413 section for synthetic-family-2, no records invented",
+      "actual": "413 in Inspector=True; records=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09c-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1090,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1832,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 1090,
+            "top": 177,
+            "width": 410,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S10-1500x900",
+      "group": "screens",
+      "scenario": "UNKNOWN + zero packages",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Inventory and Verification show UNKNOWN; 'No package versions recorded'",
+      "actual": "UNKNOWN count in Inspector=4",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S10-1500x900-1-catalog.png",
+        "screenshots/S10-1500x900-2-inspector.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1090,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 1090,
+            "top": 177,
+            "width": 410,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1121,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G1-1500x900",
+      "group": "geometry",
+      "scenario": "No horizontal clipping or page overflow",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "0 elements beyond the viewport, 0 elements beyond a clipping/scroll ancestor, scrollWidth ≤ viewport (all screens)",
+      "actual": "0 screen(s) with offenders",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1500x900.png",
+        "screenshots/S06-1500x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G2-1500x900",
+      "group": "geometry",
+      "scenario": "Inventory and Verification fully visible",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "Every rendered Inventory/Verification value inside its card or Inspector and the viewport",
+      "actual": "160 status values checked; 0 not fully visible",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1500x900.png",
+        "screenshots/S06-1500x900.png"
+      ],
+      "measurements": {
+        "failing": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G3-1500x900",
+      "group": "geometry",
+      "scenario": "Long names and summaries wrap",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "Card titles, summaries and the Inspector heading stay inside their box (long unbroken name wraps)",
+      "actual": "0 text blocks outside their box; long-name heading lines=[3]",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-1500x900-1-long-name.png"
+      ],
+      "measurements": {
+        "failing": {},
+        "longName": [
+          {
+            "el": "h2#detail-heading",
+            "text": "Surface Selection and Very Long Unbroken",
+            "lines": 3,
+            "inside": true,
+            "scrollFits": true
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "G4-1500x900",
+      "group": "geometry",
+      "scenario": "All Inspector content reachable",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "After scrolling to the end, the last Inspector section is reachable (scroll extent covers content) and nothing is clipped horizontally",
+      "actual": "inspector scrollHeight=5340; clipped=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-1500x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1090,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1832,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 1090,
+            "top": 177,
+            "width": 410,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 5340,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G5-1500x900",
+      "group": "geometry",
+      "scenario": "Breakpoint layout",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "≥901 px (and ≥650 px high): Inspector beside Catalog, both scroll independently; ≤900 px: stacked, document scroll",
+      "actual": "beside=True; independentScroll=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-1500x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1090,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1832,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 1090,
+            "top": 177,
+            "width": 410,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4318,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G6-1500x900",
+      "group": "geometry",
+      "scenario": "Click target size",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "Every visible interactive target ≥ 44×44 CSS px (WCAG 2.5.5); none below 24×24 (2.5.8)",
+      "actual": "0 below 44 px; 0 below 24 px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1500x900.png",
+        "screenshots/S06-1500x900.png"
+      ],
+      "measurements": {
+        "below44": {},
+        "below24": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G7-1500x900",
+      "group": "geometry",
+      "scenario": "No hidden or overlapping elements",
+      "viewport": "1500x900",
+      "input": "-",
+      "expected": "No interactive target covered at its hit point; no two targets overlapping",
+      "actual": "0 screen(s) with covered/overlapping targets",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1500x900.png",
+        "screenshots/S06-1500x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "S01-1180x820",
+      "group": "screens",
+      "scenario": "Library Home",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Home intro, 4 category tiles, All Tools entry",
+      "actual": "4 tiles; All Tools visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S01-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S02-1180x820",
+      "group": "screens",
+      "scenario": "Category Browser",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Heading 'Browse categories.' and 4 tiles",
+      "actual": "h1='Browse categories.'; 4 tiles",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S02-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S03-1180x820",
+      "group": "screens",
+      "scenario": "Catalog Grid / Comfortable",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "12 cards loaded, grid, --space 20px",
+      "actual": "12 cards; catalog class=''",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 1546,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S04-1180x820",
+      "group": "screens",
+      "scenario": "Catalog Grid / Dense",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "12 cards, dense class, density select = Dense",
+      "actual": "catalog class='dense'; density=dense",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S04-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 1352,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S05-1180x820",
+      "group": "screens",
+      "scenario": "Compact List",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Compact class, cards in one column",
+      "actual": "catalog class='compact '",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S05-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 3056,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S06-1180x820",
+      "group": "screens",
+      "scenario": "Catalog + selected Inspector",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Inspector shows synthetic-family-2 with Back; card marked Selected",
+      "actual": "heading='Motion Offset'; layout withDetail=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 790,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 2548,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 790,
+            "top": 177,
+            "width": 390,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 4337,
+            "clientHeight": 643
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S07-1180x820",
+      "group": "screens",
+      "scenario": "Inspector: long name, 3 versions, claims, 27 evidence",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Long name wraps in the Inspector; 3 versions, claim and all 27 evidence records reachable",
+      "actual": "records in Inspector=31",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-1180x820-1-long-name.png",
+        "screenshots/S07-1180x820-2-after-load-more-evidence.png",
+        "screenshots/S07-1180x820-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 790,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 2548,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 790,
+            "top": 177,
+            "width": 390,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 5359,
+            "clientHeight": 643
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08a-1180x820",
+      "group": "screens",
+      "scenario": "Loading",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Loading heading, aria-busy, skeletons",
+      "actual": "h1='Loading library'; skeletons=3",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08a-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08b-1180x820",
+      "group": "screens",
+      "scenario": "Empty library",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Empty heading and recovery action",
+      "actual": "h1='The library is empty'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08b-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08c-1180x820",
+      "group": "screens",
+      "scenario": "No results",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "'No matching tools' with Clear search",
+      "actual": "clear visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08c-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09a-1180x820",
+      "group": "screens",
+      "scenario": "HTTP 409",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "State heading mentions 409; one message",
+      "actual": "h1='Library revision changed · 409'; occurrences of 409 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09a-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09b-1180x820",
+      "group": "screens",
+      "scenario": "HTTP 503",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "State heading mentions 503; one message",
+      "actual": "h1='Registry unavailable · 503'; occurrences of 503 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09b-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 1180,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09c-1180x820",
+      "group": "screens",
+      "scenario": "HTTP 413 (detail limit)",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Inspector shows 413 section for synthetic-family-2, no records invented",
+      "actual": "413 in Inspector=True; records=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09c-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 790,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 2548,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 790,
+            "top": 177,
+            "width": 390,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 643,
+            "clientHeight": 643
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S10-1180x820",
+      "group": "screens",
+      "scenario": "UNKNOWN + zero packages",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "Inventory and Verification show UNKNOWN; 'No package versions recorded'",
+      "actual": "UNKNOWN count in Inspector=4",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S10-1180x820-1-catalog.png",
+        "screenshots/S10-1180x820-2-inspector.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 790,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 686,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 790,
+            "top": 177,
+            "width": 390,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 1141,
+            "clientHeight": 643
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G1-1180x820",
+      "group": "geometry",
+      "scenario": "No horizontal clipping or page overflow",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "0 elements beyond the viewport, 0 elements beyond a clipping/scroll ancestor, scrollWidth ≤ viewport (all screens)",
+      "actual": "0 screen(s) with offenders",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1180x820.png",
+        "screenshots/S06-1180x820.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G2-1180x820",
+      "group": "geometry",
+      "scenario": "Inventory and Verification fully visible",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "Every rendered Inventory/Verification value inside its card or Inspector and the viewport",
+      "actual": "160 status values checked; 0 not fully visible",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1180x820.png",
+        "screenshots/S06-1180x820.png"
+      ],
+      "measurements": {
+        "failing": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G3-1180x820",
+      "group": "geometry",
+      "scenario": "Long names and summaries wrap",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "Card titles, summaries and the Inspector heading stay inside their box (long unbroken name wraps)",
+      "actual": "0 text blocks outside their box; long-name heading lines=[3]",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-1180x820-1-long-name.png"
+      ],
+      "measurements": {
+        "failing": {},
+        "longName": [
+          {
+            "el": "h2#detail-heading",
+            "text": "Surface Selection and Very Long Unbroken",
+            "lines": 3,
+            "inside": true,
+            "scrollFits": true
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "G4-1180x820",
+      "group": "geometry",
+      "scenario": "All Inspector content reachable",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "After scrolling to the end, the last Inspector section is reachable (scroll extent covers content) and nothing is clipped horizontally",
+      "actual": "inspector scrollHeight=5359; clipped=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-1180x820-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 790,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 2548,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 790,
+            "top": 177,
+            "width": 390,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 5359,
+            "clientHeight": 643
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G5-1180x820",
+      "group": "geometry",
+      "scenario": "Breakpoint layout",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "≥901 px (and ≥650 px high): Inspector beside Catalog, both scroll independently; ≤900 px: stacked, document scroll",
+      "actual": "beside=True; independentScroll=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-1180x820.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 790,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 2548,
+            "clientHeight": 643
+          },
+          "inspector": {
+            "left": 790,
+            "top": 177,
+            "width": 390,
+            "height": 643,
+            "overflowY": "auto",
+            "scrollHeight": 4337,
+            "clientHeight": 643
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G6-1180x820",
+      "group": "geometry",
+      "scenario": "Click target size",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "Every visible interactive target ≥ 44×44 CSS px (WCAG 2.5.5); none below 24×24 (2.5.8)",
+      "actual": "0 below 44 px; 0 below 24 px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1180x820.png",
+        "screenshots/S06-1180x820.png"
+      ],
+      "measurements": {
+        "below44": {},
+        "below24": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G7-1180x820",
+      "group": "geometry",
+      "scenario": "No hidden or overlapping elements",
+      "viewport": "1180x820",
+      "input": "-",
+      "expected": "No interactive target covered at its hit point; no two targets overlapping",
+      "actual": "0 screen(s) with covered/overlapping targets",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-1180x820.png",
+        "screenshots/S06-1180x820.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "S01-901x900",
+      "group": "screens",
+      "scenario": "Library Home",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Home intro, 4 category tiles, All Tools entry",
+      "actual": "4 tiles; All Tools visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S01-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 786,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S02-901x900",
+      "group": "screens",
+      "scenario": "Category Browser",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Heading 'Browse categories.' and 4 tiles",
+      "actual": "h1='Browse categories.'; 4 tiles",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S02-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 786,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S03-901x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Comfortable",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "12 cards loaded, grid, --space 20px",
+      "actual": "12 cards; catalog class=''",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1859,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S04-901x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Dense",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "12 cards, dense class, density select = Dense",
+      "actual": "catalog class='dense'; density=dense",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S04-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1677,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S05-901x900",
+      "group": "screens",
+      "scenario": "Compact List",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Compact class, cards in one column",
+      "actual": "catalog class='compact '",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S05-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 3040,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S06-901x900",
+      "group": "screens",
+      "scenario": "Catalog + selected Inspector",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Inspector shows synthetic-family-2 with Back; card marked Selected",
+      "actual": "heading='Motion Offset'; layout withDetail=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 551,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4518,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 551,
+            "top": 177,
+            "width": 350,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4379,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S07-901x900",
+      "group": "screens",
+      "scenario": "Inspector: long name, 3 versions, claims, 27 evidence",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Long name wraps in the Inspector; 3 versions, claim and all 27 evidence records reachable",
+      "actual": "records in Inspector=31",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-901x900-1-long-name.png",
+        "screenshots/S07-901x900-2-after-load-more-evidence.png",
+        "screenshots/S07-901x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 551,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4518,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 551,
+            "top": 177,
+            "width": 350,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 5401,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08a-901x900",
+      "group": "screens",
+      "scenario": "Loading",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Loading heading, aria-busy, skeletons",
+      "actual": "h1='Loading library'; skeletons=3",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08a-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08b-901x900",
+      "group": "screens",
+      "scenario": "Empty library",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Empty heading and recovery action",
+      "actual": "h1='The library is empty'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08b-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08c-901x900",
+      "group": "screens",
+      "scenario": "No results",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "'No matching tools' with Clear search",
+      "actual": "clear visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08c-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09a-901x900",
+      "group": "screens",
+      "scenario": "HTTP 409",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "State heading mentions 409; one message",
+      "actual": "h1='Library revision changed · 409'; occurrences of 409 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09a-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09b-901x900",
+      "group": "screens",
+      "scenario": "HTTP 503",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "State heading mentions 503; one message",
+      "actual": "h1='Registry unavailable · 503'; occurrences of 503 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09b-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 901,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "auto",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09c-901x900",
+      "group": "screens",
+      "scenario": "HTTP 413 (detail limit)",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Inspector shows 413 section for synthetic-family-2, no records invented",
+      "actual": "413 in Inspector=True; records=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09c-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 551,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4518,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 551,
+            "top": 177,
+            "width": 350,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 723,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S10-901x900",
+      "group": "screens",
+      "scenario": "UNKNOWN + zero packages",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "Inventory and Verification show UNKNOWN; 'No package versions recorded'",
+      "actual": "UNKNOWN count in Inspector=4",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S10-901x900-1-catalog.png",
+        "screenshots/S10-901x900-2-inspector.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 551,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 776,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 551,
+            "top": 177,
+            "width": 350,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 1205,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G1-901x900",
+      "group": "geometry",
+      "scenario": "No horizontal clipping or page overflow",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "0 elements beyond the viewport, 0 elements beyond a clipping/scroll ancestor, scrollWidth ≤ viewport (all screens)",
+      "actual": "0 screen(s) with offenders",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-901x900.png",
+        "screenshots/S06-901x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G2-901x900",
+      "group": "geometry",
+      "scenario": "Inventory and Verification fully visible",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "Every rendered Inventory/Verification value inside its card or Inspector and the viewport",
+      "actual": "160 status values checked; 0 not fully visible",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-901x900.png",
+        "screenshots/S06-901x900.png"
+      ],
+      "measurements": {
+        "failing": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G3-901x900",
+      "group": "geometry",
+      "scenario": "Long names and summaries wrap",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "Card titles, summaries and the Inspector heading stay inside their box (long unbroken name wraps)",
+      "actual": "0 text blocks outside their box; long-name heading lines=[5]",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-901x900-1-long-name.png"
+      ],
+      "measurements": {
+        "failing": {},
+        "longName": [
+          {
+            "el": "h2#detail-heading",
+            "text": "Surface Selection and Very Long Unbroken",
+            "lines": 5,
+            "inside": true,
+            "scrollFits": true
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "G4-901x900",
+      "group": "geometry",
+      "scenario": "All Inspector content reachable",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "After scrolling to the end, the last Inspector section is reachable (scroll extent covers content) and nothing is clipped horizontally",
+      "actual": "inspector scrollHeight=5401; clipped=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-901x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 551,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4518,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 551,
+            "top": 177,
+            "width": 350,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 5401,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G5-901x900",
+      "group": "geometry",
+      "scenario": "Breakpoint layout",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "≥901 px (and ≥650 px high): Inspector beside Catalog, both scroll independently; ≤900 px: stacked, document scroll",
+      "actual": "beside=True; independentScroll=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-901x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 551,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4518,
+            "clientHeight": 723
+          },
+          "inspector": {
+            "left": 551,
+            "top": 177,
+            "width": 350,
+            "height": 723,
+            "overflowY": "auto",
+            "scrollHeight": 4379,
+            "clientHeight": 723
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G6-901x900",
+      "group": "geometry",
+      "scenario": "Click target size",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "Every visible interactive target ≥ 44×44 CSS px (WCAG 2.5.5); none below 24×24 (2.5.8)",
+      "actual": "0 below 44 px; 0 below 24 px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-901x900.png",
+        "screenshots/S06-901x900.png"
+      ],
+      "measurements": {
+        "below44": {},
+        "below24": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G7-901x900",
+      "group": "geometry",
+      "scenario": "No hidden or overlapping elements",
+      "viewport": "901x900",
+      "input": "-",
+      "expected": "No interactive target covered at its hit point; no two targets overlapping",
+      "actual": "0 screen(s) with covered/overlapping targets",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-901x900.png",
+        "screenshots/S06-901x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "S01-900x900",
+      "group": "screens",
+      "scenario": "Library Home",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Home intro, 4 category tiles, All Tools entry",
+      "actual": "4 tiles; All Tools visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S01-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 786,
+            "overflowY": "visible",
+            "scrollHeight": 786,
+            "clientHeight": 786
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S02-900x900",
+      "group": "screens",
+      "scenario": "Category Browser",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Heading 'Browse categories.' and 4 tiles",
+      "actual": "h1='Browse categories.'; 4 tiles",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S02-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 786,
+            "overflowY": "visible",
+            "scrollHeight": 786,
+            "clientHeight": 786
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S03-900x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Comfortable",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "12 cards loaded, grid, --space 20px",
+      "actual": "12 cards; catalog class=''",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1835,
+            "overflowY": "visible",
+            "scrollHeight": 1835,
+            "clientHeight": 1835
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S04-900x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Dense",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "12 cards, dense class, density select = Dense",
+      "actual": "catalog class='dense'; density=dense",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S04-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1677,
+            "overflowY": "visible",
+            "scrollHeight": 1677,
+            "clientHeight": 1677
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S05-900x900",
+      "group": "screens",
+      "scenario": "Compact List",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Compact class, cards in one column",
+      "actual": "catalog class='compact '",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S05-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 4384,
+            "overflowY": "visible",
+            "scrollHeight": 4384,
+            "clientHeight": 4384
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S06-900x900",
+      "group": "screens",
+      "scenario": "Catalog + selected Inspector",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Inspector shows synthetic-family-2 with Back; card marked Selected",
+      "actual": "heading='Motion Offset'; layout withDetail=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 900,
+            "height": 3816,
+            "overflowY": "visible",
+            "scrollHeight": 3815,
+            "clientHeight": 3815
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S07-900x900",
+      "group": "screens",
+      "scenario": "Inspector: long name, 3 versions, claims, 27 evidence",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Long name wraps in the Inspector; 3 versions, claim and all 27 evidence records reachable",
+      "actual": "records in Inspector=31",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-900x900-1-long-name.png",
+        "screenshots/S07-900x900-2-after-load-more-evidence.png",
+        "screenshots/S07-900x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 900,
+            "height": 4680,
+            "overflowY": "visible",
+            "scrollHeight": 4679,
+            "clientHeight": 4679
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08a-900x900",
+      "group": "screens",
+      "scenario": "Loading",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Loading heading, aria-busy, skeletons",
+      "actual": "h1='Loading library'; skeletons=3",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08a-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 437,
+            "overflowY": "visible",
+            "scrollHeight": 437,
+            "clientHeight": 437
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08b-900x900",
+      "group": "screens",
+      "scenario": "Empty library",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Empty heading and recovery action",
+      "actual": "h1='The library is empty'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08b-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 233,
+            "overflowY": "visible",
+            "scrollHeight": 233,
+            "clientHeight": 233
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08c-900x900",
+      "group": "screens",
+      "scenario": "No results",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "'No matching tools' with Clear search",
+      "actual": "clear visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08c-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 450,
+            "overflowY": "visible",
+            "scrollHeight": 450,
+            "clientHeight": 450
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09a-900x900",
+      "group": "screens",
+      "scenario": "HTTP 409",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "State heading mentions 409; one message",
+      "actual": "h1='Library revision changed · 409'; occurrences of 409 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09a-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 233,
+            "overflowY": "visible",
+            "scrollHeight": 233,
+            "clientHeight": 233
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09b-900x900",
+      "group": "screens",
+      "scenario": "HTTP 503",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "State heading mentions 503; one message",
+      "actual": "h1='Registry unavailable · 503'; occurrences of 503 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09b-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 233,
+            "overflowY": "visible",
+            "scrollHeight": 233,
+            "clientHeight": 233
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09c-900x900",
+      "group": "screens",
+      "scenario": "HTTP 413 (detail limit)",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Inspector shows 413 section for synthetic-family-2, no records invented",
+      "actual": "413 in Inspector=True; records=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09c-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 900,
+            "height": 341,
+            "overflowY": "visible",
+            "scrollHeight": 340,
+            "clientHeight": 340
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S10-900x900",
+      "group": "screens",
+      "scenario": "UNKNOWN + zero packages",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Inventory and Verification show UNKNOWN; 'No package versions recorded'",
+      "actual": "UNKNOWN count in Inspector=4",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S10-900x900-1-catalog.png",
+        "screenshots/S10-900x900-2-inspector.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 670,
+            "overflowY": "visible",
+            "scrollHeight": 670,
+            "clientHeight": 670
+          },
+          "inspector": {
+            "left": 0,
+            "top": 847,
+            "width": 900,
+            "height": 1092,
+            "overflowY": "visible",
+            "scrollHeight": 1091,
+            "clientHeight": 1091
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G1-900x900",
+      "group": "geometry",
+      "scenario": "No horizontal clipping or page overflow",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "0 elements beyond the viewport, 0 elements beyond a clipping/scroll ancestor, scrollWidth ≤ viewport (all screens)",
+      "actual": "0 screen(s) with offenders",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-900x900.png",
+        "screenshots/S06-900x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G2-900x900",
+      "group": "geometry",
+      "scenario": "Inventory and Verification fully visible",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "Every rendered Inventory/Verification value inside its card or Inspector and the viewport",
+      "actual": "160 status values checked; 0 not fully visible",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-900x900.png",
+        "screenshots/S06-900x900.png"
+      ],
+      "measurements": {
+        "failing": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G3-900x900",
+      "group": "geometry",
+      "scenario": "Long names and summaries wrap",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "Card titles, summaries and the Inspector heading stay inside their box (long unbroken name wraps)",
+      "actual": "0 text blocks outside their box; long-name heading lines=[2]",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-900x900-1-long-name.png"
+      ],
+      "measurements": {
+        "failing": {},
+        "longName": [
+          {
+            "el": "h2#detail-heading",
+            "text": "Surface Selection and Very Long Unbroken",
+            "lines": 2,
+            "inside": true,
+            "scrollFits": true
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "G4-900x900",
+      "group": "geometry",
+      "scenario": "All Inspector content reachable",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "After scrolling to the end, the last Inspector section is reachable (scroll extent covers content) and nothing is clipped horizontally",
+      "actual": "inspector scrollHeight=4679; clipped=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-900x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 900,
+            "height": 4680,
+            "overflowY": "visible",
+            "scrollHeight": 4679,
+            "clientHeight": 4679
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G5-900x900",
+      "group": "geometry",
+      "scenario": "Breakpoint layout",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "≥901 px (and ≥650 px high): Inspector beside Catalog, both scroll independently; ≤900 px: stacked, document scroll",
+      "actual": "beside=False; independentScroll=False",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-900x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 900,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 900,
+            "height": 3816,
+            "overflowY": "visible",
+            "scrollHeight": 3815,
+            "clientHeight": 3815
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G6-900x900",
+      "group": "geometry",
+      "scenario": "Click target size",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "Every visible interactive target ≥ 44×44 CSS px (WCAG 2.5.5); none below 24×24 (2.5.8)",
+      "actual": "0 below 44 px; 0 below 24 px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-900x900.png",
+        "screenshots/S06-900x900.png"
+      ],
+      "measurements": {
+        "below44": {},
+        "below24": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G7-900x900",
+      "group": "geometry",
+      "scenario": "No hidden or overlapping elements",
+      "viewport": "900x900",
+      "input": "-",
+      "expected": "No interactive target covered at its hit point; no two targets overlapping",
+      "actual": "0 screen(s) with covered/overlapping targets",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-900x900.png",
+        "screenshots/S06-900x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "S01-899x900",
+      "group": "screens",
+      "scenario": "Library Home",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Home intro, 4 category tiles, All Tools entry",
+      "actual": "4 tiles; All Tools visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S01-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 786,
+            "overflowY": "visible",
+            "scrollHeight": 786,
+            "clientHeight": 786
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S02-899x900",
+      "group": "screens",
+      "scenario": "Category Browser",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Heading 'Browse categories.' and 4 tiles",
+      "actual": "h1='Browse categories.'; 4 tiles",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S02-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 786,
+            "overflowY": "visible",
+            "scrollHeight": 786,
+            "clientHeight": 786
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S03-899x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Comfortable",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "12 cards loaded, grid, --space 20px",
+      "actual": "12 cards; catalog class=''",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1835,
+            "overflowY": "visible",
+            "scrollHeight": 1835,
+            "clientHeight": 1835
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S04-899x900",
+      "group": "screens",
+      "scenario": "Catalog Grid / Dense",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "12 cards, dense class, density select = Dense",
+      "actual": "catalog class='dense'; density=dense",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S04-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1677,
+            "overflowY": "visible",
+            "scrollHeight": 1677,
+            "clientHeight": 1677
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S05-899x900",
+      "group": "screens",
+      "scenario": "Compact List",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Compact class, cards in one column",
+      "actual": "catalog class='compact '",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S05-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 4384,
+            "overflowY": "visible",
+            "scrollHeight": 4384,
+            "clientHeight": 4384
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S06-899x900",
+      "group": "screens",
+      "scenario": "Catalog + selected Inspector",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Inspector shows synthetic-family-2 with Back; card marked Selected",
+      "actual": "heading='Motion Offset'; layout withDetail=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 899,
+            "height": 3816,
+            "overflowY": "visible",
+            "scrollHeight": 3815,
+            "clientHeight": 3815
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S07-899x900",
+      "group": "screens",
+      "scenario": "Inspector: long name, 3 versions, claims, 27 evidence",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Long name wraps in the Inspector; 3 versions, claim and all 27 evidence records reachable",
+      "actual": "records in Inspector=31",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-899x900-1-long-name.png",
+        "screenshots/S07-899x900-2-after-load-more-evidence.png",
+        "screenshots/S07-899x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 899,
+            "height": 4680,
+            "overflowY": "visible",
+            "scrollHeight": 4679,
+            "clientHeight": 4679
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08a-899x900",
+      "group": "screens",
+      "scenario": "Loading",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Loading heading, aria-busy, skeletons",
+      "actual": "h1='Loading library'; skeletons=3",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08a-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 437,
+            "overflowY": "visible",
+            "scrollHeight": 437,
+            "clientHeight": 437
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08b-899x900",
+      "group": "screens",
+      "scenario": "Empty library",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Empty heading and recovery action",
+      "actual": "h1='The library is empty'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08b-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 233,
+            "overflowY": "visible",
+            "scrollHeight": 233,
+            "clientHeight": 233
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08c-899x900",
+      "group": "screens",
+      "scenario": "No results",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "'No matching tools' with Clear search",
+      "actual": "clear visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08c-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 450,
+            "overflowY": "visible",
+            "scrollHeight": 450,
+            "clientHeight": 450
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09a-899x900",
+      "group": "screens",
+      "scenario": "HTTP 409",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "State heading mentions 409; one message",
+      "actual": "h1='Library revision changed · 409'; occurrences of 409 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09a-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 233,
+            "overflowY": "visible",
+            "scrollHeight": 233,
+            "clientHeight": 233
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09b-899x900",
+      "group": "screens",
+      "scenario": "HTTP 503",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "State heading mentions 503; one message",
+      "actual": "h1='Registry unavailable · 503'; occurrences of 503 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09b-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 233,
+            "overflowY": "visible",
+            "scrollHeight": 233,
+            "clientHeight": 233
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09c-899x900",
+      "group": "screens",
+      "scenario": "HTTP 413 (detail limit)",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Inspector shows 413 section for synthetic-family-2, no records invented",
+      "actual": "413 in Inspector=True; records=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09c-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 899,
+            "height": 341,
+            "overflowY": "visible",
+            "scrollHeight": 340,
+            "clientHeight": 340
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S10-899x900",
+      "group": "screens",
+      "scenario": "UNKNOWN + zero packages",
+      "viewport": "899x900",
+      "input": "mouse",
+      "expected": "Inventory and Verification show UNKNOWN; 'No package versions recorded'",
+      "actual": "UNKNOWN count in Inspector=4",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S10-899x900-1-catalog.png",
+        "screenshots/S10-899x900-2-inspector.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 670,
+            "overflowY": "visible",
+            "scrollHeight": 670,
+            "clientHeight": 670
+          },
+          "inspector": {
+            "left": 0,
+            "top": 847,
+            "width": 899,
+            "height": 1092,
+            "overflowY": "visible",
+            "scrollHeight": 1091,
+            "clientHeight": 1091
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G1-899x900",
+      "group": "geometry",
+      "scenario": "No horizontal clipping or page overflow",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "0 elements beyond the viewport, 0 elements beyond a clipping/scroll ancestor, scrollWidth ≤ viewport (all screens)",
+      "actual": "0 screen(s) with offenders",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-899x900.png",
+        "screenshots/S06-899x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G2-899x900",
+      "group": "geometry",
+      "scenario": "Inventory and Verification fully visible",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "Every rendered Inventory/Verification value inside its card or Inspector and the viewport",
+      "actual": "160 status values checked; 0 not fully visible",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-899x900.png",
+        "screenshots/S06-899x900.png"
+      ],
+      "measurements": {
+        "failing": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G3-899x900",
+      "group": "geometry",
+      "scenario": "Long names and summaries wrap",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "Card titles, summaries and the Inspector heading stay inside their box (long unbroken name wraps)",
+      "actual": "0 text blocks outside their box; long-name heading lines=[2]",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-899x900-1-long-name.png"
+      ],
+      "measurements": {
+        "failing": {},
+        "longName": [
+          {
+            "el": "h2#detail-heading",
+            "text": "Surface Selection and Very Long Unbroken",
+            "lines": 2,
+            "inside": true,
+            "scrollFits": true
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "G4-899x900",
+      "group": "geometry",
+      "scenario": "All Inspector content reachable",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "After scrolling to the end, the last Inspector section is reachable (scroll extent covers content) and nothing is clipped horizontally",
+      "actual": "inspector scrollHeight=4679; clipped=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-899x900-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 899,
+            "height": 4680,
+            "overflowY": "visible",
+            "scrollHeight": 4679,
+            "clientHeight": 4679
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G5-899x900",
+      "group": "geometry",
+      "scenario": "Breakpoint layout",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "≥901 px (and ≥650 px high): Inspector beside Catalog, both scroll independently; ≤900 px: stacked, document scroll",
+      "actual": "beside=False; independentScroll=False",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-899x900.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 177,
+            "width": 899,
+            "height": 1839,
+            "overflowY": "visible",
+            "scrollHeight": 1839,
+            "clientHeight": 1839
+          },
+          "inspector": {
+            "left": 0,
+            "top": 2016,
+            "width": 899,
+            "height": 3816,
+            "overflowY": "visible",
+            "scrollHeight": 3815,
+            "clientHeight": 3815
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G6-899x900",
+      "group": "geometry",
+      "scenario": "Click target size",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "Every visible interactive target ≥ 44×44 CSS px (WCAG 2.5.5); none below 24×24 (2.5.8)",
+      "actual": "0 below 44 px; 0 below 24 px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-899x900.png",
+        "screenshots/S06-899x900.png"
+      ],
+      "measurements": {
+        "below44": {},
+        "below24": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G7-899x900",
+      "group": "geometry",
+      "scenario": "No hidden or overlapping elements",
+      "viewport": "899x900",
+      "input": "-",
+      "expected": "No interactive target covered at its hit point; no two targets overlapping",
+      "actual": "0 screen(s) with covered/overlapping targets",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-899x900.png",
+        "screenshots/S06-899x900.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "S01-390x844",
+      "group": "screens",
+      "scenario": "Library Home",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Home intro, 4 category tiles, All Tools entry",
+      "actual": "4 tiles; All Tools visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S01-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 1260,
+            "overflowY": "visible",
+            "scrollHeight": 1260,
+            "clientHeight": 1260
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S02-390x844",
+      "group": "screens",
+      "scenario": "Category Browser",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Heading 'Browse categories.' and 4 tiles",
+      "actual": "h1='Browse categories.'; 4 tiles",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S02-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 1260,
+            "overflowY": "visible",
+            "scrollHeight": 1260,
+            "clientHeight": 1260
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S03-390x844",
+      "group": "screens",
+      "scenario": "Catalog Grid / Comfortable",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "12 cards loaded, grid, --space 20px",
+      "actual": "12 cards; catalog class=''",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4730,
+            "overflowY": "visible",
+            "scrollHeight": 4730,
+            "clientHeight": 4730
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S04-390x844",
+      "group": "screens",
+      "scenario": "Catalog Grid / Dense",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "12 cards, dense class, density select = Dense",
+      "actual": "catalog class='dense'; density=dense",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S04-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4187,
+            "overflowY": "visible",
+            "scrollHeight": 4187,
+            "clientHeight": 4187
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S05-390x844",
+      "group": "screens",
+      "scenario": "Compact List",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Compact class, cards in one column",
+      "actual": "catalog class='compact '",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S05-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4730,
+            "overflowY": "visible",
+            "scrollHeight": 4730,
+            "clientHeight": 4730
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S06-390x844",
+      "group": "screens",
+      "scenario": "Catalog + selected Inspector",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Inspector shows synthetic-family-2 with Back; card marked Selected",
+      "actual": "heading='Motion Offset'; layout withDetail=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4759,
+            "overflowY": "visible",
+            "scrollHeight": 4759,
+            "clientHeight": 4759
+          },
+          "inspector": {
+            "left": 0,
+            "top": 5083,
+            "width": 390,
+            "height": 4303,
+            "overflowY": "visible",
+            "scrollHeight": 4302,
+            "clientHeight": 4302
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S07-390x844",
+      "group": "screens",
+      "scenario": "Inspector: long name, 3 versions, claims, 27 evidence",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Long name wraps in the Inspector; 3 versions, claim and all 27 evidence records reachable",
+      "actual": "records in Inspector=31",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-390x844-1-long-name.png",
+        "screenshots/S07-390x844-2-after-load-more-evidence.png",
+        "screenshots/S07-390x844-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4759,
+            "overflowY": "visible",
+            "scrollHeight": 4759,
+            "clientHeight": 4759
+          },
+          "inspector": {
+            "left": 0,
+            "top": 5083,
+            "width": 390,
+            "height": 5325,
+            "overflowY": "visible",
+            "scrollHeight": 5324,
+            "clientHeight": 5324
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08a-390x844",
+      "group": "screens",
+      "scenario": "Loading",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Loading heading, aria-busy, skeletons",
+      "actual": "h1='Loading library'; skeletons=3",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08a-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 816,
+            "overflowY": "visible",
+            "scrollHeight": 816,
+            "clientHeight": 816
+          },
+          "inspector": {
+            "left": 0,
+            "top": 296,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08b-390x844",
+      "group": "screens",
+      "scenario": "Empty library",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Empty heading and recovery action",
+      "actual": "h1='The library is empty'",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08b-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 242,
+            "overflowY": "visible",
+            "scrollHeight": 242,
+            "clientHeight": 242
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S08c-390x844",
+      "group": "screens",
+      "scenario": "No results",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "'No matching tools' with Clear search",
+      "actual": "clear visible=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S08c-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 620,
+            "overflowY": "visible",
+            "scrollHeight": 620,
+            "clientHeight": 620
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09a-390x844",
+      "group": "screens",
+      "scenario": "HTTP 409",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "State heading mentions 409; one message",
+      "actual": "h1='Library revision changed · 409'; occurrences of 409 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09a-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 273,
+            "overflowY": "visible",
+            "scrollHeight": 273,
+            "clientHeight": 273
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09b-390x844",
+      "group": "screens",
+      "scenario": "HTTP 503",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "State heading mentions 503; one message",
+      "actual": "h1='Registry unavailable · 503'; occurrences of 503 in catalog=1",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09b-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": false,
+          "inspectorShown": false,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 273,
+            "overflowY": "visible",
+            "scrollHeight": 273,
+            "clientHeight": 273
+          },
+          "inspector": {
+            "left": 0,
+            "top": 0,
+            "width": 0,
+            "height": 0,
+            "overflowY": "visible",
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S09c-390x844",
+      "group": "screens",
+      "scenario": "HTTP 413 (detail limit)",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Inspector shows 413 section for synthetic-family-2, no records invented",
+      "actual": "413 in Inspector=True; records=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S09c-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4759,
+            "overflowY": "visible",
+            "scrollHeight": 4759,
+            "clientHeight": 4759
+          },
+          "inspector": {
+            "left": 0,
+            "top": 5083,
+            "width": 390,
+            "height": 378,
+            "overflowY": "visible",
+            "scrollHeight": 377,
+            "clientHeight": 377
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "S10-390x844",
+      "group": "screens",
+      "scenario": "UNKNOWN + zero packages",
+      "viewport": "390x844",
+      "input": "touch emulation (tap)",
+      "expected": "Inventory and Verification show UNKNOWN; 'No package versions recorded'",
+      "actual": "UNKNOWN count in Inspector=4",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S10-390x844-1-catalog.png",
+        "screenshots/S10-390x844-2-inspector.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 836,
+            "overflowY": "visible",
+            "scrollHeight": 836,
+            "clientHeight": 836
+          },
+          "inspector": {
+            "left": 0,
+            "top": 1161,
+            "width": 390,
+            "height": 1106,
+            "overflowY": "visible",
+            "scrollHeight": 1105,
+            "clientHeight": 1105
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G1-390x844",
+      "group": "geometry",
+      "scenario": "No horizontal clipping or page overflow",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "0 elements beyond the viewport, 0 elements beyond a clipping/scroll ancestor, scrollWidth ≤ viewport (all screens)",
+      "actual": "0 screen(s) with offenders",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-390x844.png",
+        "screenshots/S06-390x844.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G2-390x844",
+      "group": "geometry",
+      "scenario": "Inventory and Verification fully visible",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "Every rendered Inventory/Verification value inside its card or Inspector and the viewport",
+      "actual": "160 status values checked; 0 not fully visible",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-390x844.png",
+        "screenshots/S06-390x844.png"
+      ],
+      "measurements": {
+        "failing": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G3-390x844",
+      "group": "geometry",
+      "scenario": "Long names and summaries wrap",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "Card titles, summaries and the Inspector heading stay inside their box (long unbroken name wraps)",
+      "actual": "0 text blocks outside their box; long-name heading lines=[3]",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-390x844-1-long-name.png"
+      ],
+      "measurements": {
+        "failing": {},
+        "longName": [
+          {
+            "el": "h2#detail-heading",
+            "text": "Surface Selection and Very Long Unbroken",
+            "lines": 3,
+            "inside": true,
+            "scrollFits": true
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "id": "G4-390x844",
+      "group": "geometry",
+      "scenario": "All Inspector content reachable",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "After scrolling to the end, the last Inspector section is reachable (scroll extent covers content) and nothing is clipped horizontally",
+      "actual": "inspector scrollHeight=5324; clipped=0",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07-390x844-3-inspector-end.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4759,
+            "overflowY": "visible",
+            "scrollHeight": 4759,
+            "clientHeight": 4759
+          },
+          "inspector": {
+            "left": 0,
+            "top": 5083,
+            "width": 390,
+            "height": 5325,
+            "overflowY": "visible",
+            "scrollHeight": 5324,
+            "clientHeight": 5324
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G5-390x844",
+      "group": "geometry",
+      "scenario": "Breakpoint layout",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "≥901 px (and ≥650 px high): Inspector beside Catalog, both scroll independently; ≤900 px: stacked, document scroll",
+      "actual": "beside=False; independentScroll=False",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S06-390x844.png"
+      ],
+      "measurements": {
+        "layout": {
+          "withDetail": true,
+          "inspectorShown": true,
+          "catalog": {
+            "left": 0,
+            "top": 325,
+            "width": 390,
+            "height": 4759,
+            "overflowY": "visible",
+            "scrollHeight": 4759,
+            "clientHeight": 4759
+          },
+          "inspector": {
+            "left": 0,
+            "top": 5083,
+            "width": 390,
+            "height": 4303,
+            "overflowY": "visible",
+            "scrollHeight": 4302,
+            "clientHeight": 4302
+          }
+        }
+      },
+      "note": ""
+    },
+    {
+      "id": "G6-390x844",
+      "group": "geometry",
+      "scenario": "Click target size",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "Every visible interactive target ≥ 44×44 CSS px (WCAG 2.5.5); none below 24×24 (2.5.8)",
+      "actual": "0 below 44 px; 0 below 24 px",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-390x844.png",
+        "screenshots/S06-390x844.png"
+      ],
+      "measurements": {
+        "below44": {},
+        "below24": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "G7-390x844",
+      "group": "geometry",
+      "scenario": "No hidden or overlapping elements",
+      "viewport": "390x844",
+      "input": "-",
+      "expected": "No interactive target covered at its hit point; no two targets overlapping",
+      "actual": "0 screen(s) with covered/overlapping targets",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S03-390x844.png",
+        "screenshots/S06-390x844.png"
+      ],
+      "measurements": {
+        "offenders": {}
+      },
+      "note": ""
+    },
+    {
+      "id": "I01a-1500x900",
+      "group": "interaction",
+      "scenario": "Home → Category → Tool → Inspector",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Inspector heading and Back visible after selection without manual scrolling; focus on the Inspector heading",
+      "actual": "{\"focused\": \"h2#detail-heading\", \"headingTop\": 271, \"backTop\": 213, \"headingInView\": true, \"backInView\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I01-1500x900-1-home.png",
+        "screenshots/I01-1500x900-2-category-before-select.png",
+        "screenshots/I01-1500x900-3-inspector.png",
+        "recordings/I01-flow-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I01b-1500x900",
+      "group": "interaction",
+      "scenario": "Inspector → Back returns to the tool",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Back reachable while reading; one action; focus on the originating card; card at its earlier position (±4 px); Inspector closed",
+      "actual": "{\"backVisibleWhileReading\": true, \"focused\": \"button#synthetic-family-22\", \"cardTopBefore\": 383, \"cardTopAfter\": 383, \"scrollBefore\": {\"win\": 0, \"catalog\": 60}, \"scrollAfter\": {\"win\": 0, \"catalog\": 60}, \"cardSelectedClass\": true, \"inspectorHidden\": true, \"requestsDuringBack\": 0}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I01-1500x900-4-deep-in-inspector.png",
+        "screenshots/I01-1500x900-5-after-back.png",
+        "recordings/I01-flow-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I01a-900x900",
+      "group": "interaction",
+      "scenario": "Home → Category → Tool → Inspector",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Inspector heading and Back visible after selection without manual scrolling; focus on the Inspector heading",
+      "actual": "{\"focused\": \"h2#detail-heading\", \"headingTop\": 91, \"backTop\": 33, \"headingInView\": true, \"backInView\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I01-900x900-1-home.png",
+        "screenshots/I01-900x900-2-category-before-select.png",
+        "screenshots/I01-900x900-3-inspector.png",
+        "recordings/I01-flow-900x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I01b-900x900",
+      "group": "interaction",
+      "scenario": "Inspector → Back returns to the tool",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "Back reachable while reading; one action; focus on the originating card; card at its earlier position (±4 px); Inspector closed",
+      "actual": "{\"backVisibleWhileReading\": true, \"focused\": \"button#synthetic-family-22\", \"cardTopBefore\": 375, \"cardTopAfter\": 375, \"scrollBefore\": {\"win\": 60, \"catalog\": 0}, \"scrollAfter\": {\"win\": 60, \"catalog\": 0}, \"cardSelectedClass\": true, \"inspectorHidden\": true, \"requestsDuringBack\": 0}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I01-900x900-4-deep-in-inspector.png",
+        "screenshots/I01-900x900-5-after-back.png",
+        "recordings/I01-flow-900x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I01a-390x844",
+      "group": "interaction",
+      "scenario": "Home → Category → Tool → Inspector",
+      "viewport": "390x844",
+      "input": "touch",
+      "expected": "Inspector heading and Back visible after selection without manual scrolling; focus on the Inspector heading",
+      "actual": "{\"focused\": \"h2#detail-heading\", \"headingTop\": 87, \"backTop\": 29, \"headingInView\": true, \"backInView\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I01-390x844-1-home.png",
+        "screenshots/I01-390x844-2-category-before-select.png",
+        "screenshots/I01-390x844-3-inspector.png",
+        "recordings/I01-flow-390x844.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I01b-390x844",
+      "group": "interaction",
+      "scenario": "Inspector → Back returns to the tool",
+      "viewport": "390x844",
+      "input": "touch",
+      "expected": "Back reachable while reading; one action; focus on the originating card; card at its earlier position (±4 px); Inspector closed",
+      "actual": "{\"backVisibleWhileReading\": true, \"focused\": \"button#synthetic-family-22\", \"cardTopBefore\": 250.8, \"cardTopAfter\": 250.8, \"scrollBefore\": {\"win\": 1219, \"catalog\": 0}, \"scrollAfter\": {\"win\": 1219, \"catalog\": 0}, \"cardSelectedClass\": true, \"inspectorHidden\": true, \"requestsDuringBack\": 0}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I01-390x844-4-deep-in-inspector.png",
+        "screenshots/I01-390x844-5-after-back.png",
+        "recordings/I01-flow-390x844.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I02",
+      "group": "interaction",
+      "scenario": "Grid ↔ Compact keeps the selection",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Same family in Inspector and on the card after Grid → Compact → Grid",
+      "actual": "{\"compact\": {\"heading\": \"Joint Naming Assistant\", \"selected\": true, \"mode\": \"compact \", \"focus\": \"button\"}, \"grid\": {\"heading\": \"Joint Naming Assistant\", \"selected\": true}}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I02-1500x900-1-compact-with-selection.png",
+        "screenshots/I02-1500x900-2-grid-with-selection.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I03",
+      "group": "interaction",
+      "scenario": "Comfortable ↔ Dense",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Dense reduces card spacing; selection and Inspector stay",
+      "actual": "{\"paddingComfortable\": \"19px\", \"paddingDense\": \"13px\", \"selected\": true, \"inspectorOpen\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I03-1500x900-dense.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I04",
+      "group": "interaction",
+      "scenario": "Search and sort",
+      "viewport": "1500x900",
+      "input": "mouse+keyboard",
+      "expected": "Search filters by name/purpose; sort by category orders the cards by category",
+      "actual": "{\"query\": \"curve\", \"results\": 11, \"allMatch\": true, \"selectionAfterSearch\": false, \"sortCategoryOrder\": [\"Animation\", \"Animation\", \"Animation\", \"Animation\", \"Animation\", \"Animation\", \"Animation\", \"Modeling\", \"Modeling\", \"Modeling\", \"Modeling\", \"Modeling\"], \"sorted\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I04-1500x900-1-search-curve.png",
+        "screenshots/I04-1500x900-2-sort-category.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": "Search clears the selection (prototype behaviour, recorded in 'selectionAfterSearch')."
+    },
+    {
+      "id": "I05a",
+      "group": "interaction",
+      "scenario": "Load next synthetic page",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "12 → 24 → 28 cards, then 'End of synthetic catalog'",
+      "actual": "counts=[12, 24, 28]; end=True",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I05-1500x900-end-of-catalog.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I05b",
+      "group": "interaction",
+      "scenario": "Focus after Load next page",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "Focus stays on a meaningful element (not body) after the button is re-rendered or removed",
+      "actual": "focus after each load=['body', 'body']",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/I05-1500x900-end-of-catalog.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I06-mouse",
+      "group": "interaction",
+      "scenario": "Load more evidence",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "20 → 27 records; 'New evidence' on record 21; focus on record 21 with a visible outline; record visible in the Inspector",
+      "actual": "{\"label\": true, \"focused\": true, \"outline\": \"solid 3px\", \"top\": 609, \"bottom\": 768, \"visible\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I06-1500x900-mouse-after-load-more-evidence.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I06-keyboard",
+      "group": "interaction",
+      "scenario": "Load more evidence",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "expected": "20 → 27 records; 'New evidence' on record 21; focus on record 21 with a visible outline; record visible in the Inspector",
+      "actual": "{\"label\": true, \"focused\": true, \"outline\": \"solid 3px\", \"top\": 609, \"bottom\": 768, \"visible\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I06-1500x900-keyboard-after-load-more-evidence.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I07",
+      "group": "interaction",
+      "scenario": "Keyboard Tab / Enter / Space / Escape",
+      "viewport": "1500x900",
+      "input": "keyboard",
+      "expected": "Skip link appears first; Tab reaches cards; Enter and Space open the Inspector with focus on its heading; Escape closes it and returns focus to the card",
+      "actual": "{\"skipLink\": {\"focused\": true, \"top\": 10}, \"tabSequence\": [\"a\", \"a\", \"button[nav=home]\", \"button[nav=categories]\", \"button[nav=catalog]\", \"select#scenario\", \"button[category=]\", \"button[category=modeling]\", \"button[category=animation]\", \"button[category=rigging]\", \"button[category=workflow]\", \"input#search\", \"select#sort\", \"button\", \"button\", \"select#density\", \"button#synthetic-family-6\"], \"firstCard\": \"button#synthetic-family-6\", \"enter\": {\"focus\": \"h2#detail-heading\", \"heading\": \"Curve Cleanup\"}, \"escape\": {\"focus\": \"button#synthetic-family-6\", \"inspectorHidden\": true}, \"space\": {\"focus\": \"h2#detail-heading\", \"heading\": \"Curve Cleanup \\u00b7 Variant 2\"}, \"tabAfterSpace\": [\"button\", \"body\", \"a\", \"a\"]}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I07-1500x900-1-tab-to-first-card.png",
+        "screenshots/I07-1500x900-2-enter-opens-inspector.png",
+        "screenshots/I07-1500x900-3-escape-closes.png",
+        "screenshots/I07-1500x900-4-space-opens-inspector.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I08",
+      "group": "interaction",
+      "scenario": "Hover, selected and keyboard focus visible and distinct",
+      "viewport": "1500x900",
+      "input": "mouse+keyboard",
+      "expected": "Hover changes the surface without a selected label; selected keeps its 'Selected' label and border while another card is hovered; keyboard focus shows a 3 px outline on selected and unselected cards",
+      "actual": "{\"idle\": {\"background\": \"rgb(27, 32, 38)\", \"border\": \"1px rgb(57, 66, 77)\", \"outline\": \"none 0px rgb(237, 241, 245)\", \"label\": \"none\", \"focusVisible\": false}, \"hover\": {\"background\": \"rgb(48, 58, 67)\", \"border\": \"1px rgb(113, 129, 142)\", \"outline\": \"none 0px rgb(237, 241, 245)\", \"label\": \"none\", \"focusVisible\": false}, \"selected\": {\"background\": \"rgb(32, 50, 49)\", \"border\": \"2px rgb(131, 217, 203)\", \"outline\": \"none 0px rgb(237, 241, 245)\", \"label\": \"\\\"Selected\\\"\", \"focusVisible\": false}, \"hoverWhileOtherSelected\": {\"background\": \"rgb(48, 58, 67)\", \"border\": \"1px rgb(113, 129, 142)\", \"outline\": \"none 0px rgb(237, 241, 245)\", \"label\": \"none\", \"focusVisible\": false}, \"selectedWhileOtherHovered\": {\"background\": \"rgb(32, 50, 49)\", \"border\": \"2px rgb(131, 217, 203)\", \"outline\": \"none 0px rgb(237, 241, 245)\", \"label\": \"\\\"Selected\\\"\", \"focusVisible\": false}, \"focusSelected\": {\"background\": \"rgb(32, 50, 49)\", \"border\": \"2px rgb(131, 217, 203)\", \"outline\": \"solid 3px rgb(255, 204, 121)\", \"label\": \"\\\"Selected\\\"\", \"focusVisible\": true}, \"focusUnselected\": {\"background\": \"rgb(27, 32, 38)\", \"border\": \"1px rgb(57, 66, 77)\", \"outline\": \"solid 3px rgb(255, 204, 121)\", \"label\": \"none\", \"focusVisible\": true, \"element\": \"button#synthetic-family-9\"}}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I08-1500x900-1-hover.png",
+        "screenshots/I08-1500x900-2-selected-and-hover.png",
+        "screenshots/I08-1500x900-3-keyboard-focus.png",
+        "recordings/I02-I08-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I09-1500x900",
+      "group": "interaction",
+      "scenario": "Independent Catalog / Inspector scroll",
+      "viewport": "1500x900",
+      "input": "mouse wheel",
+      "expected": "Wheel over Catalog scrolls only Catalog; over Inspector only Inspector; window stays at 0, also at the Inspector's end (overscroll contained)",
+      "actual": "{\"start\": {\"win\": 0, \"catalog\": 0, \"inspector\": 0}, \"afterCatalogWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 0}, \"afterInspectorWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 800}, \"inspectorAtEndPlusWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 3595}}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I09-1500x900-both-scrolled.png",
+        "recordings/I09-pane-scroll-1500x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I09-1180x820",
+      "group": "interaction",
+      "scenario": "Independent Catalog / Inspector scroll",
+      "viewport": "1180x820",
+      "input": "mouse wheel",
+      "expected": "Wheel over Catalog scrolls only Catalog; over Inspector only Inspector; window stays at 0, also at the Inspector's end (overscroll contained)",
+      "actual": "{\"start\": {\"win\": 0, \"catalog\": 0, \"inspector\": 0}, \"afterCatalogWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 0}, \"afterInspectorWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 800}, \"inspectorAtEndPlusWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 3694}}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I09-1180x820-both-scrolled.png",
+        "recordings/I09-pane-scroll-1180x820.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I09-901x900",
+      "group": "interaction",
+      "scenario": "Independent Catalog / Inspector scroll",
+      "viewport": "901x900",
+      "input": "mouse wheel",
+      "expected": "Wheel over Catalog scrolls only Catalog; over Inspector only Inspector; window stays at 0, also at the Inspector's end (overscroll contained)",
+      "actual": "{\"start\": {\"win\": 0, \"catalog\": 0, \"inspector\": 0}, \"afterCatalogWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 0}, \"afterInspectorWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 800}, \"inspectorAtEndPlusWheel\": {\"win\": 0, \"catalog\": 600, \"inspector\": 3656}}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I09-901x900-both-scrolled.png",
+        "recordings/I09-pane-scroll-901x900.webm"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I10-900x900",
+      "group": "interaction",
+      "scenario": "Document scroll on narrow / low windows",
+      "viewport": "900x900",
+      "input": "mouse wheel",
+      "expected": "Catalog and Inspector are not scroll containers; the page scrolls; the end of the Inspector is reachable",
+      "actual": "{\"catalogOverflowY\": \"visible\", \"inspectorOverflowY\": \"visible\", \"docHeight\": 5833, \"scrollYAfterScroll\": 700, \"lastSectionBottom\": 879, \"lastReachable\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I10-900x900-document-end.png"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I10-390x844",
+      "group": "interaction",
+      "scenario": "Document scroll on narrow / low windows",
+      "viewport": "390x844",
+      "input": "touch",
+      "expected": "Catalog and Inspector are not scroll containers; the page scrolls; the end of the Inspector is reachable",
+      "actual": "{\"catalogOverflowY\": \"visible\", \"inspectorOverflowY\": \"visible\", \"docHeight\": 9387, \"scrollYAfterScroll\": 700, \"lastSectionBottom\": 827, \"lastReachable\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I10-390x844-document-end.png"
+      ],
+      "measurements": {},
+      "note": "Scrolling in touch emulation is programmatic (window.scrollBy); real swipe is X-swipe."
+    },
+    {
+      "id": "I10-1180x600",
+      "group": "interaction",
+      "scenario": "Document scroll on narrow / low windows",
+      "viewport": "1180x600",
+      "input": "mouse wheel",
+      "expected": "Catalog and Inspector are not scroll containers; the page scrolls; the end of the Inspector is reachable",
+      "actual": "{\"catalogOverflowY\": \"visible\", \"inspectorOverflowY\": \"visible\", \"docHeight\": 4515, \"scrollYAfterScroll\": 700, \"lastSectionBottom\": 575, \"lastReachable\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I10-1180x600-document-end.png"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I10-1500x640",
+      "group": "interaction",
+      "scenario": "Document scroll on narrow / low windows",
+      "viewport": "1500x640",
+      "input": "mouse wheel",
+      "expected": "Catalog and Inspector are not scroll containers; the page scrolls; the end of the Inspector is reachable",
+      "actual": "{\"catalogOverflowY\": \"visible\", \"inspectorOverflowY\": \"visible\", \"docHeight\": 4496, \"scrollYAfterScroll\": 700, \"lastSectionBottom\": 615, \"lastReachable\": true}",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/I10-1500x640-document-end.png"
+      ],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "I11-1500x900",
+      "group": "interaction",
+      "scenario": "Selected card stays visible after the Inspector opens",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "At least half of the selected card remains visible in the Catalog pane after the layout makes room for the Inspector",
+      "actual": "{\"before\": {\"top\": 414, \"height\": 366, \"visiblePx\": 366}, \"after\": {\"top\": 725, \"height\": 371, \"visiblePx\": 175}, \"gridColumnsAfter\": 3}",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/I11-1500x900-1-before-select.png",
+        "screenshots/I11-1500x900-2-after-select.png"
+      ],
+      "measurements": {},
+      "note": "Found during visual review of S06-1180x820; measured here."
+    },
+    {
+      "id": "I11-1180x820",
+      "group": "interaction",
+      "scenario": "Selected card stays visible after the Inspector opens",
+      "viewport": "1180x820",
+      "input": "mouse",
+      "expected": "At least half of the selected card remains visible in the Catalog pane after the layout makes room for the Inspector",
+      "actual": "{\"before\": {\"top\": 316, \"height\": 384, \"visiblePx\": 384}, \"after\": {\"top\": 1331, \"height\": 371, \"visiblePx\": 0}, \"gridColumnsAfter\": 2}",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/I11-1180x820-1-before-select.png",
+        "screenshots/I11-1180x820-2-after-select.png"
+      ],
+      "measurements": {},
+      "note": "Found during visual review of S06-1180x820; measured here."
+    },
+    {
+      "id": "I11-901x900",
+      "group": "interaction",
+      "scenario": "Selected card stays visible after the Inspector opens",
+      "viewport": "901x900",
+      "input": "mouse",
+      "expected": "At least half of the selected card remains visible in the Catalog pane after the layout makes room for the Inspector",
+      "actual": "{\"before\": {\"top\": 421, \"height\": 366, \"visiblePx\": 366}, \"after\": {\"top\": 2993, \"height\": 348, \"visiblePx\": 0}, \"gridColumnsAfter\": 1}",
+      "result": "FAIL",
+      "evidence": [
+        "screenshots/I11-901x900-1-before-select.png",
+        "screenshots/I11-901x900-2-after-select.png"
+      ],
+      "measurements": {},
+      "note": "Found during visual review of S06-1180x820; measured here."
+    },
+    {
+      "id": "S07X-1500x900",
+      "group": "supplementary",
+      "scenario": "Inspector with long unbroken versions, claims and evidence (harness-injected)",
+      "viewport": "1500x900",
+      "input": "mouse",
+      "expected": "No clipping or offscreen content while scrolling the Inspector",
+      "actual": "0 step(s) with clipped/offscreen content",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07X-1500x900-1.png",
+        "screenshots/S07X-1500x900-2.png",
+        "screenshots/S07X-1500x900-3.png"
+      ],
+      "measurements": {
+        "failingSteps": []
+      },
+      "note": "Data mutated in the page's memory by the harness; standalone.html and its fixture are unchanged. Not part of the prototype's own data."
+    },
+    {
+      "id": "S07X-900x900",
+      "group": "supplementary",
+      "scenario": "Inspector with long unbroken versions, claims and evidence (harness-injected)",
+      "viewport": "900x900",
+      "input": "mouse",
+      "expected": "No clipping or offscreen content while scrolling the Inspector",
+      "actual": "0 step(s) with clipped/offscreen content",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07X-900x900-1.png",
+        "screenshots/S07X-900x900-2.png",
+        "screenshots/S07X-900x900-3.png"
+      ],
+      "measurements": {
+        "failingSteps": []
+      },
+      "note": "Data mutated in the page's memory by the harness; standalone.html and its fixture are unchanged. Not part of the prototype's own data."
+    },
+    {
+      "id": "S07X-390x844",
+      "group": "supplementary",
+      "scenario": "Inspector with long unbroken versions, claims and evidence (harness-injected)",
+      "viewport": "390x844",
+      "input": "touch",
+      "expected": "No clipping or offscreen content while scrolling the Inspector",
+      "actual": "0 step(s) with clipped/offscreen content",
+      "result": "PASS",
+      "evidence": [
+        "screenshots/S07X-390x844-1.png",
+        "screenshots/S07X-390x844-2.png",
+        "screenshots/S07X-390x844-3.png"
+      ],
+      "measurements": {
+        "failingSteps": []
+      },
+      "note": "Data mutated in the page's memory by the harness; standalone.html and its fixture are unchanged. Not part of the prototype's own data."
+    },
+    {
+      "id": "X-swipe",
+      "group": "limits",
+      "scenario": "Real touch swipe / momentum scrolling",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "actual": "Headless Chromium: touch emulation supports tap; scrolling was wheel or programmatic.",
+      "result": "BLOCKED",
+      "evidence": [],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "X-screen-reader",
+      "group": "limits",
+      "scenario": "Screen-reader output (aria-live announcements)",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "actual": "No screen reader in the environment; #announce text was not asserted as speech.",
+      "result": "BLOCKED",
+      "evidence": [],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "X-other-browsers",
+      "group": "limits",
+      "scenario": "Firefox, Safari, Windows Edge",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "actual": "Chromium 141 only.",
+      "result": "NOT RUN",
+      "evidence": [],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "X-light-scheme",
+      "group": "limits",
+      "scenario": "Light colour scheme",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "actual": "The prototype declares color-scheme: dark only; no light variant to test.",
+      "result": "NOT RUN",
+      "evidence": [],
+      "measurements": {},
+      "note": ""
+    },
+    {
+      "id": "X-real-data",
+      "group": "limits",
+      "scenario": "Registry API, real tools, Maya runtime",
+      "viewport": "-",
+      "input": "-",
+      "expected": "-",
+      "actual": "Out of scope by task restriction; synthetic fixture only.",
+      "result": "NOT RUN",
+      "evidence": [],
+      "measurements": {},
+      "note": ""
+    }
+  ],
+  "recordings": [
+    {
+      "file": "recordings/I01-flow-1500x900.webm",
+      "sha256": "a22003d81865c65856df16773c6932db10b55be7c7e89a793253a6ac658309b9",
+      "bytes": 523792
+    },
+    {
+      "file": "recordings/I01-flow-900x900.webm",
+      "sha256": "1b9cbcc6e0c5dbb66d6dfbc5d5f1e96a23d44b898eb11bbc0a700c9f692af614",
+      "bytes": 381081
+    },
+    {
+      "file": "recordings/I01-flow-390x844.webm",
+      "sha256": "592c598ca9aa3e5fe30370b88980cd9a65913dc6bd2983acdf96a8c54c1e71e9",
+      "bytes": 226366
+    },
+    {
+      "file": "recordings/I02-I08-1500x900.webm",
+      "sha256": "efda81d8743147e7cc0ae50bbd931b99c5ac46dc70180be6f0f6b593297a076a",
+      "bytes": 2102411
+    },
+    {
+      "file": "recordings/I09-pane-scroll-1500x900.webm",
+      "sha256": "25ed5056948ee1d5e663b8a58f65386aef5c09c3db22c1c70afe606bda478ff0",
+      "bytes": 341534
+    },
+    {
+      "file": "recordings/I09-pane-scroll-1180x820.webm",
+      "sha256": "2a568151dab65bfbc6e5a3ab724d8c726d3bc4c30f147ca49d658f028440fb45",
+      "bytes": 271014
+    },
+    {
+      "file": "recordings/I09-pane-scroll-901x900.webm",
+      "sha256": "2a64f9cc8fdac489992cae2f376fd4b872a49a5cbbf42980cca8ee142c7a5d01",
+      "bytes": 216198
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "screenshots/I01-1500x900-1-home.png",
+      "sha256": "e536a65eee45f01b1a96d2bd9a917f0ab071b9d3569d0951177fa7dace04969e"
+    },
+    {
+      "file": "screenshots/I01-1500x900-2-category-before-select.png",
+      "sha256": "0c685c857c12abe7be2322a6a51909fd9f4e8ee6cef18aff1fa6849f735b6d68"
+    },
+    {
+      "file": "screenshots/I01-1500x900-3-inspector.png",
+      "sha256": "72521f831b687057b24addd239b279fec3089f03b95057428fc4bcb5a1e3c9f2"
+    },
+    {
+      "file": "screenshots/I01-1500x900-4-deep-in-inspector.png",
+      "sha256": "8e614f5e545ae3e437ea33bdf1c15a576d788ce006be1f60ec5d2e91fddda16a"
+    },
+    {
+      "file": "screenshots/I01-1500x900-5-after-back.png",
+      "sha256": "ff59ae25a9d866cd2e3e7a009639a708f8bb32e1cf2ab9aeb3c722cda348d428"
+    },
+    {
+      "file": "screenshots/I01-390x844-1-home.png",
+      "sha256": "d334657a1956100fa85bfdc452079d0118ce91b6255ce8770fec7c703facb188"
+    },
+    {
+      "file": "screenshots/I01-390x844-2-category-before-select.png",
+      "sha256": "81f2173b071ce47ee989b2c68f8c18372dcb6070d66c1de60e93d9d823c9849f"
+    },
+    {
+      "file": "screenshots/I01-390x844-3-inspector.png",
+      "sha256": "190ecf020f528f421837289b04d29bb2cb5cf6bf6df348b7edfa9229f61a3600"
+    },
+    {
+      "file": "screenshots/I01-390x844-4-deep-in-inspector.png",
+      "sha256": "8acf7d76657122696bfa81b7f4442d970c09572bc0c05c6bf6f0dd9951e7b770"
+    },
+    {
+      "file": "screenshots/I01-390x844-5-after-back.png",
+      "sha256": "f7cdc5373bd66f752e384f53bb16694bab719f76aaeaad50793bc4db23a52f7d"
+    },
+    {
+      "file": "screenshots/I01-900x900-1-home.png",
+      "sha256": "15f061d0be3ea3fabcef3ed00ee24ac29d1e5bb3c1dfcb023641402175d6484c"
+    },
+    {
+      "file": "screenshots/I01-900x900-2-category-before-select.png",
+      "sha256": "a21e9bb6077d142210c1d06d5bd56e43b14a961269d9ce11c1efe2e325c5eb8e"
+    },
+    {
+      "file": "screenshots/I01-900x900-3-inspector.png",
+      "sha256": "7dc93a0437e83b879625448febc2ffa60199c8e1c4c7b140ecf7f634a2bc62ec"
+    },
+    {
+      "file": "screenshots/I01-900x900-4-deep-in-inspector.png",
+      "sha256": "e35cf2a63ee5d38cc07cc3a2d40564efaa3c5388b9d906862689015cce285420"
+    },
+    {
+      "file": "screenshots/I01-900x900-5-after-back.png",
+      "sha256": "1f4011b1c30ed9aded2916ac23d95c730f0e66fb524933f10e57309c70acf2a1"
+    },
+    {
+      "file": "screenshots/I02-1500x900-1-compact-with-selection.png",
+      "sha256": "6ceae8718edbf2f3d0b59137f34801a95de42d4836ac76d88ccf9ce398a08084"
+    },
+    {
+      "file": "screenshots/I02-1500x900-2-grid-with-selection.png",
+      "sha256": "ac5130d78301eec2194bd79c3edc24c3d27147251cf366443559da62204736d3"
+    },
+    {
+      "file": "screenshots/I03-1500x900-dense.png",
+      "sha256": "5ef0e4cf0fa250502d74515593fb340267e945ec3ed2b2bf4609ea2ffbc3cbab"
+    },
+    {
+      "file": "screenshots/I04-1500x900-1-search-curve.png",
+      "sha256": "0949b357ad12d3f04822254c90ceaf878917ee821384a4dd45bb5fac867ae616"
+    },
+    {
+      "file": "screenshots/I04-1500x900-2-sort-category.png",
+      "sha256": "d602e4e5cece256db8010c5f9312e0c420b8d6105f4c57f45f2ba53cb136202f"
+    },
+    {
+      "file": "screenshots/I05-1500x900-end-of-catalog.png",
+      "sha256": "a578697cca2b0314c1a55e2b0f7d9f288ecad300dcecc0fe439387375e24449c"
+    },
+    {
+      "file": "screenshots/I06-1500x900-keyboard-after-load-more-evidence.png",
+      "sha256": "046e5ee92184e18b680d322950f58a5cbfb47c0c67a154bc20a548505fb35cff"
+    },
+    {
+      "file": "screenshots/I06-1500x900-mouse-after-load-more-evidence.png",
+      "sha256": "046e5ee92184e18b680d322950f58a5cbfb47c0c67a154bc20a548505fb35cff"
+    },
+    {
+      "file": "screenshots/I07-1500x900-1-tab-to-first-card.png",
+      "sha256": "420dce878f67ddc63d4e2dd7b5724221fc46ae6af645a604acbfcff67c76345e"
+    },
+    {
+      "file": "screenshots/I07-1500x900-2-enter-opens-inspector.png",
+      "sha256": "a604412e9b604ecd1a55b5e2fa7579c7f9e30f6561c9e40bcf80abd6c81c234f"
+    },
+    {
+      "file": "screenshots/I07-1500x900-3-escape-closes.png",
+      "sha256": "b1e1ca6896fa63dd6bc17b8f8b269abbd74b77ede80c41b9e02e6b7121d264ff"
+    },
+    {
+      "file": "screenshots/I07-1500x900-4-space-opens-inspector.png",
+      "sha256": "1941ead733090a4a89c1909e0a7244728d7d9d64ec1b5a9865067a08fea63fc8"
+    },
+    {
+      "file": "screenshots/I08-1500x900-1-hover.png",
+      "sha256": "b8464971dcbddc01b6a343b1b4e73a411bfa9e4c735aa87afca5aa9abe623789"
+    },
+    {
+      "file": "screenshots/I08-1500x900-2-selected-and-hover.png",
+      "sha256": "28397606725046a9541d6db07b9260c5b1c1220fd0c670e0d9683f4c3579503a"
+    },
+    {
+      "file": "screenshots/I08-1500x900-3-keyboard-focus.png",
+      "sha256": "fed2917b3a8c16a4c3e1374271951a74e50b5540c8a5702fbdfbef5f0b167301"
+    },
+    {
+      "file": "screenshots/I09-1180x820-both-scrolled.png",
+      "sha256": "be65fb9f1f41b716477d55215037bf16b80f90d5ae882868c96216e57a19e135"
+    },
+    {
+      "file": "screenshots/I09-1500x900-both-scrolled.png",
+      "sha256": "e4ab4391689ec35b4c3195f90a8962d478e3222b909a047abbd0651fbb739bee"
+    },
+    {
+      "file": "screenshots/I09-901x900-both-scrolled.png",
+      "sha256": "1d1fcfc2efda5d3ddb9291c39967952f7428e00105f0030ee33aa495dfc1e2f4"
+    },
+    {
+      "file": "screenshots/I10-1180x600-document-end.png",
+      "sha256": "ef0f5a55aae735ac2002225a7e410b2ef89f427f89015217769cafa785f0205c"
+    },
+    {
+      "file": "screenshots/I10-1500x640-document-end.png",
+      "sha256": "03e04b711cfa95656456cbe8650563693ae203fec805b3b4fe3849d607592d22"
+    },
+    {
+      "file": "screenshots/I10-390x844-document-end.png",
+      "sha256": "823a805bca702c305584d1ed022bd89664b001263f559f340481e599a1d92686"
+    },
+    {
+      "file": "screenshots/I10-900x900-document-end.png",
+      "sha256": "25bfead2207dd76e3d164016ab351a386ddd91ef5a57635b708c9f3393c58cc7"
+    },
+    {
+      "file": "screenshots/I11-1180x820-1-before-select.png",
+      "sha256": "e81947489f596fe2ec0e557df5e94752ab4a8c209a3fce6e2d3b40444cddf335"
+    },
+    {
+      "file": "screenshots/I11-1180x820-2-after-select.png",
+      "sha256": "bea707b6128f8fb7ee6aadbbfa12ff0ab9a4b7c697fc815ca132d4ca4f37b33a"
+    },
+    {
+      "file": "screenshots/I11-1500x900-1-before-select.png",
+      "sha256": "761060ea6b12e8110b23e985f47fe6499c4ee9ae53794ab2e29000f241c7d47f"
+    },
+    {
+      "file": "screenshots/I11-1500x900-2-after-select.png",
+      "sha256": "b950269d310ef3d711a5dc466014580a62ff57ae9b5c98550b3b6508e29a1c13"
+    },
+    {
+      "file": "screenshots/I11-901x900-1-before-select.png",
+      "sha256": "e86df2de0dbca23bee9e72e5a4117099c182e57aa1b1a2dbbaabf2e179d4e250"
+    },
+    {
+      "file": "screenshots/I11-901x900-2-after-select.png",
+      "sha256": "0eacd32f093f54fe24b107dc4f6474ac4615273c65737d616885be7845174cfa"
+    },
+    {
+      "file": "screenshots/S01-1180x820.png",
+      "sha256": "441acaee5ab5b78994bc5de99571acabfa9178432ffdf80ab6396fdc908f995d"
+    },
+    {
+      "file": "screenshots/S01-1500x900.png",
+      "sha256": "e536a65eee45f01b1a96d2bd9a917f0ab071b9d3569d0951177fa7dace04969e"
+    },
+    {
+      "file": "screenshots/S01-390x844.png",
+      "sha256": "d334657a1956100fa85bfdc452079d0118ce91b6255ce8770fec7c703facb188"
+    },
+    {
+      "file": "screenshots/S01-899x900.png",
+      "sha256": "8407c5ed7c6f12533bb017bb8d5457d4f4bff65574c54e1bcf5bece3b6ccb860"
+    },
+    {
+      "file": "screenshots/S01-900x900.png",
+      "sha256": "15f061d0be3ea3fabcef3ed00ee24ac29d1e5bb3c1dfcb023641402175d6484c"
+    },
+    {
+      "file": "screenshots/S01-901x900.png",
+      "sha256": "f409db7b47a054c9a3f5f857d626f5c28d4f3468d4c6d6bbced897b9101675de"
+    },
+    {
+      "file": "screenshots/S02-1180x820.png",
+      "sha256": "0f368ad18d6e192163bdc217ddb5c5e1d275d0e2feb357fc4cf25351b61f37f5"
+    },
+    {
+      "file": "screenshots/S02-1500x900.png",
+      "sha256": "78ea1f4ec4ee298fd5d1df37dad9fd6230c5fe7c26976d73a73b382e9369fd65"
+    },
+    {
+      "file": "screenshots/S02-390x844.png",
+      "sha256": "29bbed2ffcf0ac3d6362b4a27972c943a1bf0ba46713bf0ecd8c7bf2b1a305ff"
+    },
+    {
+      "file": "screenshots/S02-899x900.png",
+      "sha256": "113ab589a549b278f7202cd1f82ab1538dbceb6b7fd06c8a9badc446ad71e9bf"
+    },
+    {
+      "file": "screenshots/S02-900x900.png",
+      "sha256": "55ede85d83a55a240394cf5f926a9d5d5f9beb89b0cb4cbc739d03225a4e7083"
+    },
+    {
+      "file": "screenshots/S02-901x900.png",
+      "sha256": "ebf0b8afc59bfa8abf51be67f96a3a59295aa8550141d078a0d89ff925525bb0"
+    },
+    {
+      "file": "screenshots/S03-1180x820.png",
+      "sha256": "ac330240b6859e49de1263d7281d258f3444d39bfb9ff63bb6798ad51730aa13"
+    },
+    {
+      "file": "screenshots/S03-1500x900.png",
+      "sha256": "524aac5d05049ab2325b252820ed6c86b1679354d2ae72cbd03c9a6eee50f26a"
+    },
+    {
+      "file": "screenshots/S03-390x844.png",
+      "sha256": "6e057f3af7265188c41bd283363a566416319e95477d42d0803eb901bf2daff6"
+    },
+    {
+      "file": "screenshots/S03-899x900.png",
+      "sha256": "0ef3741a79b9e9e565abca82c74de193663fdf0f21d45b6492f9aea92f99d898"
+    },
+    {
+      "file": "screenshots/S03-900x900.png",
+      "sha256": "9be273058e720ec0257329723cb3430077cf45f32a0a12bee6ab8d01e3f7641d"
+    },
+    {
+      "file": "screenshots/S03-901x900.png",
+      "sha256": "5c87da0df7ef433525095c5097b65f5e1642e816a9f221d74e29a3c53b83291f"
+    },
+    {
+      "file": "screenshots/S04-1180x820.png",
+      "sha256": "a62eb0d4971019248a1df30fdc0a019a7899875283e11edd0fb9cb9c8f7bde5e"
+    },
+    {
+      "file": "screenshots/S04-1500x900.png",
+      "sha256": "a3214bc89f71564553beac8f45d9b6a520061216666ba0d9877798e89511cde4"
+    },
+    {
+      "file": "screenshots/S04-390x844.png",
+      "sha256": "7a9e91b94aa7804fefe6d2a785be20d000a59512e11ec8dc2d92c25223ae7e8f"
+    },
+    {
+      "file": "screenshots/S04-899x900.png",
+      "sha256": "2002cd6cf25b827acf178525644936374f3a0491e45a2e985cced09893f98b32"
+    },
+    {
+      "file": "screenshots/S04-900x900.png",
+      "sha256": "827a40ba85fcb4c4c6dfa05a559a7f3ad4e8621c8d3625f3c1e84cb48199c35f"
+    },
+    {
+      "file": "screenshots/S04-901x900.png",
+      "sha256": "1d4aa275221030a2ef82e263d0251db5fb5650c39ef3225d5b5e496efdf07894"
+    },
+    {
+      "file": "screenshots/S05-1180x820.png",
+      "sha256": "de091aa24a75ca47506b8eefb29ff45db9eb170db78b6ea77035f79c434a893e"
+    },
+    {
+      "file": "screenshots/S05-1500x900.png",
+      "sha256": "ddd1ff449e52b09bc0beb49e6b94de56722c1ce16c888e05de967e31c221909a"
+    },
+    {
+      "file": "screenshots/S05-390x844.png",
+      "sha256": "187748b26acfbf433e131b262d81a80fadfdfb75d86d028787cbee2e8ac4f024"
+    },
+    {
+      "file": "screenshots/S05-899x900.png",
+      "sha256": "6af52ea9ee51af92d0d12c5cafe08213fa3af53e22d14ecd7c515351c95e1e40"
+    },
+    {
+      "file": "screenshots/S05-900x900.png",
+      "sha256": "57de796335db5bd67bc861144f3f25ad7412041d5466762f7fd3da9dfcc037a7"
+    },
+    {
+      "file": "screenshots/S05-901x900.png",
+      "sha256": "92ef7f93c2b226e2a5213b3eab09184bdce343ce572acde85507fdffb06651bc"
+    },
+    {
+      "file": "screenshots/S06-1180x820.png",
+      "sha256": "bea707b6128f8fb7ee6aadbbfa12ff0ab9a4b7c697fc815ca132d4ca4f37b33a"
+    },
+    {
+      "file": "screenshots/S06-1500x900.png",
+      "sha256": "b950269d310ef3d711a5dc466014580a62ff57ae9b5c98550b3b6508e29a1c13"
+    },
+    {
+      "file": "screenshots/S06-390x844.png",
+      "sha256": "2ddb63f460a550a29f59e53046fc08ab64fa0e1c24b138823cbf643f92fc728b"
+    },
+    {
+      "file": "screenshots/S06-899x900.png",
+      "sha256": "018639ba47d2e30a5153c6f8618d8ba76ad10834212266e78ecac3b22a3f6e3f"
+    },
+    {
+      "file": "screenshots/S06-900x900.png",
+      "sha256": "3c8602de2fd144ff2e65dbfb588c524fbdc6ddc3edd692e8d8f4358ecf6b06ed"
+    },
+    {
+      "file": "screenshots/S06-901x900.png",
+      "sha256": "0eacd32f093f54fe24b107dc4f6474ac4615273c65737d616885be7845174cfa"
+    },
+    {
+      "file": "screenshots/S07-1180x820-1-long-name.png",
+      "sha256": "da2a70aa9d42fec3c117ac853c9d2f8cdd208a6fe80625ad4553abddf23a82c1"
+    },
+    {
+      "file": "screenshots/S07-1180x820-2-after-load-more-evidence.png",
+      "sha256": "9894e92a2b4c1e06c63d23dc768d469576da164dbea348535993d66c0ddbc6ec"
+    },
+    {
+      "file": "screenshots/S07-1180x820-3-inspector-end.png",
+      "sha256": "df2fc17bffa13b6671b56ff4f7aead4144346cbc39a221111c73b2f7342bf78d"
+    },
+    {
+      "file": "screenshots/S07-1500x900-1-long-name.png",
+      "sha256": "0a18f842a317d39944bb63c2bd22535e444df01d13a75f47fcb2a49bb339c87c"
+    },
+    {
+      "file": "screenshots/S07-1500x900-2-after-load-more-evidence.png",
+      "sha256": "66b5d203856d6971d11a2b87286ba9b4155fc108d0d6080ccdee047a910a9c3b"
+    },
+    {
+      "file": "screenshots/S07-1500x900-3-inspector-end.png",
+      "sha256": "385796ae26d173428d516b3945b8e3dfc220c8451d911d9a3c6cd92b6c31e510"
+    },
+    {
+      "file": "screenshots/S07-390x844-1-long-name.png",
+      "sha256": "902c53c963eb950ce4f8b28e5b7b49ed8f23d6c5ba0987da61ff063238fe1715"
+    },
+    {
+      "file": "screenshots/S07-390x844-2-after-load-more-evidence.png",
+      "sha256": "6a2c5487f5494bc195c291548b5aa3f23f266742ff5ea236461e32d01ce3f286"
+    },
+    {
+      "file": "screenshots/S07-390x844-3-inspector-end.png",
+      "sha256": "8ca44ed514808e7576edd8ba572f817b83ded28dcd24f8eac84dbb57b9ab306f"
+    },
+    {
+      "file": "screenshots/S07-899x900-1-long-name.png",
+      "sha256": "053bb8e051d8f6d9ba03b39fdd301b2dbfcd10e39ce16a05d5aceb967f456054"
+    },
+    {
+      "file": "screenshots/S07-899x900-2-after-load-more-evidence.png",
+      "sha256": "b3dbe41431c4d3e853cbdd86a60abbfbd395705e9488a61988401b2c415f9c70"
+    },
+    {
+      "file": "screenshots/S07-899x900-3-inspector-end.png",
+      "sha256": "aff7ded1b8f5575c818e32870783b355f4f9c22506a431d28d8a31f60157225b"
+    },
+    {
+      "file": "screenshots/S07-900x900-1-long-name.png",
+      "sha256": "d6ffb79718a5f658825a301b1e77944630c743452fab57d7dd2b02c2b8e4c471"
+    },
+    {
+      "file": "screenshots/S07-900x900-2-after-load-more-evidence.png",
+      "sha256": "5432c72dfd403f7fa8f0b1d0739059e7a5e31dd0e47e3e4e676ed6bab706f8b9"
+    },
+    {
+      "file": "screenshots/S07-900x900-3-inspector-end.png",
+      "sha256": "db57d26d30d22083109f63023a2bfe8aad12d9e52446b36a3c9946d31cb517ac"
+    },
+    {
+      "file": "screenshots/S07-901x900-1-long-name.png",
+      "sha256": "a95a2650fd85f08331de34d183f8ee0bbf51a74e5c3e24b3022722c1064fa9d8"
+    },
+    {
+      "file": "screenshots/S07-901x900-2-after-load-more-evidence.png",
+      "sha256": "b2cf8ff6b25d8aa3cdbc9f878d4f0731d1e1b9e36dc43212302e1588790f7b62"
+    },
+    {
+      "file": "screenshots/S07-901x900-3-inspector-end.png",
+      "sha256": "8db0038d1beed2300e3c495b655e5ff56d22b4888fe049e675ab4c6e7ea6ad42"
+    },
+    {
+      "file": "screenshots/S07X-1500x900-1.png",
+      "sha256": "91c7cfcfdea8d61026032135bb1a99070573eed42fd221699ecd28f708a08239"
+    },
+    {
+      "file": "screenshots/S07X-1500x900-2.png",
+      "sha256": "f2a366d6becc45a8c999ac622eb08a0d9fd458ab91431a48edb17330f78392e3"
+    },
+    {
+      "file": "screenshots/S07X-1500x900-3.png",
+      "sha256": "ed71c16a56fcb12e12f71deb535c3975f2acf7787379ba9bf49904fc775085ce"
+    },
+    {
+      "file": "screenshots/S07X-1500x900-4.png",
+      "sha256": "fabbb686939eb00f1c07d43a165be61e412cbbc1ff4a264facb867f2ddd075b4"
+    },
+    {
+      "file": "screenshots/S07X-1500x900-5.png",
+      "sha256": "e2cff55066d9722b04e19394e76b00e924672589d173d1f958a6b1a7acc51b23"
+    },
+    {
+      "file": "screenshots/S07X-1500x900-6.png",
+      "sha256": "194c740cdce050e610c2e05475decf44d9c2404b601a89d5ba7cd9fc48b0fd3f"
+    },
+    {
+      "file": "screenshots/S07X-390x844-1.png",
+      "sha256": "4ffe75b65282d1a961bafdd5b58ecef98aea7f764d416f27a1a37088a65e50fb"
+    },
+    {
+      "file": "screenshots/S07X-390x844-2.png",
+      "sha256": "a1ea97f982044741980835e4b2f349c7dfeae7d44e8582bcff8260ec94d4a31b"
+    },
+    {
+      "file": "screenshots/S07X-390x844-3.png",
+      "sha256": "ec3584e1757fc827606ac0238dd221d434abc459123645e8b511aa31ccbc37cc"
+    },
+    {
+      "file": "screenshots/S07X-390x844-4.png",
+      "sha256": "7259080c680253cda6ef7df519f4bc3fe79beaeb220d05416101ea09c69a07ed"
+    },
+    {
+      "file": "screenshots/S07X-390x844-5.png",
+      "sha256": "29b23a435c20cf8c98c6155deb8a13f52eb0cf0617ab74ac1b0c02eb20b766c4"
+    },
+    {
+      "file": "screenshots/S07X-390x844-6.png",
+      "sha256": "7ab76d9b7506e4ccfb1aa6b8e286adecde184af184ff188331b0092459ca0f69"
+    },
+    {
+      "file": "screenshots/S07X-900x900-1.png",
+      "sha256": "8674257fd1c93d9a34728ad5c843aded49c10ef06e83fcd82bad981a99682c66"
+    },
+    {
+      "file": "screenshots/S07X-900x900-2.png",
+      "sha256": "1b04a22e6e5ac35d65feb71e31f8a6e9120b5ecd03e9e2ff78ef372bf35c85d1"
+    },
+    {
+      "file": "screenshots/S07X-900x900-3.png",
+      "sha256": "4cddd51f7d15b4d317082ad3b527c6d5d2e473fab7153958cfabc6332197251a"
+    },
+    {
+      "file": "screenshots/S07X-900x900-4.png",
+      "sha256": "2d8aabf27a140863bb8b8beddd637661012348aff0800bde0e36df9f3c148e6f"
+    },
+    {
+      "file": "screenshots/S07X-900x900-5.png",
+      "sha256": "ad9dc1ce52e9b97ea1863628f6cb46c2f4e2f8193f951dbeaa55ab1b0fa86566"
+    },
+    {
+      "file": "screenshots/S07X-900x900-6.png",
+      "sha256": "3cb59cd01a0a020788666cc7083fea5d77a4981770570583bc7b5ce6ae0c288c"
+    },
+    {
+      "file": "screenshots/S08a-1180x820.png",
+      "sha256": "dcfbc4e328031b37d8d7a664b51a3727f73a11ed53102b98757d8e513b19828a"
+    },
+    {
+      "file": "screenshots/S08a-1500x900.png",
+      "sha256": "5723c7335d6dca2b6224459ac070337048b320cb396a9f025d0d66536355c992"
+    },
+    {
+      "file": "screenshots/S08a-390x844.png",
+      "sha256": "fa6ad02af380544471a4696c238f80836cf0908f4f4fdebcd8fbfdd70765b663"
+    },
+    {
+      "file": "screenshots/S08a-899x900.png",
+      "sha256": "f5836f7f6236dfb91df1c2f484fad10396cd86e8c2e73e727723dd77a97621f7"
+    },
+    {
+      "file": "screenshots/S08a-900x900.png",
+      "sha256": "52baab6893879cf86e2ed848227ad3f43e5391de450da7fc02fba1edfb0cb187"
+    },
+    {
+      "file": "screenshots/S08a-901x900.png",
+      "sha256": "e4435532968ee245af0b624bfbf650c2a24c958623dd91e4889f3e3b134dcc8b"
+    },
+    {
+      "file": "screenshots/S08b-1180x820.png",
+      "sha256": "9b3ea70620bf96326baac09ecf283bf9679774aec39cf0d2af3013d09f3e8a26"
+    },
+    {
+      "file": "screenshots/S08b-1500x900.png",
+      "sha256": "41ca97f6b2e9f411d5f99d94821891242b7cae073f073e6e38b939cb56645620"
+    },
+    {
+      "file": "screenshots/S08b-390x844.png",
+      "sha256": "58273ff084dc6c5abe1d936bd14d637409b036bafd5af1a89046f262ef3f33e9"
+    },
+    {
+      "file": "screenshots/S08b-899x900.png",
+      "sha256": "980e21e0870634b1e3288b482e44de3ef7f62f3bf6a02ead3cd6c215a18baf9e"
+    },
+    {
+      "file": "screenshots/S08b-900x900.png",
+      "sha256": "ac2a559b920107c3ed6a2191c967e916e6b95e1107351dadd8af638dcdd4557f"
+    },
+    {
+      "file": "screenshots/S08b-901x900.png",
+      "sha256": "2f20a6581ebf218cbcb7ca4b163c5f64685b7a881c30897c255a930f8d524730"
+    },
+    {
+      "file": "screenshots/S08c-1180x820.png",
+      "sha256": "eb6dca88ff7ec7acfa225b0abcef53f66cc3bb74e2b2cd88b650909a0425731a"
+    },
+    {
+      "file": "screenshots/S08c-1500x900.png",
+      "sha256": "2927040ca7a385f8bb648e5a5d10599e35dcb01030370a86466d7cb01355820a"
+    },
+    {
+      "file": "screenshots/S08c-390x844.png",
+      "sha256": "6ae95156a8aa78af9d28ce8c3093aa7f3ef5264aba64def89697ab011d20bc9d"
+    },
+    {
+      "file": "screenshots/S08c-899x900.png",
+      "sha256": "d120b4b157624b58a3a1c144ec391918e4cb43f6d14f2de53433e4c1ddcf89c2"
+    },
+    {
+      "file": "screenshots/S08c-900x900.png",
+      "sha256": "6a207e29a75e4d28883694f3558248c19cae984c53e5bc1783ae2a70953d8f21"
+    },
+    {
+      "file": "screenshots/S08c-901x900.png",
+      "sha256": "f38a4215cf6d4732a859d44a96f96aff211bdba271a4f001ece423bcee7d155c"
+    },
+    {
+      "file": "screenshots/S09a-1180x820.png",
+      "sha256": "08319196632246ac9053db51099f8623a5adef3f1e51959748b4b3611471e863"
+    },
+    {
+      "file": "screenshots/S09a-1500x900.png",
+      "sha256": "b843c0c44ce11257846262a3632f45f3ec1f4ff75a17e20cdcfcdca45ea544cc"
+    },
+    {
+      "file": "screenshots/S09a-390x844.png",
+      "sha256": "5e8b00f5273568b809e5050d686923b5043a37a623cce8b303bacc9ab2aa5fa2"
+    },
+    {
+      "file": "screenshots/S09a-899x900.png",
+      "sha256": "ce0023eb4fb4730cc03a5899c2e742f5ae8a7173fc7a27b186bacf70e5b75db6"
+    },
+    {
+      "file": "screenshots/S09a-900x900.png",
+      "sha256": "0ad3abdf0bca25c0d347c20b4fa6be139940950b9d7238a5efa7ae7a37ac89aa"
+    },
+    {
+      "file": "screenshots/S09a-901x900.png",
+      "sha256": "0514a3631501074df6145965789b813079ff492e9fa8db2e38e1d789259343db"
+    },
+    {
+      "file": "screenshots/S09b-1180x820.png",
+      "sha256": "ac64adee7efb3b388b67533f29ea5d1cd4bf1b2a2ca0c5540d16400faae47fdc"
+    },
+    {
+      "file": "screenshots/S09b-1500x900.png",
+      "sha256": "f0872bcbaac97fdcadce89937c64ce4343bc1143a84619dc9975dc9ba6bf1859"
+    },
+    {
+      "file": "screenshots/S09b-390x844.png",
+      "sha256": "e59e5d82c813a5546ee4b2ffb13b50e2e4045bb3717d752137ed3af346311302"
+    },
+    {
+      "file": "screenshots/S09b-899x900.png",
+      "sha256": "92a4215d8df6a2559fd1a0a6eec9879ed492588b6bef7684100235942d957059"
+    },
+    {
+      "file": "screenshots/S09b-900x900.png",
+      "sha256": "aaacd589e75579ddd806091cf78bd314cea3e7bf551f2364d8c78cba6c36bb6a"
+    },
+    {
+      "file": "screenshots/S09b-901x900.png",
+      "sha256": "155e2a79b26e1ba56300e9cd40abb88bfa0938c57b3d5c260ef5b5ec657e70e1"
+    },
+    {
+      "file": "screenshots/S09c-1180x820.png",
+      "sha256": "2e33fc22df15302a6093b6ac12009af7e12fea757ac46d6614913c3e305b35d8"
+    },
+    {
+      "file": "screenshots/S09c-1500x900.png",
+      "sha256": "f8249c896ed48d735a167d3f9c3980690b0a3c48605b70e5d112602773ee2018"
+    },
+    {
+      "file": "screenshots/S09c-390x844.png",
+      "sha256": "595d7f449b80d377b2f00e98ab7dd9235a4416472dd6462c8b8f3dd0276c04e8"
+    },
+    {
+      "file": "screenshots/S09c-899x900.png",
+      "sha256": "608e352e756ea2c400e5388d866e1bacaddc4db4ccad5ee33e859a4bde3498d7"
+    },
+    {
+      "file": "screenshots/S09c-900x900.png",
+      "sha256": "52260710e06a454f53631a2de6fd1397fd6d2c333c8987a6755080a1287770a3"
+    },
+    {
+      "file": "screenshots/S09c-901x900.png",
+      "sha256": "50ff23497448a887173e8a8f41fce94f949bae1e53a97aaa058a53b269b1752f"
+    },
+    {
+      "file": "screenshots/S10-1180x820-1-catalog.png",
+      "sha256": "d410508a1b646ef5cfc25d9fdfe2260203ae1cec300091900cac07a717480844"
+    },
+    {
+      "file": "screenshots/S10-1180x820-2-inspector.png",
+      "sha256": "ebf3cf0f57ad1bb37e452bb85354af61fb1ee07b765e3a9b8c3231ddb2e870b9"
+    },
+    {
+      "file": "screenshots/S10-1500x900-1-catalog.png",
+      "sha256": "835edfefaba7b9a3fa8d4b36b56f023ecc49477ab1a9a281e73ecb284aa48141"
+    },
+    {
+      "file": "screenshots/S10-1500x900-2-inspector.png",
+      "sha256": "4d15fcd361db9088d7c5c2e9a1c7c0b02ed2cc0a13d91e1101c50f76a5a394a0"
+    },
+    {
+      "file": "screenshots/S10-390x844-1-catalog.png",
+      "sha256": "a7e676e0fceb516cef2dc907f0be046d5f1c0ecffbd806a4473521a404d7adc3"
+    },
+    {
+      "file": "screenshots/S10-390x844-2-inspector.png",
+      "sha256": "f2a2c9c6cebf6897444766d329e703170059b36c695b77d92bbad1eb7e4ee15e"
+    },
+    {
+      "file": "screenshots/S10-899x900-1-catalog.png",
+      "sha256": "8c668598892786053e206765374bf11150e28728e3a2c2393738eac280c9b75c"
+    },
+    {
+      "file": "screenshots/S10-899x900-2-inspector.png",
+      "sha256": "a230a4e781a406b78e197bc92bcaa3f63bbf1951ff915dad01737527e1eb4bbb"
+    },
+    {
+      "file": "screenshots/S10-900x900-1-catalog.png",
+      "sha256": "dc9cc81b93f0da4f612d7cf13fdc4ba9bdda3d153569b1901193eec9a64fd61e"
+    },
+    {
+      "file": "screenshots/S10-900x900-2-inspector.png",
+      "sha256": "ea21dfcda930be764c1e325f83c41589b572ae650c83bebf73c6898d506e966a"
+    },
+    {
+      "file": "screenshots/S10-901x900-1-catalog.png",
+      "sha256": "a2582074a701af338d2afb12db8c7321f573d7c0531da1ac0ede352aa2ee2934"
+    },
+    {
+      "file": "screenshots/S10-901x900-2-inspector.png",
+      "sha256": "3a4bfdbb1632313162cb9baac0a6f4f47aacf19dcfb4d6e910dd9c1c1102416d"
+    }
+  ]
+}
