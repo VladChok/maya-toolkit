@@ -1,0 +1,2620 @@
+{
+  "review": "TOOLVAULT W3-A1",
+  "verdict": "CONDITIONAL",
+  "source_head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+  "baseline": "be675a3edb84d76650e2f85b706574bba456912a",
+  "compare": {
+    "repository_full_name": "VladChok/maya-toolkit",
+    "base": "be675a3edb84d76650e2f85b706574bba456912a",
+    "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "base_commit": {
+      "sha": "be675a3edb84d76650e2f85b706574bba456912a",
+      "url": "https://api.github.com/repos/VladChok/maya-toolkit/commits/be675a3edb84d76650e2f85b706574bba456912a",
+      "html_url": "https://github.com/VladChok/maya-toolkit/commit/be675a3edb84d76650e2f85b706574bba456912a"
+    },
+    "merge_base_commit": {
+      "sha": "be675a3edb84d76650e2f85b706574bba456912a",
+      "url": "https://api.github.com/repos/VladChok/maya-toolkit/commits/be675a3edb84d76650e2f85b706574bba456912a",
+      "html_url": "https://github.com/VladChok/maya-toolkit/commit/be675a3edb84d76650e2f85b706574bba456912a"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/toolvault-ci.yml",
+        "status": "added",
+        "additions": 96,
+        "deletions": 0,
+        "changes": 96,
+        "previous_filename": null
+      },
+      {
+        "filename": "docs/toolvault/ARCHITECTURE-OVERVIEW.md",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 5,
+        "changes": 10,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/test_toolvault_read_api.py",
+        "status": "modified",
+        "additions": 24,
+        "deletions": 0,
+        "changes": 24,
+        "previous_filename": null
+      },
+      {
+        "filename": "tools/ci/toolvault_ci_gate.py",
+        "status": "added",
+        "additions": 275,
+        "deletions": 0,
+        "changes": 275,
+        "previous_filename": null
+      }
+    ]
+  },
+  "methods": {
+    "source_inventory": "Static class and test method declaration inventory across 16 modules; not a local Python discovery run.",
+    "record_log_comparison": "Match every archived suite row by ID, outcome and skip reason against live decoded job logs; include multiline unittest descriptions and D18 diagnostics.",
+    "hash": "SHA-256 of UTF-8 fetched text; in-memory implementation checked against empty-string and abc known vectors.",
+    "zip": "API digest matched upload log. Download references returned; no local ZIP-byte hashing or extraction possible because shell/Node startup failed.",
+    "policy_analysis": "JavaScript transcription of source conditions; not Python gate execution or CI rerun."
+  },
+  "source_inventory": [
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_fixture_schema_and_references",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 16
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_missing_package_reference_rejected",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 21
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_missing_evidence_reference_rejected",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 27
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_traversal_and_absolute_source_paths_rejected",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 33
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_reported_test_cannot_prove_runtime_compatibility",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 41
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_license_clearance_requires_source",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 49
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_orphan_fingerprint_rejected",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 55
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_cross_tool_evidence_reference_rejected",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 61
+    },
+    {
+      "id": "test_toolvault_contracts.ContractTests.test_unknown_states_remain_explicit",
+      "path": "tests/test_toolvault_contracts.py",
+      "line": 67
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 208
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 220
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_first_publication_and_registry_v1_projection",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 254
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_a_b_a2_lineage_and_revision",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 272
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_semantic_noop_and_operation_retry",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 289
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_historical_retry_does_not_claim_retired_file_availability",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 309
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_operation_reuse_and_expected_parent_conflict",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 326
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_invalid_batch_does_not_reserve",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 336
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_build_failure_aborts_and_keeps_pointer",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 346
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_seal_failure_aborts_and_retains_known_file",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 358
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_pointer_transaction_rollback_and_uncertain_result",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 371
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 396
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_recovery_reports_corrupt_sealed_intent_without_publishing",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 422
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_reader_pins_old_generation_during_publication",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 443
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_missing_corrupt_and_replaced_generation_fail_closed",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 456
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_same_byte_file_replacement_is_rejected_by_identity",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 471
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_replacement_before_sqlite_open_is_detected",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 480
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_replacement_after_sqlite_open_is_detected",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 501
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_post_open_identity_mismatch_fails_closed",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 526
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_same_byte_control_replacement_is_rejected",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 553
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_concurrent_writers_only_one_publishes",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 561
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_writers_conflict_without_duplicate_publication",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 584
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_rollback_creates_new_generation_even_when_identical",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 617
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_append_only_events_and_invalid_transition",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 627
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_read_only_registry_rejects_all_mutations_d22",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 643
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_direct_sql_immutability_and_replace_guards",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 660
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_open_rejects_missing_sql_immutability_guard",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 691
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_restart_recovery_and_store_identity",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 699
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_content_hash_v2_and_no_absolute_path_leak",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 719
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 822
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 825
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 828
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 831
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 834
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 837
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_file_flush_failure_rolls_back_without_publication_d04",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 840
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 859
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 897
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 924
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1016
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_process_crashes_before_seal_after_seal_and_during_pointer",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1034
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_corrupt_active_blocks_noop_and_next_publication",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1081
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_corrupt_rollback_source_fails_closed",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1094
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_quarantine_nonactive_and_sql_immutability",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1103
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_retention_and_event_limits_fail_closed",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1127
+    },
+    {
+      "id": "test_toolvault_generation_store.GenerationStoreTests.test_unknown_private_file_is_reported_not_deleted",
+      "path": "tests/test_toolvault_generation_store.py",
+      "line": 1140
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_unknowns_and_existing_catalog_projection",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 39
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_duplicate_ids_and_invalid_provenance_rejected",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 54
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_reported_evidence_is_not_promoted",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 67
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_runtime_compatibility_needs_verified_evidence",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 84
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_scan_uses_metadata_only_and_stable_ids",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 93
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_bounds_and_reparse_rejection",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 116
+    },
+    {
+      "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_external_symlink_rejected_when_supported",
+      "path": "tests/test_toolvault_inventory_adapter.py",
+      "line": 130
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_valid_nested_inventory_and_registry_v1_projection",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 53
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_empty_batch_and_immutable_input_types",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 77
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unknown_fields_and_malformed_collections",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 85
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_observation_provenance_ids_ordinals_and_paths",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 107
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unicode_nfc_and_casefold_collisions",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 116
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_traversal_unc_drive_device_and_invalid_segments",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 128
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_missing_directory_ancestor_and_file_as_parent",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 138
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_file_identity_and_cross_volume",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 149
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_invalid_numeric_types_overflow_and_kind",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 157
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_filetime_conversion_boundaries",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 171
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_content_hash_stable_across_permitted_reorder_receipt_distinct",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 182
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_hash_domain_separation_and_canonical_scalar_frame",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 196
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_registry_visible_provenance_is_semantic",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 209
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_replaced_accepted_batch_cannot_be_projected",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 237
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_deterministic_candidate_id_and_collision_rejection",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 253
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_privacy_provenance_and_source_root_restrictions",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 260
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_observation_count_and_32_mib_envelope_cap",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 287
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unvalidated_batch_cannot_be_projected",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 300
+    },
+    {
+      "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_no_tool_family_or_verification_promotion",
+      "path": "tests/test_toolvault_inventory_intake.py",
+      "line": 306
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_read_only_page_and_unknowns",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 81
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_deterministic_revision_independent_of_input_order_and_time",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 99
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_bounded_multi_page_filter_search_sort_and_stable_tie_break",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 114
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_cursor_query_filter_sort_and_revision_binding",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 136
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_bounds_and_duplicate_identifiers",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 157
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_foreign_key_and_status_rejection",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 170
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_evidence_claim_and_verified_grade_not_promoted",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 186
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_path_leakage_and_unsafe_relative_path_rejected",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 204
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_allows_safe_separators_and_keeps_revision_stable",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 228
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_rejects_absolute_paths_inside_prose",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 250
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_catalog_invalid_types_return_400",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 266
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_reader_rejects_tampered_revision",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 293
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_sql_constraints_enforced_directly",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 302
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_builder_rolls_back_and_closes_on_revision_failure",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 322
+    },
+    {
+      "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_target_exclusive_and_no_extra_files",
+      "path": "tests/test_toolvault_inventory_registry.py",
+      "line": 335
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_search_filter_sort_is_deterministic",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 31
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_catalog_and_evidence_pagination",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 42
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_stale_cursor_and_filter_mismatch",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 55
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_long_unicode_cursor_round_trip_and_binding",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 65
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_preview_is_literal_and_digest_checked",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 114
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_preview_rejects_link_reparse_and_oversize",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 126
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_preview_decoded_byte_cap",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 148
+    },
+    {
+      "id": "test_toolvault_read_api.CatalogBehaviorTests.test_source_belongs_to_tool",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 157
+    },
+    {
+      "id": "test_toolvault_read_api.HTTPTests.test_health_and_catalog_contract",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 188
+    },
+    {
+      "id": "test_toolvault_read_api.HTTPTests.test_detail_evidence_and_preview",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 198
+    },
+    {
+      "id": "test_toolvault_read_api.HTTPTests.test_404_405_409_415",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 214
+    },
+    {
+      "id": "test_toolvault_read_api.HTTPTests.test_bounds_and_host_origin",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 247
+    },
+    {
+      "id": "test_toolvault_read_api.HTTPTests.test_unicode_pagination_http_boundaries_and_cursor_contract",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 261
+    },
+    {
+      "id": "test_toolvault_read_api.HTTPTests.test_traversal_encoded_separator_denied",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 389
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_explicit_provider_and_fixture_default",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 463
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_all_routes_zero_package_and_private_data",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 477
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_candidate_only_real_generation_store_and_fail_closed",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 519
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_revision_cursor_binding_and_a_b_a2",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 539
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_pin_alive_during_serialization_and_closed_on_errors",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 574
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_limits_head_methods_and_validation",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 603
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_actual_256k_response_cap_has_no_partial_json",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 632
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_continuation_preserves_raw_request_encoding",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 648
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_concurrent_publication_real_store_pins_one_generation",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 695
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_pin_closes_after_server_tail_not_before_client_read",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 726
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_disconnect_after_response_started_sends_nothing_more",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 763
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_connection_failure_before_headers_is_not_answered",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 784
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_failure_before_response_still_returns_503",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 800
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_empty_query_marker_means_no_parameters",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 814
+    },
+    {
+      "id": "test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only",
+      "path": "tests/test_toolvault_read_api.py",
+      "line": 838
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 170
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 180
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 194
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 205
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 213
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 226
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 238
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 255
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 267
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 288
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 300
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 318
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 330
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 345
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 356
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 368
+    },
+    {
+      "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser",
+      "path": "tests/test_toolvault_registry_browser.py",
+      "line": 382
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 174
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 228
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 231
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 234
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 247
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 264
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 277
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 304
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 330
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 349
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 372
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 388
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 397
+    },
+    {
+      "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap",
+      "path": "tests/test_toolvault_registry_browser_m1.py",
+      "line": 422
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_candidate_only_catalog_is_empty",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 89
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_zero_package_family_and_unknowns",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 95
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_one_and_multiple_packages_preserve_unknowns",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 114
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_package_limit_30_31",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 130
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_claim_limit_30_31_and_scope",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 139
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_zero_twenty_twenty_one_and_continuation",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 169
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_scope_and_page_limit",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 191
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_verified_status_requires_registry_evidence_gate",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 207
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_category_counts_are_distinct_family_units",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 232
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_generation_specific_revision_a_b_a2",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 244
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_malformed_mismatched_and_stale_cursors",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 260
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_stable_sort_filter_and_bounded_page",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 275
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_no_private_references_or_source_content",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 290
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_bounded_catalog_sql_count_and_read_only_connection",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 306
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_cursor_compatibility_and_route_revision_binding",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 321
+    },
+    {
+      "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_rejects_non_registry_and_invalid_inputs",
+      "path": "tests/test_toolvault_registry_catalog_adapter.py",
+      "line": 354
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 156
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 169
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 188
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 232
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 237
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 259
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 282
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 291
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 307
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 318
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 336
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 353
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 373
+    },
+    {
+      "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding",
+      "path": "tests/test_toolvault_registry_inspector_v12.py",
+      "line": 394
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 133
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 150
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 160
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 174
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 191
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 234
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 240
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 265
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 316
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 322
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 327
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 341
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 350
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 359
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 384
+    },
+    {
+      "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths",
+      "path": "tests/test_toolvault_registry_library_v1.py",
+      "line": 403
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 120
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 139
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 168
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 199
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 223
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 241
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 267
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 275
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable",
+      "path": "tests/test_toolvault_registry_scroll_v13.py",
+      "line": 301
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 137
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 154
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 172
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 185
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 199
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 218
+    },
+    {
+      "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active",
+      "path": "tests/test_toolvault_registry_scroll_v131.py",
+      "line": 236
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_allow_lists_are_exact",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 82
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_keeps_p10_routes_byte_for_byte",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 93
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_hides_registry_assets",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 97
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_registry_mode_serves_registry_page_and_modules",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 103
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_head_matches_get_without_body",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 109
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_nothing_else_is_served",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 117
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_static_rejects_parameters_and_mutation",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 124
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.StaticServingTests.test_api_behavior_unchanged",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 129
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_markup_labels_single_module_and_no_tabs",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 162
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_dom_safe_rendering_and_no_dynamic_code",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 177
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_semantics_kept_separate",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 189
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_keyboard_support_present",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 198
+    },
+    {
+      "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_module_imports_resolve_inside_the_allow_list",
+      "path": "tests/test_toolvault_registry_ui_static.py",
+      "line": 203
+    },
+    {
+      "id": "test_toolvault_ui.UITests.test_semantic_markup_labels_and_module",
+      "path": "tests/test_toolvault_ui.py",
+      "line": 32
+    },
+    {
+      "id": "test_toolvault_ui.UITests.test_source_rendering_is_text_only_and_no_imports",
+      "path": "tests/test_toolvault_ui.py",
+      "line": 41
+    },
+    {
+      "id": "test_toolvault_ui.UITests.test_desktop_grid_tracks_fit_narrow_viewports",
+      "path": "tests/test_toolvault_ui.py",
+      "line": 54
+    },
+    {
+      "id": "test_toolvault_ui.UITests.test_responsive_tokens_and_fixture_privacy",
+      "path": "tests/test_toolvault_ui.py",
+      "line": 75
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 33
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 49
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 62
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 78
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 90
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 103
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 131
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 153
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 160
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 169
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 195
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 214
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 224
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 259
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 272
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 280
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 287
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 293
+    },
+    {
+      "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+      "path": "tests/test_toolvault_windows_handle_walk.py",
+      "line": 300
+    }
+  ],
+  "record_log_checks": {
+    "final": {
+      "linux": {
+        "source_inventory_count": 254,
+        "record_rows": 254,
+        "live_log_rows": 254,
+        "source_missing_from_record": [],
+        "record_log_mismatches": []
+      },
+      "windows": {
+        "source_inventory_count": 254,
+        "record_rows": 254,
+        "live_log_rows": 254,
+        "source_missing_from_record": [],
+        "record_log_mismatches": []
+      }
+    },
+    "previous": {
+      "linux": {
+        "source_inventory_count": 254,
+        "record_rows": 254,
+        "live_log_rows": 254,
+        "source_missing_from_record": [],
+        "record_log_mismatches": []
+      },
+      "windows": {
+        "source_inventory_count": 254,
+        "record_rows": 254,
+        "live_log_rows": 254,
+        "source_missing_from_record": [],
+        "record_log_mismatches": []
+      }
+    }
+  },
+  "windows_only_ids": [
+    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+    "tests.test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11"
+  ],
+  "windows_partition": {
+    "DirectoryBufferParserTests": 6,
+    "WindowsHandleWalkProof": 13,
+    "GenerationStoreTests": 13,
+    "total": 32
+  },
+  "windows_only_identity_checks": {
+    "unique": 32,
+    "gate_named_vs_explicit_record_equal": true,
+    "normalized_explicit_vs_linux_skips_equal": true,
+    "all_explicit_ids_pass_in_windows_full_suite": true,
+    "linux_and_windows_full_suite_ids_equal": true
+  },
+  "browser": {
+    "linux": {
+      "test_toolvault_registry_browser.RegistryBrowserTests": [
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors",
+          "outcome": "PASS",
+          "seconds": 0.259
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference",
+          "outcome": "PASS",
+          "seconds": 0.196
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved",
+          "outcome": "PASS",
+          "seconds": 2.072
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different",
+          "outcome": "PASS",
+          "seconds": 0.562
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change",
+          "outcome": "PASS",
+          "seconds": 0.463
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total",
+          "outcome": "PASS",
+          "seconds": 0.253
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable",
+          "outcome": "PASS",
+          "seconds": 0.63
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus",
+          "outcome": "PASS",
+          "seconds": 0.511
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything",
+          "outcome": "PASS",
+          "seconds": 1.018
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+          "outcome": "PASS",
+          "seconds": 0.49
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback",
+          "outcome": "PASS",
+          "seconds": 0.365
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large",
+          "outcome": "PASS",
+          "seconds": 0.35
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit",
+          "outcome": "PASS",
+          "seconds": 1.069
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result",
+          "outcome": "PASS",
+          "seconds": 2.433
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus",
+          "outcome": "PASS",
+          "seconds": 0.223
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll",
+          "outcome": "PASS",
+          "seconds": 0.277
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser",
+          "outcome": "PASS",
+          "seconds": 0.204
+        }
+      ],
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests": [
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports",
+          "outcome": "PASS",
+          "seconds": 2.782
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390",
+          "outcome": "PASS",
+          "seconds": 1.086
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900",
+          "outcome": "PASS",
+          "seconds": 1.067
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control",
+          "outcome": "PASS",
+          "seconds": 1.012
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed",
+          "outcome": "PASS",
+          "seconds": 1.227
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog",
+          "outcome": "PASS",
+          "seconds": 0.515
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct",
+          "outcome": "PASS",
+          "seconds": 0.626
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry",
+          "outcome": "PASS",
+          "seconds": 0.711
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved",
+          "outcome": "PASS",
+          "seconds": 1.751
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin",
+          "outcome": "PASS",
+          "seconds": 1.08
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error",
+          "outcome": "PASS",
+          "seconds": 0.669
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state",
+          "outcome": "PASS",
+          "seconds": 0.357
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard",
+          "outcome": "PASS",
+          "seconds": 1.222
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap",
+          "outcome": "PASS",
+          "seconds": 0.903
+        }
+      ],
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests": [
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order",
+          "outcome": "PASS",
+          "seconds": 0.387
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties",
+          "outcome": "PASS",
+          "seconds": 0.47
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact",
+          "outcome": "PASS",
+          "seconds": 0.371
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard",
+          "outcome": "PASS",
+          "seconds": 4.355
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state",
+          "outcome": "PASS",
+          "seconds": 1.011
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts",
+          "outcome": "PASS",
+          "seconds": 8.113
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter",
+          "outcome": "PASS",
+          "seconds": 0.322
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading",
+          "outcome": "PASS",
+          "seconds": 2.103
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty",
+          "outcome": "PASS",
+          "seconds": 0.356
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector",
+          "outcome": "PASS",
+          "seconds": 0.758
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end",
+          "outcome": "PASS",
+          "seconds": 0.861
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls",
+          "outcome": "PASS",
+          "seconds": 1.196
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding",
+          "outcome": "PASS",
+          "seconds": 0.472
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion",
+          "outcome": "PASS",
+          "seconds": 2.163
+        }
+      ],
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests": [
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids",
+          "outcome": "PASS",
+          "seconds": 0.267
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight",
+          "outcome": "PASS",
+          "seconds": 0.246
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears",
+          "outcome": "PASS",
+          "seconds": 0.436
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles",
+          "outcome": "PASS",
+          "seconds": 0.293
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection",
+          "outcome": "PASS",
+          "seconds": 0.435
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow",
+          "outcome": "PASS",
+          "seconds": 2.268
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away",
+          "outcome": "PASS",
+          "seconds": 0.959
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection",
+          "outcome": "PASS",
+          "seconds": 0.946
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths",
+          "outcome": "PASS",
+          "seconds": 11.541
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense",
+          "outcome": "PASS",
+          "seconds": 2.103
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects",
+          "outcome": "PASS",
+          "seconds": 0.393
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen",
+          "outcome": "PASS",
+          "seconds": 2.319
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus",
+          "outcome": "PASS",
+          "seconds": 0.271
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted",
+          "outcome": "PASS",
+          "seconds": 0.503
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown",
+          "outcome": "PASS",
+          "seconds": 0.809
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths",
+          "outcome": "PASS",
+          "seconds": 4.56
+        }
+      ],
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests": [
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading",
+          "outcome": "PASS",
+          "seconds": 4.966
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll",
+          "outcome": "PASS",
+          "seconds": 1.58
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane",
+          "outcome": "PASS",
+          "seconds": 8.662
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane",
+          "outcome": "PASS",
+          "seconds": 1.21
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap",
+          "outcome": "PASS",
+          "seconds": 0.351
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context",
+          "outcome": "PASS",
+          "seconds": 1.512
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling",
+          "outcome": "PASS",
+          "seconds": 0.397
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode",
+          "outcome": "PASS",
+          "seconds": 1.242
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable",
+          "outcome": "PASS",
+          "seconds": 1.446
+        }
+      ],
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests": [
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out",
+          "outcome": "PASS",
+          "seconds": 1.667
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out",
+          "outcome": "PASS",
+          "seconds": 2.961
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last",
+          "outcome": "PASS",
+          "seconds": 0.634
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading",
+          "outcome": "PASS",
+          "seconds": 0.763
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap",
+          "outcome": "PASS",
+          "seconds": 2.474
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active",
+          "outcome": "PASS",
+          "seconds": 2.288
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active",
+          "outcome": "PASS",
+          "seconds": 0.936
+        }
+      ]
+    },
+    "windows": {
+      "test_toolvault_registry_browser.RegistryBrowserTests": [
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors",
+          "outcome": "PASS",
+          "seconds": 0.794
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference",
+          "outcome": "PASS",
+          "seconds": 0.205
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved",
+          "outcome": "PASS",
+          "seconds": 2.101
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different",
+          "outcome": "PASS",
+          "seconds": 0.575
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change",
+          "outcome": "PASS",
+          "seconds": 0.301
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total",
+          "outcome": "PASS",
+          "seconds": 0.229
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable",
+          "outcome": "PASS",
+          "seconds": 0.6
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus",
+          "outcome": "PASS",
+          "seconds": 0.352
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything",
+          "outcome": "PASS",
+          "seconds": 0.931
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+          "outcome": "PASS",
+          "seconds": 0.43
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback",
+          "outcome": "PASS",
+          "seconds": 0.273
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large",
+          "outcome": "PASS",
+          "seconds": 0.246
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit",
+          "outcome": "PASS",
+          "seconds": 1.202
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result",
+          "outcome": "PASS",
+          "seconds": 2.602
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus",
+          "outcome": "PASS",
+          "seconds": 0.433
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll",
+          "outcome": "PASS",
+          "seconds": 0.366
+        },
+        {
+          "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser",
+          "outcome": "PASS",
+          "seconds": 0.302
+        }
+      ],
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests": [
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports",
+          "outcome": "PASS",
+          "seconds": 2.59
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390",
+          "outcome": "PASS",
+          "seconds": 1.028
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900",
+          "outcome": "PASS",
+          "seconds": 1
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control",
+          "outcome": "PASS",
+          "seconds": 0.915
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed",
+          "outcome": "PASS",
+          "seconds": 1.234
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog",
+          "outcome": "PASS",
+          "seconds": 0.502
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct",
+          "outcome": "PASS",
+          "seconds": 0.434
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry",
+          "outcome": "PASS",
+          "seconds": 0.555
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved",
+          "outcome": "PASS",
+          "seconds": 1.778
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin",
+          "outcome": "PASS",
+          "seconds": 0.873
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error",
+          "outcome": "PASS",
+          "seconds": 0.518
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state",
+          "outcome": "PASS",
+          "seconds": 0.359
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard",
+          "outcome": "PASS",
+          "seconds": 0.98
+        },
+        {
+          "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap",
+          "outcome": "PASS",
+          "seconds": 0.939
+        }
+      ],
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests": [
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order",
+          "outcome": "PASS",
+          "seconds": 0.434
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties",
+          "outcome": "PASS",
+          "seconds": 0.448
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact",
+          "outcome": "PASS",
+          "seconds": 0.29
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard",
+          "outcome": "PASS",
+          "seconds": 4.667
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state",
+          "outcome": "PASS",
+          "seconds": 0.822
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts",
+          "outcome": "PASS",
+          "seconds": 6.612
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter",
+          "outcome": "PASS",
+          "seconds": 0.414
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading",
+          "outcome": "PASS",
+          "seconds": 2.174
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty",
+          "outcome": "PASS",
+          "seconds": 0.245
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector",
+          "outcome": "PASS",
+          "seconds": 0.852
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end",
+          "outcome": "PASS",
+          "seconds": 0.687
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls",
+          "outcome": "PASS",
+          "seconds": 1.164
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding",
+          "outcome": "PASS",
+          "seconds": 0.493
+        },
+        {
+          "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion",
+          "outcome": "PASS",
+          "seconds": 2.306
+        }
+      ],
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests": [
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids",
+          "outcome": "PASS",
+          "seconds": 0.289
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight",
+          "outcome": "PASS",
+          "seconds": 0.253
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears",
+          "outcome": "PASS",
+          "seconds": 0.51
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles",
+          "outcome": "PASS",
+          "seconds": 0.325
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection",
+          "outcome": "PASS",
+          "seconds": 0.474
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow",
+          "outcome": "PASS",
+          "seconds": 2.157
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away",
+          "outcome": "PASS",
+          "seconds": 0.881
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection",
+          "outcome": "PASS",
+          "seconds": 0.9
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths",
+          "outcome": "PASS",
+          "seconds": 10.402
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense",
+          "outcome": "PASS",
+          "seconds": 1.819
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects",
+          "outcome": "PASS",
+          "seconds": 0.331
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen",
+          "outcome": "PASS",
+          "seconds": 2.471
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus",
+          "outcome": "PASS",
+          "seconds": 0.27
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted",
+          "outcome": "PASS",
+          "seconds": 0.567
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown",
+          "outcome": "PASS",
+          "seconds": 0.705
+        },
+        {
+          "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths",
+          "outcome": "PASS",
+          "seconds": 4.423
+        }
+      ],
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests": [
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading",
+          "outcome": "PASS",
+          "seconds": 5.313
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll",
+          "outcome": "PASS",
+          "seconds": 1.53
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane",
+          "outcome": "PASS",
+          "seconds": 7.921
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane",
+          "outcome": "PASS",
+          "seconds": 1.198
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap",
+          "outcome": "PASS",
+          "seconds": 0.478
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context",
+          "outcome": "PASS",
+          "seconds": 1.568
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling",
+          "outcome": "PASS",
+          "seconds": 0.591
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode",
+          "outcome": "PASS",
+          "seconds": 1.764
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable",
+          "outcome": "PASS",
+          "seconds": 1.615
+        }
+      ],
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests": [
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out",
+          "outcome": "PASS",
+          "seconds": 1.969
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out",
+          "outcome": "PASS",
+          "seconds": 3.364
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last",
+          "outcome": "PASS",
+          "seconds": 0.585
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading",
+          "outcome": "PASS",
+          "seconds": 0.847
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap",
+          "outcome": "PASS",
+          "seconds": 2.635
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active",
+          "outcome": "PASS",
+          "seconds": 2.29
+        },
+        {
+          "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active",
+          "outcome": "PASS",
+          "seconds": 0.931
+        }
+      ]
+    }
+  },
+  "fixture_hashes": [
+    {
+      "path": "toolvault/fixtures/catalog-v0.1.json",
+      "sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+      "hasCR": false,
+      "matchesRecord": true,
+      "blobSHA": "f0f5170c8310d8c9f82051cde809d842373639b7"
+    },
+    {
+      "path": "toolvault/fixtures/sources/sample.py.txt",
+      "sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+      "hasCR": false,
+      "matchesRecord": true,
+      "blobSHA": "ebd2ff6352bd786fe84457ecd5b53c30b6eeb16b"
+    }
+  ],
+  "archived_records": {
+    "source_commit": "9b36d50e22eee79e2bf740b77342c07c23ec0d36",
+    "records": [
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/ci-run-38149062300.json",
+        "git_blob": "f322a7a9194bd018c3e956791c469d134a9731d6",
+        "sha256_utf8": "1e572e67f0bcf9f7d1e28b5f23688a8c6be9ba82a47d87066087122f2f7e505c"
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-linux/gate-linux-fixtures.json",
+        "git_blob": "22cabb1ed0d9977f9628ec61b8ad3c99924b87d9",
+        "sha256_utf8": "7ba3d18d78a0344d60d5436e0c0772753ad27e48ce3b56af887da5f641cef77a",
+        "gate": "fixtures",
+        "verdict": "PASS",
+        "environment": {
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "python": "3.13.16",
+          "machine": "x86_64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": true,
+          "core.autocrlf": "(unset)",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000129"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-linux/gate-linux-http.json",
+        "git_blob": "23d5f5f3b39560a5d457714adb7d6228877650f3",
+        "sha256_utf8": "17e3e5b1db21ad95077a4afded7c43cde802a2aa3eec17d5e37a6085240400e2",
+        "gate": "http",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 24,
+          "FAIL": 0
+        },
+        "environment": {
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "python": "3.13.16",
+          "machine": "x86_64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": false,
+          "core.autocrlf": "(unset)",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000129"
+        },
+        "problems": [],
+        "checks_all_true": true
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-linux/gate-linux-suite.json",
+        "git_blob": "8c81d7c7703f04c7d11f9983af66776779c4320b",
+        "sha256_utf8": "8411f8370b44667f88ede88b571f3ae0da3fb0750124b5ef17b4422fb6b12259",
+        "gate": "suite-linux",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 222,
+          "SKIP": 32
+        },
+        "tests_run": 254,
+        "environment": {
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "python": "3.13.16",
+          "machine": "x86_64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": false,
+          "core.autocrlf": "(unset)",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000129"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-windows/gate-windows-fixtures.json",
+        "git_blob": "da513f3a45a372b0d1f35102a6f79192bca47a14",
+        "sha256_utf8": "4ad626d968a83f30e81f0249ee9e22614e97cb2a7336f8d56c53c805ebb41184",
+        "gate": "fixtures",
+        "verdict": "PASS",
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": true,
+          "core.autocrlf": "true",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000128"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-windows/gate-windows-http.json",
+        "git_blob": "cdcb83ece53344b083551fb27e1182c730eaa9ad",
+        "sha256_utf8": "89db5b72aa097aa6d11141110d742f88753827a8662be2a08540752698b9fd5a",
+        "gate": "http",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 24,
+          "FAIL": 0
+        },
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": false,
+          "core.autocrlf": "true",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000128"
+        },
+        "problems": [],
+        "checks_all_true": true
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-windows/gate-windows-only.json",
+        "git_blob": "171da5611c3fd9e52a26e487b1e56b3526755722",
+        "sha256_utf8": "a3bb0904112e96354478e12ad2cd232ad9ef9765ead23b6891f5afe74c32eb87",
+        "gate": "windows-only",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 32
+        },
+        "tests_run": 32,
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": false,
+          "core.autocrlf": "true",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000128"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38149062300/gate-windows/gate-windows-suite.json",
+        "git_blob": "a4aaf090221f6aeefb0f4a8705f310d5b315de1d",
+        "sha256_utf8": "cfa6e5dc952ef030373c7339b6fbae775241a0aed935a24e2b77af93c978611a",
+        "gate": "suite-windows",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 254
+        },
+        "tests_run": 254,
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+          "worktree_clean": false,
+          "core.autocrlf": "true",
+          "github_run": "38149062300",
+          "runner": "GitHub Actions 1000000128"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/ci-run-38148313697.json",
+        "git_blob": "dfbaaef6d406f2d534eb9cf9efef89aa1cec40fc",
+        "sha256_utf8": "324f72bd8b879c418f35aaa68a6f38690ea8b9a3bf56a25c348c490736ecc6bf"
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-linux/gate-linux-fixtures.json",
+        "git_blob": "803b9c3711283ce7b066a1439da319565bcab607",
+        "sha256_utf8": "d9580df479329b2e3fbf0b2490896c09222e04478406cf8d734e2301b52794a3",
+        "gate": "fixtures",
+        "verdict": "PASS",
+        "environment": {
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "python": "3.13.16",
+          "machine": "x86_64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": true,
+          "core.autocrlf": "(unset)",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000126"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-linux/gate-linux-http.json",
+        "git_blob": "8449598f7f699bf0249ce82b7cfb150d5c9c3036",
+        "sha256_utf8": "43c9de84f39b029d0d8b8aa729978defeec33621e693cd5e249ab38b9693ec36",
+        "gate": "http",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 24,
+          "FAIL": 0
+        },
+        "environment": {
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "python": "3.13.16",
+          "machine": "x86_64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": false,
+          "core.autocrlf": "(unset)",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000126"
+        },
+        "problems": [],
+        "checks_all_true": true
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-linux/gate-linux-suite.json",
+        "git_blob": "39fd94d0cca6a2f15a7fffb23f6e9ce8e318cc1e",
+        "sha256_utf8": "8f87fd2df4d671fc82b46526f27acaaa17bcfb9c7d91e02ed8d9202e804b7a84",
+        "gate": "suite-linux",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 222,
+          "SKIP": 32
+        },
+        "tests_run": 254,
+        "environment": {
+          "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+          "python": "3.13.16",
+          "machine": "x86_64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": false,
+          "core.autocrlf": "(unset)",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000126"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-windows/gate-windows-fixtures.json",
+        "git_blob": "070ed3d8c6a29fb25f5060797f1196dd32b25d21",
+        "sha256_utf8": "5845b71e25045697ef516c0e3f15635b7ea6100ff21328f84b84fa80703dd273",
+        "gate": "fixtures",
+        "verdict": "PASS",
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": true,
+          "core.autocrlf": "true",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000127"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-windows/gate-windows-http.json",
+        "git_blob": "1e84b29ad762f6af67a0319ff73b33488a702c8a",
+        "sha256_utf8": "71ba73eb3391db340a435969ed169cc32071a6139e9b54e18de5a688ff7195da",
+        "gate": "http",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 24,
+          "FAIL": 0
+        },
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": false,
+          "core.autocrlf": "true",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000127"
+        },
+        "problems": [],
+        "checks_all_true": true
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-windows/gate-windows-only.json",
+        "git_blob": "b45b7a5ef35cc4383417a98bfb519435fa84ae60",
+        "sha256_utf8": "0590f767571c3fc1edc377f63bf2be2047aeae3615ee76af339d2ad662d5a707",
+        "gate": "windows-only",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 32
+        },
+        "tests_run": 32,
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": false,
+          "core.autocrlf": "true",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000127"
+        },
+        "problems": []
+      },
+      {
+        "path": "handoffs/toolvault-w3/ci/run-38148313697/gate-windows/gate-windows-suite.json",
+        "git_blob": "0cef9e65088069a80357cff5f7464e17ee8694c3",
+        "sha256_utf8": "9696b1fc75c39485a15934412171a64bd17d9823032d1def2b22bae62b9cdd16",
+        "gate": "suite-windows",
+        "verdict": "PASS",
+        "counts": {
+          "PASS": 254
+        },
+        "tests_run": 254,
+        "environment": {
+          "platform": "Windows-2022Server-10.0.20348-SP0",
+          "python": "3.13.16",
+          "machine": "AMD64",
+          "head": "2e3a8fcd069aba43a6f8b754af2ffd81ce84c284",
+          "worktree_clean": false,
+          "core.autocrlf": "true",
+          "github_run": "38148313697",
+          "runner": "GitHub Actions 1000000127"
+        },
+        "problems": []
+      }
+    ]
+  },
+  "static_policy_counterexamples": {
+    "method": "Static counterexamples evaluated with a JavaScript transcription of cmd_suite conditions; not an execution of Python, not a CI rerun, no repository test edits.",
+    "xfail": {
+      "target": "test_toolvault_read_api.RegistryHTTPTests.test_pin_closes_after_server_tail_not_before_client_read",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 253,
+        "XFAIL": 1
+      },
+      "problems": []
+    },
+    "wrongSkippedID": {
+      "changedIDs": [
+        "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+        "test_toolvault_read_api.RegistryHTTPTests.test_pin_closes_after_server_tail_not_before_client_read"
+      ],
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 222,
+        "SKIP": 32
+      },
+      "problems": []
+    },
+    "missingTestWithCountPreserved": {
+      "explanation": "Replace one required PASS ID with a new unrelated PASS ID; gate never reads either ID for presence checks.",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 254
+      },
+      "problems": []
+    }
+  },
+  "live_log_content_hashes": {
+    "logLinux": {
+      "sha256_utf8": "733803a927d0a60fc8e7fb21a93f2d6339adc95365a5d8bb673e6b6f31346b1c",
+      "characters": 113923,
+      "parsed_rows": 254
+    },
+    "logWindows": {
+      "sha256_utf8": "ad10c23526e23ba8757a5f8ad6bd66f0f198eb96f227678cbc1678c87943f056",
+      "characters": 111625,
+      "parsed_rows": 286
+    },
+    "firstLogLinux": {
+      "sha256_utf8": "92ac2017dfb4ca286ac44927f7fbe3255e75a2d5cb2a89e751e5e010a0b7b67e",
+      "characters": 113929,
+      "parsed_rows": 254
+    },
+    "firstLogWindows": {
+      "sha256_utf8": "43620794e752aaefd97d214870ec1019e77a3fc70c3b8f3543dcde846e40f95c",
+      "characters": 111621,
+      "parsed_rows": 286
+    }
+  },
+  "holds": [
+    "C.4",
+    "live intake",
+    "Maya runtime",
+    "power-loss durability",
+    "adversarial isolation",
+    "production",
+    "merge",
+    "PR status"
+  ],
+  "reviewer_actions": {
+    "product_changes": 0,
+    "test_changes": 0,
+    "workflow_changes": 0,
+    "ci_reruns": 0,
+    "merge_or_pr_status_changes": 0
+  }
+}
