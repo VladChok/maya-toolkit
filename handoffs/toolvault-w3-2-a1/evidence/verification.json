@@ -1,0 +1,874 @@
+{
+  "review_date": "2026-10-12",
+  "repository": "VladChok/maya-toolkit",
+  "scope": "W3.2 correction only; review-only TAKE=0",
+  "baseline": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+  "implementation": "705020b2f090e4579eaa608542538298a654b1e5",
+  "evidence_commit": "d08f217998a8923bbbeecfe13034caf58a4d7364",
+  "verdicts": {
+    "raw_skip_policy": "ACCEPT / W3.1-A1-01 CLOSED",
+    "inventory_v2": "ACCEPT / promotion CLOSED",
+    "reusable_ci_gate": "ACCEPT within synthetic-only scope",
+    "b10": "W3.2-A1-01 DEFERRED P3 / OPEN; root cause unresolved, test synchronization leading hypothesis",
+    "next_gate": "C.4 planning only; STOP FOR FRIDAY REVIEW"
+  },
+  "method": {
+    "fresh_python_run": false,
+    "ci_rerun": false,
+    "live_ci_logs_retrieved": true,
+    "independent_inventory_set_and_sha256_checks": "JavaScript in-memory evaluation",
+    "archive_zip_downloaded_and_rehashed": false,
+    "archived_gate_records": "Independently compared committed JSON IDs/outcomes/skip reasons to live job logs; not verified as ZIP members",
+    "author_controls": "Read source and recorded comparative/mutation/stress results; not freshly re-executed"
+  },
+  "source_comparison": {
+    "repository_full_name": "VladChok/maya-toolkit",
+    "base": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+    "head": "705020b2f090e4579eaa608542538298a654b1e5",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "url": "https://api.github.com/repos/VladChok/maya-toolkit/commits/ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "html_url": "https://github.com/VladChok/maya-toolkit/commit/ae357f3ad2d5d648f9e08d13bf8be3faf59888d7"
+    },
+    "merge_base_commit": {
+      "sha": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "url": "https://api.github.com/repos/VladChok/maya-toolkit/commits/ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "html_url": "https://github.com/VladChok/maya-toolkit/commit/ae357f3ad2d5d648f9e08d13bf8be3faf59888d7"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/toolvault-ci.yml",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/test_toolvault_ci_gate_policy.py",
+        "status": "modified",
+        "additions": 220,
+        "deletions": 16,
+        "changes": 236,
+        "previous_filename": null
+      },
+      {
+        "filename": "tools/ci/toolvault_ci_gate.py",
+        "status": "modified",
+        "additions": 58,
+        "deletions": 18,
+        "changes": 76,
+        "previous_filename": null
+      },
+      {
+        "filename": "tools/ci/toolvault_required_tests.v2.json",
+        "status": "added",
+        "additions": 355,
+        "deletions": 0,
+        "changes": 355,
+        "previous_filename": null
+      }
+    ]
+  },
+  "inventory": {
+    "sha_selftest": "PASS",
+    "required_count": 283,
+    "unique": 283,
+    "sorted": true,
+    "normalized": true,
+    "hash": "21503fd7db15edf9fee8b0597293d8a8c1553daf3594813d34fe1a2386b98fbf",
+    "hash_matches": true,
+    "v1_retained": true,
+    "v1_blob_unchanged": true,
+    "v1_blob": "4d237391e297d88475a3e09d021052d1df94a608",
+    "policy_count": 29,
+    "policy_classes": {
+      "InventoryTests": 2,
+      "PolicyTests": 9,
+      "RequiredPolicyInventoryTests": 5,
+      "GateCliNegativeControls": 6,
+      "GateCliSkipRecordControls": 7
+    },
+    "policy_matches_additions": true,
+    "all_old_policy_retained": true,
+    "old_policy_count": 17,
+    "windows_only_same": true,
+    "windows_only_counts": {
+      "handle_walker": 19,
+      "generation_store": 13
+    },
+    "browser_count": 77,
+    "browser_ids_same": true,
+    "b10_source_unchanged": true,
+    "product_blobs_unchanged": true
+  },
+  "required_policy_ids": [
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_optional_parameterized_subtest_skip_fails",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_optional_setup_class_skip_fails",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_required_parameterized_subtest_skip_fails",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_setup_module_skip_fails",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_class_skip_after_required_passed_fails",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_module_skip_fails",
+    "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_positive_controls_exact_linux_skips_and_zero_windows_skips",
+    "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+    "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed",
+    "test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_deleting_a_required_policy_test_fails",
+    "test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_fabricated_non_leaf_and_unknown_kind_skips_fail",
+    "test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_removing_the_policy_module_fails",
+    "test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_replacing_a_required_policy_test_with_same_total_fails",
+    "test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_v1_history_preserved_and_v2_is_v1_plus_policy_tests"
+  ],
+  "ci": [
+    {
+      "attempt": 1,
+      "os": "linux",
+      "parsed_leaf_records": 283,
+      "unique": 283,
+      "live_counts": {
+        "PASS": 251,
+        "SKIP": 32
+      },
+      "record_counts": {
+        "PASS": 251,
+        "SKIP": 32
+      },
+      "tests_run": 283,
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 283,
+        "additions": [],
+        "skipped": 32,
+        "skipped_by_kind": {
+          "test": 32
+        },
+        "approved_windows_only_skips": 32
+      },
+      "environment": {
+        "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "machine": "x86_64",
+        "head": "705020b2f090e4579eaa608542538298a654b1e5",
+        "worktree_clean": false,
+        "core.autocrlf": "(unset)",
+        "github_run": "38156277055",
+        "runner": "GitHub Actions 1000000133"
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "live_and_archived_ids_outcomes_skip_reasons_match": true,
+      "discrepancies": [],
+      "missing_inventory_ids": [],
+      "unexpected_ids": [],
+      "non_leaf_archived_records": 0,
+      "browser": {
+        "total": 77,
+        "pass": 77,
+        "skip": 0
+      },
+      "policy": {
+        "total": 29,
+        "pass": 29
+      },
+      "raw_skips": [
+        "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+        "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+        "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+        "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error"
+      ],
+      "windows_only_explicit": 0,
+      "b10": {
+        "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+        "outcome": "PASS",
+        "detail": ""
+      },
+      "js46": true,
+      "http24": true,
+      "head_in_checkout_log": true,
+      "playwright_install": [
+        "  Downloading playwright-1.56.0-py3-none-manylinux1_x86_64.whl.metadata (3.5 kB)",
+        "Downloading playwright-1.56.0-py3-none-manylinux1_x86_64.whl (46.3 MB)",
+        "Successfully installed greenlet-3.5.6 playwright-1.56.0 pyee-13.0.1 typing-extensions-4.16.0",
+        "Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
+        "Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194",
+        "Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
+        "Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194"
+      ],
+      "skip_membership_exact": true
+    },
+    {
+      "attempt": 1,
+      "os": "windows",
+      "parsed_leaf_records": 283,
+      "unique": 283,
+      "live_counts": {
+        "PASS": 282,
+        "ERROR": 1
+      },
+      "record_counts": {
+        "PASS": 282,
+        "ERROR": 1
+      },
+      "tests_run": 283,
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 283,
+        "additions": [],
+        "skipped": 0,
+        "skipped_by_kind": {},
+        "approved_windows_only_skips": 0
+      },
+      "environment": {
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "python": "3.13.16",
+        "machine": "AMD64",
+        "head": "705020b2f090e4579eaa608542538298a654b1e5",
+        "worktree_clean": false,
+        "core.autocrlf": "true",
+        "github_run": "38156277055",
+        "runner": "GitHub Actions 1000000132"
+      },
+      "verdict": "FAIL",
+      "problems": [
+        "ERROR test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected"
+      ],
+      "live_and_archived_ids_outcomes_skip_reasons_match": true,
+      "discrepancies": [],
+      "missing_inventory_ids": [],
+      "unexpected_ids": [],
+      "non_leaf_archived_records": 0,
+      "browser": {
+        "total": 77,
+        "pass": 76,
+        "skip": 0
+      },
+      "policy": {
+        "total": 29,
+        "pass": 29
+      },
+      "raw_skips": [],
+      "windows_only_explicit": 32,
+      "b10": {
+        "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+        "outcome": "ERROR",
+        "detail": ""
+      },
+      "windows_only_explicit_match": true,
+      "js46": false,
+      "http24": true,
+      "head_in_checkout_log": true,
+      "playwright_install": [
+        "  Downloading playwright-1.56.0-py3-none-win_amd64.whl.metadata (3.5 kB)",
+        "Downloading playwright-1.56.0-py3-none-win_amd64.whl (35.6 MB)",
+        "Successfully installed greenlet-3.5.6 playwright-1.56.0 pyee-13.0.1 typing-extensions-4.16.0",
+        "Downloading Chromium 141.0.7390.37 (playwright build v1194)\u001b[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-win64.zip\u001b[22m",
+        "Chromium 141.0.7390.37 (playwright build v1194) downloaded to C:\\Users\\runneradmin\\AppData\\Local\\ms-playwright\\chromium-1194",
+        "Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194)\u001b[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-win64.zip\u001b[22m",
+        "Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to C:\\Users\\runneradmin\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1194"
+      ],
+      "skip_membership_exact": true
+    },
+    {
+      "attempt": 2,
+      "os": "linux",
+      "parsed_leaf_records": 283,
+      "unique": 283,
+      "live_counts": {
+        "PASS": 251,
+        "SKIP": 32
+      },
+      "record_counts": {
+        "PASS": 251,
+        "SKIP": 32
+      },
+      "tests_run": 283,
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 283,
+        "additions": [],
+        "skipped": 32,
+        "skipped_by_kind": {
+          "test": 32
+        },
+        "approved_windows_only_skips": 32
+      },
+      "environment": {
+        "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.39",
+        "python": "3.13.16",
+        "machine": "x86_64",
+        "head": "705020b2f090e4579eaa608542538298a654b1e5",
+        "worktree_clean": false,
+        "core.autocrlf": "(unset)",
+        "github_run": "38156277055",
+        "runner": "GitHub Actions 1000000134"
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "live_and_archived_ids_outcomes_skip_reasons_match": true,
+      "discrepancies": [],
+      "missing_inventory_ids": [],
+      "unexpected_ids": [],
+      "non_leaf_archived_records": 0,
+      "browser": {
+        "total": 77,
+        "pass": 77,
+        "skip": 0
+      },
+      "policy": {
+        "total": 29,
+        "pass": 29
+      },
+      "raw_skips": [
+        "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+        "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+        "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+        "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error"
+      ],
+      "windows_only_explicit": 0,
+      "b10": {
+        "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+        "outcome": "PASS",
+        "detail": ""
+      },
+      "js46": true,
+      "http24": true,
+      "head_in_checkout_log": true,
+      "playwright_install": [
+        "  Downloading playwright-1.56.0-py3-none-manylinux1_x86_64.whl.metadata (3.5 kB)",
+        "Downloading playwright-1.56.0-py3-none-manylinux1_x86_64.whl (46.3 MB)",
+        "Successfully installed greenlet-3.5.6 playwright-1.56.0 pyee-13.0.1 typing-extensions-4.16.0",
+        "Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-linux.zip",
+        "Chromium 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium-1194",
+        "Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
+        "Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1194"
+      ],
+      "skip_membership_exact": true
+    },
+    {
+      "attempt": 2,
+      "os": "windows",
+      "parsed_leaf_records": 283,
+      "unique": 283,
+      "live_counts": {
+        "PASS": 283
+      },
+      "record_counts": {
+        "PASS": 283
+      },
+      "tests_run": 283,
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 283,
+        "additions": [],
+        "skipped": 0,
+        "skipped_by_kind": {},
+        "approved_windows_only_skips": 0
+      },
+      "environment": {
+        "platform": "Windows-2022Server-10.0.20348-SP0",
+        "python": "3.13.16",
+        "machine": "AMD64",
+        "head": "705020b2f090e4579eaa608542538298a654b1e5",
+        "worktree_clean": false,
+        "core.autocrlf": "true",
+        "github_run": "38156277055",
+        "runner": "GitHub Actions 1000000135"
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "live_and_archived_ids_outcomes_skip_reasons_match": true,
+      "discrepancies": [],
+      "missing_inventory_ids": [],
+      "unexpected_ids": [],
+      "non_leaf_archived_records": 0,
+      "browser": {
+        "total": 77,
+        "pass": 77,
+        "skip": 0
+      },
+      "policy": {
+        "total": 29,
+        "pass": 29
+      },
+      "raw_skips": [],
+      "windows_only_explicit": 32,
+      "b10": {
+        "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+        "outcome": "PASS",
+        "detail": ""
+      },
+      "windows_only_explicit_match": true,
+      "js46": true,
+      "http24": true,
+      "head_in_checkout_log": true,
+      "playwright_install": [
+        "  Downloading playwright-1.56.0-py3-none-win_amd64.whl.metadata (3.5 kB)",
+        "Downloading playwright-1.56.0-py3-none-win_amd64.whl (35.6 MB)",
+        "Successfully installed greenlet-3.5.6 playwright-1.56.0 pyee-13.0.1 typing-extensions-4.16.0",
+        "Downloading Chromium 141.0.7390.37 (playwright build v1194)\u001b[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-win64.zip\u001b[22m",
+        "Chromium 141.0.7390.37 (playwright build v1194) downloaded to C:\\Users\\runneradmin\\AppData\\Local\\ms-playwright\\chromium-1194",
+        "Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194)\u001b[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-win64.zip\u001b[22m",
+        "Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to C:\\Users\\runneradmin\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1194"
+      ],
+      "skip_membership_exact": true
+    }
+  ],
+  "author_before_after_control_summary": {
+    "old_negative_pass": 10,
+    "new_negative_fail": 10,
+    "positive_pass": 4,
+    "new_raw_skip_accounting_consistent": true
+  },
+  "author_mutations": [
+    {
+      "mutation": "delete",
+      "tests_run": 282,
+      "counts": {
+        "PASS": 248,
+        "FAIL": 2,
+        "SKIP": 32
+      },
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 282,
+        "additions": [],
+        "skipped": 32,
+        "skipped_by_kind": {
+          "test": 32
+        },
+        "approved_windows_only_skips": 32
+      },
+      "verdict": "FAIL",
+      "problems": [
+        "FAIL test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_removing_the_policy_module_fails",
+        "FAIL test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_v1_history_preserved_and_v2_is_v1_plus_policy_tests",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_class_skip_after_required_passed_fails"
+      ]
+    },
+    {
+      "mutation": "replace",
+      "tests_run": 283,
+      "counts": {
+        "PASS": 249,
+        "FAIL": 2,
+        "SKIP": 32
+      },
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 282,
+        "additions": [
+          "test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_lookalike_keeps_the_total"
+        ],
+        "skipped": 32,
+        "skipped_by_kind": {
+          "test": 32
+        },
+        "approved_windows_only_skips": 32
+      },
+      "verdict": "FAIL",
+      "problems": [
+        "FAIL test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_removing_the_policy_module_fails",
+        "FAIL test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_v1_history_preserved_and_v2_is_v1_plus_policy_tests",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_class_skip_after_required_passed_fails"
+      ]
+    },
+    {
+      "mutation": "module",
+      "tests_run": 254,
+      "counts": {
+        "PASS": 222,
+        "SKIP": 32
+      },
+      "inventory": {
+        "inventory_version": 2,
+        "required": 283,
+        "required_present": 254,
+        "additions": [],
+        "skipped": 32,
+        "skipped_by_kind": {
+          "test": 32
+        },
+        "approved_windows_only_skips": 32
+      },
+      "verdict": "FAIL",
+      "problems": [
+        "missing required test test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+        "missing required test test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+        "missing required test test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+        "missing required test test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+        "missing required test test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+        "missing required test test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_optional_parameterized_subtest_skip_fails",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_optional_setup_class_skip_fails",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_required_parameterized_subtest_skip_fails",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_setup_module_skip_fails",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_class_skip_after_required_passed_fails",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_module_skip_fails",
+        "missing required test test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_positive_controls_exact_linux_skips_and_zero_windows_skips",
+        "missing required test test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+        "missing required test test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+        "missing required test test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed",
+        "missing required test test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_deleting_a_required_policy_test_fails",
+        "missing required test test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_fabricated_non_leaf_and_unknown_kind_skips_fail",
+        "missing required test test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_removing_the_policy_module_fails",
+        "missing required test test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_replacing_a_required_policy_test_with_same_total_fails",
+        "missing required test test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_v1_history_preserved_and_v2_is_v1_plus_policy_tests"
+      ]
+    }
+  ],
+  "log_provenance": [
+    {
+      "attempt": 1,
+      "os": "linux",
+      "job_id": 114519808272,
+      "url": "https://github.com/VladChok/maya-toolkit/actions/runs/38156277055/job/114519808272",
+      "review_log_file": "attempt-1-linux-job.log",
+      "sha256_of_connector_decoded_log_utf8": "ac96c64821deaac94c30c7e4251227af6960dd9bc243b1f085d893354ede05ad",
+      "artifact_zip_digest_reported_in_log": "d21bd5b01c69ef5f27808ea3769d02de92a8cfbcd090eb4b9d341a803ad0c9ba"
+    },
+    {
+      "attempt": 1,
+      "os": "windows",
+      "job_id": 114519808031,
+      "url": "https://github.com/VladChok/maya-toolkit/actions/runs/38156277055/job/114519808031",
+      "review_log_file": "attempt-1-windows-job.log",
+      "sha256_of_connector_decoded_log_utf8": "be9686f2a65c79aa284982d561bb2d4b4422e40cede5fa3033a38b16c43e222e",
+      "artifact_zip_digest_reported_in_log": "d5fc6f7b163527812ecc0e79907ba4a193916205210d7952364be17c1b3d2e58"
+    },
+    {
+      "attempt": 2,
+      "os": "linux",
+      "job_id": 114521424687,
+      "url": "https://github.com/VladChok/maya-toolkit/actions/runs/38156277055/job/114521424687",
+      "review_log_file": "attempt-2-linux-job.log",
+      "sha256_of_connector_decoded_log_utf8": "ed8e060547fcfde24783deb366865cd5fa8f8ad792d0220b72cdef0c56c0a356",
+      "artifact_zip_digest_reported_in_log": "e30eea162220363cb984393abb29615676707b1ccf7b2cc23020de443c0e7fef"
+    },
+    {
+      "attempt": 2,
+      "os": "windows",
+      "job_id": 114521424490,
+      "url": "https://github.com/VladChok/maya-toolkit/actions/runs/38156277055/job/114521424490",
+      "review_log_file": "attempt-2-windows-job.log",
+      "sha256_of_connector_decoded_log_utf8": "e8605515fce4a02dfb02b9b5ecf022e6740a9f9f76466e42247923c0cfefcf89",
+      "artifact_zip_digest_reported_in_log": "d5f9307029114eb01da85019b24318e73ea70492f6771066fffd0652161bcaf7"
+    }
+  ],
+  "artifact_provenance": [
+    {
+      "id": 11709450434,
+      "name": "gate-windows",
+      "digest": "sha256:d5f9307029114eb01da85019b24318e73ea70492f6771066fffd0652161bcaf7",
+      "bytes": 10109,
+      "live_upload_digest_matches": true,
+      "live_upload_id_matches": true,
+      "head_matches": true,
+      "expired": false
+    },
+    {
+      "id": 11708619190,
+      "name": "gate-linux",
+      "digest": "sha256:e30eea162220363cb984393abb29615676707b1ccf7b2cc23020de443c0e7fef",
+      "bytes": 8749,
+      "live_upload_digest_matches": true,
+      "live_upload_id_matches": true,
+      "head_matches": true,
+      "expired": false
+    }
+  ],
+  "committed_gate_records": [
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-linux/gate-linux-fixtures.json",
+      "attempt": 1,
+      "os": "linux",
+      "type": "fixtures",
+      "verdict": "PASS",
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "4c9f4ad19bdc44eff35effd4758a60509d7e36c12a2c510c504ae86dbf962b2d"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-linux/gate-linux-http.json",
+      "attempt": 1,
+      "os": "linux",
+      "type": "http",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "9eb73090c8e126faaa1d4d9af06a1e37ee9e68073f82aa388c14f5e976093c07"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-linux/gate-linux-suite.json",
+      "attempt": 1,
+      "os": "linux",
+      "type": "suite",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 251,
+        "SKIP": 32
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "8c96fd0f60bba07f9067accf5ecc2efcaefab897ab21d6724071828755344bf7"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-windows/gate-windows-fixtures.json",
+      "attempt": 1,
+      "os": "windows",
+      "type": "fixtures",
+      "verdict": "PASS",
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "35abf1fd85d3d78a7938b00e0a8c523652ca41a267a05651ccf3fddcd5a08f95"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-windows/gate-windows-http.json",
+      "attempt": 1,
+      "os": "windows",
+      "type": "http",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "66c932f75815f5a0c5689ccca968448ecb903808d1759065561f377691dbf7ef"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-windows/gate-windows-only.json",
+      "attempt": 1,
+      "os": "windows",
+      "type": "only",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 32
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "1ce4fa710650c8ebe60015e4878f0045576836c25383eee8b5ef752f55d721bb"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-1/gate-windows/gate-windows-suite.json",
+      "attempt": 1,
+      "os": "windows",
+      "type": "suite",
+      "verdict": "FAIL",
+      "counts": {
+        "PASS": 282,
+        "ERROR": 1
+      },
+      "problems": [
+        "ERROR test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected"
+      ],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "fa7049c3abf122e324f1fc96a964eb4afa19a2934741c4891a41a5363b7c3767"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-linux/gate-linux-fixtures.json",
+      "attempt": 2,
+      "os": "linux",
+      "type": "fixtures",
+      "verdict": "PASS",
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "56e46b3b63dde435e64c96a62e52309cbd3b48ae12a544727ca760af7058c0ce"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-linux/gate-linux-http.json",
+      "attempt": 2,
+      "os": "linux",
+      "type": "http",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "12c1ca9123fcf6da39369b4a5fb75dae51b92f5f9b1ec5b18b3274c175c11351"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-linux/gate-linux-suite.json",
+      "attempt": 2,
+      "os": "linux",
+      "type": "suite",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 251,
+        "SKIP": 32
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "8e7979cfa87e1426bad4aa6f63825a8c7fd7e5509860e15e77e8ad28a380b9a2"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-windows/gate-windows-fixtures.json",
+      "attempt": 2,
+      "os": "windows",
+      "type": "fixtures",
+      "verdict": "PASS",
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "56e6e5a012cc61a070537f63c23cd53e7df1f971d9f5f56723b811f2f463e5ed"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-windows/gate-windows-http.json",
+      "attempt": 2,
+      "os": "windows",
+      "type": "http",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "fc08a539b90cd9e5c8723850219f87f52379a2c47b14e948cec7ce7c6a272cda"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-windows/gate-windows-only.json",
+      "attempt": 2,
+      "os": "windows",
+      "type": "only",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 32
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "8170e9e22eafa4f1117e726402af68ed774170d0948a81be5a7e2fce10d380ce"
+    },
+    {
+      "path": "handoffs/toolvault-w3-2/ci/run-38156277055/attempt-2/gate-windows/gate-windows-suite.json",
+      "attempt": 2,
+      "os": "windows",
+      "type": "suite",
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 283
+      },
+      "problems": [],
+      "head": "705020b2f090e4579eaa608542538298a654b1e5",
+      "github_run": "38156277055",
+      "sha256_of_committed_json_utf8": "235dfe2ab00b253b1ef0b6989396316170c4c2cc2df49236c6a0b49b31541d78"
+    }
+  ],
+  "source_refs": {
+    "gate": "tools/ci/toolvault_ci_gate.py:90",
+    "recorder_classification": "tools/ci/toolvault_ci_gate.py:145",
+    "cli_harness": "tests/test_toolvault_ci_gate_policy.py:237",
+    "raw_skip_cli_controls": "tests/test_toolvault_ci_gate_policy.py:320",
+    "b10": "tests/test_toolvault_registry_browser.py:288",
+    "b10_readiness": "tests/test_toolvault_registry_browser.py:151",
+    "parallel_startup": "toolvault/ui/registry-app.js:1224",
+    "revision_reconciliation": "toolvault/ui/browser/adapters/registry/request-controller.js:174",
+    "catalog_removal": "toolvault/ui/registry-app.js:662"
+  }
+}
