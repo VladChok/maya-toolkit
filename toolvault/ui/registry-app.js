@@ -6,6 +6,10 @@
 // focus to the first newly appended card after an explicit Load next page.
 // V1-I1.3: in the catalog view at >900 px with enough height, Catalog and Inspector are independent scroll owners;
 // every scroll operation goes through owner(region). Narrow and low windows keep M1 document scrolling.
+// V1-I1.2: Graphite Inspector - identity, then Inventory, Verification, Registered versions, Claims, Provenance and
+// Family evidence as one vertical flow over the same P12 detail model. Registry fields are labelled as published
+// records, never as confirmed installed / compatible / verified properties. Long version and claim lists show five
+// records and a local Show all control (no request).
 import { STATUS, createRegistryController } from "./browser/adapters/registry/index.js";
 
 const $ = (id) => document.getElementById(id);
@@ -24,6 +28,7 @@ const UNAVAILABLE_FIELDS = Object.freeze([
   ["sources", "Sources"], ["sourcePreview", "Source preview"], ["compatibility", "Compatibility"],
   ["installedState", "Installed state"], ["license", "Family license"],
 ]);
+const LIST_PREVIEW = 5;   // I1.2: registered versions / claims shown before "Show all" (local presentation only)
 const NARROW = "(max-width: 900px)";
 const SPLIT = "(min-width: 901px) and (min-height: 650px)";   // must match the split block in registry.css
 const INSET = 16;   // CSS px between the viewport top and a positioned heading or row
@@ -60,6 +65,7 @@ const ui = {
   anchors: { catalog: null, inspector: null },   // I1.3: per-pane reading anchors (ids + offsets, never nodes)
   freezeAnchors: false,  // I1.3: keep the pre-resize anchors until they have been restored
   mode: "document",      // I1.3: current scroll mode, "split" or "document"
+  expand: null,          // I1.2: {key, versions, claims} local show-all state for the selected record (no request)
 };
 const rendered = { catalog: "", categories: "", inspector: "", status: "", library: "" };
 let searchTimer;
@@ -146,22 +152,35 @@ function cardOnScreen(familyId) {
 }
 
 // Anchors: the first visible element of a region and its offset from the region's top.
+// I1.2: Inspector anchors are the blocks inside each section (headings, field lists, notes) and individual records,
+// so a long section never becomes one coarse anchor. Records are keyed by their Registry id; other blocks by position.
 function anchorCandidates(region) {
   if (region === "catalog") return [...$("catalog-list").querySelectorAll("button[role=option]")];
-  return [...$("inspector").children, ...$("inspector").querySelectorAll("#evidence-list > li")];
+  const out = [];
+  for (const top of $("inspector").children) {
+    if (!top.matches("section, header")) { out.push(top); continue; }
+    for (const child of top.children) {
+      if (child.matches("ul.record-list")) out.push(...child.children); else out.push(child);
+    }
+  }
+  return out;
 }
 
 function anchorKey(region, node) {
   if (region === "catalog") return { id: node.dataset.familyId };
-  if (node.parentElement && node.parentElement.id === "evidence-list") return { evidence: node.dataset.index };
-  return { child: [...$("inspector").children].indexOf(node) };
+  if (node.dataset.anchor) return { anchor: node.dataset.anchor };
+  const root = $("inspector");
+  if (node.parentElement === root) return { path: [[...root.children].indexOf(node)] };
+  return { path: [[...root.children].indexOf(node.parentElement), [...node.parentElement.children].indexOf(node)] };
 }
 
 function anchorNode(region, key) {
   if (!key) return null;
   if (key.id) return rowButton(key.id);
-  if (key.evidence !== undefined) return $("inspector").querySelector(`#evidence-list > li[data-index="${CSS.escape(key.evidence)}"]`);
-  return $("inspector").children[key.child] || null;
+  const root = $("inspector");
+  if (key.anchor) return root.querySelector(`[data-anchor="${CSS.escape(key.anchor)}"]`);
+  const top = root.children[key.path[0]];
+  return (key.path.length > 1 ? top?.children[key.path[1]] : top) || null;
 }
 
 function captureAnchors() {
@@ -170,8 +189,13 @@ function captureAnchors() {
     if (region === "inspector" && document.querySelector(".inspector-pane").hidden) { ui.anchors.inspector = null; continue; }
     const box = owner(region);
     const node = anchorCandidates(region).filter(visible).find((n) => n.getBoundingClientRect().bottom > box.top);
-    ui.anchors[region] = node ? { key: anchorKey(region, node), offset: node.getBoundingClientRect().top - box.top,
-      familyId: region === "inspector" ? ui.selectedId : null } : null;
+    if (!node) { ui.anchors[region] = null; continue; }
+    const r = node.getBoundingClientRect();
+    // I1.2: an Inspector block that starts above the visible top is anchored by the fraction already read, so a
+    // reflow (resize) that changes its height keeps the same reading point at the top instead of hiding the block.
+    const fraction = region === "inspector" && r.top < box.top && r.height > 0 ? (box.top - r.top) / r.height : 0;
+    ui.anchors[region] = { key: anchorKey(region, node), offset: r.top - box.top, fraction,
+      familyId: region === "inspector" ? ui.selectedId : null };
   }
 }
 
@@ -180,7 +204,8 @@ function restoreAnchor(region, anchor) {
   const node = anchorNode(region, anchor.key);
   if (!visible(node)) return;
   const box = owner(region);
-  const delta = node.getBoundingClientRect().top - box.top - anchor.offset;
+  const r = node.getBoundingClientRect();
+  const delta = anchor.fraction ? r.top + anchor.fraction * r.height - box.top : r.top - box.top - anchor.offset;
   if (Math.abs(delta) > 0.5) box.scrollBy(delta);
 }
 
@@ -350,6 +375,7 @@ function applyPresentation(change) {
   list.classList.toggle("layout-grid", ui.layout === "grid");
   list.classList.toggle("layout-compact", ui.layout === "compact");
   list.classList.toggle("density-dense", ui.density === "dense");
+  $("inspector").classList.toggle("density-dense", ui.density === "dense");   // I1.2: the Inspector follows density
   $("layout-grid").setAttribute("aria-pressed", String(ui.layout === "grid"));
   $("layout-compact").setAttribute("aria-pressed", String(ui.layout === "compact"));
   $("density").value = ui.density;
@@ -697,88 +723,223 @@ function provenanceText(p) {
   return `${p.originKind} · trust ${p.trustLevel} · observed ${p.observedAt}`;
 }
 
-function section(target, title) {
-  target.append(el("h3", "section-title", title));
-}
-
 function familyLabel(state, familyId) {
   const card = state.catalog.items.find((x) => x.familyId === familyId);
   return card ? `${card.displayName} (${familyId})` : familyId;
 }
 
+function chip(text, className = "") {
+  return el("span", `status-chip${className ? ` ${className}` : ""}`, text);
+}
+
+function mono(text) {
+  return el("code", "registry-id", text);
+}
+
+// I1.2: one Inspector section = <section> with a heading, an optional count and a one-line scope note.
+function inspectorSection(name, title, note, count = null) {
+  const block = el("section", "insp-section");
+  block.dataset.section = name;
+  const heading = el("h3", "section-title");
+  heading.id = `insp-${name}`;
+  const label = el("span", "section-name", title);   // one inline run: the text reads "Claims (30)"
+  if (count !== null) label.append(el("span", "section-count", ` (${count})`));
+  heading.append(label);
+  block.setAttribute("aria-labelledby", heading.id);
+  block.append(heading);
+  if (note) block.append(el("p", "hint section-note", note));
+  return block;
+}
+
+function recordList(id) {
+  const list = el("ul", "record-list");
+  list.id = id;
+  return list;
+}
+
+function record(anchor) {
+  const li = el("li", "record");
+  li.tabIndex = -1;
+  li.dataset.anchor = anchor;
+  return li;
+}
+
+function expandState(model) {
+  const key = `${model.familyId}|${model.catalogRevision}`;
+  if (!ui.expand || ui.expand.key !== key) ui.expand = { key, versions: false, claims: false };
+  return ui.expand;
+}
+
+// Long version / claim lists show their first records and a local "Show all" control. No request, no pagination:
+// every record is already in the detail payload (bounded by the API). Expanding focuses the first newly shown record.
+function boundedList(block, list, kind, total, noun) {
+  block.append(list);
+  if (total <= LIST_PREVIEW) return;
+  const flags = ui.expand;
+  const toggle = el("button", "action list-toggle");
+  toggle.type = "button";
+  toggle.id = `${kind}-toggle`;
+  toggle.setAttribute("aria-controls", list.id);
+  const apply = () => {
+    const open = flags[kind];
+    [...list.children].forEach((li, index) => { li.hidden = !open && index >= LIST_PREVIEW; });
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? `Show first ${LIST_PREVIEW} ${noun} only` : `Show all ${total} ${noun} (${LIST_PREVIEW} shown)`;
+  };
+  apply();
+  toggle.addEventListener("click", () => {
+    flags[kind] = !flags[kind];
+    apply();
+    ui.region = "inspector";
+    if (flags[kind]) {
+      const first = list.children[LIST_PREVIEW];
+      first.focus({ preventScroll: true });
+      revealMinimal(first, "inspector");
+      announce(`${total - LIST_PREVIEW} more ${noun} shown; ${total} of ${total}.`);
+    } else {
+      toggle.focus({ preventScroll: true });
+      revealMinimal(toggle, "inspector");
+      announce(`Showing the first ${LIST_PREVIEW} of ${total} ${noun}.`);
+    }
+  });
+  block.append(toggle);
+}
+
+const CLAIM_CLASS_NOTE = Object.freeze({
+  FACT: "Fact recorded in the Registry", ANALYZER_INFERENCE: "Inference by an analyzer, not a check",
+  REPORTED: "Reported, not reproduced", RUNTIME_RESULT: "Runtime result as recorded",
+});
+
 function renderModel(model, evidence) {
   const target = $("inspector");
   const nodes = [];
-  const holder = { append: (...items) => nodes.push(...items) };
-  holder.append(el("h3", "family-title", model.displayName));
-  holder.append(el("p", model.summaryState === "empty" ? "state" : "", model.summaryState === "empty" ? "No summary recorded." : model.summary));
-  const dl = el("dl", "meta");
-  meta(dl, "Family id", model.familyId);
-  meta(dl, "Categories", model.categoryIds.join(" · ") || "none listed");
-  meta(dl, "Inventory status", statusWord(INVENTORY_LABEL, model.inventoryStatus));
-  meta(dl, "Verification status", statusWord(VERIFICATION_LABEL, model.verificationStatus));
-  meta(dl, "Family provenance", provenanceText(model.familyProvenance));
-  meta(dl, "Registry revision", short(model.catalogRevision));
-  holder.append(dl);
-  holder.append(el("p", "hint", "Inventory and verification are Registry fields as published. They are not derived from packages or evidence."));
+  expandState(model);
 
-  section(holder, `Registered package versions (${model.packages.length})`);
+  // Identity: what this record is. The sticky heading repeats name and id while the body scrolls.
+  const identity = el("header", "insp-identity");
+  identity.append(el("h3", "family-title", model.displayName));
+  const idLine = el("p", "insp-idline");
+  idLine.append(el("span", "field-label", "Family ID"), mono(model.familyId));
+  identity.append(idLine);
+  identity.append(el("p", model.summaryState === "empty" ? "state insp-summary" : "insp-summary",
+    model.summaryState === "empty" ? "No summary recorded." : model.summary));
+  const cats = el("p", "insp-categories");
+  cats.append(el("span", "field-label", "Categories"));
+  if (model.categoryIds.length === 0) cats.append(el("span", "state-inline", "none listed"));
+  else model.categoryIds.forEach((categoryId) => cats.append(chip(categoryId, "category-chip")));
+  identity.append(cats);
+  const counts = el("p", "insp-counts");
+  counts.append(chip(`${model.packages.length} registered ${model.packages.length === 1 ? "version" : "versions"}`),
+    chip(`${model.claims.length} ${model.claims.length === 1 ? "claim" : "claims"}`),
+    chip(`${evidence.total ?? model.evidence.total} family evidence ${(evidence.total ?? model.evidence.total) === 1 ? "record" : "records"}`));
+  identity.append(counts);
+  identity.append(el("p", "insp-scope",
+    `Registry record · revision ${short(model.catalogRevision)} · read-only. This record does not confirm that the tool is installed, compatible or verified on this machine.`));
+  nodes.push(identity);
+
+  // Inventory and Verification: Registry fields, copied verbatim (UNKNOWN stays UNKNOWN).
+  const inv = inspectorSection("inventory", "Inventory", "Registry field as published. Not derived from packages or evidence.");
+  const invList = el("dl", "meta status-meta");
+  meta(invList, "Inventory status", statusWord(INVENTORY_LABEL, model.inventoryStatus));
+  inv.append(invList);
+  nodes.push(inv);
+
+  const ver = inspectorSection("verification", "Verification",
+    "Registry field as published. Evidence grades below do not set it, and this page does not re-check it.");
+  const verList = el("dl", "meta status-meta");
+  meta(verList, "Verification status", statusWord(VERIFICATION_LABEL, model.verificationStatus));
+  ver.append(verList);
+  nodes.push(ver);
+
+  // Registered versions: Registry entries, not installed copies.
+  const pkgs = inspectorSection("versions", "Registered package versions", "Versions registered for this family. Not installed copies; the package license is not the family license.", model.packages.length);
   if (model.packages.length === 0) {
-    holder.append(el("p", "state", "No package versions are registered for this family. This does not mean the tool is missing or not installed."));
+    pkgs.append(el("p", "state", "No package versions are registered for this family. This does not mean the tool is missing or not installed."));
   } else {
-    const list = el("ul", "evidence-list");
+    const list = recordList("package-list");
     for (const pkg of model.packages) {
-      const li = el("li", "");
-      li.append(el("strong", "", `Version label: ${pkg.versionLabel}`));
-      li.append(el("p", "", `Package version id: ${pkg.packageVersionId} · Source kind: ${pkg.sourceKind} · License status: ${pkg.licenseStatus}`));
+      const li = record(`pkg:${pkg.packageVersionId}`);
+      li.append(el("strong", "record-title", `Version label: ${pkg.versionLabel}`));
+      const line = el("p", "record-chips");
+      line.append(chip(`Source kind: ${pkg.sourceKind}`), chip(`Package license: ${pkg.licenseStatus}`));
+      li.append(line);
+      li.append(el("p", "record-id", `Package version id: ${pkg.packageVersionId}`));
       li.append(el("small", "", `Provenance: ${provenanceText(pkg.provenance)}`));
       list.append(li);
     }
-    holder.append(list);
+    boundedList(pkgs, list, "versions", model.packages.length, "versions");
   }
+  nodes.push(pkgs);
 
-  section(holder, `Claims (${model.claims.length})`);
+  // Claims: Registry statements with their own class and evidence link. A claim is not a confirmed property.
+  const claims = inspectorSection("claims", "Claims", "Statements recorded in the Registry, each with its class and provenance. A claim is not a confirmed tool property.", model.claims.length);
   if (model.claims.length === 0) {
-    holder.append(el("p", "state", "No claims are recorded for this family or its packages."));
+    claims.append(el("p", "state", "No claims are recorded for this family or its packages."));
   } else {
-    const list = el("ul", "evidence-list");
+    const list = recordList("claim-list");
     for (const claim of model.claims) {
-      const li = el("li", "");
-      li.append(el("strong", "", `${claim.field}: ${claim.value}`));
-      li.append(el("p", "", `Scope: ${claim.scope} ${claim.subjectId} · Class: ${claim.claimClass} · Evidence: ${claim.evidenceId ?? "none linked"}`));
+      const li = record(`claim:${claim.claimId}`);
+      const head = el("p", "record-title claim-line");
+      head.append(el("strong", "", claim.field), document.createTextNode(": "), el("span", "claim-value", claim.value));
+      li.append(head);
+      const line = el("p", "record-chips");
+      line.append(chip(`Scope: ${claim.scope} ${claim.subjectId}`), chip(`Class: ${claim.claimClass}`, "class-chip"),
+        chip(`Evidence: ${claim.evidenceId ?? "none linked"}`));
+      li.append(line);
+      li.append(el("p", "hint record-note", CLAIM_CLASS_NOTE[claim.claimClass] ?? claim.claimClass));
       li.append(el("small", "", `Provenance: ${provenanceText(claim.provenance)}`));
       list.append(li);
     }
-    holder.append(list);
+    boundedList(claims, list, "claims", model.claims.length, "claims");
   }
+  nodes.push(claims);
 
-  section(holder, "Family-scoped evidence");
-  holder.append(el("p", "hint", "Evidence recorded for this family only. Package-scoped evidence is not part of this view. Evidence grades do not set the verification status."));
+  // Provenance of the family record itself.
+  const prov = inspectorSection("provenance", "Provenance", "Where the family record came from. Origin and observation date are not runtime proof.");
+  const p = model.familyProvenance;
+  const provList = el("dl", "meta");
+  meta(provList, "Family provenance", provenanceText(p));
+  meta(provList, "Origin kind", p.originKind);
+  meta(provList, "Trust level", p.trustLevel);
+  meta(provList, "Observed at", p.observedAt);
+  meta(provList, "Provenance id", p.provenanceId);
+  meta(provList, "Registry revision", short(model.catalogRevision));
+  prov.append(provList);
+  nodes.push(prov);
+
+  // Family-scoped evidence with continuation (P12 cursor) and the R2.2 New evidence boundary.
+  const ev = inspectorSection("evidence", "Family-scoped evidence", "Evidence recorded for this family only. Package-scoped evidence is not part of this view. Evidence grades do not set the verification status.");
   const evState = evidence.status;
   const boundary = ui.newEvidence && ui.newEvidence.familyId === evidence.familyId && ui.newEvidence.revision === evidence.revision
     ? ui.newEvidence.index : null;
   if (evState === STATUS.READY || evState === STATUS.LOADING_MORE) {
     if (evidence.items.length === 0) {
-      holder.append(el("p", "state", "No family-scoped evidence is recorded."));
+      ev.append(el("p", "state", "No family-scoped evidence is recorded."));
     } else {
-      const list = el("ul", "evidence-list");
+      const list = el("ul", "evidence-list record-list");
       list.id = "evidence-list";
       evidence.items.forEach((item, index) => {
-        const li = el("li", "");
+        const li = el("li", "record");
         li.tabIndex = -1;
         li.dataset.index = String(index);
+        li.dataset.anchor = `ev:${index}`;
         if (index === boundary) {
           li.classList.add("new-evidence-start");
           li.append(el("span", "new-evidence-label", "New evidence"));
         }
-        li.append(el("strong", "", `${GRADE_LABEL[item.grade] ?? item.grade} · ${item.grade}`));
-        li.append(el("p", "", item.claim));
-        li.append(el("small", "", `Recorded ${item.recordedAt} · Limitations: ${item.limitations.join("; ") || "none recorded"}`));
+        li.append(el("strong", "record-title", `${GRADE_LABEL[item.grade] ?? item.grade} · ${item.grade}`));
+        li.append(el("p", "evidence-claim", item.claim));
+        const limits = el("div", "evidence-limits");
+        limits.append(el("span", "field-label", "Limitations"));
+        if (item.limitations.length === 0) limits.append(el("span", "state-inline", "none recorded"));
+        else item.limitations.forEach((text) => limits.append(el("p", "limit-item", text)));   // no nested list items
+        li.append(limits);
+        li.append(el("small", "", `Recorded ${item.recordedAt} · Evidence id ${item.evidenceId} · Provenance ref ${item.originRef}`));
         list.append(li);
       });
-      holder.append(list);
+      ev.append(list);
     }
-    if (evidence.total > 0) holder.append(el("p", "hint", `${evidence.loaded} of ${evidence.total} family evidence records shown${evidence.duplicatesSkipped ? ` · ${evidence.duplicatesSkipped} duplicate skipped` : ""}.`));
+    if (evidence.total > 0) ev.append(el("p", "hint", `${evidence.loaded} of ${evidence.total} family evidence records shown${evidence.duplicatesSkipped ? ` · ${evidence.duplicatesSkipped} duplicate skipped` : ""}.`));
     if (evidence.hasMore || evState === STATUS.LOADING_MORE) {
       const more = el("button", "action", evState === STATUS.LOADING_MORE ? "Loading more evidence…" : `Load more evidence (${evidence.loaded} of ${evidence.total} shown)`);
       more.type = "button";
@@ -790,21 +951,25 @@ function renderModel(model, evidence) {
         ui.evidenceRequest = { familyId: evidence.familyId, revision: evidence.revision, from: evidence.loaded };
         controller.evidence.loadMore().catch((error) => setInspectorMessage(errorText(error, "Evidence"), "error"));
       });
-      holder.append(more);
+      ev.append(more);
+    } else if (evidence.total > 0) {
+      ev.append(el("p", "hint", "All family evidence records are shown."));
     }
   } else if (evState === STATUS.ERROR || evState === STATUS.UNAVAILABLE) {
-    holder.append(el("p", "state error", errorText(evidence.error, "Evidence")));
+    ev.append(el("p", "state error", errorText(evidence.error, "Evidence")));
     const retry = el("button", "action", "Reload this record");
     retry.type = "button";
     retry.id = "inspector-retry";
     retry.addEventListener("click", () => recoverDetail(retry));
-    holder.append(retry);
+    ev.append(retry);
   }
+  nodes.push(ev);
 
-  section(holder, "Not provided by the Registry");
-  const missing = el("dl", "meta");
-  for (const [key, label] of UNAVAILABLE_FIELDS) meta(missing, label, model.unavailable[key] === "unavailable" ? "Unavailable in Registry mode" : model.unavailable[key]);
-  holder.append(missing);
+  const missing = inspectorSection("unavailable", "Not provided by the Registry", "These states are never inferred from packages, claims or evidence.");
+  const list = el("dl", "meta");
+  for (const [key, label] of UNAVAILABLE_FIELDS) meta(list, label, model.unavailable[key] === "unavailable" ? "Unavailable in Registry mode" : model.unavailable[key]);
+  missing.append(list);
+  nodes.push(missing);
   target.replaceChildren(...nodes);
 }
 
@@ -860,6 +1025,10 @@ function renderInspector(state) {
   } else {
     const subject = d.familyId ? `Inspector (${familyLabel(state, d.familyId)})` : "Inspector";
     setInspectorMessage(errorText(d.error, subject), d.status === STATUS.STALE ? "warning" : "error");
+    if (d.error?.kind === "too_large") {
+      // I1.2 / D2: a bounded record is unavailable, not empty. No partial package or claim list is invented.
+      target.append(el("p", "hint", "Its registered versions, claims and evidence are not shown here. They are unavailable, not empty; nothing is listed in their place."));
+    }
     if (d.status !== STATUS.STALE && d.familyId) {
       const retry = el("button", "action", "Retry loading this record");
       retry.type = "button";

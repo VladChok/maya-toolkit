@@ -164,6 +164,50 @@
   font-size: .8rem; font-weight: 650; color: var(--tv-color-accent);
 }
 
+/* V1-I1.2 - Graphite Inspector: one vertical flow of sections (identity, Inventory, Verification, Registered versions,
+   Claims, Provenance, Family evidence, Not provided). Records are raised blocks; ids are monospace; nothing is clamped. */
+#inspector { --rec-pad: var(--tv-space-3); --rec-gap: var(--tv-space-2); }
+#inspector.density-dense { --rec-pad: var(--tv-space-2); --rec-gap: var(--tv-space-1); }
+.insp-identity { display: grid; gap: var(--tv-space-2); padding-bottom: var(--tv-space-4); border-bottom: 1px solid var(--tv-color-border); }
+.insp-identity .family-title { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.insp-identity p { margin: 0; }
+.insp-summary { color: var(--tv-color-text); max-width: 46rem; }
+.insp-idline, .insp-categories, .insp-counts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tv-space-1) var(--tv-space-2); }
+.field-label { font-size: .8rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--tv-color-muted); }
+.registry-id { font-family: var(--tv-font-mono); font-size: .9rem; padding: 0 var(--tv-space-1); border-radius: var(--tv-radius-sm);
+  background: var(--tv-color-raised); color: var(--tv-color-text); overflow-wrap: anywhere; min-width: 0; }
+.insp-counts .status-chip { background: var(--tv-color-raised); }
+.insp-scope { font-size: .9rem; color: var(--tv-color-muted); padding-left: var(--tv-space-2); border-left: 3px solid var(--tv-color-border); }
+.state-inline { color: var(--tv-color-muted); }
+.insp-section { padding: var(--tv-space-4) 0; border-bottom: 1px solid var(--tv-color-border); }
+.insp-section:last-child { border-bottom: 0; }
+.insp-section > .section-title { margin: 0; display: flex; align-items: center; gap: var(--tv-space-2); font-size: 1rem; }
+.insp-section > .section-title::before { content: ""; flex: none; width: .3rem; height: 1.1rem; border-radius: 2px; background: var(--tv-color-accent); }
+.insp-section > .section-title .section-count { color: var(--tv-color-muted); font-weight: 600; }
+.insp-section > .section-note { margin: var(--tv-space-1) 0 var(--tv-space-3); }
+.insp-section .meta { margin: var(--tv-space-2) 0 0; grid-template-columns: minmax(7rem, .5fr) minmax(0, 1fr); }
+.registry-workspace .insp-section .status-meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.status-meta dt { font-size: .85rem; font-weight: 650; color: var(--tv-color-muted); }
+.status-meta dd { font-size: 1.05rem; font-weight: 650; margin: 0; }
+.record-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rec-gap); }
+.record-list > li.record { margin: 0; padding: var(--rec-pad); display: grid; gap: var(--tv-space-1); background: var(--tv-color-raised);
+  border: 1px solid var(--tv-color-border); border-radius: var(--tv-radius-sm); min-width: 0; }
+.record-list > li.record[hidden] { display: none; }
+.record :is(p, small, strong) { margin: 0; }
+.record small { color: var(--tv-color-muted); }
+.record-title { font-weight: 650; }
+.record-chips { display: flex; flex-wrap: wrap; gap: var(--tv-space-1); }
+.record-id { font-family: var(--tv-font-mono); font-size: .85rem; color: var(--tv-color-muted); }
+.record-note { margin: 0; font-size: .85rem; }
+.claim-line .claim-value { font-weight: 400; }
+.class-chip { border-color: var(--tv-color-accent); }
+.evidence-claim { white-space: pre-line; }
+.evidence-limits { display: grid; gap: 2px; }
+.limit-item { margin: 0; padding-left: var(--tv-space-2); border-left: 2px solid var(--tv-color-border); }
+.list-toggle { margin-top: var(--tv-space-2); width: 100%; text-align: center !important; }
+#evidence-more { margin-top: var(--tv-space-3); width: 100%; text-align: center; }
+.record-list > li.record:focus-visible { outline: 3px solid var(--tv-color-focus); outline-offset: -3px; }
+
 /* R1.1 - Inspector return control; only in the stacked layout. */
 .heading-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--tv-space-2); }
 .back-action { display: none; margin-top: 0; font-weight: 650; }
