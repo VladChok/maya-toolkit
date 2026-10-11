@@ -113,3 +113,15 @@ User ran the revised `toolvault_independent_qa_fixed.py` from ordinary Windows P
 This supersedes the earlier invalid 1180px Back-click harness failure. Product code unchanged. The new screenshots and JSON were not uploaded for separate examination in this turn; this records user-observed command output, not independently reviewed binary evidence.
 
 **Remaining independent acceptance matrix:** 409/503 recovery-focus behavior and independent Catalog/Inspector pane scrolling (including evidence continuation/boundary where applicable). Do not declare full dynamic acceptance or authorize merge until those checks are independently executed and supported by fresh evidence.
+
+## Independent final QA — 2/2 PASS / Friday dynamic gate satisfied (2026-10-11)
+
+User ran local `toolvault_final_qa.py` against implementation commit `ba09c7262227e3edc922094c78adb87579da3fe3`. Independently read the user-uploaded `qa-final-results.json`, which records:
+- `recovery_409_503_and_focus`: **PASS**, seven-step recovery evidence set includes `07-409-stale.png`, `08-409-reloaded.png`, `09-503-error.png`, `10-503-recovered.png`.
+- `independent_scroll_and_evidence_boundary`: **PASS**, evidence `11-catalog-only-scrolled.png`, `12-both-panes-scrolled.png`, `13-evidence-end.png`.
+- `actual_commit` equals expected `ba09c7262227e3edc922094c78adb87579da3fe3`.
+- Previously: corrected independent exploratory run **4/4 PASS**, existing Inspector automated suite **14/14 PASS**, local browser smoke **ENV_READY**.
+
+**Friday decision: DYNAMIC ACCEPT (scoped synthetic Registry / local Chromium).** No independently reproduced P0/P1. UI Architect had **CONDITIONAL ACCEPT** based on static visual evidence and two deferred P2s. The limited acceptance conditions are now satisfied for the approved synthetic-registry flows. **MERGE-READY REVIEW MAY BEGIN**, but **no merge is authorized or performed by this report**.
+
+Evidence boundaries: the seven fresh PNGs are recorded by filename in the uploaded JSON but their pixel contents were not uploaded/independently viewed in this turn. These results do not claim cross-browser testing, screen reader, touch/swipe, live Registry, or production rollout. Product code was unchanged throughout the acceptance sequence.
