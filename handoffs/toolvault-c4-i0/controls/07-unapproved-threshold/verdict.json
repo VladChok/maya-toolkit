@@ -1,0 +1,10 @@
+{
+ "verdict": "NOT_COMPLETE",
+ "problems": [
+  "INCOMPLETE: threshold contract is not APPROVED: performance cannot PASS, C.4 cannot be ACCEPT"
+ ],
+ "manifest_sha256": "af275dbdc624cc41d80ea6fe4471524c925a2468c9e4cdd0d75fce11992429da",
+ "thresholds_sha256": "29b21e3eb1f3cf8c8fd59ee838f2690ca87318ce953629c97588edc22ba35840",
+ "expected_sha": "c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4",
+ "records": 4
+}

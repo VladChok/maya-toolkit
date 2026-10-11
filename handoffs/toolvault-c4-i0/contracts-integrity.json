@@ -1,0 +1,206 @@
+{
+ "manifest": {
+  "file_sha256": "1e2aeab6f2201d52faf7042b95a1c38ee36ae7e3934c83299759aa9f4f7b7b82",
+  "canonical_sha256": "af275dbdc624cc41d80ea6fe4471524c925a2468c9e4cdd0d75fce11992429da",
+  "scenarios": 61,
+  "mandatory": 48,
+  "diagnostic": 13,
+  "mandatory_fast": 37,
+  "mandatory_workload": 11,
+  "mandatory_records": 826,
+  "mandatory_records_sha256": "55977e147e50c68c54cf1b40c3adde9d1abde6cff64a48e6054d142bc47b806a",
+  "vector_per_os": {
+   "per_os": 329,
+   "note": "subcase IDs, not HTTP requests",
+   "by_scenario": {
+    "A-05": 75,
+    "A-06": 7,
+    "A-01": 86,
+    "A-07": 9,
+    "A-09": 36,
+    "D-03": 44,
+    "D-06": 58,
+    "D-07": 14
+   }
+  },
+  "profiles": {
+   "FULL-A": {
+    "mandatory": true,
+    "unit": "tool_family rows",
+    "total_rows": 200003,
+    "recipe_sha256": "ac63f41c83c75ba38abf31f7cba34c4a813c3720f9966a29ffccc97c84699fbb"
+   },
+   "FULL-B": {
+    "mandatory": true,
+    "unit": "tool_family rows",
+    "total_rows": 198489,
+    "recipe_sha256": "62284596b1656a7168fac168b7cf7dffe0d6f2fd78ab2cada0626c293553a078"
+   },
+   "FULL-A2": {
+    "mandatory": true,
+    "unit": "tool_family rows",
+    "total_rows": 200003,
+    "recipe_sha256": "4a3bf92cd385ebd081aca60c289cbde18aae28829f6a9ef9f80c797b14df496d"
+   },
+   "FULL-B2": {
+    "mandatory": true,
+    "unit": "tool_family rows",
+    "total_rows": 198489,
+    "recipe_sha256": "54bcb8dfb136c8556c4f1061170a73f40c19f5f266756c792d7fa6f4e7ea94d0"
+   },
+   "W-OBS-25K": {
+    "mandatory": true,
+    "unit": "intake observations",
+    "total_rows": 24753,
+    "recipe_sha256": "477e5dc616beebe948e815876ad28422142aff83da42b027d9d0a056b38115b8"
+   },
+   "W-OBS-B": {
+    "mandatory": true,
+    "unit": "intake observations",
+    "total_rows": null,
+    "recipe_sha256": "43e593635d893e1632deb8ff60756d6a9c8c792ab5d8252d528769de0501a966"
+   },
+   "LEAN": {
+    "mandatory": false,
+    "unit": "tool_family rows",
+    "total_rows": 75005,
+    "recipe_sha256": "cc86eab7a300bffa5568f41e1f46fbcb9be98ebffa392002fcb8c44ee25b1672"
+   }
+  }
+ },
+ "thresholds": {
+  "file_sha256": "1960ce0035a31b98d1ae0ea2c5c9e76d49c9f31eb6db64cd9a57bb3b8435fba3",
+  "canonical_sha256": "22724b08c9d4b002094f2efe7caf42d9ea867bb689f84ae46a3070fd911fbc95",
+  "approval": {
+   "status": "APPROVED",
+   "approved_by": "FRIDAY",
+   "authority": "C.4-I0",
+   "version": 1,
+   "nature": "prospective targets, not measured results and not a claim that the product meets them",
+   "change_rule": "numbers may not change after any measurement; a new version needs a new approval"
+  },
+  "metrics": {
+   "T1": {
+    "unit": "s",
+    "linux": 120,
+    "windows": 180,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T2": {
+    "unit": "bytes",
+    "linux": 100663296,
+    "windows": 100663296,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T3-F": {
+    "unit": "ms",
+    "linux": 1500,
+    "windows": 2500,
+    "kind": "performance_target",
+    "statistic": "p95"
+   },
+   "T3-R": {
+    "unit": "ms",
+    "linux": 3000,
+    "windows": 4500,
+    "kind": "performance_target",
+    "statistic": "p95"
+   },
+   "T4": {
+    "unit": "ms",
+    "linux": 2000,
+    "windows": 3000,
+    "kind": "performance_target",
+    "statistic": "p95"
+   },
+   "T5": {
+    "unit": "ms",
+    "linux": 2500,
+    "windows": 3500,
+    "kind": "performance_target",
+    "statistic": "p95"
+   },
+   "T6": {
+    "unit": "ms",
+    "linux": 2000,
+    "windows": 3000,
+    "kind": "performance_target",
+    "statistic": "p95"
+   },
+   "T7": {
+    "unit": "s",
+    "linux": 600,
+    "windows": 900,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T8": {
+    "unit": "bytes",
+    "linux": 536870912,
+    "windows": 536870912,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T9": {
+    "unit": "bytes",
+    "linux": 262144,
+    "windows": 262144,
+    "kind": "product_bound",
+    "statistic": "max_json_body_bytes"
+   },
+   "T10": {
+    "unit": "s",
+    "linux": 180,
+    "windows": 240,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T10-RB": {
+    "unit": "s",
+    "linux": 180,
+    "windows": 240,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T11": {
+    "unit": "bytes",
+    "linux": 67108864,
+    "windows": 67108864,
+    "kind": "performance_target",
+    "statistic": "value"
+   },
+   "T12a": {
+    "unit": "ms",
+    "linux": 5000,
+    "windows": 7000,
+    "kind": "performance_target",
+    "statistic": "max"
+   },
+   "T12b": {
+    "unit": "ms",
+    "linux": 3000,
+    "windows": 5000,
+    "kind": "performance_target",
+    "statistic": "max"
+   }
+  }
+ },
+ "inventory_v3": {
+  "required_count": 314,
+  "required_sha256": "2e882bf771dddbedb18793993f95a8043e405f8a695c192e916c72d804f37856",
+  "previous": {
+   "file": "toolvault_required_tests.v2.json",
+   "version": 2,
+   "required_count": 283,
+   "required_sha256": "21503fd7db15edf9fee8b0597293d8a8c1553daf3594813d34fe1a2386b98fbf"
+  },
+  "composition": {
+   "v2": 283,
+   "c4_i0_support_selfcheck": 13,
+   "c4_i0_acceptance_policy": 18
+  },
+  "browser_count": 77
+ }
+}

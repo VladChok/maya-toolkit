@@ -1,0 +1,10 @@
+{
+ "verdict": "FAIL",
+ "problems": [
+  "FAIL: duplicate mandatory subcase A-06/A06-R2/windows"
+ ],
+ "manifest_sha256": "af275dbdc624cc41d80ea6fe4471524c925a2468c9e4cdd0d75fce11992429da",
+ "thresholds_sha256": "22724b08c9d4b002094f2efe7caf42d9ea867bb689f84ae46a3070fd911fbc95",
+ "expected_sha": "c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4",
+ "records": 4
+}

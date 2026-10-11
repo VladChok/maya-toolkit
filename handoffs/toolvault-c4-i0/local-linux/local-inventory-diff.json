@@ -1,0 +1,19 @@
+{
+ "gate": "inventory-diff",
+ "inventory_version": 3,
+ "discovered": 314,
+ "missing": [],
+ "added": [],
+ "environment": {
+  "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "machine": "x86_64",
+  "head": "8a04d2102183dbdf20da8e811ef142478658b551",
+  "worktree_clean": true,
+  "core.autocrlf": "(unset)",
+  "github_run": null,
+  "runner": null
+ },
+ "problems": [],
+ "verdict": "PASS"
+}

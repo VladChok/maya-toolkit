@@ -1,0 +1,139 @@
+[
+ {
+  "control": "00-positive",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": 0,
+  "first": []
+ },
+ {
+  "control": "01-fast-only",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "problems": 74,
+  "first": [
+   "INCOMPLETE: missing workload record for linux",
+   "INCOMPLETE: missing workload record for windows"
+  ]
+ },
+ {
+  "control": "02-missing-workload-windows",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "problems": 37,
+  "first": [
+   "INCOMPLETE: missing workload record for windows",
+   "INCOMPLETE: missing mandatory subcase B-01/B01-DETERMINISM/windows"
+  ]
+ },
+ {
+  "control": "03-missing-subcase",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "problems": 1,
+  "first": [
+   "INCOMPLETE: missing mandatory subcase A-05/V-67c/linux"
+  ]
+ },
+ {
+  "control": "04-duplicate-subcase",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: duplicate mandatory subcase A-06/A06-R2/windows"
+  ]
+ },
+ {
+  "control": "05-wrong-sha",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: record #3 (workload/windows): wrong source SHA 'ffffffffffffffffffffffffffffffffffffffff', expected c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4"
+  ]
+ },
+ {
+  "control": "06-wrong-recipe-hash",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: record #2 (workload/linux): wrong or missing recipe hash for FULL-A"
+  ]
+ },
+ {
+  "control": "07-unapproved-threshold",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "problems": 1,
+  "first": [
+   "INCOMPLETE: threshold contract is not APPROVED: performance cannot PASS, C.4 cannot be ACCEPT"
+  ]
+ },
+ {
+  "control": "08-incomplete-samples",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "problems": 1,
+  "first": [
+   "INCOMPLETE: B-04/B04-C3/linux: incomplete sample count (29 of 30)"
+  ]
+ },
+ {
+  "control": "09-unauthorized-skip",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: C-07/C-07-after_seal/linux: unauthorized SKIP"
+  ]
+ },
+ {
+  "control": "10-missing-os",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "problems": 415,
+  "first": [
+   "INCOMPLETE: missing fast record for windows",
+   "INCOMPLETE: missing workload record for windows"
+  ]
+ },
+ {
+  "control": "11-zero-privacy-coverage",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: D-01F/D01F-COVERAGE/linux: zero or incomplete privacy-scan coverage"
+  ]
+ },
+ {
+  "control": "12-partial-walk",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: B-05/B05-WALK/windows: partial or inconsistent catalog walk {'pages': 249, 'ids': 24900, 'unique_ids': 24900, 'ordered': True, 'terminal': True, 'revision_stable': True}"
+  ]
+ },
+ {
+  "control": "13-diagnostic-substituted",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 1,
+  "first": [
+   "FAIL: fast/linux: diagnostic C-11X substituted for mandatory evidence"
+  ]
+ },
+ {
+  "control": "14-hidden-failure-exit0",
+  "exit": 1,
+  "verdict": "FAIL",
+  "problems": 2,
+  "first": [
+   "FAIL: record #1 (fast/windows): failed assertions hidden behind process exit 0",
+   "FAIL: A-12/A12-RETAINED/windows: outcome FAIL"
+  ]
+ }
+]
