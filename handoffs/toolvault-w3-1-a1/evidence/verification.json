@@ -1,0 +1,1174 @@
+{
+  "review": "TOOLVAULT W3.1-A1",
+  "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+  "baseline": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+  "verdicts": {
+    "W3_A1_01": "ACCEPT / CLOSED",
+    "W3_A1_02": "CONDITIONAL / PARTIALLY CLOSED",
+    "reusable_gate": "CONDITIONAL",
+    "observed_CI": "VERIFIED SUCCESS"
+  },
+  "methods": {
+    "source": "16 baseline test modules verified unchanged by Git blob SHA; 17 actual policy methods identified separately from synthetic source strings.",
+    "logs": "Parsed multiline unittest outputs and paired IDs, outcomes and skip reasons against archived JSON records.",
+    "hash": "SHA-256 of retrieved UTF-8 content; implementation checked with empty string and abc known vectors in preceding independent review.",
+    "static_counterexamples": "JavaScript transcription of evaluate_suite applied to source-derived CPython result shapes. Not a fresh Python CLI execution or CI rerun.",
+    "runtime": "Local exec helper failed before process creation; no local Python or ZIP extraction executed."
+  },
+  "required_inventory": {
+    "inventory": "toolvault-required-tests",
+    "version": 1,
+    "seeded_from": {
+      "commit": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+      "source": "GitHub Actions run 38149062300, Windows full-suite gate record (254 PASS) cross-checked with the Linux record (222 PASS + 32 SKIP)"
+    },
+    "id_format": "unittest id without a leading 'tests.' package prefix: <module>.<Class>.<test>",
+    "update_policy": "Edit only through a reviewed commit: add or remove IDs explicitly, bump 'version', update 'required_sha256' and the counts. The gate never rewrites this file.",
+    "required_count": 254,
+    "required_sha256": "5f0ee153d10e361d5f001f1d404b89c0a4a2274a038085366f74b1cdee6f765b",
+    "windows_only": {
+      "handle_walker": [
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+        "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+        "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error"
+      ],
+      "generation_store": [
+        "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+        "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+        "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+        "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+        "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+        "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11"
+      ]
+    },
+    "browser_modules": [
+      "test_toolvault_registry_browser",
+      "test_toolvault_registry_browser_m1",
+      "test_toolvault_registry_library_v1",
+      "test_toolvault_registry_scroll_v13",
+      "test_toolvault_registry_scroll_v131",
+      "test_toolvault_registry_inspector_v12"
+    ],
+    "browser_count": 77,
+    "required": [
+      "test_toolvault_contracts.ContractTests.test_cross_tool_evidence_reference_rejected",
+      "test_toolvault_contracts.ContractTests.test_fixture_schema_and_references",
+      "test_toolvault_contracts.ContractTests.test_license_clearance_requires_source",
+      "test_toolvault_contracts.ContractTests.test_missing_evidence_reference_rejected",
+      "test_toolvault_contracts.ContractTests.test_missing_package_reference_rejected",
+      "test_toolvault_contracts.ContractTests.test_orphan_fingerprint_rejected",
+      "test_toolvault_contracts.ContractTests.test_reported_test_cannot_prove_runtime_compatibility",
+      "test_toolvault_contracts.ContractTests.test_traversal_and_absolute_source_paths_rejected",
+      "test_toolvault_contracts.ContractTests.test_unknown_states_remain_explicit",
+      "test_toolvault_generation_store.GenerationStoreTests.test_a_b_a2_lineage_and_revision",
+      "test_toolvault_generation_store.GenerationStoreTests.test_append_only_events_and_invalid_transition",
+      "test_toolvault_generation_store.GenerationStoreTests.test_build_failure_aborts_and_keeps_pointer",
+      "test_toolvault_generation_store.GenerationStoreTests.test_concurrent_writers_only_one_publishes",
+      "test_toolvault_generation_store.GenerationStoreTests.test_content_hash_v2_and_no_absolute_path_leak",
+      "test_toolvault_generation_store.GenerationStoreTests.test_corrupt_active_blocks_noop_and_next_publication",
+      "test_toolvault_generation_store.GenerationStoreTests.test_corrupt_rollback_source_fails_closed",
+      "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+      "test_toolvault_generation_store.GenerationStoreTests.test_direct_sql_immutability_and_replace_guards",
+      "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+      "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+      "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+      "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+      "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+      "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+      "test_toolvault_generation_store.GenerationStoreTests.test_file_flush_failure_rolls_back_without_publication_d04",
+      "test_toolvault_generation_store.GenerationStoreTests.test_first_publication_and_registry_v1_projection",
+      "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+      "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+      "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+      "test_toolvault_generation_store.GenerationStoreTests.test_historical_retry_does_not_claim_retired_file_availability",
+      "test_toolvault_generation_store.GenerationStoreTests.test_invalid_batch_does_not_reserve",
+      "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+      "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+      "test_toolvault_generation_store.GenerationStoreTests.test_missing_corrupt_and_replaced_generation_fail_closed",
+      "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11",
+      "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_writers_conflict_without_duplicate_publication",
+      "test_toolvault_generation_store.GenerationStoreTests.test_open_rejects_missing_sql_immutability_guard",
+      "test_toolvault_generation_store.GenerationStoreTests.test_operation_reuse_and_expected_parent_conflict",
+      "test_toolvault_generation_store.GenerationStoreTests.test_pointer_transaction_rollback_and_uncertain_result",
+      "test_toolvault_generation_store.GenerationStoreTests.test_post_open_identity_mismatch_fails_closed",
+      "test_toolvault_generation_store.GenerationStoreTests.test_process_crashes_before_seal_after_seal_and_during_pointer",
+      "test_toolvault_generation_store.GenerationStoreTests.test_quarantine_nonactive_and_sql_immutability",
+      "test_toolvault_generation_store.GenerationStoreTests.test_read_only_registry_rejects_all_mutations_d22",
+      "test_toolvault_generation_store.GenerationStoreTests.test_reader_pins_old_generation_during_publication",
+      "test_toolvault_generation_store.GenerationStoreTests.test_recovery_reports_corrupt_sealed_intent_without_publishing",
+      "test_toolvault_generation_store.GenerationStoreTests.test_replacement_after_sqlite_open_is_detected",
+      "test_toolvault_generation_store.GenerationStoreTests.test_replacement_before_sqlite_open_is_detected",
+      "test_toolvault_generation_store.GenerationStoreTests.test_restart_recovery_and_store_identity",
+      "test_toolvault_generation_store.GenerationStoreTests.test_retention_and_event_limits_fail_closed",
+      "test_toolvault_generation_store.GenerationStoreTests.test_rollback_creates_new_generation_even_when_identical",
+      "test_toolvault_generation_store.GenerationStoreTests.test_same_byte_control_replacement_is_rejected",
+      "test_toolvault_generation_store.GenerationStoreTests.test_same_byte_file_replacement_is_rejected_by_identity",
+      "test_toolvault_generation_store.GenerationStoreTests.test_seal_failure_aborts_and_retains_known_file",
+      "test_toolvault_generation_store.GenerationStoreTests.test_semantic_noop_and_operation_retry",
+      "test_toolvault_generation_store.GenerationStoreTests.test_unknown_private_file_is_reported_not_deleted",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_bounds_and_reparse_rejection",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_duplicate_ids_and_invalid_provenance_rejected",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_external_symlink_rejected_when_supported",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_reported_evidence_is_not_promoted",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_runtime_compatibility_needs_verified_evidence",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_scan_uses_metadata_only_and_stable_ids",
+      "test_toolvault_inventory_adapter.InventoryAdapterTests.test_unknowns_and_existing_catalog_projection",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_content_hash_stable_across_permitted_reorder_receipt_distinct",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_deterministic_candidate_id_and_collision_rejection",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_file_identity_and_cross_volume",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_observation_provenance_ids_ordinals_and_paths",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_empty_batch_and_immutable_input_types",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_filetime_conversion_boundaries",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_hash_domain_separation_and_canonical_scalar_frame",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_invalid_numeric_types_overflow_and_kind",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_missing_directory_ancestor_and_file_as_parent",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_no_tool_family_or_verification_promotion",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_observation_count_and_32_mib_envelope_cap",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_privacy_provenance_and_source_root_restrictions",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_registry_visible_provenance_is_semantic",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_replaced_accepted_batch_cannot_be_projected",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_traversal_unc_drive_device_and_invalid_segments",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unicode_nfc_and_casefold_collisions",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unknown_fields_and_malformed_collections",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unvalidated_batch_cannot_be_projected",
+      "test_toolvault_inventory_intake.SyntheticIntakeTests.test_valid_nested_inventory_and_registry_v1_projection",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_bounded_multi_page_filter_search_sort_and_stable_tie_break",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_bounds_and_duplicate_identifiers",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_builder_rolls_back_and_closes_on_revision_failure",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_catalog_invalid_types_return_400",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_cursor_query_filter_sort_and_revision_binding",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_deterministic_revision_independent_of_input_order_and_time",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_evidence_claim_and_verified_grade_not_promoted",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_foreign_key_and_status_rejection",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_allows_safe_separators_and_keeps_revision_stable",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_rejects_absolute_paths_inside_prose",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_path_leakage_and_unsafe_relative_path_rejected",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_read_only_page_and_unknowns",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_reader_rejects_tampered_revision",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_sql_constraints_enforced_directly",
+      "test_toolvault_inventory_registry.RegistryFoundationTests.test_target_exclusive_and_no_extra_files",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_catalog_and_evidence_pagination",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_long_unicode_cursor_round_trip_and_binding",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_preview_decoded_byte_cap",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_preview_is_literal_and_digest_checked",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_preview_rejects_link_reparse_and_oversize",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_search_filter_sort_is_deterministic",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_source_belongs_to_tool",
+      "test_toolvault_read_api.CatalogBehaviorTests.test_stale_cursor_and_filter_mismatch",
+      "test_toolvault_read_api.HTTPTests.test_404_405_409_415",
+      "test_toolvault_read_api.HTTPTests.test_bounds_and_host_origin",
+      "test_toolvault_read_api.HTTPTests.test_detail_evidence_and_preview",
+      "test_toolvault_read_api.HTTPTests.test_health_and_catalog_contract",
+      "test_toolvault_read_api.HTTPTests.test_traversal_encoded_separator_denied",
+      "test_toolvault_read_api.HTTPTests.test_unicode_pagination_http_boundaries_and_cursor_contract",
+      "test_toolvault_read_api.RegistryHTTPTests.test_actual_256k_response_cap_has_no_partial_json",
+      "test_toolvault_read_api.RegistryHTTPTests.test_all_routes_zero_package_and_private_data",
+      "test_toolvault_read_api.RegistryHTTPTests.test_candidate_only_real_generation_store_and_fail_closed",
+      "test_toolvault_read_api.RegistryHTTPTests.test_concurrent_publication_real_store_pins_one_generation",
+      "test_toolvault_read_api.RegistryHTTPTests.test_connection_failure_before_headers_is_not_answered",
+      "test_toolvault_read_api.RegistryHTTPTests.test_continuation_preserves_raw_request_encoding",
+      "test_toolvault_read_api.RegistryHTTPTests.test_disconnect_after_response_started_sends_nothing_more",
+      "test_toolvault_read_api.RegistryHTTPTests.test_empty_query_marker_means_no_parameters",
+      "test_toolvault_read_api.RegistryHTTPTests.test_explicit_provider_and_fixture_default",
+      "test_toolvault_read_api.RegistryHTTPTests.test_failure_before_response_still_returns_503",
+      "test_toolvault_read_api.RegistryHTTPTests.test_limits_head_methods_and_validation",
+      "test_toolvault_read_api.RegistryHTTPTests.test_pin_alive_during_serialization_and_closed_on_errors",
+      "test_toolvault_read_api.RegistryHTTPTests.test_pin_closes_after_server_tail_not_before_client_read",
+      "test_toolvault_read_api.RegistryHTTPTests.test_revision_cursor_binding_and_a_b_a2",
+      "test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_bounded_catalog_sql_count_and_read_only_connection",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_candidate_only_catalog_is_empty",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_category_counts_are_distinct_family_units",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_claim_limit_30_31_and_scope",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_cursor_compatibility_and_route_revision_binding",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_scope_and_page_limit",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_zero_twenty_twenty_one_and_continuation",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_generation_specific_revision_a_b_a2",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_malformed_mismatched_and_stale_cursors",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_no_private_references_or_source_content",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_one_and_multiple_packages_preserve_unknowns",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_package_limit_30_31",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_rejects_non_registry_and_invalid_inputs",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_stable_sort_filter_and_bounded_page",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_verified_status_requires_registry_evidence_gate",
+      "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_zero_package_family_and_unknowns",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active",
+      "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_dom_safe_rendering_and_no_dynamic_code",
+      "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_keyboard_support_present",
+      "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_markup_labels_single_module_and_no_tabs",
+      "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_module_imports_resolve_inside_the_allow_list",
+      "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_semantics_kept_separate",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_allow_lists_are_exact",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_api_behavior_unchanged",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_hides_registry_assets",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_keeps_p10_routes_byte_for_byte",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_head_matches_get_without_body",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_nothing_else_is_served",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_registry_mode_serves_registry_page_and_modules",
+      "test_toolvault_registry_ui_static.StaticServingTests.test_static_rejects_parameters_and_mutation",
+      "test_toolvault_ui.UITests.test_desktop_grid_tracks_fit_narrow_viewports",
+      "test_toolvault_ui.UITests.test_responsive_tokens_and_fixture_privacy",
+      "test_toolvault_ui.UITests.test_semantic_markup_labels_and_module",
+      "test_toolvault_ui.UITests.test_source_rendering_is_text_only_and_no_imports",
+      "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+      "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+      "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+      "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+      "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+      "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+      "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error"
+    ]
+  },
+  "inventory_checks": {
+    "required_count": 254,
+    "unique": 254,
+    "sorted": true,
+    "allNormalized": true,
+    "computedSha256": "5f0ee153d10e361d5f001f1d404b89c0a4a2274a038085366f74b1cdee6f765b",
+    "matchesDeclaredDigest": true,
+    "exactW3SeedIDs": true,
+    "windows_count": 32,
+    "exactW3WindowsIDs": true,
+    "browser_count": 77,
+    "policy_count": 17,
+    "policyIds": [
+      "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+      "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+      "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+      "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+      "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+      "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+      "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+      "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+      "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero"
+    ]
+  },
+  "windows_checks": {
+    "explicit32": true,
+    "explicitIdsEqual": true,
+    "linuxSkippedIdsEqual": true,
+    "windowsRawSkipCount": 0,
+    "windowsOnlyPassInFull": true,
+    "noSkippedHolderOrSubtestInActual": true
+  },
+  "browser_groups": {
+    "test_toolvault_registry_browser": [
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll",
+      "test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser"
+    ],
+    "test_toolvault_registry_browser_m1": [
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard",
+      "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap"
+    ],
+    "test_toolvault_registry_inspector_v12": [
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding",
+      "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion"
+    ],
+    "test_toolvault_registry_library_v1": [
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown",
+      "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths"
+    ],
+    "test_toolvault_registry_scroll_v13": [
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode",
+      "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable"
+    ],
+    "test_toolvault_registry_scroll_v131": [
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active",
+      "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active"
+    ]
+  },
+  "policy_ids": [
+    "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+    "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+    "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+    "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero"
+  ],
+  "live_log_checks": {
+    "linux": {
+      "logRows": 271,
+      "recordRows": 271,
+      "uniqueRecordIds": 271,
+      "exactAllSourceIDs": true,
+      "missingRecordInLiveLog": [],
+      "mismatchedOutcome": [],
+      "additionsEqual17PolicyIds": true,
+      "policyAllPass": true,
+      "browserAllPass": true,
+      "counts": {
+        "PASS": 239,
+        "SKIP": 32
+      }
+    },
+    "windows": {
+      "logRows": 271,
+      "recordRows": 271,
+      "uniqueRecordIds": 271,
+      "exactAllSourceIDs": true,
+      "missingRecordInLiveLog": [],
+      "mismatchedOutcome": [],
+      "additionsEqual17PolicyIds": true,
+      "policyAllPass": true,
+      "browserAllPass": true,
+      "counts": {
+        "PASS": 271
+      }
+    }
+  },
+  "archived_record_checks": [
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-linux/gate-linux-fixtures.json",
+      "git_blob": "4b51d23852fd48a293a6fbb80050c373399658e0",
+      "sha256_utf8": "008e81a900a8015cead83ae495438f9ced353765d5cd62e03b5c2f7f59492f58",
+      "gate": "fixtures",
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343",
+      "files": {
+        "toolvault/fixtures/catalog-v0.1.json": {
+          "worktree_sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+          "blob_sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+          "eol": "i/lf    w/lf    attr/-text            ",
+          "text_attr": "unset"
+        },
+        "toolvault/fixtures/sources/sample.py.txt": {
+          "worktree_sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+          "blob_sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+          "eol": "i/lf    w/lf    attr/-text            ",
+          "text_attr": "unset"
+        }
+      },
+      "preview_status": 200
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-linux/gate-linux-http.json",
+      "git_blob": "0cc9a85974f1a21c9cc0950f19adcc7b6ff4b465",
+      "sha256_utf8": "bc785cb2ac25d178ba9f90f6fc08a20ff0d0b9cd035e3d1bc708663de5597d2d",
+      "gate": "http",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343",
+      "http_all_true": true
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-linux/gate-linux-suite.json",
+      "git_blob": "614b5f86c63c75738b92693e774b459c6116248e",
+      "sha256_utf8": "3b9d358e7c7d848930501e83336c28e6e7ff417d90eb43aba87e2737457e3c2c",
+      "gate": "suite-linux",
+      "counts": {
+        "PASS": 239,
+        "SKIP": 32
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343",
+      "inventory": {
+        "inventory_version": 1,
+        "required": 254,
+        "required_present": 254,
+        "additions": [
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+          "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+          "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+        ],
+        "skipped": 32
+      }
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-windows/gate-windows-fixtures.json",
+      "git_blob": "86ef284e453a2e7e893ce6a9410696fe1ddc4143",
+      "sha256_utf8": "cd20a09244245f59d1bd0de48d30b836b73c176ea31482876be09bfb02611580",
+      "gate": "fixtures",
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343",
+      "files": {
+        "toolvault/fixtures/catalog-v0.1.json": {
+          "worktree_sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+          "blob_sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+          "eol": "i/lf    w/lf    attr/-text            ",
+          "text_attr": "unset"
+        },
+        "toolvault/fixtures/sources/sample.py.txt": {
+          "worktree_sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+          "blob_sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+          "eol": "i/lf    w/lf    attr/-text            ",
+          "text_attr": "unset"
+        }
+      },
+      "preview_status": 200
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-windows/gate-windows-http.json",
+      "git_blob": "e139d4468d29f327d742a9a202bfb9ac43127b57",
+      "sha256_utf8": "fd3c47248a55af0a04079498e6477dc443626884e16590497f3191580080f5cc",
+      "gate": "http",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343",
+      "http_all_true": true
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-windows/gate-windows-only.json",
+      "git_blob": "c548d6c1d3ceac32396049314df5423b1b89cfb3",
+      "sha256_utf8": "4590b90e0b4eeaf6ad86881424bb721549e8ac505bbdffed2eb66365af50ae26",
+      "gate": "windows-only",
+      "counts": {
+        "PASS": 32
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343"
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/gate-windows/gate-windows-suite.json",
+      "git_blob": "0526a2dd1209cb7d20c137c7da3f1a52bdb06450",
+      "sha256_utf8": "7c79025b785cdb1b04b27993c71e15e52ff620b8673786a3aa6b1b62c232f322",
+      "gate": "suite-windows",
+      "counts": {
+        "PASS": 271
+      },
+      "verdict": "PASS",
+      "problems": [],
+      "head": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7",
+      "run": "38152099343",
+      "inventory": {
+        "inventory_version": 1,
+        "required": 254,
+        "required_present": 254,
+        "additions": [
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+          "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+          "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+          "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+          "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+        ],
+        "skipped": 0
+      }
+    },
+    {
+      "path": "handoffs/toolvault-w3-1/ci/run-38152099343/run.json",
+      "git_blob": "6f641ab95262e80a5d823eab531b280965ca429d",
+      "sha256_utf8": "37300b3c14e98406718f4e701174666d40c742c502ad69b80550292802afbab6"
+    }
+  ],
+  "artifact_checks": [
+    {
+      "id": 11707590333,
+      "name": "gate-windows",
+      "size": 9840,
+      "digest": "sha256:63f199e685c4f488760d6efb671d92b6cbf777bbe5a630d91e9ccf1495e9889e",
+      "run": {
+        "id": 38152099343,
+        "repository_id": 1410338770,
+        "head_repository_id": 1410338770,
+        "head_branch": "codex/toolvault-w3-1-gate-hardening",
+        "head_sha": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7"
+      },
+      "uploadLogMatches": true,
+      "expired": false,
+      "expires_at": "2026-11-10T15:42:31Z"
+    },
+    {
+      "id": 11707181752,
+      "name": "gate-linux",
+      "size": 8521,
+      "digest": "sha256:6e62b1b65c60d4dc7d24aa05e7f4faf818c5a78047355fc4305b265ad6356986",
+      "run": {
+        "id": 38152099343,
+        "repository_id": 1410338770,
+        "head_repository_id": 1410338770,
+        "head_branch": "codex/toolvault-w3-1-gate-hardening",
+        "head_sha": "ae357f3ad2d5d648f9e08d13bf8be3faf59888d7"
+      },
+      "uploadLogMatches": true,
+      "expired": false,
+      "expires_at": "2026-11-10T15:41:07Z"
+    }
+  ],
+  "static_policy_analysis": {
+    "evaluator_javascript": "(rows, platformName, inv) => {\n const normalize=id=>id.startsWith(\"tests.\")?id.slice(6):id;\n const rejected=new Set([\"FAIL\",\"ERROR\",\"XPASS\",\"XFAIL\"]);\n const reasons=new Set([\"Windows NTFS process proof\",\"Windows ABI requires Windows\",\"real Windows proof requires Windows\"]);\n const problems=rows.filter(r=>rejected.has(r.outcome)).map(r=>r.outcome+\" \"+r.id);\n const tests=rows.filter(r=>!r.id.includes(\" (\"));\n const ids=tests.map(r=>normalize(r.id)), counts=new Map();\n for(const id of ids)counts.set(id,(counts.get(id)||0)+1);\n for(const [id,n]of [...counts].sort())if(n>1)problems.push(\"duplicate test ID \"+id+\" (\"+n+\"x)\");\n const required=new Set(inv.required),present=new Set(ids),browser=new Set(inv.required.filter(id=>inv.browser_modules.includes(id.split(\".\")[0])));\n for(const id of [...required].sort())if(!present.has(id))problems.push(\"missing \"+(browser.has(id)?\"browser test\":\"required test\")+\" \"+id);\n const skipped=new Map(tests.filter(r=>r.outcome===\"SKIP\").map(r=>[normalize(r.id),r.detail]));\n const windowsOnly=new Set([...inv.windows_only.handle_walker,...inv.windows_only.generation_store]);\n if(platformName===\"windows\"){for(const [id,reason]of [...skipped].sort())problems.push(\"unexpected skip on Windows: \"+id+\" (\"+reason+\")\");}\n else {for(const [id,reason]of [...skipped].sort()){if(!windowsOnly.has(id))problems.push(\"skip outside the Windows-only inventory: \"+id+\" (\"+reason+\")\");if(windowsOnly.has(id)&&!reasons.has(reason))problems.push(\"Windows-only skip with an unexpected reason: \"+id+\" (\"+reason+\")\");}for(const id of [...windowsOnly].sort())if(present.has(id)&&!skipped.has(id))problems.push(\"Windows-only test did not skip off Windows: \"+id);}\n return {verdict:problems.length?\"FAIL\":\"PASS\",exitCodeFromWrite:problems.length?1:0,problems,summary:{required:required.size,required_present:[...required].filter(id=>present.has(id)).length,additions:[...present].filter(id=>!required.has(id)).sort(),skipped:skipped.size},rawCounts:rows.reduce((a,r)=>(a[r.outcome]=(a[r.outcome]||0)+1,a),{})};\n}",
+    "probes": [
+      {
+        "name": "actual rows",
+        "platform": "linux",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 32
+          },
+          "rawCounts": {
+            "PASS": 239,
+            "SKIP": 32
+          }
+        }
+      },
+      {
+        "name": "CLI-control class setup skipped",
+        "platform": "linux",
+        "method": "Source-derived CPython _ErrorHolder row; six optional control methods absent",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 32
+          },
+          "rawCounts": {
+            "PASS": 233,
+            "SKIP": 33
+          }
+        }
+      },
+      {
+        "name": "additional parameterized subtest skipped",
+        "platform": "linux",
+        "method": "Source-derived CPython _SubTest row; parent addition has no success row",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 32
+          },
+          "rawCounts": {
+            "PASS": 239,
+            "SKIP": 33
+          }
+        }
+      },
+      {
+        "name": "all 17 policy tests absent",
+        "platform": "linux",
+        "method": "Remove only optional policy module rows, preserve 254 required IDs",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [],
+            "skipped": 32
+          },
+          "rawCounts": {
+            "PASS": 222,
+            "SKIP": 32
+          }
+        }
+      },
+      {
+        "name": "four rejected outcomes",
+        "platform": "linux",
+        "result": {
+          "FAIL": {
+            "verdict": "FAIL",
+            "problems": [
+              "FAIL test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          },
+          "ERROR": {
+            "verdict": "FAIL",
+            "problems": [
+              "ERROR test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          },
+          "XPASS": {
+            "verdict": "FAIL",
+            "problems": [
+              "XPASS test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          },
+          "XFAIL": {
+            "verdict": "FAIL",
+            "problems": [
+              "XFAIL test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          }
+        }
+      },
+      {
+        "name": "actual rows",
+        "platform": "windows",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 0
+          },
+          "rawCounts": {
+            "PASS": 271
+          }
+        }
+      },
+      {
+        "name": "CLI-control class setup skipped",
+        "platform": "windows",
+        "method": "Source-derived CPython _ErrorHolder row; six optional control methods absent",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 0
+          },
+          "rawCounts": {
+            "PASS": 265,
+            "SKIP": 1
+          }
+        }
+      },
+      {
+        "name": "additional parameterized subtest skipped",
+        "platform": "windows",
+        "method": "Source-derived CPython _SubTest row; parent addition has no success row",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 0
+          },
+          "rawCounts": {
+            "PASS": 271,
+            "SKIP": 1
+          }
+        }
+      },
+      {
+        "name": "all 17 policy tests absent",
+        "platform": "windows",
+        "method": "Remove only optional policy module rows, preserve 254 required IDs",
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [],
+            "skipped": 0
+          },
+          "rawCounts": {
+            "PASS": 254
+          }
+        }
+      },
+      {
+        "name": "four rejected outcomes",
+        "platform": "windows",
+        "result": {
+          "FAIL": {
+            "verdict": "FAIL",
+            "problems": [
+              "FAIL test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          },
+          "ERROR": {
+            "verdict": "FAIL",
+            "problems": [
+              "ERROR test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          },
+          "XPASS": {
+            "verdict": "FAIL",
+            "problems": [
+              "XPASS test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          },
+          "XFAIL": {
+            "verdict": "FAIL",
+            "problems": [
+              "XFAIL test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only"
+            ]
+          }
+        }
+      },
+      {
+        "name": "required class tearDownClass raises SkipTest after successful tests",
+        "platform": "linux",
+        "method": "CPython suite._tearDownPreviousClass -> _createClassOrModuleLevelException -> result.addSkip(_ErrorHolder(...)). All required method PASS/SKIP results already recorded.",
+        "row": {
+          "id": "tearDownClass (test_toolvault_read_api.RegistryHTTPTests)",
+          "outcome": "SKIP",
+          "detail": "synthetic teardown unavailable"
+        },
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 32
+          },
+          "rawCounts": {
+            "PASS": 239,
+            "SKIP": 33
+          }
+        }
+      },
+      {
+        "name": "required class tearDownClass raises SkipTest after successful tests",
+        "platform": "windows",
+        "method": "CPython suite._tearDownPreviousClass -> _createClassOrModuleLevelException -> result.addSkip(_ErrorHolder(...)). All required method PASS/SKIP results already recorded.",
+        "row": {
+          "id": "tearDownClass (test_toolvault_read_api.RegistryHTTPTests)",
+          "outcome": "SKIP",
+          "detail": "synthetic teardown unavailable"
+        },
+        "result": {
+          "verdict": "PASS",
+          "exitCodeFromWrite": 0,
+          "problems": [],
+          "summary": {
+            "required": 254,
+            "required_present": 254,
+            "additions": [
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero",
+              "test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition",
+              "test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero",
+              "test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed"
+            ],
+            "skipped": 0
+          },
+          "rawCounts": {
+            "PASS": 271,
+            "SKIP": 1
+          }
+        }
+      }
+    ],
+    "stdlib_sources": [
+      {
+        "url": "https://github.com/python/cpython/blob/v3.13.16/Lib/unittest/suite.py",
+        "sha256_utf8": "ed2da92bc9f97c53403ee2d3d12cc53b16a96e85d596ebc887b5a93458f3f6bc",
+        "relevant_lines": [
+          233,
+          238,
+          285,
+          328
+        ]
+      },
+      {
+        "url": "https://github.com/python/cpython/blob/v3.13.16/Lib/unittest/case.py",
+        "sha256_utf8": "ce2499ee6f34a9e6e24f11ae1e2f02e71a3529cca03d5488f0bdcfea8d5d8481",
+        "relevant_lines": [
+          54,
+          616,
+          1457
+        ]
+      }
+    ]
+  },
+  "live_logs": [
+    {
+      "os": "linux",
+      "job_id": 114507479936,
+      "sha256_utf8": "83e3e13ccd4514eece0611f736d4b453ece58ef2a5ed458f0b9751036f2de1d2",
+      "characters": 117217,
+      "parsed_result_rows_including_explicit_windows_gate": 271
+    },
+    {
+      "os": "windows",
+      "job_id": 114507479669,
+      "sha256_utf8": "ef8b77bd87074a80198cc7fecd9e433626f104a0b191f36d41ab8ead1e8d1d68",
+      "characters": 115181,
+      "parsed_result_rows_including_explicit_windows_gate": 303
+    }
+  ],
+  "review_actions": {
+    "product_writes": 0,
+    "test_changes": 0,
+    "CI_changes": 0,
+    "CI_reruns": 0,
+    "merge": 0,
+    "PR_edits": 0,
+    "C4_work": 0
+  }
+}
