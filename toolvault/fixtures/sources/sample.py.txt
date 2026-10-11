@@ -1,0 +1,3 @@
+# Synthetic ToolVault fixture. Display only; never execute.
+message = "<script>window.TOOLVAULT_EXECUTED = true</script>"
+label = "A synthetic Python shelf helper"

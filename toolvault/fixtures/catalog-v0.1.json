@@ -1,0 +1,237 @@
+{
+  "schema_version": "0.1",
+  "tools": [
+    {
+      "tool_id": "synthetic-python",
+      "display_name": "Sample Python Shelf Helper",
+      "category_ids": [
+        "shelf",
+        "python"
+      ],
+      "summary": "Synthetic Python text used to test safe source preview.",
+      "kind": "python",
+      "package_version_ids": [
+        "pkg-python-v1"
+      ],
+      "evidence_ids": [
+        "ev-python-source",
+        "ev-python-report"
+      ]
+    },
+    {
+      "tool_id": "synthetic-mel",
+      "display_name": "Sample MEL Menu",
+      "category_ids": [
+        "menu",
+        "mel"
+      ],
+      "summary": "Synthetic MEL catalog entry with no previewable source.",
+      "kind": "mel",
+      "package_version_ids": [
+        "pkg-mel-v1"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "tool_id": "synthetic-plugin",
+      "display_name": "Sample Native Plugin",
+      "category_ids": [
+        "plugin"
+      ],
+      "summary": "Synthetic native plugin metadata without binary content.",
+      "kind": "plugin",
+      "package_version_ids": [
+        "pkg-plugin-v1"
+      ],
+      "evidence_ids": []
+    }
+  ],
+  "package_versions": [
+    {
+      "package_version_id": "pkg-python-v1",
+      "tool_id": "synthetic-python",
+      "version_label": "0.1 synthetic",
+      "source_ids": [
+        "source-python"
+      ],
+      "entrypoint_descriptors": [
+        "Shelf command descriptor only; never execute"
+      ],
+      "declared_dependencies": [],
+      "declared_maya_versions": [
+        "unknown"
+      ],
+      "manifest_origin": "synthetic_fixture"
+    },
+    {
+      "package_version_id": "pkg-mel-v1",
+      "tool_id": "synthetic-mel",
+      "version_label": "0.1 synthetic",
+      "source_ids": [],
+      "entrypoint_descriptors": [
+        "MEL menu descriptor only; never execute"
+      ],
+      "declared_dependencies": [],
+      "declared_maya_versions": [
+        "unknown"
+      ],
+      "manifest_origin": "synthetic_fixture"
+    },
+    {
+      "package_version_id": "pkg-plugin-v1",
+      "tool_id": "synthetic-plugin",
+      "version_label": "0.1 synthetic",
+      "source_ids": [],
+      "entrypoint_descriptors": [
+        "Native plugin descriptor only; never load"
+      ],
+      "declared_dependencies": [],
+      "declared_maya_versions": [
+        "unknown"
+      ],
+      "manifest_origin": "synthetic_fixture"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-python",
+      "package_version_id": "pkg-python-v1",
+      "origin_kind": "fixture",
+      "root_id": "fixture_sources",
+      "relative_path": "sample.py.txt",
+      "availability": "available",
+      "content_type": "text/plain"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-python-source",
+      "subject_type": "tool",
+      "subject_id": "synthetic-python",
+      "claim": "Synthetic source fixture is present.",
+      "grade": "source_located",
+      "origin_ref": "fixture:p10.3/source-python",
+      "recorded_at": "2026-10-10",
+      "limitations": [
+        "Synthetic fixture only",
+        "No runtime verification"
+      ]
+    },
+    {
+      "evidence_id": "ev-python-report",
+      "subject_type": "tool",
+      "subject_id": "synthetic-python",
+      "claim": "Synthetic report says a test passed; it was not reproduced.",
+      "grade": "reported_test",
+      "origin_ref": "fixture:p10.3",
+      "recorded_at": "2026-10-10",
+      "limitations": [
+        "Synthetic report only",
+        "No runtime verification"
+      ]
+    }
+  ],
+  "source_fingerprints": [
+    {
+      "source_id": "source-python",
+      "algorithm": "sha256",
+      "digest": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+      "digest_scope": "current_file",
+      "observed_at": "2026-10-10",
+      "evidence_id": "ev-python-source"
+    }
+  ],
+  "compatibility_assessments": [
+    {
+      "assessment_id": "compat-python",
+      "target": {
+        "maya": "2026.3",
+        "os": "any",
+        "python": "3"
+      },
+      "verdict": "unknown",
+      "basis": "declared",
+      "evidence_ids": [],
+      "package_version_id": "pkg-python-v1",
+      "assessed_at": "2026-10-10"
+    },
+    {
+      "assessment_id": "compat-mel",
+      "target": {
+        "maya": "2026.3",
+        "os": "any",
+        "python": "not_applicable"
+      },
+      "verdict": "unknown",
+      "basis": "declared",
+      "evidence_ids": [],
+      "package_version_id": "pkg-mel-v1",
+      "assessed_at": "2026-10-10"
+    },
+    {
+      "assessment_id": "compat-plugin",
+      "target": {
+        "maya": "2026.3",
+        "os": "unknown",
+        "python": "not_applicable"
+      },
+      "verdict": "unknown",
+      "basis": "static",
+      "evidence_ids": [],
+      "package_version_id": "pkg-plugin-v1",
+      "assessed_at": "2026-10-10"
+    }
+  ],
+  "license_assessments": [
+    {
+      "status": "unknown",
+      "spdx_id": null,
+      "source_url": null,
+      "attribution": null,
+      "evidence_ids": [],
+      "package_version_id": "pkg-python-v1"
+    },
+    {
+      "status": "unknown",
+      "spdx_id": null,
+      "source_url": null,
+      "attribution": null,
+      "evidence_ids": [],
+      "package_version_id": "pkg-mel-v1"
+    },
+    {
+      "status": "unknown",
+      "spdx_id": null,
+      "source_url": null,
+      "attribution": null,
+      "evidence_ids": [],
+      "package_version_id": "pkg-plugin-v1"
+    }
+  ],
+  "installed_states": [
+    {
+      "state": "unknown",
+      "observation_method": "not_observed",
+      "observed_at": null,
+      "evidence_ids": [],
+      "installation_id": "observation-synthetic-python",
+      "package_version_id": "pkg-python-v1"
+    },
+    {
+      "state": "unknown",
+      "observation_method": "not_observed",
+      "observed_at": null,
+      "evidence_ids": [],
+      "installation_id": "observation-synthetic-mel",
+      "package_version_id": "pkg-mel-v1"
+    },
+    {
+      "state": "unknown",
+      "observation_method": "not_observed",
+      "observed_at": null,
+      "evidence_ids": [],
+      "installation_id": "observation-synthetic-plugin",
+      "package_version_id": "pkg-plugin-v1"
+    }
+  ]
+}
