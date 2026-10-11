@@ -1,0 +1,4 @@
+fixtures --require-autocrlf --out ..\gate-local-win-fixtures.json exit=0
+windows-only --out ..\gate-local-win-only.json exit=0
+http --out ..\gate-local-win-http.json exit=0
+suite --platform windows --out ..\gate-local-win-suite.json exit=0

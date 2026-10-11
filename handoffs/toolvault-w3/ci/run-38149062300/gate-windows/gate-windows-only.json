@@ -1,0 +1,213 @@
+{
+ "gate": "windows-only",
+ "tests_run": 32,
+ "counts": {
+  "PASS": 32
+ },
+ "environment": {
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.13.16",
+  "machine": "AMD64",
+  "head": "81bd68b3aaf37c38207733fd09eb37efcc6ee635",
+  "worktree_clean": false,
+  "core.autocrlf": "true",
+  "github_run": "38149062300",
+  "runner": "GitHub Actions 1000000128"
+ },
+ "results": [
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.0
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.0
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.0
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.0
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.0
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.004
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.001
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.003
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.01
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.01
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.002
+  },
+  {
+   "id": "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 0.001
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.184
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.582
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.612
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.627
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.623
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.217
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.553
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 2.201
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.098
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.438
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.1
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.023
+  },
+  {
+   "id": "tests.test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11",
+   "outcome": "PASS",
+   "detail": "",
+   "seconds": 1.55
+  }
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}
