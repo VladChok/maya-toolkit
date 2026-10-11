@@ -9,7 +9,7 @@
 | Ref | Value |
 | --- | --- |
 | Product/CI baseline | `705020b2f090e4579eaa608542538298a654b1e5` (accepted W3.2 gate) |
-| Amends | C.4-D0 `04817ec2801d3f2be9727ff5637cf1adb61dc97d`. This file is updated in place; there is no competing plan. |
+| Amends | C.4-D0 `04817ec2801d3f2be9727ff5637cf1adb61dc97d` → C.4-D0.1 `60a95353b312dca7aa2f0efa744fa50eafb019e6` → **C.4-D0.1b** (this revision). The file is updated in place; there is no competing plan. |
 | Review closed by this amendment | [C4-D0-A1 @ dc041ad](https://github.com/VladChok/maya-toolkit/blob/dc041ad8b122040ecaabe5e192936fd6142448bc/handoffs/toolvault-c4-d0-a1/C4-PLAN-INDEPENDENT-REVIEW.md), findings 01–10 |
 
 **Nature of the numbers in this document.** Every number is one of three kinds:
@@ -34,6 +34,15 @@ Nothing here is a measured result.
 | A1-08: metrics, thresholds, budgets | P2 | §5, §8, §12 |
 | A1-09: B10 causality, bounded diagnostics | P2 | §6 (E-01 to E-05, decision rule, DX) |
 | A1-10: inventory v3 write-set | P2 | §10 |
+
+**C.4-D0.1b narrow corrections.** Friday's correction request; no other D0.1 decision changes.
+
+| Item | Correction | Where |
+| --- | --- | --- |
+| 1 (P1) | The A-06 recipe in D0.1 could not reach 2,048/2,049 bytes: at most 422 B incoming and 656 B next. FX-URI had too few matches for a nonterminal replacement cursor. Replaced with a frozen recipe whose arithmetic reaches the exact boundary, and FX-URI now has 130 matches. | §2.6 FX-URI, §3.1 A-06 recipe, Table V rows 64–66, §3.4 |
+| 2 | Every grouped vector row is split into stable executable subcase IDs. Logical and executed counts are stated. The validator requires every subcase. | Table V, §3.4, §7 |
+| 3 | FX-WORST IDs, categories and payload frozen by formula; byte sizes computed. | §2.6 FX-WORST |
+| 4 | Cross-check: unchanged items listed. | §3.5 |
 
 ---
 
@@ -272,8 +281,8 @@ Both use `manual_record` and `UNKNOWN` trust.
 | --- | --- |
 | FX-UI | 300 families `fam-000…299` and 12 categories. `fam-000` has 30 packages (detail 200). `fam-001` has 31 packages (detail 413). `fam-002` has 100 evidence items, 0 packages (detail 200: 20 inline + 80 continuation). Unicode tie set: `fam-010…013` named `Éclair`, `éclair`, `Eclair`, `ÉCLAIR`, so the casefold ties are ordered by `family_id`. Package IDs are unique per family (`pkg-<fam>-nn`); the existing helper's restart at 0 is not reused. |
 | FX-BOUND | `fb-pkg30` (30 packages), `fb-pkg31` (31), `fb-clm30` (30 family claims), `fb-clm31` (31), `fb-ev21` (21 evidence: 20 + 1). Independent IDs. |
-| FX-WORST | 120 families. ID `w-` + 62 × `x`… made unique (64 characters). `display_name` = 115 × `😀` + `" [gA]"` (120 characters). `description` = 507 × `😀` + `" [gA]"` (512 characters). 32 categories of 64 characters each. Assertion: the `limit=100` body exceeds 262,144 B → 413; the `limit=30` body fits → 200. Both are computed before the test from the frozen JSON. Plus one family with 100 evidence items × 8 limitations × 512 characters, so evidence `limit=100` exceeds the cap. |
-| FX-URI | 40 families whose description contains the 128-character ASCII token `T128` (`c4u` + 125 × `q`). This guarantees a next page for the query. |
+| FX-WORST | **Catalog families (120):** `family_id = "w-" + "x"×59 + f"{n:03d}"` for n = 0…119 (64 characters, `[A-Za-z0-9_-]`, unique). `display_name = "😀"×115 + " [gA]"` (120 code points). `description = "😀"×507 + " [gA]"` (512 code points). `category_ids` = `"k" + f"{c:02d}" + "y"×61` for c = 0…31 (32 IDs of 64 characters, ordinals 0…31). Status UNKNOWN / UNKNOWN; no packages, evidence or claims; `provenance_id=prov-c4-worst`. **Evidence family:** `"wev-" + "e"×60` (64 characters), `display_name = "😀"×115 + " [gE]"`, one category `k00…`; 100 evidence `wev-ev-000…099`, each with 8 limitations of `"L"×512`, `claim="Worst evidence [gE]"`, `recorded_at="2026-03-01"`. It sorts after every `w-x…` ID (`'-' < 'e'`), so it is outside the first 100 catalog items. **Computed body sizes** (independent JSON serialization of the frozen items; revision placeholder of 64 hex characters): catalog `limit=100` = **494,541 B** > 262,144 → 413 `response_too_large`; catalog `limit=30` = **148,600 B** → 200. Evidence `limit=100` > 400,000 B (8 × 512 × 100 limitation bytes alone) → 413; evidence `limit=30` → 200. The test recomputes these from the built fixture before asserting. |
+| FX-URI | **130 matching families** `fu-000…129` (`display_name=f"URI {n:03d} [gA]"`, so name order equals n). Each `description = Q + " [gA]"`, where **Q = "😀" × 128** (128 code points, the `query` maximum; UTF-8 4 bytes each). Each has the single category **`CU = "c4ucat" + "z"×58`** (64 characters). **10 decoys** `fu-d00…d09`, without Q, with category `cat-other`. The A-06 query (Q plus category `CU`) therefore matches exactly 130 families: nonterminal at cursor indexes 30 and 70, terminal at 120. |
 | FX-CAN | FX-UI plus the hidden canaries of §3.3 and the public positive controls. |
 | GEN-A / B / A₂ / B₂ (small) | FX-UI as A. B removes `fam-290…299`, renames `fam-1xx`, and swaps the tag. A₂ / B₂ are the same content as A / B under new generation IDs. |
 
@@ -300,20 +309,52 @@ Both use `manual_record` and `UNKNOWN` trust.
 | A-13 | H-REAL (fresh); H-SWITCH FX-UI | **Error states.** <br>1. Fresh H-REAL: UI shows Registry unavailable (503) with no data. <br>2. After its first publication and an explicit Retry or Reload: a successful **empty** catalog. <br>3. H-SWITCH `fam-001`: the "exceeds the server display bound" detail state (exact text from `registry-app.js`); no fabricated package list; the list stays usable. | Data fabricated, or a dead UI |
 | A-15 | — | **Compatibility:** the full gate at the implementation HEAD. Inventory v3 = all 283 v2 IDs (32 Windows-only, 77 original browser tests, 29 policy tests; semantics unchanged) + the approved C.4 fast IDs. Total = 283 + N; browser count = 77 + C.4 browser tests. JS 46/46, HTTP 24/24 and the fixtures gate also pass. | Any gate FAIL |
 
-**A-06 construction rule.**
+**A-06 frozen boundary recipe** (H-SWITCH FX-URI; analytic arithmetic, nothing executed)
 
-- Targets are ASCII. Query characters are UTF-8 percent-encoded.
-- Budgets: incoming target ≤ 2,048 bytes. Catalog query ≤ 2,032 (2,048 − len(`/api/v1/catalog`) − 1). Other routes ≤ 1,024.
-- Request: `/api/v1/catalog?query=<T128, its first e characters percent-encoded>&limit=<30 with z leading zeros>` (`_number` accepts leading zeros up to 9 digits). This gives 1-byte granularity.
-- The next target is the incoming target + `&cursor=` + C. C is computed independently: base64url without padding of the canonical `{"index","revision","signature"}` JSON (226 characters at index 30).
-- e and z are chosen so the next target is exactly **2,048 → 200** with a cursor, and **2,049 → 414** `Next page URI is too long`. In both cases the incoming target is valid and a next page exists (40 matches > 30).
-- Replacement case: the incoming target already contains `cursor=C1` (index 30); the server replaces it by C2 (index 60, same length). Assert byte-exact preservation of raw parameter names and order (`_next_catalog_target`).
-- Separate cases:
-  - incoming target 2,049 → 414 `Request URI too long`;
-  - categories query 1,025 → 414 `Query is too long`;
-  - *computed:* on catalog, the 2,032-byte query cap coincides with the 2,048-byte target cap. A 2,033-byte catalog query is always rejected first by the target check (`Request URI too long`), so the catalog "Query is too long" branch is unreachable. This is recorded analytically and not tested;
-  - terminal page: no cursor, no 414.
-- *Computed:* a next-page 414 on evidence or categories is unreachable when the incoming query passes. The maximum parameter set is about 300 B + 236 B < 1,024. This is recorded analytically and not tested.
+*Source rules* (`read_api.py`):
+
+- The incoming check rejects `len(self.path) > 2048` with "Request URI too long".
+- After a page, `_next_catalog_target` keeps the incoming raw target. It replaces an existing `cursor` field in place, or appends `&cursor=<C>`. It then rejects `len(next_target) > 2048` or `len(next_query) > 2032` with **"Next page URI is too long"**.
+- Parameters are decoded once by `parse_qs` and validated as usual: `query` ≤ 128 code points; `category` an ID; `sort` in {name, category}; `limit` ASCII decimal ≤ 9 digits, value 1…100. The cursor signature binds query, category and sort, **not limit**.
+- Raw targets are sent over a raw socket so the client does not re-encode them.
+
+*Frozen components:*
+
+| Component | Exact bytes | Length |
+| --- | --- | ---: |
+| `P` | `/api/v1/catalog?` | 16 |
+| `QF` | `%71%75%65%72%79=` + `%F0%9F%98%80`×128 (name `query` fully percent-encoded; value Q) | 15 + 1 + 1,536 = 1,552 |
+| `CF` | `&category=` + every character of `CU` as `%XX` | 10 + 192 = 202 |
+| `SF` | `&sort=%6E%61%6D%65` (`name`) | 18 |
+| `L19` | `&limit=%30%30%30%30%300030` (`000000030`: 9 digits, the first 5 encoded) | 7 + 19 = 26 |
+| `L18` | `&limit=%30%30%30%30%30030` (`00000030`: 8 digits, the first 5 encoded) | 7 + 18 = 25 |
+| `L20` | `&limit=%30%30%30%30%30%3030` (`00000030`: 8 digits, the first 6 encoded) | 7 + 20 = 27 |
+| `F(L)` | `P + QF + CF + SF + L` | 1,788 + len(L) |
+
+So F(L19) = 1,814, F(L18) = 1,813, F(L20) = 1,815. Five fields (≤ 8). All decoded values are valid. The decoded `limit` is 30.
+
+*Cursor source:*
+
+- `C(i)` = base64url without padding of `json.dumps({"index":i,"revision":R,"signature":S}, sort_keys=True, separators=(",",":"))`. Here R is the FX-URI revision (64 hex) and S = SHA-256 hex of the catalog fields `{"route":"catalog","query":Q,"category":CU,"sort":"name"}`.
+- *Computed:* the JSON is 169 bytes for a 2-digit index, giving **226 characters**; 170 bytes for a 3-digit index, giving **227 characters**.
+- The test obtains C30 from the N1 response and C70 from a setup request with the same `query`, `category` and `sort` (any encoding), `cursor=C30` and `limit=40` (allowed: limit is not part of the signature). C120 comes from a walk at `limit=50` (0 → 50 → 100 → 120 via limit 20). Each is asserted byte-equal to the independent formula before use.
+
+*Boundary oracle:*
+
+| Subcase | Incoming target | Incoming length | Query length | Server page | Next target (computed) | Expected |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| A06-N1 | F(L19) | 1,814 | 1,798 | items 0–29 of 130 | 1,814 + 8 + 226 = **2,048**; query 2,032 | **200**: exactly `fu-000…029`; `next_cursor` = C30 (226 characters) |
+| A06-N2 | F(L20) | 1,815 | 1,799 | items 0–29 | 1,815 + 8 + 226 = **2,049**; query 2,033 | **414** `uri_too_long` "Next page URI is too long"; complete envelope; no partial page |
+| A06-R1 | F(L18) + `&cursor=` + C70 | 1,813 + 8 + 226 = 2,047 | 2,031 | items 70–99 | C70 replaced by C100: 2,047 − 226 + 227 = **2,048**; query 2,032 | **200**: exactly `fu-070…099`; `next_cursor` = C100 (227); raw names, encodings and field order preserved |
+| A06-R2 | F(L19) + `&cursor=` + C70 | 1,814 + 8 + 226 = **2,048** (the incoming check passes) | 2,032 | items 70–99 | 2,048 − 226 + 227 = **2,049** | **414** "Next page URI is too long" (the incoming target was accepted; the overflow is only in the continuation) |
+| A06-T1 | F(L18) + `&cursor=` + C120 | 1,813 + 8 + 227 = **2,048** | 2,032 | items 120–129, terminal | none (`next_cursor` null) | **200**, no 414 at the maximum incoming length |
+| A06-I1 | F(L20) + `&cursor=` + C70 | 1,815 + 8 + 226 = 2,049 | — | — | — | **414** "Request URI too long" (incoming check, before pin) |
+| A06-Q1 | `/api/v1/categories?` + `limit=030&` + `x`×1,015 (query 1,025 B; target 1,044) | 1,044 | 1,025 | — | — | **414** "Query is too long" (cap checked before parsing) |
+
+*Analytic, not tested:*
+
+- The catalog "Query is too long" branch is unreachable: a 2,033-byte catalog query implies a target of at least 2,049, which is rejected first by the incoming check.
+- A next-page 414 on categories or evidence is unreachable while the incoming query passes. The maximum valid parameter set is about 300 B plus 236 B, below 1,024.
 
 **A-11 Chromium core journey.**
 
@@ -390,7 +431,11 @@ Both use `manual_record` and `UNKNOWN` trust.
 | 46 ♻ | `/api/v1/tools/` + 65 × `a` | "Unknown tool" |
 | 47 ♻ | `/api/v1/tools/fam-000/sources/s/preview` (Registry mode) | "Unknown resource" |
 | **405** (zero body, valid headers) | | |
-| 48–52 ♻ | POST, PUT, PATCH, DELETE, OPTIONS on `/api/v1/catalog` | `method_not_allowed` |
+| 48 ♻ | POST `/api/v1/catalog` | `method_not_allowed` "Read-only service" |
+| 49 ♻ | PUT `/api/v1/catalog` | `method_not_allowed` |
+| 50 ♻ | PATCH `/api/v1/catalog` | `method_not_allowed` |
+| 51 ♻ | DELETE `/api/v1/catalog` | `method_not_allowed` |
+| 52 ♻ | OPTIONS `/api/v1/catalog` | `method_not_allowed` |
 | 53 ♻ | POST on `/does-not-exist` | `method_not_allowed` |
 | **409** | | |
 | 54 ♻ | catalog with an A cursor under B | `stale_cursor` |
@@ -405,11 +450,16 @@ Both use `manual_record` and `UNKNOWN` trust.
 | 62 ♻ | FX-WORST `catalog?limit=100` | `response_too_large` |
 | 63 ♻ | FX-WORST evidence `limit=100` | `response_too_large` |
 | **414** | | |
-| 64 | target 2,049 B | "Request URI too long" |
-| 65 ♻ | `categories?` + 1,025 B | "Query is too long" |
-| 66 | A-06 next-page overflow | "Next page URI is too long" |
+| 64 | A06-I1 request (target 2,049 B) | "Request URI too long" |
+| 65 ♻ | A06-Q1 request (categories query 1,025 B) | "Query is too long" |
+| 66a | A06-N2 request (incoming 1,815 → next 2,049) | "Next page URI is too long" |
+| 66b | A06-R2 request (incoming 2,048 with C70 → next 2,049) | "Next page URI is too long" |
 | **503**, H-REAL | | |
-| 67 ♻ | fresh store: health, catalog, categories, `tools/x`, `tools/x/evidence` | `catalog_unavailable` (5 requests counted as 1 row) |
+| 67a ♻ | fresh H-REAL: `/api/v1/health` | `catalog_unavailable` |
+| 67b ♻ | fresh H-REAL: `/api/v1/catalog` | `catalog_unavailable` |
+| 67c ♻ | fresh H-REAL: `/api/v1/categories` | `catalog_unavailable` |
+| 67d ♻ | fresh H-REAL: `/api/v1/tools/x` | `catalog_unavailable` |
+| 67e ♻ | fresh H-REAL: `/api/v1/tools/x/evidence` | `catalog_unavailable` |
 | 68 | corrupt active file (C-10) | `catalog_unavailable` |
 | 69 | missing active file (C-09) | `catalog_unavailable` |
 | **403** | | |
@@ -552,6 +602,40 @@ Bodies are compared to the exact allow-listed bytes, or to an error envelope. Th
 | D-10 | Chromium, FX-CAN, all A-11 journeys executed | Scan the serialized DOM (text and attributes), console, network response bodies, headers and URLs: no hidden canary; positive control found; all requested origin, route and query combinations in the allow-list; scanner self-control detected. |
 
 ---
+
+
+### 3.4 Executable subcase manifest (fast vector scenarios)
+
+**ID rules:**
+
+- One record per **executable request** and OS, under a stable ID.
+- A logical row that expands to several requests gets lettered subcases.
+- The aggregate validator (§7) requires **every subcase ID** on each required OS. One PASS for a grouped row never satisfies its siblings.
+
+| Scenario | Subcase IDs | Logical entries | Executable subcases |
+| --- | --- | ---: | ---: |
+| A-05 (Table V) | `V-P1…V-P18`, `V-19…V-65`, `V-66a`, `V-66b`, `V-67a…V-67e`, `V-68…V-70` | 70 | **75** (row 66 → 2, row 67 → 5) |
+| A-06 | `A06-N1`, `A06-N2`, `A06-R1`, `A06-R2`, `A06-T1`, `A06-I1`, `A06-Q1` | 7 | **7** (V-64, V-65, V-66a and V-66b repeat four of these requests under A-05 with their own records) |
+| A-01 HEAD parity | `A01-OK-01…19`: 5 API routes (health, catalog, categories, detail `fam-000`, evidence `fam-002`) + 14 static 200 rows of Table S (S1–S9, S27, S28, S31, S33, S34). `A01-ERR-<V id>`: the HEAD twin of each **GET** subcase of Table V, i.e. all 75 except V-P17, V-P18 and V-48…V-53. | 19 + 67 | **86** pairs |
+| A-07 | `A07-W100`, `A07-W30`, `A07-WEV100`, `A07-WEV30`, `A07-PKG30`, `A07-PKG31`, `A07-CLM30`, `A07-CLM31`, `A07-EV21` | 9 | **9** |
+| A-09 / D-05 (Table S) | `S01…S36`: one record each, referenced by both A-09 and D-05 | 36 | **36** |
+| D-03 | `D03-<field>-<vector>`: 6 fields (`display_name`, `description`, `claim`, `limitation`, `version_label`, claim `value`) × 7 vectors (`C:\x`, `c:/x`, `\\host\share`, `/abs/x`, `(/abs`, `=/abs`, `:/abs`) + `D03-POS-1` (`lib/tool.py`) + `D03-POS-2` (`tools/rig.mel`) | 44 | **44** |
+| D-06 | `D06-H<h>-<p>`: 8 denied hosts (missing, empty, wrong port, no port, `0.0.0.0:p`, `[::1]:p`, `localhost.:p`, `evil:p`) × 4 paths (GET API, HEAD API, GET static, POST → 405 path). `D06-O<o>-<p>`: 4 denied origins × the same 4 paths. `D06-A<a>`: 3 allowed hosts × 3 Origin variants (absent, matching, matching upper-case). `D06-PREC`: overlong URI with a bad Host. | 32 + 16 + 9 + 1 | **58** |
+| D-07 | `D07-M<method>-<known/unknown path>` (5 × 2), `D07-TE`, `D07-CL5`, `D07-CLX`, `D07-CLNEG` | 14 | **14** |
+
+**Totals for these vector scenarios:** 324 logical entries, **329 executable subcases per OS** (the difference is Table V: 70 logical → 75 executable). The other A, C and D scenarios keep the subcase IDs named in their rows (for example C-09a / C-09b-L / C-09b-W, C-05a / C-05b, C-07 × 5 phases, C-08 × 5 phases).
+
+### 3.5 D0.1b cross-check: unchanged
+
+| Item | State |
+| --- | --- |
+| FULL A (200,003 rows), FULL B (198,489), LEAN (75,005), W-OBS-25K (25,000 observations → 24,753 rows) | Unchanged. FX-URI and FX-WORST are separate small fixtures. |
+| H-SWITCH / H-REAL separation | Unchanged; A-06 is H-SWITCH |
+| C-07 / C-08 phase table, C-09a/b-L/b-W, C-10, C-11 | Unchanged |
+| Same-HEAD aggregate acceptance (§7) | Unchanged; now also enforces per-subcase completeness |
+| Inventory v3 preservation (283 v2 IDs, 32 Windows-only, 77 original browser, 29 policy) | Unchanged |
+| T1–T12, T3-F, T3-R, T10-RB: PROPOSED; STOP limits and budgets | Unchanged |
+| B10 / W3.2-A1-01 | DEFERRED P3, open, unchanged |
 
 ## 4. Workload matrix: mandatory, FULL and W-OBS, both OSes, dispatch-only job
 
@@ -700,7 +784,7 @@ B10 stays open until its separately authorized closure criteria are met.
 
 - identical source SHA in every record;
 - the expected recipe hashes, inventory v3 and manifest/threshold versions;
-- every manifest scenario and subcase present **exactly once** per required OS;
+- every manifest scenario and **every executable subcase ID** (§3.4) present **exactly once** per required OS; a grouped logical row is never satisfied by fewer records than its subcases;
 - the full sample count per cell (30, or 10 for T12);
 - every M outcome PASS;
 - every threshold `APPROVED` and met;
