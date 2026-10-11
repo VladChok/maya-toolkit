@@ -83,3 +83,7 @@ User pasted a successful Windows PowerShell session:
 - **ENV_READY is satisfied based on user-pasted process output**. The screenshot file itself has not been independently opened or uploaded, so image content was not visually inspected.
 - Product browser acceptance scenarios remain **NOT EXECUTED**; no `DYNAMIC ACCEPT` and no merge approval.
 - Next action: execute pinned existing inspector regression suite, then independently run the bounded interaction matrix with fresh output.
+
+## Local Windows Inspector suite — PASS (user-provided stdout, 2026-10-11)
+
+After ENV_READY, the user ran `python -m unittest tests.test_toolvault_registry_inspector_v12 -v` inside an isolated Windows Playwright environment, with the repository pinned to `ba09c7262227e3edc922094c78adb87579da3fe3` from the previous checkout. Console output records **14/14 tests PASS, 0 failures, 0 errors, 17.771 seconds**. This is an independently executed *existing automated suite* rather than an independent exploratory interaction session. It supports technical acceptance but **does not satisfy the separate DYNAMIC ACCEPTANCE gate** as defined in Friday's acceptance contract. Keep `CONDITIONAL ACCEPT / P2 DEFER / MERGE BLOCKED` pending independently documented user interaction evidence.
