@@ -585,14 +585,18 @@ class RegistryHTTPTests(unittest.TestCase):
             if status == 200:
                 written.append(store.open_pins)   # the pin is still held after the response write
             return result
+        # Each request is isolated: the next one starts only after the server released the previous pin,
+        # and the server-side records are read only after that release (B2-C2-01).
         with mock.patch.object(handler, "_send", checked):
             self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 200)
+            self.assertTrue(store.wait_closed(), "server did not release its pin")
             self.assertEqual(self.request(server, "GET", "/api/v1/tools/missing")[0], 404)
+            self.assertTrue(store.wait_closed(), "server did not release its pin")
             with mock.patch("toolvault.backend.read_api.MAX_RESPONSE", 200):
                 self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 413)
+            self.assertTrue(store.wait_closed(), "server did not release its pin")
         self.assertEqual(observed, [1, 1])
         self.assertEqual(written, [1])
-        self.assertTrue(store.wait_closed(), "server did not release its pin")
         self.assertEqual(store.open_pins, 0)
         self.assertEqual(store.pin_calls, 3)
 
