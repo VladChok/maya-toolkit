@@ -7,6 +7,7 @@ on:
     branches:
       - "codex/toolvault-w3-ci-gate"
       - "codex/toolvault-w3-1-gate-hardening"
+      - "codex/toolvault-w3-2-skip-policy"
   workflow_dispatch:
 
 permissions:

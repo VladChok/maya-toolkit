@@ -8,8 +8,10 @@ Subcommands (run from the repository root):
   http         --out FILE                            static allow-list, encoded aliases, empty query marker, 405, 503
 
 Each subcommand writes a JSON record and exits non-zero on any failure. W3.1: the required tests are listed in
-the versioned, reviewed inventory tools/ci/toolvault_required_tests.v<N>.json; XFAIL is always a failure. Synthetic data only: tests build their
-own disposable fixtures under the OS temp directory; nothing outside the checkout or temp is read or written.
+the versioned, reviewed inventory tools/ci/toolvault_required_tests.v<N>.json; XFAIL is always a failure. W3.2: every
+raw SKIP record (test, class/module fixture, subtest) is validated; the default inventory is v2. Synthetic data only:
+tests build their own disposable fixtures under the OS temp directory; nothing outside the checkout or temp is read
+or written.
 """
 from __future__ import annotations
 
@@ -34,7 +36,8 @@ sys.path.insert(0, str(ROOT))
 # Skip reasons that are allowed on non-Windows runners, and only for the inventory's 32 Windows-only IDs.
 WINDOWS_ONLY_REASONS = {"Windows NTFS process proof", "Windows ABI requires Windows",
                         "real Windows proof requires Windows"}
-DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v1.json"
+# W3.2: explicit default. v1 (254 W3 tests) stays unchanged as history; v2 adds the CI policy regression tests.
+DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v2.json"
 # W3.1: confirmed partition of the Windows-only tests (19 handle walker = 6 ABI + 13 NTFS; 13 Generation Store).
 REQUIRED_PARTITION = {"handle_walker": 19, "generation_store": 13}
 # W3-A1-01: every outcome except PASS and the inventory's own Windows-only SKIPs rejects the gate. There is
@@ -85,10 +88,36 @@ def load_inventory(path: Path | str = DEFAULT_INVENTORY) -> dict:
 
 
 def evaluate_suite(rows: list[dict], platform_name: str, inventory: dict) -> tuple[list[str], dict]:
-    """Pure gate policy over recorded rows. Returns (problems, summary). No problems means PASS."""
+    """Pure gate policy over recorded rows. Returns (problems, summary). No problems means PASS.
+
+    Each row carries the record kind set by Recorder: "test" (a leaf test method), "fixture" (a class/module
+    setUp/tearDown holder), "subtest" or "unknown". Outcome policy (rejected outcomes, then every SKIP) runs over all
+    raw rows first; only afterwards are leaf "test" rows used for identity (uniqueness, required coverage).
+    """
     problems = [f"{row['outcome']} {row['id']}" for row in rows if row["outcome"] in REJECTED_OUTCOMES]
-    tests = [row for row in rows if " (" not in row["id"]]           # subtest rows are already rejected above
-    ids = [normalize(row["id"]) for row in tests]
+    # W3.2 (W3.1-A1-01): validate every raw SKIP record before any identity filtering.
+    windows_only = set(inventory["_windows_only"])
+    raw_skips = [row for row in rows if row["outcome"] == "SKIP"]
+    leaf_skipped: dict[str, str] = {}
+    approved: list[str] = []
+    for row in raw_skips:
+        kind, reason = record_kind(row), row["detail"]
+        if kind != "test":
+            where = "on Windows" if platform_name == "windows" else "off Windows"
+            problems.append(f"unauthorized {kind} skip {where}: {row['id']} ({reason})")
+            continue
+        test_id = normalize(row["id"])
+        leaf_skipped[test_id] = reason
+        if platform_name == "windows":
+            problems.append(f"unexpected skip on Windows: {test_id} ({reason})")
+        elif test_id not in windows_only:
+            problems.append(f"skip outside the Windows-only inventory: {test_id} ({reason})")
+        elif reason not in WINDOWS_ONLY_REASONS:
+            problems.append(f"Windows-only skip with an unexpected reason: {test_id} ({reason})")
+        else:
+            approved.append(test_id)
+    # Identity: leaf test records only. Fixture and subtest records were judged above by outcome, never dropped.
+    ids = [normalize(row["id"]) for row in rows if record_kind(row) == "test"]
     counts = Counter(ids)
     problems += [f"duplicate test ID {test_id} ({n}x)" for test_id, n in sorted(counts.items()) if n > 1]
     required, present = set(inventory["required"]), set(ids)
@@ -96,21 +125,32 @@ def evaluate_suite(rows: list[dict], platform_name: str, inventory: dict) -> tup
     for test_id in sorted(required - present):
         kind = "browser test" if test_id in browser else "required test"
         problems.append(f"missing {kind} {test_id}")
-    skipped = {normalize(row["id"]): row["detail"] for row in tests if row["outcome"] == "SKIP"}
-    windows_only = set(inventory["_windows_only"])
-    if platform_name == "windows":
-        problems += [f"unexpected skip on Windows: {i} ({reason})" for i, reason in sorted(skipped.items())]
-    else:
-        problems += [f"skip outside the Windows-only inventory: {i} ({reason})"
-                     for i, reason in sorted(skipped.items()) if i not in windows_only]
-        problems += [f"Windows-only skip with an unexpected reason: {i} ({reason})"
-                     for i, reason in sorted(skipped.items()) if i in windows_only and reason not in WINDOWS_ONLY_REASONS]
+    if platform_name != "windows":
         problems += [f"Windows-only test did not skip off Windows: {i}"
-                     for i in sorted(windows_only & present - set(skipped))]
+                     for i in sorted(windows_only & present - set(leaf_skipped))]
+    by_kind = Counter(record_kind(row) for row in raw_skips)
     summary = {"inventory_version": inventory["version"], "required": len(required),
                "required_present": len(required & present), "additions": sorted(present - required),
-               "skipped": len(skipped)}
+               "skipped": len(raw_skips), "skipped_by_kind": dict(sorted(by_kind.items())),
+               "approved_windows_only_skips": len(approved)}
     return problems, summary
+
+
+def record_kind(row: dict) -> str:
+    """Rows without an explicit kind are 'unknown': never a permitted skip and never counted as a test identity."""
+    kind = row.get("kind")
+    return kind if kind in ("test", "fixture", "subtest") else "unknown"
+
+
+def classify(test) -> str:
+    """Record kind of a unittest result object (CPython: _SubTest for subtests, _ErrorHolder for fixtures)."""
+    if isinstance(test, getattr(unittest.case, "_SubTest", ())):
+        return "subtest"
+    if isinstance(test, getattr(unittest.suite, "_ErrorHolder", ())):
+        return "fixture"
+    if isinstance(test, unittest.TestCase):
+        return "test"
+    return "unknown"
 
 
 FIXTURES = ("toolvault/fixtures/catalog-v0.1.json", "toolvault/fixtures/sources/sample.py.txt")
@@ -138,7 +178,7 @@ class Recorder(unittest.TextTestResult):
         super().startTest(test)
 
     def _row(self, test, outcome, detail=""):
-        self.rows.append({"id": test.id(), "outcome": outcome, "detail": detail[-3000:],
+        self.rows.append({"id": test.id(), "kind": classify(test), "outcome": outcome, "detail": detail[-3000:],
                           "seconds": round(time.perf_counter() - self._start.get(test.id(), time.perf_counter()), 3)})
 
     def addSuccess(self, test):
