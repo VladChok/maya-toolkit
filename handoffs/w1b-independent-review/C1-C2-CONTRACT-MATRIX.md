@@ -1,0 +1,34 @@
+# W1-B — C.1 / C.2 / P11 / P12 contract matrix
+
+**Pinned integrated source:** `2d12d361726f7fb79c6255a7372b59eff2c59f01`. This matrix records source contracts and focused synthetic tests; it is not a live-inventory or Maya-runtime acceptance.
+
+| Concern | P11 Registry / Generation Store | C.1 projection | C.2 HTTP | P12 UI assumption | Review result |
+| --- | --- | --- | --- | --- | --- |
+| Identity | `tool_family.family_id` distinct from `file_candidate.candidate_id`; packages have `family_id` FK. | `family_id → tool_id`; candidates never enter Catalog. Zero-package family retained. | `/api/v1/tools/{family_id}` resolves in one pin. | `tool_id → familyId`; zero packages means empty registered versions. | **MATCH** — source + 38 focused tests. |
+| Status / authority | Schema: inventory `DISCOVERED/METADATA_RECORDED/BLOCKED/UNKNOWN`; verification `REPORTED/STATIC_CHECKED/VERIFIED/UNKNOWN`. Builder requires family `RUNTIME_RESULT` claim linked to `verified_runtime` evidence for `VERIFIED`. | Copies both statuses; never derives from package count or evidence grades. | JSON returns original statuses. | Exact enum validation; UI labels say Registry record, not installed/compatible/runtime-proven here. | **MATCH** for synthetic records; authenticity of real runtime evidence **NOT PROVEN**. |
+| Provenance / privacy | `provenance` has private `local_ref_id`; evidence also has one. Free text rejects absolute paths but can contain relative path-like prose. | Exposes only opaque provenance ID, origin kind, observed time, trust level; omits `local_ref_id` and source bytes. | Generic 503 on invalid Registry, no private path in error envelope; Registry preview 404. | P12 maps opaque provenance; source preview/compatibility/installed/family license marked unavailable. | **MATCH** for private IDs; free-text privacy is a future intake gate. |
+| Catalog | `tool_family` has `name_key/search_key/first_category_key` and revision. | Server-side query ≤128 chars; category, `name/category` sort; ≤100 items; batched category/package/grade queries; tie-break family ID. | GET/HEAD `/api/v1/catalog`; explicit parameter allow-list and 2048-character URI budget. | Controller resends query/category/sort, checks page revision, resets chain on changes. | **MATCH** — stable bounded synthetic pages. |
+| Categories | `family_category` FK, ordinal and distinct family IDs. | Count distinct families per category, paginate ≤100, sort by category ID. | GET/HEAD `/api/v1/categories`. | Loads all pages; count unit is family, taxonomy fallback label remains unreviewed. | **MATCH**; no global total is invented. |
+| Detail | Families, max 30 packages and 30 family/package claims, family evidence records. | 31st package/claim → 413 `detail_too_large`; 20 inline family evidence; empty sources/compatibility; unknown license/installed. | GET/HEAD `/api/v1/tools/{family_id}`; 413 payload/detail, 503 invalid active. | Cross-checks package IDs and evidence IDs; separates unknown/empty/unavailable. | **MATCH**. |
+| Evidence | `subject_type` may be family/package/candidate. | Family evidence only, ordered by `recorded_at,evidence_id`; inline 20, continuation ≤100; package/candidate evidence excluded. | GET/HEAD `/api/v1/tools/{id}/evidence`. | Requires family scope/ID and deduplicates continued records. | **MATCH**. |
+| Revision / cursor | Generation file immutable, `registry_meta.revision_sha256`; active pointer can change. `pin()` validates one active file. | Cursor contains index, query/route fingerprint, revision; malformed or mismatched 400, stale revision 409. Detail/categories/evidence accept `expected_revision`; Catalog does not. | One pin per Registry request; JSON serialization under pin; 409 stale, 503 missing/corrupt active, 414 unusable continuation. | Catalog chain compares revisions after response; categories/detail/evidence use guard where supported; stale data invalidated, explicit restart. | **MATCH** within per-request pin. Cross-request atomic snapshot is not claimed. |
+| Read-only / source | Reader opens SQLite `mode=ro&immutable=1`, `query_only=ON`, integrity/FK/revision checks. | SQL SELECT only and refuses non-query-only connection. | Loopback bind; Host/Origin/CSP/no-store; methods other than GET/HEAD rejected; no Registry source route. | Same-origin GET transport only. | **MATCH** in synthetic mode; same-account path/handle race and power-loss durability remain open. |
+| Static assets | Not a Registry concern. | Not a C.1 concern. | P13 extends fixed asset map for Registry UI; raw request path is decoded before lookup. | P12 ES modules are reachable only via the P13 Registry allow-list. | **CONDITION** — percent-encoded raw path aliases and empty query marker return 200; see W1B-01. |
+| Response bounds | Text fields bounded at Registry build; generation validated before pin. | Page/inline/detail caps. | Request target ≤2048 chars, JSON ≤256 KiB, no partial JSON. | P12 checks page/detail/cursor shape and limits, maps 400/409/413/414/503. | **MATCH** for tested synthetic shapes; C.4 large-load acceptance outside W1-B. |
+
+## Route and error compatibility
+
+| Route (Registry mode) | Successful response | Key errors | P12 consumer |
+| --- | --- | --- | --- |
+| `GET/HEAD /api/v1/health` | `status/api_version/catalog_revision` | 503 unavailable | P13 status bar / reload |
+| `GET/HEAD /api/v1/catalog` | `items/next_cursor/catalog_revision` | 400 bad parameter/cursor; 409 stale cursor; 414 request/continuation URI; 503 | P12 Catalog page |
+| `GET/HEAD /api/v1/categories` | `items[{category_id,family_count}]/next_cursor/catalog_revision` | 400/409/414/503 | P12 category pages |
+| `GET/HEAD /api/v1/tools/{id}` | family detail with inventory, packages, claims and inline evidence | 400 expected revision; 404 unknown; 409 stale; 413 too large; 503 | P12 FamilyDetail |
+| `GET/HEAD /api/v1/tools/{id}/evidence` | family-only evidence page | 400/404/409/414/503 | P12 EvidencePage |
+| `GET/HEAD /api/v1/tools/{id}/sources/{source_id}/preview` | **Unavailable in Registry mode** | 404 | No Registry source preview |
+
+Fixture mode remains the default and keeps its P10 routes. No HTTP parameter can select the provider. P13 serves P10 static assets only in fixture mode and Registry browser assets only in Registry mode. The exact raw static-route condition is recorded in [the review](C1-C2-INDEPENDENT-REVIEW.md).
+
+## Evidence boundary
+
+The P11 schema and source were inspected at the pinned integrated SHA; the original C.1 and C.2 commits were diffed against their parents. W1-B executed 38 focused synthetic Registry/static tests and real loopback HTTP alias probes. W1-A 248/248 and 32/32 are accepted prior results, not rerun. Live collection, real Maya, C.4 load/concurrency/privacy acceptance, trusted root, cross-account isolation and power-loss durability are **NOT PROVEN**.
