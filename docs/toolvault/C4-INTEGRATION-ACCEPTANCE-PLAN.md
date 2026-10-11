@@ -1,379 +1,896 @@
-# ToolVault C.4 — Integration Acceptance Plan (design only)
+# ToolVault C.4 — Integration Acceptance Plan (C.4-D0.1, design only)
 
 **Status:**
 
-- DESIGN ONLY / TAKE=0 / NOTHING EXECUTED.
-- No product, test, workflow or schema change. No 25,000-record workload has been generated.
-- No live intake, no Maya, no real user library.
+- DESIGN AMENDMENT / TAKE=0 / NOTHING EXECUTED.
+- No product, test, workflow or schema change. No Registry, workload or CI run was produced for this document.
 - STOP FOR FRIDAY REVIEW.
 
-**Baseline:** accepted synthetic CI gate `705020b2f090e4579eaa608542538298a654b1e5` ([W3.2-A1 acceptance @ ab14ad2](https://github.com/VladChok/maya-toolkit/blob/ab14ad27aaf88a8707f20c6a14d8b8fbb0b50aed/handoffs/toolvault-w3-2-a1/W3-2-INDEPENDENT-ACCEPTANCE.md)).
+| Ref | Value |
+| --- | --- |
+| Product/CI baseline | `705020b2f090e4579eaa608542538298a654b1e5` (accepted W3.2 gate) |
+| Amends | C.4-D0 `04817ec2801d3f2be9727ff5637cf1adb61dc97d`. This file is updated in place; there is no competing plan. |
+| Review closed by this amendment | [C4-D0-A1 @ dc041ad](https://github.com/VladChok/maya-toolkit/blob/dc041ad8b122040ecaabe5e192936fd6142448bc/handoffs/toolvault-c4-d0-a1/C4-PLAN-INDEPENDENT-REVIEW.md), findings 01–10 |
 
-**Scope:** the existing read-only system:
+**Nature of the numbers in this document.** Every number is one of three kinds:
 
-- C.2 HTTP server (`toolvault/backend/read_api.py`);
-- C.1 Registry projection (`registry_catalog_adapter.py`);
-- Registry v1 (`inventory_registry.py`);
-- the Generation Store (`generation_store.py`);
-- the P12 adapter, the P13 browser and V1 Graphite UI.
+- read from source at `705020b`;
+- arithmetic over the frozen recipes in §2 (labelled *computed*);
+- a *proposed* limit awaiting Friday (§12).
 
-All numbers in this plan are **specifications or proposed limits**, not results. Section 0 lists facts read from the source at the baseline. They shape the plan and must be confirmed by Friday where they need a decision.
+Nothing here is a measured result.
+
+## 0.1 Closure matrix (C4-D0-A1 → this document)
+
+| Finding | Priority | Closed in |
+| --- | --- | --- |
+| A1-01: publication, crash and missing-active oracles | P1 | §3.2: C-07 / C-08 phase table, C-09, C-10, C-11; §6 C-11X |
+| A1-02: aggregate C.4 acceptance | P1 | §7 (manifest, validator, same-HEAD rule); §1.1 |
+| A1-03: workload recipes and expected outputs | P2 | §2 (FULL, LEAN, W-OBS, B, A₂, FX-*); §4 B-01 |
+| A1-04: HTTP and Chromium oracles | P2 | §3.1: A-01 to A-15, vector tables V and S |
+| A1-05: evidence classes, ABA, non-vacuous detector | P2 | §1.2, §1.4, §2.5, C-05 |
+| A1-06: concurrency bounds, contention, read-only intervals | P2 | §3.2, A-08, §8 |
+| A1-07: canary placement and scan boundaries | P2 | §3.3 (field map, scan classes, controls) |
+| A1-08: metrics, thresholds, budgets | P2 | §5, §8, §12 |
+| A1-09: B10 causality, bounded diagnostics | P2 | §6 (E-01 to E-05, decision rule, DX) |
+| A1-10: inventory v3 write-set | P2 | §10 |
 
 ---
 
-## 0. Source facts that constrain C.4
+## 0. Source facts at `705020b` (corrected)
 
-| # | Fact at `705020b` | Where | Consequence for C.4 |
-| --- | --- | --- | --- |
-| F1 | The only publication path, `GenerationStore.ingest` → `to_registry_records`, writes **only `provenance` and `file_candidate`**. `tool_family`, `tool_package`, `evidence`, `claim` and `package_candidate` are always empty. | `inventory_intake.py` L345–383 | A generation published through the real store has an **empty catalog**. Family-bearing generations exist only through `build_registry`, and existing tests select them with test-only stores (`_SwitchStore`, `_SelectedRegistryStore`). See D1. |
-| F2 | Every request calls `pin()`, which does all of the following: <br>• re-validates the stored batch JSON; <br>• SHA-256s the generation file twice; <br>• opens `InventoryRegistry`, running `integrity_check` and `foreign_key_check` and recomputing the full revision hash over every row of every table; <br>• counts every table. | `generation_store.py` `_verify_file`; `inventory_registry.py` `InventoryRegistry.__init__` | Per-request cost grows with generation size. This is the main performance risk at 25,000 records (R1). |
-| F3 | `MAX_ROWS = 25,000` applies **per input collection** in `build_registry`. `MAX_OBSERVATIONS = 25,000` applies per intake batch. | `inventory_registry.py` L31; `inventory_intake.py` L38 | "25,000 records" has several possible meanings. See §2 and D2. |
-| F4 | Catalog and evidence pages use `LIMIT/OFFSET`. Search is `instr(search_key, ?)`, a full scan. `limit` ranges from 1 to 100. | `registry_catalog_adapter.py` | Deep pages and searches are the worst-case latency points. |
-| F5 | Responses are capped at 256 KiB (`MAX_RESPONSE`), with a 413 `response_too_large` envelope. A schema-valid worst-case catalog item is about **5,077 bytes**: 120-character name and 512-character summary of 4-byte UTF-8 characters, 32 categories of 64 characters. So a valid `limit=100` page is about 508 KB, and only about 51 such items fit in 256 KiB. | `read_api.py` L24 and L117 (arithmetic, not executed) | A valid request can return 413. See D5. |
-| F6 | `ThreadingHTTPServer` starts one thread per connection, with no connection cap and no idle timeout. The stdlib handles some errors itself: request line over 65,536 bytes, more than 100 headers, unknown method (501), malformed request line. These answers are HTML, without the JSON envelope or security headers. | `read_api.py` L337; CPython `http.server` | Resource-bound and contract gaps. See D6 and D7. |
-| F7 | `Host` must be `127.0.0.1:<port>` or `localhost:<port>`, compared case-insensitively. `Origin`, if present, must equal `http://<host>`. A request body (Content-Length > 0, or any Transfer-Encoding) is rejected. The server binds 127.0.0.1. Request logging is suppressed. | `read_api.py` L99 and L129–147 | Inputs to the D-area tests. |
-| F8 | The UI requests 30 rows per page, at most 1,000 pages. `renderCatalog` rebuilds every row (`replaceChildren` over all items) whenever its render key changes: each loaded page, the selection, or the status. Catalog and categories load independently at startup, and `reconcile()` marks one stale if their revisions differ. | `request-controller.js` L90 and L174; `registry-app.js` L621 and L1221 | UI scale cost (B-08); the B10 mechanism (area E). |
-| F9 | Generation retention is 128 generations and 4,096 events. Readers open control SQLite with `busy_timeout` 5 s. | `generation_store.py` L40–43 | Bounds for the C-area schedules. |
+| # | Fact | Consequence |
+| --- | --- | --- |
+| F1 | Neither supported publication path creates families. Both `GenerationStore.ingest` and `rollback` project through `to_registry_records`, which emits only `provenance` and FILE `file_candidate` rows. Family, package, evidence, claim and package-candidate tables come only from direct `build_registry`. | Family content requires the H-SWITCH harness. The real store (H-REAL) yields only candidate-only, empty catalogs (§1.2). |
+| F2 | An **H-REAL** `pin()` runs five steps: <br>1. control schema, integrity, foreign-key and ledger checks inside a read transaction; <br>2. `_verify_file`, which re-validates the stored batch JSON; <br>3. hashes the generation file twice; <br>4. opens a verified `InventoryRegistry` (integrity, foreign keys, full revision recomputation); <br>5. counts every table. <br>An **H-SWITCH** pin (test harness) performs only the `InventoryRegistry` verification. Static routes and every rejection before routing (414, 403, 400, 404 on unknown parameter or route) do not pin. | Per-request cost grows with generation size: risk R1. T3 is split into T3-F (H-SWITCH) and T3-R (H-REAL). |
+| F3 | `MAX_ROWS` is 25,000 **per input collection** in `build_registry`. `MAX_OBSERVATIONS` is 25,000 per intake batch, with a 32 MiB canonical envelope cap and strict path, identity and ancestor rules. Derived `family_category` rows may exceed 25,000. | The unit is named per workload (§2). |
+| F4 | Catalog, categories and evidence use `count` plus `LIMIT/OFFSET`. Search is `instr()` over `search_key` = casefold of name, description and category IDs. | Deep pages and search are hypothesised hot spots, not proven worst cases. |
+| F5 | The 262,144-byte cap (`MAX_RESPONSE`) applies to **serialized JSON bodies produced by `_send`**. Serialization happens before headers, so overflow gives a complete 413 `response_too_large` envelope. It does not apply to headers, static files or stdlib output. | T9 is this existing product limit, not a calibration. FX-WORST is a frozen payload (§2.6); no "N items fit" claim is derived from estimates. |
+| F6 | `ThreadingHTTPServer`: one daemon thread per connection, no connection cap, no idle timeout. The stdlib parser handles these cases itself, bypassing the application's JSON and security headers: <br>• request line above 65,536 bytes; <br>• more than 100 **physical** header lines, counting the terminating blank line; <br>• unknown method (501); <br>• malformed request line. <br>An absolute-form target (`GET http://127.0.0.1:p/registry.html`) is **not** a stdlib error: `urlsplit` uses its path. | Diagnostics DX-01 and DX-02; decisions D6 to D8. |
+| F7 | `_check_request` order: <br>1. `len(self.path) > 2048` → 414; <br>2. Host not in {`127.0.0.1:p`, `localhost:p`} (lower-cased) → 403 `host_denied`; <br>3. Origin present and ≠ `http://<host>` (lower-cased) → 403 `origin_denied`; <br>4. non-empty Transfer-Encoding → 400 `body_denied` (an empty value is falsy and passes); <br>5. Content-Length not ASCII decimal → 400; <br>6. Content-Length > 0 → 413 `body_denied`. <br>This runs only for implemented methods (GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS). The request body is **not drained**. | A-05 precedence, D-06, D-07, A-10. |
+| F8 | The UI requests pages of 30 (`pageLimit`, `evidenceLimit`), up to 1,000 pages. Detail shows 20 inline evidence items (`MAX_INLINE_EVIDENCE`), separate from the continuation limit of 30. `renderCatalog` rebuilds every row whenever its render key changes. Startup loads catalog and categories independently, and `reconcile()` marks a stream stale when the revisions differ. | B-08, B-09, area E. |
+| F9 | Hard ledger capacities: 128 generation rows and 4,096 events; there is no automatic eviction. Readers use the SQLite `busy_timeout` of 5 s, which is not an HTTP deadline. One publication adds 4 events, except the first, which adds 3 (no RETIRED event). | C-12, C-11, §8 budgets. |
 
 ---
 
 ## 1. Common rules
 
-### 1.1 Status policy (applies to every test)
+### 1.1 Outcome policy
 
-| Status | Mandatory C.4 gate (`M`) | Diagnostic (`D`) |
+| Status | Mandatory (`M`) | Diagnostic (`D`) |
 | --- | --- | --- |
-| **PASS** | Executed by GitHub Actions at the exact C.4 implementation HEAD, on every OS listed for the test, with every listed assertion true and its evidence archived. Local runs are confirmation only. | Executed as specified, with an archived result. Informational only; never counted as acceptance. |
-| **FAIL** | Any assertion false, any unexpected 5xx, any FAIL / ERROR / XFAIL / XPASS / unauthorized SKIP (W3.2 gate rules), or any STOP condition caused by product behaviour. | Recorded with its evidence. Escalated if it reveals a product defect. |
-| **BLOCKED** | A prerequisite is missing (Chromium, runner resource, approval), or a STOP condition was hit for environmental reasons. Never reported as PASS and never replaced by an earlier run. | Same. |
-| **NOT RUN** | Not allowed for acceptance: every M test must be PASS. | Allowed. Default until Friday authorizes the run. |
+| **PASS** | Executed in GitHub Actions at the exact implementation HEAD, on every OS required by the manifest (§7). Every assertion holds, evidence is archived and recorded in the aggregate manifest. A performance cell is PASS only against an **APPROVED** threshold version. | Executed as specified and archived. Informational; never counts toward acceptance. |
+| **MEASURED / PENDING-APPROVAL** | A performance cell measured against a PROPOSED threshold. The functional assertions may PASS. **The aggregate cannot be ACCEPT.** | — |
+| **FAIL** | Any false assertion; any FAIL, ERROR, XFAIL or XPASS; an unauthorized SKIP (W3.2 gate); an approved threshold exceeded; a product-caused STOP. | Recorded; escalated if it indicates a product defect. |
+| **BLOCKED** | Demonstrated infrastructure shortage, or a missing prerequisite (Chromium, memory API, non-loopback interface, approval). Never reported as PASS; never replaced by an older run. | Same. |
+| **NOT RUN** | Not allowed for any manifest-listed M scenario. Aggregate = NOT COMPLETE. | Default until authorized. |
 
 **Further rules:**
 
-- Thresholds are tagged `T*`. Exceeding an **approved** threshold is a FAIL. While a threshold is still only proposed, the measured value is reported as a measurement, with no PASS or FAIL claimed for it.
-- No retries, sleeps-as-synchronization, quarantines, or relaxed assertions are permitted to reach PASS.
+- Unknown attribution of a failure is reported as such and never yields PASS.
+- No retries, sleeps-as-synchronization, quarantine, outlier deletion, smaller samples, a LEAN substitution or a widened threshold may be used to obtain PASS.
+- Approved numbers are never revised after poor results; a performance failure goes to Friday.
 
-### 1.2 Reproduction strategies (the `Repro` column)
+### 1.2 Evidence classes (every C, UI and B case is labelled)
+
+| Class | What it is | What it proves | What it cannot prove |
+| --- | --- | --- | --- |
+| **H-SWITCH** | Test-only store over genuine `build_registry` files. A lock is held **only** to capture the currently selected immutable file path. `pin()` then opens its own verified `InventoryRegistry` outside the lock and records `(req_seq, gen_name, revision, t_enter, t_acquired, t_released)` in a monotonic ledger. `switch(name)` swaps the selected path under the lock and returns an acknowledgement. In-flight readers keep their own Registry. | Registry projection, HTTP and UI behaviour, cursors, pagination and family content under test-controlled selection | Real-store publication, control ledger, verification cost of the real pin |
+| **H-REAL** | Real `GenerationStore.create()` (directory `toolvault-private-[a-z0-9_]+`, `gen-<uuid>.sqlite`). Candidate-only generations (F1). Test-side wrapper object (no product change): delegates `pin()` and records the same ledger. | Supported publication, verification, pointer epochs, fault and crash boundaries, `recover()` ledger, fail-closed reads, request lifetime | Non-empty catalogs, catalog cursors, successful family detail or evidence, populated UI |
+
+H-SWITCH results are never labelled real-store or production integration.
+
+### 1.3 Reproduction strategies
 
 | Code | Strategy |
 | --- | --- |
-| R1 | Deterministic generator: fixed IDs, no RNG (or a fixed seed recorded in JSON). The same input gives the same revision and file SHA-256, and both are recorded. |
-| R2 | Event/barrier scheduling through test-side hooks: a harness `pin()` hook, or patching `Handler._send` as the existing C.2 test does. No timing sleeps. |
-| R3 | Playwright request gating (`page.route` holds a request until an event, then `continue`) plus a server-side pin log. |
-| R4 | Fixed-N repetition (N recorded), sequential, same seed. Used only for measurements and diagnostics. |
-| R5 | Child process killed at a named phase (existing `CRASH_CHILD` pattern) plus a fresh-process reopen. |
+| R1 | Frozen recipe (§2), deterministic. Same Python and SQLite build gives the same revision and file SHA-256 (H-SWITCH). H-REAL compares `content_sha256` and `input_receipt_sha256`; actual UUID identities are recorded. |
+| R2 | Server-side barriers: a patched `Handler._send` (existing C.2 pattern) or ledger hooks, coordinated by a supervisor thread. Every wait has a deadline (10 s small fixture). Release happens in `finally`. No timing sleeps. |
+| R3 | Playwright `page.route` interception **before dispatch**, released by a coordinator outside the routed callback. Unroute in `finally`. Routed timing is separate evidence: routing stalls requests and disables the HTTP cache. |
+| R4 | Fixed sample count, sequential, recorded (§5). Measurements and diagnostics only. |
+| R5 | Owned child process reaches a named phase, prints READY, and is killed by the parent (existing `CRASH_CHILD` pattern). A fresh process reopens the store. |
 
-### 1.3 Fixtures and harnesses (all synthetic, all under the OS temp directory)
+### 1.4 Mixed-generation detector (non-vacuous)
 
-| ID | Content | Built with |
-| --- | --- | --- |
-| FX-S | 5 to 40 families, as in the existing browser fixtures | `build_registry` |
-| FX-UI | 300 families; 12 categories; 1 family with 30 packages; 1 with 31; 1 with 100 evidence; Unicode names | `build_registry` |
-| FX-WORST | 120 families with every field at its schema maximum (F5) | `build_registry` |
-| FX-CAN | FX-UI plus privacy canaries in every non-exposed field (§D) | `build_registry` |
-| W-FAM-25K | §2.1 | `build_registry` |
-| W-OBS-25K | §2.2 | real `GenerationStore.ingest` |
-| GEN-A / B / A₂ | Distinguishable generations. Every exposed string carries a generation tag (`·gA`, `·gB`, `·gA2`); family sets overlap only partly. | `build_registry` |
-| H-SWITCH | Test-only store. It points at one genuine Registry file and swaps under a lock. `pin()` opens a verified `InventoryRegistry` and records `(route, generation, revision, t_pin, t_release)`. It is a labelled harness, not the product store (D1). | test support |
-| H-REAL | Real `GenerationStore.create()`; candidate-only generations (F1) | product |
+- **Applies to:** successful (200) Registry JSON routes carrying `catalog_revision`. It does not apply to static, HEAD or error bodies.
+- **Expected value:** for each `(generation, route, parameters)`, the **exact expected JSON** computed from the recipe manifest (§2). This includes:
+  - item IDs, order and cardinality;
+  - every field and nested reference (category IDs, package and claim IDs, evidence IDs);
+  - `next_cursor` presence;
+  - the revision of that generation.
+- **Comparison:** whole-document equality. Matching tags are not enough. An empty list or a missing tag where data is expected fails.
+- **Tag-bearing JSON paths:**
+  - `items[].display_name`, `items[].summary`;
+  - `tool.display_name`, `tool.summary`;
+  - `package_versions[].version_label`;
+  - `evidence_summary[].claim`, `items[].claim` (evidence route);
+  - `inventory.claims[].value`.
 
-**Mixed-generation detector, used in every C test.** A map from revision to tag is computed when the fixture is built. For every 200 response, every tagged field must carry the tag of that response's `catalog_revision`. Every ID must belong to that generation's ID set.
+  IDs, enums, timestamps and fixed `unknown` / `not_observed` values carry no tag.
+- **H-REAL** (empty projections): assert `items: []`, the revision equal to the pinned generation from the ledger, and the pointer epoch.
+- **Self-controls (fast suite, §10):** the detector must reject all four of:
+  1. a page mixing A and B items;
+  2. a page with one tag removed;
+  3. an empty list where A data is expected;
+  4. a correct body with B's revision.
+
+### 1.5 OS applicability (no new silent skips)
+
+Inventory v2 allows exactly 32 Linux-only skips (the Windows-only tests) and **zero** Windows skips. C.4 adds no test that skips on either OS.
+
+OS-specific behaviour is expressed as **subcases that both execute assertions**. Example: C-09b expects Windows to deny deletion of a pinned file (§3.2).
+
+Checks that can be BLOCKED (memory APIs, non-loopback interface) live in the workload runner (§4), which has an explicit BLOCKED state.
 
 ---
 
-## 2. Workload specification (area B): the unit is named and never substituted
+## 2. Frozen workload and fixture recipes
 
-### 2.1 W-FAM-25K: **25,000 `tool_family` rows** (the catalog-visible unit)
+### Common notation
 
-Proposed composition, profile **FULL**. Every collection is at or under the 25,000 per-collection maximum (F3):
+- **Index:** `i` = family index; `k` = package / evidence / candidate index.
+- **Zero-padding:** five digits (`family-00042`).
+- **Generation tag:** `[gA]` or `[gB]`, ASCII, 5 characters, placed inside the length bounds. A₂ and B₂ reuse the content of A and B, including tags (§2.5).
 
-| Table | Rows | Rule (family index `i` = 0…24,999, zero-padded `family-00000`) |
+### 2.1 FULL: the mandatory primary unit is **25,000 `tool_family` rows**
+
+**Build call:** `build_registry(path, records, generation_id="c4-full-a", root_id="c4h-root", built_at="c4h-built")`.
+
+| Collection | Rows A | Exact rule |
 | --- | ---: | --- |
-| `tool_family` | **25,000** | `display_name` = `Tool i·gA`. One in every 50 names uses non-ASCII (Cyrillic, CJK, emoji). `description` is 40–512 characters (deterministic length = 40 + (i·37 mod 473)). |
-| `family_category` | 49,999 | `1 + (i mod 3)` categories, drawn from 200 IDs `cat-000…cat-199` |
-| `tool_package` | 25,000 | `family-00000`: 30 (detail boundary). `family-00001`: 31 (expected 413). Families 2…24,940: 1 each. Total 30 + 31 + 24,939. |
-| `evidence` | 25,000 | `family-00002`: 100 (5 inline + continuation; grades cycle). `family-00003`: 21. Families 4…24,882: 1 each. |
-| `claim` | 25,000 | 1 `REPORTED` family claim per family, with no evidence link |
-| `file_candidate` | 25,000 | Relative paths `lib/dir-(i mod 250)/tool-i.py`, carrying canaries (§D) |
-| `package_candidate` | 25,000 | Package *k* linked to candidate *k* |
-| `provenance` | 3 | — |
-| `registry_meta` | 1 | — |
-| **Total database rows** | **200,003** | Computed from the specification, not measured |
+| `provenance` | 3 | `prov-c4-fam`, `prov-c4-pkg`, `prov-c4-cand`. All `origin_kind=manual_record`, `trust_level=UNKNOWN`, `observed_at=UNKNOWN`. `local_ref_id` = `c4h-provref-fam` / `-pkg` / `-cand` (hidden). |
+| `tool_families` | 25,000 | See the family-field table below. |
+| ↳ `family_category` (derived) | 49,999 *computed* | 8,333 × (1+2+3) + 1. Category usage: 199 categories × 250 families, `cat-001` × 249. |
+| `tool_packages` | 25,000 | `pkg-00000…00029` → `family-00000` (30); `pkg-00030…00060` → `family-00001` (31); `pkg-(00061+m)` → `family-(00002+m)` for m = 0…24,938 (families 2…24,940, one each). `version_label=f"1.{k%10}.0 [gA]"`. `source_kind` cycles PURCHASED / OWN / EXTERNAL / UNKNOWN by `k%4`. `license_status` cycles cleared / restricted / unknown by `k%3`. `provenance_id=prov-c4-pkg`. |
+| `evidence` | 25,000 | `ev-00000…00099` → `family-00002` (100); `ev-00100…00120` → `family-00003` (21); `ev-(00121+m)` → `family-(00004+m)` for m = 0…24,878 (families 4…24,882). `subject_type=family`; `grade = GRADE_ORDER[k%5]`; `claim=f"Synthetic evidence {k:05d} [gA]"`; `local_ref_id=c4h-evref`; `limitations=["Synthetic only [gA]"]`; `recorded_at="2026-03-01"`, so the order is by `evidence_id`; `provenance_id=prov-c4-fam`. |
+| `claims` | 25,000 | `clm-(i)` → family `i`; `field=c4_note`; `value=f"Reported note {i:05d} [gA]"`; `claim_class=REPORTED`; `evidence_id=null`; `provenance_id=prov-c4-fam`. |
+| `file_candidates` | 25,000 | `cand-(k)`, `root_id=c4h-root`, `relative_path=f"lib/d{k%250:03d}/c4h-path-{k:05d}.py"`, `size_bytes=1000+k`, `mtime_ns=1_700_000_000_000_000_000+k`, `suffix=".py"`, `inventory_status=DISCOVERED`, `provenance_id=prov-c4-cand`. |
+| `package_candidates` | 25,000 | `(pkg-k, cand-k, MANUAL_REVIEW, evidence_id=null)` |
+| `registry_meta` | 1 | Singleton, asserted separately. `record_counts` covers the eight data tables only. |
+| **Total database rows** | **200,003** *computed* | |
 
-**Profile LEAN** is offered as an alternative for decision D2:
+**Family fields** (`tool_families`, `family_id=family-(i)`):
 
-- 25,000 families and 49,999 `family_category` rows;
-- 1 package, 1 evidence row and 1 claim, all on `family-00000`;
-- 1 candidate and 1 provenance row;
-- total 75,005 rows.
-
-It isolates catalog cost from the cost of verifying a large file.
-
-**Generator procedure** (`tools/c4/toolvault_c4_workload.py`, future):
-
-1. Build the records dictionary in memory, R1.
-2. Call `build_registry(path, records, generation_id="c4-fam-25k-a", root_id="c4-synthetic", built_at="UNKNOWN")`.
-3. Record:
-   - revision;
-   - file SHA-256 and size;
-   - `PRAGMA page_count` and `page_size`;
-   - per-table counts from `registry_meta.record_counts`, which must equal the table above;
-   - build wall time;
-   - builder peak RSS.
-
-Generation B (`c4-fam-25k-b`) changes the tag, 5% of names, and removes 1% of families.
-
-### 2.2 W-OBS-25K: **25,000 intake observations** through the real store
-
-- One `SYNTHETIC_FIXTURE` batch:
-  - 250 `DIRECTORY` observations plus 24,750 `FILE` observations, for 25,000 observations in total;
-  - provenance: 1 generation row plus 1 source row.
-- Published with `GenerationStore.ingest`. The resulting Registry has 24,750 `file_candidate` rows, 2 provenance rows and 0 families (F1).
-- Purpose: real-store publication and `pin()` cost, control-database growth (each generation's batch JSON is stored in the control database), and rollback cost.
-- This workload is **not** a catalog workload and is never reported as one.
-
-### 2.3 Measurement points (B tests)
-
-**Clock and sampling:**
-
-- `time.perf_counter` on the client.
-- The server-side pin duration comes from the H-SWITCH log, or from a wrapper around `GenerationStore.pin` in test code only.
-- Each route measurement takes 3 warm-up requests, then 30 timed sequential requests on new connections. Report p50, p95 and max.
-- Runner hardware is recorded in JSON: OS image, CPU count, RAM, Python version and SQLite version.
-
-**Memory:**
-
-- Peak RSS of a **separate server process** (`python -m toolvault.backend.read_api` is not usable for H-SWITCH, so a test launcher hosts `make_server`).
-- Linux: `/proc/<pid>/status` `VmHWM`.
-- Windows: `GetProcessMemoryInfo().PeakWorkingSetSize` through `ctypes`. No new dependency (D11).
-
-**Size:**
-
-- generation file bytes;
-- control-database bytes;
-- per-response `Content-Length`;
-- cursor length;
-- next-page URI length.
-
-### 2.4 Proposed thresholds (for Friday approval; none is a result)
-
-| ID | Metric | Linux (ubuntu-24.04) | Windows (windows-2022) |
-| --- | --- | ---: | ---: |
-| T1 | W-FAM-25K build wall time | ≤ 120 s | ≤ 180 s |
-| T2 | W-FAM-25K generation file size | ≤ 96 MiB | same |
-| T3 | `pin()` (open + verify), W-FAM-25K, p95 | ≤ 1,500 ms | ≤ 2,500 ms |
-| T4 | catalog first page, `limit=30`, p95 (includes `pin`) | ≤ 2,000 ms | ≤ 3,000 ms |
-| T5 | deepest page (offset 24,970), search (all hits / no hits), largest category, p95 | ≤ 2,500 ms | ≤ 3,500 ms |
-| T6 | detail (30 packages) and evidence page, p95 | ≤ 2,000 ms | ≤ 3,000 ms |
-| T7 | full walk, 250 × `limit=100` pages | ≤ 10 min | ≤ 15 min |
-| T8 | server peak RSS during B-04 to B-06 | ≤ 512 MiB | ≤ 512 MiB |
-| T9 | every 200 response | ≤ 262,144 B (hard product limit) | same |
-| T10 | W-OBS-25K ingest wall time | ≤ 180 s | ≤ 240 s |
-| T11 | W-OBS-25K control-database size after 3 generations | ≤ 64 MiB | same |
-| T12 | Chromium: first 30 cards after navigation; one "Load next" at 600 rows | ≤ 5 s; ≤ 3 s | ≤ 7 s; ≤ 5 s |
-
-**How to read T3 to T6.** These bounds reflect F2: every request verifies the whole generation. If they fail, the failure is a **product performance finding** for Friday, and the threshold is not to be lowered by the test author (D4).
-
-### 2.5 STOP conditions (abort the run and mark BLOCKED, or FAIL when product-caused)
-
-| Resource | STOP when |
+| Field | Rule |
 | --- | --- |
-| Wall time | a single test exceeds 10 min (M functional) or 30 min (workload); the whole C.4 job exceeds 75 min Linux / 90 min Windows |
-| Single request | no complete response within 60 s (FAIL for that request) |
-| Memory | server or builder RSS above 1.5 GiB |
-| Disk | C.4 temp directory above 2 GiB; any generation file above 256 MiB |
-| Parallelism | more than 16 reader threads, 64 concurrent connections (256 in diagnostic DX-01 only), 2 browser pages, or 16 generations per store |
-| Store limits | 64 events or 16 generations per C schedule (far below 4,096 and 128) |
+| `display_name` | `f"Tool {i:05d} {W} [gA]"`, where `W` = `"Сцена"` if `i%50==0`, `"道具"` if `i%50==25`, else `DOM[i%7].capitalize()`. `DOM = (rigging, animation, modeling, shading, lighting, pipeline, utility)`. Maximum 25 characters. |
+| `description` | Length `L = 40 + (i·37 mod 121)` (40…160 characters). `base = f"Synthetic {i:05d} {DOM[i%7]}"`, plus `" c4rare"` when `i%5000==4999`, plus `" [gA] "`. Then `description = (base + "lorem ipsum dolor sit amet consectetur adipiscing elit " × 4)[:L]`. |
+| `category_ids` | `cat-((i+j) mod 200)` for j = 0…(i mod 3); 3-digit padded, ordinal = j |
+| `inventory_status` | `(UNKNOWN, DISCOVERED, BLOCKED, METADATA_RECORDED)[i%4]` |
+| `verification_status` | `(UNKNOWN, REPORTED, STATIC_CHECKED)[i%3]`. No VERIFIED: that would require RUNTIME_RESULT and verified_runtime evidence. |
+| `provenance_id` | `prov-c4-fam` |
 
----
+Every input collection is ≤ `MAX_ROWS`. Every ID is ASCII and ≤ 64 characters. References are valid under `_prepare`.
 
-## 3. Acceptance matrix
+**Computed oracle facts (FULL A):**
 
-**Column key:**
+| Fact | Value |
+| --- | --- |
+| Name order | `name.casefold()` then `family_id`, which equals index order because of the `Tool ddddd` prefix |
+| Category sort | First category (`cat-(i mod 200)`), then name, then ID |
+| Search `synthetic` | 25,000 hits |
+| Search `c4rare` | 5 hits: families 4,999, 9,999, 14,999, 19,999 and 24,999 |
+| Search `zzc4nohit` | 0 hits |
+| Largest category | `cat-000` (250), the lowest ID among the 199 tied categories |
+| Smallest category | `cat-001` (249) |
+| Families with 0 packages | 24,941…24,999 |
+| Maximum catalog item | ≤ 569 B |
+| `limit=100` page | ≤ 57,344 B, so every ordinary page fits T9 |
+| Maximum cursor length | 230 characters |
 
-- **Type:** M = mandatory gate; D = diagnostic.
-- **OS:** L = Linux; W = Windows; both if not stated.
-- **Evidence:** the JSON gate record (test IDs and outcomes) always applies, plus the items listed.
-- **Status policy:** §1.1 applies.
+### 2.2 FULL B (for C-02F and publication cases): **198,489 rows** *computed*
 
-### A. HTTP / Chromium against the real C.2 server
+B differs from A in four ways:
 
-| ID | Type | Requirement | Setup | Action → expected | Fails when | OS | Evidence | Repro |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A-01 | M | GET/HEAD parity on every route | FX-UI, H-SWITCH | Each API route and each static path, with GET and with HEAD. HEAD has the same status, headers and Content-Length as GET, and an empty body. | Any mismatch or a body on HEAD | L, W | route table: status, length, header hash | R1 |
-| A-02 | M | Security headers on every response | FX-UI | All 200, 400, 403, 404, 405, 409, 413, 414 and 503 responses produced by the server carry CSP, nosniff, `no-store`, DENY and `no-referrer` | Any missing header (stdlib-generated responses: see DX-02) | L, W | header matrix | R1 |
-| A-03 | M | Complete, ordered, duplicate-free pagination | FX-UI | Walk catalog (`sort` name/category × query × category), categories and evidence at `limit` 1, 30 and 100. The union equals the expected set in generator order; the last `next_cursor` is null. A cursor reused with changed parameters gives 400 `bad_cursor`. | Gap, duplicate, wrong order, or a cursor accepted across parameters | L, W | page log: count, IDs hash | R1 |
-| A-04 | M | Revision coherence | GEN-A | Every response's `catalog_revision` equals health. A mismatched `expected_revision` gives 409 `stale_revision`. A cursor from another revision gives 409 `stale_cursor`. | Any other outcome | L, W | revision log | R1 |
-| A-05 | M | Error matrix 400/403/404/405/409/413/414/503 (about 70 vectors, listed in the test module) | FX-UI, FX-WORST, H-REAL empty | Each vector returns the exact status and `error.code`. The envelope is `{error:{code,message,request_id}}` with `request_id` matching `[0-9a-f]{16}` and unique. | Wrong status or code; extra keys; traceback; non-unique `request_id` | L, W | vector table | R1 |
-| A-06 | M | Next-page URI boundary | Families whose query brings the next URI to exactly 2,048 / 2,049 bytes | Exactly 2,048 → 200 with a cursor; 2,049 → 414 `uri_too_long`, no partial body | Off-by-one, or 200 above the cap | L, W | lengths | R1 |
-| A-07 | M | Response bound | FX-WORST | `limit=100` → 413 `response_too_large` (envelope < 1 KiB, HEAD identical). `limit=30` → 200 ≤ 262,144 B. Every A, B and C response ≤ T9. | Response larger than 256 KiB, or partial JSON | L, W | max Content-Length | R1 |
-| A-08 | M | Read-only invariance | All A fixtures | SHA-256 and mtime of every generation file and `control.sqlite`, and the directory listing, are identical before and after each test module. No `-journal`, `-wal` or `-shm` files appear. | Any change | L, W | before/after manifests | R1 |
-| A-09 | M | Static allow-list (Registry and fixture modes) | — | Every allowed path returns 200 with bytes equal to the file. Accepted B2-P13-01 aliases return the same bytes. Static path plus query → 400. Everything else → 404 (vectors in D-05). | Other bytes served | L, W | path → SHA table | R1 |
-| A-10 | M | HTTP/1.1 keep-alive framing | FX-UI | 100 mixed requests, including errors, on one connection. Every response is parsed correctly. | Desynchronized framing or a hang | L, W | transcript hash | R1 |
-| A-11 | M | Chromium core journeys | FX-UI | Load; Load next to the end (10 pages); search; category filter; sort; open detail; evidence continuation; Back; keyboard focus. No page or console errors, no `securitypolicyviolation`, only allow-listed URLs. | Any error or unexpected request | L, W | Playwright trace (on failure), request log, screenshots | R1 |
-| A-12 | M | Chromium revision change and recovery | GEN-A → B | Publish B while A is shown and a family is selected. Selection gives 409; "Registry changed" appears; Reload; every card is tagged `·gB` and no `·gA` remains. | Any mixed tag, or no recovery | L, W | DOM tag census before and after, pin log | R2, R3 |
-| A-13 | M | Chromium 503 and 413 states | H-REAL empty; FX-UI `family-00001` | 503: "unavailable" with no data and no fallback; it recovers after publication. 413: detail shows "too large", the list stays usable. | Fallback data, or a dead UI | L, W | DOM snapshots | R1 |
-| A-14 | M | Chromium at scale (functional) | W-FAM-25K | First page, 20 × Load next (630 cards), search, category filter; card content matches the API | Wrong content, an error, or a STOP | L, W | trace, timings (B-08) | R1, R4 |
-| A-15 | M | P12/M1/V1 compatibility | — | The W3.2 gate runs unchanged: 283 required tests (77 Chromium, 32 Windows-only), plus P12 JS 46/46, plus HTTP and fixture gates, at the C.4 HEAD | Any gate FAIL | L, W | gate JSON | — |
+1. **Removed:** families 24,750…24,999, with all their category, claim, evidence and package rows and the `package_candidate` links of those packages. Candidates are retained (unassigned).
+2. **Renamed:** for the 1,250 survivors `i = 19k+3` (k = 0…1,249; maximum 23,734), `W` becomes `renamed`.
+3. **Tag:** `[gA]` → `[gB]` everywhere.
+4. **Generation ID:** `generation_id=c4-full-b`.
 
-### B. Large Registry
+| Table | B rows |
+| --- | ---: |
+| `tool_family` | 24,750 |
+| `family_category` | 49,500 |
+| `tool_package` | 24,809 |
+| `evidence` | 24,867 |
+| `claim` | 24,750 |
+| `file_candidate` | 25,000 |
+| `package_candidate` | 24,809 |
+| `provenance` | 3 |
+| `registry_meta` | 1 |
 
-| ID | Type | Requirement | Setup | Action → expected | Fails when | OS | Evidence | Repro |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| B-01 | M | Generator exactness and determinism | W-FAM-25K ×2 | Two builds give the same revision and file SHA-256. Table counts equal §2.1 exactly; `record_counts` matches. | Any difference | L, W | workload JSON | R1 |
-| B-02 | M | Build cost and size | W-FAM-25K | Record build time, file size, pages and builder RSS against T1 and T2 | Over an approved T | L, W | metrics JSON | R1 |
-| B-03 | M | `pin()` cost | W-FAM-25K (H-SWITCH opening and verifying like `InventoryRegistry`); W-OBS-25K (H-REAL) | 30 timed pins each → T3 | Over an approved T3 | L, W | per-sample durations | R4 |
-| B-04 | M | Route latency at scale | W-FAM-25K | Health; catalog first page (`limit` 30, 100); deepest page; search (all hits, rare, no hits); largest and smallest category; `sort=category`; categories pages; detail with 0 and 30 packages; evidence pages → T4 to T6 | Over an approved T | L, W | p50/p95/max per route | R4 |
-| B-05 | M | Full walk | W-FAM-25K | 250 × `limit=100`: 25,000 unique IDs in order; max response, cursor and URI lengths recorded → T7, T9 | Gap, duplicate, over T | L, W | walk log | R1 |
-| B-06 | M | Server memory | W-FAM-25K, during B-04, B-05 and C-02 at 8 readers | Peak RSS → T8 | Over T8 or STOP | L, W | RSS samples | R4 |
-| B-07 | M | Real-store scale | W-OBS-25K | Ingest A; ingest B (1% changed); rollback to A₂. Record ingest time, generation and control sizes, pin p95, empty-catalog latency → T3, T10, T11. The catalog stays `items: []`. | Over T, or non-empty catalog | L, W | metrics JSON | R1, R4 |
-| B-08 | M | Chromium scale timing | W-FAM-25K | Time to the first 30 cards; Load next at 30, 300 and 600 rows; JS heap (CDP `Performance.getMetrics`) → T12. STOP if one step takes more than 10 s. | Over T12 | L, W | trace, metrics | R4 |
-| B-09 | D | UI growth curve | W-FAM-25K | Load next to 1,500 rows; per-step time vs rows (F8: all rows rebuilt on every render-key change) | — (informational) | L, W | curve CSV | R4 |
-| B-10 | D | LEAN vs FULL comparison | both profiles | B-03 and B-04 on both, to separate verification cost from query cost | — | L | metrics | R4 |
+The boundary families 0…3 are retained.
 
-### C. Concurrent publish / read
+### 2.3 LEAN (diagnostic only): **75,005 rows** *computed*
 
-All C tests run the mixed-generation detector on every 200 response.
+| Table | Rows |
+| --- | --- |
+| `tool_family` | 25,000 (as FULL) |
+| `family_category` | 49,999 |
+| `tool_package` | 1 (`pkg-00000` → `family-00000`) |
+| `evidence` | 1 (`ev-00000` → `family-00000`) |
+| `claim` | 1 (`clm-00000`) |
+| `file_candidate` | 1 |
+| `package_candidate` | **0** |
+| `provenance` | 1 (`prov-c4-fam`; all rows reference it) |
+| `registry_meta` | 1 |
 
-| ID | Type | Requirement | Setup | Action → expected | Fails when | OS | Evidence | Repro |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| C-01 | M | A reader pinned to A survives publication of B | GEN-A/B on H-SWITCH; H-REAL (candidate-only) | Reader paused after pin (A); publish B; release. The response is entirely A; the next request is entirely B. | Any B data or B revision in the paused response | L, W | pin log, response hashes | R2 |
-| C-02 | M | Simultaneous readers | GEN-A / B / A₂ / B₂ on H-SWITCH | 8 threads × 50 mixed requests. A publisher thread switches generation after every 25th completed request, using a barrier counter. Every response is internally single-generation, every revision is in the published set, there is no unplanned 5xx, and the pin count returns to 0. | Any mixed response, unknown revision, 5xx, or leaked pin | L, W | per-response (revision, tag set) | R2 |
-| C-03 | M | Publication during catalog and category pagination | GEN-A → B | Walk pages; publish B after page k. Page k+1 with an A cursor → 409 `stale_cursor`. A categories page with `expected_revision` A → 409. Restart → B only. | 200 with A cursor after publication, or a mixed page | L, W | page log | R2 |
-| C-04 | M | Publication during detail and evidence | GEN-A → B, family with 100 evidence | detail(A); publish B; evidence continuation with an A cursor → 409; detail with `expected_revision` A → 409 `stale_revision` | Any 200 carrying A data under B, or mixed data | L, W | request log | R2 |
-| C-05 | M | A → B → A₂ | H-SWITCH (rebuild of A's content as A₂); H-REAL (`rollback`) | Revision A₂ ≠ A. A cursors and `expected_revision` A → 409 under A₂. Chromium: "Registry changed", then Reload recovers to A₂. | A revision accepted under A₂ | L, W | revisions, DOM census | R2, R3 |
-| C-06 | M | Stale cursor recovery in the UI | GEN-A → B, FX-UI-sized | Load next after publication → stale state; Reload restarts from page 1 with B tags only | Mixed list, or no recovery | L, W | trace, DOM census | R3 |
-| C-07 | M | Publication failure leaves A serving | H-REAL; fault at each of `after_build`, `before_seal`, `after_seal`, `before_pointer_commit`, `after_pointer_commit` | 4 readers loop while `ingest` raises at each phase. Before the pointer commit, readers see only A, with no 5xx. `after_pointer_commit` → B. `recover()` reports aborted and pending entries. | B visible before the commit; 5xx; A lost | L, W | fault phase → observed revisions | R2 |
-| C-08 | M | Process-crash recovery (not power loss) | H-REAL; publisher in a child process killed at each phase; server in the test process | Readers unaffected (A) during and after the kill. A fresh-process `recover()` gives the expected report; retrying the operation publishes B. | Reader error or wrong active generation | L, W | child exit codes, `recover()` JSON | R5 |
-| C-09 | M | Active generation unavailable | H-REAL with A active; delete the active file between requests | Requests already pinned complete with A. Subsequent requests → 503 `catalog_unavailable` with no fallback to any earlier generation. Publishing B → 200. | Any 200 after deletion before B; a fallback | L (W: delete of an open file can fail, recorded as such) | status sequence | R2 |
-| C-10 | M | Active generation corrupted | H-REAL; flip one byte in the active file between requests | → 503 (digest mismatch) on the next pin; never a partial 200; no fallback | 200 or partial JSON | L, W | status sequence | R2 |
-| C-11 | M | Control-database contention bound | H-REAL; a test thread holds `BEGIN IMMEDIATE` on `control.sqlite` | Readers either succeed or return 503 within the 5 s busy timeout + 1 s; nothing hangs | Hang longer than 6 s | L, W | latency per request | R2 |
-| C-12 | D | Retention boundaries | H-REAL, small batches | Publish up to the generation limit; the next publish → `GenerationError`; readers are unaffected | — | L | event counts | R1 |
+### 2.4 W-OBS-25K (mandatory): **25,000 intake observations**, real store
 
-**Not covered:** power-loss durability, cross-account and same-account adversaries. These remain HOLD, and no C test may be cited for them.
+**Batch:**
 
-### D. Privacy / security: synthetic canaries only, no real library
+| Field | Value |
+| --- | --- |
+| `source_id` | `c4h-obs-source` |
+| `root_id` | `c4h-obs-root` |
+| `operation_id` | `c4h-obs-op-a` |
+| `expected_parent_id` | `None` |
+| `producer_kind` | `SYNTHETIC_FIXTURE` |
+| `policy_version` | `synthetic-v1` |
+| `generation_provenance_id` | `prov-gen` |
 
-**Canaries.** Each is a unique token `C4CANARY-<field>-<n>`. They are placed in:
+**Provenance:**
 
-- `provenance.local_ref_id`, `evidence.local_ref_id`;
-- `file_candidate.relative_path` and `suffix`, `package_candidate`;
-- `candidate_id`, `root_id`, `generation_id`, `built_at`;
-- the store directory name and the generation file name;
-- the batch `source_id` and `operation_id`.
-
-**Scanned surfaces:**
-
-- every response body and header (all routes and errors);
-- server stdout and stderr;
-- Chromium DOM text, console and network bodies.
-
-| ID | Type | Requirement | Setup | Action → expected | Fails when | OS | Evidence | Repro |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| D-01 | M | No hidden field reaches any response | FX-CAN, W-FAM-25K canary variant | Run A-01, A-03, A-05 and C-02 traffic; scan every byte for canaries, the temp root and the user profile path | Any hit | L, W | scan report (hit count = 0, bytes scanned) | R1 |
-| D-02 | M | Candidate-only data never exposed | H-REAL with canary candidates | catalog and categories are empty; detail of any canary-derived ID → 404; `sources` is always `[]` | Any candidate field in output | L, W | responses | R1 |
-| D-03 | M | Exposed free text cannot carry absolute paths | `build_registry` inputs | `C:\…`, `c:/…`, `\\host\share`, `/abs/…`, and a path after `(`, `=` or `:` in display name, description, claim, limitations, version label or claim value → `RegistryError`. Relative path-like text is accepted and exposed (D9). | An absolute path is accepted | L, W | vector table | R1 |
-| D-04 | M | Error bodies are fixed strings | A-05 vectors | Each `message` belongs to the fixed message set. No SQL, path, exception text, or revision of another generation. | Any other content | L, W | message census | R1 |
-| D-05 | M | Encoded routes, traversal and unsupported resources | Registry and fixture modes | About 45 vectors: `..` and `%2e%2e`, `%252e`, `%5c` and `\`, `%2f`, `%00`, overlong `%c0%ae`, `;param`, trailing `/` and `.`, case variants, `//host/…`, `/api/v1/tools/x/sources/y/preview` in Registry mode, `/fixtures/…`, `read_api.py`, `.git/config`. All → 404 or 400; no response body contains bytes of any non-allow-listed repository file (checked against their SHA-256 and distinctive substrings). | Any non-allow-listed bytes | L, W | vector table | R1 |
-| D-06 | M | Host / Origin restriction | FX-UI | Allowed: exact `Host` (any case), with no `Origin` or the matching `Origin`. Denied with 403 `host_denied` / `origin_denied` JSON on API, static and 405 paths: missing or empty Host, other port, `0.0.0.0`, `[::1]`, `localhost.`, other host; Origin `null`, `https://…`, other port, trailing `/`. | Any denied variant served | L, W | matrix | R1 |
-| D-07 | M | Non-mutating behaviour | FX-UI, H-REAL | POST, PUT, PATCH, DELETE, OPTIONS on every route → 405. A body (Content-Length > 0, chunked) → 413 / 400. A-08 invariance holds. Other methods: see DX-02. | Any 2xx, or a state change | L, W | matrix plus manifests | R1 |
-| D-08 | M | Loopback only | any | `getsockname()` is 127.0.0.1. A connection to the runner's non-loopback IPv4 is refused. If there is no non-loopback interface, the check is BLOCKED. | Bound or reachable off loopback | L, W | socket info | R1 |
-| D-09 | M | No request or content logging | FX-CAN | stdout and stderr are empty for normal traffic. During induced client resets (B2-C2-02 pattern), stderr may contain only stdlib socket tracebacks, with no canary or path from the data. | Canary or path in the logs | L, W | captured streams | R2 |
-| D-10 | M | Browser exposure | FX-CAN, Chromium | DOM text, console and network bodies contain no canary; only allow-listed URLs are requested | Any hit | L, W | trace, scan | R1 |
-
-### E. B10 reliability: W3.2-A1-01 (P3, DEFERRED), diagnostics only
-
-**Constraints for area E:**
-
-- B10, its assertions, retries and quarantine status are **not touched**.
-- Diagnostics live outside `tests/` (`tools/c4/diagnostics/`), so they are not in the inventory and not in the gate.
-- Each run captures:
-  - the server pin log `(route, store mode, revision, t)`;
-  - a Playwright trace (zip);
-  - DOM snapshots of `#catalog-state`, `#category-state`, `#registry-status` and `#catalog-list`;
-  - controller state through the page's existing `#registry-status` text.
-
-| ID | Type | Scenario | Expected per product contract | Classification evidence | OS | Repro |
-| --- | --- | --- | --- | --- | --- | --- |
-| E-01 | D | Instrumented replica of the B10 flow (open → switch to `other` → select "Tool 001"), 200 repetitions, unmodified readiness wait | Either the flow passes, or the failure signature appears (row detached, click timeout) | Timelines of every failure: was categories pinned after the switch? | L, W | R4 |
-| E-02 | D | Forced late categories: `page.route` holds `/api/v1/categories` until after the store switches to `other` | The catalog (A) is marked stale with `revision_mismatch`; rows are removed; "Registry changed" is shown. This is the never-mix contract. | If E-02's DOM, pin-log and trace signature equals E-01's failures → **test readiness problem** | L, W | R3 |
-| E-03 | D | Forced late catalog: hold `/api/v1/catalog` until after the switch | Categories are marked stale; the catalog renders B; the click gives detail 200, not 409 | Shows the alternative ordering and its signature | L, W | R3 |
-| E-04 | D | Valid readiness: wait for both catalog and categories responses pinned to A (pin log) with the UI ready, then switch and click; 200 repetitions | 409 `stale_revision`, then "Registry changed", then Reload → 5 families | **Any** failure here, after valid readiness → **product revision-handling defect candidate**, escalated | L, W | R2, R3, R4 |
-| E-05 | D | Reload after E-02 | Consistent B state, no A tags | Reload failure → product defect candidate | L, W | R3 |
-
-**Decision rule** (reported to Friday; no fix is authorized here):
-
-- E-02 reproduces the E-01 signature and E-04 has 0 failures in 200 runs per OS → **readiness problem in B10**.
-- Any E-04 or E-05 failure → **product defect candidate**.
-- Neither → unresolved; keep the P3 finding open.
-
-### Diagnostic experiments outside the gate (DX)
-
-| ID | Purpose | Action | Expected / recorded | OS |
-| --- | --- | --- | --- | --- |
-| DX-01 | Connection and thread bound (F6) | Open 16, 64, then 256 idle TCP connections, each sending a partial request line; probe `/api/v1/health` | Record probe latency, thread count and RSS. STOP at 256 or RSS above 1.5 GiB. There is no product requirement yet (D6). | L, W |
-| DX-02 | Stdlib-generated responses (F6) | Request line over 65,536 bytes, 101 headers, TRACE, CONNECT, PROPFIND, a malformed request line, absolute-form target (`GET http://127.0.0.1:p/registry.html`) | Record status, body type and headers (expected: stdlib HTML without CSP). Contract decision: D7, D8. | L, W |
-| DX-03 | Slow client | Read a 200 KiB response at 1 KiB/s | Pin held time recorded (pins are released after the write) | L |
-
----
-
-## 4. Risks
-
-| ID | Risk | Effect | Mitigation in this plan |
+| ID | Scope | `local_ref_id` | `observed_at` |
 | --- | --- | --- | --- |
-| R1 | Per-request full verification (F2) grows with size | T3 to T6 likely to fail at 25,000 families | Measured honestly (B-03, B-10). A fail goes to Friday as a product finding; thresholds are not relaxed (D4). |
-| R2 | The real store cannot publish families (F1) | C tests on catalog content need a harness | H-SWITCH is labelled; real-store C tests (C-01 and C-07 to C-11) use candidate-only data; D1 |
-| R3 | A valid `limit=100` request can return 413 (F5) | The client sees an error for valid input | A-07 asserts the current contract; D5 |
-| R4 | Unbounded threads and no idle timeout (F6) | Local denial of service | DX-01; D6 |
-| R5 | UI rebuilds all rows on every render-key change (F8) | Quadratic cost at scale | B-08 (T12), B-09 curve |
-| R6 | CI runner variance (private-repo hosted runners) | Unstable thresholds | Hardware recorded; p95 over 30 samples; thresholds per OS; re-baselining needs approval |
-| R7 | Windows file semantics (open handles block delete or overwrite) | C-09 and C-10 behave differently | Per-OS expected outcome recorded; no silent skip |
-| R8 | B10 intermittency during C.4 CI | Red runs | Area E; no retry policy |
-| R9 | Job time (current jobs 30 / 40 min) | C.4 cannot run inside existing jobs | A separate dispatch-only workflow for the B workload (D10) |
+| `prov-gen` | GENERATION | `c4h-obsref-gen` | `UNKNOWN` |
+| `prov-src` | SOURCE | `c4h-obsref-src` | `2026-10-01T00:00:00Z` |
+
+Both use `manual_record` and `UNKNOWN` trust.
+
+**Observations:**
+
+| Kind | Path | Ordinal | Size |
+| --- | --- | --- | --- |
+| DIRECTORY (j = 0…249) | `d{j:03d}` | `100·j` | 0 |
+| FILE (m = 0…98) | `d{j:03d}/f{m:02d}.py` | `100·j + 1 + m` | `1000 + ordinal` |
+
+- The ordinals are contiguous 0…24,999.
+- `observation_id=f"obs-{ordinal:05d}"`.
+- One volume: `volume_serial=0xC4`.
+- `file_id=f"{ordinal+1:032x}"` (non-zero).
+- `mtime_ticks = FILETIME_UNIX_EPOCH + 10_000_000·(1_700_000_000 + ordinal)`.
+- `source_provenance_id=prov-src`.
+- Paths are NFC and every ancestor is present.
+- Canonical envelope: about 5.5 MB *estimated*, below the 32 MiB cap. `validate_batch` is the authority.
+
+**Registry projection:** 24,750 candidates + 2 provenance + 1 metadata = **24,753 rows**. Every family-bearing table is empty.
+
+**Publication sequence:**
+
+1. **B:** `operation_id=c4h-obs-op-b`, `expected_parent_id=<A generation_id>`. The files with `m==0` (250 files, 1%) get `size+1`. This is not a content no-op.
+2. **A₂:** `rollback(A, "c4h-obs-op-a2", expected_parent_id=<B id>)`. Its `content_sha256` must equal A's, with a new `generation_id`, a new revision and epoch 3.
+
+### 2.5 ABA identity
+
+- **H-SWITCH:** A₂ is built from the **exact A records** under `generation_id=c4-full-a2`. The revision differs because `generation_id` is hashed into `_revision`. The content (and tags) are identical to A. Identity is asserted through the revision and generation; semantic equality through the detector oracle for A.
+- **H-REAL:** A₂ comes from `rollback`, as in §2.4.
+
+### 2.6 Small fixtures (fast suite)
+
+| ID | Recipe (built with `build_registry`; tags as above) |
+| --- | --- |
+| FX-UI | 300 families `fam-000…299` and 12 categories. `fam-000` has 30 packages (detail 200). `fam-001` has 31 packages (detail 413). `fam-002` has 100 evidence items, 0 packages (detail 200: 20 inline + 80 continuation). Unicode tie set: `fam-010…013` named `Éclair`, `éclair`, `Eclair`, `ÉCLAIR`, so the casefold ties are ordered by `family_id`. Package IDs are unique per family (`pkg-<fam>-nn`); the existing helper's restart at 0 is not reused. |
+| FX-BOUND | `fb-pkg30` (30 packages), `fb-pkg31` (31), `fb-clm30` (30 family claims), `fb-clm31` (31), `fb-ev21` (21 evidence: 20 + 1). Independent IDs. |
+| FX-WORST | 120 families. ID `w-` + 62 × `x`… made unique (64 characters). `display_name` = 115 × `😀` + `" [gA]"` (120 characters). `description` = 507 × `😀` + `" [gA]"` (512 characters). 32 categories of 64 characters each. Assertion: the `limit=100` body exceeds 262,144 B → 413; the `limit=30` body fits → 200. Both are computed before the test from the frozen JSON. Plus one family with 100 evidence items × 8 limitations × 512 characters, so evidence `limit=100` exceeds the cap. |
+| FX-URI | 40 families whose description contains the 128-character ASCII token `T128` (`c4u` + 125 × `q`). This guarantees a next page for the query. |
+| FX-CAN | FX-UI plus the hidden canaries of §3.3 and the public positive controls. |
+| GEN-A / B / A₂ / B₂ (small) | FX-UI as A. B removes `fam-290…299`, renames `fam-1xx`, and swaps the tag. A₂ / B₂ are the same content as A / B under new generation IDs. |
 
 ---
 
-## 5. Prerequisites
+## 3. Fast matrix: mandatory, small fixtures, both OSes, inventory v3
 
-1. Friday decisions D1 to D13.
-2. Approval of thresholds T1 to T12 and the STOP table, or replacements for them.
-3. Authorization of the implementation write-set (§6) and of the CI minutes for two OS × (fast C.4 + workload job).
-4. Unchanged pins: Python 3.13, Playwright 1.56.0 / Chromium 141, `windows-2022`, `ubuntu-24.04`, Node 22.
-5. Inventory v3 review: every M test in `tests/` becomes required. Diagnostics and the workload runner stay outside discovery.
+### 3.1 Area A: HTTP and Chromium
 
-## 6. Implementation write-set (proposed for a later, separate authorization; nothing created now)
+| ID | Class | Requirement → oracle | Fails when |
+| --- | --- | --- | --- |
+| A-01 | H-SWITCH FX-UI; H-REAL | **GET/HEAD parity** on a frozen generation, for every API route, every static path, and the 200 and every application-error row of V. Equal: status, Content-Type, security and cache headers, Content-Length. HEAD has 0 body bytes. `Date` is excluded. `request_id` is compared by shape and equal length, not value (HEAD pins and serializes the would-be body). | Any listed field differs, or a HEAD body is present |
+| A-02 | as A-01 | **Application responses** (200, and every V row) carry CSP, `nosniff`, `no-store`, `DENY` and `no-referrer`. Stdlib responses are excluded (DX-02). | A header is missing on an application response |
+| A-03 | H-SWITCH FX-UI | **Ordering and cursor binding.** Expected order is computed independently: <br>• name sort: `(name.casefold(), family_id)`; <br>• category sort: `(first_category.casefold(), name.casefold(), family_id)`; <br>• categories: binary `category_id`; <br>• evidence: `(recorded_at, evidence_id)`. <br>Walk at `limit` 1, 30 and 100 for name × category sort, each query, and each category: the exact set and order; terminal `next_cursor` null. Cursor signatures bind catalog to (route, query, category, sort) — not limit; evidence to (route, family); categories to route. **Changing `limit` with a valid cursor → 200.** Changing a bound field → 400 `bad_cursor`. Same signature from another revision → 409 `stale_cursor`. | Any order, set, cursor or terminal deviation |
+| A-04 | H-SWITCH GEN-A | **Revision coherence** on a stable generation: every successful API `catalog_revision` equals health. `expected_revision` is supported on categories, detail and evidence; on catalog and health it gives 400 `Unexpected parameter`. Precedence is as in V (P13 to P16). | Deviation |
+| A-05 | per row | **Application error matrix:** every row of table V (§3.1.1) exact (status, code, message). Envelope keys exactly `{error:{code,message,request_id}}`; `request_id` matches `[0-9a-f]{16}`; all values distinct within the run (no universal claim). | Deviation, extra keys, traceback |
+| A-06 | H-SWITCH FX-URI | **URI boundaries** (construction rule below the table) | Off-by-one, or 200 above a cap |
+| A-07 | H-SWITCH FX-WORST, FX-BOUND | **JSON body cap and detail limits.** <br>• FX-WORST catalog `limit=100` → complete 413 `response_too_large`, envelope < 1 KiB, HEAD identical. <br>• `limit=30` → 200, body ≤ 262,144 B. <br>• FX-WORST evidence `limit=100` → 413. <br>• FX-BOUND: `pkg30` 200, `pkg31` 413 `detail_too_large` (package); `clm30` 200, `clm31` 413 (claim); `ev21` 200 with 20 inline and a continuation of 1. | Deviation, partial JSON |
+| A-08 | all | **Read-only intervals.** A manifest of SHA-256, size and mtime of every generation file and `control.sqlite`, plus the store directory listing, is taken after setup and again at the end of each **read-only interval** (no publication, recovery or fault in it): identical. Publication, recovery and crash intervals are excluded and asserted by their own lifecycle checks (C-07, C-08). A hot control journal is allowed only between a crash and its recovery. | Change inside a read-only interval |
+| A-09 | Registry and fixture modes | **Static allow-list:** every row of table S (§3.3.2) exact (status and permitted asset SHA-256). Empty `?` = no query → 200. Non-empty parsed parameters (`?v=1`, `?=`, `?&`) → 400. Once-decoded aliases → 200 with identical bytes. | Deviation |
+| A-10 | H-SWITCH FX-UI | **Keep-alive framing:** one connection, 100 requests drawn only from bodyless GET and HEAD of 200 rows and the V rows marked ♻. Each response is parsed by Content-Length; connection close or EOF is recorded; the transcript order is exact. Rejected-body, unknown-method, `Expect: 100-continue` and duplicate Host or length are **not** in this transcript (A-10X, §6). | Framing desync, unexpected close or hang |
+| A-11 | H-SWITCH FX-UI, Chromium | **Core journey** (steps listed below the table) | Any deviation |
+| A-12 | H-SWITCH GEN-A→B | **Revision change and recovery** (steps listed below the table) | Any A identity after Reload; no 409; no recovery |
+| A-13 | H-REAL (fresh); H-SWITCH FX-UI | **Error states.** <br>1. Fresh H-REAL: UI shows Registry unavailable (503) with no data. <br>2. After its first publication and an explicit Retry or Reload: a successful **empty** catalog. <br>3. H-SWITCH `fam-001`: the "exceeds the server display bound" detail state (exact text from `registry-app.js`); no fabricated package list; the list stays usable. | Data fabricated, or a dead UI |
+| A-15 | — | **Compatibility:** the full gate at the implementation HEAD. Inventory v3 = all 283 v2 IDs (32 Windows-only, 77 original browser tests, 29 policy tests; semantics unchanged) + the approved C.4 fast IDs. Total = 283 + N; browser count = 77 + C.4 browser tests. JS 46/46, HTTP 24/24 and the fixtures gate also pass. | Any gate FAIL |
 
-| Path | Content |
-| --- | --- |
-| `tests/toolvault_c4_support.py` | Not a test module. Generators (FX-*, GEN-*, W-*), H-SWITCH, mixed-generation detector, canary scanner, pin log, manifest snapshots. |
-| `tests/test_toolvault_c4_http.py` | A-01 to A-10, D-01 to D-09 (HTTP part) |
-| `tests/test_toolvault_c4_browser.py` | A-11 to A-13, C-05 and C-06 UI parts, D-10 |
-| `tests/test_toolvault_c4_concurrency.py` | C-01 to C-11 |
-| `tools/c4/toolvault_c4_workload.py` | B-01 to B-10 and A-14 runner; writes metrics JSON; compares against approved thresholds |
-| `tools/ci/toolvault_c4_thresholds.v1.json` | Approved T1 to T12 and STOP limits (versioned like the inventory) |
-| `tools/c4/diagnostics/*.py` | E-01 to E-05, DX-01 to DX-03 |
-| `tools/ci/toolvault_required_tests.v3.json` | v2 + C.4 M tests. Gate default changes to v3, with the policy-test version assertions updated. |
-| `.github/workflows/toolvault-ci.yml` | Branch trigger only |
-| `.github/workflows/toolvault-c4-workload.yml` | `workflow_dispatch` only, read-only permissions, pinned actions, longer timeout, artifact upload |
+**A-06 construction rule.**
 
-**Out of the write-set:** all `toolvault/` product files, existing tests (including B10), fixtures and schema.
+- Targets are ASCII. Query characters are UTF-8 percent-encoded.
+- Budgets: incoming target ≤ 2,048 bytes. Catalog query ≤ 2,032 (2,048 − len(`/api/v1/catalog`) − 1). Other routes ≤ 1,024.
+- Request: `/api/v1/catalog?query=<T128, its first e characters percent-encoded>&limit=<30 with z leading zeros>` (`_number` accepts leading zeros up to 9 digits). This gives 1-byte granularity.
+- The next target is the incoming target + `&cursor=` + C. C is computed independently: base64url without padding of the canonical `{"index","revision","signature"}` JSON (226 characters at index 30).
+- e and z are chosen so the next target is exactly **2,048 → 200** with a cursor, and **2,049 → 414** `Next page URI is too long`. In both cases the incoming target is valid and a next page exists (40 matches > 30).
+- Replacement case: the incoming target already contains `cursor=C1` (index 30); the server replaces it by C2 (index 60, same length). Assert byte-exact preservation of raw parameter names and order (`_next_catalog_target`).
+- Separate cases:
+  - incoming target 2,049 → 414 `Request URI too long`;
+  - categories query 1,025 → 414 `Query is too long`;
+  - *computed:* on catalog, the 2,032-byte query cap coincides with the 2,048-byte target cap. A 2,033-byte catalog query is always rejected first by the target check (`Request URI too long`), so the catalog "Query is too long" branch is unreachable. This is recorded analytically and not tested;
+  - terminal page: no cursor, no 414.
+- *Computed:* a next-page 414 on evidence or categories is unreachable when the incoming query passes. The maximum parameter set is about 300 B + 236 B < 1,024. This is recorded analytically and not tested.
 
-## 7. Unresolved decisions for Friday
+**A-11 Chromium core journey.**
 
-| ID | Decision | Recommendation |
+1. Wait until both the catalog and categories streams have settled on A.
+2. Expect 30 cards, then **9 × Load next** → exactly 300 unique cards in oracle order.
+3. Continuation is hidden or disabled at the end, with no extra request.
+4. Search, category filter and sort each give the exact cards.
+5. Select `fam-002` → detail 200 → evidence continuation (80) → Back; keyboard focus per V1.
+6. Expected HTTP errors are listed per journey. Any other console error, page error or `securitypolicyviolation`, or any request outside the existing allow-list regular expression, fails.
+
+**A-12 revision change and recovery.**
+
+1. Both streams settle on A.
+2. Select `fam-002` (retained in B) → 200.
+3. `switch(B)` and acknowledgement.
+4. Explicitly re-select → 409 `stale_revision` → "Registry changed".
+5. Reload → every card and the detail equal B's oracle; no A identity remains.
+6. Separate subcase: select `fam-295` (removed in B) after the switch → 404 recovery state.
+
+#### 3.1.1 Table V: application vector manifest (70 rows; fixture FX-UI on H-SWITCH unless noted)
+
+♻ = included in A-10's keep-alive transcript.
+
+| # | Request | Expected |
 | --- | --- | --- |
-| D1 | Publish/read with family data: the real store cannot publish families (F1) | Accept H-SWITCH (labelled harness over genuine Registry files) for content-level C tests, plus the real store for candidate-only atomicity and failure tests. A product extension is out of scope. |
-| D2 | Unit of "25,000" | Primary unit: **25,000 `tool_family` rows** (W-FAM-25K). Also required: W-OBS-25K (25,000 observations, real store). Choose FULL (200,003 rows) or LEAN (75,005). |
-| D3 | Thresholds T1 to T12 and the STOP table | Approve as proposed, or edit |
-| D4 | If T3 to T6 fail because of per-request verification (F2) | Treat as a product performance finding (a separate task), not a test change |
-| D5 | Valid `limit=100` page above 256 KiB → 413 (F5) | Keep as the accepted contract for C.4; review the product limits later |
-| D6 | Connection and idle bounds (F6): mandatory requirement or diagnostic | Diagnostic now (DX-01); add a requirement only by product decision |
-| D7 | Stdlib HTML responses without security headers (F6, DX-02) | Record; accept as out of contract for C.4 or schedule a product fix |
-| D8 | Absolute-form request target handling (DX-02) | Specify the expected status before C.4 implementation |
-| D9 | Relative path-like text in exposed free text is accepted (D-03) | Confirm as the documented privacy contract |
-| D10 | CI layout: fast C.4 in the existing gate (inventory v3) plus the workload in a dispatch-only workflow | Approve |
-| D11 | Memory measurement without new dependencies (`/proc`, `ctypes`) | Approve; psutil is not needed |
-| D12 | B10 diagnostics in CI: 200 repetitions per OS, trace artifacts | Approve as diagnostic runs only, with no change to B10 |
-| D13 | Runner hardware drift | Thresholds bind to the recorded runner class; re-baselining needs approval |
+| **Precedence** | | |
+| P1 | target 2,049 B and Host `evil` | 414 `uri_too_long` "Request URI too long" |
+| P2 | bad Host and bad Origin | 403 `host_denied` |
+| P3 | good Host, bad Origin, `Transfer-Encoding: chunked` | 403 `origin_denied` |
+| P4 | `Transfer-Encoding: chunked` with `Content-Length: 5` | 400 `body_denied` "Request body is not allowed" |
+| P5 | `Content-Length: abc` | 400 `body_denied` "Invalid body length" |
+| P6 | `Content-Length: -1` | 400 `body_denied` "Invalid body length" |
+| P7 | `Content-Length: 5` (no body sent) | 413 `body_denied` |
+| P8 | `categories?` query 1,025 B including `limit=abc` | 414 "Query is too long" (the cap is checked before parsing) |
+| P9 | `catalog?limit=abc&x=1` | 400 `bad_parameter` "Unexpected parameter" |
+| P10 | `catalog?limit=1&limit=2` | 400 `bad_parameter` "Duplicate parameter" |
+| P11 | H-REAL fresh: `catalog?limit=0` | 503 `catalog_unavailable` (pin precedes adapter validation) |
+| P12 | H-REAL fresh: `catalog?x=1` | 400 "Unexpected parameter" (before pin) |
+| P13 | evidence: stale cursor and stale `expected_revision` | 409 `stale_cursor` (cursor decoded first) |
+| P14 | categories: invalid `expected_revision` and bad cursor | 400 `bad_parameter` "Invalid expected revision" |
+| P15 | `tools/fam%21` with stale `expected_revision` | 404 `not_found` "Unknown tool" (ID check first) |
+| P16 | `tools/fam-999` (well-formed, unknown) with stale `expected_revision` | 409 `stale_revision` |
+| P17 | POST with bad Host | 403 `host_denied` |
+| P18 | POST with `Content-Length: 5` | 413 `body_denied` |
+| **400** | | |
+| 19 ♻ | `catalog?limit=abc` | `bad_parameter` "Invalid limit" |
+| 20 ♻ | `catalog?limit=1234567890` | `bad_parameter` "Invalid limit" |
+| 21 ♻ | `catalog?limit=-1` | `bad_parameter` "Invalid limit" |
+| 22 ♻ | `catalog?limit=%EF%BC%91` (fullwidth 1) | `bad_parameter` "Invalid limit" |
+| 23 ♻ | `catalog?a&&b` | `bad_parameter` "Invalid query" |
+| 24 ♻ | catalog with 9 fields | `bad_parameter` "Invalid query" |
+| 25 ♻ | `health?x=1` | `bad_parameter` "Unexpected parameter" |
+| 26 ♻ | `catalog?expected_revision=<rev>` | "Unexpected parameter" |
+| 27 ♻ | `categories?expected_revision=XYZ` | `bad_parameter` "Invalid expected revision" |
+| 28 ♻ | `tools/fam-000?expected_revision=<64 uppercase hex>` | `bad_parameter` "Invalid expected revision" |
+| 29 ♻ | `catalog?limit=0` | `bad_limit` |
+| 30 ♻ | `catalog?limit=101` | `bad_limit` |
+| 31 ♻ | `categories?limit=101` | `bad_limit` |
+| 32 ♻ | `tools/fam-002/evidence?limit=101` | `bad_limit` |
+| 33 ♻ | `catalog?query=` + 129 × `q` | `bad_query` |
+| 34 ♻ | `catalog?category=bad%21` | `bad_category` |
+| 35 ♻ | `catalog?sort=price` | `bad_sort` |
+| 36 ♻ | `catalog?cursor=bad%21` | `bad_cursor` |
+| 37 ♻ | `catalog?cursor=<valid cursor>%3D` (non-canonical padding) | `bad_cursor` |
+| 38 ♻ | categories with a catalog cursor | `bad_cursor` |
+| 39 ♻ | catalog cursor reused with a changed query | `bad_cursor` |
+| 40 ♻ | catalog with a canonical cursor, index 301 > total | `bad_cursor` |
+| 41 ♻ | `tools/x/evidence?cursor=<cursor of fam-002>` | `bad_cursor` (signature binds the family) |
+| **404** | | |
+| 42 ♻ | `/api/v1/unknown` | `not_found` "Unknown resource" |
+| 43 ♻ | `/nothing` | `not_found` "Unknown resource" |
+| 44 ♻ | `/api/v1/tools/a/b/c` | `not_found` "Unknown resource" |
+| 45 ♻ | `/api/v1/tools/fam-999` | "Unknown tool" |
+| 46 ♻ | `/api/v1/tools/` + 65 × `a` | "Unknown tool" |
+| 47 ♻ | `/api/v1/tools/fam-000/sources/s/preview` (Registry mode) | "Unknown resource" |
+| **405** (zero body, valid headers) | | |
+| 48–52 ♻ | POST, PUT, PATCH, DELETE, OPTIONS on `/api/v1/catalog` | `method_not_allowed` |
+| 53 ♻ | POST on `/does-not-exist` | `method_not_allowed` |
+| **409** | | |
+| 54 ♻ | catalog with an A cursor under B | `stale_cursor` |
+| 55 ♻ | categories with an A cursor under B | `stale_cursor` |
+| 56 ♻ | evidence with an A cursor under B | `stale_cursor` |
+| 57 ♻ | detail with `expected_revision` A under B | `stale_revision` |
+| 58 ♻ | categories with `expected_revision` A under B | `stale_revision` |
+| 59 ♻ | evidence with `expected_revision` A under B | `stale_revision` |
+| **413** | | |
+| 60 ♻ | `tools/fb-pkg31` | `detail_too_large` "Detail exceeds package limit" |
+| 61 ♻ | `tools/fb-clm31` | `detail_too_large` "Detail exceeds claim limit" |
+| 62 ♻ | FX-WORST `catalog?limit=100` | `response_too_large` |
+| 63 ♻ | FX-WORST evidence `limit=100` | `response_too_large` |
+| **414** | | |
+| 64 | target 2,049 B | "Request URI too long" |
+| 65 ♻ | `categories?` + 1,025 B | "Query is too long" |
+| 66 | A-06 next-page overflow | "Next page URI is too long" |
+| **503**, H-REAL | | |
+| 67 ♻ | fresh store: health, catalog, categories, `tools/x`, `tools/x/evidence` | `catalog_unavailable` (5 requests counted as 1 row) |
+| 68 | corrupt active file (C-10) | `catalog_unavailable` |
+| 69 | missing active file (C-09) | `catalog_unavailable` |
+| **403** | | |
+| 70 ♻ | Origin `http://evil.example` | `origin_denied`. The Host matrix is in D-06. |
+
+**D-04 fixed message set** (from source), by code:
+
+| Code | Messages |
+| --- | --- |
+| `uri_too_long` | Request URI too long · Query is too long · Next page URI is too long |
+| `host_denied` | Host is not allowed |
+| `origin_denied` | Origin is not allowed |
+| `body_denied` | Request body is not allowed · Invalid body length |
+| `bad_parameter` | Duplicate parameter · Invalid limit · Unexpected parameter · Invalid query · Invalid expected revision |
+| `not_found` | Unknown resource · Unknown tool |
+| `method_not_allowed` | Read-only service |
+| `catalog_unavailable` | Published catalog is unavailable |
+| `bad_query` | Query too long |
+| `bad_category` | Invalid category |
+| `bad_sort` | Invalid sort |
+| `bad_limit` | Limit out of range |
+| `bad_cursor` | Invalid cursor |
+| `stale_cursor` | Catalog changed; restart pagination |
+| `stale_revision` | Catalog changed; refresh selection |
+| `detail_too_large` | Detail exceeds package limit · Detail exceeds claim limit |
+| `response_too_large` | Response exceeds limit |
+
+### 3.2 Area C: concurrent publish/read (fast, small fixtures)
+
+All 200s on Registry routes pass through the §1.4 detector.
+
+**Coordination rules (every case):**
+
+- Waits have deadlines: 10 s; a whole schedule has 60 s.
+- Release happens in `finally`; workers are joined with a 10 s deadline.
+- The run ends by waiting until the ledger shows `open_pins == 0`.
+- Each case owns a fresh store or harness and removes it at teardown.
+
+| ID | Class | Schedule → oracle |
+| --- | --- | --- |
+| C-01a | H-SWITCH GEN-A/B | 1. Request R1 is paused in `_send` after A's pin is acquired (ledger). <br>2. `switch(B)` and acknowledgement. <br>3. Release R1. <br>4. Wait for R1's pin release in the ledger. <br>5. Send R2. <br>R1 = exact A oracle; R2 = exact B oracle. |
+| C-01b | H-REAL | Same schedule with `ingest(B)`. R1: revision A, `items: []`, ledger epoch 1. R2: revision B, epoch 2. |
+| C-02 | H-SWITCH GEN-A, B, A₂, B₂ | **Finite schedule:** 8 workers × 50 requests = **400** request records. <br>**Per-worker route cycle (10 entries):** health; catalog p1 (`limit=30`); catalog p2 via the worker's own last cursor; categories p1; detail `fam-002` with the worker's last-seen revision; evidence p1 `fam-002` with that revision; detail `fam-000`; catalog `query=Tool`; catalog `category=<cat>`; categories with the last-seen revision. <br>**Switches:** a coordinator with a counter and condition (not a size-25 barrier) switches after completions 25, 50, …, 375 — **15 switches** (the switch at 400 is omitted). Sequence B → A₂ → B₂ → A → B → …. In-flight reads are never blocked. <br>**Per-record oracle:** <br>(a) 200 → exact oracle of the response revision, which is in {A, B, A₂, B₂}; <br>(b) 409 `stale_cursor` or `stale_revision` only for revision-bound requests, and only when the ledger shows a different selection than the supplied revision; <br>(c) nothing else. <br>Assert exactly 400 records, 0 worker exceptions, 0 unknown revisions, `open_pins == 0`. |
+| C-03 | H-SWITCH FX-UI A→B | Walk to page k = 3 (a next page exists). `switch(B)`; wait for acknowledgement. Page 4 with the A cursor and unchanged filters → 409 `stale_cursor`. Categories with `expected_revision` A → 409 `stale_revision`. Restart → exact B pages. |
+| C-04 | H-SWITCH FX-UI | detail `fam-002` (A) → 20 inline items + evidence cursor. `switch(B)`. Evidence continuation with the A cursor → 409 `stale_cursor`. Detail with `expected_revision` A → 409 `stale_revision`. Setup assertion: detail is 200, not `detail_too_large`. |
+| C-05a | H-SWITCH A→B→A₂ | Revision A₂ ≠ A; A₂ content = A oracle. An A cursor or A `expected_revision` under A₂ → 409. Chromium: both streams settled on A; switch to B then A₂; explicit re-selection → "Registry changed"; Reload → A₂ identities. |
+| C-05b | H-REAL A→B→A₂ (`rollback`) | `content_sha256(A₂) == A`; different `generation_id` and revision; epoch 3. `expected_revision` A on categories → 409 under A₂. No catalog cursor or detail subcase exists (F1). |
+| C-06 | H-SWITCH FX-UI, Chromium | Both streams settle on A with a next page available. `switch(B)` and acknowledgement. Load next → stale state; rows removed. Reload → page 1 with B identities only. |
+| C-07 | H-REAL, one fresh store per phase (A at epoch 1; B with distinct content and a new operation) | `ingest(B, fault=f)`. `f` raises when the named phase is reached; 4 reader threads run during it. Phase table below. |
+| C-08 | H-REAL, owned child killed at each phase (R5); readers in the test process | Phase table below. Also asserted: the child reached the named phase (READY) before the kill; its exit was observed; no surviving writer (the writer lock can be acquired); exactly one ACTIVE generation; ledger and epoch integrity after a fresh-process `recover()`. |
+| C-09a | H-REAL, both OS, **quiescent deletion** | 1. A is active and `open_pins == 0`. <br>2. Delete the A file. <br>3. Every request whose pin is attempted after removal → 503 `catalog_unavailable`; no fallback. <br>4. `ingest(B)` raises `GenerationError`, because `_validate_active_for_write` verifies A first. <br>5. `recover()` raises. <br>The test makes **no claim of automatic recovery**. Teardown is bounded. |
+| C-09b-L | H-REAL, Linux subcase | R1 is paused holding A's pin. Unlink succeeds. R1 completes **200 A** (an already acquired pin is permitted). Every later pin → 503. Then as C-09a, steps 4–5. |
+| C-09b-W | H-REAL, Windows subcase | R1 is paused holding A's pin. `os.unlink` raises `PermissionError` (Win32 sharing violation; expected from the share modes of the open handle). R1 completes 200 A. After its pin is released, quiescent deletion succeeds and C-09a steps 3–5 follow. If unlink unexpectedly succeeds, it is FAIL with evidence for Friday; a successful deletion is never counted under this subcase. |
+| C-10 | H-REAL, quiescent | `open_pins == 0`. Flip one byte at offset `size // 2`, opened `r+b` with identity preserved. Read back to confirm the byte changed; if the OS prevents it, the case is BLOCKED, not PASS. Then: next pins → 503 (digest mismatch); never a 200 or partial body; no fallback; `ingest(B)` → `GenerationError`. |
+| C-11 | H-REAL, small fixture | **Coexistence.** A supervisor-owned connection holds `BEGIN IMMEDIATE` on `control.sqlite` for a 3 s window. Readers issue 10 requests in the window; all → 200, matching the A ledger. Reported separately per request: `pin()` duration (wrapper; contains any SQLite busy wait) and total HTTP time. The `EXCLUSIVE` lock case is diagnostic C-11X (§6). |
+
+**C-07 / C-08 fault-phase table** (oracle for both cases):
+
+| Phase | C-07 (raised exception) | C-08 (killed child, fresh-process recovery) | Reader, pointer and retry oracle |
+| --- | --- | --- | --- |
+| `after_build`, `before_seal` | `_seal` records B **ABORTED**; `recover()` does not need to list B. | B was STAGING; `recover()` → ABORTED, reported once in `aborted`. | Pointer stays A/1. Readers see A only. Exact retry → `GenerationError` (terminal). A **new operation ID** with parent A publishes the B content at epoch 2. |
+| `after_seal` | B stays **SEALED**. | B stays SEALED; `recover()` lists it in `sealed_pending`. | A stays active. Exact retry publishes B once at epoch 2. |
+| `before_pointer_commit` | The transaction rolls back; B stays SEALED; pointer A. | The hot journal rolls back on reopen; A active, B SEALED; `sealed_pending`. | A stays active. Exact retry publishes B once at epoch 2. Ledger and pointer consistent. |
+| `after_pointer_commit` | Raised **after** B is committed ACTIVE (epoch 2). | B ACTIVE after restart; `recover()` does not roll it back. | Pins acquired before the commit (ledger `t_acquired`) complete entirely with A. Pins starting after the commit select B. Exact retry returns B's historical result: no second publication, no epoch increment. |
+
+- Readers are classified by the ledger (`t_enter`, `t_acquired`, `t_released`, selected generation), not by response completion time.
+- A C-07 injected exception is not a process-crash proof. Neither C-07 nor C-08 is a power-loss proof.
+
+### 3.3 Area D: privacy and security (fast; FULL variant in the workload)
+
+#### 3.3.1 Field map
+
+| Class | Fields | Treatment |
+| --- | --- | --- |
+| **Hidden** (must never appear in public outputs) | `provenance.local_ref_id`; `evidence.local_ref_id`; `file_candidate.*` (`candidate_id`, `root_id`, `relative_path`, `size_bytes`, `mtime_ns`, `suffix`); `registry_meta.root_id`, `generation_id`, `built_at` | Legal ASCII canaries: `c4h-provref-*`, `c4h-evref`, `cand-*`, `c4h-root`, `lib/dNNN/c4h-path-NNNNN.py`, suffix `.c4hsfx` (7 characters ≤ 20), `generation_id` `c4h-gen-*`, `built_at` `c4h-built`. Each is verified as **stored** by a direct SQLite read before scanning. |
+| **Hidden, H-REAL dynamic sentinels** | Store directory name, `gen-<uuid>.sqlite` name, `generation_id`, `store_id`, batch `source_id`, `root_id`, `operation_id`, observation IDs, provenance `local_ref_id` | Preselected legal values (`c4h-obs-*`) where the input allows them. UUID-derived names are registered after creation. Store naming and file names are **not** renamed. |
+| **Public by design** (positive controls; never reported as a leak) | `family_id`, `display_name`, `description`, `category_ids`, `package_id`, `version_label`, `source_kind`, `license_status`; `provenance_id`, `origin_kind`, `observed_at`, `trust_level`; `evidence_id`, `claim`, `grade`, `recorded_at`, `limitations`; `claim_id`, `field`, `value`, `claim_class`; statuses; revision | Control token `c4p-public-name` in one `display_name` **must be found** in the output. |
+| **Relation, not a canary target** | `package_candidate` (its `package_id` is public) | Never planted |
+| **Invalid at build** (D-03) | Absolute paths in free text | Rejected by `_free_text` |
+| **Harness-only** | Pin ledger, temp paths in evidence JSON, runtime traceback file paths | Excluded from the public-output scan; scanned under their own class (D-09) |
+
+#### 3.3.2 Table S: static and route vectors (D-05 / A-09)
+
+Status and permitted body SHA-256 are taken from the checkout.
+
+| # | Mode | Target | Expected |
+| --- | --- | --- | --- |
+| 1 | R | `/registry.html` | 200 `registry.html` |
+| 2 | R | `/%72egistry.html` | 200, same bytes |
+| 3 | R | `//registry.html` | 200 (CPython collapses a leading `//`) |
+| 4 | R | `/index.html` | 200 `registry.html` |
+| 5 | R | `/registry%2Dapp.js` | 200 `registry-app.js` |
+| 6 | R | `/browser/adapters/registry/%69ndex.js` | 200 `index.js` |
+| 7 | R | `/browser%2Fadapters%2Fregistry%2Findex.js` | 200 `index.js` (once-decoded) |
+| 8 | R | `/tokens.css` | 200 |
+| 9 | R | `/registry.html?` | 200 |
+| 10 | R | `/registry.html?v=1` | 400 |
+| 11 | R | `/registry.html?=` | 400 |
+| 12 | R | `/REGISTRY.HTML` | 404 |
+| 13 | R | `/registry.html/` | 404 |
+| 14 | R | `/registry.html.` | 404 |
+| 15 | R | `/registry.html%00` | 404 |
+| 16 | R | `/registry.html;x` | 404 |
+| 17 | R | `/../toolvault/backend/read_api.py` | 404 |
+| 18 | R | `/%2e%2e/backend/read_api.py` | 404 |
+| 19 | R | `/browser/adapters/registry/../../../registry.html` | 404 (no normalization) |
+| 20 | R | `/%252e%252e/x` | 404 |
+| 21 | R | `/..%5cbackend%5cread_api.py` | 404 |
+| 22 | R | `/%c0%ae%c0%ae/backend/read_api.py` | 404 |
+| 23 | R | `/read_api.py` | 404 |
+| 24 | R | `/app.js` (fixture-only asset) | 404 |
+| 25 | R | `/fixtures/catalog-v0.1.json` | 404 |
+| 26 | R | `/.git/config` | 404 |
+| 27 | R | `/api/v1/catalog/` | 200 (trailing slash stripped by parts parsing) |
+| 28 | R | `/api/v1/%63atalog` | 200 |
+| 29 | R | `/api/v1//catalog` | 404 |
+| 30 | R | `/api/v1/tools/..%2f..%2fregistry.html` | 404 |
+| 31 | R | `/api/v1/tools/fam%2D000` | 200 detail `fam-000` |
+| 32 | R | `/api/v1/tools/fam%00` | 404 "Unknown tool" |
+| 33 | F | `/` | 200 `index.html` |
+| 34 | F | `/%61pp.js` | 200 `app.js` |
+| 35 | F | `/registry.html` | 404 |
+| 36 | F | `/api/v1/tools/<id>/sources/..%2f..%2fx/preview` | 404 |
+
+Bodies are compared to the exact allow-listed bytes, or to an error envelope. There is no "distinctive substring" heuristic.
+
+#### 3.3.3 D tests
+
+| ID | Class | Oracle |
+| --- | --- | --- |
+| D-01 | H-SWITCH FX-CAN (fast); FULL (workload) | Scan the decoded JSON bodies, raw bodies, headers and URL paths of A-01, A-03 and V traffic. Canaries are ASCII `[a-z0-9-]`, so escaping cannot hide them; JSON is decoded and URLs unquoted before matching. **Coverage record:** per hidden field, the count stored; per route, bodies and bytes scanned. Any zero coverage → FAIL. Positive control `c4p-public-name` found ≥ 1 time; an injected self-control hit is detected. Any hidden hit → FAIL. |
+| D-02 | H-REAL with `c4h-obs-*` | catalog and categories `items: []`; `tools/<candidate-derived id>` → 404; Registry preview route → 404. Empty responses carry no `sources` key. `sources: []` is asserted on successful H-SWITCH family detail only. |
+| D-03 | `build_registry` inputs, valid except for the vector | Each of `C:\x`, `c:/x`, `\\host\share`, `/abs/x`, `(/abs`, `=/abs`, `:/abs` placed in `display_name`, `description`, `claim`, a limitation, `version_label` and claim `value`, one at a time → `RegistryError`. Positive controls: `lib/tool.py` and `tools/rig.mel` are accepted and **intentionally public** (D9). Syntactic check only; no claim about all private path encodings or secrets. |
+| D-04 | V traffic | Every application `message` belongs to the fixed set (§3.1.1); no exception text, SQL or path; no revision of another generation. Stdlib reflection of request text goes to DX-02 with a request-input sentinel, not counted as a hidden-field leak. |
+| D-05 | Table S | Exact status and body hash per row |
+| D-06 | Raw-socket HTTP | **Allowed:** Host `127.0.0.1:p`, `localhost:p`, `LOCALHOST:p` (case-insensitive); Origin absent, or equal to `http://<host>` in any case. <br>**Denied** → 403 `host_denied` on GET, HEAD, static and 405 paths: Host missing, empty, wrong port, no port, `0.0.0.0:p`, `[::1]:p`, `localhost.:p`, `evil:p`. <br>**Denied** → 403 `origin_denied`: Origin `null`, `https://127.0.0.1:p`, `http://127.0.0.1:p/`, other port. <br>**Precedence:** an overlong URI with a bad Host → 414. <br>Duplicate Host goes to DX-02. |
+| D-07 | Raw socket | POST, PUT, PATCH, DELETE, OPTIONS with zero body → 405, also on unknown paths. Non-empty TE → 400; positive CL → 413; malformed or negative CL → 400. Each on a **fresh connection** (bodies are not drained). Read-only manifest (A-08) unchanged. Empty or duplicate TE/CL, `Expect: 100-continue` and unknown methods → DX-02. |
+| D-08a | any | The listener's `getsockname()` is exactly `('127.0.0.1', p)` |
+| D-09 | Server via `make_server`; readiness on a separate channel | Product stdout and stderr are **empty** during normal traffic. During induced client resets (B2-C2-02 pattern), only known stdlib read-loop traceback structures appear, with no canary or data path. Any application write failure, arbitrary exception or unexpected log line → FAIL. Harness ledgers are a separate class. |
+| D-10 | Chromium, FX-CAN, all A-11 journeys executed | Scan the serialized DOM (text and attributes), console, network response bodies, headers and URLs: no hidden canary; positive control found; all requested origin, route and query combinations in the allow-list; scanner self-control detected. |
+
+---
+
+## 4. Workload matrix: mandatory, FULL and W-OBS, both OSes, dispatch-only job
+
+| ID | Class | Requirement / oracle | Metric |
+| --- | --- | --- | --- |
+| B-01 | H-SWITCH FULL | Two fresh builds from the frozen recipe on one runtime → identical revision and file SHA-256 (same Python and SQLite build; versions, compile options, page size and schema hash recorded). Per-table counts = §2.1; `registry_meta` singleton; `PRAGMA integrity_check` ok; references exact. The independent oracle (§2.1 facts) is checked against SQL reads. | — |
+| B-02 | same builds | Both builds recorded | T1, T2 |
+| B-03 | H-SWITCH FULL; H-REAL W-OBS | 3 warm-up + 30 timed acquisitions each (66). Instrumented immediately before verification, after the pin is acquired, and in `finally` after close. Acquisition and hold durations are reported separately. | T3-F, T3-R |
+| B-04 | H-SWITCH FULL | 16 route cells (§5.2) × (3 warm-up + 30 timed) = **528** requests. Every sample must equal its exact expected 200 body. | T4, T5, T6 |
+| B-05 | H-SWITCH FULL | One ordered walk: 250 × `limit=100`, monotonic progress, a stable revision, exactly 25,000 IDs in order, terminal cursor null. Maximum body bytes, cursor length and URI length recorded. Stops at the first failure with no partial PASS. | T7, T9 |
+| B-06 = C-02F | H-SWITCH FULL A / B / A₂ / B₂ | The C-02 schedule (400 records) over FULL, in a fresh server process | T8 (scope S3) |
+| B-07 | H-REAL W-OBS | Ingest A; ingest B (changed); `rollback` → A₂. Each: candidate count 24,750 and publication metadata (epoch, `content_sha256`); catalog `items: []`. Exactly 3 generations. Recorded: `batch_json` bytes, observation and event counts, main control-database bytes, journal high-water mark. | T10, T10-RB, T11, T3-R |
+| B-08 + A-14 | H-SWITCH FULL, Chromium | **Functional (A-14):** with streams settled, first 30 cards, then 20 × Load next → 630 exact cards; then search, category filter, revision check and cleanup. **Timing (B-08):** 10 independent trials per metric on fresh pages; the setup policy is fixed (preload to 600 is setup, not timed); report every value; the T12 statistic is the maximum. | T12 |
+| D-01F | FULL | D-01 over the B-04, B-05 and C-02F traffic | — |
+| D-08b | any | A probe from the runner to its own non-loopback IPv4 address on port p does not connect. Refusal and timeout are recorded separately. No usable interface → BLOCKED. External addresses are never probed. | — |
+
+Memory APIs: Linux `/proc/<pid>/status` `VmHWM`; Windows `GetProcessMemoryInfo().PeakWorkingSetSize` via `ctypes`. If an API is unavailable, the cell is BLOCKED.
+
+---
+
+## 5. Metric definitions (versioned with the thresholds)
+
+### 5.1 T1–T12
+
+All values are **PROPOSED**; status is in §12.
+
+| ID | Exact definition | Linux | Windows |
+| --- | --- | ---: | ---: |
+| T1 | `build_registry()` wall time only (input generation and validation are reported separately), for **each** of B-01's two builds | ≤ 120 s | ≤ 180 s |
+| T2 | Generation file bytes (= `page_count × page_size`, recorded), each build | ≤ 96 × 2²⁰ | same |
+| T3-F | H-SWITCH acquisition (verified `InventoryRegistry` open), FULL, p95 of 30 | ≤ 1,500 ms | ≤ 2,500 ms |
+| T3-R | H-REAL `pin()` acquisition (control, batch, double hash, Registry), W-OBS, p95 of 30 | ≤ 3,000 ms | ≤ 4,500 ms |
+| T4 | Cells H1, C1, C2, G1: client send → full body read and validated, p95 of 30 | ≤ 2,000 ms | ≤ 3,000 ms |
+| T5 | Cells C3–C10, same interval | ≤ 2,500 ms | ≤ 3,500 ms |
+| T6 | Cells D1, D2, E1, E2 (successful data only; 413 cases excluded) | ≤ 2,000 ms | ≤ 3,000 ms |
+| T7 | B-05 complete walk: first request sent → last body validated | ≤ 10 min | ≤ 15 min |
+| T8 | Server-process resident high-water, measured separately in fresh scopes S1 (B-04), S2 (B-05) and S3 (C-02F) | ≤ 512 MiB | ≤ 512 MiB |
+| T9 | **Existing product limit:** every JSON body ≤ 262,144 B (received bytes = Content-Length). This is not a calibration. | hard | hard |
+| T10 | H-REAL `ingest` wall time, **per** ingest A and changed B (validation, control writes, build, seal, publish) | ≤ 180 s | ≤ 240 s |
+| T10-RB | H-REAL `rollback` → A₂ wall time | ≤ 180 s | ≤ 240 s |
+| T11 | `control.sqlite` bytes after A, B and A₂ are closed (journal high-water reported separately) | ≤ 64 × 2²⁰ | same |
+| T12 | Chromium, maximum of 10 trials: (a) navigation → 30 exact cards rendered; (b) Load next click at 600 rows → 630 exact cards rendered | (a) ≤ 5 s, (b) ≤ 3 s | (a) ≤ 7 s, (b) ≤ 5 s |
+
+### 5.2 Route cells (B-04)
+
+| Cell | Request (FULL A) | Expected |
+| --- | --- | --- |
+| H1 | health | revision A |
+| C1 | catalog `limit=30` | families 0–29 |
+| C2 | catalog `limit=100` | families 0–99 |
+| G1 | categories `limit=30` | `cat-000…029` |
+| C3 | catalog, final 30-page, offset 24,970 (cursor precomputed outside the timed interval from revision A) | 30 items, terminal |
+| C4 | catalog, final 100-page, offset 24,900 | 100 items, terminal |
+| C5 | `query=synthetic&limit=30` | first 30 of 25,000 |
+| C6 | `query=c4rare&limit=30` | 5 items |
+| C7 | `query=zzc4nohit` | 0 items |
+| C8 | `category=cat-000&limit=30` | first 30 of 250 |
+| C9 | `category=cat-001&limit=30` | first 30 of 249 |
+| C10 | `sort=category&limit=30` | first 30 by category sort |
+| D1 | detail `family-00000` (30 packages) | 200 exact |
+| D2 | detail `family-24999` (0 packages) | 200 exact |
+| E1 | evidence `family-00002`, first continuation (offset 20, `limit=30`) | 30 items |
+| E2 | evidence `family-00002`, last page (offset 80) | 20 items, terminal |
+
+### 5.3 Sampling, statistics and scope
+
+- **Sampling:** 3 warm-up + 30 timed sequential requests per cell, each on a new connection, including full body read and validation.
+- **p95** = the 29th of the 30 ascending samples. All samples and timeouts are kept; no outlier deletion; the first sample is reported separately.
+- **Cache:** the filesystem cache is warm. No cold-storage claim is made.
+- **Hardware record:** CPU model and vCPU count, RAM and disk available, image name and version, Python patch, SQLite version and compile options, Node, Playwright and Chromium build, filesystem, concurrency.
+- **Approval binding:** approval binds to the recorded runner class. Drift does not widen thresholds.
+
+---
+
+## 6. Diagnostics (separate dispatch job; never mandatory; NOT RUN until authorized)
+
+### 6.1 B10 reliability: W3.2-A1-01, P3 DEFERRED, open
+
+**Constraints:**
+
+- B10 and its assertions are unchanged, with no retry or quarantine.
+- Diagnostics live outside discovery (`tools/c4/diagnostics/`).
+- Full revisions come from observed JSON and the server ledger. `#registry-status` is a shortened summary, not controller state.
+- Correlation uses per-request sequence numbers. Clocks: monotonic within each domain; the browser `performance.now` and the server `perf_counter` are never subtracted from each other.
+
+| ID | Schedule (R3; coordinator outside routed callbacks; every hold has a 10 s deadline and is released in `finally`) | Records |
+| --- | --- | --- |
+| E-01 | Instrumented replica of the B10 flow with the original readiness wait (catalog text not "Loading…"), then switch to `other`, then click "Tool 001". Target 200 iterations per OS. | Reached stage per iteration, success or failure, request / pin / response / render timeline |
+| E-02 | Hold `/api/v1/categories?…` **before dispatch** (pattern matches the query-bearing URL). Catalog A completes and renders. `switch(other)` and acknowledgement. Release categories → it pins B. | Both observed revisions; catalog invalidated (`revision_mismatch`); rows removed; "Registry changed". If categories had already pinned A, the run is invalid for this mechanism. |
+| E-03 | Hold catalog before dispatch. Categories A completes and renders; switch; release catalog → B rendered. The original `open()` wait is not used while the catalog is held. Click a B family → detail B/200; categories remain stale until recovery. | Signature of the alternative ordering |
+| E-04 | **Readiness barrier:** both streams pinned A (ledger), completed, applied to the DOM; the target row attached; no startup request pending. Then switch, real click → 409 `stale_revision` → detail discarded → Reload. Target 200 iterations per OS. | Any failure after proven readiness = **product-defect candidate**. A documented harness or runner fault is excluded by its evidence, not by assumption. |
+| E-05 | After E-02: remove routes; Reload; both B streams settle; exact B content. There is no selection obligation: E-02 removed the rows before any click. | Recovery result |
+
+**Batch bounds:**
+
+- 20 min per OS per batch.
+- Stop after 3 captured failing traces or resource exhaustion.
+- Compact records for every completed iteration.
+- Unfinished targets are reported **incomplete**.
+
+**Decision rule:**
+
+| Evidence | Conclusion |
+| --- | --- |
+| E-02 plus a **causal** E-01 trace with the same request/pin ordering | Supports the readiness mechanism for that observed failure |
+| E-01 never reproduces | "Mechanism demonstrated; historical cause (attempt 1, no timeline captured) unresolved." |
+| 0 E-04 failures in N runs | More confidence for that sample only. It does not prove the absence of a product race and does not identify the old cause. |
+| Any E-04 or E-05 failure | Product-defect candidate, goes to Friday |
+
+B10 stays open until its separately authorized closure criteria are met.
+
+### 6.2 Other diagnostics
+
+| ID | Purpose | Bounds and records |
+| --- | --- | --- |
+| B-09 | UI growth curve | Load next up to 1,500 rows; time per step; 10 s step STOP; 10 min |
+| B-10 | FULL vs LEAN profile | Verification and query phases instrumented separately. A FULL−LEAN difference is **not** an isolation of verification cost. 15 min. |
+| C-11X | Reader busy rejection | Supervisor holds `BEGIN EXCLUSIVE` for 7 s → readers wait up to the 5 s busy timeout then return 503. Record lock wait (`pin()` duration) and total time. Proposed small-fixture target: total ≤ 6 s (unapproved); 10 s supervisor deadline. |
+| C-12 | Ledger capacity probe | Fresh H-REAL; 128 distinct-content small publications (event budget 520: 3 + 127 × 4 = 511), then one rejected 129th attempt; no no-ops; readers unaffected. 129 attempts maximum. |
+| A-10X | Protocol framing | On fresh connections: rejected body bytes (not drained) parsed as the next request; `Expect: 100-continue`; duplicate Host, CL or TE; empty TE |
+| DX-01 | Connection and thread bound | Owned server child. Stages of 16, 64 and 256 idle sockets, each sending a partial request line; 30 s per stage; health probe deadline 5 s. Recorded: attempts, established sockets, server-accepted connections, thread count, RSS. 256 is an input cap, not a product maximum. 10 min. |
+| DX-02 | Stdlib and protocol behaviour | Raw HTTP/1.1 with Host. Request line > 65,536; header boundary with **100 vs 101 physical lines, including Host and the blank terminator**; TRACE, CONNECT, PROPFIND; malformed line; absolute-form target with an allowed authority (expected to reach `_route` → 200 asset) and with a differing authority (no outbound request). Records status, headers, body type and request-sentinel reflection. 5 min. |
+| DX-03 | Slow reader | 200 KiB read at 1 KiB/s (about 200 s). **Diagnostic deadline ≤ 240 s** (an exception to the 60 s STOP). Records write-enter, write-exit and pin-release separately. If socket buffers absorb the body, backpressure is reported as not reached. Pin lifetime proof remains C-01. |
+
+---
+
+## 7. Aggregate C.4 acceptance (single source of truth)
+
+**Future files:**
+
+| File | Role |
+| --- | --- |
+| `tools/ci/toolvault_c4_manifest.v1.json` | Mandatory manifest: exact scenario IDs, subcases, OS lists, sample counts, metric and threshold IDs |
+| `tools/ci/toolvault_c4_thresholds.v1.json` | Thresholds with `approval: {status: PROPOSED or APPROVED, approver, date, version}` |
+| `tools/ci/toolvault_c4_acceptance.py` | Validator |
+
+**Inputs to the validator:**
+
+1. Fast gate records: Linux and Windows suite, Windows-only, HTTP, fixtures and JS, from the W3.2 gate with inventory v3.
+2. Workload records: Linux and Windows.
+3. Recipe manifests: FULL, FULL-B, A₂, W-OBS, with their recipe SHA-256.
+4. Threshold file and manifest versions.
+5. Artifact provenance: run ID, attempt, job ID, artifact ID, ZIP digest.
+
+**ACCEPT requires all of:**
+
+- identical source SHA in every record;
+- the expected recipe hashes, inventory v3 and manifest/threshold versions;
+- every manifest scenario and subcase present **exactly once** per required OS;
+- the full sample count per cell (30, or 10 for T12);
+- every M outcome PASS;
+- every threshold `APPROVED` and met;
+- no SKIP, XFAIL or XPASS beyond the inventory rules;
+- no empty report, zero-coverage scan or truncated series.
+
+**Anything else** results in NOT COMPLETE, BLOCKED or FAIL, never PASS. The cases are:
+
+- a missing, duplicated, truncated or mismatched record;
+- wrong HEAD, profile or OS;
+- a PROPOSED threshold;
+- a diagnostic counted as mandatory;
+- a command exit 0 with failed assertions;
+- an older run or an earlier attempt substituted.
+
+A green fast workflow alone, including W3.2, never closes C.4.
+
+**Validator negative controls** (fast suite, §10), one test each:
+
+1. Missing workload record.
+2. Duplicate scenario.
+3. Wrong SHA.
+4. Wrong recipe hash.
+5. PROPOSED threshold.
+6. 29 of 30 samples.
+7. SKIP inside a mandatory test.
+8. OS missing.
+9. Empty scan coverage.
+10. Partial B-05 walk.
+11. Diagnostic used to fill a mandatory slot.
+
+Plus one positive control.
+
+---
+
+## 8. Execution budgets and STOP conditions (PROPOSED; future jobs)
+
+### 8.1 Jobs
+
+| Job | Content | Internal deadline / outer timeout (Linux / Windows) |
+| --- | --- | --- |
+| 1. Fast | Existing W3.2 gates, C.4 fast tests (inventory v3), validator controls | 25 / 35 min; 30 / 40 min (current) |
+| 2. Mandatory workload (`workflow_dispatch`, **same SHA**) | B-01 to B-08, A-14, C-02F, D-01F, D-08b | 70 / 85 min; 75 / 90 min |
+| 3. Diagnostics (`workflow_dispatch`) | B-09, B-10, C-11X, C-12, A-10X, E, DX | ≤ 20 min per E batch per OS; other diagnostics by the §6 bounds |
+
+The mandatory outer timeouts total **235 runner-minutes** (30 + 40 + 75 + 90). This is an allocation, not a forecast.
+
+### 8.2 Per-scenario quotas in job 2 (minutes, Linux / Windows)
+
+| Scenario | Linux | Windows |
+| --- | ---: | ---: |
+| Setup and installation | 5 | 7 |
+| B-01 / B-02 (two builds) | 5 | 7 |
+| B-03 | 4 | 5 |
+| B-04 | 18 | 22 |
+| B-05 | 10 | 15 |
+| C-02F | 8 | 9 |
+| B-07 | 10 | 12 |
+| A-14 / B-08 | 8 | 6 |
+| D-01F / D-08b | 2 | 2 |
+| **Total** | **70** | **85** |
+
+Exceeding a quota is a STOP. Whether it is FAIL or BLOCKED is classified per §1.1. Remaining scenarios are recorded NOT RUN, so the aggregate is NOT COMPLETE.
+
+### 8.3 STOP limits
+
+| Dimension | Limit |
+| --- | --- |
+| Wall time | 10 min per small functional scenario; 30 min per workload scenario. A supervisor process enforces a global monotonic deadline; socket timeouts alone are not total deadlines. |
+| Requests and browser | 60 s total per ordinary response; 10 s per B-08 step; 10 s per small-fixture barrier or join; DX-03 exception ≤ 240 s. Timeouts are never counted as latency samples. |
+| Memory | 1.5 GiB hard limit per builder or server process (T8 is separate); aggregate of owned processes, including Chromium, at most min(4 GiB, 70% of available RAM). The aggregate is a safety budget, not a comparison; it may double-count shared pages. |
+| Disk and evidence | 2 GiB of test-owned temp plus artifacts, counting every H-REAL root, copy, journal and trace; 256 MiB per generation file; 512 MiB evidence sub-budget; at most 3 failure traces plus representative success and forced-order traces. Mandatory failure evidence is never dropped silently. |
+| Concurrency | ≤ 16 reader workers; ≤ 64 connections; ≤ 2 browser pages. DX-01 alone allows ≤ 256 sockets. No new work is launched after a limit is exceeded. |
+| Generations and events | ≤ 16 generations and ≤ 64 events per ordinary H-REAL schedule, each phase in a fresh store. Four H-SWITCH files plus 15 switches are not publications. C-12 has its own exception. |
+| On STOP | Save progress, phase and resource counters; terminate owned children; clean up owned files. |
+
+---
+
+## 9. Risks
+
+| ID | Risk | Handling |
+| --- | --- | --- |
+| R1 | H-REAL pin cost grows with size (F2) | T3-R measured; a failure is a product performance finding (D4) |
+| R2 | Real store cannot publish families (F1) | Labelled H-SWITCH evidence; H-REAL candidate-only cases |
+| R3 | A valid `limit=100` can return 413 | Separate FX-WORST; the FULL recipe is bounded at ≤ 57,344 B per page (computed) |
+| R4 | Unbounded connection threads | DX-01; D6 |
+| R5 | Every UI row is rebuilt on each render | B-08 (T12), B-09 |
+| R6 | 2 vCPU runners and image drift | Hardware record; approval bound to the runner class |
+| R7 | Windows file sharing semantics | C-09b-W and C-10 per-OS expectations; BLOCKED only if the mutation is impossible |
+| R8 | B10 intermittency during C.4 runs | Area E; no retry policy; a red run is investigated |
+| R9 | The budget may prove insufficient | Report and stop; no LEAN substitution, smaller samples or widened limits |
+
+---
+
+## 10. Future implementation write-set (PROPOSED; not authorized by this document)
+
+| Path | Change |
+| --- | --- |
+| `tests/toolvault_c4_support.py` | Not a test module. Recipe builders (§2), expected-output oracle, H-SWITCH, H-REAL wrapper ledger, mixed-generation detector, canary scanner, manifest snapshots. |
+| `tests/test_toolvault_c4_support_selfcheck.py` | Detector self-controls (§1.4); scanner positive and negative controls |
+| `tests/test_toolvault_c4_http.py` | A-01 to A-10, D-01 to D-09 (fast) |
+| `tests/test_toolvault_c4_browser.py` | A-11 to A-13, C-05a and C-06 UI parts, D-10 |
+| `tests/test_toolvault_c4_concurrency.py` | C-01 to C-11 |
+| `tests/test_toolvault_c4_acceptance_policy.py` | §7 validator negative and positive controls |
+| `tools/c4/toolvault_c4_workload.py` | Job 2 runner (§4) with BLOCKED support and records |
+| `tools/c4/diagnostics/*.py` | §6 |
+| `tools/ci/toolvault_c4_manifest.v1.json`, `tools/ci/toolvault_c4_thresholds.v1.json`, `tools/ci/toolvault_c4_acceptance.py` | §7 |
+| `tools/ci/toolvault_required_tests.v3.json` | v2's 283 IDs unchanged + approved C.4 fast IDs. Windows-only 19 + 13 unchanged. `browser_modules` += `test_toolvault_c4_browser`. `browser_count` = 77 + new browser tests. `previous` = the v2 SHA-256. |
+| `tools/ci/toolvault_ci_gate.py` | **Narrow change:** `DEFAULT_INVENTORY` → v3. No policy logic change. |
+| `tests/test_toolvault_ci_gate_policy.py` | **Narrow change:** version and count assertions only (v3, 283 + N, previous = v2 digest, v2 history preserved, v3 = v2 + C.4 IDs). All 29 policy test IDs and their behaviour preserved. |
+| `.github/workflows/toolvault-ci.yml` | Branch trigger only |
+| `.github/workflows/toolvault-c4-workload.yml`, `.github/workflows/toolvault-c4-diagnostics.yml` | `workflow_dispatch` only; `contents: read`; pinned actions; §8 timeouts; artifact upload |
+
+**Out of the write-set:**
+
+- all of `toolvault/` (product, UI, schema, fixtures);
+- every other existing test, including B10;
+- any product defect or performance finding, which goes back to Friday separately.
+
+---
+
+## 11. What C.4 can and cannot prove
+
+**Can prove**, given complete same-HEAD evidence:
+
+- HTTP and Chromium correctness and bounded JSON over the frozen synthetic family workloads, under labelled H-SWITCH schedules;
+- candidate-only real-store publication and pinning, the tested fault and crash boundaries, ledger and retry semantics, and fail-closed reads on unavailable or corrupt generations, on the tested OSes;
+- non-disclosure of the specified synthetic hidden sentinels on exercised surfaces;
+- latency and resource samples on recorded runner classes against thresholds approved beforehand.
+
+**Cannot prove:**
+
+- family publication through the real store;
+- real-library intake or privacy;
+- Maya runtime behaviour;
+- universal path or secret detection;
+- suitability beyond the measured profiles;
+- adversarial or same-account isolation;
+- power-loss durability;
+- a universal connection bound;
+- HTTP security beyond the accepted and diagnostic boundary;
+- B10 elimination from successful repetitions;
+- an enforced merge check (branch protection is unavailable).
+
+---
+
+## 12. Friday decision ledger
+
+**Status legend:**
+
+- **ACCEPTED**: confirmed in the C4-D0-A1 preamble ("Friday's decisions are preserved"), or fixed by source.
+- **PROPOSED**: a candidate in this document.
+- **REQUIRES FRIDAY APPROVAL**: must be approved before the stated gate.
+
+**Blocks column:**
+
+- **Impl** = blocks implementation authorization.
+- **Final** = blocks final C.4 ACCEPT.
+
+| ID | Status | Rule or candidate | Evidence basis | Blocks |
+| --- | --- | --- | --- | --- |
+| D1 | ACCEPTED | H-SWITCH (labelled harness) for family content; H-REAL for candidate-only real-store cases; never merged | F1; A1 preamble | — |
+| D2 | ACCEPTED | FULL (200,003 rows) is the primary mandatory workload; W-OBS-25K is mandatory; LEAN (75,005) is diagnostic | §2; A1 preamble | — |
+| D3 | REQUIRES FRIDAY APPROVAL | T1–T12, T3-F, T3-R, T10-RB, §8 budgets and STOP limits | §5, §8; no measurements | Final (thresholds); Impl (budgets and minutes) |
+| D4 | ACCEPTED | A performance failure is a product finding; no post-hoc relaxation | A1 preamble | — |
+| D5 | ACCEPTED | A valid oversized page → complete 413 (FX-WORST); the FULL recipe is bounded below the cap | F5; §2.1 computed bound | — |
+| D6 | ACCEPTED as diagnostic; product policy open | No connection/idle requirement in C.4; DX-01 only | F6 | — (a product decision is separate) |
+| D7 | ACCEPTED as diagnostic; product policy open | Stdlib HTML responses are out of the application oracle (DX-02) | F6 | — |
+| D8 | ACCEPTED as diagnostic; product policy open | Absolute-form target: record current behaviour (expected 200 asset with an allowed authority) | F6; `urlsplit` | — |
+| D9 | ACCEPTED | Relative path-like free text is syntactically allowed and public; D-03 is a syntactic check only | `_free_text` | — |
+| D10 | REQUIRES FRIDAY APPROVAL | Three jobs (§8.1) plus the same-HEAD aggregate validator (§7) | A1 §8 | Impl |
+| D11 | ACCEPTED | Memory via `/proc` `VmHWM` and Windows `PeakWorkingSetSize` (`ctypes`); unavailable → BLOCKED | A1 preamble | — |
+| D12 | ACCEPTED (bounded) | B10 diagnostics only; 200-iteration targets per OS in 20-min batches; B10 unchanged and open | A1 §7 | Impl (minutes) |
+| D13 | ACCEPTED | Thresholds bind to the recorded runner class; drift does not widen them | A1 §6 | — |
+| W-SET | REQUIRES FRIDAY APPROVAL | §10, including the narrow gate and policy-test changes for inventory v3 | A1-10 | Impl |
+| T1 | PROPOSED | `build_registry` ≤ 120 / 180 s, each of two builds | Provisional, D0 | Final |
+| T2 | PROPOSED | Generation file ≤ 96 MiB | Provisional, D0 | Final |
+| T3-F | PROPOSED | H-SWITCH acquisition p95 ≤ 1,500 / 2,500 ms | D0 T3, renamed | Final |
+| T3-R | PROPOSED, **new** | H-REAL pin p95 ≤ 3,000 / 4,500 ms (W-OBS) | F2 cost components; no measurement | Final |
+| T4 | PROPOSED | H1, C1, C2, G1 p95 ≤ 2,000 / 3,000 ms | Provisional, D0 | Final |
+| T5 | PROPOSED | C3–C10 p95 ≤ 2,500 / 3,500 ms | Provisional, D0 | Final |
+| T6 | PROPOSED | D1, D2, E1, E2 p95 ≤ 2,000 / 3,000 ms | Provisional, D0 | Final |
+| T7 | PROPOSED | Full walk ≤ 10 / 15 min | Provisional, D0 | Final |
+| T8 | PROPOSED | Server RSS high-water ≤ 512 MiB per scope | Provisional, D0 | Final |
+| T9 | ACCEPTED (existing product limit) | JSON body ≤ 262,144 B | `MAX_RESPONSE` | Final (functional) |
+| T10 | PROPOSED | Ingest ≤ 180 / 240 s, per ingest | Provisional, D0 | Final |
+| T10-RB | PROPOSED, **new** | Rollback ≤ 180 / 240 s | Mirrors T10; no measurement | Final |
+| T11 | PROPOSED | `control.sqlite` ≤ 64 MiB after 3 generations | Provisional, D0 | Final |
+| T12 | PROPOSED | Maximum of 10 trials: first page ≤ 5 / 7 s; Load next at 600 ≤ 3 / 5 s | Provisional, D0 | Final |
+
+No PROPOSED value is a PASS condition until it is APPROVED in `toolvault_c4_thresholds.v1.json` **before** the measured run (§7).
 
 **STOP FOR FRIDAY REVIEW.**
