@@ -9,7 +9,7 @@ Subcommands (run from the repository root):
 
 Each subcommand writes a JSON record and exits non-zero on any failure. W3.1: the required tests are listed in
 the versioned, reviewed inventory tools/ci/toolvault_required_tests.v<N>.json; XFAIL is always a failure. W3.2: every
-raw SKIP record (test, class/module fixture, subtest) is validated. C.4-I0: the default inventory is v3. Synthetic data only:
+raw SKIP record (test, class/module fixture, subtest) is validated. C.4-I0.1: the default inventory is v4. Synthetic data only:
 tests build their own disposable fixtures under the OS temp directory; nothing outside the checkout or temp is read
 or written.
 """
@@ -38,7 +38,8 @@ WINDOWS_ONLY_REASONS = {"Windows NTFS process proof", "Windows ABI requires Wind
                         "real Windows proof requires Windows"}
 # W3.2: explicit default. v1 (254 W3 tests) stays unchanged as history; v2 adds the CI policy regression tests.
 # C.4-I0: v3 = v2 unchanged + the C.4-I0 support self-checks and acceptance-policy tests.
-DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v3.json"
+# C.4-I0.1: v4 = v3 unchanged (all 314 IDs) + the C.4-I0.1 hardening self-checks and validator controls.
+DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v4.json"
 # W3.1: confirmed partition of the Windows-only tests (19 handle walker = 6 ABI + 13 NTFS; 13 Generation Store).
 REQUIRED_PARTITION = {"handle_walker": 19, "generation_store": 13}
 # W3-A1-01: every outcome except PASS and the inventory's own Windows-only SKIPs rejects the gate. There is

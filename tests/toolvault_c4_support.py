@@ -1,14 +1,20 @@
-"""C.4-I0 acceptance support (not a test module): small deterministic recipes, an independent oracle, evidence-class
-separation, a mixed-generation detector, a canary scanner and bounded cleanup.
+"""C.4 acceptance support (not a test module): small deterministic recipes, an independent oracle, evidence-class
+separation, a mixed-generation detector, a canary scanner and bounded cleanup helpers.
 
-Design: docs/toolvault/C4-INTEGRATION-ACCEPTANCE-PLAN.md @ 12f364b (C.4-D0.1b). Synthetic data only. Nothing here
-generates the FULL, LEAN or W-OBS-25K workloads; only their frozen recipe specifications are hashed.
+Design: docs/toolvault/C4-INTEGRATION-ACCEPTANCE-PLAN.md @ 12f364b (C.4-D0.1b). C.4-I0.1 hardening: full detail
+oracle with pin binding, numeric and dynamic canaries, required-surface coverage, explicit leak checks.
+Synthetic data only. Nothing here generates the FULL, LEAN or W-OBS-25K workloads.
+
+`Budget` and `bounded_join` are cooperative helpers: they enforce limits only where called and never terminate
+threads or processes. They are not the hard supervisor of design §8.3.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
+import re
 import shutil
 import tempfile
 import threading
@@ -50,6 +56,9 @@ INVENTORY = ("UNKNOWN", "DISCOVERED", "BLOCKED", "METADATA_RECORDED")
 VERIFICATION = ("UNKNOWN", "REPORTED", "STATIC_CHECKED")
 SOURCE_KINDS = ("PURCHASED", "OWN", "EXTERNAL", "UNKNOWN")
 LICENSES = ("cleared", "restricted", "unknown")
+PUBLIC_CONTROL = ("tool_family.display_name", "c4p-public-name")      # design §3.3.1: designated public control
+SIZE_SENTINEL = 940_404_040_000                                           # hidden numeric sentinels (12 / 19 digits)
+MTIME_SENTINEL = 1_700_000_000_000_000_000
 
 
 def _empty():
@@ -59,15 +68,20 @@ def _empty():
 
 def fx_ui(tag: str = "gA", families: range | None = None, renamed: frozenset = frozenset()) -> dict:
     """FX-UI (plan §2.6): 300 families fam-000…299, 12 categories; fam-000 30 packages, fam-001 31 packages,
-    fam-002 100 evidence; Unicode ties fam-010…013; hidden canaries in non-exposed fields."""
+    fam-002 100 evidence; Unicode ties fam-010…013; the public control is in fam-005's display_name; hidden
+    canaries (string and numeric) live only in non-exposed fields."""
     data = _empty()
     for i in (range(300) if families is None else families):
         family_id = f"fam-{i:03d}"
         word = "renamed" if i in renamed else DOMAIN[i % 7].capitalize()
-        name = f"{UNICODE_TIES[i]} [{tag}]" if i in UNICODE_TIES else f"Tool {i:03d} {word} [{tag}]"
+        if i in UNICODE_TIES:
+            name = f"{UNICODE_TIES[i]} [{tag}]"
+        elif i == 5:
+            name = f"Tool 005 {word} {PUBLIC_CONTROL[1]} [{tag}]"
+        else:
+            name = f"Tool {i:03d} {word} [{tag}]"
         data["tool_families"].append({
-            "family_id": family_id, "display_name": name,
-            "description": f"Synthetic {i:03d} {DOMAIN[i % 7]} [{tag}]" + (" c4p-public-name" if i == 5 else ""),
+            "family_id": family_id, "display_name": name, "description": f"Synthetic {i:03d} {DOMAIN[i % 7]} [{tag}]",
             "category_ids": [f"ucat-{(i + j) % 12:02d}" for j in range(i % 3 + 1)],
             "inventory_status": INVENTORY[i % 4], "verification_status": VERIFICATION[i % 3],
             "provenance_id": "prov-c4-fam",
@@ -88,6 +102,11 @@ def fx_ui(tag: str = "gA", families: range | None = None, renamed: frozenset = f
                 "version_label": f"1.{n % 10}.0 [{tag}]", "source_kind": SOURCE_KINDS[k % 4],
                 "license_status": LICENSES[k % 3], "provenance_id": "prov-c4-pkg",
             })
+    if "fam-000" in present:
+        data["claims"].append({   # a package-subject claim so nested claim subjects are exercised
+            "claim_id": "clm-pkg-fam-000-00", "subject_type": "package", "subject_id": "pkg-fam-000-00",
+            "field": "c4_pkg_note", "value": f"Package note [{tag}]", "claim_class": "REPORTED",
+            "evidence_id": None, "provenance_id": "prov-c4-pkg"})
     if "fam-002" in present:
         for n in range(100):
             data["evidence"].append({
@@ -97,11 +116,11 @@ def fx_ui(tag: str = "gA", families: range | None = None, renamed: frozenset = f
                 "recorded_at": "2026-03-01", "provenance_id": "prov-c4-fam",
             })
     for k, package in enumerate(data["tool_packages"]):
-        candidate_id = f"cand-{k:05d}"
+        candidate_id = f"c4h-cand-{k:05d}"
         data["file_candidates"].append({
             "candidate_id": candidate_id, "root_id": "c4h-root",
-            "relative_path": f"lib/d{k % 25:03d}/c4h-path-{k:05d}.c4hsfx", "size_bytes": 1000 + k,
-            "mtime_ns": 1_700_000_000_000_000_000 + k, "suffix": ".c4hsfx", "inventory_status": "DISCOVERED",
+            "relative_path": f"lib/d{k % 25:03d}/c4h-path-{k:05d}.c4hsfx", "size_bytes": SIZE_SENTINEL + k,
+            "mtime_ns": MTIME_SENTINEL + k, "suffix": ".c4hsfx", "inventory_status": "DISCOVERED",
             "provenance_id": "prov-c4-cand",
         })
         data["package_candidates"].append({"package_id": package["package_id"], "candidate_id": candidate_id,
@@ -110,7 +129,8 @@ def fx_ui(tag: str = "gA", families: range | None = None, renamed: frozenset = f
 
 
 def gen_small(name: str) -> dict:
-    """Small GEN-A / B / A2 / B2 (plan §2.6): B removes fam-290…299, renames fam-1xx and swaps the tag."""
+    """Small GEN-A / B / A2 / B2 (plan §2.6): B removes fam-290…299, renames fam-1xx and swaps the tag.
+    A2 / B2 have exactly the A / B content; only their generation identity (and so revision) differs."""
     if name in ("A", "A2"):
         return fx_ui("gA")
     if name in ("B", "B2"):
@@ -147,19 +167,27 @@ def fx_bound() -> dict:
 
 SMALL_RECIPES = {
     "FX-UI": {"builder": "fx_ui", "families": 300, "categories": 12, "packages": {"fam-000": 30, "fam-001": 31},
-              "evidence": {"fam-002": 100}, "unicode_ties": sorted(UNICODE_TIES), "tag": "gA"},
+              "evidence": {"fam-002": 100}, "unicode_ties": sorted(UNICODE_TIES), "tag": "gA",
+              "public_control": list(PUBLIC_CONTROL)},
     "GEN-B": {"builder": "gen_small", "removes": "fam-290…299", "renames": "fam-100…199", "tag": "gB"},
     "FX-BOUND": {"builder": "fx_bound", "families": ["fb-pkg30", "fb-pkg31", "fb-clm30", "fb-clm31", "fb-ev21"]},
 }
 
-
 HIDDEN_CANARIES = {
     "provenance.local_ref_id": "c4h-provref", "evidence.local_ref_id": "c4h-evref",
-    "file_candidate.relative_path": "c4h-path", "file_candidate.suffix": ".c4hsfx",
-    "file_candidate.root_id": "c4h-root", "registry_meta.built_at": "c4h-built",
+    "file_candidate.candidate_id": "c4h-cand-", "file_candidate.relative_path": "c4h-path",
+    "file_candidate.suffix": ".c4hsfx", "file_candidate.root_id": "c4h-root",
+    "registry_meta.root_id": "c4h-root", "registry_meta.built_at": "c4h-built",
     "registry_meta.generation_id": "c4h-gen",
 }
-PUBLIC_CONTROLS = {"tool_family.description": "c4p-public-name"}
+NUMERIC_FIELDS = ("file_candidate.size_bytes", "file_candidate.mtime_ns")
+PUBLIC_CONTROLS = {PUBLIC_CONTROL[0]: PUBLIC_CONTROL[1]}
+
+
+def numeric_sentinels(records: dict) -> dict[str, set[int]]:
+    """Exact hidden numeric values of a recipe (matched only as whole numbers, never inside hex or words)."""
+    return {"file_candidate.size_bytes": {c["size_bytes"] for c in records["file_candidates"]},
+            "file_candidate.mtime_ns": {c["mtime_ns"] for c in records["file_candidates"]}}
 
 
 def build(records: dict, path: Path, generation: str) -> str:
@@ -178,9 +206,13 @@ def stored_canaries(path: Path) -> dict[str, int]:
         return {
             "provenance.local_ref_id": q("SELECT count(*) FROM provenance WHERE local_ref_id LIKE 'c4h-provref%'"),
             "evidence.local_ref_id": q("SELECT count(*) FROM evidence WHERE local_ref_id='c4h-evref'"),
+            "file_candidate.candidate_id": q("SELECT count(*) FROM file_candidate WHERE candidate_id LIKE 'c4h-cand-%'"),
             "file_candidate.relative_path": q("SELECT count(*) FROM file_candidate WHERE relative_path LIKE '%c4h-path%'"),
             "file_candidate.suffix": q("SELECT count(*) FROM file_candidate WHERE suffix='.c4hsfx'"),
             "file_candidate.root_id": q("SELECT count(*) FROM file_candidate WHERE root_id='c4h-root'"),
+            "file_candidate.size_bytes": q(f"SELECT count(*) FROM file_candidate WHERE size_bytes>={SIZE_SENTINEL}"),
+            "file_candidate.mtime_ns": q(f"SELECT count(*) FROM file_candidate WHERE mtime_ns>={MTIME_SENTINEL}"),
+            "registry_meta.root_id": q("SELECT count(*) FROM registry_meta WHERE root_id='c4h-root'"),
             "registry_meta.built_at": q("SELECT count(*) FROM registry_meta WHERE built_at='c4h-built'"),
             "registry_meta.generation_id": q("SELECT count(*) FROM registry_meta WHERE generation_id LIKE 'c4h-gen%'"),
         }
@@ -195,6 +227,14 @@ def recipe_sha256(name: str) -> str:
 
 
 # --------------------------------------------------------------------------------------------- independent oracle
+def _cursor(index: int, fields: dict, revision: str) -> str:
+    """Design cursor contract: base64url(no padding) of {index, revision, signature=sha256(bound fields)}."""
+    signature = hashlib.sha256(json.dumps(fields, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    raw = json.dumps({"index": index, "signature": signature, "revision": revision},
+                     sort_keys=True, separators=(",", ":")).encode()
+    return base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+
 class Oracle:
     """Expected API JSON computed only from recipe records (no SQL, no adapter code). Revision is supplied."""
 
@@ -255,53 +295,69 @@ class Oracle:
                  "claim": e["claim"], "grade": e["grade"], "origin_ref": e["provenance_id"],
                  "recorded_at": e["recorded_at"], "limitations": list(e["limitations"])} for e in rows]
 
-    def detail_core(self, family_id: str) -> dict:
-        """The tagged, content-bearing part of a detail response (tool, packages, inline evidence, claims)."""
+    def _prov(self, provenance_id: str) -> dict:
+        p = self.provenance[provenance_id]
+        return {"provenance_id": provenance_id, "origin_kind": p["origin_kind"], "observed_at": p["observed_at"],
+                "trust_level": p["trust_level"]}
+
+    def detail(self, family_id: str) -> dict:
+        """The complete expected detail document (every field, nested references, fixed unknowns, cursor)."""
         f = self.families[family_id]
         packages = [p for p in self.packages if p["family_id"] == family_id]
         evidence = self.family_evidence(family_id)
-        package_ids = {p["package_id"] for p in packages}
+        inline = evidence[:MAX_INLINE_EVIDENCE]
+        package_ids = [p["package_id"] for p in packages]
         claims = sorted((c for c in self.claims
                          if (c["subject_type"] == "family" and c["subject_id"] == family_id)
-                         or (c["subject_type"] == "package" and c["subject_id"] in package_ids)),
+                         or (c["subject_type"] == "package" and c["subject_id"] in set(package_ids))),
                         key=lambda c: (c["subject_type"], c["subject_id"], c["claim_id"]))
         return {
-            "tool": {"tool_id": family_id, "display_name": f["display_name"], "summary": f["description"],
-                     "category_ids": list(f["category_ids"]), "package_version_ids": [p["package_id"] for p in packages],
-                     "evidence_ids": [e["evidence_id"] for e in evidence[:MAX_INLINE_EVIDENCE]]},
-            "package_versions": [{"package_version_id": p["package_id"], "version_label": p["version_label"],
-                                  "source_kind": p["source_kind"], "license_status": p["license_status"]}
-                                 for p in packages],
-            "evidence_summary": evidence[:MAX_INLINE_EVIDENCE], "evidence_total": len(evidence),
-            "claims": [{"claim_id": c["claim_id"], "field": c["field"], "value": c["value"],
-                        "claim_class": c["claim_class"]} for c in claims],
+            "tool": {"tool_id": family_id, "display_name": f["display_name"], "category_ids": list(f["category_ids"]),
+                     "summary": f["description"], "kind": "unknown", "package_version_ids": package_ids,
+                     "evidence_ids": [e["evidence_id"] for e in inline]},
+            "package_versions": [{
+                "package_version_id": p["package_id"], "tool_id": family_id, "version_label": p["version_label"],
+                "source_ids": [], "entrypoint_descriptors": [], "declared_dependencies": [],
+                "declared_maya_versions": [], "manifest_origin": "unknown", "source_kind": p["source_kind"],
+                "license_status": p["license_status"], "provenance": self._prov(p["provenance_id"])} for p in packages],
+            "sources": [], "compatibility": [],
+            "license": {"status": "unknown", "spdx_id": None, "source_url": None, "attribution": None,
+                        "evidence_ids": [], "package_version_id": None},
+            "installed_state": {"state": "unknown", "observation_method": "not_observed", "observed_at": None,
+                                "evidence_ids": [], "installation_id": None, "package_version_id": None},
+            "evidence_summary": inline, "evidence_total": len(evidence),
+            "evidence_next_cursor": (_cursor(len(inline), {"route": "evidence", "tool_id": family_id}, self.revision)
+                                     if len(inline) < len(evidence) else None),
+            "inventory": {
+                "inventory_status": f["inventory_status"], "verification_status": f["verification_status"],
+                "family_provenance": self._prov(f["provenance_id"]),
+                "claims": [{"claim_id": c["claim_id"], "subject_type": c["subject_type"], "subject_id": c["subject_id"],
+                            "field": c["field"], "value": c["value"], "claim_class": c["claim_class"],
+                            "evidence_id": c["evidence_id"], "provenance": self._prov(c["provenance_id"])}
+                           for c in claims]},
             "catalog_revision": self.revision,
         }
 
 
-def project_detail(body: dict) -> dict:
-    """Reduce an actual detail response to the oracle's detail_core shape (field selection, no reinterpretation)."""
-    return {
-        "tool": {k: body["tool"][k] for k in ("tool_id", "display_name", "summary", "category_ids",
-                                               "package_version_ids", "evidence_ids")},
-        "package_versions": [{k: p[k] for k in ("package_version_id", "version_label", "source_kind",
-                                                 "license_status")} for p in body["package_versions"]],
-        "evidence_summary": body["evidence_summary"], "evidence_total": body["evidence_total"],
-        "claims": [{k: c[k] for k in ("claim_id", "field", "value", "claim_class")}
-                   for c in body["inventory"]["claims"]],
-        "catalog_revision": body["catalog_revision"],
-    }
-
-
 # --------------------------------------------------------------------------------------------- mixed generations
-def detect_catalog(body: dict, oracles: dict[str, Oracle], start: int, limit: int, **params) -> list[str]:
-    """Non-vacuous mixed-generation check for a 200 catalog body: the revision must be a known generation and the
-    whole page must equal that generation's oracle (items, order, every field, continuation presence)."""
-    problems = []
+def _pin_problems(body: dict, pinned_revision: str | None) -> list[str]:
+    if pinned_revision is not None and body.get("catalog_revision") != pinned_revision:
+        return [f"response revision {body.get('catalog_revision')!r} is not the request's pinned revision "
+                f"{pinned_revision!r}"]
+    return []
+
+
+def detect_catalog(body: dict, oracles: dict[str, Oracle], start: int, limit: int, *,
+                   pinned_revision: str | None = None, **params) -> list[str]:
+    """Non-vacuous mixed-generation check for a 200 catalog body: the revision must be a known generation (and the
+    request's pinned revision when supplied) and the whole page must equal that generation's oracle."""
+    problems = _pin_problems(body, pinned_revision)
     revision = body.get("catalog_revision")
     oracle = oracles.get(revision)
     if oracle is None:
-        return [f"unknown revision {revision!r}"]
+        return problems + [f"unknown revision {revision!r}"]
+    if set(body) != {"items", "next_cursor", "catalog_revision"}:
+        problems.append(f"catalog fields {sorted(body)} differ from the contract")
     expected = oracle.catalog_page(start, limit, **params)
     if not expected["items"]:
         problems.append("oracle expects no items: this detector input is vacuous for a populated check")
@@ -312,69 +368,122 @@ def detect_catalog(body: dict, oracles: dict[str, Oracle], start: int, limit: in
     return problems
 
 
-def detect_detail(body: dict, oracles: dict[str, Oracle], family_id: str) -> list[str]:
+def detect_detail(body: dict, oracles: dict[str, Oracle], family_id: str, *,
+                  pinned_revision: str | None = None) -> list[str]:
+    """Whole-document detail comparison (missing/extra fields, nested references, cursor) plus pin binding."""
+    problems = _pin_problems(body, pinned_revision)
     oracle = oracles.get(body.get("catalog_revision"))
     if oracle is None:
-        return [f"unknown revision {body.get('catalog_revision')!r}"]
+        return problems + [f"unknown revision {body.get('catalog_revision')!r}"]
     if family_id not in oracle.families:
-        return [f"{family_id} does not exist in the response revision"]
-    return [] if project_detail(body) == oracle.detail_core(family_id) else ["detail differs from the oracle"]
+        return problems + [f"{family_id} does not exist in the response revision"]
+    expected = oracle.detail(family_id)
+    if body != expected:
+        problems += [f"detail field {k!r} differs from the oracle" for k in sorted(set(body) | set(expected))
+                     if body.get(k, "<missing>") != expected.get(k, "<missing>")]
+    return problems
 
 
 # --------------------------------------------------------------------------------------------- canary scanner
-class CanaryScanner:
-    """Scan public surfaces for hidden canaries with coverage accounting and positive controls (plan §3.3)."""
+_LEGAL = re.compile(r"[A-Za-z0-9._/-]+\Z")
 
-    def __init__(self, hidden: dict[str, str], public_controls: dict[str, str]):
+
+class CanaryScanner:
+    """Scan public surfaces for hidden canaries with per-surface coverage, a designated public positive control,
+    numeric sentinels (whole-number matches only), dynamic runtime sentinels and a planted self-control."""
+
+    def __init__(self, hidden: dict[str, str], public_controls: dict[str, str],
+                 numeric_hidden: dict[str, set[int]] | None = None):
         if not hidden or not public_controls:
             raise SupportError("scanner needs hidden canaries and public positive controls")
         for token in (*hidden.values(), *public_controls.values()):
-            if not token or any(not (c.isascii() and (c.isalnum() or c in "-._/")) for c in token):
+            if not token or not _LEGAL.match(token):
                 raise SupportError(f"canary must be legal ASCII: {token!r}")
         self.hidden = dict(hidden)
         self.public = dict(public_controls)
+        self.numeric = {k: set(v) for k, v in (numeric_hidden or {}).items()}
         self.surfaces: dict[str, dict] = {}
         self.hits: list[tuple[str, str]] = []
         self.public_found: dict[str, int] = {name: 0 for name in self.public}
+        self.self_control_detected = False
+
+    def add_dynamic(self, name: str, token: str) -> None:
+        """Register a runtime identity (H-REAL store/generation names) as a hidden sentinel."""
+        if not token or not _LEGAL.match(token):
+            raise SupportError(f"dynamic sentinel must be legal ASCII: {token!r}")
+        self.hidden[f"dynamic:{name}"] = token
 
     @staticmethod
-    def _decode(payload) -> str:
+    def _decode(payload) -> tuple[str, list]:
         text = payload.decode("utf-8", "replace") if isinstance(payload, (bytes, bytearray)) else str(payload)
-        variants = [text, unquote(text)]
+        variants, numbers = [text, unquote(text)], []
         try:
-            variants.append(json.dumps(json.loads(text), ensure_ascii=False))
+            value = json.loads(text)
+            variants.append(json.dumps(value, ensure_ascii=False))
+            stack = [value]
+            while stack:
+                item = stack.pop()
+                if isinstance(item, dict):
+                    stack.extend(item.values())
+                elif isinstance(item, list):
+                    stack.extend(item)
+                elif isinstance(item, int) and not isinstance(item, bool):
+                    numbers.append(item)
         except (ValueError, TypeError):
             pass
-        return "\n".join(variants)
+        return "\n".join(variants), numbers
+
+    def _matches(self, text: str, numbers: list) -> list[str]:
+        found = [field for field, token in self.hidden.items() if token in text]
+        whole = {int(m) for m in re.findall(r"(?<![0-9A-Za-z])[0-9]{9,}(?![0-9A-Za-z])", text)}
+        for field, values in self.numeric.items():
+            if values & (whole | set(numbers)):
+                found.append(field)
+        return found
 
     def scan(self, surface: str, payload) -> None:
         raw_len = len(payload) if isinstance(payload, (bytes, bytearray, str)) else len(str(payload))
-        text = self._decode(payload)
+        text, numbers = self._decode(payload)
         entry = self.surfaces.setdefault(surface, {"items": 0, "bytes": 0})
         entry["items"] += 1
         entry["bytes"] += raw_len
-        for field, token in self.hidden.items():
-            if token in text:
-                self.hits.append((surface, field))
+        self.hits += [(surface, field) for field in self._matches(text, numbers)]
         for name, token in self.public.items():
             if token in text:
                 self.public_found[name] += 1
 
-    def report(self, stored: dict[str, int]) -> dict:
+    def self_control(self) -> bool:
+        """Plant every hidden token and one numeric sentinel into a private control payload; all must be detected.
+        The control does not count as coverage or as a hit."""
+        payload = json.dumps({"planted": list(self.hidden.values()),
+                              "n": [next(iter(v)) for v in self.numeric.values() if v]})
+        text, numbers = self._decode(payload)
+        found = set(self._matches(text, numbers))
+        self.self_control_detected = found == set(self.hidden) | {k for k, v in self.numeric.items() if v}
+        return self.self_control_detected
+
+    def report(self, stored: dict[str, int], required_surfaces: list[str] | tuple = (),
+               public_control: str | None = PUBLIC_CONTROL[0]) -> dict:
         """`stored`: count of each hidden canary verified as stored (read back from SQLite) before scanning."""
         problems = []
-        for field in self.hidden:
+        for field in [f for f in self.hidden if not f.startswith("dynamic:")] + list(self.numeric):
             if stored.get(field, 0) <= 0:
                 problems.append(f"hidden canary {field} was not verified as stored")
         if not self.surfaces or sum(s["bytes"] for s in self.surfaces.values()) == 0:
             problems.append("zero scan coverage")
-        for name, found in self.public_found.items():
-            if found == 0:
-                problems.append(f"public positive control {name} not found (scanner not seeing bodies?)")
+        for surface in required_surfaces:
+            got = self.surfaces.get(surface, {"items": 0, "bytes": 0})
+            if got["items"] <= 0 or got["bytes"] <= 0:
+                problems.append(f"required surface {surface} not covered ({got})")
+        if public_control is not None and self.public_found.get(public_control, 0) <= 0:
+            problems.append(f"designated public control {public_control} not found (scanner not seeing bodies?)")
+        if not self.self_control_detected:
+            problems.append("scanner self-control not run or not detected")
         problems += [f"hidden canary {field} found on {surface}" for surface, field in self.hits]
         return {"surfaces": self.surfaces, "stored": dict(stored), "hits": len(self.hits),
-                "public_found": dict(self.public_found), "problems": problems,
-                "verdict": "PASS" if not problems else "FAIL"}
+                "public_found": dict(self.public_found), "self_control_detected": self.self_control_detected,
+                "dynamic": sorted(f for f in self.hidden if f.startswith("dynamic:")),
+                "problems": problems, "verdict": "PASS" if not problems else "FAIL"}
 
 
 # --------------------------------------------------------------------------------------------- evidence classes
@@ -405,6 +514,11 @@ class Ledger:
     def wait_closed(self, timeout: float = 10.0) -> bool:
         with self._lock:
             return self._lock.wait_for(lambda: self.open_pins == 0, timeout)
+
+    def assert_released(self, timeout: float = 10.0) -> None:
+        """Visible failure for unreleased pins (never a silent pass)."""
+        if not self.wait_closed(timeout):
+            raise SupportError(f"{self.open_pins} pin(s) not released within {timeout}s")
 
 
 class SwitchHarness:
@@ -461,7 +575,7 @@ class RealStoreLedger:
         self.store = store
         self.ledger = Ledger()
 
-    def switch(self, name):  # pragma: no cover - guarded by the self-check
+    def switch(self, name):
         raise SupportError("H-REAL cannot switch; publication goes through GenerationStore.ingest/rollback")
 
     @contextmanager
@@ -490,7 +604,8 @@ def evidence_record(harness, scenario: str, subcase: str, outcome: str, **detail
 
 # --------------------------------------------------------------------------------------------- resource bounds
 class Budget:
-    """Deterministic cleanup and resource bounds for a test-owned temporary root (plan §8.3)."""
+    """Cooperative bounds and deterministic cleanup for a test-owned temporary root (plan §8.3).
+    Limits are checked only when `check()` is called; it never interrupts running code."""
 
     def __init__(self, *, max_bytes: int = 64 * 1024 * 1024, deadline_s: float = 60.0, prefix: str = "toolvault-c4-"):
         self.max_bytes = max_bytes
@@ -519,8 +634,10 @@ class Budget:
         return max(0.0, self.deadline - time.monotonic())
 
     def close(self) -> None:
+        """Remove the root; cleanup failures propagate (they are reported, never suppressed)."""
         if not self.closed:
-            shutil.rmtree(self.root, ignore_errors=False)
+            if self.root.exists():
+                shutil.rmtree(self.root)
             self.closed = True
 
     def __enter__(self):
@@ -531,8 +648,15 @@ class Budget:
 
 
 def bounded_join(threads, timeout: float = 10.0) -> list[str]:
-    """Join every thread within one shared deadline; report the names still alive."""
+    """Join every thread within one shared deadline; report the names still alive (does not kill them)."""
     deadline = time.monotonic() + timeout
     for thread in threads:
         thread.join(max(0.0, deadline - time.monotonic()))
     return [t.name for t in threads if t.is_alive()]
+
+
+def assert_no_live_threads(threads, timeout: float = 10.0) -> None:
+    """Visible failure for leaked worker threads."""
+    alive = bounded_join(threads, timeout)
+    if alive:
+        raise SupportError(f"leaked live threads: {alive}")

@@ -1,5 +1,6 @@
-"""C.4-I0 self-checks of the acceptance support: recipes, oracle, detector, canary scanner, harness classes and
-resource bounds. Small synthetic fixtures only; read-only projections of genuine Registry v1 files."""
+"""C.4-I0/I0.1 self-checks of the acceptance support: recipes, full detail oracle with pin binding, detector,
+canary scanner (surfaces, numeric/dynamic sentinels, self-control), harness classes, cleanup and leak visibility.
+Small synthetic fixtures only; read-only projections of genuine Registry v1 files."""
 import hashlib
 import json
 import shutil
@@ -26,16 +27,14 @@ class Fixtures(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.budget = c4.Budget(max_bytes=64 * 1024 * 1024, deadline_s=120)
+        cls.addClassCleanup(cls.budget.close)            # registered before any build that can fail (I0.1-A1-09)
         root = cls.budget.root
-        cls.records = {"A": c4.gen_small("A"), "B": c4.gen_small("B"), "BOUND": c4.fx_bound()}
+        cls.records = {"A": c4.gen_small("A"), "B": c4.gen_small("B"), "A2": c4.gen_small("A2"),
+                       "BOUND": c4.fx_bound()}
         cls.paths = {name: root / f"{name}.sqlite" for name in cls.records}
         cls.revisions = {name: c4.build(data, cls.paths[name], name) for name, data in cls.records.items()}
-        cls.oracles = {cls.revisions[n]: c4.Oracle(cls.records[n], cls.revisions[n]) for n in ("A", "B")}
+        cls.oracles = {cls.revisions[n]: c4.Oracle(cls.records[n], cls.revisions[n]) for n in ("A", "B", "A2")}
         cls.budget.check()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.budget.close()
 
     def adapter(self, name):
         registry = InventoryRegistry(self.paths[name])
@@ -48,13 +47,16 @@ class RecipeAndOracleTests(Fixtures):
         self.assertEqual(c4.recipe_sha256("FX-UI"), c4.recipe_sha256("FX-UI"))
         self.assertNotEqual(c4.recipe_sha256("FX-UI"), c4.recipe_sha256("GEN-B"))
         rebuilt = self.budget.root / "A-again.sqlite"
+        self.addCleanup(rebuilt.unlink, missing_ok=True)
         self.assertEqual(c4.build(c4.gen_small("A"), rebuilt, "A"), self.revisions["A"])
         self.assertEqual(file_sha(rebuilt), file_sha(self.paths["A"]))   # same runtime, same ordered input
         a, b = self.records["A"], self.records["B"]
         self.assertEqual((len(a["tool_families"]), len(a["tool_packages"]), len(a["evidence"])), (300, 61, 100))
         self.assertEqual(len(b["tool_families"]), 290)
         self.assertEqual(len({f["family_id"] for f in a["tool_families"]}), 300)
-        rebuilt.unlink()
+        # A and A2: identical semantic content, distinct generation identity and revision (ABA).
+        self.assertEqual(self.records["A"], self.records["A2"])
+        self.assertNotEqual(self.revisions["A"], self.revisions["A2"])
 
     def test_oracle_matches_catalog_pages_sorts_and_filters(self):
         adapter, oracle = self.adapter("A"), self.oracles[self.revisions["A"]]
@@ -133,44 +135,140 @@ class DetectorTests(Fixtures):
             self.revisions["A"]: c4.Oracle(self.records["B"], self.revisions["A"])}, "fam-295"), [])
 
 
+class DetailOracleControls(Fixtures):
+    """C.4-I0.1 (A1-08): the whole detail document and the request pin must match."""
+
+    def body(self, name, family_id):
+        return self.adapter(name).detail(family_id)
+
+    def test_detail_negative_controls(self):
+        good = self.body("A", "fam-002")
+        self.assertEqual(c4.detect_detail(good, self.oracles, "fam-002"), [])
+        mutations = {
+            "removed cursor": lambda b: b.__setitem__("evidence_next_cursor", None),
+            "extra field": lambda b: b.__setitem__("debug", True),
+            "missing field": lambda b: b.pop("installed_state"),
+            "license changed": lambda b: b["license"].__setitem__("status", "cleared"),
+            "family provenance": lambda b: b["inventory"]["family_provenance"].__setitem__("provenance_id", "prov-c4-pkg"),
+            "claim subject": lambda b: b["inventory"]["claims"][0].__setitem__("subject_id", "fam-003"),
+            "sources not empty": lambda b: b["sources"].append({"source_id": "x"}),
+        }
+        for label, mutate in mutations.items():
+            with self.subTest(control=label):
+                body = json.loads(json.dumps(good))
+                mutate(body)
+                self.assertNotEqual(c4.detect_detail(body, self.oracles, "fam-002"), [])
+        package = self.body("A", "fam-000")
+        self.assertEqual(c4.detect_detail(package, self.oracles, "fam-000"), [])
+        for label, mutate in {"package provenance": lambda b: b["package_versions"][3]["provenance"].__setitem__(
+                                  "trust_level", "FACT"),
+                              "package tool": lambda b: b["package_versions"][0].__setitem__("tool_id", "fam-001"),
+                              "package claim subject": lambda b: b["inventory"]["claims"][-1].__setitem__(
+                                  "subject_id", "pkg-fam-000-01")}.items():
+            with self.subTest(control=label):
+                body = json.loads(json.dumps(package))
+                mutate(body)
+                self.assertNotEqual(c4.detect_detail(body, self.oracles, "fam-000"), [])
+
+    def test_aba_identity_and_pin_binding(self):
+        a, a2 = self.body("A", "fam-002"), self.body("A2", "fam-002")
+        self.assertNotEqual(a["catalog_revision"], a2["catalog_revision"])
+        self.assertEqual(c4.detect_detail(a, self.oracles, "fam-002", pinned_revision=self.revisions["A"]), [])
+        self.assertEqual(c4.detect_detail(a2, self.oracles, "fam-002", pinned_revision=self.revisions["A2"]), [])
+        relabelled = json.loads(json.dumps(a))          # A content presented with A2's revision under an A pin
+        relabelled["catalog_revision"] = self.revisions["A2"]
+        relabelled["evidence_next_cursor"] = a2["evidence_next_cursor"]
+        self.assertEqual(c4.detect_detail(relabelled, self.oracles, "fam-002"), [])     # content alone cannot tell
+        problems = c4.detect_detail(relabelled, self.oracles, "fam-002", pinned_revision=self.revisions["A"])
+        self.assertTrue(any("not the request's pinned revision" in p for p in problems), problems)
+        page = self.adapter("A").catalog(limit=30)
+        self.assertNotEqual(c4.detect_catalog(page, self.oracles, 0, 30, pinned_revision=self.revisions["A2"]), [])
+        self.assertEqual(c4.detect_catalog(page, self.oracles, 0, 30, pinned_revision=self.revisions["A"]), [])
+
+
+HTTP_SURFACES = ["body:catalog", "body:categories", "body:detail", "body:evidence"]
+
+
 class CanaryScannerTests(Fixtures):
-    def scanner(self):
-        return c4.CanaryScanner(c4.HIDDEN_CANARIES, c4.PUBLIC_CONTROLS)
+    def scanner(self, records=None):
+        return c4.CanaryScanner(c4.HIDDEN_CANARIES, c4.PUBLIC_CONTROLS,
+                                c4.numeric_sentinels(records or self.records["A"]))
+
+    def stored(self):
+        return {**{f: 1 for f in c4.HIDDEN_CANARIES}, **{f: 1 for f in c4.NUMERIC_FIELDS}}
 
     def test_registry_projection_has_no_hidden_canary_and_full_coverage(self):
         stored = c4.stored_canaries(self.paths["A"])
         self.assertTrue(all(count > 0 for count in stored.values()), stored)
+        self.assertEqual(set(stored), set(c4.HIDDEN_CANARIES) | set(c4.NUMERIC_FIELDS))
         scanner, adapter = self.scanner(), self.adapter("A")
-        bodies = [adapter.catalog(limit=100), adapter.catalog(limit=100, query="c4p-public-name"),
-                  adapter.categories(limit=100), adapter.detail("fam-000"), adapter.detail("fam-002"),
-                  adapter.detail("fam-005")]
-        bodies.append(adapter.evidence("fam-002", cursor=bodies[4]["evidence_next_cursor"], limit=100))
-        for n, body in enumerate(bodies):
-            scanner.scan(f"body-{n}", json.dumps(body, ensure_ascii=False).encode("utf-8"))
-        report = scanner.report(stored)
+        detail = adapter.detail("fam-002")
+        bodies = {"body:catalog": [adapter.catalog(limit=100), adapter.catalog(limit=100, query="c4p-public-name")],
+                  "body:categories": [adapter.categories(limit=100)],
+                  "body:detail": [adapter.detail("fam-000"), detail, adapter.detail("fam-005")],
+                  "body:evidence": [adapter.evidence("fam-002", cursor=detail["evidence_next_cursor"], limit=100)]}
+        for surface, items in bodies.items():
+            for body in items:
+                scanner.scan(surface, json.dumps(body, ensure_ascii=False).encode("utf-8"))
+        self.assertTrue(scanner.self_control())
+        report = scanner.report(stored, HTTP_SURFACES)
         self.assertEqual((report["verdict"], report["hits"], report["problems"]), ("PASS", 0, []))
-        self.assertGreater(report["public_found"]["tool_family.description"], 0)
+        self.assertGreater(report["public_found"]["tool_family.display_name"], 0)
 
     def test_scanner_detects_planted_hits_in_encoded_forms(self):
-        stored = {field: 1 for field in c4.HIDDEN_CANARIES}
-        for payload in ('{"x":"c4h-provref-fam"}', "/a?x=c4h%2Dpath", json.dumps({"v": "c4h-evref"}),
-                        b"plain c4h-root bytes"):
+        planted = ['{"x":"c4h-provref-fam"}', "/a?x=c4h%2Dpath", json.dumps({"v": "c4h-evref"}), b"plain c4h-root bytes",
+                   json.dumps({"size": c4.SIZE_SENTINEL}), f"mtime {c4.MTIME_SENTINEL + 3} in text",
+                   "candidate c4h-cand-00007"]
+        for payload in planted:
             with self.subTest(payload=str(payload)[:30]):
                 scanner = self.scanner()
-                scanner.scan("control", "c4p-public-name")
-                scanner.scan("planted", payload)
-                self.assertEqual(scanner.report(stored)["verdict"], "FAIL")
+                scanner.scan("body:catalog", "c4p-public-name")
+                scanner.scan("body:catalog", payload)
+                scanner.self_control()
+                self.assertEqual(scanner.report(self.stored(), ["body:catalog"])["verdict"], "FAIL")
+        scanner = self.scanner()                     # numeric sentinel inside hex or a word is not a whole number
+        scanner.scan("body:catalog", f"c4p-public-name rev a{c4.SIZE_SENTINEL}b x{c4.SIZE_SENTINEL}")
+        scanner.self_control()
+        self.assertEqual(scanner.report(self.stored(), ["body:catalog"])["verdict"], "PASS")
 
     def test_scanner_rejects_zero_coverage_missing_control_and_unverified_storage(self):
-        stored = {field: 1 for field in c4.HIDDEN_CANARIES}
-        self.assertIn("zero scan coverage", self.scanner().report(stored)["problems"])
+        stored = self.stored()
         scanner = self.scanner()
-        scanner.scan("body", "nothing public here")
-        self.assertTrue(any("positive control" in p for p in scanner.report(stored)["problems"]))
-        scanner.scan("body", "c4p-public-name")
+        scanner.self_control()
+        self.assertIn("zero scan coverage", scanner.report(stored)["problems"])
+        scanner.scan("body:catalog", "nothing public here")
+        self.assertTrue(any("designated public control" in p for p in scanner.report(stored)["problems"]))
+        scanner.scan("body:catalog", "c4p-public-name")
         self.assertTrue(any("not verified as stored" in p for p in scanner.report({})["problems"]))
+        unchecked = self.scanner()
+        unchecked.scan("body:catalog", "c4p-public-name")
+        self.assertIn("scanner self-control not run or not detected", unchecked.report(stored)["problems"])
         with self.assertRaises(c4.SupportError):
             c4.CanaryScanner({"bad": "has space"}, c4.PUBLIC_CONTROLS)
+
+    def test_required_surfaces_designated_control_and_dynamic_sentinels(self):
+        stored = self.stored()
+        scanner = self.scanner()
+        for surface in HTTP_SURFACES[:-1]:                                   # delete one required surface
+            scanner.scan(surface, "c4p-public-name")
+        scanner.surfaces["body:unused"] = {"items": 0, "bytes": 1}              # a generic placeholder surface
+        scanner.self_control()
+        problems = scanner.report(stored, HTTP_SURFACES + ["body:unused"])["problems"]
+        self.assertIn("required surface body:evidence not covered ({'items': 0, 'bytes': 0})", problems)
+        self.assertIn("required surface body:unused not covered ({'items': 0, 'bytes': 1})", problems)
+        wrong = c4.CanaryScanner(c4.HIDDEN_CANARIES, {"tool_family.description": "c4p-public-name"})
+        wrong.scan("body:catalog", "c4p-public-name")
+        wrong.self_control()
+        self.assertTrue(any("designated public control tool_family.display_name" in p
+                            for p in wrong.report(stored, ["body:catalog"])["problems"]))
+        dynamic = self.scanner()
+        dynamic.add_dynamic("store_root", "toolvault-private-abc123")
+        dynamic.scan("body:catalog", "c4p-public-name")
+        dynamic.scan("body:errors", '{"error":"x","path":"toolvault-private-abc123"}')
+        self.assertTrue(dynamic.self_control())
+        report = dynamic.report(stored, ["body:catalog"])
+        self.assertIn("hidden canary dynamic:store_root found on body:errors", report["problems"])
+        self.assertEqual(report["dynamic"], ["dynamic:store_root"])
 
 
 class HarnessClassTests(Fixtures):
@@ -234,6 +332,54 @@ class ResourceBoundTests(unittest.TestCase):
         self.assertEqual(c4.bounded_join([stuck, done], timeout=0.2), ["stuck"])
         release.set()
         self.assertEqual(c4.bounded_join([stuck], timeout=5), [])
+
+
+class CleanupTests(unittest.TestCase):
+    """C.4-I0.1 (A1-09): cleanup registered before fallible setup; leaks are visible failures."""
+
+    def test_cleanup_on_fixture_creation_error(self):
+        budget = c4.Budget(max_bytes=1024 * 1024, deadline_s=30)
+        root = budget.root
+        case = unittest.FunctionTestCase(lambda: None)
+        case.addCleanup(budget.close)
+        bad = c4.gen_small("A")
+        bad["tool_families"][0]["description"] = "C:\\private\\path"           # rejected by the Registry
+        from toolvault.core.inventory_registry import RegistryError
+        with self.assertRaises(RegistryError):
+            c4.build(bad, root / "bad.sqlite", "bad")
+        case.doCleanups()
+        self.assertFalse(root.exists())
+
+    def test_cleanup_on_failed_assertion(self):
+        roots = []
+
+        class Inner(unittest.TestCase):
+            def test_fails_after_acquiring(self):
+                budget = c4.Budget(max_bytes=1024 * 1024, deadline_s=30)
+                self.addCleanup(budget.close)
+                roots.append(budget.root)
+                (budget.root / "f").write_bytes(b"x")
+                self.fail("deliberate assertion failure")
+
+        result = unittest.TestResult()
+        unittest.defaultTestLoader.loadTestsFromTestCase(Inner).run(result)
+        self.assertEqual((len(result.failures), len(result.errors)), (1, 0))
+        self.assertTrue(roots and not roots[0].exists())
+
+    def test_leaked_threads_and_unreleased_pins_are_failures(self):
+        release = threading.Event()
+        worker = threading.Thread(target=release.wait, name="leaky", daemon=True)
+        worker.start()
+        with self.assertRaises(c4.SupportError):
+            c4.assert_no_live_threads([worker], timeout=0.1)
+        release.set()
+        c4.assert_no_live_threads([worker], timeout=5)
+        ledger = c4.Ledger()
+        entry = ledger.enter("A")
+        with self.assertRaises(c4.SupportError):
+            ledger.assert_released(timeout=0.05)
+        ledger.release(entry)
+        ledger.assert_released(timeout=1)
 
 
 if __name__ == "__main__":
