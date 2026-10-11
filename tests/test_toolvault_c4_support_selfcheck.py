@@ -1,4 +1,4 @@
-"""C.4-I0/I0.1 self-checks of the acceptance support: recipes, full detail oracle with pin binding, detector,
+"""C.4-I0/I0.1/I0.2 self-checks of the acceptance support: recipes, full detail oracle with pin binding, detector,
 canary scanner (surfaces, numeric/dynamic sentinels, self-control), harness classes, cleanup and leak visibility.
 Small synthetic fixtures only; read-only projections of genuine Registry v1 files."""
 import hashlib
@@ -305,6 +305,87 @@ class HarnessClassTests(Fixtures):
             c4.evidence_record(harness, "C-01a", "C-01a", "PASS", evidence_class="H-SWITCH")
         with self.assertRaises(c4.SupportError):
             c4.evidence_record(object(), "A-01", "A01-OK-01", "PASS")
+
+
+class RealIdentityCensusTests(unittest.TestCase):
+    """C.4-I0.2 (C4-I0.1-A1-03): complete H-REAL input/runtime identity census over a real candidate-only store."""
+
+    REAL_SURFACES = ["body:catalog", "body:categories", "body:detail", "body:errors"]
+    STORED = {**{f: 1 for f in c4.HIDDEN_CANARIES}, **{f: 1 for f in c4.NUMERIC_FIELDS}}
+
+    def setUp(self):
+        self.store = GenerationStore.create()
+        self.addCleanup(lambda: shutil.rmtree(self.store.root, ignore_errors=True))   # before the fallible ingest
+        self.batch = synthetic_batch()
+        self.published = self.store.ingest(self.batch)
+        self.identities = {"input": c4.real_input_identities(self.batch),
+                           "runtime": c4.real_runtime_identities(self.store, [self.published.generation_id])}
+
+    def scanner(self, skip=None):
+        scanner = c4.CanaryScanner(dict(c4.HIDDEN_CANARIES), dict(c4.PUBLIC_CONTROLS))
+        for kind, classes in self.identities.items():
+            for cls, tokens in classes.items():
+                if (kind, cls) != skip:
+                    scanner.add_identity(kind, cls, tokens)
+        return scanner
+
+    def public_bodies(self, scanner):
+        with c4.RealStoreLedger(self.store).pin() as pinned:
+            adapter = RegistryCatalogAdapter(pinned.registry)
+            scanner.scan("body:catalog", json.dumps(adapter.catalog()))
+            scanner.scan("body:categories", json.dumps(adapter.categories()))
+        scanner.scan("body:detail", json.dumps({"error": {"code": "not_found", "message": "Tool not found"}}))
+        scanner.scan("body:errors", "/api/v1/tools/fam-001 registry.html catalog_unavailable Tool 001")
+
+    def required(self):
+        return {kind: list(c4.IDENTITY_KINDS[kind]) for kind in c4.IDENTITY_KINDS}
+
+    def test_complete_registry_and_public_fields_are_not_leaks(self):
+        self.assertEqual({k: sorted(v) for k, v in self.identities.items()},
+                         {k: sorted(v) for k, v in c4.IDENTITY_KINDS.items()})
+        self.assertTrue(all(tokens for classes in self.identities.values() for tokens in classes.values()))
+        self.assertEqual(self.identities["input"]["observation.observation_id"], {"obs-dir", "obs-file"})
+        scanner = self.scanner()
+        self.public_bodies(scanner)
+        self.assertTrue(scanner.self_control())
+        report = scanner.report(self.STORED, self.REAL_SURFACES, public_control=None,
+                                required_identities=self.required())
+        self.assertEqual((report["verdict"], report["hits"], report["problems"]), ("PASS", 0, []))
+        self.assertEqual(set(report["identities"]["input"]), set(c4.IDENTITY_KINDS["input"]))
+        self.assertEqual(set(report["identities"]["runtime"]), set(c4.IDENTITY_KINDS["runtime"]))
+
+    def test_each_identity_planted_independently_is_detected(self):
+        for kind, classes in self.identities.items():
+            for cls, tokens in classes.items():
+                for token in sorted(tokens):
+                    with self.subTest(f"{kind}:{cls}={token}"):
+                        scanner = self.scanner()
+                        self.public_bodies(scanner)
+                        scanner.scan("body:errors", json.dumps({"error": {"message": f"x {token} y"}}))
+                        self.assertTrue(scanner.self_control())
+                        report = scanner.report(self.STORED, self.REAL_SURFACES, public_control=None,
+                                                required_identities=self.required())
+                        self.assertEqual(report["verdict"], "FAIL")
+                        self.assertTrue(any(p.startswith(f"hidden canary {kind}:{cls}#") and p.endswith("body:errors")
+                                            for p in report["problems"]), report["problems"])
+
+    def test_missing_identity_class_fails_and_classes_cannot_substitute(self):
+        for kind, classes in c4.IDENTITY_KINDS.items():
+            for cls in classes:
+                with self.subTest(f"omit {kind}:{cls}"):
+                    scanner = self.scanner(skip=(kind, cls))
+                    self.public_bodies(scanner)
+                    self.assertTrue(scanner.self_control())
+                    report = scanner.report(self.STORED, self.REAL_SURFACES, public_control=None,
+                                            required_identities=self.required())
+                    self.assertIn(f"required {kind} identity {cls} not registered", report["problems"])
+        scanner = self.scanner(skip=("input", "observation.observation_id"))
+        with self.assertRaises(c4.SupportError):        # a candidate/other-class token cannot stand in for observations
+            scanner.add_identity("input", "observation.observation_id", self.identities["input"]["batch.source_id"])
+        with self.assertRaises(c4.SupportError):
+            scanner.add_identity("input", "observation.candidate_id", {"c4h-cand-00001"})
+        with self.assertRaises(c4.SupportError):
+            scanner.add_identity("runtime", "store_id", set())
 
 
 class ResourceBoundTests(unittest.TestCase):

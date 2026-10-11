@@ -1,41 +1,51 @@
-"""ToolVault C.4 aggregate acceptance validator (C.4-I0.1, contract v2).
+"""ToolVault C.4 aggregate acceptance validator (C.4-I0.2: manifest v3, thresholds v2, payload v3, envelope v1).
 
-Reads the reviewed mandatory manifest v2, the approved threshold contract v2, the C.4 evidence records (one per
-suite x OS) and an artifact attestation, and decides one verdict (design §7, C.4-D0.1b; hardening C.4-I0.1):
+Reads the reviewed mandatory manifest v3, the approved threshold contract v2 and the C.4 producer payloads, and decides
+one verdict (design §7, C.4-D0.1b; hardening C.4-I0.1; contract closure C.4-I0.2):
 
-  ACCEPT        exit 0  every check passed and every record is bound to an externally authenticated artifact
-  CONTROL_PASS  exit 3  every check passed, but the attestation is synthetic: proves validator logic only and is
-                        never a C.4 acceptance
+  CONTROL_PASS  exit 3  every check passed and every payload came from a ZIP that matched a SYNTHETIC collector
+                        envelope: proves validator logic only, never a C.4 acceptance
   FAIL / BLOCKED / NOT_COMPLETE  exit 1
+  ACCEPT        exit 0  NOT REACHABLE in I0.2. A caller-supplied envelope (synthetic:false, any method string) is not
+                        proof of external authentication; until a trusted GitHub collector and its independent
+                        verification boundary are implemented and authorized, real-acceptance claims are NOT_COMPLETE.
+
+Provenance is non-circular (C4-I0.1-A1-04): producer payload bytes are immutable and never carry their own artifact
+ID or ZIP digest. A collector-owned envelope lists runs, jobs, artifacts, ZIP SHA-256 and the SHA-256 of the exact
+archived member bytes; this validator rehashes every supplied ZIP and member and binds the payload's suite/OS/source
+SHA/contract identities to the envelope. Loose payload files are never authenticated.
 
 The validator fails closed. Every raw result is validated before any OS/suite filtering; each mandatory subcase must
 appear exactly once with its declared evidence class, profiles, dataset/recipe identities, exact assertion set,
-schedule, privacy census and numeric evidence. Fast records must carry their complete constituent gate records
-(suite + inventory v4, fixtures, HTTP 24/24, JavaScript 46/46, Windows-only 32/32 on Windows), which are re-checked
-here rather than trusted. Input is decoded strictly (no duplicate keys, no NaN/Infinity). A fresh structured result
-is always written to --out, also when the input is malformed; a stale ACCEPT can never survive.
+schedule, privacy census (including the H-REAL input/runtime identity classes) and numeric evidence. Fast payloads
+must carry complete, schema-valid constituent gate records (suite + inventory v5, the exact two fixture paths, the 24
+frozen HTTP check identities, JavaScript 46/46, Windows-only 32/32 on Windows), re-checked here rather than trusted.
+Input is decoded strictly (no duplicate keys, no NaN/Infinity). A fresh structured result is always written to --out.
 
-Usage: python tools/ci/toolvault_c4_acceptance.py --expected-sha SHA --out FILE [--attestation FILE] RECORD.json ...
+Usage: python tools/ci/toolvault_c4_acceptance.py --expected-sha SHA --out FILE
+           [--envelope ENVELOPE.json --archive ARTIFACT.zip ...] [PAYLOAD.json ...]
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import importlib.util
+import io
 import json
 import math
 import re
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_MANIFEST = HERE / "toolvault_c4_manifest.v2.json"
+DEFAULT_MANIFEST = HERE / "toolvault_c4_manifest.v3.json"
 DEFAULT_THRESHOLDS = HERE / "toolvault_c4_thresholds.v2.json"
-DEFAULT_INVENTORY = HERE / "toolvault_required_tests.v4.json"
+DEFAULT_INVENTORY = HERE / "toolvault_required_tests.v5.json"
 # Approved contract identities (canonical JSON SHA-256). A different file is not the reviewed contract.
 CONTRACT_PINS = {
-    "manifest": (2, "4387f66118b4f4edc31b707f4abb47ec286c515d30bd2a7da190297eb756e85e"),
+    "manifest": (3, "ac8091aba30d2594967a33903a2a9b56e742020d4331a57223a0c6cce18ca373"),
     "thresholds": (2, "c9a78e451150d608c3a30cc93566012a1352554cad5aeb41e32a784aa4205362"),
 }
 MANDATORY_SUITES = ("fast", "workload")
@@ -48,16 +58,19 @@ PROHIBITED_OUTCOMES = ("SKIP", "XFAIL", "XPASS")
 RESULT_KEYS = {"scenario", "subcase", "outcome", "evidence_class", "profiles", "datasets", "assertions", "schedule",
                "privacy", "samples", "warmup", "unit", "values", "max_json_body_bytes", "walk", "note"}
 RECORD_KEYS = {"record", "version", "suite", "os", "source_sha", "manifest_version", "manifest_sha256",
-               "thresholds_version", "thresholds_sha256", "provenance", "process", "results", "constituents",
-               "environment"}
-PROVENANCE_TYPES = {"repository": str, "workflow": str, "run_id": int, "run_attempt": int, "job_id": int,
-                    "artifact_id": int, "artifact_name": str, "artifact_digest": str}
+               "thresholds_version", "thresholds_sha256", "process", "results", "constituents", "environment"}
 PERMITTED_RUN_ATTEMPTS = (1,)
+# C4-I0.1-A1-03: approved H-REAL identity classes; every H-REAL privacy subcase must require all of them.
+REAL_INPUT_IDENTITIES = ["batch.source_id", "batch.root_id", "batch.operation_id", "observation.observation_id",
+                         "provenance.provenance_id", "provenance.local_ref_id"]
+REAL_RUNTIME_IDENTITIES = ["store_root_name", "generation_file_name", "generation_id", "store_id"]
+PRIVACY_SPEC_KEYS = {"surfaces", "stored_fields", "input_identities", "runtime_identities", "public_control"}
+PRIVACY_RESULT_KEYS = {"surfaces", "stored", "input_identities", "runtime_identities", "public_control",
+                       "self_control", "hits"}
 SCENARIO_ID = re.compile(r"^[A-Z]{1,2}-\d{2}[a-zA-Z]?$")
 TOKEN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
-DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 UNITS = {"s", "ms", "bytes"}
 STATISTICS = {"p95": 30, "max": None}
@@ -158,7 +171,8 @@ class Evaluation:
 
 # ------------------------------------------------------------------------------------------------ contract schema
 def check_contracts(manifest: dict, thresholds: dict, ev: Evaluation, *, pinned: bool = True) -> None:
-    """Full manifest/threshold schema validation (C4-I0-A1-08). Any defect is FAIL."""
+    """Full manifest/threshold schema validation (C4-I0-A1-07; manifest v3 adds C4-I0.1-A1-01..04). Any defect is
+    FAIL."""
     def bad(message):
         ev.add("FAIL", f"contract: {message}")
 
@@ -167,7 +181,7 @@ def check_contracts(manifest: dict, thresholds: dict, ev: Evaluation, *, pinned:
             version, digest = CONTRACT_PINS[name]
             if doc.get("version") != version or canonical_sha256(doc) != digest:
                 bad(f"{name} is not the approved contract identity (v{version}, sha256 {digest[:12]}...)")
-    if manifest.get("manifest") != "toolvault-c4-acceptance" or manifest.get("version") != 2:
+    if manifest.get("manifest") != "toolvault-c4-acceptance" or manifest.get("version") != 3:
         bad("manifest identity/version mismatch")
     if thresholds.get("thresholds") != "toolvault-c4-thresholds" or thresholds.get("version") != 2:
         bad("threshold contract identity/version mismatch")
@@ -274,6 +288,13 @@ def check_contracts(manifest: dict, thresholds: dict, ev: Evaluation, *, pinned:
         bad("mandatory records per OS do not match the recorded counts")
     if not isinstance(manifest.get("fast_constituents"), dict) or not isinstance(manifest.get("evidence_contract"), dict):
         bad("manifest lacks the fast constituent / evidence contract sections")
+    else:
+        _check_constituent_contract(bad, manifest["fast_constituents"])
+        payload = manifest["evidence_contract"].get("payload") or {}
+        envelope = manifest["evidence_contract"].get("envelope") or {}
+        if (payload.get("record"), payload.get("version"), envelope.get("envelope"), envelope.get("version")) != \
+                ("toolvault-c4-evidence", 3, "toolvault-c4-collector-envelope", 1):
+            bad("evidence contract must be producer payload v3 + collector envelope v1")
     # thresholds: approval and runner metadata
     approval = thresholds.get("approval") or {}
     if approval.get("status") != "APPROVED":
@@ -287,6 +308,22 @@ def check_contracts(manifest: dict, thresholds: dict, ev: Evaluation, *, pinned:
     if any(not (runner.get(o) or {}).get("id") for o in os_set) or not required_env.get("strings") \
             or not required_env.get("positive_integers"):
         bad("runner class identity or required runner environment fields are undefined")
+
+
+def _check_constituent_contract(bad, fc) -> None:
+    gate = _load_gate()
+    fixtures, http, schemas = fc.get("fixtures") or {}, fc.get("http") or {}, fc.get("schemas") or {}
+    if fixtures.get("paths") != list(gate.FIXTURES) or fixtures.get("fingerprint_path") not in gate.FIXTURES:
+        bad("fixture constituent paths differ from the W3 gate producer FIXTURES")
+    checks = http.get("checks") or []
+    ids = [c.get("check") for c in checks if isinstance(c, dict)]
+    kinds = {"alias", "status404", "status405", "empty_query", "query", "unavailable"}
+    if len(ids) != 24 or len(set(ids)) != 24 or len(ids) != len(checks) \
+            or not all(c.get("observed") in kinds for c in checks) or http.get("counts") != {"PASS": 24, "FAIL": 0}:
+        bad("HTTP constituent must freeze exactly 24 distinct check identities with known observation kinds")
+    need = {"environment", "suite", "result_row", "fixtures", "http", "http_check", "js", "windows_only"}
+    if set(schemas) != need or not all(isinstance(v, list) and v for v in schemas.values()):
+        bad("constituent schemas incomplete")
 
 
 def _check_subcase_schema(bad, sid, scenario, c, os_set, classes, profiles, metrics, metric_users):
@@ -330,12 +367,18 @@ def _check_subcase_schema(bad, sid, scenario, c, os_set, classes, profiles, metr
             bad(f"{where}: invalid schedule specification")
     privacy = c.get("privacy")
     if privacy is not None:
-        surfaces, hidden = privacy.get("surfaces"), privacy.get("hidden_fields")
+        surfaces, hidden = privacy.get("surfaces"), privacy.get("stored_fields")
         control = privacy.get("public_control")
-        if (not surfaces or len(set(surfaces)) != len(surfaces) or not hidden or len(set(hidden)) != len(hidden)
-                or not isinstance(privacy.get("dynamic_sentinels"), list)
+        inputs, runtime = privacy.get("input_identities"), privacy.get("runtime_identities")
+        if (set(privacy) != PRIVACY_SPEC_KEYS or not surfaces or len(set(surfaces)) != len(surfaces) or not hidden
+                or len(set(hidden)) != len(hidden) or not isinstance(inputs, list) or not isinstance(runtime, list)
                 or (control is not None and not (control.get("field") and control.get("token")))):
             bad(f"{where}: invalid privacy specification")
+        elif cls == "H-REAL" and (sorted(inputs) != sorted(REAL_INPUT_IDENTITIES)
+                                  or sorted(runtime) != sorted(REAL_RUNTIME_IDENTITIES)):
+            bad(f"{where}: H-REAL privacy census must require every approved input and runtime identity class")
+        elif cls != "H-REAL" and (inputs or runtime):
+            bad(f"{where}: input/runtime identity classes apply to H-REAL evidence only")
     samples = c.get("samples")
     if samples is not None:
         metric = metrics.get(c.get("metric"))
@@ -361,16 +404,26 @@ def _check_subcase_schema(bad, sid, scenario, c, os_set, classes, profiles, metr
 
 
 # ------------------------------------------------------------------------------------------------ evaluation
-def evaluate(manifest: dict, thresholds: dict, records: list[dict], expected_sha: str, *,
-             attestation: dict | None = None, record_digests: list[str] | None = None,
+def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expected_sha: str, *,
+             envelope: dict | None = None, archives: list[tuple[str, bytes]] | None = None,
              inventory_path: Path = DEFAULT_INVENTORY, pinned: bool = True) -> dict:
+    """`records`: loose producer payloads (never authenticated). With an `envelope`, payloads are taken only from
+    the supplied artifact `archives` [(name, ZIP bytes)] after rehashing them against the envelope."""
     ev = Evaluation()
     check_contracts(manifest, thresholds, ev, pinned=pinned)
     manifest_sha, thresholds_sha = canonical_sha256(manifest), canonical_sha256(thresholds)
     if not isinstance(expected_sha, str) or not SHA40.match(expected_sha):
         ev.add("FAIL", f"expected SHA {expected_sha!r} is not a 40-hex commit")
-    if record_digests is None:
-        record_digests = [hashlib.sha256(json.dumps(r).encode()).hexdigest() for r in records]
+    records = list(records or [])
+    synthetic = False
+    if envelope is not None or archives:
+        if records:
+            ev.add("FAIL", "loose payload files cannot be bound to a collector envelope; supply the artifact ZIPs")
+            records = []
+        records, bindings, synthetic = collect(ev, envelope, archives or [], expected_sha)
+    else:
+        bindings = [None] * len(records)
+        ev.add("INCOMPLETE", "artifacts not externally authenticated: no collector envelope supplied")
     owner = {}
     for s in manifest.get("scenarios") or []:
         for c in s.get("subcases") or []:
@@ -391,26 +444,29 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict], expected_sha
     slots: dict[tuple[str, str], list[int]] = {}
     seen: dict[tuple[str, str, str], list[dict]] = {}
     for n, record in enumerate(records):
+        binding = bindings[n]
         label = f"record #{n} ({record.get('suite') if isinstance(record, dict) else '?'}/" \
                 f"{record.get('os') if isinstance(record, dict) else '?'})"
-        if not isinstance(record, dict) or record.get("record") != "toolvault-c4-evidence" or record.get("version") != 2:
-            ev.add("FAIL", f"{label}: not a C.4 evidence record v2")
+        if not isinstance(record, dict) or record.get("record") != "toolvault-c4-evidence" or record.get("version") != 3:
+            ev.add("FAIL", f"{label}: not a C.4 producer payload v3")
             continue
         unknown = sorted(set(record) - RECORD_KEYS)
         if unknown:
-            ev.add("FAIL", f"{label}: unknown record keys {unknown}")
+            ev.add("FAIL", f"{label}: unknown payload keys {unknown} (post-upload provenance belongs in the envelope)")
         suite, os_name = record.get("suite"), record.get("os")
         if suite not in SUITES or os_name not in (manifest.get("os") or []):
             ev.add("FAIL", f"{label}: unknown suite or OS")
             continue
+        if binding is not None and (suite, os_name) != (binding["suite"], binding["os"]):
+            ev.add("FAIL", f"{label}: payload suite/OS differ from its envelope artifact {binding['artifact']} "
+                           f"({binding['suite']}/{binding['os']})")
         if record.get("source_sha") != expected_sha:
             ev.add("FAIL", f"{label}: wrong source SHA {record.get('source_sha')!r}, expected {expected_sha}")
         if record.get("manifest_sha256") != manifest_sha or record.get("manifest_version") != manifest.get("version"):
             ev.add("FAIL", f"{label}: manifest version/hash mismatch")
         if record.get("thresholds_sha256") != thresholds_sha or record.get("thresholds_version") != thresholds.get("version"):
             ev.add("FAIL", f"{label}: threshold contract version/hash mismatch")
-        _check_provenance(ev, label, record.get("provenance"))
-        proc = record.get("process") or {}
+        proc = record.get("process") if isinstance(record.get("process"), dict) else {}
         results = record.get("results")
         if not isinstance(results, list) or not results:
             ev.add("INCOMPLETE", f"{label}: empty report")
@@ -421,8 +477,9 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict], expected_sha
                 or any(isinstance(r, dict) and r.get("outcome") in ("FAIL", "ERROR") for r in results):
             ev.add("FAIL", f"{label}: failed assertions hidden behind process exit 0")
         if suite == "fast" and inventory is not None:
-            _check_constituents(ev, label, record, manifest, inventory, gate, expected_sha)
-        elif record.get("constituents") is not None:
+            _check_constituents(ev, label, record, manifest, inventory, gate, expected_sha,
+                                binding["run_id"] if binding else None)
+        elif "constituents" in record and suite != "fast":
             ev.add("FAIL", f"{label}: constituent gate records belong to fast records only")
         if suite == "workload":
             _check_environment(ev, label, record, thresholds, expected_sha)
@@ -470,8 +527,10 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict], expected_sha
                 ev.add("INCOMPLETE", f"missing {suite} record for {os_name}")
             elif len(found) > 1:
                 ev.add("FAIL", f"duplicate {suite} records for {os_name}")
-    _check_record_set(ev, records, slots)
-    synthetic = _check_attestation(ev, attestation, records, record_digests, slots, expected_sha)
+        runs = {bindings[n]["run_id"] for o in ("linux", "windows") for n in slots.get((suite, o), [])
+                if bindings[n] is not None}
+        if len(runs) > 1:
+            ev.add("FAIL", f"{suite} records come from different workflow runs {sorted(runs)}")
 
     metrics = thresholds.get("metrics") or {}
     dataset_ids: dict[tuple[str, str], set] = {}
@@ -497,181 +556,362 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict], expected_sha
     for (profile, os_name), ids in dataset_ids.items():
         if len(ids) > 1:
             ev.add("FAIL", f"profile {profile} has inconsistent dataset identities on {os_name}")
+    if envelope is not None and synthetic is False and isinstance(envelope, dict) \
+            and isinstance(envelope.get("synthetic"), bool):
+        ev.add("INCOMPLETE", "external collector authentication is not implemented or authorized (C.4-I0.2 trust "
+                             "boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; "
+                             "no ACCEPT is possible from this validator")
     verdict = ev.verdict(synthetic)
+    if verdict == "ACCEPT":                                      # unreachable by construction; fail closed anyway
+        ev.add("INCOMPLETE", "no trusted collector verification boundary is implemented")
+        verdict = ev.verdict(synthetic)
     return {"verdict": verdict, "exit_code": EXIT.get(verdict, 1),
             "problems": [f"{s}: {m}" for s, m in ev.problems],
             "manifest_sha256": manifest_sha, "thresholds_sha256": thresholds_sha, "expected_sha": expected_sha,
-            "records": len(records), "attestation": ("synthetic" if synthetic else
-                                                     "external" if attestation else "absent"),
-            "note": ("synthetic attestation: validator-logic control only, not a C.4 acceptance"
+            "records": len(records), "envelope": ("synthetic" if synthetic else
+                                                  "unverified" if envelope is not None else "absent"),
+            "note": ("synthetic envelope: validator-logic control only, not a C.4 acceptance"
                      if verdict == "CONTROL_PASS" else "")}
 
 
-def _check_provenance(ev, label, prov) -> None:
-    if not isinstance(prov, dict):
-        ev.add("INCOMPLETE", f"{label}: artifact provenance missing")
-        return
-    for key, kind in PROVENANCE_TYPES.items():
-        value = prov.get(key)
-        if value in (None, ""):
-            ev.add("INCOMPLETE", f"{label}: artifact provenance missing {key}")
-        elif not isinstance(value, kind) or isinstance(value, bool) or (kind is int and value <= 0):
-            ev.add("FAIL", f"{label}: artifact provenance {key} has an invalid type/value")
-    if isinstance(prov.get("artifact_digest"), str) and not DIGEST.match(prov["artifact_digest"]):
-        ev.add("FAIL", f"{label}: artifact digest is not sha256:<64 hex>")
-    extra = sorted(set(prov) - set(PROVENANCE_TYPES))
-    if extra:
-        ev.add("FAIL", f"{label}: unknown provenance keys {extra}")
-    attempt = prov.get("run_attempt")
-    if isinstance(attempt, int) and not isinstance(attempt, bool) and attempt > 0 and attempt not in PERMITTED_RUN_ATTEMPTS:
-        ev.add("FAIL", f"{label}: run attempt {attempt} is not a permitted acceptance attempt "
-                       f"{list(PERMITTED_RUN_ATTEMPTS)} (a rerun cannot replace a failed attempt)")
+# ------------------------------------------------------------------------------------------------ envelope + ZIPs
+ENVELOPE_KEYS = {"envelope", "version", "synthetic", "repository", "head_sha", "collector", "runs", "jobs", "artifacts"}
+COLLECTOR_KEYS = {"name", "source_commit", "schema_version", "collected_at"}
+RUN_KEYS = {"run_id", "workflow", "event", "run_attempt", "conclusion"}
+JOB_KEYS = {"job_id", "run_id", "run_attempt", "name", "suite", "os", "head_sha", "conclusion"}
+ARTIFACT_KEYS = {"artifact_id", "name", "job_id", "suite", "os", "zip_sha256", "zip_bytes", "members"}
+MEMBER_KEYS = {"path", "sha256", "bytes"}
 
 
-def _check_record_set(ev, records, slots) -> None:
-    """Records of one suite share one workflow run; every job and artifact is distinct."""
-    for suite in MANDATORY_SUITES:
-        runs = {(records[n].get("provenance") or {}).get("run_id") for o in ("linux", "windows")
-                for n in slots.get((suite, o), [])}
-        if len(runs) > 1:
-            ev.add("FAIL", f"{suite} records come from different workflow runs {sorted(map(str, runs))}")
-    for field in ("job_id", "artifact_id"):
-        values = [(r.get("provenance") or {}).get(field) for r in records if isinstance(r, dict)]
-        values = [v for v in values if v is not None]
-        if len(values) != len(set(map(str, values))):
-            ev.add("FAIL", f"records share a provenance {field}")
+def _is_id(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
 
-def _check_attestation(ev, attestation, records, digests, slots, expected_sha) -> bool:
-    """Bind every record to an externally downloaded and hashed artifact (C4-I0-A1-02 / Task B)."""
-    if attestation is None:
-        ev.add("INCOMPLETE", "artifacts not externally authenticated: no attestation supplied")
-        return False
-    if attestation.get("attestation") != "toolvault-c4-artifact-attestation" or attestation.get("version") != 1:
-        ev.add("FAIL", "attestation is not toolvault-c4-artifact-attestation v1")
-        return False
-    synthetic = attestation.get("synthetic")
+def collect(ev, envelope, archives, expected_sha):
+    """C4-I0.1-A1-04: bind immutable producer payloads (ZIP members) to a collector-owned envelope. Payload bytes
+    never carry their own artifact/ZIP identity. Returns (payloads, bindings, synthetic)."""
+    def bad(message, severity="FAIL"):
+        ev.add(severity, f"envelope: {message}")
+
+    if not isinstance(envelope, dict):
+        bad("collector envelope missing or not an object; archives cannot be bound")
+        return [], [], False
+    if envelope.get("envelope") != "toolvault-c4-collector-envelope" or envelope.get("version") != 1:
+        bad("not a toolvault-c4-collector-envelope v1")
+        return [], [], False
+    if set(envelope) != ENVELOPE_KEYS:
+        bad(f"schema: missing {sorted(ENVELOPE_KEYS - set(envelope))} unknown {sorted(set(envelope) - ENVELOPE_KEYS)}")
+        return [], [], False
+    synthetic = envelope["synthetic"]
     if not isinstance(synthetic, bool):
-        ev.add("FAIL", "attestation must declare synthetic true/false")
-        return False
-    if attestation.get("source_sha") != expected_sha:
-        ev.add("FAIL", "attestation source SHA differs from the expected SHA")
-    if not synthetic and attestation.get("method") != "github-api-download-sha256":
-        ev.add("FAIL", "non-synthetic attestation must use method github-api-download-sha256")
-    artifacts = attestation.get("artifacts")
-    if not isinstance(artifacts, list):
-        ev.add("FAIL", "attestation has no artifact list")
-        return synthetic
-    used = set()
-    for n, record in enumerate(records):
-        if not isinstance(record, dict) or not isinstance(record.get("provenance"), dict):
+        bad("synthetic must be true or false")
+        return [], [], False
+    if envelope["head_sha"] != expected_sha:
+        bad(f"HEAD {envelope['head_sha']!r} differs from the expected SHA")
+    if not isinstance(envelope["repository"], str) or not envelope["repository"]:
+        bad("repository missing")
+    col = envelope["collector"]
+    if not (isinstance(col, dict) and set(col) == COLLECTOR_KEYS and SHA40.match(str(col.get("source_commit")))
+            and col.get("schema_version") == 1 and isinstance(col.get("name"), str) and col["name"]
+            and isinstance(col.get("collected_at"), str) and col["collected_at"]):
+        bad("collector identity incomplete (name, source_commit, schema_version 1, collected_at)")
+    runs, jobs, arts = {}, {}, {}
+    for kind, items, keys, store, key in (("run", envelope["runs"], RUN_KEYS, runs, "run_id"),
+                                          ("job", envelope["jobs"], JOB_KEYS, jobs, "job_id"),
+                                          ("artifact", envelope["artifacts"], ARTIFACT_KEYS, arts, "artifact_id")):
+        if not isinstance(items, list) or not items:
+            bad(f"{kind} list missing or empty")
             continue
-        prov = record["provenance"]
-        match = [i for i, a in enumerate(artifacts) if isinstance(a, dict)
-                 and all(a.get(k) == prov.get(k) for k in PROVENANCE_TYPES)]
-        label = f"record #{n} ({record.get('suite')}/{record.get('os')})"
-        if len(match) != 1:
-            ev.add("FAIL", f"{label}: provenance does not match exactly one attested artifact")
+        for item in items:
+            if not isinstance(item, dict) or set(item) != keys or not _is_id(item.get(key)):
+                bad(f"malformed {kind} entry {item!r:.120}")
+                continue
+            if item[key] in store:
+                bad(f"duplicate {kind} {item[key]}")
+                continue
+            store[item[key]] = item
+    for run in runs.values():
+        if run["run_attempt"] not in PERMITTED_RUN_ATTEMPTS:
+            bad(f"run {run['run_id']} attempt {run['run_attempt']!r} is not a permitted acceptance attempt "
+                f"{list(PERMITTED_RUN_ATTEMPTS)} (a rerun cannot replace a failed attempt)")
+        if run["conclusion"] != "success":
+            bad(f"run {run['run_id']} conclusion {run['conclusion']!r} is not success")
+    for job in jobs.values():
+        if job["run_id"] not in runs:
+            bad(f"job {job['job_id']} references unknown run {job['run_id']}")
+        elif job["run_attempt"] != runs[job["run_id"]]["run_attempt"] or job["run_attempt"] not in PERMITTED_RUN_ATTEMPTS:
+            bad(f"job {job['job_id']} attempt {job['run_attempt']!r} is not the permitted run attempt")
+        if job["conclusion"] != "success":
+            bad(f"job {job['job_id']} conclusion {job['conclusion']!r} is not success")
+        if job["head_sha"] != expected_sha:
+            bad(f"job {job['job_id']} HEAD {job['head_sha']!r} differs from the expected SHA")
+        if job["suite"] not in SUITES or job["os"] not in ("linux", "windows"):
+            bad(f"job {job['job_id']} has unknown suite/OS")
+    by_slot, by_zip, by_job = Counter(), {}, Counter()
+    for art in arts.values():
+        name, job = art["name"], jobs.get(art["job_id"])
+        if job is None:
+            bad(f"artifact {name} references unknown job {art['job_id']}")
             continue
-        art = artifacts[match[0]]
-        if match[0] in used:
-            ev.add("FAIL", f"{label}: attested artifact reused by several records")
-        used.add(match[0])
-        if art.get("job_conclusion") != "success":
-            ev.add("FAIL", f"{label}: attested job conclusion {art.get('job_conclusion')!r} is not success")
-        if digests[n] not in (art.get("files") or {}).values():
-            ev.add("FAIL", f"{label}: record bytes are not a file of the attested artifact")
-        if art.get("repository") != attestation.get("repository"):
-            ev.add("FAIL", f"{label}: attested artifact repository mismatch")
-    return synthetic
+        by_job[art["job_id"]] += 1
+        if (art["suite"], art["os"]) != (job["suite"], job["os"]):
+            bad(f"artifact {name} suite/OS {art['suite']}/{art['os']} differ from job {job['job_id']} "
+                f"({job['suite']}/{job['os']})")
+        if name != f"c4-evidence-{art['suite']}-{art['os']}":
+            bad(f"artifact name {name!r} is not c4-evidence-{art['suite']}-{art['os']}")
+        if not HEX64.match(str(art["zip_sha256"])) or not _is_id(art["zip_bytes"]):
+            bad(f"artifact {name} ZIP digest/size malformed")
+        if art["zip_sha256"] in by_zip:
+            bad(f"artifacts {by_zip[art['zip_sha256']]} and {name} claim the same ZIP digest")
+        by_zip[art["zip_sha256"]] = name
+        members = art["members"]
+        want_path = f"c4-evidence-{art['suite']}-{art['os']}.json"
+        if not (isinstance(members, list) and len(members) == 1 and isinstance(members[0], dict)
+                and set(members[0]) == MEMBER_KEYS and HEX64.match(str(members[0]["sha256"]))
+                and _is_id(members[0]["bytes"])):
+            bad(f"artifact {name} must declare exactly one well-formed member")
+        elif members[0]["path"] != want_path:
+            bad(f"artifact {name} member path {members[0]['path']!r} is not {want_path}")
+        by_slot[(art["suite"], art["os"])] += 1
+    for slot, n in by_slot.items():
+        if n > 1:
+            bad(f"{n} artifacts claim the same suite/OS {slot[0]}/{slot[1]}")
+    for job_id, n in by_job.items():
+        if n > 1:
+            bad(f"job {job_id} owns {n} artifacts")
+    # ---- archives: rehash ZIP bytes, then the exact member bytes
+    payloads, bindings, used = [], [], set()
+    for name, blob in archives:
+        digest = hashlib.sha256(blob).hexdigest()
+        art = next((a for a in arts.values() if a["zip_sha256"] == digest), None)
+        if art is None:
+            bad(f"archive {name} (sha256 {digest[:12]}...) matches no envelope artifact (tampered or foreign ZIP)")
+            continue
+        if art["artifact_id"] in used:
+            bad(f"archive {name} duplicates artifact {art['name']}")
+            continue
+        used.add(art["artifact_id"])
+        if len(blob) != art["zip_bytes"]:
+            bad(f"archive {name} size {len(blob)} != declared {art['zip_bytes']}")
+        try:
+            with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+                infos = archive.infolist()
+                names = [i.filename for i in infos]
+                if len(names) != len(set(names)):
+                    bad(f"archive {name} has duplicate/ambiguous entries {sorted(n for n, c in Counter(names).items() if c > 1)}")
+                    continue
+                unsafe = [n for n in names if n.endswith("/") or n.startswith("/") or "\\" in n
+                          or ".." in n.split("/") or ":" in n]
+                if unsafe:
+                    bad(f"archive {name} has unsafe entries {unsafe}")
+                    continue
+                member = art["members"][0] if isinstance(art["members"], list) and art["members"] else {}
+                if names != [member.get("path")]:
+                    bad(f"archive {name} entries {names} differ from the envelope member {member.get('path')!r}")
+                    continue
+                data = archive.read(infos[0])
+        except (zipfile.BadZipFile, zipfile.LargeZipFile, RuntimeError, OSError, EOFError) as exc:
+            bad(f"archive {name} unreadable: {exc}")
+            continue
+        if hashlib.sha256(data).hexdigest() != member.get("sha256") or len(data) != member.get("bytes"):
+            bad(f"archive {name} member {member.get('path')} bytes differ from the envelope hash (payload tampered)")
+            continue
+        try:
+            payload = strict_loads(data)
+        except (MalformedInput, UnicodeDecodeError, json.JSONDecodeError) as exc:
+            bad(f"archive {name} member {member.get('path')}: malformed JSON payload ({exc})")
+            continue
+        job = jobs.get(art["job_id"])
+        if job is None:
+            continue                                             # already reported: unknown job
+        payloads.append(payload)
+        bindings.append({"suite": art["suite"], "os": art["os"], "artifact": art["name"], "job_id": job["job_id"],
+                         "run_id": job["run_id"]})
+    for art in arts.values():
+        if art["artifact_id"] not in used:
+            bad(f"archive for artifact {art['name']} not supplied", "INCOMPLETE")
+    return payloads, bindings, synthetic
 
 
-def _gate_env_ok(env, os_name, sha, run_id) -> bool:
+# ------------------------------------------------------------------------------------------------ fast constituents
+def _int(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _gate_env_ok(env, os_name, sha) -> bool:
     prefix = "Linux" if os_name == "linux" else "Windows"
-    return (isinstance(env, dict) and env.get("head") == sha and str(env.get("platform", "")).startswith(prefix)
-            and env.get("github_run") == str(run_id) and bool(env.get("runner")))
+    return (env.get("head") == sha and isinstance(env.get("platform"), str) and env["platform"].startswith(prefix)
+            and isinstance(env.get("github_run"), str) and env["github_run"].isdigit()
+            and isinstance(env.get("runner"), str) and bool(env["runner"])
+            and isinstance(env.get("worktree_clean"), bool) and isinstance(env.get("python"), str))
 
 
-def _check_constituents(ev, label, record, manifest, inventory, gate, sha) -> None:
-    """A-15 PASS alone never establishes compatibility (C4-I0-A1-02): re-check every constituent gate record."""
+def _http_observed_ok(kind, ok, obs) -> bool:
+    if kind == "alias":
+        return (isinstance(obs, dict) and set(obs) == {"alias", "canonical", "same_bytes"} and _int(obs["alias"])
+                and _int(obs["canonical"]) and isinstance(obs["same_bytes"], bool)
+                and ok == (obs["alias"] == 200 and obs["same_bytes"]))
+    if kind in ("status404", "status405"):
+        return _int(obs) and ok == (obs == int(kind[-3:]))
+    if kind == "empty_query":
+        return (isinstance(obs, dict) and set(obs) == {"plain", "marked"} and _int(obs["plain"])
+                and _int(obs["marked"]) and (not ok or obs["marked"] == 200))
+    if kind == "query":
+        return obs == "?x=1"
+    if kind == "unavailable":
+        return isinstance(obs, dict) and set(obs) == {"status"} and _int(obs["status"]) and (not ok or obs["status"] == 503)
+    return False
+
+
+def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_id) -> None:
+    """A-15 PASS alone never establishes compatibility. Every applicable constituent must be a complete,
+    non-empty, schema-valid object (C4-I0.1-A1-01) and is re-checked here, including the exact fixture paths and
+    the 24 HTTP check identities (C4-I0.1-A1-02)."""
     os_name = record["os"]
     spec = manifest.get("fast_constituents") or {}
-    cons = record.get("constituents")
-    if not isinstance(cons, dict):
+    schemas = spec.get("schemas") or {}
+    if "constituents" not in record:
         ev.add("INCOMPLETE", f"{label}: fast constituent evidence missing")
+        return
+    cons = record["constituents"]
+    if not isinstance(cons, dict) or not cons:
+        ev.add("FAIL", f"{label}: constituents is not a non-empty object (got {type(cons).__name__})")
         return
     want = {"suite", "fixtures", "http", "js"} | ({"windows_only"} if os_name == "windows" else set())
     for name in sorted(want - set(cons)):
         ev.add("INCOMPLETE", f"{label}: constituent {name} missing")
     for name in sorted(set(cons) - want):
         ev.add("FAIL", f"{label}: inapplicable constituent {name} on {os_name}")
-    run_id = (record.get("provenance") or {}).get("run_id")
-    runners = set()
+    runs, runners = set(), set()
 
-    def env_ok(name, doc):
-        env = doc.get("environment") if isinstance(doc, dict) else None
-        if not _gate_env_ok(env, os_name, sha, run_id):
-            ev.add("FAIL", f"{label}: constituent {name} environment contradicts SHA/OS/run")
-        else:
-            runners.add(env["runner"])
+    def fail(name, message):
+        ev.add("FAIL", f"{label}: constituent {name} {message}")
 
-    suite = cons.get("suite")
-    if isinstance(suite, dict):
-        env_ok("suite", suite)
-        rows = suite.get("results")
-        if not isinstance(rows, list) or not all(isinstance(r, dict) and {"id", "kind", "outcome", "detail"} <= set(r)
-                                                  for r in rows):
-            ev.add("FAIL", f"{label}: suite constituent has no raw result rows")
+    def obj(name, doc, keys) -> bool:
+        if not isinstance(doc, dict) or not doc:
+            fail(name, f"is not a non-empty object (got {type(doc).__name__})")
+            return False
+        if set(doc) != set(keys):
+            fail(name, f"schema invalid: missing {sorted(set(keys) - set(doc))} unknown {sorted(set(doc) - set(keys))}")
+            return False
+        return True
+
+    def gate_doc(name, doc, keys, gate_name) -> bool:
+        if not obj(name, doc, keys):
+            return False
+        env = doc["environment"]
+        if not obj(f"{name}.environment", env, schemas.get("environment", ())):
+            return False
+        if not _gate_env_ok(env, os_name, sha):
+            fail(name, "environment contradicts SHA/OS/run/runner")
+        runs.add(env.get("github_run"))
+        runners.add(env.get("runner"))
+        if doc["gate"] != gate_name or doc["verdict"] != "PASS" or doc["problems"] != []:
+            fail(name, f"is not a PASS {gate_name} gate record with no problems")
+        return True
+
+    def rows_ok(name, rows) -> bool:
+        keys = set(schemas.get("result_row", ()))
+        if not isinstance(rows, list) or not rows or not all(
+                isinstance(r, dict) and set(r) == keys and isinstance(r["id"], str) and isinstance(r["kind"], str)
+                and isinstance(r["outcome"], str) and isinstance(r["detail"], str)
+                and isinstance(r["seconds"], (int, float)) and not isinstance(r["seconds"], bool) for r in rows):
+            fail(name, "has malformed raw result rows")
+            return False
+        return True
+
+    suite = cons.get("suite", _ABSENT)
+    if suite is not _ABSENT and gate_doc("suite", suite, schemas.get("suite", ()), f"suite-{os_name}") \
+            and rows_ok("suite", suite["results"]):
+        rows = suite["results"]
+        problems, summary = gate.evaluate_suite(rows, os_name, inventory)
+        counts = dict(Counter(r["outcome"] for r in rows))
+        if problems:
+            fail("suite", f"fails the gate policy on recheck: {problems[:3]}")
+        if suite["inventory"] != summary or suite["counts"] != counts \
+                or suite["tests_run"] != sum(r["kind"] == "test" for r in rows) or not _int(suite["tests_run"]):
+            fail("suite", "summary/counts/tests_run contradict its raw rows")
+        want_skips = (spec.get("suite") or {}).get(f"{os_name}_skips")
+        if summary["skipped"] != want_skips or summary["required_present"] != inventory["required_count"]:
+            fail("suite", f"skip membership/required coverage wrong ({summary['skipped']} skips, "
+                          f"{summary['required_present']} required present)")
+    fixtures = cons.get("fixtures", _ABSENT)
+    fx = spec.get("fixtures") or {}
+    if fixtures is not _ABSENT and gate_doc("fixtures", fixtures, schemas.get("fixtures", ()), "fixtures"):
+        files = fixtures["files"]
+        if not isinstance(files, dict) or sorted(files) != sorted(fx.get("paths", [])):
+            fail("fixtures", f"paths {sorted(files) if isinstance(files, dict) else files!r} are not exactly "
+                             f"{fx.get('paths')}")
         else:
-            problems, summary = gate.evaluate_suite(rows, os_name, inventory)
-            counts = dict(Counter(r["outcome"] for r in rows))
-            if problems:
-                ev.add("FAIL", f"{label}: suite constituent fails the gate policy on recheck: {problems[:3]}")
-            if suite.get("gate") != f"suite-{os_name}" or suite.get("verdict") != "PASS" or suite.get("problems"):
-                ev.add("FAIL", f"{label}: suite constituent verdict is not PASS for suite-{os_name}")
-            if suite.get("inventory") != summary or suite.get("counts") != counts:
-                ev.add("FAIL", f"{label}: suite constituent summary/counts contradict its raw rows")
-            want_skips = (spec.get("suite") or {}).get(f"{os_name}_skips")
-            if summary["skipped"] != want_skips or summary["required_present"] != inventory["required_count"]:
-                ev.add("FAIL", f"{label}: suite skip membership/required coverage wrong "
-                               f"({summary['skipped']} skips, {summary['required_present']} required present)")
-    fixtures = cons.get("fixtures")
-    if isinstance(fixtures, dict):
-        env_ok("fixtures", fixtures)
-        files = fixtures.get("files") or {}
-        if (fixtures.get("gate") != "fixtures" or fixtures.get("verdict") != "PASS" or fixtures.get("problems")
-                or fixtures.get("preview_status") != 200 or len(files) != 2
-                or not all(f.get("worktree_sha256") == f.get("blob_sha256") and f.get("blob_sha256") for f in files.values())):
-            ev.add("FAIL", f"{label}: fixtures constituent is not a complete PASS")
-    http = cons.get("http")
-    if isinstance(http, dict):
-        env_ok("http", http)
-        checks = http.get("checks")
-        want_counts = (spec.get("http") or {}).get("counts")
-        if (http.get("gate") != "http" or http.get("verdict") != "PASS" or http.get("problems")
-                or http.get("counts") != want_counts or not isinstance(checks, list)
-                or len(checks) != sum(want_counts.values()) or not all(c.get("ok") is True for c in checks)):
-            ev.add("FAIL", f"{label}: HTTP constituent is not {want_counts}")
-    js = cons.get("js")
-    if isinstance(js, dict):
-        want_js = spec.get("js") or {}
-        if (any(js.get(k) != v for k, v in want_js.items()) or js.get("skipped") != 0 or js.get("todo") != 0
-                or js.get("cancelled") != 0 or js.get("head") != sha or js.get("os") != os_name
-                or js.get("github_run") != str(run_id)):
-            ev.add("FAIL", f"{label}: JavaScript constituent is not {want_js.get('pass')}/{want_js.get('tests')} "
-                           "at this SHA/OS/run")
-    wo = cons.get("windows_only")
-    if os_name == "windows" and isinstance(wo, dict):
-        env_ok("windows_only", wo)
-        rows = wo.get("results") or []
-        passed = sorted(gate.normalize(r.get("id", "")) for r in rows if r.get("outcome") == "PASS")
-        want_wo = spec.get("windows_only") or {}
-        if (wo.get("gate") != "windows-only" or wo.get("verdict") != "PASS" or wo.get("problems")
-                or wo.get("counts") != want_wo.get("counts") or wo.get("partition") != want_wo.get("partition")
+            for path, entry in files.items():
+                if not isinstance(entry, dict) or set(entry) != set(fx["file_fields"]):
+                    fail("fixtures", f"{path} entry schema invalid")
+                elif not (HEX64.match(str(entry["worktree_sha256"])) and HEX64.match(str(entry["blob_sha256"]))):
+                    fail("fixtures", f"{path} digests are not SHA-256 hex")
+                elif entry["worktree_sha256"] != entry["blob_sha256"]:
+                    fail("fixtures", f"{path} worktree bytes differ from the committed blob")
+                elif entry["text_attr"] != fx["text_attr"] or fx["eol_contains"] not in str(entry["eol"]):
+                    fail("fixtures", f"{path} EOL/text attributes {entry['eol']!r}/{entry['text_attr']!r} wrong")
+            source = (files.get(fx.get("fingerprint_path")) or {}).get("worktree_sha256")
+            if fixtures["catalog_fingerprint"] != {fx.get("fingerprint_source"): source}:
+                fail("fixtures", "catalog source fingerprint differs from the source file digest")
+            if not _int(fixtures["preview_status"]) or fixtures["preview_status"] != fx.get("preview_status") \
+                    or fixtures["preview_source_revision"] != source:
+                fail("fixtures", "preview status/source revision is not 200 at the fingerprinted source")
+    http = cons.get("http", _ABSENT)
+    hs = spec.get("http") or {}
+    if http is not _ABSENT and gate_doc("http", http, schemas.get("http", ()), "http"):
+        checks, kinds = http["checks"], {c["check"]: c["observed"] for c in hs.get("checks", [])}
+        if not isinstance(checks, list) or not all(isinstance(c, dict) and set(c) == set(schemas.get("http_check", ()))
+                                                   and isinstance(c["check"], str) and isinstance(c["ok"], bool)
+                                                   for c in checks):
+            fail("http", "checks are not a list of {check, ok, observed} objects")
+        else:
+            ids = Counter(c["check"] for c in checks)
+            for cid, n in sorted(ids.items()):
+                if n > 1:
+                    fail("http", f"duplicate check {cid!r} ({n}x)")
+            for cid in sorted(set(kinds) - set(ids)):
+                fail("http", f"missing check {cid!r}")
+            for cid in sorted(set(ids) - set(kinds)):
+                fail("http", f"unknown/replaced check {cid!r}")
+            for c in checks:
+                if c["check"] in kinds and not _http_observed_ok(kinds[c["check"]], c["ok"], c["observed"]):
+                    fail("http", f"check {c['check']!r} observation {c['observed']!r} contradicts ok={c['ok']}")
+            recomputed = {"PASS": sum(c["ok"] for c in checks), "FAIL": sum(not c["ok"] for c in checks)}
+            if http["counts"] != recomputed:
+                fail("http", f"counts {http['counts']!r} contradict the checks {recomputed}")
+            if recomputed != hs.get("counts"):
+                fail("http", f"is not {hs.get('counts')}")
+    js = cons.get("js", _ABSENT)
+    want_js = spec.get("js") or {}
+    if js is not _ABSENT and obj("js", js, schemas.get("js", ())):
+        numbers = ("tests", "pass", "fail", "skipped", "todo", "cancelled")
+        if not all(_int(js[k]) for k in numbers) or any(js[k] != v for k, v in want_js.items()) \
+                or js["skipped"] or js["todo"] or js["cancelled"]:
+            fail("js", f"is not {want_js.get('pass')}/{want_js.get('tests')} with no skip/todo/cancel")
+        if js["head"] != sha or js["os"] != os_name or not (isinstance(js["github_run"], str) and js["github_run"].isdigit()):
+            fail("js", "is not bound to this SHA/OS/run")
+        runs.add(js["github_run"])
+    wo = cons.get("windows_only", _ABSENT)
+    want_wo = spec.get("windows_only") or {}
+    if os_name == "windows" and wo is not _ABSENT and gate_doc("windows_only", wo, schemas.get("windows_only", ()),
+                                                               "windows-only") and rows_ok("windows_only", wo["results"]):
+        rows = wo["results"]
+        passed = sorted(gate.normalize(r["id"]) for r in rows if r["outcome"] == "PASS")
+        if (wo["counts"] != dict(Counter(r["outcome"] for r in rows)) or wo["counts"] != want_wo.get("counts")
+                or wo["partition"] != want_wo.get("partition") or wo["tests_run"] != len(rows)
                 or len(rows) != len(passed) or passed != inventory["_windows_only"]):
-            ev.add("FAIL", f"{label}: Windows-only constituent is not 32/32 inventory PASS")
+            fail("windows_only", "is not 32/32 inventory PASS")
     if len(runners) > 1:
-        ev.add("FAIL", f"{label}: constituents ran on different runners {sorted(runners)}")
+        ev.add("FAIL", f"{label}: constituents ran on different runners {sorted(map(str, runners))}")
+    if len(runs) > 1:
+        ev.add("FAIL", f"{label}: constituents disagree on the workflow run {sorted(map(str, runs))}")
+    elif run_id is not None and runs and runs != {str(run_id)}:
+        ev.add("FAIL", f"{label}: constituent run {sorted(runs)} differs from the envelope run {run_id}")
+
+
+_ABSENT = object()
 
 
 def _check_environment(ev, label, record, thresholds, sha) -> None:
@@ -788,16 +1028,24 @@ def _check_privacy(ev, where, spec, got) -> None:
             ev.add("FAIL", f"{where}: privacy surface {name} missing or with zero coverage")
     for name in sorted(set(surfaces) - set(spec["surfaces"])):
         ev.add("FAIL", f"{where}: unexpected privacy surface {name} (not a mandatory surface)")
+    for key in sorted(set(got) - PRIVACY_RESULT_KEYS):
+        ev.add("FAIL", f"{where}: unknown privacy census key {key}")
     stored = got.get("stored") if isinstance(got.get("stored"), dict) else {}
-    for field in spec["hidden_fields"]:
+    for field in spec["stored_fields"]:
         if not is_count(stored.get(field), positive=True):
             ev.add("FAIL", f"{where}: stored hidden-field census has no canaries for {field}")
-    for field in sorted(set(stored) - set(spec["hidden_fields"])):
+    for field in sorted(set(stored) - set(spec["stored_fields"])):
         ev.add("FAIL", f"{where}: unexpected stored census field {field}")
-    dynamic = got.get("dynamic_sentinels") if isinstance(got.get("dynamic_sentinels"), dict) else {}
-    for name in spec["dynamic_sentinels"]:
-        if not is_count(dynamic.get(name), positive=True):
-            ev.add("FAIL", f"{where}: dynamic sentinel {name} not registered")
+    for kind, classes in (("input", spec["input_identities"]), ("runtime", spec["runtime_identities"])):
+        got_ids = got.get(f"{kind}_identities")
+        if not isinstance(got_ids, dict):
+            ev.add("FAIL", f"{where}: {kind} identity census missing")
+            continue
+        for name in classes:
+            if not is_count(got_ids.get(name), positive=True):
+                ev.add("FAIL", f"{where}: {kind} identity {name} not registered/covered")
+        for name in sorted(set(got_ids) - set(classes)):
+            ev.add("FAIL", f"{where}: unexpected {kind} identity class {name} (cannot substitute for a required class)")
     control = spec.get("public_control")
     found = got.get("public_control")
     if control is not None:
@@ -888,13 +1136,14 @@ def _write(out: Path, payload: dict) -> None:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="ToolVault C.4 aggregate acceptance validator (contract v2)")
-    parser.add_argument("records", nargs="*", type=Path)
+    parser = argparse.ArgumentParser(description="ToolVault C.4 aggregate acceptance validator (manifest v3)")
+    parser.add_argument("records", nargs="*", type=Path, help="loose producer payloads (never authenticated)")
     parser.add_argument("--expected-sha", required=True)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--thresholds", type=Path, default=DEFAULT_THRESHOLDS)
     parser.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY)
-    parser.add_argument("--attestation", type=Path)
+    parser.add_argument("--envelope", type=Path, help="collector-owned provenance envelope v1")
+    parser.add_argument("--archive", type=Path, action="append", default=[], help="downloaded artifact ZIP")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     # Fresh output first: a previous ACCEPT file can never survive a crash or malformed input.
@@ -902,18 +1151,17 @@ def main(argv=None) -> int:
     try:
         manifest = strict_load(args.manifest)
         thresholds = strict_load(args.thresholds)
-        raw = [Path(p).read_bytes() for p in args.records]
-        records = [strict_load(path, data) for path, data in zip(args.records, raw)]  # digest == parsed bytes
-        attestation = strict_load(args.attestation) if args.attestation else None
-        if not isinstance(manifest, dict) or not isinstance(thresholds, dict) \
-                or (attestation is not None and not isinstance(attestation, dict)):
-            raise MalformedInput("contract or attestation is not a JSON object")
-        result = evaluate(manifest, thresholds, records, args.expected_sha, attestation=attestation,
-                          record_digests=[hashlib.sha256(d).hexdigest() for d in raw], inventory_path=args.inventory)
+        records = [strict_load(path) for path in args.records]
+        envelope = strict_load(args.envelope) if args.envelope else None
+        archives = [(Path(p).name, Path(p).read_bytes()) for p in args.archive]
+        if not isinstance(manifest, dict) or not isinstance(thresholds, dict):
+            raise MalformedInput("contract is not a JSON object")
+        result = evaluate(manifest, thresholds, records, args.expected_sha, envelope=envelope, archives=archives,
+                          inventory_path=args.inventory)
     except Exception as exc:                                     # noqa: BLE001 - fail closed with a fresh result
         result = {"verdict": "FAIL", "exit_code": 1,
                   "problems": [f"FAIL: malformed input: {type(exc).__name__}: {exc}"],
-                  "expected_sha": args.expected_sha, "records": len(args.records)}
+                  "expected_sha": args.expected_sha, "records": len(args.records) + len(args.archive)}
     _write(args.out, result)
     print(f"TOOLVAULT C.4 ACCEPTANCE: {result['verdict']} ({len(result['problems'])} problems, "
           f"{result['records']} records)")

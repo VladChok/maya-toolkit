@@ -1,17 +1,21 @@
-"""C.4-I0.1 policy tests for the aggregate acceptance validator, manifest v2 and threshold contract v2.
+"""C.4-I0.1/I0.2 policy tests for the aggregate acceptance validator, manifest v3 and threshold contract v2.
 
-A synthetic, internally complete evidence set (no workload, no product measurement) with a SYNTHETIC attestation is
-the positive control: it must yield CONTROL_PASS (exit 3), never ACCEPT. Every negative control mutates one aspect
-and must prevent ACCEPT and CONTROL_PASS with a specific diagnostic. The real CLI is exercised for each bypass class
-(exit code, JSON verdict and diagnostic are all asserted)."""
+A synthetic, internally complete set of producer payloads (no workload, no product measurement), packaged into real
+ZIP archives and bound by a SYNTHETIC collector envelope, is the positive control: it must yield CONTROL_PASS
+(exit 3), never ACCEPT. A claimed real envelope can never yield ACCEPT in I0.2 (trust boundary). Every negative
+control mutates one aspect and must prevent CONTROL_PASS with a specific diagnostic. The real CLI is exercised for
+each bypass class (exit code, JSON verdict and diagnostic are all asserted)."""
 import copy
 import hashlib
 import importlib.util
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -29,27 +33,32 @@ def _load(name, path):
 acc = _load("toolvault_c4_acceptance", CI / "toolvault_c4_acceptance.py")
 gate = _load("toolvault_ci_gate_c4_policy", CI / "toolvault_ci_gate.py")
 
-MANIFEST = acc.strict_load(CI / "toolvault_c4_manifest.v2.json")
+MANIFEST = acc.strict_load(CI / "toolvault_c4_manifest.v3.json")
+MANIFEST_V2 = acc.strict_load(CI / "toolvault_c4_manifest.v2.json")
 THRESHOLDS = acc.strict_load(CI / "toolvault_c4_thresholds.v2.json")
-INVENTORY = gate.load_inventory(CI / "toolvault_required_tests.v4.json")
+INVENTORY = gate.load_inventory(CI / "toolvault_required_tests.v5.json")
 SHA = "c4" * 20
 V1_MANIFEST_SHA = "af275dbdc624cc41d80ea6fe4471524c925a2468c9e4cdd0d75fce11992429da"
 V1_THRESHOLDS_SHA = "22724b08c9d4b002094f2efe7caf42d9ea867bb689f84ae46a3070fd911fbc95"
+V2_MANIFEST_SHA = "4387f66118b4f4edc31b707f4abb47ec286c515d30bd2a7da190297eb756e85e"
+V2_THRESHOLDS_SHA = "c9a78e451150d608c3a30cc93566012a1352554cad5aeb41e32a784aa4205362"
 DESIGN_LIMITS = {  # independent copy of design §5.1 (linux, windows); units as in the contract
     "T1": (120, 180), "T2": (96 * 2**20, 96 * 2**20), "T3-F": (1500, 2500), "T3-R": (3000, 4500),
     "T4": (2000, 3000), "T5": (2500, 3500), "T6": (2000, 3000), "T7": (600, 900),
     "T8": (512 * 2**20, 512 * 2**20), "T9": (262144, 262144), "T10": (180, 240), "T10-RB": (180, 240),
     "T11": (64 * 2**20, 64 * 2**20), "T12a": (5000, 7000), "T12b": (3000, 5000),
 }
-RUN = {"fast": 1001, "workload": 2002}
+RUN = {"fast": 1001, "workload": 2002, "diagnostic": 3003}
+HTTP_OBSERVED = {"alias": {"alias": 200, "canonical": 200, "same_bytes": True}, "status404": 404, "status405": 405,
+                 "empty_query": {"plain": 200, "marked": 200}, "query": "?x=1", "unavailable": {"status": 503}}
 
 
 def h(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def subcase(scenario_id, subcase_id):
-    s = next(x for x in MANIFEST["scenarios"] if x["id"] == scenario_id)
+def subcase(scenario_id, subcase_id, manifest=MANIFEST):
+    s = next(x for x in manifest["scenarios"] if x["id"] == scenario_id)
     return next(c for c in s["subcases"] if c["id"] == subcase_id)
 
 
@@ -61,6 +70,7 @@ def gate_env(os_name, sha=SHA):
 
 
 def constituents(os_name, sha=SHA):
+    """Synthetic constituents in the exact shape of the W3 gate producer (tools/ci/toolvault_ci_gate.py)."""
     windows_only = set(INVENTORY["_windows_only"])
     rows = []
     for test_id in INVENTORY["required"]:
@@ -70,13 +80,19 @@ def constituents(os_name, sha=SHA):
     problems, summary = gate.evaluate_suite(rows, os_name, INVENTORY)
     assert not problems, problems
     env = gate_env(os_name, sha)
+    files = {f: {"worktree_sha256": h(f), "blob_sha256": h(f), "eol": "i/lf    w/lf    attr/-text            ",
+                 "text_attr": "unset"} for f in gate.FIXTURES}
+    source = files[gate.FIXTURES[1]]["worktree_sha256"]
+    checks = [{"check": c["check"], "ok": True, "observed": copy.deepcopy(HTTP_OBSERVED[c["observed"]])}
+              for c in MANIFEST["fast_constituents"]["http"]["checks"]]
     out = {
         "suite": {"gate": f"suite-{os_name}", "tests_run": len(rows), "counts": dict(Counter(r["outcome"] for r in rows)),
                   "inventory": summary, "environment": env, "results": rows, "problems": [], "verdict": "PASS"},
-        "fixtures": {"gate": "fixtures", "environment": env, "preview_status": 200, "problems": [], "verdict": "PASS",
-                     "files": {f: {"worktree_sha256": h(f), "blob_sha256": h(f)} for f in gate.FIXTURES}},
-        "http": {"gate": "http", "environment": env, "checks": [{"name": f"check-{n}", "ok": True} for n in range(24)],
-                 "counts": {"PASS": 24, "FAIL": 0}, "problems": [], "verdict": "PASS"},
+        "fixtures": {"gate": "fixtures", "environment": env, "files": files,
+                     "catalog_fingerprint": {"source-python": source}, "preview_status": 200,
+                     "preview_source_revision": source, "problems": [], "verdict": "PASS"},
+        "http": {"gate": "http", "environment": env, "checks": checks, "counts": {"PASS": 24, "FAIL": 0},
+                 "problems": [], "verdict": "PASS"},
         "js": {"tests": 46, "pass": 46, "fail": 0, "skipped": 0, "todo": 0, "cancelled": 0, "head": sha,
                "os": os_name, "github_run": str(RUN["fast"])},
     }
@@ -108,8 +124,9 @@ def build_result(s, c, os_name, thresholds):
     if c.get("privacy"):
         sp = c["privacy"]
         r["privacy"] = {"surfaces": {n: {"items": 3, "bytes": 2048} for n in sp["surfaces"]},
-                        "stored": {f: 3 for f in sp["hidden_fields"]},
-                        "dynamic_sentinels": {n: 1 for n in sp["dynamic_sentinels"]},
+                        "stored": {f: 3 for f in sp["stored_fields"]},
+                        "input_identities": {n: 1 for n in sp["input_identities"]},
+                        "runtime_identities": {n: 1 for n in sp["runtime_identities"]},
                         "self_control": "PASS", "hits": 0}
         if sp["public_control"]:
             r["privacy"]["public_control"] = {**sp["public_control"], "found": 2}
@@ -127,21 +144,18 @@ def build_result(s, c, os_name, thresholds):
 
 
 def synthetic_records(manifest=MANIFEST, thresholds=THRESHOLDS, sha=SHA):
-    """A complete evidence set for both OSes (synthetic values well inside every limit). Not product evidence."""
-    records, job = [], 10
+    """Complete producer payloads v3 for both OSes (synthetic values well inside every limit). Not product evidence.
+    Payloads carry no artifact/ZIP provenance: that lives in the collector envelope."""
+    records = []
     for suite in ("fast", "workload"):
         for os_name in manifest["os"]:
-            job += 1
             results = [build_result(s, c, os_name, thresholds) for s in manifest["scenarios"]
                        if s["kind"] == "mandatory" and s["suite"] == suite and not s.get("satisfied_by")
                        for c in s["subcases"] if os_name in c["os"]]
-            record = {"record": "toolvault-c4-evidence", "version": 2, "suite": suite, "os": os_name,
-                      "source_sha": sha, "manifest_version": 2, "manifest_sha256": acc.canonical_sha256(manifest),
+            record = {"record": "toolvault-c4-evidence", "version": 3, "suite": suite, "os": os_name,
+                      "source_sha": sha, "manifest_version": manifest["version"],
+                      "manifest_sha256": acc.canonical_sha256(manifest),
                       "thresholds_version": 2, "thresholds_sha256": acc.canonical_sha256(thresholds),
-                      "provenance": {"repository": "VladChok/maya-toolkit", "workflow": f"synthetic-{suite}",
-                                     "run_id": RUN[suite], "run_attempt": 1, "job_id": job, "artifact_id": 100 + job,
-                                     "artifact_name": f"c4-{suite}-{os_name}",
-                                     "artifact_digest": "sha256:" + h(f"artifact {suite} {os_name}")},
                       "process": {"exit_code": 0, "assertion_failures": 0}, "results": results}
             if suite == "fast":
                 record["constituents"] = constituents(os_name, sha)
@@ -154,21 +168,47 @@ def synthetic_records(manifest=MANIFEST, thresholds=THRESHOLDS, sha=SHA):
     return records
 
 
-def record_bytes(record):
+def payload_bytes(record):
     return json.dumps(record).encode()
 
 
-def attestation(records, *, synthetic=True, sha=SHA):
-    """Synthetic attestation: what an external downloader would emit. Here it is fabricated, so it is marked
-    synthetic and can only ever yield CONTROL_PASS."""
-    artifacts = []
-    for record in records:
-        prov = record.get("provenance") or {}
-        artifacts.append({**prov, "job_conclusion": "success",
-                          "files": {"c4-evidence.json": hashlib.sha256(record_bytes(record)).hexdigest()}})
-    return {"attestation": "toolvault-c4-artifact-attestation", "version": 1, "synthetic": synthetic,
-            "method": "synthetic-control" if synthetic else "github-api-download-sha256",
-            "repository": "VladChok/maya-toolkit", "source_sha": sha, "artifacts": artifacts}
+def make_zip(entries):
+    """A real ZIP archive with deterministic timestamps. `entries`: [(path, bytes)] (duplicates allowed on purpose)."""
+    buf = io.BytesIO()
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")                          # duplicate-name controls are intentional
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path, data in entries:
+                archive.writestr(zipfile.ZipInfo(path, date_time=(2026, 10, 12, 0, 0, 0)), data)
+    return buf.getvalue()
+
+
+def package(records, *, synthetic=True, sha=SHA, members=None):
+    """Collector simulation: immutable payload bytes -> ZIP -> envelope built from the ZIP and member hashes.
+    `members`: optional {index: [(path, bytes)]} to override archive contents (tamper controls)."""
+    runs, jobs, artifacts, archives = {}, [], [], []
+    for n, record in enumerate(records):
+        suite, os_name = record.get("suite"), record.get("os")
+        run_id = RUN.get(suite, 4004)
+        runs.setdefault(run_id, {"run_id": run_id, "workflow": f".github/workflows/synthetic-{suite}.yml",
+                                 "event": "workflow_dispatch", "run_attempt": 1, "conclusion": "success"})
+        job_id, artifact_id = 11 + n, 111 + n
+        jobs.append({"job_id": job_id, "run_id": run_id, "run_attempt": 1, "name": f"{suite} {os_name}",
+                     "suite": suite, "os": os_name, "head_sha": sha, "conclusion": "success"})
+        data = payload_bytes(record)
+        path = f"c4-evidence-{suite}-{os_name}.json"
+        blob = make_zip((members or {}).get(n, [(path, data)]))
+        artifacts.append({"artifact_id": artifact_id, "name": f"c4-evidence-{suite}-{os_name}", "job_id": job_id,
+                          "suite": suite, "os": os_name, "zip_sha256": hashlib.sha256(blob).hexdigest(),
+                          "zip_bytes": len(blob),
+                          "members": [{"path": path, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}]})
+        archives.append((f"artifact-{n}.zip", blob))
+    envelope = {"envelope": "toolvault-c4-collector-envelope", "version": 1, "synthetic": synthetic,
+                "repository": "VladChok/maya-toolkit", "head_sha": sha,
+                "collector": {"name": "synthetic-policy-control", "source_commit": "c0" * 20, "schema_version": 1,
+                              "collected_at": "2026-10-12T00:00:00Z"},
+                "runs": list(runs.values()), "jobs": jobs, "artifacts": artifacts}
+    return envelope, archives
 
 
 def find(records, suite, os_name):
@@ -179,14 +219,16 @@ def result(record, scenario, sub):
     return next(r for r in record["results"] if r["scenario"] == scenario and r["subcase"] == sub)
 
 
-def evaluate(records, manifest=MANIFEST, thresholds=THRESHOLDS, sha=SHA, attest="auto"):
-    att = attestation(records) if attest == "auto" else attest
-    return acc.evaluate(manifest, thresholds, records, sha, attestation=att)
+def evaluate(records, manifest=MANIFEST, thresholds=THRESHOLDS, sha=SHA, synthetic=True, envelope="auto"):
+    if envelope == "auto":
+        env, archives = package(records, synthetic=synthetic, sha=sha)
+        return acc.evaluate(manifest, thresholds, None, sha, envelope=env, archives=archives)
+    return acc.evaluate(manifest, thresholds, records, sha)
 
 
 class ContractIntegrityTests(unittest.TestCase):
     def test_manifest_counts_and_identity(self):
-        self.assertEqual((MANIFEST["manifest"], MANIFEST["version"]), ("toolvault-c4-acceptance", 2))
+        self.assertEqual((MANIFEST["manifest"], MANIFEST["version"]), ("toolvault-c4-acceptance", 3))
         self.assertEqual(MANIFEST["design"]["commit"], "12f364b71aa4e9b094722460a837a8d55c6bf3fe")
         by = {s["id"]: s for s in MANIFEST["scenarios"]}
         counts = {k: len(by[k]["subcases"]) for k in MANIFEST["vector_subcases"]["by_scenario"]}
@@ -198,9 +240,9 @@ class ContractIntegrityTests(unittest.TestCase):
         self.assertEqual([c["os"] for c in by["C-09"]["subcases"]], [["linux", "windows"], ["linux"], ["windows"]])
         self.assertEqual((MANIFEST["mandatory_record_count"], MANIFEST["mandatory_records_per_os"]),
                          (832, {"linux": 416, "windows": 416}))
-        self.assertEqual(acc.CONTRACT_PINS["manifest"], (2, acc.canonical_sha256(MANIFEST)))
+        self.assertEqual(MANIFEST["mandatory_records_sha256"], MANIFEST_V2["mandatory_records_sha256"])
+        self.assertEqual(acc.CONTRACT_PINS["manifest"], (3, acc.canonical_sha256(MANIFEST)))
         self.assertEqual(acc.CONTRACT_PINS["thresholds"], (2, acc.canonical_sha256(THRESHOLDS)))
-        self.assertEqual(acc.Evaluation().verdict(), "ACCEPT")
         self.assertEqual(acc.Evaluation().verdict(True), "CONTROL_PASS")
         ev = acc.Evaluation()
         acc.check_contracts(MANIFEST, THRESHOLDS, ev)
@@ -244,19 +286,25 @@ class ContractIntegrityTests(unittest.TestCase):
         v1m = json.loads((CI / "toolvault_c4_manifest.v1.json").read_text(encoding="utf-8"))
         v1t = json.loads((CI / "toolvault_c4_thresholds.v1.json").read_text(encoding="utf-8"))
         self.assertEqual((acc.canonical_sha256(v1m), acc.canonical_sha256(v1t)), (V1_MANIFEST_SHA, V1_THRESHOLDS_SHA))
-        self.assertEqual(MANIFEST["supersedes"]["canonical_sha256"], V1_MANIFEST_SHA)
+        self.assertEqual((acc.canonical_sha256(MANIFEST_V2), acc.canonical_sha256(THRESHOLDS)),
+                         (V2_MANIFEST_SHA, V2_THRESHOLDS_SHA))
+        self.assertEqual(MANIFEST["supersedes"]["canonical_sha256"], V2_MANIFEST_SHA)
+        self.assertEqual(MANIFEST_V2["supersedes"]["canonical_sha256"], V1_MANIFEST_SHA)
         self.assertEqual(THRESHOLDS["supersedes"]["canonical_sha256"], V1_THRESHOLDS_SHA)
         self.assertEqual({k: v["limit"] for k, v in v1t["metrics"].items()},
                          {k: v["limit"] for k, v in THRESHOLDS["metrics"].items()})
         v1_keys = {(s["id"], c["id"]) for s in v1m["scenarios"] for c in s["subcases"]}
-        v2_keys = {(s["id"], c["id"]) for s in MANIFEST["scenarios"] for c in s["subcases"]}
+        v2_keys = {(s["id"], c["id"]) for s in MANIFEST_V2["scenarios"] for c in s["subcases"]}
+        v3_keys = {(s["id"], c["id"]) for s in MANIFEST["scenarios"] for c in s["subcases"]}
+        self.assertEqual(v3_keys, v2_keys)                                       # I0.2: no subcase identity change
         self.assertEqual(sorted(v1_keys - v2_keys), [("A-02", "A02-ALL"), ("A-08", "A08-ALL"), ("D-04", "D04-ALL")])
         self.assertEqual(sorted(v2_keys - v1_keys), [("A-02", "A02-HREAL"), ("A-02", "A02-HSWITCH"),
                                                      ("A-08", "A08-HREAL"), ("A-08", "A08-HSWITCH"),
                                                      ("D-04", "D04-HREAL"), ("D-04", "D04-HSWITCH")])
-        self.assertEqual((INVENTORY["version"], INVENTORY["previous"]["version"]), (4, 3))
-        v3 = json.loads((CI / "toolvault_required_tests.v3.json").read_text(encoding="utf-8"))
-        self.assertTrue(set(v3["required"]) <= set(INVENTORY["required"]))
+        self.assertEqual((INVENTORY["version"], INVENTORY["previous"]["version"]), (5, 4))
+        for old in ("v3", "v4"):
+            prior = json.loads((CI / f"toolvault_required_tests.{old}.json").read_text(encoding="utf-8"))
+            self.assertTrue(set(prior["required"]) <= set(INVENTORY["required"]), old)
 
     def test_subcase_evidence_bindings(self):
         """C4-I0-A1-01: exact evidence class and profile per subcase, including mixed-class scenarios."""
@@ -297,7 +345,8 @@ class ContractIntegrityTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_contract_schema_negative_controls(self):
-        """C4-I0-A1-08: dangling/cyclic aliases, aliases with own subcases, metric/subcase mismatch, OS sets."""
+        """C4-I0-A1-07 (schema) and the I0.2 additions: dangling/cyclic aliases, aliases with own subcases,
+        metric/subcase mismatch, OS sets, constituent identities and the H-REAL identity census."""
         def problems(mutate):
             manifest, thresholds = copy.deepcopy(MANIFEST), copy.deepcopy(THRESHOLDS)
             mutate(manifest, thresholds)
@@ -329,6 +378,20 @@ class ContractIntegrityTests(unittest.TestCase):
             "LEAN in mandatory": (lambda m, t: scen(m, "B-03")["subcases"][0].update(profiles=["LEAN"]),
                                   "not a mandatory workload profile"),
             "approval date": (lambda m, t: t["approval"].pop("approval_date"), "approval metadata incomplete"),
+            "D02 drops observation IDs": (lambda m, t: scen(m, "D-02")["subcases"][0]["privacy"]["input_identities"].remove(
+                "observation.observation_id"), "must require every approved input and runtime identity class"),
+            "D02 drops store ID": (lambda m, t: scen(m, "D-02")["subcases"][0]["privacy"]["runtime_identities"].remove(
+                "store_id"), "must require every approved input and runtime identity class"),
+            "identities on H-SWITCH": (lambda m, t: scen(m, "D-01")["subcases"][0]["privacy"]["input_identities"].append(
+                "batch.source_id"), "apply to H-REAL evidence only"),
+            "fixture paths": (lambda m, t: m["fast_constituents"]["fixtures"]["paths"].reverse(),
+                              "differ from the W3 gate producer FIXTURES"),
+            "23 HTTP checks": (lambda m, t: m["fast_constituents"]["http"]["checks"].pop(),
+                               "exactly 24 distinct check identities"),
+            "duplicate HTTP check": (lambda m, t: m["fast_constituents"]["http"]["checks"].__setitem__(
+                1, m["fast_constituents"]["http"]["checks"][0]), "exactly 24 distinct check identities"),
+            "payload v2": (lambda m, t: m["evidence_contract"]["payload"].update(version=2),
+                           "producer payload v3 + collector envelope v1"),
         }
         for name, (mutate, fragment) in cases.items():
             with self.subTest(name):
@@ -343,17 +406,17 @@ class ValidatorControls(unittest.TestCase):
         self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:5]))
 
     def test_positive_synthetic_control_accepts(self):
-        """Correctly labelled positive control: synthetic attestation -> CONTROL_PASS, never ACCEPT."""
+        """Correctly labelled positive control: synthetic envelope -> CONTROL_PASS, never ACCEPT. A claimed real
+        envelope (synthetic:false) is not proof and gives NOT_COMPLETE (I0.2 trust boundary)."""
         records = synthetic_records()
         out = evaluate(records)
         self.assertEqual((out["verdict"], out["problems"], out["exit_code"]), ("CONTROL_PASS", [], 3))
         self.assertIn("not a C.4 acceptance", out["note"])
-        out = evaluate(records, attest=None)
+        out = evaluate(records, envelope=None)
         self.assert_blocked_from_accept(out, "NOT_COMPLETE", "artifacts not externally authenticated")
-        # Reachability of the ACCEPT branch only: the attestation below is fabricated in-process, so this is
-        # validator logic, not evidence. It shows the external attestation is the sole remaining gate.
-        out = evaluate(records, attest=attestation(records, synthetic=False))
-        self.assertEqual((out["verdict"], out["exit_code"]), ("ACCEPT", 0))
+        out = evaluate(records, synthetic=False)
+        self.assert_blocked_from_accept(out, "NOT_COMPLETE", "external collector authentication is not implemented")
+        self.assertEqual(out["exit_code"], 1)
 
     def test_fast_records_alone_never_accept(self):
         records = [r for r in synthetic_records() if r["suite"] == "fast"]
@@ -377,8 +440,12 @@ class ValidatorControls(unittest.TestCase):
         fast["results"].append(copy.deepcopy(result(fast, "A-06", "A06-R2")))
         self.assert_blocked_from_accept(evaluate(records), "FAIL", "duplicate mandatory subcase A-06/A06-R2/windows")
         records = synthetic_records()
-        records.append(copy.deepcopy(find(records, "workload", "linux")))
-        self.assert_blocked_from_accept(evaluate(records), "FAIL", "duplicate workload records for linux")
+        twin = copy.deepcopy(find(records, "workload", "linux"))
+        twin["results"][0]["note"] = "second producer run"           # distinct bytes, same suite/OS
+        records.append(twin)
+        out = evaluate(records)
+        self.assert_blocked_from_accept(out, "FAIL", "duplicate workload records for linux")
+        self.assertTrue(any("2 artifacts claim the same suite/OS workload/linux" in p for p in out["problems"]))
 
     def test_wrong_sha_and_wrong_recipe_hash(self):
         records = synthetic_records()
@@ -413,7 +480,7 @@ class ValidatorControls(unittest.TestCase):
         records = synthetic_records()
         suite = find(records, "fast", "windows")["constituents"]["suite"]
         suite["results"][0].update(outcome="SKIP", detail="Windows NTFS process proof")
-        self.assert_blocked_from_accept(evaluate(records), "FAIL", "suite constituent fails the gate policy")
+        self.assert_blocked_from_accept(evaluate(records), "FAIL", "constituent suite fails the gate policy")
 
     def test_zero_privacy_coverage(self):
         records = synthetic_records()
@@ -445,7 +512,6 @@ class ValidatorControls(unittest.TestCase):
         diag = copy.deepcopy(work)
         diag.update(suite="diagnostic", results=moved)
         diag.pop("environment")
-        diag["provenance"].update(job_id=99, artifact_id=199)
         records.append(diag)
         out = evaluate(records)
         self.assert_blocked_from_accept(out, "FAIL", "diagnostic record cannot fill mandatory slot B-03/B03-F")
@@ -473,9 +539,113 @@ class ValidatorControls(unittest.TestCase):
         self.assert_blocked_from_accept(evaluate(records), "BLOCKED", "D-08b/D08B-PROBE/linux: outcome BLOCKED")
 
 
+class ArchiveProvenanceTests(unittest.TestCase):
+    """C4-I0.1-A1-04: real ZIP round trip; immutable payload bytes; collector-owned envelope; tamper rejection."""
+
+    def check(self, envelope, archives, verdict, fragment):
+        out = acc.evaluate(MANIFEST, THRESHOLDS, None, SHA, envelope=envelope, archives=archives)
+        self.assertEqual(out["verdict"], verdict, out["problems"][:4])
+        self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:4]))
+
+    def test_zip_round_trip_binds_immutable_payload_to_envelope(self):
+        records = synthetic_records()
+        before = [payload_bytes(r) for r in records]
+        envelope, archives = package(records)
+        self.assertEqual([payload_bytes(r) for r in records], before)          # payloads never rewritten
+        for record, (name, blob), art in zip(records, archives, envelope["artifacts"]):
+            self.assertNotIn("provenance", record)
+            self.assertEqual(hashlib.sha256(blob).hexdigest(), art["zip_sha256"])
+            with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+                self.assertEqual(archive.namelist(), [art["members"][0]["path"]])
+                member = archive.read(art["members"][0]["path"])
+            self.assertEqual(hashlib.sha256(member).hexdigest(), art["members"][0]["sha256"])
+            self.assertEqual(member, payload_bytes(record))
+            self.assertNotIn(art["zip_sha256"].encode(), member)                 # no self-referential digest
+        out = acc.evaluate(MANIFEST, THRESHOLDS, None, SHA, envelope=envelope, archives=archives)
+        self.assertEqual((out["verdict"], out["problems"]), ("CONTROL_PASS", []))
+        records[0]["provenance"] = {"artifact_digest": "sha256:" + "0" * 64}   # v2-style embedded provenance
+        envelope, archives = package(records)
+        self.check(envelope, archives, "FAIL", "unknown payload keys ['provenance']")
+
+    def test_zip_tamper_and_identity_controls(self):
+        records = synthetic_records()
+        good_env, good = package(records)
+        data = payload_bytes(records[1])
+        tampered_payload = data.replace(b'"outcome": "PASS"', b'"outcome": "PAS5"', 1)
+        self.assertEqual(len(tampered_payload), len(data))
+        flip = bytearray(good[2][1])
+        flip[len(flip) // 2] ^= 0x01
+        cases = []
+
+        def env_case(name, mutate, fragment, verdict="FAIL"):
+            env = copy.deepcopy(good_env)
+            mutate(env)
+            cases.append((name, env, list(good), verdict, fragment))
+
+        cases.append(("one-byte ZIP tamper", good_env, [good[0], good[1], ("artifact-2.zip", bytes(flip)), good[3]],
+                      "FAIL", "matches no envelope artifact"))
+        _, repacked = package(records, members={1: [("c4-evidence-fast-windows.json", tampered_payload)]})
+        env = copy.deepcopy(good_env)
+        env["artifacts"][1].update(zip_sha256=hashlib.sha256(repacked[1][1]).hexdigest(), zip_bytes=len(repacked[1][1]))
+        cases.append(("one-byte payload tamper (ZIP rehashed by attacker)", env, [good[0], repacked[1], *good[2:]],
+                      "FAIL", "bytes differ from the envelope hash (payload tampered)"))
+        cases.append(("payload tamper, old envelope", good_env, [good[0], repacked[1], *good[2:]], "FAIL",
+                      "matches no envelope artifact"))
+        env_case("wrong envelope HEAD", lambda e: e.update(head_sha="ee" * 20), "HEAD 'eeee")
+        env_case("wrong job HEAD", lambda e: e["jobs"][0].update(head_sha="ee" * 20), "job 11 HEAD")
+        env_case("wrong OS", lambda e: e["artifacts"][0].update(os="windows"), "suite/OS fast/windows differ from job 11")
+        env_case("wrong job", lambda e: e["artifacts"][0].update(job_id=12), "suite/OS fast/linux differ from job 12")
+        env_case("unknown job", lambda e: e["artifacts"][0].update(job_id=99), "references unknown job 99")
+        env_case("wrong artifact name", lambda e: e["artifacts"][3].update(name="gate-windows"),
+                 "artifact name 'gate-windows' is not c4-evidence-workload-windows")
+        env_case("wrong member path", lambda e: e["artifacts"][2]["members"][0].update(path="evidence.json"),
+                 "member path 'evidence.json' is not c4-evidence-workload-linux.json")
+        env_case("attempt 2", lambda e: (e["runs"][0].update(run_attempt=2), [j.update(run_attempt=2)
+                                                                              for j in e["jobs"] if j["run_id"] == 1001]),
+                 "attempt 2 is not a permitted acceptance attempt")
+        env_case("failed job", lambda e: e["jobs"][1].update(conclusion="failure"), "conclusion 'failure' is not success")
+        env_case("shared ZIP digest", lambda e: e["artifacts"][1].update(zip_sha256=e["artifacts"][0]["zip_sha256"]),
+                 "claim the same ZIP digest")
+        env_case("collector identity", lambda e: e["collector"].pop("source_commit"), "collector identity incomplete")
+        env_case("bool synthetic flag", lambda e: e.update(synthetic="yes"), "synthetic must be true or false")
+        dup = make_zip([("c4-evidence-fast-linux.json", payload_bytes(records[0]))] * 2)
+        env = copy.deepcopy(good_env)
+        env["artifacts"][0].update(zip_sha256=hashlib.sha256(dup).hexdigest(), zip_bytes=len(dup))
+        cases.append(("duplicate archive entries", env, [("artifact-0.zip", dup), *good[1:]], "FAIL",
+                      "duplicate/ambiguous entries"))
+        extra = make_zip([("c4-evidence-fast-linux.json", payload_bytes(records[0])), ("other.json", b"{}")])
+        env = copy.deepcopy(good_env)
+        env["artifacts"][0].update(zip_sha256=hashlib.sha256(extra).hexdigest(), zip_bytes=len(extra))
+        cases.append(("ambiguous extra entry", env, [("artifact-0.zip", extra), *good[1:]], "FAIL",
+                      "differ from the envelope member"))
+        traversal = make_zip([("../c4-evidence-fast-linux.json", payload_bytes(records[0]))])
+        env = copy.deepcopy(good_env)
+        env["artifacts"][0].update(zip_sha256=hashlib.sha256(traversal).hexdigest(), zip_bytes=len(traversal))
+        cases.append(("parent path entry", env, [("artifact-0.zip", traversal), *good[1:]], "FAIL", "unsafe entries"))
+        cases.append(("archive supplied twice", good_env, [*good, good[0]], "FAIL", "duplicates artifact"))
+        cases.append(("archive missing", good_env, good[:3], "NOT_COMPLETE", "archive for artifact c4-evidence-workload-windows not supplied"))
+        for name, envelope, archives, verdict, fragment in cases:
+            with self.subTest(name):
+                self.check(envelope, archives, verdict, fragment)
+
+    def test_real_acceptance_claims_never_accept(self):
+        records = synthetic_records()
+        envelope, archives = package(records, synthetic=False)
+        out = acc.evaluate(MANIFEST, THRESHOLDS, None, SHA, envelope=envelope, archives=archives)
+        self.assertEqual((out["verdict"], out["exit_code"], out["envelope"]), ("NOT_COMPLETE", 1, "unverified"))
+        self.assertTrue(any("not proof" in p for p in out["problems"]))
+        out = acc.evaluate(MANIFEST, THRESHOLDS, records, SHA)                 # loose payloads
+        self.assertEqual(out["verdict"], "NOT_COMPLETE")
+        out = acc.evaluate(MANIFEST, THRESHOLDS, records, SHA, envelope=envelope, archives=archives)
+        self.assertTrue(any("loose payload files cannot be bound" in p for p in out["problems"]))
+        out = acc.evaluate(MANIFEST, THRESHOLDS, None, SHA, envelope=None, archives=archives)
+        self.assertTrue(any("collector envelope missing" in p for p in out["problems"]))
+        self.assertNotIn("ACCEPT", {out["verdict"]})
+
+
 # ------------------------------------------------------------------------------------------------ real CLI controls
 def _mut(suite, os_name, scenario=None, sub=None):
-    """Decorator-free helper: returns the record or result to mutate."""
+    """Returns the record or result to mutate."""
     def pick(records):
         record = find(records, suite, os_name)
         return result(record, scenario, sub) if scenario else record
@@ -504,6 +674,7 @@ HEADV67 = _mut("fast", "windows", "A-01", "A01-ERR-V-67c")
 C02 = _mut("fast", "linux", "C-02", "C-02")
 D01 = _mut("fast", "linux", "D-01", "D01-FXCAN")
 D02 = _mut("fast", "windows", "D-02", "D02-ALL")
+D02L = _mut("fast", "linux", "D-02", "D02-ALL")
 D10 = _mut("fast", "windows", "D-10", "D10-ALL")
 B04 = _mut("workload", "linux", "B-04", "B04-H1")
 B02 = _mut("workload", "windows", "B-02", "B02-BUILD-1")
@@ -547,24 +718,38 @@ def chain(*mutations):
     return mutate
 
 
+def http_checks(pick, fn):
+    def mutate(records):
+        http = pick(records)["constituents"]["http"]
+        http["checks"] = fn(http["checks"])
+    return mutate
+
+
 class ValidatorCliTests(unittest.TestCase):
-    def run_cli(self, records=None, *, attest="auto", files=None, manifest=None, thresholds=None, stale_out=False):
+    def run_cli(self, records=None, *, envelope="auto", synthetic=True, files=None, manifest=None, thresholds=None,
+                stale_out=False, archives=None):
         records = synthetic_records() if records is None else records
         with tempfile.TemporaryDirectory(prefix="toolvault-c4-acc-") as temp:
             temp = Path(temp)
-            paths = []
-            for n, record in enumerate(records):
-                path = temp / f"record-{n}.json"
-                path.write_bytes(record_bytes(record))
-                paths.append(str(path))
+            args = [sys.executable, "-B", str(CI / "toolvault_c4_acceptance.py"), "--expected-sha", SHA]
+            if envelope == "auto":
+                env, blobs = package(records, synthetic=synthetic)
+            elif envelope is None:
+                env, blobs = None, []
+                for n, record in enumerate(records):
+                    (temp / f"payload-{n}.json").write_bytes(payload_bytes(record))
+                    args.append(str(temp / f"payload-{n}.json"))
+            else:
+                env, blobs = envelope, archives or []
+            if env is not None:
+                (temp / "envelope.json").write_bytes(env if isinstance(env, bytes) else json.dumps(env).encode())
+                args += ["--envelope", str(temp / "envelope.json")]
+            for name, blob in (archives if archives is not None else blobs):
+                (temp / name).write_bytes(blob)
+                args += ["--archive", str(temp / name)]
             for name, raw in (files or {}).items():
                 (temp / name).write_bytes(raw)
-                paths.append(str(temp / name))
-            args = [sys.executable, "-B", str(CI / "toolvault_c4_acceptance.py"), "--expected-sha", SHA]
-            att = attestation(records) if attest == "auto" else attest
-            if att is not None:
-                (temp / "attestation.json").write_bytes(att if isinstance(att, bytes) else json.dumps(att).encode())
-                args += ["--attestation", str(temp / "attestation.json")]
+                args.append(str(temp / name))
             for flag, doc in (("--manifest", manifest), ("--thresholds", thresholds)):
                 if doc is not None:
                     (temp / flag[2:]).write_bytes(doc if isinstance(doc, bytes) else json.dumps(doc).encode())
@@ -572,8 +757,7 @@ class ValidatorCliTests(unittest.TestCase):
             out = temp / "verdict.json"
             if stale_out:
                 out.write_text(json.dumps({"verdict": "ACCEPT", "problems": []}), encoding="utf-8")
-            process = subprocess.run([*args, "--out", str(out), *paths], cwd=ROOT, capture_output=True, text=True,
-                                     timeout=180)
+            process = subprocess.run([*args, "--out", str(out)], cwd=ROOT, capture_output=True, text=True, timeout=180)
             return process.returncode, json.loads(out.read_text(encoding="utf-8"))
 
     def run_controls(self, cases):
@@ -587,15 +771,21 @@ class ValidatorCliTests(unittest.TestCase):
 
     def test_cli_exit_codes(self):
         code, verdict = self.run_cli()
-        self.assertEqual((code, verdict["verdict"]), (3, "CONTROL_PASS"))
-        self.assertEqual(verdict["attestation"], "synthetic")
+        self.assertEqual((code, verdict["verdict"], verdict["problems"]), (3, "CONTROL_PASS", []))
+        self.assertEqual(verdict["envelope"], "synthetic")
+        code, verdict = self.run_cli(synthetic=False)
+        self.assertEqual((code, verdict["verdict"], verdict["envelope"]), (1, "NOT_COMPLETE", "unverified"))
         code, verdict = self.run_cli([r for r in synthetic_records() if r["suite"] == "fast"])
         self.assertEqual((code, verdict["verdict"]), (1, "NOT_COMPLETE"))
         code, verdict = self.run_cli([])
+        self.assertEqual((code, verdict["verdict"]), (1, "FAIL"))                 # empty envelope is malformed
+        self.assertTrue(any("run list missing or empty" in p for p in verdict["problems"]))
+        code, verdict = self.run_cli([], envelope=None)
         self.assertEqual((code, verdict["verdict"]), (1, "NOT_COMPLETE"))
-        code, verdict = self.run_cli(attest=None)
+        code, verdict = self.run_cli(envelope=None)
         self.assertEqual((code, verdict["verdict"]), (1, "NOT_COMPLETE"))
-        self.assertIn("INCOMPLETE: artifacts not externally authenticated: no attestation supplied", verdict["problems"])
+        self.assertIn("INCOMPLETE: artifacts not externally authenticated: no collector envelope supplied",
+                      verdict["problems"])
 
     def test_cli_task_a_binding_controls(self):
         self.run_controls([
@@ -627,33 +817,30 @@ class ValidatorCliTests(unittest.TestCase):
              "fast constituent evidence missing"),
             ("missing JS", set_path(FASTW, "constituents", "js", None, delete=True), "NOT_COMPLETE",
              "constituent js missing"),
-            ("JS 45/46", set_path(FASTL, "constituents", "js", "pass", 45), "FAIL", "JavaScript constituent is not 46/46"),
-            ("HTTP 23/24", set_path(FASTW, "constituents", "http", "counts", {"PASS": 23, "FAIL": 1}), "FAIL",
-             "HTTP constituent is not"),
+            ("JS 45/46", set_path(FASTL, "constituents", "js", "pass", 45), "FAIL", "constituent js is not 46/46"),
+            ("HTTP 23/24", lambda rs: FASTW(rs)["constituents"]["http"]["checks"][5].update(ok=False, observed=200),
+             "FAIL", "constituent http counts"),
             ("fixtures FAIL", set_path(FASTL, "constituents", "fixtures", "verdict", "FAIL"), "FAIL",
-             "fixtures constituent is not a complete PASS"),
+             "constituent fixtures is not a PASS fixtures gate record"),
             ("missing Windows-only", set_path(FASTW, "constituents", "windows_only", None, delete=True),
              "NOT_COMPLETE", "constituent windows_only missing"),
-            ("Windows-only 31/32", windows_only_rows_drop, "FAIL", "Windows-only constituent is not 32/32"),
+            ("Windows-only 31/32", windows_only_rows_drop, "FAIL", "constituent windows_only is not 32/32"),
             ("Windows-only on Linux", lambda rs: FASTL(rs)["constituents"].update(
                 windows_only=copy.deepcopy(FASTW(rs)["constituents"]["windows_only"])), "FAIL",
              "inapplicable constituent windows_only on linux"),
             ("contradictory nested counts", contradict_suite_counts, "FAIL",
-             "suite constituent summary/counts contradict its raw rows"),
-            ("suite missing required test", suite_missing_test, "FAIL", "suite constituent fails the gate policy"),
+             "constituent suite summary/counts/tests_run contradict its raw rows"),
+            ("suite missing required test", suite_missing_test, "FAIL", "constituent suite fails the gate policy"),
             ("nested wrong SHA", set_path(FASTW, "constituents", "http", "environment", "head", "ee" * 20), "FAIL",
              "constituent http environment contradicts SHA/OS/run"),
             ("nested wrong OS", set_path(FASTL, "constituents", "fixtures", "environment", "platform", "Windows-11"),
              "FAIL", "constituent fixtures environment contradicts SHA/OS/run"),
             ("nested wrong run", set_path(FASTL, "constituents", "suite", "environment", "github_run", "7"), "FAIL",
-             "constituent suite environment contradicts SHA/OS/run"),
-            ("rerun attempt", set_path(FASTW, "provenance", "run_attempt", 2), "FAIL",
-             "run attempt 2 is not a permitted acceptance attempt"),
-            ("different runs", set_path(FASTW, "provenance", "run_id", 1002), "FAIL",
-             "fast records come from different workflow runs"),
-            ("shared job", set_path(WORKL, "provenance", "job_id", 11), "FAIL", "records share a provenance job_id"),
-            ("bool run id", set_path(WORKL, "provenance", "run_id", True), "FAIL",
-             "artifact provenance run_id has an invalid type/value"),
+             "constituents disagree on the workflow run"),
+            ("JS run differs from envelope", lambda rs: [FASTW(rs)["constituents"][k]["environment"].update(github_run="77")
+                                                         for k in ("suite", "fixtures", "http", "windows_only")]
+             + [FASTW(rs)["constituents"]["js"].update(github_run="77")], "FAIL",
+             "differs from the envelope run 1001"),
             ("missing runner environment", set_path(WORKL, "environment", "vcpu", None, delete=True), "NOT_COMPLETE",
              "runner environment field vcpu missing"),
             ("wrong runner class", set_path(WORKL, "environment", "runner_class", "self-hosted-fast"), "FAIL",
@@ -661,27 +848,31 @@ class ValidatorCliTests(unittest.TestCase):
         ])
 
     def test_cli_attestation_controls(self):
+        """I0.2: the I0.1 attestation is replaced by the collector envelope; caller claims are never proof."""
         records = synthetic_records()
+        good_env, good = package(records)
         cases = []
-        att = attestation(records)
-        att["artifacts"][0]["job_conclusion"] = "failure"
-        cases.append(("failed job", att, "attested job conclusion 'failure' is not success"))
-        att = attestation(records)
-        att["artifacts"][1]["files"]["c4-evidence.json"] = "0" * 64
-        cases.append(("record bytes not attested", att, "record bytes are not a file of the attested artifact"))
-        att = attestation(records)
-        att["artifacts"][2]["artifact_digest"] = "sha256:" + "1" * 64
-        cases.append(("self-declared digest", att, "provenance does not match exactly one attested artifact"))
-        att = attestation(records, synthetic=False)
-        att["method"] = "operator-says-so"
-        cases.append(("unknown method", att, "must use method github-api-download-sha256"))
-        att = attestation(records)
-        att["source_sha"] = "ee" * 20
-        cases.append(("attestation SHA", att, "attestation source SHA differs"))
-        for name, att, fragment in cases:
+        env = copy.deepcopy(good_env)
+        env["jobs"][0]["conclusion"] = "failure"
+        cases.append(("failed job", env, good, "FAIL", "job 11 conclusion 'failure' is not success"))
+        env = copy.deepcopy(good_env)
+        env["artifacts"][1]["members"][0]["sha256"] = "0" * 64
+        cases.append(("member hash not the archived bytes", env, good, "FAIL", "bytes differ from the envelope hash"))
+        env = copy.deepcopy(good_env)
+        env["artifacts"][2]["zip_sha256"] = "1" * 64
+        cases.append(("self-declared ZIP digest", env, good, "FAIL", "matches no envelope artifact"))
+        env = copy.deepcopy(good_env)
+        env.update(synthetic=False)
+        env["collector"]["name"] = "github-api-download-sha256"
+        cases.append(("claimed real envelope with method string", env, good, "NOT_COMPLETE", "not proof"))
+        env = copy.deepcopy(good_env)
+        env["head_sha"] = "ee" * 20
+        cases.append(("envelope SHA", env, good, "FAIL", "differs from the expected SHA"))
+        cases.append(("archives without envelope", None, good, "FAIL", "collector envelope missing"))
+        for name, env, archives, verdict, fragment in cases:
             with self.subTest(name):
-                code, out = self.run_cli(records, attest=att)
-                self.assertEqual((code, out["verdict"]), (1, "FAIL"), out["problems"][:4])
+                code, out = self.run_cli(records, envelope=env if env is not None else b"null", archives=archives)
+                self.assertEqual((code, out["verdict"]), (1, verdict), out["problems"][:4])
                 self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:4]))
 
     def test_cli_task_c_assertion_and_schedule_controls(self):
@@ -725,8 +916,8 @@ class ValidatorCliTests(unittest.TestCase):
              "privacy surface console missing"),
             ("wrong public control", set_path(D01, "privacy", "public_control", "field", "tool_family.description"),
              "FAIL", "designated public control tool_family.display_name not observed"),
-            ("dynamic sentinel missing", lambda rs: D02(rs)["privacy"]["dynamic_sentinels"].pop("generation_id"),
-             "FAIL", "dynamic sentinel generation_id not registered"),
+            ("runtime identity missing", lambda rs: D02(rs)["privacy"]["runtime_identities"].pop("generation_id"),
+             "FAIL", "runtime identity generation_id not registered/covered"),
             ("stored census zero", set_path(D02, "privacy", "stored", "file_candidate.mtime_ns", 0), "FAIL",
              "no canaries for file_candidate.mtime_ns"),
             ("self-control", set_path(D10, "privacy", "self_control", "FAIL"), "FAIL", "self-control did not PASS"),
@@ -752,13 +943,14 @@ class ValidatorCliTests(unittest.TestCase):
             ("bool warmup", set_path(B04, "warmup", True), "NOT_COMPLETE", "warm-up count True != 3"),
         ])
         nonfinite = synthetic_records()
-        raw = record_bytes(find(nonfinite, "workload", "linux")).replace(b'"samples": [1.0,', b'"samples": [NaN,', 1)
+        raw = payload_bytes(find(nonfinite, "workload", "linux")).replace(b'"samples": [1.0,', b'"samples": [NaN,', 1)
         for name, blob, fragment in (("NaN", raw, "non-standard JSON constant NaN"),
                                      ("Infinity", raw.replace(b"NaN", b"Infinity"), "non-standard JSON constant Infinity"),
                                      ("1e999", raw.replace(b"NaN", b"1e999"), "non-finite JSON number 1e999")):
             with self.subTest(name):
-                records = [r for r in nonfinite if not (r["suite"] == "workload" and r["os"] == "linux")]
-                code, out = self.run_cli(records, files={"nonfinite.json": blob})
+                env, archives = package(nonfinite, members={2: [("c4-evidence-workload-linux.json", blob)]})
+                env["artifacts"][2]["members"][0].update(sha256=hashlib.sha256(blob).hexdigest(), bytes=len(blob))
+                code, out = self.run_cli(nonfinite, envelope=env, archives=archives)
                 self.assertEqual((code, out["verdict"]), (1, "FAIL"))
                 self.assertTrue(any(fragment in p for p in out["problems"]), out["problems"])
 
@@ -780,30 +972,147 @@ class ValidatorCliTests(unittest.TestCase):
                                                                     "outcome": "PASS"}), "FAIL",
              "result for unknown scenario/subcase ('D-05', 'S01')"),
         ])
-        # duplicate keys, malformed JSON, schema mutation: always a fresh FAIL replacing a stale ACCEPT file
-        good = record_bytes(find(synthetic_records(), "fast", "linux"))
+        # duplicate keys / malformed payload JSON inside an otherwise valid archive; malformed contracts
+        records = synthetic_records()
+        good = payload_bytes(find(records, "fast", "linux"))
         dup = good.replace(b'"outcome": "PASS"', b'"outcome": "FAIL", "outcome": "PASS"', 1)
-        others = [r for r in synthetic_records() if not (r["suite"] == "fast" and r["os"] == "linux")]
-        for name, files, fragment in (("duplicate key", {"dup.json": dup}, "duplicate JSON key 'outcome'"),
-                                      ("truncated JSON", {"cut.json": good[:-40]}, "malformed JSON")):
+        for name, blob, fragment in (("duplicate key", dup, "duplicate JSON key 'outcome'"),
+                                     ("truncated JSON", good[:-40], "malformed JSON payload")):
             with self.subTest(name):
-                code, out = self.run_cli(others, files=files, stale_out=True)
+                env, archives = package(records, members={0: [("c4-evidence-fast-linux.json", blob)]})
+                env["artifacts"][0]["members"][0].update(sha256=hashlib.sha256(blob).hexdigest(), bytes=len(blob))
+                code, out = self.run_cli(records, envelope=env, archives=archives, stale_out=True)
                 self.assertEqual((code, out["verdict"]), (1, "FAIL"))
                 self.assertTrue(any(fragment in p for p in out["problems"]), out["problems"])
         manifest = copy.deepcopy(MANIFEST)
         next(s for s in manifest["scenarios"] if s["id"] == "D-05")["satisfied_by"] = "D-05"
-        records = synthetic_records(manifest=manifest)
-        code, out = self.run_cli(records, manifest=manifest, stale_out=True)
+        code, out = self.run_cli(synthetic_records(manifest=manifest), manifest=manifest, stale_out=True)
         self.assertEqual((code, out["verdict"]), (1, "FAIL"))
         self.assertTrue(any("alias D-05 -> D-05 is cyclic or chained" in p for p in out["problems"]))
         self.assertTrue(any("manifest is not the approved contract identity" in p for p in out["problems"]))
-        code, out = self.run_cli(manifest=b'{"manifest": "toolvault-c4-acceptance", "version": 2, "version": 1}',
+        code, out = self.run_cli(manifest=b'{"manifest": "toolvault-c4-acceptance", "version": 3, "version": 1}',
                                  stale_out=True)
         self.assertEqual((code, out["verdict"]), (1, "FAIL"))
         self.assertTrue(any("duplicate JSON key 'version'" in p for p in out["problems"]))
         code, out = self.run_cli(manifest=b"[]", stale_out=True)
         self.assertEqual((code, out["verdict"]), (1, "FAIL"))
         self.assertTrue(any("malformed input" in p for p in out["problems"]))
+        code, out = self.run_cli(envelope=b'{"envelope": 1, "envelope": 2}', archives=[], stale_out=True)
+        self.assertEqual((code, out["verdict"]), (1, "FAIL"))
+        self.assertTrue(any("duplicate JSON key 'envelope'" in p for p in out["problems"]))
+
+    # ---------------------------------------------------------------------------------------- C.4-I0.2 controls
+    def test_cli_i02_constituent_type_controls(self):
+        """C4-I0.1-A1-01: a present constituent with an invalid value is FAIL/exit 1 on both OS profiles, singly
+        and with all constituents replaced together."""
+        bad_values = {"null": None, "empty object": {}, "array": [], "string": "PASS", "number": 46, "boolean": True}
+        for os_name, pick in (("linux", FASTL), ("windows", FASTW)):
+            names = ["suite", "fixtures", "http", "js"] + (["windows_only"] if os_name == "windows" else [])
+            for label, value in bad_values.items():
+                for name in names + ["ALL"]:
+                    with self.subTest(f"{os_name} {name} = {label}"):
+                        records = synthetic_records()
+                        cons = pick(records)["constituents"]
+                        for key in (names if name == "ALL" else [name]):
+                            cons[key] = copy.deepcopy(value)
+                        code, out = self.run_cli(records)
+                        key = names[0] if name == "ALL" else name
+                        self.assertEqual((code, out["verdict"]), (1, "FAIL"), out["problems"][:3])
+                        self.assertTrue(any(f"constituent {key} is not a non-empty object" in p
+                                            for p in out["problems"]), out["problems"][:4])
+            for name in names:
+                with self.subTest(f"{os_name} {name} malformed nested"):
+                    records = synthetic_records()
+                    doc = pick(records)["constituents"][name]
+                    if "environment" in doc:
+                        doc["environment"] = None
+                        fragment = f"constituent {name}.environment is not a non-empty object"
+                    else:
+                        doc["unexpected"] = 1
+                        fragment = f"constituent {name} schema invalid"
+                    code, out = self.run_cli(records)
+                    self.assertEqual((code, out["verdict"]), (1, "FAIL"))
+                    self.assertTrue(any(fragment in p for p in out["problems"]), out["problems"][:4])
+        records = synthetic_records()
+        FASTW(records)["constituents"] = None
+        code, out = self.run_cli(records)
+        self.assertEqual((code, out["verdict"]), (1, "FAIL"))
+        self.assertTrue(any("constituents is not a non-empty object" in p for p in out["problems"]))
+
+    def test_cli_i02_fixture_identity_controls(self):
+        def files(fn):
+            return lambda rs: fn(FASTW(rs)["constituents"]["fixtures"]["files"])
+        p0, p1 = gate.FIXTURES
+        self.run_controls([
+            ("arbitrary fixture entries", lambda rs: FASTW(rs)["constituents"]["fixtures"].update(
+                files={k: {"worktree_sha256": "x", "blob_sha256": "x", "eol": "w/lf", "text_attr": "unset"}
+                       for k in ("unrelated-A", "unrelated-B")}), "FAIL", "constituent fixtures paths ['unrelated-A'"),
+            ("substituted filename", files(lambda f: f.update({"toolvault/fixtures/other.json": f.pop(p0)})), "FAIL",
+             "are not exactly"),
+            ("third fixture", files(lambda f: f.update({"extra.txt": copy.deepcopy(f[p0])})), "FAIL", "are not exactly"),
+            ("malformed digest", files(lambda f: f[p0].update(worktree_sha256="x", blob_sha256="x")), "FAIL",
+             "digests are not SHA-256 hex"),
+            ("worktree differs", files(lambda f: f[p0].update(worktree_sha256="ab" * 32)), "FAIL",
+             "worktree bytes differ from the committed blob"),
+            ("incomplete entry", files(lambda f: f[p1].pop("eol")), "FAIL", "entry schema invalid"),
+            ("text attribute", files(lambda f: f[p1].update(text_attr="set")), "FAIL", "EOL/text attributes"),
+            ("CRLF worktree", files(lambda f: f[p0].update(eol="i/lf    w/crlf  attr/-text")), "FAIL",
+             "EOL/text attributes"),
+            ("fingerprint mismatch", lambda rs: FASTL(rs)["constituents"]["fixtures"].update(
+                catalog_fingerprint={"source-python": "cd" * 32}), "FAIL", "catalog source fingerprint differs"),
+            ("preview 404", set_path(FASTL, "constituents", "fixtures", "preview_status", 404), "FAIL",
+             "preview status/source revision"),
+            ("preview revision", set_path(FASTL, "constituents", "fixtures", "preview_source_revision", "ef" * 32),
+             "FAIL", "preview status/source revision"),
+        ])
+
+    def test_cli_i02_http_identity_controls(self):
+        first = MANIFEST["fast_constituents"]["http"]["checks"][0]["check"]
+        self.run_controls([
+            ("24 copies of one unrelated check", http_checks(FASTL, lambda c: [{"name": "same-one-check", "ok": True}] * 24),
+             "FAIL", "checks are not a list of {check, ok, observed} objects"),
+            ("24 copies of one real check", http_checks(FASTL, lambda c: [copy.deepcopy(c[0]) for _ in c]), "FAIL",
+             f"duplicate check {first!r} (24x)"),
+            ("duplicate replaces another", http_checks(FASTW, lambda c: c[:-1] + [copy.deepcopy(c[0])]), "FAIL",
+             "missing check 'unavailable Registry is 503 without fixture fallback'"),
+            ("missing check", http_checks(FASTW, lambda c: c[1:]), "FAIL", f"missing check {first!r}"),
+            ("replaced check", http_checks(FASTL, lambda c: [{**c[0], "check": "registry alias /x is fine"}] + c[1:]),
+             "FAIL", "unknown/replaced check 'registry alias /x is fine'"),
+            ("observation contradicts ok", http_checks(FASTL, lambda c: c[:3] + [{**c[3], "observed": 200}] + c[4:]),
+             "FAIL", "observation 200 contradicts ok=True"),
+            ("malformed observed", http_checks(FASTW, lambda c: [{**c[0], "observed": {"alias": "200"}}] + c[1:]),
+             "FAIL", "contradicts ok=True"),
+            ("ok as string", http_checks(FASTW, lambda c: [{**c[0], "ok": "true"}] + c[1:]), "FAIL",
+             "checks are not a list of {check, ok, observed} objects"),
+            ("counts contradict checks", set_path(FASTL, "constituents", "http", "counts", {"PASS": 25, "FAIL": 0}),
+             "FAIL", "contradict the checks"),
+            ("one real failure", http_checks(FASTW, lambda c: c[:23] + [{**c[23], "ok": False, "observed": {"status": 200}}]),
+             "FAIL", "constituent http counts"),
+        ])
+
+    def test_cli_i02_hreal_identity_controls(self):
+        """C4-I0.1-A1-03: every approved H-REAL input/runtime identity class is mandatory in D02-ALL."""
+        spec = subcase("D-02", "D02-ALL")["privacy"]
+        cases = []
+        for kind in ("input", "runtime"):
+            for cls in spec[f"{kind}_identities"]:
+                cases.append((f"delete {kind}:{cls}", (lambda k, c: lambda rs: D02L(rs)["privacy"][f"{k}_identities"].pop(c))(kind, cls),
+                              "FAIL", f"{kind} identity {cls} not registered/covered"))
+                cases.append((f"zero {kind}:{cls}", (lambda k, c: lambda rs: D02(rs)["privacy"][f"{k}_identities"].update({c: 0}))(kind, cls),
+                              "FAIL", f"{kind} identity {cls} not registered/covered"))
+        cases += [
+            ("candidate IDs substituted for observation IDs", lambda rs: D02L(rs)["privacy"]["input_identities"].update(
+                {"file_candidate.candidate_id": D02L(rs)["privacy"]["input_identities"].pop("observation.observation_id")}),
+             "FAIL", "unexpected input identity class file_candidate.candidate_id"),
+            ("legacy dynamic_sentinels only", lambda rs: D02(rs)["privacy"].update(
+                dynamic_sentinels=D02(rs)["privacy"].pop("runtime_identities")), "FAIL",
+             "unknown privacy census key dynamic_sentinels"),
+            ("planted identity hit", set_path(D02, "privacy", "hits", 1), "FAIL", "hidden canary disclosed (1 hits)"),
+            ("identities on H-SWITCH census", lambda rs: D01(rs)["privacy"]["input_identities"].update(
+                {"batch.source_id": 1}), "FAIL", "unexpected input identity class batch.source_id"),
+        ]
+        self.assertEqual(len(cases), 24)
+        self.run_controls(cases)
 
 
 if __name__ == "__main__":

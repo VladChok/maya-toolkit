@@ -1,0 +1,6693 @@
+{
+ "manifest": "toolvault-c4-acceptance",
+ "version": 3,
+ "design": {
+  "commit": "12f364b71aa4e9b094722460a837a8d55c6bf3fe",
+  "path": "docs/toolvault/C4-INTEGRATION-ACCEPTANCE-PLAN.md",
+  "revision": "C.4-D0.1b"
+ },
+ "baseline": "705020b2f090e4579eaa608542538298a654b1e5",
+ "os": [
+  "linux",
+  "windows"
+ ],
+ "supersedes": {
+  "file": "toolvault_c4_manifest.v2.json",
+  "canonical_sha256": "4387f66118b4f4edc31b707f4abb47ec286c515d30bd2a7da190297eb756e85e",
+  "changes": [
+   "C4-I0.1-A1-01 typed constituent schemas",
+   "C4-I0.1-A1-02 exact fixture paths and the 24 HTTP check identities",
+   "C4-I0.1-A1-03 H-REAL input/runtime identity census (D02-ALL)",
+   "C4-I0.1-A1-04 producer payload v3 + collector envelope v1 (non-circular provenance)",
+   "mandatory subcase identities and counts unchanged (832; 416/OS; 329 vector/OS)"
+  ]
+ },
+ "evidence_classes": {
+  "H-SWITCH": "test-only selection over genuine build_registry files (family content)",
+  "H-REAL": "real GenerationStore, candidate-only generations",
+  "FIXTURE": "fixture-provider server mode (catalog-v0.1.json)",
+  "NONE": "no store or server data path (build-time validation, gate, socket checks)"
+ },
+ "suites": {
+  "fast": {
+   "mandatory": true,
+   "workflow": "toolvault-ci.yml"
+  },
+  "workload": {
+   "mandatory": true,
+   "workflow": "toolvault-c4-workload.yml (future, dispatch only)"
+  },
+  "diagnostic": {
+   "mandatory": false,
+   "workflow": "toolvault-c4-diagnostics.yml (future, dispatch only)",
+   "policy": "diagnostic outcomes are reported and never fill a mandatory slot"
+  }
+ },
+ "fast_constituents": {
+  "inventory": {
+   "version": 5,
+   "file": "toolvault_required_tests.v5.json",
+   "required_count": 341,
+   "required_sha256": "8c645145a02d1b8fa914b396d87aba384aa1bd486e7a92455be5decdf00af336"
+  },
+  "suite": {
+   "verdict": "PASS",
+   "linux_skips": 32,
+   "windows_skips": 0
+  },
+  "fixtures": {
+   "verdict": "PASS",
+   "paths": [
+    "toolvault/fixtures/catalog-v0.1.json",
+    "toolvault/fixtures/sources/sample.py.txt"
+   ],
+   "file_fields": [
+    "worktree_sha256",
+    "blob_sha256",
+    "eol",
+    "text_attr"
+   ],
+   "text_attr": "unset",
+   "eol_contains": "w/lf",
+   "fingerprint_source": "source-python",
+   "fingerprint_path": "toolvault/fixtures/sources/sample.py.txt",
+   "preview_status": 200
+  },
+  "http": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 24,
+    "FAIL": 0
+   },
+   "checks": [
+    {
+     "check": "registry alias /%72egistry.html serves the same allow-listed bytes",
+     "observed": "alias"
+    },
+    {
+     "check": "registry alias /browser/adapters/registry/%69ndex.js serves the same allow-listed bytes",
+     "observed": "alias"
+    },
+    {
+     "check": "fixture alias /%61pp.js serves the same allow-listed bytes",
+     "observed": "alias"
+    },
+    {
+     "check": "registry /%61pp.js is not served",
+     "observed": "status404"
+    },
+    {
+     "check": "fixture /%72egistry.html is not served",
+     "observed": "status404"
+    },
+    {
+     "check": "registry /browser/adapters/registry/%2e%2e/index.js is not served",
+     "observed": "status404"
+    },
+    {
+     "check": "registry /%2e%2e/backend/read_api.py is not served",
+     "observed": "status404"
+    },
+    {
+     "check": "registry /browser/package.json is not served",
+     "observed": "status404"
+    },
+    {
+     "check": "fixture /fixtures/catalog-v0.1.json is not served",
+     "observed": "status404"
+    },
+    {
+     "check": "registry empty query marker equals no query",
+     "observed": "empty_query"
+    },
+    {
+     "check": "registry non-empty static query rejected",
+     "observed": "query"
+    },
+    {
+     "check": "registry POST is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "registry PUT is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "registry PATCH is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "registry DELETE is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "registry OPTIONS is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "fixture empty query marker equals no query",
+     "observed": "empty_query"
+    },
+    {
+     "check": "fixture non-empty static query rejected",
+     "observed": "query"
+    },
+    {
+     "check": "fixture POST is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "fixture PUT is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "fixture PATCH is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "fixture DELETE is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "fixture OPTIONS is read-only 405",
+     "observed": "status405"
+    },
+    {
+     "check": "unavailable Registry is 503 without fixture fallback",
+     "observed": "unavailable"
+    }
+   ],
+   "observed_kinds": {
+    "alias": "object {alias:int, canonical:int, same_bytes:bool}; ok == alias 200 and same_bytes",
+    "status404": "int; ok == (404)",
+    "status405": "int; ok == (405)",
+    "empty_query": "object {plain:int, marked:int}; ok requires marked 200",
+    "query": "string '?x=1' (status not recorded by the producer)",
+    "unavailable": "object {status:int}; ok requires 503"
+   }
+  },
+  "js": {
+   "tests": 46,
+   "pass": 46,
+   "fail": 0
+  },
+  "windows_only": {
+   "os": [
+    "windows"
+   ],
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 32
+   },
+   "partition": {
+    "handle_walker": 19,
+    "generation_store": 13
+   }
+  },
+  "schemas": {
+   "environment": [
+    "platform",
+    "python",
+    "machine",
+    "head",
+    "worktree_clean",
+    "core.autocrlf",
+    "github_run",
+    "runner"
+   ],
+   "suite": [
+    "gate",
+    "tests_run",
+    "counts",
+    "inventory",
+    "environment",
+    "results",
+    "problems",
+    "verdict"
+   ],
+   "result_row": [
+    "id",
+    "kind",
+    "outcome",
+    "detail",
+    "seconds"
+   ],
+   "fixtures": [
+    "gate",
+    "environment",
+    "files",
+    "catalog_fingerprint",
+    "preview_status",
+    "preview_source_revision",
+    "problems",
+    "verdict"
+   ],
+   "http": [
+    "gate",
+    "environment",
+    "checks",
+    "counts",
+    "problems",
+    "verdict"
+   ],
+   "http_check": [
+    "check",
+    "ok",
+    "observed"
+   ],
+   "js": [
+    "tests",
+    "pass",
+    "fail",
+    "skipped",
+    "todo",
+    "cancelled",
+    "head",
+    "os",
+    "github_run"
+   ],
+   "windows_only": [
+    "gate",
+    "tests_run",
+    "counts",
+    "partition",
+    "environment",
+    "results",
+    "problems",
+    "verdict"
+   ]
+  }
+ },
+ "evidence_contract": {
+  "payload": {
+   "record": "toolvault-c4-evidence",
+   "version": 3,
+   "keys": [
+    "record",
+    "version",
+    "suite",
+    "os",
+    "source_sha",
+    "manifest_version",
+    "manifest_sha256",
+    "thresholds_version",
+    "thresholds_sha256",
+    "process",
+    "results",
+    "constituents (fast)",
+    "environment (workload)"
+   ],
+   "rule": "immutable producer bytes; never contain their own artifact ID, ZIP digest or any post-upload provenance; never rewritten after upload"
+  },
+  "archive": {
+   "artifact_name": "c4-evidence-{suite}-{os}",
+   "member_path": "c4-evidence-{suite}-{os}.json",
+   "rule": "exactly one member per artifact, no directories, duplicates, absolute or parent paths"
+  },
+  "envelope": {
+   "envelope": "toolvault-c4-collector-envelope",
+   "version": 1,
+   "owner": "collector (outside the payload)",
+   "fields": {
+    "synthetic": "bool",
+    "repository": "str",
+    "head_sha": "40 hex",
+    "collector": "{name, source_commit, schema_version, collected_at}",
+    "runs": "[{run_id, workflow, event, run_attempt, conclusion}]",
+    "jobs": "[{job_id, run_id, run_attempt, name, suite, os, head_sha, conclusion}]",
+    "artifacts": "[{artifact_id, name, job_id, suite, os, zip_sha256, zip_bytes, members:[{path, sha256, bytes}]}]"
+   },
+   "binding": "validator rehashes each supplied ZIP and its member bytes, then binds payload suite/OS/source SHA/contracts to the envelope's job/artifact; attempt 1 only"
+  },
+  "trust_boundary": "A caller-supplied envelope (synthetic:false or any method string) is NOT proof of external authentication. Until a trusted GitHub collector and its independent verification boundary are implemented and authorized, the offline validator never returns ACCEPT: synthetic envelopes give CONTROL_PASS (exit 3); claimed real envelopes give NOT_COMPLETE (exit 1).",
+  "collector_design": "fixed by C4-I0.1-A1 review §'exact I1 collector contract' items 1-8; not implemented in I0.2",
+  "workload_environment": "required (see threshold contract runner_environment_required)"
+ },
+ "vector_subcases": {
+  "per_os": 329,
+  "note": "subcase IDs, not HTTP requests",
+  "by_scenario": {
+   "A-05": 75,
+   "A-06": 7,
+   "A-01": 86,
+   "A-07": 9,
+   "A-09": 36,
+   "D-03": 44,
+   "D-06": 58,
+   "D-07": 14
+  }
+ },
+ "profiles": {
+  "FULL-A": {
+   "mandatory": true,
+   "suite": "workload",
+   "unit": "tool_family rows",
+   "units": 25000,
+   "total_rows": 200003,
+   "rows": {
+    "tool_family": 25000,
+    "family_category": 49999,
+    "tool_package": 25000,
+    "evidence": 25000,
+    "claim": 25000,
+    "file_candidate": 25000,
+    "package_candidate": 25000,
+    "provenance": 3,
+    "registry_meta": 1
+   },
+   "recipe": {
+    "plan_section": "2.1",
+    "generation_id": "c4-full-a",
+    "root_id": "c4h-root",
+    "built_at": "c4h-built",
+    "family": "family-{i:05d}, i=0..24999",
+    "display_name": "Tool {i:05d} {W} [gA]",
+    "description_length": "40 + (i*37 mod 121)",
+    "categories": "cat-((i+j) mod 200), j=0..(i mod 3)",
+    "packages": "family-00000:30, family-00001:31, families 2..24940:1",
+    "evidence": "family-00002:100, family-00003:21, families 4..24882:1",
+    "claims": "clm-(i) REPORTED, evidence null",
+    "candidates": "lib/d{k%250:03d}/c4h-path-{k:05d}.py",
+    "package_candidates": "(pkg-k, cand-k, MANUAL_REVIEW, null)"
+   },
+   "recipe_sha256": "ac63f41c83c75ba38abf31f7cba34c4a813c3720f9966a29ffccc97c84699fbb"
+  },
+  "FULL-B": {
+   "mandatory": true,
+   "suite": "workload",
+   "unit": "tool_family rows",
+   "units": 24750,
+   "total_rows": 198489,
+   "rows": {
+    "tool_family": 24750,
+    "family_category": 49500,
+    "tool_package": 24809,
+    "evidence": 24867,
+    "claim": 24750,
+    "file_candidate": 25000,
+    "package_candidate": 24809,
+    "provenance": 3,
+    "registry_meta": 1
+   },
+   "recipe": {
+    "plan_section": "2.2",
+    "generation_id": "c4-full-b",
+    "removes": "families 24750..24999 and dependents",
+    "renames": "i = 19k+3, k=0..1249",
+    "tag": "[gB]"
+   },
+   "recipe_sha256": "62284596b1656a7168fac168b7cf7dffe0d6f2fd78ab2cada0626c293553a078"
+  },
+  "FULL-A2": {
+   "mandatory": true,
+   "suite": "workload",
+   "unit": "tool_family rows",
+   "units": 25000,
+   "total_rows": 200003,
+   "recipe": {
+    "plan_section": "2.5",
+    "generation_id": "c4-full-a2",
+    "content": "exact FULL-A records"
+   },
+   "recipe_sha256": "4a3bf92cd385ebd081aca60c289cbde18aae28829f6a9ef9f80c797b14df496d"
+  },
+  "FULL-B2": {
+   "mandatory": true,
+   "suite": "workload",
+   "unit": "tool_family rows",
+   "units": 24750,
+   "total_rows": 198489,
+   "recipe": {
+    "plan_section": "2.5",
+    "generation_id": "c4-full-b2",
+    "content": "exact FULL-B records"
+   },
+   "recipe_sha256": "54bcb8dfb136c8556c4f1061170a73f40c19f5f266756c792d7fa6f4e7ea94d0"
+  },
+  "W-OBS-25K": {
+   "mandatory": true,
+   "suite": "workload",
+   "unit": "intake observations",
+   "units": 25000,
+   "total_rows": 24753,
+   "rows": {
+    "file_candidate": 24750,
+    "provenance": 2,
+    "registry_meta": 1
+   },
+   "recipe": {
+    "plan_section": "2.4",
+    "source_id": "c4h-obs-source",
+    "root_id": "c4h-obs-root",
+    "operation_id": "c4h-obs-op-a",
+    "directories": "d{j:03d}, j=0..249, ordinal 100j",
+    "files": "d{j:03d}/f{m:02d}.py, m=0..98, ordinal 100j+1+m, size 1000+ordinal",
+    "volume_serial": 196,
+    "file_id": "{ordinal+1:032x}"
+   },
+   "recipe_sha256": "477e5dc616beebe948e815876ad28422142aff83da42b027d9d0a056b38115b8"
+  },
+  "W-OBS-B": {
+   "mandatory": true,
+   "suite": "workload",
+   "unit": "intake observations",
+   "units": 25000,
+   "recipe": {
+    "plan_section": "2.4",
+    "operation_id": "c4h-obs-op-b",
+    "change": "files m==0: size+1 (250)",
+    "rollback": "c4h-obs-op-a2 -> A content, epoch 3"
+   },
+   "recipe_sha256": "43e593635d893e1632deb8ff60756d6a9c8c792ab5d8252d528769de0501a966"
+  },
+  "LEAN": {
+   "mandatory": false,
+   "suite": "diagnostic",
+   "unit": "tool_family rows",
+   "units": 25000,
+   "total_rows": 75005,
+   "recipe": {
+    "plan_section": "2.3"
+   },
+   "recipe_sha256": "cc86eab7a300bffa5568f41e1f46fbcb9be98ebffa392002fcb8c44ee25b1672"
+  },
+  "FX-UI": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "2.6",
+    "builder": "tests/toolvault_c4_support.py:fx_ui",
+    "families": 300,
+    "public_control": {
+     "field": "tool_family.display_name",
+     "token": "c4p-public-name"
+    }
+   },
+   "recipe_sha256": "5b35636ed9fa0c7af871af119e3ddce42d29e1f3f7a874f77d214fa903bb30a5"
+  },
+  "GEN-B": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "2.6",
+    "builder": "tests/toolvault_c4_support.py:gen_small",
+    "generations": [
+     "A",
+     "B",
+     "A2",
+     "B2"
+    ]
+   },
+   "recipe_sha256": "f126522f36e920210ddb802cebcdfbb35aead204e0a34d9e4cce69f41526c670"
+  },
+  "FX-BOUND": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "2.6",
+    "builder": "tests/toolvault_c4_support.py:fx_bound"
+   },
+   "recipe_sha256": "0ddff7a001d6d003d0f07d8e7b8741727d208bfa855ca55ef891780654e13863"
+  },
+  "FX-WORST": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "2.6",
+    "builder": "future I1",
+    "families": 120,
+    "evidence_family": "wev-"
+   },
+   "recipe_sha256": "236880ec2ee749b6888e53f1bebb1e21e0f10f72df88cae24124d4f01e5b4e1c"
+  },
+  "FX-URI": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "2.6",
+    "builder": "future I1",
+    "matching": 130,
+    "decoys": 10
+   },
+   "recipe_sha256": "e60057f0be061b08feb0edbf763f2f16dadeeae07d29b7cb10299ef622c49830"
+  },
+  "FX-CAN": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "2.6",
+    "builder": "fx_ui + hidden canaries",
+    "public_control": {
+     "field": "tool_family.display_name",
+     "token": "c4p-public-name"
+    }
+   },
+   "recipe_sha256": "c31b697ac560949a21c49dd315d7270da77ab5d001fada014391e670e4bd05a3"
+  },
+  "OBS-SMALL": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "1.2",
+    "builder": "tests/test_toolvault_generation_store.py:synthetic_batch",
+    "evidence_class": "H-REAL"
+   },
+   "recipe_sha256": "fdf3254f185fcb7f78845439b992d62f185941d8e067e8bed047b97ed69ba3a5"
+  },
+  "FIXTURE-CATALOG": {
+   "mandatory": true,
+   "suite": "fast",
+   "unit": "small fixture",
+   "recipe": {
+    "plan_section": "3.3.2",
+    "builder": "toolvault/fixtures/catalog-v0.1.json (fixture provider)"
+   },
+   "recipe_sha256": "37437a88cbe41c986f3a34d24fb15ff140caf74c3b24d71c4da2436e8876fb06"
+  }
+ },
+ "scenarios": [
+  {
+   "id": "A-01",
+   "title": "GET/HEAD parity",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A01-OK-01",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-02",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-03",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-04",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-05",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-06",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-07",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-08",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-09",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-11",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-12",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-13",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-14",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-15",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-16",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-17",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-OK-18",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "FIXTURE",
+     "profiles": [
+      "FIXTURE-CATALOG"
+     ]
+    },
+    {
+     "id": "A01-OK-19",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "FIXTURE",
+     "profiles": [
+      "FIXTURE-CATALOG"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P8",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P9",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P11",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P12",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P13",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P14",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P15",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-P16",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-19",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-20",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-21",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-22",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-23",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-24",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-25",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-26",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-27",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-28",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-29",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-31",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-32",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-33",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-34",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-35",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-36",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-37",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-38",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-39",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-40",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-41",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-42",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-43",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-44",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-45",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-46",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-47",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-54",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-55",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-56",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-57",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-58",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-59",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-60",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-61",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-62",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-63",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-64",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-65",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-66a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-66b",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-67a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-67b",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-67c",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-67d",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-67e",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-68",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-69",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "A01-ERR-V-70",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-02",
+   "title": "Security headers on application responses",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A02-HSWITCH",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "FX-BOUND",
+      "FX-URI"
+     ],
+     "assertions": [
+      "A02-200-CSP",
+      "A02-200-NOSNIFF",
+      "A02-200-NOSTORE",
+      "A02-200-XFO",
+      "A02-200-REFERRER",
+      "A02-400-CSP",
+      "A02-400-NOSNIFF",
+      "A02-400-NOSTORE",
+      "A02-400-XFO",
+      "A02-400-REFERRER",
+      "A02-403-CSP",
+      "A02-403-NOSNIFF",
+      "A02-403-NOSTORE",
+      "A02-403-XFO",
+      "A02-403-REFERRER",
+      "A02-404-CSP",
+      "A02-404-NOSNIFF",
+      "A02-404-NOSTORE",
+      "A02-404-XFO",
+      "A02-404-REFERRER",
+      "A02-405-CSP",
+      "A02-405-NOSNIFF",
+      "A02-405-NOSTORE",
+      "A02-405-XFO",
+      "A02-405-REFERRER",
+      "A02-409-CSP",
+      "A02-409-NOSNIFF",
+      "A02-409-NOSTORE",
+      "A02-409-XFO",
+      "A02-409-REFERRER",
+      "A02-413-CSP",
+      "A02-413-NOSNIFF",
+      "A02-413-NOSTORE",
+      "A02-413-XFO",
+      "A02-413-REFERRER",
+      "A02-414-CSP",
+      "A02-414-NOSNIFF",
+      "A02-414-NOSTORE",
+      "A02-414-XFO",
+      "A02-414-REFERRER"
+     ]
+    },
+    {
+     "id": "A02-HREAL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "A02-200-CSP",
+      "A02-200-NOSNIFF",
+      "A02-200-NOSTORE",
+      "A02-200-XFO",
+      "A02-200-REFERRER",
+      "A02-503-CSP",
+      "A02-503-NOSNIFF",
+      "A02-503-NOSTORE",
+      "A02-503-XFO",
+      "A02-503-REFERRER"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-03",
+   "title": "Ordering and cursor binding",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A03-NAME",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "L1",
+      "L30",
+      "L100",
+      "ORDER",
+      "TERMINAL"
+     ]
+    },
+    {
+     "id": "A03-CATSORT",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "L1",
+      "L30",
+      "L100",
+      "ORDER",
+      "TERMINAL"
+     ]
+    },
+    {
+     "id": "A03-QUERY",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "L1",
+      "L30",
+      "L100",
+      "ORDER",
+      "TERMINAL",
+      "UNICODE-CASEFOLD"
+     ]
+    },
+    {
+     "id": "A03-CATEGORY",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "L1",
+      "L30",
+      "L100",
+      "ORDER",
+      "TERMINAL"
+     ]
+    },
+    {
+     "id": "A03-CATEGORIES",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "L1",
+      "L30",
+      "L100",
+      "BINARY-ORDER",
+      "TERMINAL"
+     ]
+    },
+    {
+     "id": "A03-EVIDENCE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "INLINE-20",
+      "L1",
+      "L30",
+      "L100",
+      "ORDER",
+      "TERMINAL"
+     ]
+    },
+    {
+     "id": "A03-LIMITCHANGE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "CATALOG-LIMIT-CHANGE-200",
+      "EVIDENCE-LIMIT-CHANGE-200",
+      "CATEGORIES-LIMIT-CHANGE-200"
+     ]
+    },
+    {
+     "id": "A03-BOUNDFIELD",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "QUERY-400",
+      "CATEGORY-400",
+      "SORT-400",
+      "EVIDENCE-FAMILY-400",
+      "ROUTE-400"
+     ]
+    },
+    {
+     "id": "A03-STALE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "CATALOG-409",
+      "CATEGORIES-409",
+      "EVIDENCE-409"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-04",
+   "title": "Revision coherence",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A04-ALL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "HEALTH-EQ-CATALOG",
+      "HEALTH-EQ-CATEGORIES",
+      "HEALTH-EQ-DETAIL",
+      "HEALTH-EQ-EVIDENCE",
+      "EXPECTED-REV-CATEGORIES-409",
+      "EXPECTED-REV-DETAIL-409",
+      "EXPECTED-REV-EVIDENCE-409",
+      "CATALOG-EXPECTED-REV-400",
+      "HEALTH-EXPECTED-REV-400",
+      "PRECEDENCE-P13-P16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-05",
+   "title": "Application error matrix (Table V)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "V-P1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P8",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P9",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P11",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-P12",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-P13",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-P14",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P15",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P16",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-P17",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-P18",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-19",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-20",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-21",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-22",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-23",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-24",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-25",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-26",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-27",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-28",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-29",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-31",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-32",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-33",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-34",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-35",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-36",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-37",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-38",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-39",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-40",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-41",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-42",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-43",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-44",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-45",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-46",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-47",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-48",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-49",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-50",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-51",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-52",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-53",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "V-54",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-55",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-56",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-57",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-58",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-59",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ]
+    },
+    {
+     "id": "V-60",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "V-61",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "V-62",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "V-63",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "V-64",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "V-65",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "V-66a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "V-66b",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "V-67a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-67b",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-67c",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-67d",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-67e",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-68",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-69",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ]
+    },
+    {
+     "id": "V-70",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-06",
+   "title": "URI boundaries",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A06-N1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A06-N2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A06-R1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A06-R2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A06-T1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A06-I1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    },
+    {
+     "id": "A06-Q1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-URI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-07",
+   "title": "JSON body cap and detail limits",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A07-W100",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "A07-W30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "A07-WEV100",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "A07-WEV30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-WORST"
+     ]
+    },
+    {
+     "id": "A07-PKG30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "A07-PKG31",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "A07-CLM30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "A07-CLM31",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    },
+    {
+     "id": "A07-EV21",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-BOUND"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-08",
+   "title": "Read-only intervals",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A08-HSWITCH",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "MANIFEST-BEFORE",
+      "MANIFEST-AFTER",
+      "GEN-FILES-SHA",
+      "GEN-FILES-MTIME",
+      "DIR-LISTING",
+      "NO-JOURNAL",
+      "INTERVALS-ALL-MODULES"
+     ]
+    },
+    {
+     "id": "A08-HREAL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "MANIFEST-BEFORE",
+      "MANIFEST-AFTER",
+      "GEN-FILES-SHA",
+      "GEN-FILES-MTIME",
+      "CONTROL-SHA",
+      "DIR-LISTING",
+      "NO-JOURNAL",
+      "INTERVALS-ALL-MODULES"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-09",
+   "title": "Static allow-list (Table S)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "S01",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S02",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S03",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S04",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S05",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S06",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S07",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S08",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S09",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S11",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S12",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S13",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S14",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S15",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S16",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S17",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S18",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S19",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S20",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S21",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S22",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S23",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S24",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S25",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S26",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S27",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S28",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S29",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S30",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S31",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S32",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "S33",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "FIXTURE",
+     "profiles": [
+      "FIXTURE-CATALOG"
+     ]
+    },
+    {
+     "id": "S34",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "FIXTURE",
+     "profiles": [
+      "FIXTURE-CATALOG"
+     ]
+    },
+    {
+     "id": "S35",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "FIXTURE",
+     "profiles": [
+      "FIXTURE-CATALOG"
+     ]
+    },
+    {
+     "id": "S36",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "FIXTURE",
+     "profiles": [
+      "FIXTURE-CATALOG"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-10",
+   "title": "Keep-alive framing",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A10-TRANSCRIPT",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "REQUESTS-100",
+      "FRAMING",
+      "ORDER",
+      "NO-UNEXPECTED-CLOSE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-11",
+   "title": "Chromium core journey",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A11-JOURNEY",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "INITIAL-LOAD-30",
+      "LOAD-NEXT-1",
+      "LOAD-NEXT-2",
+      "LOAD-NEXT-3",
+      "LOAD-NEXT-4",
+      "LOAD-NEXT-5",
+      "LOAD-NEXT-6",
+      "LOAD-NEXT-7",
+      "LOAD-NEXT-8",
+      "LOAD-NEXT-9",
+      "TERMINAL-NO-REQUEST",
+      "CARDS-300-ORDER",
+      "SEARCH",
+      "CATEGORY",
+      "SORT",
+      "DETAIL-FAM-002",
+      "EVIDENCE-CONTINUATION-80",
+      "BACK",
+      "FOCUS",
+      "NO-CONSOLE-ERROR",
+      "NO-CSP-VIOLATION",
+      "REQUEST-ALLOWLIST"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-12",
+   "title": "Chromium revision change and recovery",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A12-RETAINED",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "SETTLED-A",
+      "SELECT-200",
+      "SWITCH-ACK",
+      "RESELECT-409",
+      "CHANGED-MESSAGE",
+      "RELOAD-B-ONLY"
+     ]
+    },
+    {
+     "id": "A12-REMOVED",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "SETTLED-A",
+      "SWITCH-ACK",
+      "SELECT-REMOVED-404",
+      "RECOVERY-STATE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-13",
+   "title": "Chromium error states",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A13-503",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "UNAVAILABLE-SHOWN",
+      "NO-DATA"
+     ]
+    },
+    {
+     "id": "A13-EMPTY",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PUBLISH",
+      "RETRY",
+      "EMPTY-CATALOG"
+     ]
+    },
+    {
+     "id": "A13-413",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ],
+     "assertions": [
+      "DISPLAY-BOUND-STATE",
+      "NO-FABRICATED-PACKAGES",
+      "LIST-USABLE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A-15",
+   "title": "Compatibility gate (constituent evidence required)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A15-GATE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": [],
+     "assertions": [
+      "SUITE",
+      "FIXTURES",
+      "HTTP",
+      "JS"
+     ]
+    }
+   ],
+   "requires_constituents": true
+  },
+  {
+   "id": "C-01a",
+   "title": "Pinned reader survives switch",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-01a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "PAUSED-AFTER-PIN-A",
+      "SWITCH-ACK",
+      "R1-EXACT-A",
+      "PIN-RELEASED",
+      "R2-EXACT-B"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-01b",
+   "title": "Pinned reader survives publication",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-01b",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PAUSED-AFTER-PIN-A",
+      "INGEST-B",
+      "R1-REVISION-A-EMPTY",
+      "R1-EPOCH-1",
+      "R2-REVISION-B",
+      "R2-EPOCH-2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-02",
+   "title": "Simultaneous readers, 15 switches, 400 records",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-02",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "schedule": {
+      "records": 400,
+      "workers": 8,
+      "per_worker": 50,
+      "worker_exceptions": 0,
+      "switch_after": [
+       25,
+       50,
+       75,
+       100,
+       125,
+       150,
+       175,
+       200,
+       225,
+       250,
+       275,
+       300,
+       325,
+       350,
+       375
+      ],
+      "switch_sequence": [
+       "B",
+       "A2",
+       "B2",
+       "A",
+       "B",
+       "A2",
+       "B2",
+       "A",
+       "B",
+       "A2",
+       "B2",
+       "A",
+       "B",
+       "A2",
+       "B2"
+      ],
+      "generations": [
+       "A",
+       "B",
+       "A2",
+       "B2"
+      ],
+      "allowed_statuses": [
+       200,
+       409
+      ],
+      "open_pins_end": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "C-03",
+   "title": "Publication during pagination",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-03",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "PAGES-1-3-A",
+      "SWITCH-ACK",
+      "PAGE-4-STALE-CURSOR-409",
+      "CATEGORIES-STALE-REVISION-409",
+      "RESTART-B-EXACT"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-04",
+   "title": "Publication during detail and evidence",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-04",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "DETAIL-A-200",
+      "INLINE-20",
+      "SWITCH-ACK",
+      "EVIDENCE-STALE-CURSOR-409",
+      "DETAIL-STALE-REVISION-409"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-05a",
+   "title": "A to B to A2 (H-SWITCH, UI)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-05a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "A2-REVISION-DIFFERS",
+      "A2-CONTENT-EQ-A",
+      "A-CURSOR-409",
+      "A-EXPECTED-409",
+      "UI-CHANGED",
+      "UI-RELOAD-A2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-05b",
+   "title": "A to B to A2 (H-REAL rollback)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-05b",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CONTENT-SHA-EQ",
+      "GENERATION-DIFFERS",
+      "REVISION-DIFFERS",
+      "EPOCH-3",
+      "CATEGORIES-STALE-409"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-06",
+   "title": "Stale cursor recovery in the UI",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-06",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "GEN-B"
+     ],
+     "assertions": [
+      "SETTLED-A",
+      "SWITCH-ACK",
+      "LOAD-NEXT-STALE",
+      "ROWS-REMOVED",
+      "RELOAD-PAGE1-B"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-07",
+   "title": "Publication failure by raised exception",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-07-after_build",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PHASE-REACHED",
+      "READERS-ORACLE",
+      "POINTER-ORACLE",
+      "STATE-ORACLE",
+      "RETRY-ORACLE",
+      "PINS-RELEASED"
+     ]
+    },
+    {
+     "id": "C-07-before_seal",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PHASE-REACHED",
+      "READERS-ORACLE",
+      "POINTER-ORACLE",
+      "STATE-ORACLE",
+      "RETRY-ORACLE",
+      "PINS-RELEASED"
+     ]
+    },
+    {
+     "id": "C-07-after_seal",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PHASE-REACHED",
+      "READERS-ORACLE",
+      "POINTER-ORACLE",
+      "STATE-ORACLE",
+      "RETRY-ORACLE",
+      "PINS-RELEASED"
+     ]
+    },
+    {
+     "id": "C-07-before_pointer_commit",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PHASE-REACHED",
+      "READERS-ORACLE",
+      "POINTER-ORACLE",
+      "STATE-ORACLE",
+      "RETRY-ORACLE",
+      "PINS-RELEASED"
+     ]
+    },
+    {
+     "id": "C-07-after_pointer_commit",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PHASE-REACHED",
+      "READERS-ORACLE",
+      "POINTER-ORACLE",
+      "STATE-ORACLE",
+      "RETRY-ORACLE",
+      "PINS-RELEASED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-08",
+   "title": "Process crash at publication phase",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-08-after_build",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CHILD-READY",
+      "CHILD-KILLED",
+      "NO-SURVIVING-WRITER",
+      "RECOVER-REPORT",
+      "ONE-ACTIVE",
+      "LEDGER-EPOCH",
+      "READERS-ORACLE",
+      "RETRY-ORACLE"
+     ]
+    },
+    {
+     "id": "C-08-before_seal",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CHILD-READY",
+      "CHILD-KILLED",
+      "NO-SURVIVING-WRITER",
+      "RECOVER-REPORT",
+      "ONE-ACTIVE",
+      "LEDGER-EPOCH",
+      "READERS-ORACLE",
+      "RETRY-ORACLE"
+     ]
+    },
+    {
+     "id": "C-08-after_seal",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CHILD-READY",
+      "CHILD-KILLED",
+      "NO-SURVIVING-WRITER",
+      "RECOVER-REPORT",
+      "ONE-ACTIVE",
+      "LEDGER-EPOCH",
+      "READERS-ORACLE",
+      "RETRY-ORACLE"
+     ]
+    },
+    {
+     "id": "C-08-before_pointer_commit",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CHILD-READY",
+      "CHILD-KILLED",
+      "NO-SURVIVING-WRITER",
+      "RECOVER-REPORT",
+      "ONE-ACTIVE",
+      "LEDGER-EPOCH",
+      "READERS-ORACLE",
+      "RETRY-ORACLE"
+     ]
+    },
+    {
+     "id": "C-08-after_pointer_commit",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CHILD-READY",
+      "CHILD-KILLED",
+      "NO-SURVIVING-WRITER",
+      "RECOVER-REPORT",
+      "ONE-ACTIVE",
+      "LEDGER-EPOCH",
+      "READERS-ORACLE",
+      "RETRY-ORACLE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-09",
+   "title": "Active generation unavailable",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-09a",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "QUIESCENT",
+      "DELETED",
+      "NEW-PINS-503",
+      "NO-FALLBACK",
+      "INGEST-REJECTED",
+      "RECOVER-REJECTED",
+      "TEARDOWN"
+     ]
+    },
+    {
+     "id": "C-09b-L",
+     "os": [
+      "linux"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PIN-HELD",
+      "UNLINK-OK",
+      "R1-200-A",
+      "LATER-503",
+      "INGEST-REJECTED",
+      "RECOVER-REJECTED"
+     ]
+    },
+    {
+     "id": "C-09b-W",
+     "os": [
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "PIN-HELD",
+      "UNLINK-DENIED",
+      "R1-200-A",
+      "QUIESCENT-DELETE",
+      "LATER-503",
+      "INGEST-REJECTED",
+      "RECOVER-REJECTED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-10",
+   "title": "Active generation corrupted (quiescent)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "QUIESCENT",
+      "BYTE-CHANGED-VERIFIED",
+      "NEW-PINS-503",
+      "NO-PARTIAL",
+      "NO-FALLBACK",
+      "INGEST-REJECTED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-11",
+   "title": "Control database coexistence (BEGIN IMMEDIATE)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-11",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "LOCK-HELD-3S",
+      "READS-10-200",
+      "LEDGER-A",
+      "PIN-DURATION-RECORDED",
+      "TOTAL-DURATION-RECORDED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-01",
+   "title": "Hidden-field non-disclosure (small)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D01-FXCAN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-CAN"
+     ],
+     "privacy": {
+      "surfaces": [
+       "body:health",
+       "body:catalog",
+       "body:categories",
+       "body:detail",
+       "body:evidence",
+       "body:errors",
+       "headers:health",
+       "headers:catalog",
+       "headers:categories",
+       "headers:detail",
+       "headers:evidence",
+       "headers:errors",
+       "url:catalog",
+       "url:detail",
+       "url:evidence"
+      ],
+      "stored_fields": [
+       "provenance.local_ref_id",
+       "evidence.local_ref_id",
+       "file_candidate.candidate_id",
+       "file_candidate.relative_path",
+       "file_candidate.suffix",
+       "file_candidate.root_id",
+       "file_candidate.size_bytes",
+       "file_candidate.mtime_ns",
+       "registry_meta.root_id",
+       "registry_meta.built_at",
+       "registry_meta.generation_id"
+      ],
+      "input_identities": [],
+      "runtime_identities": [],
+      "public_control": {
+       "field": "tool_family.display_name",
+       "token": "c4p-public-name"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "D-02",
+   "title": "Candidate-only data never exposed",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D02-ALL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "CATALOG-EMPTY",
+      "CATEGORIES-EMPTY",
+      "CANDIDATE-ID-404",
+      "PREVIEW-404",
+      "NO-SOURCES-KEY"
+     ],
+     "privacy": {
+      "surfaces": [
+       "body:health",
+       "body:catalog",
+       "body:categories",
+       "body:detail",
+       "body:errors",
+       "headers:health",
+       "headers:catalog",
+       "headers:categories",
+       "headers:detail",
+       "headers:errors"
+      ],
+      "stored_fields": [
+       "provenance.local_ref_id",
+       "file_candidate.candidate_id",
+       "file_candidate.relative_path",
+       "file_candidate.root_id",
+       "file_candidate.size_bytes",
+       "file_candidate.mtime_ns"
+      ],
+      "input_identities": [
+       "batch.source_id",
+       "batch.root_id",
+       "batch.operation_id",
+       "observation.observation_id",
+       "provenance.provenance_id",
+       "provenance.local_ref_id"
+      ],
+      "runtime_identities": [
+       "store_root_name",
+       "generation_file_name",
+       "generation_id",
+       "store_id"
+      ],
+      "public_control": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "D-03",
+   "title": "Free-text absolute-path rejection",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D03-display_name-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-display_name-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-display_name-3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-display_name-4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-display_name-5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-display_name-6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-display_name-7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-description-7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim-7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-limitation-7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-version_label-7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-claim_value-7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-POS-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    },
+    {
+     "id": "D03-POS-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "D-04",
+   "title": "Fixed error message census",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D04-HSWITCH",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI",
+      "FX-BOUND",
+      "FX-WORST",
+      "FX-URI"
+     ],
+     "assertions": [
+      "MESSAGE-CENSUS",
+      "CODE-CENSUS",
+      "NO-EXCEPTION-TEXT",
+      "NO-SQL",
+      "NO-PATH",
+      "NO-FOREIGN-REVISION"
+     ]
+    },
+    {
+     "id": "D04-HREAL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "OBS-SMALL"
+     ],
+     "assertions": [
+      "MESSAGE-CENSUS",
+      "CODE-CENSUS",
+      "NO-EXCEPTION-TEXT",
+      "NO-SQL",
+      "NO-PATH",
+      "NO-FOREIGN-REVISION"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-05",
+   "title": "Encoded routes and traversal (Table S)",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [],
+   "satisfied_by": "A-09"
+  },
+  {
+   "id": "D-06",
+   "title": "Host and Origin restriction",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D06-H1-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H1-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H1-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H1-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H2-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H2-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H2-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H2-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H3-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H3-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H3-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H3-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H4-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H4-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H4-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H4-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H5-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H5-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H5-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H5-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H6-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H6-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H6-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H6-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H7-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H7-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H7-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H7-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H8-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H8-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H8-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-H8-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O1-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O1-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O1-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O1-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O2-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O2-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O2-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O2-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O3-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O3-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O3-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O3-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O4-GETAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O4-HEADAPI",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O4-GETSTATIC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-O4-POST405",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A1-NOORIGIN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A1-MATCH",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A1-MATCHUPPER",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A2-NOORIGIN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A2-MATCH",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A2-MATCHUPPER",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A3-NOORIGIN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A3-MATCH",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-A3-MATCHUPPER",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D06-PREC",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-07",
+   "title": "Non-mutating behaviour",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D07-MPOST-KNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MPOST-UNKNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MPUT-KNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MPUT-UNKNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MPATCH-KNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MPATCH-UNKNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MDELETE-KNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MDELETE-UNKNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MOPTIONS-KNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-MOPTIONS-UNKNOWN",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-TE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-CL5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-CLX",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    },
+    {
+     "id": "D07-CLNEG",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-UI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-08a",
+   "title": "Loopback-only bind",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D08A-BIND",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": [],
+     "assertions": [
+      "GETSOCKNAME-127.0.0.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-09",
+   "title": "No request or content logging",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D09-ALL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-CAN"
+     ],
+     "assertions": [
+      "NORMAL-TRAFFIC-SILENT",
+      "RESET-TRACEBACKS-KNOWN",
+      "NO-CANARY-IN-LOGS",
+      "HARNESS-LOG-SEPARATE"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-10",
+   "title": "Browser exposure",
+   "kind": "mandatory",
+   "suite": "fast",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D10-ALL",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FX-CAN"
+     ],
+     "assertions": [
+      "ALL-JOURNEYS-EXECUTED",
+      "URL-ALLOWLIST"
+     ],
+     "privacy": {
+      "surfaces": [
+       "dom:text",
+       "dom:attributes",
+       "console",
+       "network_body:catalog",
+       "network_body:categories",
+       "network_body:detail",
+       "network_body:evidence",
+       "network_body:static",
+       "network_headers",
+       "url"
+      ],
+      "stored_fields": [
+       "provenance.local_ref_id",
+       "evidence.local_ref_id",
+       "file_candidate.candidate_id",
+       "file_candidate.relative_path",
+       "file_candidate.suffix",
+       "file_candidate.root_id",
+       "file_candidate.size_bytes",
+       "file_candidate.mtime_ns",
+       "registry_meta.root_id",
+       "registry_meta.built_at",
+       "registry_meta.generation_id"
+      ],
+      "input_identities": [],
+      "runtime_identities": [],
+      "public_control": {
+       "field": "tool_family.display_name",
+       "token": "c4p-public-name"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-01",
+   "title": "FULL determinism and exact counts",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B01-DETERMINISM",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "assertions": [
+      "TWO-BUILDS",
+      "REVISION-EQ",
+      "FILE-SHA-EQ",
+      "RUNTIME-RECORDED"
+     ],
+     "datasets": true
+    },
+    {
+     "id": "B01-COUNTS",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "assertions": [
+      "TABLE-COUNTS",
+      "META-SINGLETON",
+      "INTEGRITY-OK",
+      "REFERENCES",
+      "ORACLE-FACTS"
+     ],
+     "datasets": true
+    }
+   ]
+  },
+  {
+   "id": "B-02",
+   "title": "FULL build cost and size",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B02-BUILD-1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "values": [
+      "T1",
+      "T2"
+     ]
+    },
+    {
+     "id": "B02-BUILD-2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "values": [
+      "T1",
+      "T2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B-03",
+   "title": "Pin acquisition cost",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B03-F",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T3-F"
+    },
+    {
+     "id": "B03-R",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "W-OBS-25K"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T3-R"
+    }
+   ]
+  },
+  {
+   "id": "B-04",
+   "title": "Route latency at scale (16 cells)",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B04-H1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T4",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T4",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T4",
+     "json_bound": true
+    },
+    {
+     "id": "B04-G1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T4",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C4",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C5",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C6",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C7",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C8",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C9",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-C10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T5",
+     "json_bound": true
+    },
+    {
+     "id": "B04-D1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T6",
+     "json_bound": true
+    },
+    {
+     "id": "B04-D2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T6",
+     "json_bound": true
+    },
+    {
+     "id": "B04-E1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T6",
+     "json_bound": true
+    },
+    {
+     "id": "B04-E2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 3,
+      "timed": 30,
+      "statistic": "p95"
+     },
+     "metric": "T6",
+     "json_bound": true
+    },
+    {
+     "id": "B04-MEM-S1",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "values": [
+      "T8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B-05",
+   "title": "Full ordered walk 250 x 100",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B05-WALK",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "values": [
+      "T7"
+     ],
+     "walk": {
+      "pages": 250,
+      "ids": 25000,
+      "limit": 100
+     },
+     "json_bound": true
+    },
+    {
+     "id": "B05-MEM-S2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "values": [
+      "T8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B-06",
+   "title": "C-02 schedule over FULL (C-02F)",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B06-SCHEDULE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A",
+      "FULL-B",
+      "FULL-A2",
+      "FULL-B2"
+     ],
+     "datasets": true,
+     "schedule": {
+      "records": 400,
+      "workers": 8,
+      "per_worker": 50,
+      "worker_exceptions": 0,
+      "switch_after": [
+       25,
+       50,
+       75,
+       100,
+       125,
+       150,
+       175,
+       200,
+       225,
+       250,
+       275,
+       300,
+       325,
+       350,
+       375
+      ],
+      "switch_sequence": [
+       "B",
+       "A2",
+       "B2",
+       "A",
+       "B",
+       "A2",
+       "B2",
+       "A",
+       "B",
+       "A2",
+       "B2",
+       "A",
+       "B",
+       "A2",
+       "B2"
+      ],
+      "generations": [
+       "A",
+       "B",
+       "A2",
+       "B2"
+      ],
+      "allowed_statuses": [
+       200,
+       409
+      ],
+      "open_pins_end": 0
+     },
+     "json_bound": true
+    },
+    {
+     "id": "B06-MEM-S3",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A",
+      "FULL-B",
+      "FULL-A2",
+      "FULL-B2"
+     ],
+     "datasets": true,
+     "values": [
+      "T8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B-07",
+   "title": "Real-store scale (W-OBS-25K)",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B07-INGEST-A",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "W-OBS-25K"
+     ],
+     "datasets": true,
+     "values": [
+      "T10"
+     ]
+    },
+    {
+     "id": "B07-INGEST-B",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "W-OBS-B"
+     ],
+     "datasets": true,
+     "values": [
+      "T10"
+     ]
+    },
+    {
+     "id": "B07-ROLLBACK-A2",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "W-OBS-25K"
+     ],
+     "datasets": true,
+     "values": [
+      "T10-RB"
+     ]
+    },
+    {
+     "id": "B07-CONTROL-SIZE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-REAL",
+     "profiles": [
+      "W-OBS-25K",
+      "W-OBS-B"
+     ],
+     "datasets": true,
+     "values": [
+      "T11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B-08",
+   "title": "Chromium scale timing",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B08-FIRST",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 0,
+      "timed": 10,
+      "statistic": "max"
+     },
+     "metric": "T12a"
+    },
+    {
+     "id": "B08-LOADMORE-600",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "samples": {
+      "warmup": 0,
+      "timed": 10,
+      "statistic": "max"
+     },
+     "metric": "T12b"
+    }
+   ]
+  },
+  {
+   "id": "A-14",
+   "title": "Chromium functional journey at scale",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A14-JOURNEY",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "assertions": [
+      "SETTLED",
+      "FIRST-30",
+      "LOAD-NEXT-20",
+      "CARDS-630-EXACT",
+      "SEARCH",
+      "CATEGORY",
+      "REVISION",
+      "CLEANUP"
+     ],
+     "datasets": true
+    }
+   ]
+  },
+  {
+   "id": "D-01F",
+   "title": "Hidden-field non-disclosure over FULL traffic",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D01F-COVERAGE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "H-SWITCH",
+     "profiles": [
+      "FULL-A"
+     ],
+     "datasets": true,
+     "privacy": {
+      "surfaces": [
+       "body:health",
+       "body:catalog",
+       "body:categories",
+       "body:detail",
+       "body:evidence",
+       "body:errors",
+       "headers:health",
+       "headers:catalog",
+       "headers:categories",
+       "headers:detail",
+       "headers:evidence",
+       "headers:errors",
+       "url:catalog",
+       "url:detail",
+       "url:evidence"
+      ],
+      "stored_fields": [
+       "provenance.local_ref_id",
+       "evidence.local_ref_id",
+       "file_candidate.candidate_id",
+       "file_candidate.relative_path",
+       "file_candidate.suffix",
+       "file_candidate.root_id",
+       "file_candidate.size_bytes",
+       "file_candidate.mtime_ns",
+       "registry_meta.root_id",
+       "registry_meta.built_at",
+       "registry_meta.generation_id"
+      ],
+      "input_identities": [],
+      "runtime_identities": [],
+      "public_control": {
+       "field": "tool_family.display_name",
+       "token": "c4p-public-name"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "D-08b",
+   "title": "Non-loopback probe",
+   "kind": "mandatory",
+   "suite": "workload",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "D08B-PROBE",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": [],
+     "assertions": [
+      "NON-LOOPBACK-ADDRESS",
+      "NOT-CONNECTED"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B-09",
+   "title": "UI growth curve",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B-09",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "B-10",
+   "title": "FULL vs LEAN profile",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "B",
+   "subcases": [
+    {
+     "id": "B-10",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "C-11X",
+   "title": "Reader busy rejection (EXCLUSIVE)",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-11X",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "C-12",
+   "title": "Ledger capacity probe",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "C",
+   "subcases": [
+    {
+     "id": "C-12",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "A-10X",
+   "title": "Protocol framing",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "A",
+   "subcases": [
+    {
+     "id": "A-10X",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "E-01",
+   "title": "B10 instrumented replica",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "E",
+   "subcases": [
+    {
+     "id": "E-01",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "E-02",
+   "title": "Forced late categories",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "E",
+   "subcases": [
+    {
+     "id": "E-02",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "E-03",
+   "title": "Forced late catalog",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "E",
+   "subcases": [
+    {
+     "id": "E-03",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "E-04",
+   "title": "Readiness barrier",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "E",
+   "subcases": [
+    {
+     "id": "E-04",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "E-05",
+   "title": "Reload after E-02",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "E",
+   "subcases": [
+    {
+     "id": "E-05",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "DX-01",
+   "title": "Connection and thread bound",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "DX-01",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "DX-02",
+   "title": "Stdlib and protocol behaviour",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "DX-02",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  },
+  {
+   "id": "DX-03",
+   "title": "Slow reader",
+   "kind": "diagnostic",
+   "suite": "diagnostic",
+   "area": "D",
+   "subcases": [
+    {
+     "id": "DX-03",
+     "os": [
+      "linux",
+      "windows"
+     ],
+     "evidence_class": "NONE",
+     "profiles": []
+    }
+   ]
+  }
+ ],
+ "mandatory_record_count": 832,
+ "mandatory_records_per_os": {
+  "linux": 416,
+  "windows": 416
+ },
+ "mandatory_records_sha256": "b3072887d7d30d1f33e0c0b9366189c7fcc5ad612de1302936d7a9ca1ccc5b58"
+}

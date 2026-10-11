@@ -10,6 +10,7 @@ on:
       - "codex/toolvault-w3-2-skip-policy"
       - "codex/toolvault-c4-i0-foundation"
       - "codex/toolvault-c4-i0-1-hardening"
+      - "codex/toolvault-c4-i0-2-contract-closure"
   workflow_dispatch:
 
 permissions:
