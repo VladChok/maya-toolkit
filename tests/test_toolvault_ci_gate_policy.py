@@ -24,6 +24,8 @@ _spec.loader.exec_module(gate)
 ABI, NTFS = "Windows ABI requires Windows", "Windows NTFS process proof"
 V1_INVENTORY = GATE_PATH.parent / "toolvault_required_tests.v1.json"
 V1_SHA256 = "5f0ee153d10e361d5f001f1d404b89c0a4a2274a038085366f74b1cdee6f765b"
+V2_INVENTORY = GATE_PATH.parent / "toolvault_required_tests.v2.json"
+V2_SHA256 = "21503fd7db15edf9fee8b0597293d8a8c1553daf3594813d34fe1a2386b98fbf"
 POLICY_MODULE = "test_toolvault_ci_gate_policy"
 
 
@@ -53,10 +55,10 @@ class InventoryTests(unittest.TestCase):
 
     def test_seeded_inventory_and_confirmed_partition(self):
         inv = self.inventory
-        self.assertEqual(gate.DEFAULT_INVENTORY.name, "toolvault_required_tests.v2.json")
-        self.assertEqual(inv["version"], 2)
-        self.assertEqual(inv["previous"]["required_sha256"], V1_SHA256)
-        self.assertEqual(len(inv["required"]), 283)
+        self.assertEqual(gate.DEFAULT_INVENTORY.name, "toolvault_required_tests.v3.json")
+        self.assertEqual(inv["version"], 3)
+        self.assertEqual(inv["previous"]["required_sha256"], V2_SHA256)
+        self.assertEqual(len(inv["required"]), 314)
         walker, store = inv["windows_only"]["handle_walker"], inv["windows_only"]["generation_store"]
         self.assertEqual((len(walker), len(store)), (19, 13))
         self.assertTrue(all(i.startswith("test_toolvault_windows_handle_walk.") for i in walker))
@@ -165,7 +167,9 @@ class RequiredPolicyInventoryTests(unittest.TestCase):
     def test_v1_history_preserved_and_v2_is_v1_plus_policy_tests(self):
         v1 = gate.load_inventory(V1_INVENTORY)
         self.assertEqual((v1["version"], v1["required_count"], v1["required_sha256"]), (1, 254, V1_SHA256))
-        v2 = self.inventory
+        v2 = gate.load_inventory(V2_INVENTORY)
+        self.assertEqual((v2["version"], v2["required_count"], v2["required_sha256"]), (2, 283, V2_SHA256))
+        self.assertTrue(set(v2["required"]) <= set(self.inventory["required"]))      # v3 preserves all of v2
         self.assertEqual(v2["windows_only"], v1["windows_only"])
         self.assertEqual(v2["_browser"], v1["_browser"])
         self.assertEqual(sorted(set(v2["required"]) - set(v1["required"])), self.policy_ids())
