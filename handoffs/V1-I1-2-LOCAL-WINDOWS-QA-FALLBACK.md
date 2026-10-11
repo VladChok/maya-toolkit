@@ -1,0 +1,74 @@
+# V1-I1.2 — FRIDAY LOCAL WINDOWS QA FALLBACK
+
+**FROM:** Friday  
+**TO:** Local Windows QA operator / independent verification worker  
+**TYPE:** Recover Playwright browser testing outside broken managed runners  
+**STATUS:** ISSUED / TEST-ONLY / TAKE=0 / PRODUCT UNCHANGED
+
+## Observed infrastructure failures
+
+- PowerShell invocation fails before script execution: `helper_unknown_error: setup refresh had errors`.
+- Independent Node REPL fails before runtime starts: `failed to write kernel assets … (os error 3)`.
+- Bundled dependency configuration reports `26.1007.11041`; physical files and browser availability **not verified**.
+- No diagnostic code, minimal smoke or Inspector browser scenarios actually ran. Root cause remains unknown.
+- UI Architect CONDITIONAL ACCEPT persists, P2-01/P2-02 DEFER, merge blocked.
+
+## Local Windows path: minimum independent smoke
+
+Use **an ordinary local PowerShell process on Windows**, not the broken managed tool. Requires local Git, Python 3, internet to install Python dependencies and Chromium.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$root = Join-Path $env:USERPROFILE 'Downloads\toolvault-qa-i12'
+New-Item -ItemType Directory -Force -Path $root | Out-Null
+Set-Location $root
+git clone --no-checkout https://github.com/VladChok/maya-toolkit.git repo
+git -C repo checkout --detach ba09c7262227e3edc922094c78adb87579da3fe3
+py -3 -m venv .venv
+$python = Join-Path $root '.venv\Scripts\python.exe'
+& $python -m pip install --upgrade pip
+& $python -m pip install playwright
+& $python -m playwright install chromium
+@'
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+out = Path("local-browser-smoke.png").resolve()
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.set_content("<!doctype html><html><body><h1>LOCAL BROWSER SMOKE</h1></body></html>")
+    assert page.locator("h1").inner_text() == "LOCAL BROWSER SMOKE"
+    page.screenshot(path=str(out), full_page=True)
+    print("ENV_READY", "chromium="+browser.version, "screenshot="+str(out))
+    browser.close()
+'@ | Set-Content -Path '.\local_smoke.py' -Encoding UTF8
+& $python .\local_smoke.py
+```
+
+Run **only** the bounded test suite after output explicitly prints `ENV_READY` and `local-browser-smoke.png` exists.
+
+## Repo test pass (after smoke)
+
+From the same PowerShell session:
+```powershell
+Set-Location (Join-Path $root 'repo')
+& $python -m unittest tests.test_toolvault_registry_inspector_v12 -v
+```
+
+This invokes the **existing implementation test suite**. It verifies the local browser/test stack and catches regressions, but **must not alone be counted as independent dynamic product acceptance**. The independent operator must run and document the user-interaction scenarios in `handoffs/V1-I1-2-FRIDAY-DYNAMIC-ACCEPTANCE.md` with fresh screenshots or recordings.
+
+Do **not** run `capture_v1_i1_2.py` without redirecting its output: by design it writes into the committed `handoffs/v1-i1-2-inspector-evidence/` folder. The pinned checkout is detached and should remain unchanged.
+
+## Exit statuses
+
+1. `ENV_READY`: independent Chromium launched, DOM assertion passed, screenshot saved and verified.
+2. `ENV_BLOCKED`: any installation, process start or screenshot write fails. Preserve full stderr + exact command; do not infer product defects.
+3. `DYNAMIC_ACCEPT`: smoke passed **and** an independent tester exercised the required interaction matrix without P0/P1 failures.
+4. `DYNAMIC_FAIL`: concrete reproduced product P0/P1, with reproduction details.
+
+## Constraints
+
+- No changes to `toolvault/ui/`, P12, schema, test expectations or committed evidence.
+- No merge into `main`.
+- Do not put locally generated Python environment files into repo or commit screenshots as product evidence without review.
+- Product commit stays pinned to `ba09c7262227e3edc922094c78adb87579da3fe3`.
