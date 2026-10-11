@@ -1,0 +1,221 @@
+{
+ "cli": [
+  {
+   "mode": "baseline",
+   "envelope": "synthetic",
+   "exit": 3,
+   "verdict": "CONTROL_PASS",
+   "first_problems": []
+  },
+  {
+   "mode": "baseline",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "NOT_COMPLETE",
+   "first_problems": [
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "all-null",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #0 (fast/linux): constituent suite is not a non-empty object (got NoneType)",
+    "FAIL: record #0 (fast/linux): constituent fixtures is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "all-null",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #0 (fast/linux): constituent suite is not a non-empty object (got NoneType)",
+    "FAIL: record #0 (fast/linux): constituent fixtures is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "win-null-suite",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent suite is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "win-null-suite",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent suite is not a non-empty object (got NoneType)",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "win-null-fixtures",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent fixtures is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "win-null-fixtures",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent fixtures is not a non-empty object (got NoneType)",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "win-null-http",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent http is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "win-null-http",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent http is not a non-empty object (got NoneType)",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "win-null-js",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent js is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "win-null-js",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent js is not a non-empty object (got NoneType)",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "win-null-windows_only",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent windows_only is not a non-empty object (got NoneType)"
+   ]
+  },
+  {
+   "mode": "win-null-windows_only",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent windows_only is not a non-empty object (got NoneType)",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "fixtures-unrelated",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent fixtures paths ['unrelated-A', 'unrelated-B'] are not exactly ['toolvault/fixtures/catalog-v0.1.json', 'toolvault/fixtures/sources/sample.py.txt']"
+   ]
+  },
+  {
+   "mode": "fixtures-unrelated",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #1 (fast/windows): constituent fixtures paths ['unrelated-A', 'unrelated-B'] are not exactly ['toolvault/fixtures/catalog-v0.1.json', 'toolvault/fixtures/sources/sample.py.txt']",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "http-24-copies",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #0 (fast/linux): constituent http checks are not a list of {check, ok, observed} objects"
+   ]
+  },
+  {
+   "mode": "http-24-copies",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: record #0 (fast/linux): constituent http checks are not a list of {check, ok, observed} objects",
+    "INCOMPLETE: external collector authentication is not implemented or authorized (C.4-I0.2 trust boundary): a caller-supplied envelope, synthetic:false or a method string is not proof; no ACCEPT is possible from this validator"
+   ]
+  },
+  {
+   "mode": "d02-without-source/operation/observation",
+   "envelope": "synthetic",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: D-02/D02-ALL/linux: input identity batch.source_id not registered/covered",
+    "FAIL: D-02/D02-ALL/linux: input identity batch.operation_id not registered/covered"
+   ]
+  },
+  {
+   "mode": "d02-without-source/operation/observation",
+   "envelope": "claimed-real",
+   "exit": 1,
+   "verdict": "FAIL",
+   "first_problems": [
+    "FAIL: D-02/D02-ALL/linux: input identity batch.source_id not registered/covered",
+    "FAIL: D-02/D02-ALL/linux: input identity batch.operation_id not registered/covered"
+   ]
+  }
+ ],
+ "real_producer": {
+  "linux": {
+   "problems": [],
+   "negative_control": [
+    [
+     "FAIL",
+     "real linux (one HTTP check duplicated): constituent http duplicate check 'registry alias /browser/adapters/registry/%69ndex.js serves the same allow-listed bytes' (2x)"
+    ],
+    [
+     "FAIL",
+     "real linux (one HTTP check duplicated): constituent http missing check 'registry alias /%72egistry.html serves the same allow-listed bytes'"
+    ]
+   ]
+  },
+  "windows": {
+   "problems": [],
+   "negative_control": [
+    [
+     "FAIL",
+     "real windows (one HTTP check duplicated): constituent http duplicate check 'registry alias /browser/adapters/registry/%69ndex.js serves the same allow-listed bytes' (2x)"
+    ],
+    [
+     "FAIL",
+     "real windows (one HTTP check duplicated): constituent http missing check 'registry alias /%72egistry.html serves the same allow-listed bytes'"
+    ]
+   ]
+  }
+ }
+}

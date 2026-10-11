@@ -1,0 +1,71 @@
+diff --git a/.github/workflows/toolvault-ci.yml b/.github/workflows/toolvault-ci.yml
+index a96c9f1..c41f839 100644
+--- a/.github/workflows/toolvault-ci.yml
++++ b/.github/workflows/toolvault-ci.yml
+@@ -10,6 +10,7 @@ on:
+       - "codex/toolvault-w3-2-skip-policy"
+       - "codex/toolvault-c4-i0-foundation"
+       - "codex/toolvault-c4-i0-1-hardening"
++      - "codex/toolvault-c4-i0-2-contract-closure"
+   workflow_dispatch:
+ 
+ permissions:
+diff --git a/tests/test_toolvault_ci_gate_policy.py b/tests/test_toolvault_ci_gate_policy.py
+index f4e28df..e749f9d 100644
+--- a/tests/test_toolvault_ci_gate_policy.py
++++ b/tests/test_toolvault_ci_gate_policy.py
+@@ -27,6 +27,7 @@ V1_SHA256 = "5f0ee153d10e361d5f001f1d404b89c0a4a2274a038085366f74b1cdee6f765b"
+ V2_INVENTORY = GATE_PATH.parent / "toolvault_required_tests.v2.json"
+ V2_SHA256 = "21503fd7db15edf9fee8b0597293d8a8c1553daf3594813d34fe1a2386b98fbf"
+ V3_SHA256 = "2e882bf771dddbedb18793993f95a8043e405f8a695c192e916c72d804f37856"
++V4_SHA256 = "c9d9e376d0c0646428a02330424371b76b0a357dc85cc0162040030c6a9bcb60"
+ POLICY_MODULE = "test_toolvault_ci_gate_policy"
+ 
+ 
+@@ -56,10 +57,10 @@ class InventoryTests(unittest.TestCase):
+ 
+     def test_seeded_inventory_and_confirmed_partition(self):
+         inv = self.inventory
+-        self.assertEqual(gate.DEFAULT_INVENTORY.name, "toolvault_required_tests.v4.json")
+-        self.assertEqual(inv["version"], 4)
+-        self.assertEqual(inv["previous"]["required_sha256"], V3_SHA256)
+-        self.assertEqual(len(inv["required"]), 331)
++        self.assertEqual(gate.DEFAULT_INVENTORY.name, "toolvault_required_tests.v5.json")
++        self.assertEqual(inv["version"], 5)
++        self.assertEqual(inv["previous"]["required_sha256"], V4_SHA256)
++        self.assertEqual(len(inv["required"]), 341)
+         walker, store = inv["windows_only"]["handle_walker"], inv["windows_only"]["generation_store"]
+         self.assertEqual((len(walker), len(store)), (19, 13))
+         self.assertTrue(all(i.startswith("test_toolvault_windows_handle_walk.") for i in walker))
+@@ -170,7 +171,7 @@ class RequiredPolicyInventoryTests(unittest.TestCase):
+         self.assertEqual((v1["version"], v1["required_count"], v1["required_sha256"]), (1, 254, V1_SHA256))
+         v2 = gate.load_inventory(V2_INVENTORY)
+         self.assertEqual((v2["version"], v2["required_count"], v2["required_sha256"]), (2, 283, V2_SHA256))
+-        self.assertTrue(set(v2["required"]) <= set(self.inventory["required"]))      # v4 preserves all of v2
++        self.assertTrue(set(v2["required"]) <= set(self.inventory["required"]))      # v5 preserves all of v2
+         self.assertEqual(v2["windows_only"], v1["windows_only"])
+         self.assertEqual(v2["_browser"], v1["_browser"])
+         self.assertEqual(sorted(set(v2["required"]) - set(v1["required"])), self.policy_ids())
+diff --git a/tools/ci/toolvault_ci_gate.py b/tools/ci/toolvault_ci_gate.py
+index d602c3e..69d907e 100644
+--- a/tools/ci/toolvault_ci_gate.py
++++ b/tools/ci/toolvault_ci_gate.py
+@@ -9,7 +9,7 @@ Subcommands (run from the repository root):
+ 
+ Each subcommand writes a JSON record and exits non-zero on any failure. W3.1: the required tests are listed in
+ the versioned, reviewed inventory tools/ci/toolvault_required_tests.v<N>.json; XFAIL is always a failure. W3.2: every
+-raw SKIP record (test, class/module fixture, subtest) is validated. C.4-I0.1: the default inventory is v4. Synthetic data only:
++raw SKIP record (test, class/module fixture, subtest) is validated. C.4-I0.2: the default inventory is v5. Synthetic data only:
+ tests build their own disposable fixtures under the OS temp directory; nothing outside the checkout or temp is read
+ or written.
+ """
+@@ -39,7 +39,8 @@ WINDOWS_ONLY_REASONS = {"Windows NTFS process proof", "Windows ABI requires Wind
+ # W3.2: explicit default. v1 (254 W3 tests) stays unchanged as history; v2 adds the CI policy regression tests.
+ # C.4-I0: v3 = v2 unchanged + the C.4-I0 support self-checks and acceptance-policy tests.
+ # C.4-I0.1: v4 = v3 unchanged (all 314 IDs) + the C.4-I0.1 hardening self-checks and validator controls.
+-DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v4.json"
++# C.4-I0.2: v5 = v4 unchanged (all 331 IDs) + the C.4-I0.2 contract-closure self-checks and validator controls.
++DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v5.json"
+ # W3.1: confirmed partition of the Windows-only tests (19 handle walker = 6 ABI + 13 NTFS; 13 Generation Store).
+ REQUIRED_PARTITION = {"handle_walker": 19, "generation_store": 13}
+ # W3-A1-01: every outcome except PASS and the inventory's own Windows-only SKIPs rejects the gate. There is

@@ -1,0 +1,213 @@
+[
+ {
+  "finding": "-",
+  "mode": "baseline",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "-",
+  "mode": "baseline",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "all-null",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "all-null",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-suite",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-suite",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-fixtures",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-fixtures",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-http",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-http",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-js",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-js",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-windows_only",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "01",
+  "mode": "win-null-windows_only",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "02",
+  "mode": "fixtures-unrelated",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "02",
+  "mode": "fixtures-unrelated",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "02",
+  "mode": "http-24-copies",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "02",
+  "mode": "http-24-copies",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "03",
+  "mode": "d02-no-input-identities",
+  "attestation": "synthetic",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "problems": []
+ },
+ {
+  "finding": "03",
+  "mode": "d02-no-input-identities",
+  "attestation": "claimed-external",
+  "exit": 0,
+  "verdict": "ACCEPT",
+  "problems": []
+ },
+ {
+  "finding": "03",
+  "mode": "D02-ALL v2 privacy spec",
+  "dynamic_sentinels": [
+   "store_root_name",
+   "generation_file_name",
+   "generation_id",
+   "store_id"
+  ],
+  "hidden_fields": [
+   "provenance.local_ref_id",
+   "file_candidate.candidate_id",
+   "file_candidate.relative_path",
+   "file_candidate.root_id",
+   "file_candidate.size_bytes",
+   "file_candidate.mtime_ns"
+  ],
+  "missing_classes": [
+   "source_id",
+   "operation_id",
+   "observation_id"
+  ]
+ },
+ {
+  "finding": "03",
+  "mode": "pure scanner: batch source/operation/observation IDs on all 10 D02 surfaces",
+  "verdict": "PASS",
+  "hits": 0,
+  "problems": []
+ },
+ {
+  "finding": "04",
+  "mode": "embed ZIP digest into the record it contains (3 rounds)",
+  "rounds": [
+   {
+    "embedded": "sha256:565566a25b2891f2d61756be87741a76b7af96b97eba49fc5debd0f85f8c8c30",
+    "zip_sha256": "sha256:2ac2f98ed363002ff07e012c1c1bc07ccc1ce847458c8453a9291ac073e4a006",
+    "equal": false
+   },
+   {
+    "embedded": "sha256:2ac2f98ed363002ff07e012c1c1bc07ccc1ce847458c8453a9291ac073e4a006",
+    "zip_sha256": "sha256:02a89b97ac38401b6030a12ef7be9de20ebf5ccd1b8921068c77b8bda063b8bc",
+    "equal": false
+   },
+   {
+    "embedded": "sha256:02a89b97ac38401b6030a12ef7be9de20ebf5ccd1b8921068c77b8bda063b8bc",
+    "zip_sha256": "sha256:f7a9cb54f76fe17cf09d283bd893d4fc62ebdb2a0bdf4c772b2558d7f73f4ede",
+    "equal": false
+   }
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+{"run_id": 38177891009, "run_attempt": 1, "event": "push", "head_sha": "3c0b5825cb2180f529cd1c920a397e71fd83192c", "conclusion": "failure",
+ "jobs": [{"name": "Linux (Python, P12 JS, Chromium browser suites)", "job_id": 114584053344, "conclusion": "success"},
+          {"name": "Windows (autocrlf=true, NTFS proofs, full suite)", "job_id": 114584053488, "conclusion": "failure",
+           "failed_step": "Gate - full Python suite", "failure": "ERROR test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected (Locator.click timeout: element not stable, then detached)",
+           "js": "skipped (after failed step)"}],
+ "artifacts": [{"id": 11716242519, "name": "gate-linux", "digest": "sha256:cbae9aae134eb9e7f87f80e571e15afa6ba8fb1edb2e8c30aee03fca98e19e44", "size_in_bytes": 9956},
+               {"id": 11717001653, "name": "gate-windows", "digest": "sha256:909df961520361f7cbd6376a573135ee44517bd27916c7ca31396f16a2a5214f", "size_in_bytes": 12287}],
+ "rerun": "none; this attempt-1 failure is preserved. A new complete workflow run (38178603774) was dispatched per the attempt-1-only rule."}

@@ -1,0 +1,25 @@
+{
+ "gate": "suite-linux",
+ "verdict": "PASS",
+ "counts": {
+  "PASS": 309,
+  "SKIP": 32
+ },
+ "tests_run": 341,
+ "inventory": {
+  "inventory_version": 5,
+  "required": 341,
+  "required_present": 341,
+  "additions": [],
+  "skipped": 32,
+  "skipped_by_kind": {
+   "test": 32
+  },
+  "approved_windows_only_skips": 32
+ },
+ "environment": {
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "note": "local container run (not CI) before commit; content == 3c0b582"
+}

@@ -1,0 +1,7 @@
+{"run_id": 38178603774, "run_attempt": 1, "event": "workflow_dispatch", "head_sha": "3c0b5825cb2180f529cd1c920a397e71fd83192c", "conclusion": "success",
+ "jobs": [{"name": "Linux (Python, P12 JS, Chromium browser suites)", "job_id": 114586186646, "conclusion": "success"},
+          {"name": "Windows (autocrlf=true, NTFS proofs, full suite)", "job_id": 114586186517, "conclusion": "success"}],
+ "artifacts": [{"id": 11717047390, "name": "gate-linux", "digest": "sha256:483f8622c64091be373f490d6fd3a5a0829c3d234bebf9eecb8529f2be0be533", "size_in_bytes": 9925},
+               {"id": 11717261965, "name": "gate-windows", "digest": "sha256:f499ad99d064217601fd5f21b84f3691e1a0aa635e580451d9344477ac413453", "size_in_bytes": 11304}],
+ "js_from_job_logs": {"linux": {"tests": 46, "pass": 46, "fail": 0, "skipped": 0, "cancelled": 0, "todo": 0}, "windows": {"tests": 46, "pass": 46, "fail": 0, "skipped": 0, "cancelled": 0, "todo": 0}},
+ "fetched_with": "gh run download / gh api (owner workstation); ZIP digests from the API, not re-hashed locally"}

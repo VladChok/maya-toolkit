@@ -1,0 +1,837 @@
+2026-10-11T21:48:43.2370070Z Current runner version: '2.337.0'
+2026-10-11T21:48:43.2404354Z ##[group]Runner Image Provisioner
+2026-10-11T21:48:43.2405543Z Hosted Compute Agent
+2026-10-11T21:48:43.2406465Z Version: 20261002.596
+2026-10-11T21:48:43.2407446Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-11T21:48:43.2408670Z Build Date: 2026-10-02T22:28:27Z
+2026-10-11T21:48:43.2409861Z Worker ID: {414daa5e-4862-490b-a348-97b6225a33fe}
+2026-10-11T21:48:43.2411097Z Region: centralus
+2026-10-11T21:48:43.2412129Z Cloud: Azure
+2026-10-11T21:48:43.2412997Z ##[endgroup]
+2026-10-11T21:48:43.2415198Z ##[group]Operating System
+2026-10-11T21:48:43.2416277Z Microsoft Windows Server 2022
+2026-10-11T21:48:43.2417350Z 10.0.20348
+2026-10-11T21:48:43.2418390Z Datacenter
+2026-10-11T21:48:43.2419269Z ##[endgroup]
+2026-10-11T21:48:43.2420154Z ##[group]Runner Image
+2026-10-11T21:48:43.2421117Z Image: windows-2022
+2026-10-11T21:48:43.2422073Z Version: 20261004.326.1
+2026-10-11T21:48:43.2424474Z Included Software: https://github.com/actions/runner-images/blob/win22/20261004.326/images/windows/Windows2022-Readme.md
+2026-10-11T21:48:43.2427385Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261004.326
+2026-10-11T21:48:43.2429125Z ##[endgroup]
+2026-10-11T21:48:43.2430979Z ##[group]GITHUB_TOKEN Permissions
+2026-10-11T21:48:43.2433610Z Contents: read
+2026-10-11T21:48:43.2434549Z Metadata: read
+2026-10-11T21:48:43.2435434Z ##[endgroup]
+2026-10-11T21:48:43.2438325Z Secret source: Actions
+2026-10-11T21:48:43.2439798Z Cache mode: write
+2026-10-11T21:48:43.2441043Z Prepare workflow directory
+2026-10-11T21:48:43.2990867Z Prepare all required actions
+2026-10-11T21:48:43.3060832Z Getting action download info
+2026-10-11T21:48:43.5654313Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-10-11T21:48:43.6713392Z Download action repository 'actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b' (SHA:0b93645e9fea7318ecaed2b359559ac225c90a2b)
+2026-10-11T21:48:43.7987142Z Download action repository 'actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af' (SHA:39370e3970a6d050c480ffad4ff0ed4d3fdee5af)
+2026-10-11T21:48:43.9517774Z Download action repository 'actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882' (SHA:b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882)
+2026-10-11T21:48:44.1818862Z Complete job name: Windows (autocrlf=true, NTFS proofs, full suite)
+2026-10-11T21:48:44.3247446Z ##[group]Run git config --global core.autocrlf true
+2026-10-11T21:48:44.3248307Z git config --global core.autocrlf true
+2026-10-11T21:48:44.3348673Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-10-11T21:48:44.3349613Z env:
+2026-10-11T21:48:44.3350040Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:48:44.3350531Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:48:44.3351015Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:48:44.3351467Z ##[endgroup]
+2026-10-11T21:48:45.1246946Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-10-11T21:48:45.1247907Z with:
+2026-10-11T21:48:45.1248355Z   persist-credentials: false
+2026-10-11T21:48:45.1248924Z   repository: VladChok/maya-toolkit
+2026-10-11T21:48:45.1253281Z   token: ***
+2026-10-11T21:48:45.1253723Z   ssh-strict: true
+2026-10-11T21:48:45.1254176Z   ssh-user: git
+2026-10-11T21:48:45.1254612Z   clean: true
+2026-10-11T21:48:45.1255071Z   sparse-checkout-cone-mode: true
+2026-10-11T21:48:45.1255619Z   fetch-depth: 1
+2026-10-11T21:48:45.1256057Z   fetch-tags: false
+2026-10-11T21:48:45.1256511Z   show-progress: true
+2026-10-11T21:48:45.1256981Z   lfs: false
+2026-10-11T21:48:45.1257408Z   submodules: false
+2026-10-11T21:48:45.1257909Z   set-safe-directory: true
+2026-10-11T21:48:45.1258433Z env:
+2026-10-11T21:48:45.1258859Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:48:45.1259397Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:48:45.1259918Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:48:45.1260463Z ##[endgroup]
+2026-10-11T21:48:45.9941870Z Syncing repository: VladChok/maya-toolkit
+2026-10-11T21:48:45.9944333Z ##[group]Getting Git version info
+2026-10-11T21:48:45.9945555Z Working directory is 'D:\a\maya-toolkit\maya-toolkit'
+2026-10-11T21:48:45.9950666Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-10-11T21:48:45.9952327Z git version 2.56.0.windows.1
+2026-10-11T21:48:45.9956965Z ##[endgroup]
+2026-10-11T21:48:45.9962643Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\71b54c71-6871-4e6d-8f76-d6a5ed896e75\.gitconfig'
+2026-10-11T21:48:45.9965873Z Temporarily overriding HOME='D:\a\_temp\71b54c71-6871-4e6d-8f76-d6a5ed896e75' before making global git config changes
+2026-10-11T21:48:45.9968983Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-11T21:48:45.9972204Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\maya-toolkit\maya-toolkit
+2026-10-11T21:48:46.0044708Z Deleting the contents of 'D:\a\maya-toolkit\maya-toolkit'
+2026-10-11T21:48:46.0048851Z ##[group]Initializing the repository
+2026-10-11T21:48:46.0050881Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\maya-toolkit\maya-toolkit
+2026-10-11T21:48:46.0053416Z Initialized empty Git repository in D:/a/maya-toolkit/maya-toolkit/.git/
+2026-10-11T21:48:46.0057662Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/VladChok/maya-toolkit
+2026-10-11T21:48:46.0061970Z ##[endgroup]
+2026-10-11T21:48:46.0063819Z ##[group]Disabling automatic garbage collection
+2026-10-11T21:48:46.0065716Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-10-11T21:48:46.0069570Z ##[endgroup]
+2026-10-11T21:48:46.0071842Z ##[group]Setting up auth
+2026-10-11T21:48:46.0074125Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-10-11T21:48:46.0079928Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-10-11T21:48:47.1409563Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-11T21:48:47.1717124Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-10-11T21:48:47.6719046Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-10-11T21:48:47.7050256Z ##[endgroup]
+2026-10-11T21:48:47.7075460Z ##[group]Fetching the repository
+2026-10-11T21:48:47.7089803Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3c0b5825cb2180f529cd1c920a397e71fd83192c:refs/remotes/origin/codex/toolvault-c4-i0-2-contract-closure
+2026-10-11T21:48:48.8377399Z From https://github.com/VladChok/maya-toolkit
+2026-10-11T21:48:48.8379754Z  * [new ref]         3c0b5825cb2180f529cd1c920a397e71fd83192c -> origin/codex/toolvault-c4-i0-2-contract-closure
+2026-10-11T21:48:48.8407260Z ##[endgroup]
+2026-10-11T21:48:48.8420734Z ##[group]Determining the checkout info
+2026-10-11T21:48:48.8443769Z ##[endgroup]
+2026-10-11T21:48:48.8445221Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-10-11T21:48:48.8875782Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-10-11T21:48:48.9155038Z ##[group]Checking out the ref
+2026-10-11T21:48:48.9174220Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B codex/toolvault-c4-i0-2-contract-closure refs/remotes/origin/codex/toolvault-c4-i0-2-contract-closure
+2026-10-11T21:48:49.0050270Z Switched to a new branch 'codex/toolvault-c4-i0-2-contract-closure'
+2026-10-11T21:48:49.0082103Z branch 'codex/toolvault-c4-i0-2-contract-closure' set up to track 'origin/codex/toolvault-c4-i0-2-contract-closure'.
+2026-10-11T21:48:49.0165726Z ##[endgroup]
+2026-10-11T21:48:49.0515992Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-10-11T21:48:49.0784814Z 3c0b5825cb2180f529cd1c920a397e71fd83192c
+2026-10-11T21:48:49.0818585Z ##[group]Removing auth
+2026-10-11T21:48:49.0827994Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-10-11T21:48:49.1118983Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-10-11T21:48:49.6106386Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-11T21:48:49.6365672Z http.https://github.com/.extraheader
+2026-10-11T21:48:49.6406754Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-10-11T21:48:49.6745723Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-10-11T21:48:50.1887790Z ##[endgroup]
+2026-10-11T21:48:50.2205617Z ##[group]Run actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
+2026-10-11T21:48:50.2206132Z with:
+2026-10-11T21:48:50.2206363Z   python-version: 3.13
+2026-10-11T21:48:50.2206580Z   check-latest: false
+2026-10-11T21:48:50.2209167Z   token: ***
+2026-10-11T21:48:50.2209367Z   update-environment: true
+2026-10-11T21:48:50.2209602Z   allow-prereleases: false
+2026-10-11T21:48:50.2209807Z env:
+2026-10-11T21:48:50.2209982Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:48:50.2210213Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:48:50.2210425Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:48:50.2210632Z ##[endgroup]
+2026-10-11T21:48:50.3699116Z ##[group]Installed versions
+2026-10-11T21:48:50.3837267Z (node:7772) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-11T21:48:50.3838673Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-11T21:48:50.3839831Z Successfully set up CPython (3.13.16)
+2026-10-11T21:48:50.3840761Z ##[endgroup]
+2026-10-11T21:48:50.4140720Z ##[group]Run actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af
+2026-10-11T21:48:50.4141182Z with:
+2026-10-11T21:48:50.4141362Z   node-version: 22
+2026-10-11T21:48:50.4141552Z   always-auth: false
+2026-10-11T21:48:50.4141750Z   check-latest: false
+2026-10-11T21:48:50.4144341Z   token: ***
+2026-10-11T21:48:50.4144520Z env:
+2026-10-11T21:48:50.4144695Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:48:50.4144934Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:48:50.4145147Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:48:50.4145443Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:50.4145929Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:48:50.4146370Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:50.4146756Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:50.4147187Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:50.4147494Z ##[endgroup]
+2026-10-11T21:48:50.5826004Z Found in cache @ C:\hostedtoolcache\windows\node\22.23.3\x64
+2026-10-11T21:48:50.5832495Z (node:6704) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-11T21:48:50.5834003Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-11T21:48:50.5836945Z ##[group]Environment details
+2026-10-11T21:48:54.9005629Z node: v22.23.3
+2026-10-11T21:48:54.9006139Z npm: 10.9.9
+2026-10-11T21:48:54.9006703Z yarn: 1.22.22
+2026-10-11T21:48:54.9008126Z ##[endgroup]
+2026-10-11T21:48:54.9254229Z ##[group]Run python -m pip install "playwright==$env:PLAYWRIGHT_VERSION"
+2026-10-11T21:48:54.9254825Z python -m pip install "playwright==$env:PLAYWRIGHT_VERSION"
+2026-10-11T21:48:54.9255223Z python -m playwright install chromium
+2026-10-11T21:48:54.9293600Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-10-11T21:48:54.9293926Z env:
+2026-10-11T21:48:54.9294114Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:48:54.9294349Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:48:54.9294565Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:48:54.9294861Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:54.9295305Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:48:54.9295745Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:54.9296138Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:54.9296566Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:48:54.9296869Z ##[endgroup]
+2026-10-11T21:48:59.2486522Z Collecting playwright==1.56.0
+2026-10-11T21:48:59.2981008Z   Downloading playwright-1.56.0-py3-none-win_amd64.whl.metadata (3.5 kB)
+2026-10-11T21:48:59.3592711Z Collecting pyee<14,>=13 (from playwright==1.56.0)
+2026-10-11T21:48:59.3749162Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-10-11T21:48:59.5900775Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.56.0)
+2026-10-11T21:48:59.6045809Z   Downloading greenlet-3.5.6-cp313-cp313-win_amd64.whl.metadata (3.9 kB)
+2026-10-11T21:48:59.6567353Z Collecting typing-extensions (from pyee<14,>=13->playwright==1.56.0)
+2026-10-11T21:48:59.6691698Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-10-11T21:48:59.6986874Z Downloading playwright-1.56.0-py3-none-win_amd64.whl (35.6 MB)
+2026-10-11T21:49:00.1444746Z    ---------------------------------------- 35.6/35.6 MB 84.6 MB/s  0:00:00
+2026-10-11T21:49:00.1590805Z Downloading greenlet-3.5.6-cp313-cp313-win_amd64.whl (324 kB)
+2026-10-11T21:49:00.1977401Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-10-11T21:49:00.2216851Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-10-11T21:49:00.4411140Z Installing collected packages: typing-extensions, greenlet, pyee, playwright
+2026-10-11T21:49:01.9188199Z 
+2026-10-11T21:49:01.9203526Z Successfully installed greenlet-3.5.6 playwright-1.56.0 pyee-13.0.1 typing-extensions-4.16.0
+2026-10-11T21:49:02.9686791Z Downloading Chromium 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-win64.zip
+2026-10-11T21:49:03.3823143Z |                                                                                |   0% of 148.9 MiB
+2026-10-11T21:49:03.7431992Z |■■■■■■■■                                                                        |  10% of 148.9 MiB
+2026-10-11T21:49:03.9860870Z |■■■■■■■■■■■■■■■■                                                                |  20% of 148.9 MiB
+2026-10-11T21:49:04.2335095Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 148.9 MiB
+2026-10-11T21:49:04.4433153Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 148.9 MiB
+2026-10-11T21:49:04.6457149Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 148.9 MiB
+2026-10-11T21:49:04.8593121Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 148.9 MiB
+2026-10-11T21:49:05.0428822Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 148.9 MiB
+2026-10-11T21:49:05.2292826Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 148.9 MiB
+2026-10-11T21:49:05.4133715Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 148.9 MiB
+2026-10-11T21:49:05.5871004Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 148.9 MiB
+2026-10-11T21:49:10.9788228Z Chromium 141.0.7390.37 (playwright build v1194) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium-1194
+2026-10-11T21:49:10.9807208Z Downloading FFMPEG playwright build v1011 from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-win64.zip
+2026-10-11T21:49:11.3228208Z |                                                                                |   1% of 1.3 MiB
+2026-10-11T21:49:11.3516952Z |■■■■■■■■                                                                        |  10% of 1.3 MiB
+2026-10-11T21:49:11.3721344Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1.3 MiB
+2026-10-11T21:49:11.3836576Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.3 MiB
+2026-10-11T21:49:11.3948479Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 1.3 MiB
+2026-10-11T21:49:11.4024136Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 1.3 MiB
+2026-10-11T21:49:11.4086174Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 1.3 MiB
+2026-10-11T21:49:11.4146710Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.3 MiB
+2026-10-11T21:49:11.4218459Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.3 MiB
+2026-10-11T21:49:11.4245406Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.3 MiB
+2026-10-11T21:49:11.4289637Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.3 MiB
+2026-10-11T21:49:11.5033658Z FFMPEG playwright build v1011 downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\ffmpeg-1011
+2026-10-11T21:49:11.5042646Z Downloading Chromium Headless Shell 141.0.7390.37 (playwright build v1194) from https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-win64.zip
+2026-10-11T21:49:12.6877430Z |                                                                                |   0% of 91 MiB
+2026-10-11T21:49:13.6898733Z |■■■■■■■■                                                                        |  10% of 91 MiB
+2026-10-11T21:49:13.6901293Z |■■■■■■■■■■■■■■■■                                                                |  20% of 91 MiB
+2026-10-11T21:49:13.6903472Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 91 MiB
+2026-10-11T21:49:13.6906068Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 91 MiB
+2026-10-11T21:49:13.6909135Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 91 MiB
+2026-10-11T21:49:13.6917413Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 91 MiB
+2026-10-11T21:49:13.6920044Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 91 MiB
+2026-10-11T21:49:13.6922647Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 91 MiB
+2026-10-11T21:49:13.6925809Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 91 MiB
+2026-10-11T21:49:13.6928375Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 91 MiB
+2026-10-11T21:49:15.6757342Z Chromium Headless Shell 141.0.7390.37 (playwright build v1194) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium_headless_shell-1194
+2026-10-11T21:49:15.6764536Z Downloading Winldd playwright build v1007 from https://cdn.playwright.dev/dbazure/download/playwright/builds/winldd/1007/winldd-win64.zip
+2026-10-11T21:49:15.9561733Z |■■■■■■■■                                                                        |  12% of 0.1 MiB
+2026-10-11T21:49:15.9568585Z |■■■■■■■■■■■■■■■■                                                                |  25% of 0.1 MiB
+2026-10-11T21:49:15.9583276Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  38% of 0.1 MiB
+2026-10-11T21:49:15.9614939Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  51% of 0.1 MiB
+2026-10-11T21:49:15.9768465Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 0.1 MiB
+2026-10-11T21:49:15.9803211Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  82% of 0.1 MiB
+2026-10-11T21:49:15.9875134Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 0.1 MiB
+2026-10-11T21:49:16.0101609Z Winldd playwright build v1007 downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\winldd-1007
+2026-10-11T21:49:17.9457825Z ##[group]Run python -B tools/ci/toolvault_ci_gate.py fixtures --require-autocrlf --out gate-windows-fixtures.json
+2026-10-11T21:49:17.9458896Z python -B tools/ci/toolvault_ci_gate.py fixtures --require-autocrlf --out gate-windows-fixtures.json
+2026-10-11T21:49:17.9498670Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-10-11T21:49:17.9499012Z env:
+2026-10-11T21:49:17.9499204Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:49:17.9499445Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:49:17.9499672Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:49:17.9499980Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:17.9500450Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:49:17.9500923Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:17.9501331Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:17.9501760Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:17.9502092Z ##[endgroup]
+2026-10-11T21:49:19.4799459Z TOOLVAULT GATE fixtures: PASS 
+2026-10-11T21:49:19.6207758Z ##[group]Run python -B tools/ci/toolvault_ci_gate.py windows-only --out gate-windows-only.json
+2026-10-11T21:49:19.6208974Z python -B tools/ci/toolvault_ci_gate.py windows-only --out gate-windows-only.json
+2026-10-11T21:49:19.6275635Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-10-11T21:49:19.6276229Z env:
+2026-10-11T21:49:19.6276536Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:49:19.6276947Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:49:19.6277320Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:49:19.6277877Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:19.6278738Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:49:19.6279569Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:19.6280287Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:19.6281102Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:19.6281696Z ##[endgroup]
+2026-10-11T21:49:20.3854553Z test_damaged_hot_journal_on_disposable_copies_d18 (tests.test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18)
+2026-10-11T21:49:21.4721233Z Damage only copies of a proven hot journal; observe raw SQLite. ... D18 copy intact integrity ok events 3
+2026-10-11T21:49:21.4722665Z D18 copy truncated integrity ok events 3
+2026-10-11T21:49:21.4724093Z D18 damaged copy damaged_header SQLite rejected
+2026-10-11T21:49:21.4724839Z ok
+2026-10-11T21:49:22.8809824Z test_external_kill_after_build_d03 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03) ... ok
+2026-10-11T21:49:24.3189083Z test_external_kill_after_file_verification_d05 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05) ... ok
+2026-10-11T21:49:25.7309085Z test_external_kill_after_pointer_commit_d09 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09) ... ok
+2026-10-11T21:49:27.0688821Z test_external_kill_after_seal_d06 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06) ... ok
+2026-10-11T21:49:28.0601236Z test_external_kill_before_build_d02 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02) ... ok
+2026-10-11T21:49:29.3443760Z test_external_kill_during_pointer_transaction_d08 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08) ... ok
+2026-10-11T21:49:31.1778623Z test_fresh_process_after_every_lineage_publication_d10 (tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10) ... ok
+2026-10-11T21:49:32.2392103Z test_fresh_process_after_first_publication_d01 (tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01) ... ok
+2026-10-11T21:49:34.6891620Z test_fresh_process_rejects_damaged_sealed_intent_d17 (tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17) ... ok
+2026-10-11T21:49:35.7878214Z test_missing_and_truncated_active_fail_on_fresh_process_d13_d14 (tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14) ... ok
+2026-10-11T21:49:36.6305283Z test_missing_and_truncated_control_fail_on_reopen_d18 (tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18) ... ok
+2026-10-11T21:49:37.8110824Z test_multiprocess_reader_stays_pinned_d11 (tests.test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11) ... ok
+2026-10-11T21:49:37.8128537Z test_bad_utf16_nul_and_short_name_length (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length) ... ok
+2026-10-11T21:49:37.8134049Z test_exact_windows_abi_layout (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout) ... ok
+2026-10-11T21:49:37.8136661Z test_name_cannot_cross_next_record_boundary (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary) ... ok
+2026-10-11T21:49:37.8140206Z test_next_offset_alignment_progress_and_buffer_bounds (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds) ... ok
+2026-10-11T21:49:37.8143412Z test_truncated_header_and_name_lengths (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths) ... ok
+2026-10-11T21:49:37.8146513Z test_valid_final_without_padding_and_two_record_chain (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain) ... ok
+2026-10-11T21:49:37.8163760Z test_child_handle_closes_after_recursive_depth_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error) ... ok
+2026-10-11T21:49:37.8186883Z test_handle_closes_after_recursive_enumeration_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error) ... ok
+2026-10-11T21:49:37.8208529Z test_mocked_identity_and_volume_mismatch_fail_closed (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed) ... ok
+2026-10-11T21:49:37.8226785Z test_new_root_handle_closes_after_validation_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error) ... ok
+2026-10-11T21:49:37.8258660Z test_real_ntfs_concurrent_file_replacement_rejected_by_identity (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity) ... ok
+2026-10-11T21:49:37.8293806Z test_real_ntfs_concurrent_swap_to_external_symlink_rejected (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected) ... ok
+2026-10-11T21:49:37.8320653Z test_real_ntfs_depth_entry_and_time_bounds (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds) ... ok
+2026-10-11T21:49:37.8349612Z test_real_ntfs_directory_symlink_rejected (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected) ... ok
+2026-10-11T21:49:37.8445120Z test_real_ntfs_file_access_denied_is_fail_closed (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed) ... ok
+2026-10-11T21:49:37.8557678Z test_real_ntfs_junction_rejected (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected) ... ok
+2026-10-11T21:49:37.8581107Z test_real_ntfs_long_name_when_supported (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported) ... ok
+2026-10-11T21:49:37.8616325Z test_real_ntfs_metadata_only_unicode_and_nested_tree (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree) ... ok
+2026-10-11T21:49:37.8628696Z test_real_ntfs_missing_root_reports_win32_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error) ... ok
+2026-10-11T21:49:37.8630078Z 
+2026-10-11T21:49:37.8632840Z ----------------------------------------------------------------------
+2026-10-11T21:49:37.8633614Z Ran 32 tests in 17.477s
+2026-10-11T21:49:37.8634139Z 
+2026-10-11T21:49:37.8634396Z OK
+2026-10-11T21:49:37.9947251Z TOOLVAULT GATE windows-only: PASS {'PASS': 32}
+2026-10-11T21:49:38.1106441Z ##[group]Run python -B tools/ci/toolvault_ci_gate.py http --out gate-windows-http.json
+2026-10-11T21:49:38.1107616Z python -B tools/ci/toolvault_ci_gate.py http --out gate-windows-http.json
+2026-10-11T21:49:38.1147669Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-10-11T21:49:38.1148007Z env:
+2026-10-11T21:49:38.1148195Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:49:38.1148435Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:49:38.1148650Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:49:38.1148958Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:38.1149414Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:49:38.1149854Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:38.1150251Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:38.1150679Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:38.1151018Z ##[endgroup]
+2026-10-11T21:49:40.3261649Z TOOLVAULT GATE http: PASS {'PASS': 24, 'FAIL': 0}
+2026-10-11T21:49:40.3507493Z ##[group]Run python -B tools/ci/toolvault_ci_gate.py suite --platform windows --out gate-windows-suite.json
+2026-10-11T21:49:40.3508323Z python -B tools/ci/toolvault_ci_gate.py suite --platform windows --out gate-windows-suite.json
+2026-10-11T21:49:40.3551886Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-10-11T21:49:40.3552314Z env:
+2026-10-11T21:49:40.3552498Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:49:40.3552747Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:49:40.3552983Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:49:40.3553298Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:40.3553789Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:49:40.3554244Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:40.3554662Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:40.3555365Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:49:40.3555961Z ##[endgroup]
+2026-10-11T21:49:42.8952665Z test_real_acceptance_claims_never_accept (test_toolvault_c4_acceptance_policy.ArchiveProvenanceTests.test_real_acceptance_claims_never_accept) ... ok
+2026-10-11T21:49:42.8955199Z test_zip_round_trip_binds_immutable_payload_to_envelope (test_toolvault_c4_acceptance_policy.ArchiveProvenanceTests.test_zip_round_trip_binds_immutable_payload_to_envelope) ... ok
+2026-10-11T21:49:43.4159027Z test_zip_tamper_and_identity_controls (test_toolvault_c4_acceptance_policy.ArchiveProvenanceTests.test_zip_tamper_and_identity_controls) ... ok
+2026-10-11T21:49:43.4161438Z test_contract_schema_negative_controls (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_contract_schema_negative_controls)
+2026-10-11T21:49:43.6705060Z C4-I0-A1-07 (schema) and the I0.2 additions: dangling/cyclic aliases, aliases with own subcases, ... ok
+2026-10-11T21:49:43.6708916Z test_grouped_scenarios_have_exact_assertions_and_schedule (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_grouped_scenarios_have_exact_assertions_and_schedule)
+2026-10-11T21:49:43.6711117Z C4-I0-A1-03: C-02 constraints and grouped-scenario assertion IDs live where the validator checks them. ... ok
+2026-10-11T21:49:43.6747533Z test_historical_contracts_preserved_and_superseded (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_historical_contracts_preserved_and_superseded) ... ok
+2026-10-11T21:49:43.6750341Z test_mandatory_and_diagnostic_scenarios_are_distinct (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_mandatory_and_diagnostic_scenarios_are_distinct) ... ok
+2026-10-11T21:49:43.6852032Z test_manifest_counts_and_identity (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_manifest_counts_and_identity) ... ok
+2026-10-11T21:49:43.6854177Z test_subcase_evidence_bindings (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_subcase_evidence_bindings)
+2026-10-11T21:49:43.6855915Z C4-I0-A1-01: exact evidence class and profile per subcase, including mixed-class scenarios. ... ok
+2026-10-11T21:49:43.6858082Z test_threshold_contract_matches_design_and_approval (test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_threshold_contract_matches_design_and_approval) ... ok
+2026-10-11T21:49:43.6860297Z test_cli_attestation_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_attestation_controls)
+2026-10-11T21:49:44.9707735Z I0.2: the I0.1 attestation is replaced by the collector envelope; caller claims are never proof. ... ok
+2026-10-11T21:49:46.2713272Z test_cli_exit_codes (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_exit_codes) ... ok
+2026-10-11T21:49:46.2715437Z test_cli_i02_constituent_type_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_i02_constituent_type_controls)
+2026-10-11T21:50:03.2267053Z C4-I0.1-A1-01: a present constituent with an invalid value is FAIL/exit 1 on both OS profiles, singly ... ok
+2026-10-11T21:50:05.6711993Z test_cli_i02_fixture_identity_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_i02_fixture_identity_controls) ... ok
+2026-10-11T21:50:05.6714207Z test_cli_i02_hreal_identity_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_i02_hreal_identity_controls)
+2026-10-11T21:50:11.0334804Z C4-I0.1-A1-03: every approved H-REAL input/runtime identity class is mandatory in D02-ALL. ... ok
+2026-10-11T21:50:13.3220055Z test_cli_i02_http_identity_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_i02_http_identity_controls) ... ok
+2026-10-11T21:50:15.5659448Z test_cli_task_a_binding_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_task_a_binding_controls) ... ok
+2026-10-11T21:50:19.5492535Z test_cli_task_b_constituent_and_provenance_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_task_b_constituent_and_provenance_controls) ... ok
+2026-10-11T21:50:22.0865859Z test_cli_task_c_assertion_and_schedule_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_task_c_assertion_and_schedule_controls) ... ok
+2026-10-11T21:50:24.0944582Z test_cli_task_d_privacy_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_task_d_privacy_controls) ... ok
+2026-10-11T21:50:27.4335676Z test_cli_task_e_numeric_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_task_e_numeric_controls) ... ok
+2026-10-11T21:50:29.9517755Z test_cli_task_f_raw_and_schema_controls (test_toolvault_c4_acceptance_policy.ValidatorCliTests.test_cli_task_f_raw_and_schema_controls) ... ok
+2026-10-11T21:50:30.0302485Z test_diagnostic_substituted_for_mandatory (test_toolvault_c4_acceptance_policy.ValidatorControls.test_diagnostic_substituted_for_mandatory) ... ok
+2026-10-11T21:50:30.1494059Z test_failed_assertions_hidden_behind_exit_zero (test_toolvault_c4_acceptance_policy.ValidatorControls.test_failed_assertions_hidden_behind_exit_zero) ... ok
+2026-10-11T21:50:30.1843289Z test_fast_records_alone_never_accept (test_toolvault_c4_acceptance_policy.ValidatorControls.test_fast_records_alone_never_accept) ... ok
+2026-10-11T21:50:30.2605659Z test_incomplete_sample_count_and_threshold_exceeded (test_toolvault_c4_acceptance_policy.ValidatorControls.test_incomplete_sample_count_and_threshold_exceeded) ... ok
+2026-10-11T21:50:30.3775462Z test_missing_and_duplicate_subcase (test_toolvault_c4_acceptance_policy.ValidatorControls.test_missing_and_duplicate_subcase) ... ok
+2026-10-11T21:50:30.4097280Z test_missing_os (test_toolvault_c4_acceptance_policy.ValidatorControls.test_missing_os) ... ok
+2026-10-11T21:50:30.4469027Z test_missing_workload_record (test_toolvault_c4_acceptance_policy.ValidatorControls.test_missing_workload_record) ... ok
+2026-10-11T21:50:30.4841384Z test_partial_catalog_walk (test_toolvault_c4_acceptance_policy.ValidatorControls.test_partial_catalog_walk) ... ok
+2026-10-11T21:50:30.4846554Z test_positive_synthetic_control_accepts (test_toolvault_c4_acceptance_policy.ValidatorControls.test_positive_synthetic_control_accepts)
+2026-10-11T21:50:30.5735669Z Correctly labelled positive control: synthetic envelope -> CONTROL_PASS, never ACCEPT. A claimed real ... ok
+2026-10-11T21:50:30.6129527Z test_unapproved_threshold_contract (test_toolvault_c4_acceptance_policy.ValidatorControls.test_unapproved_threshold_contract) ... ok
+2026-10-11T21:50:30.6887502Z test_unauthorized_skip (test_toolvault_c4_acceptance_policy.ValidatorControls.test_unauthorized_skip) ... ok
+2026-10-11T21:50:30.7640709Z test_wrong_evidence_class_and_blocked (test_toolvault_c4_acceptance_policy.ValidatorControls.test_wrong_evidence_class_and_blocked) ... ok
+2026-10-11T21:50:30.8417712Z test_wrong_sha_and_wrong_recipe_hash (test_toolvault_c4_acceptance_policy.ValidatorControls.test_wrong_sha_and_wrong_recipe_hash) ... ok
+2026-10-11T21:50:30.9183870Z test_zero_privacy_coverage (test_toolvault_c4_acceptance_policy.ValidatorControls.test_zero_privacy_coverage) ... ok
+2026-10-11T21:50:32.1904749Z test_registry_projection_has_no_hidden_canary_and_full_coverage (test_toolvault_c4_support_selfcheck.CanaryScannerTests.test_registry_projection_has_no_hidden_canary_and_full_coverage) ... ok
+2026-10-11T21:50:32.1908816Z test_required_surfaces_designated_control_and_dynamic_sentinels (test_toolvault_c4_support_selfcheck.CanaryScannerTests.test_required_surfaces_designated_control_and_dynamic_sentinels) ... ok
+2026-10-11T21:50:32.1921647Z test_scanner_detects_planted_hits_in_encoded_forms (test_toolvault_c4_support_selfcheck.CanaryScannerTests.test_scanner_detects_planted_hits_in_encoded_forms) ... ok
+2026-10-11T21:50:32.1925338Z test_scanner_rejects_zero_coverage_missing_control_and_unverified_storage (test_toolvault_c4_support_selfcheck.CanaryScannerTests.test_scanner_rejects_zero_coverage_missing_control_and_unverified_storage) ... ok
+2026-10-11T21:50:32.1961372Z test_cleanup_on_failed_assertion (test_toolvault_c4_support_selfcheck.CleanupTests.test_cleanup_on_failed_assertion) ... ok
+2026-10-11T21:50:32.1986839Z test_cleanup_on_fixture_creation_error (test_toolvault_c4_support_selfcheck.CleanupTests.test_cleanup_on_fixture_creation_error) ... ok
+2026-10-11T21:50:32.3568456Z test_leaked_threads_and_unreleased_pins_are_failures (test_toolvault_c4_support_selfcheck.CleanupTests.test_leaked_threads_and_unreleased_pins_are_failures) ... ok
+2026-10-11T21:50:33.6455240Z test_aba_identity_and_pin_binding (test_toolvault_c4_support_selfcheck.DetailOracleControls.test_aba_identity_and_pin_binding) ... ok
+2026-10-11T21:50:33.6774405Z test_detail_negative_controls (test_toolvault_c4_support_selfcheck.DetailOracleControls.test_detail_negative_controls) ... ok
+2026-10-11T21:50:34.9430731Z test_negative_controls_reject (test_toolvault_c4_support_selfcheck.DetectorTests.test_negative_controls_reject) ... ok
+2026-10-11T21:50:34.9721504Z test_positive_both_generations (test_toolvault_c4_support_selfcheck.DetectorTests.test_positive_both_generations) ... ok
+2026-10-11T21:50:37.0125060Z test_real_store_ledger_is_candidate_only_and_cannot_switch (test_toolvault_c4_support_selfcheck.HarnessClassTests.test_real_store_ledger_is_candidate_only_and_cannot_switch) ... ok
+2026-10-11T21:50:37.0394153Z test_switch_harness_ledger_and_inflight_isolation (test_toolvault_c4_support_selfcheck.HarnessClassTests.test_switch_harness_ledger_and_inflight_isolation) ... ok
+2026-10-11T21:50:37.8960271Z test_complete_registry_and_public_fields_are_not_leaks (test_toolvault_c4_support_selfcheck.RealIdentityCensusTests.test_complete_registry_and_public_fields_are_not_leaks) ... ok
+2026-10-11T21:50:38.7975459Z test_each_identity_planted_independently_is_detected (test_toolvault_c4_support_selfcheck.RealIdentityCensusTests.test_each_identity_planted_independently_is_detected) ... ok
+2026-10-11T21:50:39.7104316Z test_missing_identity_class_fails_and_classes_cannot_substitute (test_toolvault_c4_support_selfcheck.RealIdentityCensusTests.test_missing_identity_class_fails_and_classes_cannot_substitute) ... ok
+2026-10-11T21:50:40.9239417Z test_bound_fixture_limits (test_toolvault_c4_support_selfcheck.RecipeAndOracleTests.test_bound_fixture_limits) ... ok
+2026-10-11T21:50:41.1475913Z test_oracle_matches_catalog_pages_sorts_and_filters (test_toolvault_c4_support_selfcheck.RecipeAndOracleTests.test_oracle_matches_catalog_pages_sorts_and_filters) ... ok
+2026-10-11T21:50:41.1642477Z test_oracle_matches_categories_detail_and_evidence (test_toolvault_c4_support_selfcheck.RecipeAndOracleTests.test_oracle_matches_categories_detail_and_evidence) ... ok
+2026-10-11T21:50:41.4518871Z test_recipes_are_deterministic_and_counted (test_toolvault_c4_support_selfcheck.RecipeAndOracleTests.test_recipes_are_deterministic_and_counted) ... ok
+2026-10-11T21:50:41.6563997Z test_bounded_join_reports_stuck_workers (test_toolvault_c4_support_selfcheck.ResourceBoundTests.test_bounded_join_reports_stuck_workers) ... ok
+2026-10-11T21:50:41.6695296Z test_budget_bounds_and_cleanup (test_toolvault_c4_support_selfcheck.ResourceBoundTests.test_budget_bounds_and_cleanup) ... ok
+2026-10-11T21:50:41.9857529Z test_cli_control_1_one_xfail_exits_nonzero (test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero) ... ok
+2026-10-11T21:50:42.2969641Z test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero (test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero) ... ok
+2026-10-11T21:50:42.6064571Z test_cli_control_3_replaced_required_test_exits_nonzero (test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero) ... ok
+2026-10-11T21:50:43.2817495Z test_cli_control_4_missing_browser_test_exits_nonzero (test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero) ... ok
+2026-10-11T21:50:43.2820135Z test_cli_control_5_unexpected_windows_skip_exits_nonzero (test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero) ... ok
+2026-10-11T21:50:43.5355394Z test_positive_control_exit_zero (test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero) ... ok
+2026-10-11T21:50:44.1472216Z test_cli_optional_parameterized_subtest_skip_fails (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_optional_parameterized_subtest_skip_fails) ... ok
+2026-10-11T21:50:44.7642464Z test_cli_optional_setup_class_skip_fails (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_optional_setup_class_skip_fails) ... ok
+2026-10-11T21:50:45.3863753Z test_cli_required_parameterized_subtest_skip_fails (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_required_parameterized_subtest_skip_fails) ... ok
+2026-10-11T21:50:46.0025669Z test_cli_setup_module_skip_fails (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_setup_module_skip_fails) ... ok
+2026-10-11T21:50:46.6173900Z test_cli_teardown_class_skip_after_required_passed_fails (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_class_skip_after_required_passed_fails) ... ok
+2026-10-11T21:50:47.2355604Z test_cli_teardown_module_skip_fails (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_cli_teardown_module_skip_fails) ... ok
+2026-10-11T21:50:47.8490146Z test_positive_controls_exact_linux_skips_and_zero_windows_skips (test_toolvault_ci_gate_policy.GateCliSkipRecordControls.test_positive_controls_exact_linux_skips_and_zero_windows_skips) ... ok
+2026-10-11T21:50:47.8497736Z test_seeded_inventory_and_confirmed_partition (test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition) ... ok
+2026-10-11T21:50:47.8575582Z test_tampered_inventory_is_rejected (test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected) ... ok
+2026-10-11T21:50:47.8595681Z test_control_1_xfail_and_other_bad_outcomes_fail (test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail) ... ok
+2026-10-11T21:50:47.8606588Z test_control_2_unrelated_skip_with_permitted_reason_fails (test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails) ... ok
+2026-10-11T21:50:47.8616421Z test_control_3_required_test_replaced_with_same_total_fails (test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails) ... ok
+2026-10-11T21:50:47.8626533Z test_control_4_missing_browser_test_fails (test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails) ... ok
+2026-10-11T21:50:47.8636131Z test_control_5_unexpected_windows_skip_fails (test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails) ... ok
+2026-10-11T21:50:47.8658055Z test_correct_runs_pass_with_either_id_prefix (test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix) ... ok
+2026-10-11T21:50:47.8667614Z test_duplicate_ids_after_normalization_fail (test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail) ... ok
+2026-10-11T21:50:47.8689420Z test_problems_make_the_gate_exit_nonzero (test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero) ... TOOLVAULT GATE unit: FAIL 
+2026-10-11T21:50:47.8690860Z   problem: XFAIL x
+2026-10-11T21:50:47.8691393Z TOOLVAULT GATE unit: PASS 
+2026-10-11T21:50:47.8691887Z ok
+2026-10-11T21:50:47.8699279Z test_reviewed_additions_are_allowed (test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed) ... ok
+2026-10-11T21:50:47.8713466Z test_deleting_a_required_policy_test_fails (test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_deleting_a_required_policy_test_fails) ... ok
+2026-10-11T21:50:47.8727038Z test_fabricated_non_leaf_and_unknown_kind_skips_fail (test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_fabricated_non_leaf_and_unknown_kind_skips_fail) ... ok
+2026-10-11T21:50:47.8741269Z test_removing_the_policy_module_fails (test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_removing_the_policy_module_fails) ... ok
+2026-10-11T21:50:47.8751524Z test_replacing_a_required_policy_test_with_same_total_fails (test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_replacing_a_required_policy_test_with_same_total_fails) ... ok
+2026-10-11T21:50:47.8773573Z test_v1_history_preserved_and_v2_is_v1_plus_policy_tests (test_toolvault_ci_gate_policy.RequiredPolicyInventoryTests.test_v1_history_preserved_and_v2_is_v1_plus_policy_tests) ... ok
+2026-10-11T21:50:47.8778940Z test_cross_tool_evidence_reference_rejected (test_toolvault_contracts.ContractTests.test_cross_tool_evidence_reference_rejected) ... ok
+2026-10-11T21:50:47.8782716Z test_fixture_schema_and_references (test_toolvault_contracts.ContractTests.test_fixture_schema_and_references) ... ok
+2026-10-11T21:50:47.8786351Z test_license_clearance_requires_source (test_toolvault_contracts.ContractTests.test_license_clearance_requires_source) ... ok
+2026-10-11T21:50:47.8789997Z test_missing_evidence_reference_rejected (test_toolvault_contracts.ContractTests.test_missing_evidence_reference_rejected) ... ok
+2026-10-11T21:50:47.8792982Z test_missing_package_reference_rejected (test_toolvault_contracts.ContractTests.test_missing_package_reference_rejected) ... ok
+2026-10-11T21:50:47.8796341Z test_orphan_fingerprint_rejected (test_toolvault_contracts.ContractTests.test_orphan_fingerprint_rejected) ... ok
+2026-10-11T21:50:47.8805641Z test_reported_test_cannot_prove_runtime_compatibility (test_toolvault_contracts.ContractTests.test_reported_test_cannot_prove_runtime_compatibility) ... ok
+2026-10-11T21:50:47.8813859Z test_traversal_and_absolute_source_paths_rejected (test_toolvault_contracts.ContractTests.test_traversal_and_absolute_source_paths_rejected) ... ok
+2026-10-11T21:50:47.8816923Z test_unknown_states_remain_explicit (test_toolvault_contracts.ContractTests.test_unknown_states_remain_explicit) ... ok
+2026-10-11T21:50:49.4671734Z test_a_b_a2_lineage_and_revision (test_toolvault_generation_store.GenerationStoreTests.test_a_b_a2_lineage_and_revision) ... ok
+2026-10-11T21:50:50.3170815Z test_append_only_events_and_invalid_transition (test_toolvault_generation_store.GenerationStoreTests.test_append_only_events_and_invalid_transition) ... ok
+2026-10-11T21:50:51.1106822Z test_build_failure_aborts_and_keeps_pointer (test_toolvault_generation_store.GenerationStoreTests.test_build_failure_aborts_and_keeps_pointer) ... ok
+2026-10-11T21:50:52.2519083Z test_concurrent_writers_only_one_publishes (test_toolvault_generation_store.GenerationStoreTests.test_concurrent_writers_only_one_publishes) ... ok
+2026-10-11T21:50:53.0775428Z test_content_hash_v2_and_no_absolute_path_leak (test_toolvault_generation_store.GenerationStoreTests.test_content_hash_v2_and_no_absolute_path_leak) ... ok
+2026-10-11T21:50:53.9068068Z test_corrupt_active_blocks_noop_and_next_publication (test_toolvault_generation_store.GenerationStoreTests.test_corrupt_active_blocks_noop_and_next_publication) ... ok
+2026-10-11T21:50:55.0987031Z test_corrupt_rollback_source_fails_closed (test_toolvault_generation_store.GenerationStoreTests.test_corrupt_rollback_source_fails_closed) ... ok
+2026-10-11T21:50:55.0990164Z test_damaged_hot_journal_on_disposable_copies_d18 (test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18)
+2026-10-11T21:50:56.0201030Z Damage only copies of a proven hot journal; observe raw SQLite. ... D18 copy intact integrity ok events 3
+2026-10-11T21:50:56.0202341Z D18 copy truncated integrity ok events 3
+2026-10-11T21:50:56.0203789Z D18 damaged copy damaged_header SQLite rejected
+2026-10-11T21:50:56.0204489Z ok
+2026-10-11T21:50:56.8083610Z test_direct_sql_immutability_and_replace_guards (test_toolvault_generation_store.GenerationStoreTests.test_direct_sql_immutability_and_replace_guards) ... ok
+2026-10-11T21:50:58.4769850Z test_external_kill_after_build_d03 (test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03) ... ok
+2026-10-11T21:50:59.5153918Z test_external_kill_after_file_verification_d05 (test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05) ... ok
+2026-10-11T21:51:01.0518504Z test_external_kill_after_pointer_commit_d09 (test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09) ... ok
+2026-10-11T21:51:02.5856059Z test_external_kill_after_seal_d06 (test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06) ... ok
+2026-10-11T21:51:03.6479244Z test_external_kill_before_build_d02 (test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02) ... ok
+2026-10-11T21:51:05.1769998Z test_external_kill_during_pointer_transaction_d08 (test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08) ... ok
+2026-10-11T21:51:06.5897811Z test_file_flush_failure_rolls_back_without_publication_d04 (test_toolvault_generation_store.GenerationStoreTests.test_file_flush_failure_rolls_back_without_publication_d04) ... ok
+2026-10-11T21:51:07.4594160Z test_first_publication_and_registry_v1_projection (test_toolvault_generation_store.GenerationStoreTests.test_first_publication_and_registry_v1_projection) ... ok
+2026-10-11T21:51:09.3694598Z test_fresh_process_after_every_lineage_publication_d10 (test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10) ... ok
+2026-10-11T21:51:10.4669728Z test_fresh_process_after_first_publication_d01 (test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01) ... ok
+2026-10-11T21:51:11.8302494Z test_fresh_process_rejects_damaged_sealed_intent_d17 (test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17) ... ok
+2026-10-11T21:51:13.0830899Z test_historical_retry_does_not_claim_retired_file_availability (test_toolvault_generation_store.GenerationStoreTests.test_historical_retry_does_not_claim_retired_file_availability) ... ok
+2026-10-11T21:51:13.5621760Z test_invalid_batch_does_not_reserve (test_toolvault_generation_store.GenerationStoreTests.test_invalid_batch_does_not_reserve) ... ok
+2026-10-11T21:51:14.5383863Z test_missing_and_truncated_active_fail_on_fresh_process_d13_d14 (test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14) ... ok
+2026-10-11T21:51:15.4009326Z test_missing_and_truncated_control_fail_on_reopen_d18 (test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18) ... ok
+2026-10-11T21:51:16.2236254Z test_missing_corrupt_and_replaced_generation_fail_closed (test_toolvault_generation_store.GenerationStoreTests.test_missing_corrupt_and_replaced_generation_fail_closed) ... ok
+2026-10-11T21:51:17.5604289Z test_multiprocess_reader_stays_pinned_d11 (test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11) ... ok
+2026-10-11T21:51:18.8562220Z test_multiprocess_writers_conflict_without_duplicate_publication (test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_writers_conflict_without_duplicate_publication) ... ok
+2026-10-11T21:51:19.6458784Z test_open_rejects_missing_sql_immutability_guard (test_toolvault_generation_store.GenerationStoreTests.test_open_rejects_missing_sql_immutability_guard) ... ok
+2026-10-11T21:51:20.4819206Z test_operation_reuse_and_expected_parent_conflict (test_toolvault_generation_store.GenerationStoreTests.test_operation_reuse_and_expected_parent_conflict) ... ok
+2026-10-11T21:51:22.1696522Z test_pointer_transaction_rollback_and_uncertain_result (test_toolvault_generation_store.GenerationStoreTests.test_pointer_transaction_rollback_and_uncertain_result) ... ok
+2026-10-11T21:51:23.0411042Z test_post_open_identity_mismatch_fails_closed (test_toolvault_generation_store.GenerationStoreTests.test_post_open_identity_mismatch_fails_closed) ... ok
+2026-10-11T21:51:25.7905062Z test_process_crashes_before_seal_after_seal_and_during_pointer (test_toolvault_generation_store.GenerationStoreTests.test_process_crashes_before_seal_after_seal_and_during_pointer) ... ok
+2026-10-11T21:51:27.1486669Z test_quarantine_nonactive_and_sql_immutability (test_toolvault_generation_store.GenerationStoreTests.test_quarantine_nonactive_and_sql_immutability) ... ok
+2026-10-11T21:51:28.0738169Z test_read_only_registry_rejects_all_mutations_d22 (test_toolvault_generation_store.GenerationStoreTests.test_read_only_registry_rejects_all_mutations_d22) ... ok
+2026-10-11T21:51:29.2248537Z test_reader_pins_old_generation_during_publication (test_toolvault_generation_store.GenerationStoreTests.test_reader_pins_old_generation_during_publication) ... ok
+2026-10-11T21:51:30.3668342Z test_recovery_reports_corrupt_sealed_intent_without_publishing (test_toolvault_generation_store.GenerationStoreTests.test_recovery_reports_corrupt_sealed_intent_without_publishing) ... ok
+2026-10-11T21:51:31.2647097Z test_replacement_after_sqlite_open_is_detected (test_toolvault_generation_store.GenerationStoreTests.test_replacement_after_sqlite_open_is_detected) ... ok
+2026-10-11T21:51:32.2205029Z test_replacement_before_sqlite_open_is_detected (test_toolvault_generation_store.GenerationStoreTests.test_replacement_before_sqlite_open_is_detected) ... ok
+2026-10-11T21:51:33.2019732Z test_restart_recovery_and_store_identity (test_toolvault_generation_store.GenerationStoreTests.test_restart_recovery_and_store_identity) ... ok
+2026-10-11T21:51:33.9809856Z test_retention_and_event_limits_fail_closed (test_toolvault_generation_store.GenerationStoreTests.test_retention_and_event_limits_fail_closed) ... ok
+2026-10-11T21:51:35.6126716Z test_rollback_creates_new_generation_even_when_identical (test_toolvault_generation_store.GenerationStoreTests.test_rollback_creates_new_generation_even_when_identical) ... ok
+2026-10-11T21:51:36.4758193Z test_same_byte_control_replacement_is_rejected (test_toolvault_generation_store.GenerationStoreTests.test_same_byte_control_replacement_is_rejected) ... ok
+2026-10-11T21:51:37.3503469Z test_same_byte_file_replacement_is_rejected_by_identity (test_toolvault_generation_store.GenerationStoreTests.test_same_byte_file_replacement_is_rejected_by_identity) ... ok
+2026-10-11T21:51:38.1358538Z test_seal_failure_aborts_and_retains_known_file (test_toolvault_generation_store.GenerationStoreTests.test_seal_failure_aborts_and_retains_known_file) ... ok
+2026-10-11T21:51:39.3351402Z test_semantic_noop_and_operation_retry (test_toolvault_generation_store.GenerationStoreTests.test_semantic_noop_and_operation_retry) ... ok
+2026-10-11T21:51:39.8087120Z test_unknown_private_file_is_reported_not_deleted (test_toolvault_generation_store.GenerationStoreTests.test_unknown_private_file_is_reported_not_deleted) ... ok
+2026-10-11T21:51:40.5247842Z test_bounds_and_reparse_rejection (test_toolvault_inventory_adapter.InventoryAdapterTests.test_bounds_and_reparse_rejection) ... ok
+2026-10-11T21:51:40.5250551Z test_duplicate_ids_and_invalid_provenance_rejected (test_toolvault_inventory_adapter.InventoryAdapterTests.test_duplicate_ids_and_invalid_provenance_rejected) ... ok
+2026-10-11T21:51:40.5253012Z test_external_symlink_rejected_when_supported (test_toolvault_inventory_adapter.InventoryAdapterTests.test_external_symlink_rejected_when_supported) ... ok
+2026-10-11T21:51:40.5255230Z test_reported_evidence_is_not_promoted (test_toolvault_inventory_adapter.InventoryAdapterTests.test_reported_evidence_is_not_promoted) ... ok
+2026-10-11T21:51:40.5257546Z test_runtime_compatibility_needs_verified_evidence (test_toolvault_inventory_adapter.InventoryAdapterTests.test_runtime_compatibility_needs_verified_evidence) ... ok
+2026-10-11T21:51:40.5259919Z test_scan_uses_metadata_only_and_stable_ids (test_toolvault_inventory_adapter.InventoryAdapterTests.test_scan_uses_metadata_only_and_stable_ids) ... ok
+2026-10-11T21:51:40.5262210Z test_unknowns_and_existing_catalog_projection (test_toolvault_inventory_adapter.InventoryAdapterTests.test_unknowns_and_existing_catalog_projection) ... ok
+2026-10-11T21:51:40.5264880Z test_content_hash_stable_across_permitted_reorder_receipt_distinct (test_toolvault_inventory_intake.SyntheticIntakeTests.test_content_hash_stable_across_permitted_reorder_receipt_distinct) ... ok
+2026-10-11T21:51:40.5267627Z test_deterministic_candidate_id_and_collision_rejection (test_toolvault_inventory_intake.SyntheticIntakeTests.test_deterministic_candidate_id_and_collision_rejection) ... ok
+2026-10-11T21:51:40.5270049Z test_duplicate_file_identity_and_cross_volume (test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_file_identity_and_cross_volume) ... ok
+2026-10-11T21:51:40.5272593Z test_duplicate_observation_provenance_ids_ordinals_and_paths (test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_observation_provenance_ids_ordinals_and_paths) ... ok
+2026-10-11T21:51:40.5275026Z test_empty_batch_and_immutable_input_types (test_toolvault_inventory_intake.SyntheticIntakeTests.test_empty_batch_and_immutable_input_types) ... ok
+2026-10-11T21:51:40.5277099Z test_filetime_conversion_boundaries (test_toolvault_inventory_intake.SyntheticIntakeTests.test_filetime_conversion_boundaries) ... ok
+2026-10-11T21:51:40.5279609Z test_hash_domain_separation_and_canonical_scalar_frame (test_toolvault_inventory_intake.SyntheticIntakeTests.test_hash_domain_separation_and_canonical_scalar_frame) ... ok
+2026-10-11T21:51:40.5281963Z test_invalid_numeric_types_overflow_and_kind (test_toolvault_inventory_intake.SyntheticIntakeTests.test_invalid_numeric_types_overflow_and_kind) ... ok
+2026-10-11T21:51:40.5284289Z test_missing_directory_ancestor_and_file_as_parent (test_toolvault_inventory_intake.SyntheticIntakeTests.test_missing_directory_ancestor_and_file_as_parent) ... ok
+2026-10-11T21:51:40.5286628Z test_no_tool_family_or_verification_promotion (test_toolvault_inventory_intake.SyntheticIntakeTests.test_no_tool_family_or_verification_promotion) ... ok
+2026-10-11T21:51:42.4055785Z test_observation_count_and_32_mib_envelope_cap (test_toolvault_inventory_intake.SyntheticIntakeTests.test_observation_count_and_32_mib_envelope_cap) ... ok
+2026-10-11T21:51:42.4062688Z test_privacy_provenance_and_source_root_restrictions (test_toolvault_inventory_intake.SyntheticIntakeTests.test_privacy_provenance_and_source_root_restrictions) ... ok
+2026-10-11T21:51:42.4364154Z test_registry_visible_provenance_is_semantic (test_toolvault_inventory_intake.SyntheticIntakeTests.test_registry_visible_provenance_is_semantic) ... ok
+2026-10-11T21:51:42.4371234Z test_replaced_accepted_batch_cannot_be_projected (test_toolvault_inventory_intake.SyntheticIntakeTests.test_replaced_accepted_batch_cannot_be_projected) ... ok
+2026-10-11T21:51:42.4383643Z test_traversal_unc_drive_device_and_invalid_segments (test_toolvault_inventory_intake.SyntheticIntakeTests.test_traversal_unc_drive_device_and_invalid_segments) ... ok
+2026-10-11T21:51:42.4393447Z test_unicode_nfc_and_casefold_collisions (test_toolvault_inventory_intake.SyntheticIntakeTests.test_unicode_nfc_and_casefold_collisions) ... ok
+2026-10-11T21:51:42.4399762Z test_unknown_fields_and_malformed_collections (test_toolvault_inventory_intake.SyntheticIntakeTests.test_unknown_fields_and_malformed_collections) ... ok
+2026-10-11T21:51:42.4402316Z test_unvalidated_batch_cannot_be_projected (test_toolvault_inventory_intake.SyntheticIntakeTests.test_unvalidated_batch_cannot_be_projected) ... ok
+2026-10-11T21:51:42.4407722Z test_valid_nested_inventory_and_registry_v1_projection (test_toolvault_inventory_intake.SyntheticIntakeTests.test_valid_nested_inventory_and_registry_v1_projection) ... ok
+2026-10-11T21:51:42.7694508Z test_bounded_multi_page_filter_search_sort_and_stable_tie_break (test_toolvault_inventory_registry.RegistryFoundationTests.test_bounded_multi_page_filter_search_sort_and_stable_tie_break) ... ok
+2026-10-11T21:51:43.1033031Z test_bounds_and_duplicate_identifiers (test_toolvault_inventory_registry.RegistryFoundationTests.test_bounds_and_duplicate_identifiers) ... ok
+2026-10-11T21:51:43.7136217Z test_builder_rolls_back_and_closes_on_revision_failure (test_toolvault_inventory_registry.RegistryFoundationTests.test_builder_rolls_back_and_closes_on_revision_failure) ... ok
+2026-10-11T21:51:44.0178584Z test_catalog_invalid_types_return_400 (test_toolvault_inventory_registry.RegistryFoundationTests.test_catalog_invalid_types_return_400) ... ok
+2026-10-11T21:51:44.6179136Z test_cursor_query_filter_sort_and_revision_binding (test_toolvault_inventory_registry.RegistryFoundationTests.test_cursor_query_filter_sort_and_revision_binding) ... ok
+2026-10-11T21:51:45.5408812Z test_deterministic_revision_independent_of_input_order_and_time (test_toolvault_inventory_registry.RegistryFoundationTests.test_deterministic_revision_independent_of_input_order_and_time) ... ok
+2026-10-11T21:51:45.5425607Z test_evidence_claim_and_verified_grade_not_promoted (test_toolvault_inventory_registry.RegistryFoundationTests.test_evidence_claim_and_verified_grade_not_promoted) ... ok
+2026-10-11T21:51:45.8134959Z test_foreign_key_and_status_rejection (test_toolvault_inventory_registry.RegistryFoundationTests.test_foreign_key_and_status_rejection) ... ok
+2026-10-11T21:51:46.4018616Z test_free_text_allows_safe_separators_and_keeps_revision_stable (test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_allows_safe_separators_and_keeps_revision_stable) ... ok
+2026-10-11T21:51:46.4030951Z test_free_text_rejects_absolute_paths_inside_prose (test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_rejects_absolute_paths_inside_prose) ... ok
+2026-10-11T21:51:46.7205181Z test_path_leakage_and_unsafe_relative_path_rejected (test_toolvault_inventory_registry.RegistryFoundationTests.test_path_leakage_and_unsafe_relative_path_rejected) ... ok
+2026-10-11T21:51:47.0432575Z test_read_only_page_and_unknowns (test_toolvault_inventory_registry.RegistryFoundationTests.test_read_only_page_and_unknowns) ... ok
+2026-10-11T21:51:47.3845551Z test_reader_rejects_tampered_revision (test_toolvault_inventory_registry.RegistryFoundationTests.test_reader_rejects_tampered_revision) ... ok
+2026-10-11T21:51:47.7368377Z test_sql_constraints_enforced_directly (test_toolvault_inventory_registry.RegistryFoundationTests.test_sql_constraints_enforced_directly) ... ok
+2026-10-11T21:51:48.0717145Z test_target_exclusive_and_no_extra_files (test_toolvault_inventory_registry.RegistryFoundationTests.test_target_exclusive_and_no_extra_files) ... ok
+2026-10-11T21:51:48.0726714Z test_catalog_and_evidence_pagination (test_toolvault_read_api.CatalogBehaviorTests.test_catalog_and_evidence_pagination) ... ok
+2026-10-11T21:51:48.0762077Z test_long_unicode_cursor_round_trip_and_binding (test_toolvault_read_api.CatalogBehaviorTests.test_long_unicode_cursor_round_trip_and_binding) ... ok
+2026-10-11T21:51:48.0781380Z test_preview_decoded_byte_cap (test_toolvault_read_api.CatalogBehaviorTests.test_preview_decoded_byte_cap) ... ok
+2026-10-11T21:51:48.0801505Z test_preview_is_literal_and_digest_checked (test_toolvault_read_api.CatalogBehaviorTests.test_preview_is_literal_and_digest_checked) ... ok
+2026-10-11T21:51:48.0818478Z test_preview_rejects_link_reparse_and_oversize (test_toolvault_read_api.CatalogBehaviorTests.test_preview_rejects_link_reparse_and_oversize) ... ok
+2026-10-11T21:51:48.0824005Z test_search_filter_sort_is_deterministic (test_toolvault_read_api.CatalogBehaviorTests.test_search_filter_sort_is_deterministic) ... ok
+2026-10-11T21:51:48.0829693Z test_source_belongs_to_tool (test_toolvault_read_api.CatalogBehaviorTests.test_source_belongs_to_tool) ... ok
+2026-10-11T21:51:48.0837027Z test_stale_cursor_and_filter_mismatch (test_toolvault_read_api.CatalogBehaviorTests.test_stale_cursor_and_filter_mismatch) ... ok
+2026-10-11T21:51:48.6068314Z test_404_405_409_415 (test_toolvault_read_api.HTTPTests.test_404_405_409_415) ... ok
+2026-10-11T21:51:48.6154247Z test_bounds_and_host_origin (test_toolvault_read_api.HTTPTests.test_bounds_and_host_origin) ... ok
+2026-10-11T21:51:48.6198147Z test_detail_evidence_and_preview (test_toolvault_read_api.HTTPTests.test_detail_evidence_and_preview) ... ok
+2026-10-11T21:51:48.6223374Z test_health_and_catalog_contract (test_toolvault_read_api.HTTPTests.test_health_and_catalog_contract) ... ok
+2026-10-11T21:51:48.6260909Z test_traversal_encoded_separator_denied (test_toolvault_read_api.HTTPTests.test_traversal_encoded_separator_denied) ... ok
+2026-10-11T21:51:49.1722469Z test_unicode_pagination_http_boundaries_and_cursor_contract (test_toolvault_read_api.HTTPTests.test_unicode_pagination_http_boundaries_and_cursor_contract) ... ok
+2026-10-11T21:51:50.5234538Z test_actual_256k_response_cap_has_no_partial_json (test_toolvault_read_api.RegistryHTTPTests.test_actual_256k_response_cap_has_no_partial_json) ... ok
+2026-10-11T21:51:51.3429266Z test_all_routes_zero_package_and_private_data (test_toolvault_read_api.RegistryHTTPTests.test_all_routes_zero_package_and_private_data) ... ok
+2026-10-11T21:51:52.7881266Z test_candidate_only_real_generation_store_and_fail_closed (test_toolvault_read_api.RegistryHTTPTests.test_candidate_only_real_generation_store_and_fail_closed) ... ok
+2026-10-11T21:51:54.6017332Z test_concurrent_publication_real_store_pins_one_generation (test_toolvault_read_api.RegistryHTTPTests.test_concurrent_publication_real_store_pins_one_generation) ... ok
+2026-10-11T21:51:54.6020458Z test_connection_failure_before_headers_is_not_answered (test_toolvault_read_api.RegistryHTTPTests.test_connection_failure_before_headers_is_not_answered)
+2026-10-11T21:51:54.9093814Z B2-C2-02 (W1-B2 probe shape): a peer failure raised before any header byte gets no 503 retry. ... ok
+2026-10-11T21:51:55.7493586Z test_continuation_preserves_raw_request_encoding (test_toolvault_read_api.RegistryHTTPTests.test_continuation_preserves_raw_request_encoding) ... ok
+2026-10-11T21:51:55.7496557Z test_disconnect_after_response_started_sends_nothing_more (test_toolvault_read_api.RegistryHTTPTests.test_disconnect_after_response_started_sends_nothing_more)
+2026-10-11T21:51:56.0223447Z B2-C2-02: a socket failure after the status line is not followed by a second (503) response. ... ok
+2026-10-11T21:51:56.0226054Z test_empty_query_marker_means_no_parameters (test_toolvault_read_api.RegistryHTTPTests.test_empty_query_marker_means_no_parameters)
+2026-10-11T21:51:57.3628464Z W3: a bare `?` (empty query string) is identical to no query; any non-empty query on a static ... ok
+2026-10-11T21:51:58.2319074Z test_explicit_provider_and_fixture_default (test_toolvault_read_api.RegistryHTTPTests.test_explicit_provider_and_fixture_default) ... ok
+2026-10-11T21:51:58.2321863Z test_failure_before_response_still_returns_503 (test_toolvault_read_api.RegistryHTTPTests.test_failure_before_response_still_returns_503)
+2026-10-11T21:51:59.1004123Z B2-C2-02 boundary: an OSError before any response byte keeps the generic 503 envelope. ... ok
+2026-10-11T21:51:59.9478520Z test_limits_head_methods_and_validation (test_toolvault_read_api.RegistryHTTPTests.test_limits_head_methods_and_validation) ... ok
+2026-10-11T21:52:00.7883816Z test_pin_alive_during_serialization_and_closed_on_errors (test_toolvault_read_api.RegistryHTTPTests.test_pin_alive_during_serialization_and_closed_on_errors) ... ok
+2026-10-11T21:52:00.7887145Z test_pin_closes_after_server_tail_not_before_client_read (test_toolvault_read_api.RegistryHTTPTests.test_pin_closes_after_server_tail_not_before_client_read)
+2026-10-11T21:52:01.5921615Z B2-C2-01: the client can finish reading while the server still holds the pin; closure is awaited. ... ok
+2026-10-11T21:52:03.1445040Z test_revision_cursor_binding_and_a_b_a2 (test_toolvault_read_api.RegistryHTTPTests.test_revision_cursor_binding_and_a_b_a2) ... ok
+2026-10-11T21:52:03.1447578Z test_static_routes_match_once_decoded_path_only (test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only)
+2026-10-11T21:52:04.5021720Z B2-P13-01: percent-encoded aliases of allowed files are served; nothing else becomes reachable. ... ok
+2026-10-11T21:52:07.7510979Z test_b01_modules_load_from_allow_list_without_errors (test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors) ... ok
+2026-10-11T21:52:07.9848884Z test_b02_exact_registry_statuses_without_inference (test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference) ... ok
+2026-10-11T21:52:10.1126505Z test_b03_loading_state_is_explicit_and_layout_is_reserved (test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved) ... ok
+2026-10-11T21:52:10.7396561Z test_b04_empty_registry_and_no_match_are_different (test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different) ... ok
+2026-10-11T21:52:11.0994850Z test_b05_pagination_and_reset_on_parameter_change (test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change) ... ok
+2026-10-11T21:52:11.3763191Z test_b06_categories_paged_labels_unreviewed_no_total (test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total) ... ok
+2026-10-11T21:52:11.9945736Z test_b07_inspector_fields_empty_unknown_unavailable (test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable) ... ok
+2026-10-11T21:52:12.5033392Z test_b08_family_evidence_continuation_20_to_21_with_focus (test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus) ... ok
+2026-10-11T21:52:13.5624289Z test_b09_revision_change_during_pagination_discards_everything (test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything) ... ok
+2026-10-11T21:52:43.8284896Z test_b10_detail_from_old_revision_is_rejected (test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected) ... ERROR
+2026-10-11T21:52:44.1589027Z test_b11_unavailable_registry_shows_no_data_and_no_fallback (test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback) ... ok
+2026-10-11T21:52:44.4418130Z test_b12_real_413_detail_too_large (test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large) ... ok
+2026-10-11T21:52:45.5174628Z test_b13_intercepted_404_400_414_are_explicit (test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit) ... ok
+2026-10-11T21:52:48.0115229Z test_b14_older_slow_search_never_overwrites_newer_result (test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result) ... ok
+2026-10-11T21:52:48.3081909Z test_b15_keyboard_navigation_and_visible_focus (test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus) ... ok
+2026-10-11T21:52:48.6306914Z test_b16_mobile_single_column_no_horizontal_scroll (test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll) ... ok
+2026-10-11T21:52:48.8919940Z test_b17_fixture_mode_p10_unchanged_in_browser (test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser) ... ok
+2026-10-11T21:52:48.9377372Z ----------------------------------------
+2026-10-11T21:52:48.9378287Z Exception occurred during processing of request from ('127.0.0.1', 50538)
+2026-10-11T21:52:48.9457789Z Traceback (most recent call last):
+2026-10-11T21:52:48.9464608Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socketserver.py", line 697, in process_request_thread
+2026-10-11T21:52:48.9466116Z     self.finish_request(request, client_address)
+2026-10-11T21:52:48.9466663Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:52:48.9467225Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socketserver.py", line 362, in finish_request
+2026-10-11T21:52:48.9467793Z     self.RequestHandlerClass(request, client_address, self)
+2026-10-11T21:52:48.9468167Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:52:48.9468680Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socketserver.py", line 766, in __init__
+2026-10-11T21:52:48.9469167Z     self.handle()
+2026-10-11T21:52:48.9469354Z     ~~~~~~~~~~~^^
+2026-10-11T21:52:48.9469779Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\http\server.py", line 453, in handle
+2026-10-11T21:52:48.9470237Z     self.handle_one_request()
+2026-10-11T21:52:48.9470470Z     ~~~~~~~~~~~~~~~~~~~~~~~^^
+2026-10-11T21:52:48.9470952Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\http\server.py", line 419, in handle_one_request
+2026-10-11T21:52:48.9471493Z     self.raw_requestline = self.rfile.readline(65537)
+2026-10-11T21:52:48.9471822Z                            ~~~~~~~~~~~~~~~~~~~^^^^^^^
+2026-10-11T21:52:48.9472301Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socket.py", line 723, in readinto
+2026-10-11T21:52:48.9472753Z     return self._sock.recv_into(b)
+2026-10-11T21:52:48.9473022Z            ~~~~~~~~~~~~~~~~~~~~^^^
+2026-10-11T21:52:48.9473568Z ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-10-11T21:52:48.9474340Z ----------------------------------------
+2026-10-11T21:52:54.1444129Z test_m01_long_text_contained_at_all_viewports (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports) ... ok
+2026-10-11T21:52:55.2341986Z test_m02_one_action_return_with_anchor_390 (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390) ... ok
+2026-10-11T21:52:56.2784207Z test_m03_one_action_return_with_anchor_900 (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900) ... ok
+2026-10-11T21:52:57.3573134Z test_m04_breakpoint_899_900_901_layout_matches_back_control (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control) ... ok
+2026-10-11T21:52:58.6348477Z test_m05_return_when_row_is_gone_or_context_changed (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed) ... ok
+2026-10-11T21:52:59.1846126Z test_m06_resize_reanchors_and_no_selection_gives_catalog (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog) ... ok
+2026-10-11T21:52:59.7257333Z test_m07_hover_selected_focus_are_distinct (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct) ... ok
+2026-10-11T21:53:00.4044286Z test_m08_shared_503_single_message_and_focus_after_retry (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry) ... ok
+2026-10-11T21:53:02.2306071Z test_m09_failed_retry_keeps_action_and_user_focus_is_preserved (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved) ... ok
+2026-10-11T21:53:03.0885312Z test_m10_409_reload_focus_by_origin (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin) ... ok
+2026-10-11T21:53:03.6881095Z test_m11_detail_404_after_reload_focuses_detail_error (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error) ... ok
+2026-10-11T21:53:03.9597414Z test_m12_empty_registry_recovery_focuses_empty_state (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state) ... ok
+2026-10-11T21:53:05.0078966Z test_m13_new_evidence_boundary_mouse_and_keyboard (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard) ... ok
+2026-10-11T21:53:06.1242492Z test_m14_badge_wraps_without_overlap (test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap) ... ok
+2026-10-11T21:53:06.8102990Z test_bounded_catalog_sql_count_and_read_only_connection (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_bounded_catalog_sql_count_and_read_only_connection) ... ok
+2026-10-11T21:53:07.0761479Z test_candidate_only_catalog_is_empty (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_candidate_only_catalog_is_empty) ... ok
+2026-10-11T21:53:07.3554735Z test_category_counts_are_distinct_family_units (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_category_counts_are_distinct_family_units) ... ok
+2026-10-11T21:53:07.9389881Z test_claim_limit_30_31_and_scope (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_claim_limit_30_31_and_scope) ... ok
+2026-10-11T21:53:08.5230463Z test_cursor_compatibility_and_route_revision_binding (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_cursor_compatibility_and_route_revision_binding) ... ok
+2026-10-11T21:53:08.7900586Z test_evidence_scope_and_page_limit (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_scope_and_page_limit) ... ok
+2026-10-11T21:53:09.6292230Z test_evidence_zero_twenty_twenty_one_and_continuation (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_zero_twenty_twenty_one_and_continuation) ... ok
+2026-10-11T21:53:10.4466547Z test_generation_specific_revision_a_b_a2 (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_generation_specific_revision_a_b_a2) ... ok
+2026-10-11T21:53:10.6928689Z test_malformed_mismatched_and_stale_cursors (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_malformed_mismatched_and_stale_cursors) ... ok
+2026-10-11T21:53:10.9429300Z test_no_private_references_or_source_content (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_no_private_references_or_source_content) ... ok
+2026-10-11T21:53:11.4415864Z test_one_and_multiple_packages_preserve_unknowns (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_one_and_multiple_packages_preserve_unknowns) ... ok
+2026-10-11T21:53:11.9581270Z test_package_limit_30_31 (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_package_limit_30_31) ... ok
+2026-10-11T21:53:12.2339634Z test_rejects_non_registry_and_invalid_inputs (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_rejects_non_registry_and_invalid_inputs) ... ok
+2026-10-11T21:53:12.4708669Z test_stable_sort_filter_and_bounded_page (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_stable_sort_filter_and_bounded_page) ... ok
+2026-10-11T21:53:12.7105743Z test_verified_status_requires_registry_evidence_gate (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_verified_status_requires_registry_evidence_gate) ... ok
+2026-10-11T21:53:12.9642118Z test_zero_package_family_and_unknowns (test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_zero_package_family_and_unknowns) ... ok
+2026-10-11T21:53:14.8004165Z test_i01_identity_and_section_order (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order) ... ok
+2026-10-11T21:53:15.3721173Z test_i02_registry_fields_are_not_confirmed_properties (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties) ... ok
+2026-10-11T21:53:15.7120764Z test_i03_unknown_and_empty_stay_exact (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact) ... ok
+2026-10-11T21:53:20.7322575Z test_i04_show_all_versions_and_claims_pointer_and_keyboard (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard) ... ok
+2026-10-11T21:53:21.6257481Z test_i05_preview_bound_and_local_state (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state) ... ok
+2026-10-11T21:53:29.4417428Z test_i06_long_content_contained_all_viewports_densities_layouts (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts) ... ok
+2026-10-11T21:53:29.8357669Z test_i07_dense_records_are_tighter (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter) ... ok
+2026-10-11T21:53:32.2528466Z test_i08_sticky_identity_while_reading (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading) ... ok
+2026-10-11T21:53:32.5396281Z test_i09_413_is_bounded_and_not_empty (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty) ... ok
+2026-10-11T21:53:33.2326591Z test_i10_409_and_503_recover_to_full_inspector (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector) ... ok
+2026-10-11T21:53:34.0602146Z test_i11_evidence_continuation_boundary_and_end (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end) ... ok
+2026-10-11T21:53:35.3832350Z test_i12_tab_order_through_inspector_controls (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls) ... ok
+2026-10-11T21:53:35.9101886Z test_i13_back_returns_to_origin_after_expanding (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding) ... ok
+2026-10-11T21:53:38.1673818Z test_i14_resize_keeps_reading_record_and_expansion (test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion) ... ok
+2026-10-11T21:53:40.7075681Z test_l01_home_is_default_with_real_category_ids (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids) ... ok
+2026-10-11T21:53:41.0178394Z test_l02_category_browser_lists_all_and_home_limits_to_eight (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight) ... ok
+2026-10-11T21:53:41.4730556Z test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears) ... ok
+2026-10-11T21:53:41.8440283Z test_l04_keyboard_reaches_and_activates_tiles (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles) ... ok
+2026-10-11T21:53:42.4053228Z test_l05_layout_and_density_are_local_and_keep_selection (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection) ... ok
+2026-10-11T21:53:44.9025379Z test_l06_d1_selected_card_visible_after_inspector_reflow (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow) ... ok
+2026-10-11T21:53:45.8584758Z test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away) ... ok
+2026-10-11T21:53:46.8551986Z test_l08_d1_resize_reveals_visible_selection (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection) ... ok
+2026-10-11T21:53:58.2251824Z test_l09_d2_pointer_enter_space_at_all_widths (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths) ... ok
+2026-10-11T21:54:00.2484186Z test_l10_d2_compact_and_dense (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense) ... ok
+2026-10-11T21:54:00.6497961Z test_l11_d2_tab_order_after_transfer_and_enter_selects (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects) ... ok
+2026-10-11T21:54:03.0787982Z test_l12_d2_user_focus_elsewhere_is_not_stolen (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen) ... ok
+2026-10-11T21:54:03.3828548Z test_l13_d2_stale_revision_uses_recovery_focus (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus) ... ok
+2026-10-11T21:54:03.9833500Z test_l14_d2_empty_pages_intercepted (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted) ... ok
+2026-10-11T21:54:04.7589811Z test_l15_shared_503_empty_and_unknown (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown) ... ok
+2026-10-11T21:54:09.4812037Z test_l16_containment_all_views_and_widths (test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths) ... ok
+2026-10-11T21:54:09.5241951Z ----------------------------------------
+2026-10-11T21:54:09.5243078Z Exception occurred during processing of request from ('127.0.0.1', 50957)
+2026-10-11T21:54:09.5243926Z Traceback (most recent call last):
+2026-10-11T21:54:09.5245002Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socketserver.py", line 697, in process_request_thread
+2026-10-11T21:54:09.5246053Z     self.finish_request(request, client_address)
+2026-10-11T21:54:09.5247027Z     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:54:09.5248016Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socketserver.py", line 362, in finish_request
+2026-10-11T21:54:09.5249050Z     self.RequestHandlerClass(request, client_address, self)
+2026-10-11T21:54:09.5249770Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:54:09.5250666Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socketserver.py", line 766, in __init__
+2026-10-11T21:54:09.5251445Z     self.handle()
+2026-10-11T21:54:09.5251783Z     ~~~~~~~~~~~^^
+2026-10-11T21:54:09.5252515Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\http\server.py", line 453, in handle
+2026-10-11T21:54:09.5253315Z     self.handle_one_request()
+2026-10-11T21:54:09.5253715Z     ~~~~~~~~~~~~~~~~~~~~~~~^^
+2026-10-11T21:54:09.5254581Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\http\server.py", line 419, in handle_one_request
+2026-10-11T21:54:09.5255548Z     self.raw_requestline = self.rfile.readline(65537)
+2026-10-11T21:54:09.5256137Z                            ~~~~~~~~~~~~~~~~~~~^^^^^^^
+2026-10-11T21:54:09.5256959Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\socket.py", line 723, in readinto
+2026-10-11T21:54:09.5257751Z     return self._sock.recv_into(b)
+2026-10-11T21:54:09.5258207Z            ~~~~~~~~~~~~~~~~~~~~^^^
+2026-10-11T21:54:09.5259109Z ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-10-11T21:54:09.5260019Z ----------------------------------------
+2026-10-11T21:54:16.2192405Z test_s01_deep_selection_shows_card_and_inspector_heading (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading) ... ok
+2026-10-11T21:54:17.7987431Z test_s02_panes_scroll_independently_and_contain_overscroll (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll) ... ok
+2026-10-11T21:54:25.8647360Z test_s03_load_next_focuses_first_new_card_in_catalog_pane (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane) ... ok
+2026-10-11T21:54:27.0946424Z test_s04_new_evidence_revealed_inside_inspector_pane (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane) ... ok
+2026-10-11T21:54:27.5204285Z test_s05_keyboard_moves_through_both_panes_without_trap (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap) ... ok
+2026-10-11T21:54:29.0297447Z test_s06_split_document_transitions_keep_context (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context) ... ok
+2026-10-11T21:54:29.3808904Z test_s07_low_height_keeps_document_scrolling (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling) ... ok
+2026-10-11T21:54:30.4640948Z test_s08_409_and_503_recovery_in_split_mode (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode) ... ok
+2026-10-11T21:54:32.2284698Z test_s09_no_clipping_and_inspector_end_reachable (test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable) ... ok
+2026-10-11T21:54:35.2295533Z test_k01_tab_forward_from_catalog_through_inspector_and_out (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out) ... ok
+2026-10-11T21:54:38.6622533Z test_k02_shift_tab_backward_from_inspector_through_catalog_and_out (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out) ... ok
+2026-10-11T21:54:39.3130020Z test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last) ... ok
+2026-10-11T21:54:40.1946754Z test_k04_tab_into_tall_cards_never_parks_under_sticky_heading (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading) ... ok
+2026-10-11T21:54:42.9288035Z test_k05_document_mode_routes_no_trap (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap) ... ok
+2026-10-11T21:54:45.3171832Z test_r01_split_to_document_reveals_selected_card_when_catalog_is_active (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active) ... ok
+2026-10-11T21:54:46.3237240Z test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active (test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active) ... ok
+2026-10-11T21:54:46.5095302Z test_dom_safe_rendering_and_no_dynamic_code (test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_dom_safe_rendering_and_no_dynamic_code) ... ok
+2026-10-11T21:54:46.5106012Z test_keyboard_support_present (test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_keyboard_support_present) ... ok
+2026-10-11T21:54:46.5130985Z test_markup_labels_single_module_and_no_tabs (test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_markup_labels_single_module_and_no_tabs) ... ok
+2026-10-11T21:54:46.5166292Z test_module_imports_resolve_inside_the_allow_list (test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_module_imports_resolve_inside_the_allow_list) ... ok
+2026-10-11T21:54:46.5175717Z test_semantics_kept_separate (test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_semantics_kept_separate) ... ok
+2026-10-11T21:54:46.7916274Z test_allow_lists_are_exact (test_toolvault_registry_ui_static.StaticServingTests.test_allow_lists_are_exact) ... ok
+2026-10-11T21:54:46.7969981Z test_api_behavior_unchanged (test_toolvault_registry_ui_static.StaticServingTests.test_api_behavior_unchanged) ... ok
+2026-10-11T21:54:46.8041084Z test_fixture_mode_hides_registry_assets (test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_hides_registry_assets) ... ok
+2026-10-11T21:54:46.8097853Z test_fixture_mode_keeps_p10_routes_byte_for_byte (test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_keeps_p10_routes_byte_for_byte) ... ok
+2026-10-11T21:54:46.8275913Z test_head_matches_get_without_body (test_toolvault_registry_ui_static.StaticServingTests.test_head_matches_get_without_body) ... ok
+2026-10-11T21:54:47.7411963Z test_nothing_else_is_served (test_toolvault_registry_ui_static.StaticServingTests.test_nothing_else_is_served) ... ok
+2026-10-11T21:54:47.7416618Z test_registry_mode_serves_registry_page_and_modules (test_toolvault_registry_ui_static.StaticServingTests.test_registry_mode_serves_registry_page_and_modules) ... ok
+2026-10-11T21:54:47.7418456Z test_static_rejects_parameters_and_mutation (test_toolvault_registry_ui_static.StaticServingTests.test_static_rejects_parameters_and_mutation) ... ok
+2026-10-11T21:54:47.8948787Z test_desktop_grid_tracks_fit_narrow_viewports (test_toolvault_ui.UITests.test_desktop_grid_tracks_fit_narrow_viewports) ... ok
+2026-10-11T21:54:47.8953815Z test_responsive_tokens_and_fixture_privacy (test_toolvault_ui.UITests.test_responsive_tokens_and_fixture_privacy) ... ok
+2026-10-11T21:54:47.8963883Z test_semantic_markup_labels_and_module (test_toolvault_ui.UITests.test_semantic_markup_labels_and_module) ... ok
+2026-10-11T21:54:47.8967792Z test_source_rendering_is_text_only_and_no_imports (test_toolvault_ui.UITests.test_source_rendering_is_text_only_and_no_imports) ... ok
+2026-10-11T21:54:47.8979601Z test_bad_utf16_nul_and_short_name_length (test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length) ... ok
+2026-10-11T21:54:47.8982043Z test_exact_windows_abi_layout (test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout) ... ok
+2026-10-11T21:54:47.8984799Z test_name_cannot_cross_next_record_boundary (test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary) ... ok
+2026-10-11T21:54:47.8987888Z test_next_offset_alignment_progress_and_buffer_bounds (test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds) ... ok
+2026-10-11T21:54:47.8990789Z test_truncated_header_and_name_lengths (test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths) ... ok
+2026-10-11T21:54:47.8993890Z test_valid_final_without_padding_and_two_record_chain (test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain) ... ok
+2026-10-11T21:54:47.9013021Z test_child_handle_closes_after_recursive_depth_error (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error) ... ok
+2026-10-11T21:54:47.9036432Z test_handle_closes_after_recursive_enumeration_error (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error) ... ok
+2026-10-11T21:54:47.9058459Z test_mocked_identity_and_volume_mismatch_fail_closed (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed) ... ok
+2026-10-11T21:54:47.9081172Z test_new_root_handle_closes_after_validation_error (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error) ... ok
+2026-10-11T21:54:47.9114494Z test_real_ntfs_concurrent_file_replacement_rejected_by_identity (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity) ... ok
+2026-10-11T21:54:47.9149963Z test_real_ntfs_concurrent_swap_to_external_symlink_rejected (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected) ... ok
+2026-10-11T21:54:47.9177948Z test_real_ntfs_depth_entry_and_time_bounds (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds) ... ok
+2026-10-11T21:54:47.9206305Z test_real_ntfs_directory_symlink_rejected (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected) ... ok
+2026-10-11T21:54:47.9299904Z test_real_ntfs_file_access_denied_is_fail_closed (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed) ... ok
+2026-10-11T21:54:47.9412987Z test_real_ntfs_junction_rejected (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected) ... ok
+2026-10-11T21:54:48.2553159Z test_real_ntfs_long_name_when_supported (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported) ... ok
+2026-10-11T21:54:48.2556200Z test_real_ntfs_metadata_only_unicode_and_nested_tree (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree) ... ok
+2026-10-11T21:54:48.2558577Z test_real_ntfs_missing_root_reports_win32_error (test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error) ... ok
+2026-10-11T21:54:48.2559754Z 
+2026-10-11T21:54:48.2560145Z ======================================================================
+2026-10-11T21:54:48.2561639Z ERROR: test_b10_detail_from_old_revision_is_rejected (test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected)
+2026-10-11T21:54:48.2563009Z ----------------------------------------------------------------------
+2026-10-11T21:54:48.2563723Z Traceback (most recent call last):
+2026-10-11T21:54:48.2564964Z   File "D:\a\maya-toolkit\maya-toolkit\tests\test_toolvault_registry_browser.py", line 291, in test_b10_detail_from_old_revision_is_rejected
+2026-10-11T21:54:48.2566050Z     self.select("Tool 001")
+2026-10-11T21:54:48.2566742Z     ~~~~~~~~~~~^^^^^^^^^^^^
+2026-10-11T21:54:48.2567625Z   File "D:\a\maya-toolkit\maya-toolkit\tests\test_toolvault_registry_browser.py", line 164, in select
+2026-10-11T21:54:48.2568592Z     self.rows().filter(has_text=name).first.click()
+2026-10-11T21:54:48.2569231Z     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+2026-10-11T21:54:48.2570407Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\site-packages\playwright\sync_api\_generated.py", line 15573, in click
+2026-10-11T21:54:48.2571485Z     self._sync(
+2026-10-11T21:54:48.2571894Z     ~~~~~~~~~~^
+2026-10-11T21:54:48.2572344Z         self._impl_obj.click(
+2026-10-11T21:54:48.2572824Z         ^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:54:48.2573271Z     ...<9 lines>...
+2026-10-11T21:54:48.2573667Z         )
+2026-10-11T21:54:48.2574028Z         ^
+2026-10-11T21:54:48.2574394Z     )
+2026-10-11T21:54:48.2574782Z     ^
+2026-10-11T21:54:48.2575820Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+2026-10-11T21:54:48.2576847Z     return task.result()
+2026-10-11T21:54:48.2577290Z            ~~~~~~~~~~~^^
+2026-10-11T21:54:48.2578328Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\site-packages\playwright\_impl\_locator.py", line 160, in click
+2026-10-11T21:54:48.2579598Z     return await self._frame.click(self._selector, strict=True, **params)
+2026-10-11T21:54:48.2580455Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:54:48.2581657Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\site-packages\playwright\_impl\_frame.py", line 549, in click
+2026-10-11T21:54:48.2582961Z     await self._channel.send("click", self._timeout, locals_to_params(locals()))
+2026-10-11T21:54:48.2584289Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+2026-10-11T21:54:48.2585466Z     return await self._connection.wrap_api_call(
+2026-10-11T21:54:48.2587756Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-11T21:54:48.2589719Z     ...<3 lines>...
+2026-10-11T21:54:48.2590983Z     )
+2026-10-11T21:54:48.2591385Z     ^
+2026-10-11T21:54:48.2592501Z   File "C:\hostedtoolcache\windows\Python\3.13.16\x64\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+2026-10-11T21:54:48.2593884Z     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+2026-10-11T21:54:48.2594969Z playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+2026-10-11T21:54:48.2595736Z Call log:
+2026-10-11T21:54:48.2596507Z   - waiting for locator("#catalog-list button[role=option]").filter(has_text="Tool 001").first
+2026-10-11T21:54:48.2599086Z     - locator resolved to <button type="button" role="option" tabindex="-1" class="tool-card" aria-selected="false" data-family-id="family-001">…</button>
+2026-10-11T21:54:48.2600259Z   - attempting click action
+2026-10-11T21:54:48.2600871Z     - waiting for element to be visible, enabled and stable
+2026-10-11T21:54:48.2601583Z     - element is not stable
+2026-10-11T21:54:48.2602081Z   - retrying click action
+2026-10-11T21:54:48.2602673Z     - waiting for element to be visible, enabled and stable
+2026-10-11T21:54:48.2603475Z   - element was detached from the DOM, retrying
+2026-10-11T21:54:48.2603903Z 
+2026-10-11T21:54:48.2603960Z 
+2026-10-11T21:54:48.2604388Z ----------------------------------------------------------------------
+2026-10-11T21:54:48.2605097Z Ran 341 tests in 305.261s
+2026-10-11T21:54:48.2605422Z 
+2026-10-11T21:54:48.2605629Z FAILED (errors=1)
+2026-10-11T21:54:48.2606328Z TOOLVAULT GATE suite-windows: FAIL {'PASS': 340, 'ERROR': 1}
+2026-10-11T21:54:48.2607581Z   problem: ERROR test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected
+2026-10-11T21:54:48.2650470Z ##[error]Process completed with exit code 1.
+2026-10-11T21:54:48.2847347Z ##[group]Run actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882
+2026-10-11T21:54:48.2848070Z with:
+2026-10-11T21:54:48.2848310Z   name: gate-windows
+2026-10-11T21:54:48.2848582Z   path: gate-windows-*.json
+2026-10-11T21:54:48.2848874Z   if-no-files-found: warn
+2026-10-11T21:54:48.2849149Z   retention-days: 30
+2026-10-11T21:54:48.2849406Z   compression-level: 6
+2026-10-11T21:54:48.2849687Z   overwrite: false
+2026-10-11T21:54:48.2849940Z   include-hidden-files: false
+2026-10-11T21:54:48.2850220Z env:
+2026-10-11T21:54:48.2850456Z   PYTHONDONTWRITEBYTECODE: 1
+2026-10-11T21:54:48.2850746Z   PYTHONIOENCODING: utf-8
+2026-10-11T21:54:48.2851021Z   PLAYWRIGHT_VERSION: 1.56.0
+2026-10-11T21:54:48.2851373Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:54:48.2851885Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.16\x64/lib/pkgconfig
+2026-10-11T21:54:48.2852511Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:54:48.2852974Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:54:48.2853431Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.16\x64
+2026-10-11T21:54:48.2853793Z ##[endgroup]
+2026-10-11T21:54:48.4894792Z (node:5448) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-11T21:54:48.4898303Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-11T21:54:48.5103404Z With the provided path, there will be 4 files uploaded
+2026-10-11T21:54:48.5104729Z Artifact name is valid!
+2026-10-11T21:54:48.5105501Z Root directory input is valid!
+2026-10-11T21:54:48.8015355Z Beginning upload of artifact content to blob storage
+2026-10-11T21:54:48.8343483Z (node:5448) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-10-11T21:54:48.9791514Z Uploaded bytes 12287
+2026-10-11T21:54:49.0233819Z Finished uploading artifact content to blob storage!
+2026-10-11T21:54:49.0235325Z SHA256 hash of uploaded artifact zip is 909df961520361f7cbd6376a573135ee44517bd27916c7ca31396f16a2a5214f
+2026-10-11T21:54:49.0238371Z Finalizing artifact upload
+2026-10-11T21:54:49.2713687Z Artifact gate-windows.zip successfully finalized. Artifact ID 11717001653
+2026-10-11T21:54:49.2715307Z Artifact gate-windows has been successfully uploaded! Final size is 12287 bytes. Artifact ID is 11717001653
+2026-10-11T21:54:49.2723354Z Artifact download URL: https://github.com/VladChok/maya-toolkit/actions/runs/38177891009/artifacts/11717001653
+2026-10-11T21:54:49.3043065Z Post job cleanup.
+2026-10-11T21:54:49.5358856Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-10-11T21:54:49.5769385Z git version 2.56.0.windows.1
+2026-10-11T21:54:49.5914724Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\6a285a69-497e-4a64-9137-c57f2ab12f79\.gitconfig'
+2026-10-11T21:54:49.5929767Z Temporarily overriding HOME='D:\a\_temp\6a285a69-497e-4a64-9137-c57f2ab12f79' before making global git config changes
+2026-10-11T21:54:49.5937939Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-11T21:54:49.5947943Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\maya-toolkit\maya-toolkit
+2026-10-11T21:54:49.6409022Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-10-11T21:54:49.6858048Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-10-11T21:54:50.1772482Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-11T21:54:50.7328836Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-10-11T21:54:50.7430740Z Cleaning up orphan processes
+2026-10-11T21:54:50.7697707Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af, actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b, actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

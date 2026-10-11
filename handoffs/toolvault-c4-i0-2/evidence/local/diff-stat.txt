@@ -1,0 +1,10 @@
+ .github/workflows/toolvault-ci.yml           |    1 +
+ tests/test_toolvault_c4_acceptance_policy.py |  559 ++-
+ tests/test_toolvault_c4_support_selfcheck.py |   83 +-
+ tests/test_toolvault_ci_gate_policy.py       |   11 +-
+ tests/toolvault_c4_support.py                |   69 +-
+ tools/ci/toolvault_c4_acceptance.py          |  658 ++-
+ tools/ci/toolvault_c4_manifest.v3.json       | 6693 ++++++++++++++++++++++++++
+ tools/ci/toolvault_ci_gate.py                |    5 +-
+ tools/ci/toolvault_required_tests.v5.json    |  413 ++
+ 9 files changed, 8150 insertions(+), 342 deletions(-)

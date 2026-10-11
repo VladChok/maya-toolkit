@@ -1,0 +1,161 @@
+{
+ "gate": "http",
+ "environment": {
+  "platform": "Windows-2022Server-10.0.20348-SP0",
+  "python": "3.13.16",
+  "machine": "AMD64",
+  "head": "3c0b5825cb2180f529cd1c920a397e71fd83192c",
+  "worktree_clean": false,
+  "core.autocrlf": "true",
+  "github_run": "38178603774",
+  "runner": "GitHub Actions 1000000144"
+ },
+ "checks": [
+  {
+   "check": "registry alias /%72egistry.html serves the same allow-listed bytes",
+   "ok": true,
+   "observed": {
+    "alias": 200,
+    "canonical": 200,
+    "same_bytes": true
+   }
+  },
+  {
+   "check": "registry alias /browser/adapters/registry/%69ndex.js serves the same allow-listed bytes",
+   "ok": true,
+   "observed": {
+    "alias": 200,
+    "canonical": 200,
+    "same_bytes": true
+   }
+  },
+  {
+   "check": "fixture alias /%61pp.js serves the same allow-listed bytes",
+   "ok": true,
+   "observed": {
+    "alias": 200,
+    "canonical": 200,
+    "same_bytes": true
+   }
+  },
+  {
+   "check": "registry /%61pp.js is not served",
+   "ok": true,
+   "observed": 404
+  },
+  {
+   "check": "fixture /%72egistry.html is not served",
+   "ok": true,
+   "observed": 404
+  },
+  {
+   "check": "registry /browser/adapters/registry/%2e%2e/index.js is not served",
+   "ok": true,
+   "observed": 404
+  },
+  {
+   "check": "registry /%2e%2e/backend/read_api.py is not served",
+   "ok": true,
+   "observed": 404
+  },
+  {
+   "check": "registry /browser/package.json is not served",
+   "ok": true,
+   "observed": 404
+  },
+  {
+   "check": "fixture /fixtures/catalog-v0.1.json is not served",
+   "ok": true,
+   "observed": 404
+  },
+  {
+   "check": "registry empty query marker equals no query",
+   "ok": true,
+   "observed": {
+    "plain": 200,
+    "marked": 200
+   }
+  },
+  {
+   "check": "registry non-empty static query rejected",
+   "ok": true,
+   "observed": "?x=1"
+  },
+  {
+   "check": "registry POST is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "registry PUT is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "registry PATCH is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "registry DELETE is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "registry OPTIONS is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "fixture empty query marker equals no query",
+   "ok": true,
+   "observed": {
+    "plain": 200,
+    "marked": 200
+   }
+  },
+  {
+   "check": "fixture non-empty static query rejected",
+   "ok": true,
+   "observed": "?x=1"
+  },
+  {
+   "check": "fixture POST is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "fixture PUT is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "fixture PATCH is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "fixture DELETE is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "fixture OPTIONS is read-only 405",
+   "ok": true,
+   "observed": 405
+  },
+  {
+   "check": "unavailable Registry is 503 without fixture fallback",
+   "ok": true,
+   "observed": {
+    "status": 503
+   }
+  }
+ ],
+ "counts": {
+  "PASS": 24,
+  "FAIL": 0
+ },
+ "problems": [],
+ "verdict": "PASS"
+}
