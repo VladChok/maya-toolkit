@@ -1,0 +1,24 @@
+W3.1 ae357f3  teardown_class_skip_after_required_passed  linux   exit=0 PASS raw_skips=33 reported=32
+W3.1 ae357f3  teardown_class_skip_after_required_passed  windows exit=0 PASS raw_skips= 1 reported=0
+W3.1 ae357f3  optional_setup_class_skip                  linux   exit=0 PASS raw_skips=33 reported=32
+W3.1 ae357f3  optional_setup_class_skip                  windows exit=0 PASS raw_skips= 1 reported=0
+W3.1 ae357f3  setup_module_skip                          linux   exit=0 PASS raw_skips=33 reported=32
+W3.1 ae357f3  setup_module_skip                          windows exit=0 PASS raw_skips= 1 reported=0
+W3.1 ae357f3  teardown_module_skip                       linux   exit=0 PASS raw_skips=33 reported=32
+W3.1 ae357f3  teardown_module_skip                       windows exit=0 PASS raw_skips= 1 reported=0
+W3.1 ae357f3  optional_parameterized_subtest_skip        linux   exit=0 PASS raw_skips=33 reported=32
+W3.1 ae357f3  optional_parameterized_subtest_skip        windows exit=0 PASS raw_skips= 1 reported=0
+W3.1 ae357f3  positive_control                           linux   exit=0 PASS raw_skips=32 reported=32
+W3.1 ae357f3  positive_control                           windows exit=0 PASS raw_skips= 0 reported=0
+W3.2          teardown_class_skip_after_required_passed  linux   exit=1 FAIL raw_skips=33 reported=33
+W3.2          teardown_class_skip_after_required_passed  windows exit=1 FAIL raw_skips= 1 reported=1
+W3.2          optional_setup_class_skip                  linux   exit=1 FAIL raw_skips=33 reported=33
+W3.2          optional_setup_class_skip                  windows exit=1 FAIL raw_skips= 1 reported=1
+W3.2          setup_module_skip                          linux   exit=1 FAIL raw_skips=33 reported=33
+W3.2          setup_module_skip                          windows exit=1 FAIL raw_skips= 1 reported=1
+W3.2          teardown_module_skip                       linux   exit=1 FAIL raw_skips=33 reported=33
+W3.2          teardown_module_skip                       windows exit=1 FAIL raw_skips= 1 reported=1
+W3.2          optional_parameterized_subtest_skip        linux   exit=1 FAIL raw_skips=33 reported=33
+W3.2          optional_parameterized_subtest_skip        windows exit=1 FAIL raw_skips= 1 reported=1
+W3.2          positive_control                           linux   exit=0 PASS raw_skips=32 reported=32
+W3.2          positive_control                           windows exit=0 PASS raw_skips= 0 reported=0

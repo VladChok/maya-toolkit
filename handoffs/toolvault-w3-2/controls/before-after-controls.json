@@ -1,0 +1,313 @@
+[
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "teardown_class_skip_after_required_passed",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 32,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "teardown_class_skip_after_required_passed",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 0,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "optional_setup_class_skip",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 32,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "optional_setup_class_skip",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 0,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "setup_module_skip",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 32,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "setup_module_skip",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 0,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "teardown_module_skip",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 32,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "teardown_module_skip",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 0,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "optional_parameterized_subtest_skip",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 32,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "optional_parameterized_subtest_skip",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 0,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "positive_control",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 32,
+  "reported_skipped": 32,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.1 ae357f3",
+  "scenario": "positive_control",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 0,
+  "reported_skipped": 0,
+  "skipped_by_kind": null,
+  "problems": []
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "teardown_class_skip_after_required_passed",
+  "platform": "linux",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 33,
+  "skipped_by_kind": {
+   "fixture": 1,
+   "test": 32
+  },
+  "problems": [
+   "unauthorized fixture skip off Windows: tearDownClass (test_gatefixture_td.TD) (Windows NTFS process proof)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "teardown_class_skip_after_required_passed",
+  "platform": "windows",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 1,
+  "skipped_by_kind": {
+   "fixture": 1
+  },
+  "problems": [
+   "unauthorized fixture skip on Windows: tearDownClass (test_gatefixture_td.TD) (Windows NTFS process proof)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "optional_setup_class_skip",
+  "platform": "linux",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 33,
+  "skipped_by_kind": {
+   "fixture": 1,
+   "test": 32
+  },
+  "problems": [
+   "unauthorized fixture skip off Windows: setUpClass (test_gatefixture_opt.Optional) (Windows ABI requires Windows)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "optional_setup_class_skip",
+  "platform": "windows",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 1,
+  "skipped_by_kind": {
+   "fixture": 1
+  },
+  "problems": [
+   "unauthorized fixture skip on Windows: setUpClass (test_gatefixture_opt.Optional) (Windows ABI requires Windows)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "setup_module_skip",
+  "platform": "linux",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 33,
+  "skipped_by_kind": {
+   "fixture": 1,
+   "test": 32
+  },
+  "problems": [
+   "unauthorized fixture skip off Windows: setUpModule (test_gatefixture_mod) (real Windows proof requires Windows)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "setup_module_skip",
+  "platform": "windows",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 1,
+  "skipped_by_kind": {
+   "fixture": 1
+  },
+  "problems": [
+   "unauthorized fixture skip on Windows: setUpModule (test_gatefixture_mod) (real Windows proof requires Windows)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "teardown_module_skip",
+  "platform": "linux",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 33,
+  "skipped_by_kind": {
+   "fixture": 1,
+   "test": 32
+  },
+  "problems": [
+   "unauthorized fixture skip off Windows: tearDownModule (test_gatefixture_modtd) (Windows NTFS process proof)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "teardown_module_skip",
+  "platform": "windows",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 1,
+  "skipped_by_kind": {
+   "fixture": 1
+  },
+  "problems": [
+   "unauthorized fixture skip on Windows: tearDownModule (test_gatefixture_modtd) (Windows NTFS process proof)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "optional_parameterized_subtest_skip",
+  "platform": "linux",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 33,
+  "reported_skipped": 33,
+  "skipped_by_kind": {
+   "subtest": 1,
+   "test": 32
+  },
+  "problems": [
+   "unauthorized subtest skip off Windows: test_gatefixture_sub.P.test_param (case=1) (Windows NTFS process proof)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "optional_parameterized_subtest_skip",
+  "platform": "windows",
+  "exit": 1,
+  "verdict": "FAIL",
+  "raw_SKIP_records": 1,
+  "reported_skipped": 1,
+  "skipped_by_kind": {
+   "subtest": 1
+  },
+  "problems": [
+   "unauthorized subtest skip on Windows: test_gatefixture_sub.P.test_param (case=1) (Windows NTFS process proof)"
+  ]
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "positive_control",
+  "platform": "linux",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 32,
+  "reported_skipped": 32,
+  "skipped_by_kind": {
+   "test": 32
+  },
+  "problems": []
+ },
+ {
+  "gate": "W3.2",
+  "scenario": "positive_control",
+  "platform": "windows",
+  "exit": 0,
+  "verdict": "PASS",
+  "raw_SKIP_records": 0,
+  "reported_skipped": 0,
+  "skipped_by_kind": {},
+  "problems": []
+ }
+]

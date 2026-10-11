@@ -1,0 +1,34 @@
+{
+ "gate": "fixtures",
+ "environment": {
+  "platform": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.15",
+  "machine": "AMD64",
+  "head": "705020b2f090e4579eaa608542538298a654b1e5",
+  "worktree_clean": true,
+  "core.autocrlf": "true",
+  "github_run": null,
+  "runner": null
+ },
+ "files": {
+  "toolvault/fixtures/catalog-v0.1.json": {
+   "worktree_sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+   "blob_sha256": "672c381519d4b57b0aa78cf15272be00d2790257bd01b8dea4d895f8703463c8",
+   "eol": "i/lf    w/lf    attr/-text            ",
+   "text_attr": "unset"
+  },
+  "toolvault/fixtures/sources/sample.py.txt": {
+   "worktree_sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+   "blob_sha256": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+   "eol": "i/lf    w/lf    attr/-text            ",
+   "text_attr": "unset"
+  }
+ },
+ "catalog_fingerprint": {
+  "source-python": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff"
+ },
+ "preview_status": 200,
+ "preview_source_revision": "3988bcd0aa5fca5b6718c0110ea9faa6d9512b66cc80faf02bd0f61143548cff",
+ "problems": [],
+ "verdict": "PASS"
+}

@@ -1,0 +1,13 @@
+diff --git a/tests/test_toolvault_ci_gate_policy.py b/tests/test_toolvault_ci_gate_policy.py
+index f51ebda..bc90edb 100644
+--- a/tests/test_toolvault_ci_gate_policy.py
++++ b/tests/test_toolvault_ci_gate_policy.py
+@@ -339,7 +339,7 @@ class GateCliSkipRecordControls(GateCliHarness, unittest.TestCase):
+                 self.assertEqual(record["inventory"]["skipped_by_kind"], {"test": baseline} if baseline else {})
+                 self.assertEqual(record["inventory"]["approved_windows_only_skips"], baseline)
+ 
+-    def test_cli_teardown_class_skip_after_required_passed_fails(self):
++    def test_lookalike_keeps_the_total(self):
+         source = """
+             import unittest
+ 

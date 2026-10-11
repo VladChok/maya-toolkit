@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: catalog: one family and multiple families
+ok 1 - catalog: one family and multiple families
+  ---
+  duration_ms: 5.622703
+  type: 'test'
+  ...
+# Subtest: catalog: candidate-only Registry is EMPTY; a filtered empty result is NO_MATCH
+ok 2 - catalog: candidate-only Registry is EMPTY; a filtered empty result is NO_MATCH
+  ---
+  duration_ms: 0.570191
+  type: 'test'
+  ...
+# Subtest: catalog: server-side search/category/sort parameters and cursor pagination
+ok 3 - catalog: server-side search/category/sort parameters and cursor pagination
+  ---
+  duration_ms: 2.328948
+  type: 'test'
+  ...
+# Subtest: catalog: changing query/category/sort resets pagination (no cursor reuse)
+ok 4 - catalog: changing query/category/sort resets pagination (no cursor reuse)
+  ---
+  duration_ms: 0.859218
+  type: 'test'
+  ...
+# Subtest: catalog: page with a different revision -> STALE, pages discarded, explicit restart only
+ok 5 - catalog: page with a different revision -> STALE, pages discarded, explicit restart only
+  ---
+  duration_ms: 1.163319
+  type: 'test'
+  ...
+# Subtest: catalog: 409 stale_cursor discards pages and invalidates Inspector and evidence
+ok 6 - catalog: 409 stale_cursor discards pages and invalidates Inspector and evidence
+  ---
+  duration_ms: 1.797279
+  type: 'test'
+  ...
+# Subtest: catalog: repeated cursor and repeated family across pages are rejected
+ok 7 - catalog: repeated cursor and repeated family across pages are rejected
+  ---
+  duration_ms: 0.94657
+  type: 'test'
+  ...
+# Subtest: catalog: an older in-flight response never overwrites a newer request
+ok 8 - catalog: an older in-flight response never overwrites a newer request
+  ---
+  duration_ms: 0.434637
+  type: 'test'
+  ...
+# Subtest: categories: loadAll follows pages with expected_revision; no total; taxonomy fallback
+ok 9 - categories: loadAll follows pages with expected_revision; no total; taxonomy fallback
+  ---
+  duration_ms: 0.9661
+  type: 'test'
+  ...
+# Subtest: categories: repeated, self-referencing or duplicate pages stop the chain
+ok 10 - categories: repeated, self-referencing or duplicate pages stop the chain
+  ---
+  duration_ms: 1.034779
+  type: 'test'
+  ...
+# Subtest: categories: page limit bounds an endless chain of fresh cursors
+ok 11 - categories: page limit bounds an endless chain of fresh cursors
+  ---
+  duration_ms: 0.47897
+  type: 'test'
+  ...
+# Subtest: categories: revision change or 409 mid-chain -> STALE; empty Registry -> EMPTY
+ok 12 - categories: revision change or 409 mid-chain -> STALE; empty Registry -> EMPTY
+  ---
+  duration_ms: 0.445749
+  type: 'test'
+  ...
+# Subtest: categories: an older loadAll chain is discarded when a new one starts
+ok 13 - categories: an older loadAll chain is discarded when a new one starts
+  ---
+  duration_ms: 0.466157
+  type: 'test'
+  ...
+# Subtest: revisions: a newer catalog revision marks older categories STALE (no mixed result)
+ok 14 - revisions: a newer catalog revision marks older categories STALE (no mixed result)
+  ---
+  duration_ms: 0.311346
+  type: 'test'
+  ...
+# Subtest: detail: bound to the catalog revision; zero and multiple packages
+ok 15 - detail: bound to the catalog revision; zero and multiple packages
+  ---
+  duration_ms: 1.891168
+  type: 'test'
+  ...
+# Subtest: detail: without a loaded catalog no expected_revision is sent
+ok 16 - detail: without a loaded catalog no expected_revision is sent
+  ---
+  duration_ms: 0.243137
+  type: 'test'
+  ...
+# Subtest: evidence: continuation 20 -> 21+ with deduplication by evidence_id
+ok 17 - evidence: continuation 20 -> 21+ with deduplication by evidence_id
+  ---
+  duration_ms: 1.053357
+  type: 'test'
+  ...
+# Subtest: evidence: 409 stale_revision invalidates Inspector and evidence; restart is explicit
+ok 18 - evidence: 409 stale_revision invalidates Inspector and evidence; restart is explicit
+  ---
+  duration_ms: 1.041248
+  type: 'test'
+  ...
+# Subtest: evidence: page from another revision or a repeated cursor is rejected
+ok 19 - evidence: page from another revision or a repeated cursor is rejected
+  ---
+  duration_ms: 1.01109
+  type: 'test'
+  ...
+# Subtest: detail: an older selection response never replaces a newer selection
+ok 20 - detail: an older selection response never replaces a newer selection
+  ---
+  duration_ms: 0.416173
+  type: 'test'
+  ...
+# Subtest: evidence: a continuation for a previous selection is ignored
+ok 21 - evidence: a continuation for a previous selection is ignored
+  ---
+  duration_ms: 0.54188
+  type: 'test'
+  ...
+# Subtest: errors: 400/404/409/413/414/503 become explicit states, never empty results
+ok 22 - errors: 400/404/409/413/414/503 become explicit states, never empty results
+  ---
+  duration_ms: 1.171684
+  type: 'test'
+  ...
+# Subtest: errors: 413 detail_too_large and 404 on detail are bounded detail errors
+ok 23 - errors: 413 detail_too_large and 404 on detail are bounded detail errors
+  ---
+  duration_ms: 6.289958
+  type: 'test'
+  ...
+# Subtest: errors: malformed 200 payloads, broken error envelopes and transport failures
+ok 24 - errors: malformed 200 payloads, broken error envelopes and transport failures
+  ---
+  duration_ms: 0.750127
+  type: 'test'
+  ...
+# Subtest: no Registry-to-fixture fallback: 503 stays unavailable and only Registry routes are called
+ok 25 - no Registry-to-fixture fallback: 503 stays unavailable and only Registry routes are called
+  ---
+  duration_ms: 2.44661
+  type: 'test'
+  ...
+# Subtest: no unsupported API parameters: inventory/verification filters and unknown keys are rejected before any request
+ok 26 - no unsupported API parameters: inventory/verification filters and unknown keys are rejected before any request
+  ---
+  duration_ms: 1.547678
+  type: 'test'
+  ...
+# Subtest: every request across a full session uses only documented routes and parameters
+ok 27 - every request across a full session uses only documented routes and parameters
+  ---
+  duration_ms: 1.424233
+  type: 'test'
+  ...
+# Subtest: controller options and subscriptions are validated
+ok 28 - controller options and subscriptions are validated
+  ---
+  duration_ms: 0.973974
+  type: 'test'
+  ...
+# Subtest: FamilyCard: familyId comes from tool_id and fields map exactly
+ok 29 - FamilyCard: familyId comes from tool_id and fields map exactly
+  ---
+  duration_ms: 3.958135
+  type: 'test'
+  ...
+# Subtest: FamilyCard: every Inventory and Verification enum value maps verbatim
+ok 30 - FamilyCard: every Inventory and Verification enum value maps verbatim
+  ---
+  duration_ms: 0.66716
+  type: 'test'
+  ...
+# Subtest: FamilyCard: UNKNOWN is preserved, not replaced or upgraded
+ok 31 - FamilyCard: UNKNOWN is preserved, not replaced or upgraded
+  ---
+  duration_ms: 0.190922
+  type: 'test'
+  ...
+# Subtest: FamilyCard: statuses are never derived from package count or evidence grades
+ok 32 - FamilyCard: statuses are never derived from package count or evidence grades
+  ---
+  duration_ms: 0.254582
+  type: 'test'
+  ...
+# Subtest: FamilyCard: grades are returned in canonical order and unknown grades are rejected
+ok 33 - FamilyCard: grades are returned in canonical order and unknown grades are rejected
+  ---
+  duration_ms: 0.718747
+  type: 'test'
+  ...
+# Subtest: FamilyCard: lowercase, unknown or missing statuses are malformed
+ok 34 - FamilyCard: lowercase, unknown or missing statuses are malformed
+  ---
+  duration_ms: 0.407566
+  type: 'test'
+  ...
+# Subtest: FamilyCard: empty summary is EMPTY, not UNKNOWN; null summary is malformed
+ok 35 - FamilyCard: empty summary is EMPTY, not UNKNOWN; null summary is malformed
+  ---
+  duration_ms: 0.181052
+  type: 'test'
+  ...
+# Subtest: FamilyCard: malformed ids, counts and categories are rejected
+ok 36 - FamilyCard: malformed ids, counts and categories are rejected
+  ---
+  duration_ms: 0.415749
+  type: 'test'
+  ...
+# Subtest: Catalog page: one and multiple families; candidate-only Registry is an empty items list
+ok 37 - Catalog page: one and multiple families; candidate-only Registry is an empty items list
+  ---
+  duration_ms: 0.661538
+  type: 'test'
+  ...
+# Subtest: Catalog page: bad revision, cursor shape, duplicates and oversize pages are malformed
+ok 38 - Catalog page: bad revision, cursor shape, duplicates and oversize pages are malformed
+  ---
+  duration_ms: 2.267257
+  type: 'test'
+  ...
+# Subtest: CategoryTile: explicit taxonomy, safe fallback, no global sum
+ok 39 - CategoryTile: explicit taxonomy, safe fallback, no global sum
+  ---
+  duration_ms: 0.543755
+  type: 'test'
+  ...
+# Subtest: CategoryTile: default taxonomy is empty -> every id falls back; taxonomy entries are validated
+ok 40 - CategoryTile: default taxonomy is empty -> every id falls back; taxonomy entries are validated
+  ---
+  duration_ms: 0.294493
+  type: 'test'
+  ...
+# Subtest: FamilyDetail: zero packages is a valid EMPTY state, not 'not installed'
+ok 41 - FamilyDetail: zero packages is a valid EMPTY state, not 'not installed'
+  ---
+  duration_ms: 1.085071
+  type: 'test'
+  ...
+# Subtest: FamilyDetail: multiple packages, claims, provenance and revision
+ok 42 - FamilyDetail: multiple packages, claims, provenance and revision
+  ---
+  duration_ms: 0.564912
+  type: 'test'
+  ...
+# Subtest: FamilyDetail: evidence is family-scoped; package-scoped evidence is NOT_APPLICABLE
+ok 43 - FamilyDetail: evidence is family-scoped; package-scoped evidence is NOT_APPLICABLE
+  ---
+  duration_ms: 0.649345
+  type: 'test'
+  ...
+# Subtest: FamilyDetail: unavailable Registry fields are UNAVAILABLE and never filled
+ok 44 - FamilyDetail: unavailable Registry fields are UNAVAILABLE and never filled
+  ---
+  duration_ms: 0.140348
+  type: 'test'
+  ...
+# Subtest: FamilyDetail: inconsistent or out-of-scope payloads are malformed
+ok 45 - FamilyDetail: inconsistent or out-of-scope payloads are malformed
+  ---
+  duration_ms: 0.870739
+  type: 'test'
+  ...
+# Subtest: EvidencePage: family scope, revision, cursor and duplicate detection inside a page
+ok 46 - EvidencePage: family scope, revision, cursor and duplicate detection inside a page
+  ---
+  duration_ms: 0.401983
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 364.623122

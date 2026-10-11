@@ -1,0 +1,7 @@
+fixtures=0
+windows-only=0
+http=0
+suite=0
+js=0
+admin=False
+worktree=0
