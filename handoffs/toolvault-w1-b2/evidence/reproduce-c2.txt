@@ -1,0 +1,67 @@
+import faulthandler
+faulthandler.dump_traceback_later(15, exit=True)
+import http.client, json, tempfile, threading, sys
+from contextlib import contextmanager
+from pathlib import Path
+from toolvault.backend.read_api import make_server
+from toolvault.core.inventory_registry import build_registry
+from tests.test_toolvault_registry_catalog_adapter import records
+from tests.test_toolvault_read_api import _SelectedRegistryStore
+
+with tempfile.TemporaryDirectory(prefix="w1b2-probe-") as directory:
+    path = Path(directory)/"synthetic.sqlite"
+    build_registry(path, records(1), generation_id="gen-probe", root_id="synthetic")
+    release, closed = threading.Event(), threading.Event()
+    class TailHeldStore(_SelectedRegistryStore):
+        @contextmanager
+        def pin(self):
+            with super().pin() as pinned:
+                try:
+                    yield pinned
+                finally:
+                    if not release.wait(5):
+                        raise AssertionError("probe release timeout")
+            closed.set()
+    store = TailHeldStore(path)
+    server = make_server(0, provider="registry", registry_store=store)
+    worker = threading.Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    connection = http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=5)
+    try:
+        connection.request("GET","/api/v1/catalog")
+        response = connection.getresponse()
+        body = json.loads(response.read())
+        print("pin_schedule:", json.dumps({"http_status": response.status,
+              "items":len(body["items"]),"open_pins_after_client_read":store.open_pins}))
+        assert response.status == 200 and store.open_pins == 1
+        release.set()
+        assert closed.wait(5) and store.open_pins == 0
+        print("pin_schedule: after explicit server-tail release, open_pins=0")
+    finally:
+        release.set()
+        connection.close()
+        server.shutdown()
+        server.server_close()
+        worker.join(5)
+
+    ordinary = _SelectedRegistryStore(path)
+    server = make_server(0, provider="registry", registry_store=ordinary)
+    try:
+        handler = server.RequestHandlerClass.__new__(server.RequestHandlerClass)
+        attempts = []
+        def disconnected(status, data, head=False):
+            attempts.append(status)
+            raise BrokenPipeError("synthetic disconnected peer")
+        handler._send = disconnected
+        handler._route = lambda head=False: handler._registry_route(
+            ["api","v1","catalog"],{},head)
+        try:
+            handler._handle()
+        except BrokenPipeError:
+            print("disconnect:", json.dumps({"send_status_attempts":attempts,
+                  "escaped_exception":"BrokenPipeError","open_pins":ordinary.open_pins}))
+        else:
+            raise AssertionError("expected unhandled second send")
+        assert attempts == [200,503] and ordinary.open_pins == 0
+    finally:
+        server.server_close()

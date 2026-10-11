@@ -1,0 +1,4 @@
+/%72egistry.html fixture 404 registry 200
+/browser/adapters/registry/%69ndex.js fixture 404 registry 200
+/browser/adapters/registry/%2e%2e/index.js fixture 404 registry 404
+/app.js fixture 200 registry 404
