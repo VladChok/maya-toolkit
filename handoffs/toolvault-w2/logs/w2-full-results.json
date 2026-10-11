@@ -1,0 +1,1543 @@
+{
+ "phase": "full",
+ "head": "f8de52e2905a6d9da914388dc97ce19bcb01d475",
+ "worktree_clean": true,
+ "tests_run": 253,
+ "counts": {
+  "PASS": 253
+ },
+ "wall_seconds": 114.6,
+ "environment": {
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "win32_ver": [
+   "10",
+   "10.0.19045",
+   "SP0",
+   "Multiprocessor Free"
+  ],
+  "machine": "AMD64",
+  "elevated": false,
+  "tempdir": "%TEMP% (local NTFS)"
+ },
+ "results": [
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_cross_tool_evidence_reference_rejected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_fixture_schema_and_references",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_license_clearance_requires_source",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_missing_evidence_reference_rejected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_missing_package_reference_rejected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_orphan_fingerprint_rejected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_reported_test_cannot_prove_runtime_compatibility",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_traversal_and_absolute_source_paths_rejected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_contracts.ContractTests.test_unknown_states_remain_explicit",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_a_b_a2_lineage_and_revision",
+   "outcome": "PASS",
+   "seconds": 0.381,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_append_only_events_and_invalid_transition",
+   "outcome": "PASS",
+   "seconds": 0.214,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_build_failure_aborts_and_keeps_pointer",
+   "outcome": "PASS",
+   "seconds": 0.238,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_concurrent_writers_only_one_publishes",
+   "outcome": "PASS",
+   "seconds": 0.316,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_content_hash_v2_and_no_absolute_path_leak",
+   "outcome": "PASS",
+   "seconds": 0.207,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_corrupt_active_blocks_noop_and_next_publication",
+   "outcome": "PASS",
+   "seconds": 0.213,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_corrupt_rollback_source_fails_closed",
+   "outcome": "PASS",
+   "seconds": 0.305,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18",
+   "outcome": "PASS",
+   "seconds": 0.309,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_direct_sql_immutability_and_replace_guards",
+   "outcome": "PASS",
+   "seconds": 0.208,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03",
+   "outcome": "PASS",
+   "seconds": 0.694,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05",
+   "outcome": "PASS",
+   "seconds": 0.517,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09",
+   "outcome": "PASS",
+   "seconds": 0.537,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06",
+   "outcome": "PASS",
+   "seconds": 0.525,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02",
+   "outcome": "PASS",
+   "seconds": 0.435,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08",
+   "outcome": "PASS",
+   "seconds": 0.537,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_file_flush_failure_rolls_back_without_publication_d04",
+   "outcome": "PASS",
+   "seconds": 0.289,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_first_publication_and_registry_v1_projection",
+   "outcome": "PASS",
+   "seconds": 0.202,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10",
+   "outcome": "PASS",
+   "seconds": 0.724,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01",
+   "outcome": "PASS",
+   "seconds": 0.316,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17",
+   "outcome": "PASS",
+   "seconds": 0.412,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_historical_retry_does_not_claim_retired_file_availability",
+   "outcome": "PASS",
+   "seconds": 0.547,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_invalid_batch_does_not_reserve",
+   "outcome": "PASS",
+   "seconds": 0.12,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
+   "outcome": "PASS",
+   "seconds": 0.435,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18",
+   "outcome": "PASS",
+   "seconds": 0.228,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_missing_corrupt_and_replaced_generation_fail_closed",
+   "outcome": "PASS",
+   "seconds": 0.212,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11",
+   "outcome": "PASS",
+   "seconds": 0.398,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_writers_conflict_without_duplicate_publication",
+   "outcome": "PASS",
+   "seconds": 0.422,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_open_rejects_missing_sql_immutability_guard",
+   "outcome": "PASS",
+   "seconds": 0.205,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_operation_reuse_and_expected_parent_conflict",
+   "outcome": "PASS",
+   "seconds": 0.213,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_pointer_transaction_rollback_and_uncertain_result",
+   "outcome": "PASS",
+   "seconds": 0.392,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_post_open_identity_mismatch_fails_closed",
+   "outcome": "PASS",
+   "seconds": 0.224,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_process_crashes_before_seal_after_seal_and_during_pointer",
+   "outcome": "PASS",
+   "seconds": 0.997,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_quarantine_nonactive_and_sql_immutability",
+   "outcome": "PASS",
+   "seconds": 0.311,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_read_only_registry_rejects_all_mutations_d22",
+   "outcome": "PASS",
+   "seconds": 0.201,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_reader_pins_old_generation_during_publication",
+   "outcome": "PASS",
+   "seconds": 0.29,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_recovery_reports_corrupt_sealed_intent_without_publishing",
+   "outcome": "PASS",
+   "seconds": 0.293,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_replacement_after_sqlite_open_is_detected",
+   "outcome": "PASS",
+   "seconds": 0.204,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_replacement_before_sqlite_open_is_detected",
+   "outcome": "PASS",
+   "seconds": 0.451,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_restart_recovery_and_store_identity",
+   "outcome": "PASS",
+   "seconds": 0.218,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_retention_and_event_limits_fail_closed",
+   "outcome": "PASS",
+   "seconds": 0.221,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_rollback_creates_new_generation_even_when_identical",
+   "outcome": "PASS",
+   "seconds": 0.406,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_same_byte_control_replacement_is_rejected",
+   "outcome": "PASS",
+   "seconds": 0.201,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_same_byte_file_replacement_is_rejected_by_identity",
+   "outcome": "PASS",
+   "seconds": 0.212,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_seal_failure_aborts_and_retains_known_file",
+   "outcome": "PASS",
+   "seconds": 0.202,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_semantic_noop_and_operation_retry",
+   "outcome": "PASS",
+   "seconds": 0.314,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_generation_store.GenerationStoreTests.test_unknown_private_file_is_reported_not_deleted",
+   "outcome": "PASS",
+   "seconds": 0.122,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_bounds_and_reparse_rejection",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_duplicate_ids_and_invalid_provenance_rejected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_external_symlink_rejected_when_supported",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_reported_evidence_is_not_promoted",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_runtime_compatibility_needs_verified_evidence",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_scan_uses_metadata_only_and_stable_ids",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_adapter.InventoryAdapterTests.test_unknowns_and_existing_catalog_projection",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_content_hash_stable_across_permitted_reorder_receipt_distinct",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_deterministic_candidate_id_and_collision_rejection",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_file_identity_and_cross_volume",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_duplicate_observation_provenance_ids_ordinals_and_paths",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_empty_batch_and_immutable_input_types",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_filetime_conversion_boundaries",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_hash_domain_separation_and_canonical_scalar_frame",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_invalid_numeric_types_overflow_and_kind",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_missing_directory_ancestor_and_file_as_parent",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_no_tool_family_or_verification_promotion",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_observation_count_and_32_mib_envelope_cap",
+   "outcome": "PASS",
+   "seconds": 1.105,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_privacy_provenance_and_source_root_restrictions",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_registry_visible_provenance_is_semantic",
+   "outcome": "PASS",
+   "seconds": 0.006,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_replaced_accepted_batch_cannot_be_projected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_traversal_unc_drive_device_and_invalid_segments",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unicode_nfc_and_casefold_collisions",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unknown_fields_and_malformed_collections",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_unvalidated_batch_cannot_be_projected",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_intake.SyntheticIntakeTests.test_valid_nested_inventory_and_registry_v1_projection",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_bounded_multi_page_filter_search_sort_and_stable_tie_break",
+   "outcome": "PASS",
+   "seconds": 0.079,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_bounds_and_duplicate_identifiers",
+   "outcome": "PASS",
+   "seconds": 0.065,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_builder_rolls_back_and_closes_on_revision_failure",
+   "outcome": "PASS",
+   "seconds": 0.126,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_catalog_invalid_types_return_400",
+   "outcome": "PASS",
+   "seconds": 0.259,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_cursor_query_filter_sort_and_revision_binding",
+   "outcome": "PASS",
+   "seconds": 0.131,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_deterministic_revision_independent_of_input_order_and_time",
+   "outcome": "PASS",
+   "seconds": 0.195,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_evidence_claim_and_verified_grade_not_promoted",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_foreign_key_and_status_rejection",
+   "outcome": "PASS",
+   "seconds": 0.061,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_allows_safe_separators_and_keeps_revision_stable",
+   "outcome": "PASS",
+   "seconds": 0.139,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_free_text_rejects_absolute_paths_inside_prose",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_path_leakage_and_unsafe_relative_path_rejected",
+   "outcome": "PASS",
+   "seconds": 0.066,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_read_only_page_and_unknowns",
+   "outcome": "PASS",
+   "seconds": 0.065,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_reader_rejects_tampered_revision",
+   "outcome": "PASS",
+   "seconds": 0.082,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_sql_constraints_enforced_directly",
+   "outcome": "PASS",
+   "seconds": 0.065,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_inventory_registry.RegistryFoundationTests.test_target_exclusive_and_no_extra_files",
+   "outcome": "PASS",
+   "seconds": 0.074,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_catalog_and_evidence_pagination",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_long_unicode_cursor_round_trip_and_binding",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_preview_decoded_byte_cap",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_preview_is_literal_and_digest_checked",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_preview_rejects_link_reparse_and_oversize",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_search_filter_sort_is_deterministic",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_source_belongs_to_tool",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.CatalogBehaviorTests.test_stale_cursor_and_filter_mismatch",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.HTTPTests.test_404_405_409_415",
+   "outcome": "PASS",
+   "seconds": 0.581,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.HTTPTests.test_bounds_and_host_origin",
+   "outcome": "PASS",
+   "seconds": 0.051,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.HTTPTests.test_detail_evidence_and_preview",
+   "outcome": "PASS",
+   "seconds": 0.027,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.HTTPTests.test_health_and_catalog_contract",
+   "outcome": "PASS",
+   "seconds": 0.029,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.HTTPTests.test_traversal_encoded_separator_denied",
+   "outcome": "PASS",
+   "seconds": 0.018,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.HTTPTests.test_unicode_pagination_http_boundaries_and_cursor_contract",
+   "outcome": "PASS",
+   "seconds": 0.835,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_actual_256k_response_cap_has_no_partial_json",
+   "outcome": "PASS",
+   "seconds": 0.624,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_all_routes_zero_package_and_private_data",
+   "outcome": "PASS",
+   "seconds": 0.625,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_candidate_only_real_generation_store_and_fail_closed",
+   "outcome": "PASS",
+   "seconds": 0.809,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_concurrent_publication_real_store_pins_one_generation",
+   "outcome": "PASS",
+   "seconds": 0.814,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_connection_failure_before_headers_is_not_answered",
+   "outcome": "PASS",
+   "seconds": 0.068,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_continuation_preserves_raw_request_encoding",
+   "outcome": "PASS",
+   "seconds": 0.762,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_disconnect_after_response_started_sends_nothing_more",
+   "outcome": "PASS",
+   "seconds": 0.073,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_explicit_provider_and_fixture_default",
+   "outcome": "PASS",
+   "seconds": 0.578,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_failure_before_response_still_returns_503",
+   "outcome": "PASS",
+   "seconds": 0.589,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_limits_head_methods_and_validation",
+   "outcome": "PASS",
+   "seconds": 0.746,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_pin_alive_during_serialization_and_closed_on_errors",
+   "outcome": "PASS",
+   "seconds": 0.625,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_pin_closes_after_server_tail_not_before_client_read",
+   "outcome": "PASS",
+   "seconds": 0.575,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_revision_cursor_binding_and_a_b_a2",
+   "outcome": "PASS",
+   "seconds": 0.865,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_read_api.RegistryHTTPTests.test_static_routes_match_once_decoded_path_only",
+   "outcome": "PASS",
+   "seconds": 1.273,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b01_modules_load_from_allow_list_without_errors",
+   "outcome": "PASS",
+   "seconds": 0.164,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b02_exact_registry_statuses_without_inference",
+   "outcome": "PASS",
+   "seconds": 0.105,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b03_loading_state_is_explicit_and_layout_is_reserved",
+   "outcome": "PASS",
+   "seconds": 1.479,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b04_empty_registry_and_no_match_are_different",
+   "outcome": "PASS",
+   "seconds": 0.292,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b05_pagination_and_reset_on_parameter_change",
+   "outcome": "PASS",
+   "seconds": 0.186,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b06_categories_paged_labels_unreviewed_no_total",
+   "outcome": "PASS",
+   "seconds": 0.116,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b07_inspector_fields_empty_unknown_unavailable",
+   "outcome": "PASS",
+   "seconds": 0.307,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b08_family_evidence_continuation_20_to_21_with_focus",
+   "outcome": "PASS",
+   "seconds": 0.233,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b09_revision_change_during_pagination_discards_everything",
+   "outcome": "PASS",
+   "seconds": 0.686,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b10_detail_from_old_revision_is_rejected",
+   "outcome": "PASS",
+   "seconds": 0.236,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b11_unavailable_registry_shows_no_data_and_no_fallback",
+   "outcome": "PASS",
+   "seconds": 0.165,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b12_real_413_detail_too_large",
+   "outcome": "PASS",
+   "seconds": 0.167,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b13_intercepted_404_400_414_are_explicit",
+   "outcome": "PASS",
+   "seconds": 0.576,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b14_older_slow_search_never_overwrites_newer_result",
+   "outcome": "PASS",
+   "seconds": 2.173,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b15_keyboard_navigation_and_visible_focus",
+   "outcome": "PASS",
+   "seconds": 0.113,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b16_mobile_single_column_no_horizontal_scroll",
+   "outcome": "PASS",
+   "seconds": 0.16,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser.RegistryBrowserTests.test_b17_fixture_mode_p10_unchanged_in_browser",
+   "outcome": "PASS",
+   "seconds": 0.135,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m01_long_text_contained_at_all_viewports",
+   "outcome": "PASS",
+   "seconds": 1.618,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m02_one_action_return_with_anchor_390",
+   "outcome": "PASS",
+   "seconds": 0.841,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m03_one_action_return_with_anchor_900",
+   "outcome": "PASS",
+   "seconds": 0.809,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m04_breakpoint_899_900_901_layout_matches_back_control",
+   "outcome": "PASS",
+   "seconds": 0.522,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m05_return_when_row_is_gone_or_context_changed",
+   "outcome": "PASS",
+   "seconds": 0.644,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m06_resize_reanchors_and_no_selection_gives_catalog",
+   "outcome": "PASS",
+   "seconds": 0.351,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m07_hover_selected_focus_are_distinct",
+   "outcome": "PASS",
+   "seconds": 0.291,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m08_shared_503_single_message_and_focus_after_retry",
+   "outcome": "PASS",
+   "seconds": 0.303,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m09_failed_retry_keeps_action_and_user_focus_is_preserved",
+   "outcome": "PASS",
+   "seconds": 1.601,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m10_409_reload_focus_by_origin",
+   "outcome": "PASS",
+   "seconds": 0.499,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m11_detail_404_after_reload_focuses_detail_error",
+   "outcome": "PASS",
+   "seconds": 0.344,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m12_empty_registry_recovery_focuses_empty_state",
+   "outcome": "PASS",
+   "seconds": 0.151,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m13_new_evidence_boundary_mouse_and_keyboard",
+   "outcome": "PASS",
+   "seconds": 0.702,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_browser_m1.RegistryBrowserM1Tests.test_m14_badge_wraps_without_overlap",
+   "outcome": "PASS",
+   "seconds": 0.464,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_bounded_catalog_sql_count_and_read_only_connection",
+   "outcome": "PASS",
+   "seconds": 0.071,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_candidate_only_catalog_is_empty",
+   "outcome": "PASS",
+   "seconds": 0.071,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_category_counts_are_distinct_family_units",
+   "outcome": "PASS",
+   "seconds": 0.067,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_claim_limit_30_31_and_scope",
+   "outcome": "PASS",
+   "seconds": 0.139,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_cursor_compatibility_and_route_revision_binding",
+   "outcome": "PASS",
+   "seconds": 0.137,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_scope_and_page_limit",
+   "outcome": "PASS",
+   "seconds": 0.067,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_evidence_zero_twenty_twenty_one_and_continuation",
+   "outcome": "PASS",
+   "seconds": 0.208,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_generation_specific_revision_a_b_a2",
+   "outcome": "PASS",
+   "seconds": 0.206,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_malformed_mismatched_and_stale_cursors",
+   "outcome": "PASS",
+   "seconds": 0.07,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_no_private_references_or_source_content",
+   "outcome": "PASS",
+   "seconds": 0.069,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_one_and_multiple_packages_preserve_unknowns",
+   "outcome": "PASS",
+   "seconds": 0.134,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_package_limit_30_31",
+   "outcome": "PASS",
+   "seconds": 0.138,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_rejects_non_registry_and_invalid_inputs",
+   "outcome": "PASS",
+   "seconds": 0.083,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_stable_sort_filter_and_bounded_page",
+   "outcome": "PASS",
+   "seconds": 0.074,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_verified_status_requires_registry_evidence_gate",
+   "outcome": "PASS",
+   "seconds": 0.068,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_catalog_adapter.RegistryCatalogAdapterTests.test_zero_package_family_and_unknowns",
+   "outcome": "PASS",
+   "seconds": 0.066,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i01_identity_and_section_order",
+   "outcome": "PASS",
+   "seconds": 0.263,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i02_registry_fields_are_not_confirmed_properties",
+   "outcome": "PASS",
+   "seconds": 0.325,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i03_unknown_and_empty_stay_exact",
+   "outcome": "PASS",
+   "seconds": 0.2,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i04_show_all_versions_and_claims_pointer_and_keyboard",
+   "outcome": "PASS",
+   "seconds": 3.876,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i05_preview_bound_and_local_state",
+   "outcome": "PASS",
+   "seconds": 0.7,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i06_long_content_contained_all_viewports_densities_layouts",
+   "outcome": "PASS",
+   "seconds": 5.336,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i07_dense_records_are_tighter",
+   "outcome": "PASS",
+   "seconds": 0.22,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i08_sticky_identity_while_reading",
+   "outcome": "PASS",
+   "seconds": 1.704,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i09_413_is_bounded_and_not_empty",
+   "outcome": "PASS",
+   "seconds": 0.154,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i10_409_and_503_recover_to_full_inspector",
+   "outcome": "PASS",
+   "seconds": 0.385,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i11_evidence_continuation_boundary_and_end",
+   "outcome": "PASS",
+   "seconds": 0.51,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i12_tab_order_through_inspector_controls",
+   "outcome": "PASS",
+   "seconds": 0.971,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i13_back_returns_to_origin_after_expanding",
+   "outcome": "PASS",
+   "seconds": 0.423,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_inspector_v12.RegistryInspectorV12Tests.test_i14_resize_keeps_reading_record_and_expansion",
+   "outcome": "PASS",
+   "seconds": 2.037,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l01_home_is_default_with_real_category_ids",
+   "outcome": "PASS",
+   "seconds": 0.177,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l02_category_browser_lists_all_and_home_limits_to_eight",
+   "outcome": "PASS",
+   "seconds": 0.136,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l03_category_tile_opens_filtered_catalog_and_all_tools_clears",
+   "outcome": "PASS",
+   "seconds": 0.257,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l04_keyboard_reaches_and_activates_tiles",
+   "outcome": "PASS",
+   "seconds": 0.159,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l05_layout_and_density_are_local_and_keep_selection",
+   "outcome": "PASS",
+   "seconds": 0.264,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l06_d1_selected_card_visible_after_inspector_reflow",
+   "outcome": "PASS",
+   "seconds": 1.326,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l07_d1_layout_change_reveals_visible_selection_but_respects_scrolling_away",
+   "outcome": "PASS",
+   "seconds": 0.758,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l08_d1_resize_reveals_visible_selection",
+   "outcome": "PASS",
+   "seconds": 0.733,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l09_d2_pointer_enter_space_at_all_widths",
+   "outcome": "PASS",
+   "seconds": 7.631,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l10_d2_compact_and_dense",
+   "outcome": "PASS",
+   "seconds": 1.356,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l11_d2_tab_order_after_transfer_and_enter_selects",
+   "outcome": "PASS",
+   "seconds": 0.195,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l12_d2_user_focus_elsewhere_is_not_stolen",
+   "outcome": "PASS",
+   "seconds": 1.716,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l13_d2_stale_revision_uses_recovery_focus",
+   "outcome": "PASS",
+   "seconds": 0.186,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l14_d2_empty_pages_intercepted",
+   "outcome": "PASS",
+   "seconds": 0.281,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l15_shared_503_empty_and_unknown",
+   "outcome": "PASS",
+   "seconds": 0.399,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_library_v1.RegistryLibraryV1Tests.test_l16_containment_all_views_and_widths",
+   "outcome": "PASS",
+   "seconds": 3.496,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s01_deep_selection_shows_card_and_inspector_heading",
+   "outcome": "PASS",
+   "seconds": 2.842,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s02_panes_scroll_independently_and_contain_overscroll",
+   "outcome": "PASS",
+   "seconds": 1.39,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s03_load_next_focuses_first_new_card_in_catalog_pane",
+   "outcome": "PASS",
+   "seconds": 5.537,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s04_new_evidence_revealed_inside_inspector_pane",
+   "outcome": "PASS",
+   "seconds": 0.883,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s05_keyboard_moves_through_both_panes_without_trap",
+   "outcome": "PASS",
+   "seconds": 0.23,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s06_split_document_transitions_keep_context",
+   "outcome": "PASS",
+   "seconds": 1.324,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s07_low_height_keeps_document_scrolling",
+   "outcome": "PASS",
+   "seconds": 0.202,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s08_409_and_503_recovery_in_split_mode",
+   "outcome": "PASS",
+   "seconds": 0.732,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v13.RegistryScrollV13Tests.test_s09_no_clipping_and_inspector_end_reachable",
+   "outcome": "PASS",
+   "seconds": 0.972,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k01_tab_forward_from_catalog_through_inspector_and_out",
+   "outcome": "PASS",
+   "seconds": 1.418,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k02_shift_tab_backward_from_inspector_through_catalog_and_out",
+   "outcome": "PASS",
+   "seconds": 2.685,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k03_shift_tab_from_catalog_first_control_and_tab_from_inspector_last",
+   "outcome": "PASS",
+   "seconds": 0.438,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k04_tab_into_tall_cards_never_parks_under_sticky_heading",
+   "outcome": "PASS",
+   "seconds": 0.685,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_k05_document_mode_routes_no_trap",
+   "outcome": "PASS",
+   "seconds": 2.244,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r01_split_to_document_reveals_selected_card_when_catalog_is_active",
+   "outcome": "PASS",
+   "seconds": 2.074,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_scroll_v131.RegistryScrollV131Tests.test_r02_split_to_document_keeps_inspector_reading_when_inspector_is_active",
+   "outcome": "PASS",
+   "seconds": 0.807,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_dom_safe_rendering_and_no_dynamic_code",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_keyboard_support_present",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_markup_labels_single_module_and_no_tabs",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_module_imports_resolve_inside_the_allow_list",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.RegistryPageSafetyTests.test_semantics_kept_separate",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_allow_lists_are_exact",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_api_behavior_unchanged",
+   "outcome": "PASS",
+   "seconds": 0.051,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_hides_registry_assets",
+   "outcome": "PASS",
+   "seconds": 0.034,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_fixture_mode_keeps_p10_routes_byte_for_byte",
+   "outcome": "PASS",
+   "seconds": 0.046,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_head_matches_get_without_body",
+   "outcome": "PASS",
+   "seconds": 0.122,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_nothing_else_is_served",
+   "outcome": "PASS",
+   "seconds": 0.34,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_registry_mode_serves_registry_page_and_modules",
+   "outcome": "PASS",
+   "seconds": 0.111,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_registry_ui_static.StaticServingTests.test_static_rejects_parameters_and_mutation",
+   "outcome": "PASS",
+   "seconds": 0.044,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_ui.UITests.test_desktop_grid_tracks_fit_narrow_viewports",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_ui.UITests.test_responsive_tokens_and_fixture_privacy",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_ui.UITests.test_semantic_markup_labels_and_module",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_ui.UITests.test_source_rendering_is_text_only_and_no_imports",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain",
+   "outcome": "PASS",
+   "seconds": 0.0,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed",
+   "outcome": "PASS",
+   "seconds": 0.01,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected",
+   "outcome": "PASS",
+   "seconds": 0.013,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree",
+   "outcome": "PASS",
+   "seconds": 0.002,
+   "detail": ""
+  },
+  {
+   "id": "test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error",
+   "outcome": "PASS",
+   "seconds": 0.001,
+   "detail": ""
+  }
+ ]
+}
