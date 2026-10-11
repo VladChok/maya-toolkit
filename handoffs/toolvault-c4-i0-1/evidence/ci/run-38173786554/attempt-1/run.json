@@ -1,0 +1,7 @@
+{"run_id": 38173786554, "run_attempt": 1, "attempts_total": 1, "event": "push", "head_branch": "codex/toolvault-c4-i0-1-hardening", "head_sha": "a32695948a2064a62e28dd96bc8469191d636eff", "conclusion": "success",
+ "jobs": [{"name": "Linux (Python, P12 JS, Chromium browser suites)", "job_id": 114571747992, "conclusion": "success"},
+          {"name": "Windows (autocrlf=true, NTFS proofs, full suite)", "job_id": 114571748229, "conclusion": "success"}],
+ "artifacts": [{"id": 11714479238, "name": "gate-linux", "digest": "sha256:c79cd1d5548beca4a985f6cdbf9cd593b0fdcd771c6917b12909bb3132d93c1b", "size_in_bytes": 9758},
+               {"id": 11715381554, "name": "gate-windows", "digest": "sha256:e251c9217d80ffac11269ee2b4635b99bfabf6744d6a05ee39664d7ba4d9f47c", "size_in_bytes": 11147}],
+ "js_from_job_logs": {"linux": {"tests": 46, "pass": 46, "fail": 0, "skipped": 0}, "windows": {"tests": 46, "pass": 46, "fail": 0, "skipped": 0}},
+ "fetched_with": "gh run view / gh run download / gh api (owner workstation); not re-hashed against the artifact zip digest"}

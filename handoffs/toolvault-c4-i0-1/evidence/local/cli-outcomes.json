@@ -1,0 +1,578 @@
+[
+ {
+  "control": "POSITIVE synthetic control (synthetic attestation)",
+  "exit": 3,
+  "verdict": "CONTROL_PASS",
+  "expected": "CONTROL_PASS",
+  "diagnostic": "synthetic attestation: validator-logic control only, not a C.4 acceptance",
+  "ok": true
+ },
+ {
+  "control": "no attestation",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "expected": "NOT_COMPLETE",
+  "diagnostic": "INCOMPLETE: artifacts not externally authenticated: no attestation supplied",
+  "ok": true
+ },
+ {
+  "control": "swapped class B03-R",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-03/B03-R/linux: evidence class 'H-SWITCH' != required 'H-REAL'",
+  "ok": true
+ },
+ {
+  "control": "absent class",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-03/B03-F/windows: evidence class None != required 'H-SWITCH'",
+  "ok": true
+ },
+ {
+  "control": "H-SWITCH for H-REAL 503",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: A-13/A13-503/windows: evidence class 'H-SWITCH' != required 'H-REAL'",
+  "ok": true
+ },
+ {
+  "control": "H-SWITCH for 503 vector",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: A-05/V-67c/linux: evidence class 'H-SWITCH' != required 'H-REAL'",
+  "ok": true
+ },
+ {
+  "control": "H-SWITCH for 503 HEAD twin",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: A-01/A01-ERR-V-67c/windows: evidence class 'H-SWITCH' != required 'H-REAL'",
+  "ok": true
+ },
+ {
+  "control": "wrong profile",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-03/B03-R/linux: profiles ['W-OBS-B'] != required ['W-OBS-25K']",
+  "ok": true
+ },
+ {
+  "control": "missing profile",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-03/B03-F/windows: profiles None != required ['FULL-A']",
+  "ok": true
+ },
+ {
+  "control": "LEAN for FULL",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-03/B03-F/windows: profiles ['LEAN'] != required ['FULL-A']",
+  "ok": true
+ },
+ {
+  "control": "wrong dataset identity",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-03/B03-R/linux: wrong recipe/dataset identity for profile W-OBS-25K",
+  "ok": true
+ },
+ {
+  "control": "inconsistent datasets",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: profile FULL-A has inconsistent dataset identities on linux",
+  "ok": true
+ },
+ {
+  "control": "A15 PASS without constituents",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "expected": "NOT_COMPLETE",
+  "diagnostic": "INCOMPLETE: record #0 (fast/linux): fast constituent evidence missing",
+  "ok": true
+ },
+ {
+  "control": "missing JS",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "expected": "NOT_COMPLETE",
+  "diagnostic": "INCOMPLETE: record #1 (fast/windows): constituent js missing",
+  "ok": true
+ },
+ {
+  "control": "JS 45/46",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux): JavaScript constituent is not 46/46 at this SHA/OS/run",
+  "ok": true
+ },
+ {
+  "control": "HTTP 23/24",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows): HTTP constituent is not {'PASS': 24, 'FAIL': 0}",
+  "ok": true
+ },
+ {
+  "control": "fixtures FAIL",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux): fixtures constituent is not a complete PASS",
+  "ok": true
+ },
+ {
+  "control": "missing Windows-only",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "expected": "NOT_COMPLETE",
+  "diagnostic": "INCOMPLETE: record #1 (fast/windows): constituent windows_only missing",
+  "ok": true
+ },
+ {
+  "control": "Windows-only 31/32",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows): Windows-only constituent is not 32/32 inventory PASS",
+  "ok": true
+ },
+ {
+  "control": "Windows-only on Linux",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux): inapplicable constituent windows_only on linux",
+  "ok": true
+ },
+ {
+  "control": "contradictory nested counts",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux): suite constituent summary/counts contradict its raw rows",
+  "ok": true
+ },
+ {
+  "control": "suite missing required test",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows): suite constituent fails the gate policy on recheck: ['missing required test test_toolvault_c4_acceptance_policy.ContractIntegrityTests.test_contract_schema_negative_controls']",
+  "ok": true
+ },
+ {
+  "control": "nested wrong SHA",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows): constituent http environment contradicts SHA/OS/run",
+  "ok": true
+ },
+ {
+  "control": "nested wrong OS",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux): constituent fixtures environment contradicts SHA/OS/run",
+  "ok": true
+ },
+ {
+  "control": "nested wrong run",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux): constituent suite environment contradicts SHA/OS/run",
+  "ok": true
+ },
+ {
+  "control": "rerun attempt",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows): run attempt 2 is not a permitted acceptance attempt [1] (a rerun cannot replace a failed attempt)",
+  "ok": true
+ },
+ {
+  "control": "different runs",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: fast records come from different workflow runs ['1001', '1002']",
+  "ok": true
+ },
+ {
+  "control": "shared job",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: records share a provenance job_id",
+  "ok": true
+ },
+ {
+  "control": "bool run id",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #2 (workload/linux): artifact provenance run_id has an invalid type/value",
+  "ok": true
+ },
+ {
+  "control": "missing runner environment",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "expected": "NOT_COMPLETE",
+  "diagnostic": "INCOMPLETE: record #2 (workload/linux): runner environment field vcpu missing or not a positive integer",
+  "ok": true
+ },
+ {
+  "control": "wrong runner class",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #2 (workload/linux): runner class 'self-hosted-fast' differs from the approved class",
+  "ok": true
+ },
+ {
+  "control": "missing LOAD-NEXT-7",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: A-11/A11-JOURNEY/linux: missing mandatory assertion LOAD-NEXT-7",
+  "ok": true
+ },
+ {
+  "control": "missing A02 header",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: A-02/A02-HSWITCH/windows: missing mandatory assertion A02-413-CSP",
+  "ok": true
+ },
+ {
+  "control": "missing A08 manifest",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: A-08/A08-HREAL/linux: missing mandatory assertion MANIFEST-AFTER",
+  "ok": true
+ },
+ {
+  "control": "missing C-04 check",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-04/C-04/windows: missing mandatory assertion EVIDENCE-STALE-CURSOR-409",
+  "ok": true
+ },
+ {
+  "control": "missing D04 census",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-04/D04-HREAL/linux: missing mandatory assertion CODE-CENSUS",
+  "ok": true
+ },
+ {
+  "control": "no assertion evidence",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-03/C-03/linux: mandatory assertion evidence missing",
+  "ok": true
+ },
+ {
+  "control": "C-02 399 records",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule 399 of 400 records",
+  "ok": true
+ },
+ {
+  "control": "C-02 worker exception",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule worker exceptions 1",
+  "ok": true
+ },
+ {
+  "control": "C-02 switch schedule",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule switch schedule differs from the approved schedule",
+  "ok": true
+ },
+ {
+  "control": "C-02 foreign revision",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule records observed a revision outside the approved set",
+  "ok": true
+ },
+ {
+  "control": "C-02 A equals A2 revision",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule generation/revision set is not the approved distinct set",
+  "ok": true
+ },
+ {
+  "control": "C-02 open pins",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule 2 pins not released",
+  "ok": true
+ },
+ {
+  "control": "C-02 status census",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: C-02/C-02/linux: schedule status census {'200': 399, '500': 1} is not 400 records of [200, 409]",
+  "ok": true
+ },
+ {
+  "control": "planted hit",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-01/D01-FXCAN/linux: hidden canary disclosed (1 hits)",
+  "ok": true
+ },
+ {
+  "control": "delete one surface",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-01/D01-FXCAN/linux: privacy surface headers:detail missing or with zero coverage",
+  "ok": true
+ },
+ {
+  "control": "generic unused surface",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-01/D01-FXCAN/linux: unexpected privacy surface unused (not a mandatory surface)",
+  "ok": true
+ },
+ {
+  "control": "zero-item surface",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-10/D10-ALL/windows: privacy surface dom:attributes missing or with zero coverage",
+  "ok": true
+ },
+ {
+  "control": "D-10 console missing",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-10/D10-ALL/windows: privacy surface console missing or with zero coverage",
+  "ok": true
+ },
+ {
+  "control": "wrong public control",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-01/D01-FXCAN/linux: designated public control tool_family.display_name not observed",
+  "ok": true
+ },
+ {
+  "control": "dynamic sentinel missing",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-02/D02-ALL/windows: dynamic sentinel generation_id not registered",
+  "ok": true
+ },
+ {
+  "control": "stored census zero",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-02/D02-ALL/windows: stored hidden-field census has no canaries for file_candidate.mtime_ns",
+  "ok": true
+ },
+ {
+  "control": "self-control",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: D-10/D10-ALL/windows: scanner self-control did not PASS",
+  "ok": true
+ },
+ {
+  "control": "negative duration",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-04/B04-H1/linux: samples contain negative, non-finite, boolean or non-numeric values",
+  "ok": true
+ },
+ {
+  "control": "boolean sample",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-04/B04-H1/linux: samples contain negative, non-finite, boolean or non-numeric values",
+  "ok": true
+ },
+ {
+  "control": "string sample",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-04/B04-H1/linux: samples contain negative, non-finite, boolean or non-numeric values",
+  "ok": true
+ },
+ {
+  "control": "61-second sample under p95",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-04/B04-H1/linux: sample 61000.0 exceeds hard STOP 60000 ms",
+  "ok": true
+ },
+ {
+  "control": "fractional bytes",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-02/B02-BUILD-1/windows: T2 value 1.5 is negative, non-finite, boolean, non-numeric or fractional",
+  "ok": true
+ },
+ {
+  "control": "bool value",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-02/B02-BUILD-1/windows: T1 value False is negative, non-finite, boolean, non-numeric",
+  "ok": true
+ },
+ {
+  "control": "negative value",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-02/B02-BUILD-1/windows: T1 value -3 is negative, non-finite, boolean, non-numeric",
+  "ok": true
+ },
+ {
+  "control": "over STOP value",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-02/B02-BUILD-1/windows: T1 1801 exceeds hard STOP 1800",
+  "ok": true
+ },
+ {
+  "control": "unknown numeric key",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-02/B02-BUILD-1/windows: unknown numeric key T99",
+  "ok": true
+ },
+ {
+  "control": "extra value field",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-02/B02-BUILD-1/windows: T1 has unknown keys ['p50']",
+  "ok": true
+ },
+ {
+  "control": "fractional JSON bound",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: B-04/B04-H1/linux: max JSON body size 1000.5 is not a positive integer",
+  "ok": true
+ },
+ {
+  "control": "bool warmup",
+  "exit": 1,
+  "verdict": "NOT_COMPLETE",
+  "expected": "NOT_COMPLETE",
+  "diagnostic": "INCOMPLETE: B-04/B04-H1/linux: warm-up count True != 3",
+  "ok": true
+ },
+ {
+  "control": "Windows-only subcase in Linux record",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux) result #380: inapplicable result C-09/C-09b-W in a linux record (subcase OS ['windows'])",
+  "ok": true
+ },
+ {
+  "control": "XFAIL anywhere",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux) result #380 C-09/C-09b-W: prohibited outcome XFAIL",
+  "ok": true
+ },
+ {
+  "control": "XPASS",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows) result #173 A-06/A06-N1: prohibited outcome XPASS",
+  "ok": true
+ },
+ {
+  "control": "unknown outcome",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux) result #173 A-06/A06-N1: unknown outcome 'PASSED'",
+  "ok": true
+ },
+ {
+  "control": "unknown result key",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux) result #174: unknown result keys ['outcome_override']",
+  "ok": true
+ },
+ {
+  "control": "workload result in fast record",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #1 (fast/windows) result #380: ('B-03', 'B03-F') belongs to the workload suite, not fast",
+  "ok": true
+ },
+ {
+  "control": "alias result",
+  "exit": 1,
+  "verdict": "FAIL",
+  "expected": "FAIL",
+  "diagnostic": "FAIL: record #0 (fast/linux) result #380: result for unknown scenario/subcase ('D-05', 'S01')",
+  "ok": true
+ }
+]

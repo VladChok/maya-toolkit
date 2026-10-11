@@ -1,0 +1,26 @@
+{
+ "gate": "suite-linux",
+ "verdict": "PASS",
+ "counts": {
+  "PASS": 299,
+  "SKIP": 32
+ },
+ "tests_run": 331,
+ "inventory": {
+  "inventory_version": 4,
+  "required": 331,
+  "required_present": 331,
+  "additions": [],
+  "skipped": 32,
+  "skipped_by_kind": {
+   "test": 32
+  },
+  "approved_windows_only_skips": 32
+ },
+ "environment": {
+  "python": "3.13.16",
+  "machine": "x86_64",
+  "head": "8a04d2102183dbdf20da8e811ef142478658b551"
+ },
+ "note": "local container run (not CI); worktree uncommitted at run time, content == a326959"
+}
