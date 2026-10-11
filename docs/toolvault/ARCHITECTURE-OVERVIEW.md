@@ -1,8 +1,8 @@
 # ToolVault — архитектурный обзор Maya Toolkit
 
-**Статус:** архитектурный обзор feature-ветки; merge в `main` остаётся на HOLD.
-**Срез кода:** `b943c0382755cf9e09505ac773ca9fece1b69e34` в ветке `codex/p10-3-fixture-readonly-manager`.
-**Границы:** синтетические данные; live intake, C.3 production UI, merge в `main` и запуск Maya не разрешены текущим состоянием проекта.
+**Статус:** сводный gate/status документ интеграционной ветки W2 (`codex/toolvault-w2-clean-integration`); merge в `main` — только по отдельному решению Friday.
+**Срез кода:** ветка W2 от `main@ef08c952affb1ed90a236ccdf4fe995775ed54b1`; код, тесты и документы перенесены из `2d12d361726f7fb79c6255a7372b59eff2c59f01` (PR #2, Draft), плюс исправления W2 (раздел «Gate-статус»).
+**Границы:** только синтетические данные; live intake, install/run/scan, C.4, production и запуск Maya не разрешены. Этот документ заменяет статусы в прежних отчётах (`docs/ui/*`, `MAYA-ARCHITECT-CURRENT-HANDOFF.md`), если они расходятся.
 
 ## Назначение и роль
 
@@ -34,7 +34,7 @@ flowchart LR
 | Generation Store | Создание и проверка неизменяемого Registry-файла, публикация через control DB, read-only pin | Долговечность при потере питания и защита от атакующего процесса той же учётной записи не доказаны. |
 | Registry Catalog Adapter | Ограниченная проекция family в контракт Browser Manager | Источник — уже закреплённое поколение; адаптер сам не выбирает active pointer. |
 | HTTP API | Явный выбор fixture/Registry при запуске, request-scoped pin, лимиты и fail-closed ошибки | Registry preview исходников отсутствует; API не сканирует source root. |
-| Browser UI | Catalog → Inspector → Code Preview для fixture | UI2-B.1 существует как отдельный интерактивный Floot-прототип (по handoff: source review PASS WITH CONDITIONS, visual acceptance pending). UI2-B.2 согласует точный Registry API. C.3 production Registry UI остаётся HOLD. |
+| Browser UI | Fixture: Catalog → Inspector → синтетический Code Preview (P10). Registry: P12 adapter + P13/V1 Graphite Library и Inspector (`registry.html`) | Только синтетический Registry, Chromium; Code Preview в Registry режиме отсутствует. Статус приёмки — в разделе «Gate-статус». |
 
 ## Данные и доказательства
 
@@ -70,25 +70,36 @@ SQLite transaction atomicity и проверка после process restart по
 
 Выбор provider не принимается из HTTP-параметров. Сохраняются loopback bind, Host/Origin checks, CSP, `no-store`, запрет mutation methods, лимит request target 2 048 символов и JSON-ответа 256 KiB. Перед выдачей `next_cursor` сервер проверяет continuation URL с исходным кодированием запроса. Структуры и лимиты Registry detail/evidence зафиксированы в локальном C.0.1 Contract Freeze; этот файл ещё не опубликован в репозитории и должен пройти отдельную проверку перед включением в GitHub.
 
-## Проверенное состояние и пробелы
+## Gate-статус (W2, 2026-10-11)
 
-| Тема | Наблюдаемое доказательство | Остаток |
-| --- | --- | --- |
-| C.1 Registry Catalog Adapter | По handoff source review PASS WITH CONDITIONS; код и тесты входят в локальный HEAD | Условия source review и независимая acceptance ещё не закрыты. |
-| C.2 HTTP integration | На срезе `b943c03`: 9/9 целевых HTTP-тестов и 158/158 полного Python suite; JS syntax и diff check — exit 0 | По handoff source review C.2: PASS WITH CONDITIONS; условия и независимая acceptance остаются открытыми. |
-| Реальный GenerationStore в HTTP | Синтетический candidate-only Registry, отказ на повреждённом/отсутствующем active, публикация во время запроса | Семьи в HTTP проверялись синтетическими Registry-файлами и управляемым тестовым pin; intake сам семьи не создаёт. |
-| Windows walker | Есть отдельные NTFS-тесты обхода, reparse и concurrent replacement | Trusted root bootstrap и атомарность наблюдений не доказаны; live intake заблокирован. |
-| Generation Store | Синтетические process-kill/restart, transaction, read-only и fail-closed тесты | Нет power-cut proof, доказательства durability каталогов и защиты от same-account adversary. |
-| Browser Manager | P10 fixture UI и тесты существуют | UI2-B.1 visual acceptance, UI2-B.2 contract reconciliation, C.3 production UI и независимая C.4 acceptance ещё впереди. |
+Статусы: ACCEPT / CONDITIONAL / HOLD / NOT RUN. «W1-A» — прогон на Windows 10 22H2 / Python 3.13.15 без прав администратора; «W1-B2» — независимое ревью исходников C.1/C.2/P13.
 
-## Следующие ограниченные этапы
+| Этап | Статус | Доказательство (неизменяемые ссылки) | Условия и остаток |
+| --- | --- | --- | --- |
+| P10.3 fixture slice | CONDITIONAL | P10.4 FAIL (F1 вёрстка, F2 Unicode cursor) исправлен коммитами `4e3b7be`, `85fd528`, `d63f12c`; перепроверка W1-B: [матрица](https://github.com/VladChok/maya-toolkit/blob/206aad91c7b069c6aaaad3774ce8d9012fba558c/handoffs/toolvault-w1/BACKEND-GATE-MATRIX.md) | CRLF: в W2 добавлен `.gitattributes` (`toolvault/fixtures/** -text`); снятие исторического `Merge: HOLD` — решение Friday |
+| P11 Registry v1 / typed intake | CONDITIONAL | Тесты PASS на Linux и Windows; review-пакеты P11.3/P11.4-B.1 без вердикта | Только `SYNTHETIC_FIXTURE` |
+| P11 Windows handle walker | CONDITIONAL | W1-A: 17/17 Windows-тестов PASS (ABI, NTFS, ACL, symlink, junction) — [отчёт](https://github.com/VladChok/maya-toolkit/blob/206aad91c7b069c6aaaad3774ce8d9012fba558c/handoffs/toolvault-w1/WINDOWS-TEST-REPORT.md) | **Live intake HOLD:** trusted root-handle bootstrap и атомарность снимка не доказаны |
+| P11 Generation Store | CONDITIONAL | W1-A: 15/15 NTFS process-proofs PASS (D01–D18) | Process kill ≠ power loss: долговечность при отключении питания, cross-account ACL (D20) и same-account adversary (D21/D22) не доказаны |
+| C.1 Registry Catalog Adapter | **ACCEPT** (synthetic) | W1-B2: [независимое ревью](https://github.com/VladChok/maya-toolkit/blob/2b14b6654ca3df949482dfcd3423d9428f2419b0/handoffs/toolvault-w1-b2/C1-C2-INDEPENDENT-SOURCE-REVIEW.md) | Доверенный синтетический Registry pipeline; истинность runtime-claims и произвольные внешние БД вне области |
+| C.2 HTTP Registry integration | CONDITIONAL → условия W2 закрыты | W1-B2 CONDITIONAL (B2-C2-01, B2-C2-02); W2 исправления и тесты в `tests/test_toolvault_read_api.py` | B2-C2-01: проверка закрытия pin синхронизирована с освобождением pin сервером (без sleep). B2-C2-02: после начатого ответа или обрыва соединения второй ответ не отправляется, pin закрывается. Повторная оценка — Friday |
+| P13 static serving | CONDITIONAL → контракт зафиксирован | W1-B2 B2-P13-01 | Путь декодируется один раз и должен точно совпасть с ключом allow-list: percent-encoded алиасы разрешённых файлов допустимы и отдают тот же файл; другие файлы, каталоги и пути вне `toolvault/ui` недоступны (комментарий в `read_api.py`, тест `test_static_routes_match_once_decoded_path_only`) |
+| P12 adapter, P13 browser, M1 | CONDITIONAL | M1: [независимая приёмка](https://github.com/VladChok/maya-toolkit/blob/3e5443f128e1ba157c0ebf8c5f6f6ccdbefc4758/docs/ui/P13-UI-M1-INDEPENDENT-VISUAL-ACCEPTANCE-REPORT.md) PASS WITH CONDITIONS | Ранние P13 visual FAIL заменены M1 |
+| V1 Graphite: I1.1 / I1.3 / I1.3.1 | CONDITIONAL | [I1.1 A1](https://github.com/VladChok/maya-toolkit/blob/37b3e75dbba453b5f7eae99932ecfa61dc9161d7/docs/ui/V1-I1-1-A1-VISUAL-ACCEPTANCE-REPORT.md) FAIL (D1H) → исправлен в I1.3; [I1.3 A1](https://github.com/VladChok/maya-toolkit/blob/47bf36aad5755cc87e7ad7ce4b612a428647ae5e/docs/ui/V1-I1.3-A1-INDEPENDENT-VISUAL-ACCEPTANCE.md) → I1.3.1 | Конечное UI-состояние покрыто динамической приёмкой I1.2 |
+| V1-I1.2 Graphite Inspector | **ACCEPT** (scoped) | [Friday gate](https://github.com/VladChok/maya-toolkit/tree/de82259cc79ffb1dad2e7ef40484abfaf234832f/handoffs): UI Architect CONDITIONAL ACCEPT, Friday DYNAMIC ACCEPT | P2-01/P2-02 отложены |
+| C.4 acceptance | NOT RUN / HOLD | — | HTTP/Chromium smoke, 25 000 строк, privacy audit, concurrent publish/read |
+| CI / branch protection (W3) | NOT RUN / HOLD | — | Защита ветки недоступна на текущем плане репозитория |
 
-1. **C.2 acceptance conditions:** зафиксировать условия принятого source review и провести независимую проверку HTTP/URI/revision контрактов.
-2. **UI2-B.1 / UI2-B.2:** получить проверяемые артефакты Floot-прототипа, завершить visual acceptance и согласовать Registry API с фактическим UI.
-3. **C.3 UI:** отдельное разрешение и write-set для paged Catalog, полных Categories, UNKNOWN/status/claim rendering и revision-aware Inspector. Не показывать реальный Code Preview.
-4. **C.4 acceptance:** независимый HTTP/Chrome smoke, нагрузочные 25 000-row проверки, privacy/evidence audit и concurrent publication/read.
-5. **Live intake:** отдельная архитектура и Windows proof для trusted root-handle bootstrap, race и файловой идентичности. До этого использовать только synthetic fixtures.
-6. **GitHub publication:** сохранять согласованный состав feature-ветки и отдельно фиксировать результаты аудита. Merge в `main` требует отдельного решения.
+**Synthetic-only условия** (действуют для всей ветки): только синтетические Registry и fixture; без live intake, install/run/scan, upload и запуска Maya; walker изолирован; Generation Store проверен на прерывание процесса, не на отключение питания.
+
+**Browser evidence** (PNG/WebM) в эту ветку не входит; оно хранится в review-ветках по неизменяемым SHA: [M1](https://github.com/VladChok/maya-toolkit/tree/b6487a1aa6076415e1a3eacdc4060f5ccd9499d2/handoffs/p13-ui-m1-fix-pass), [I1.1](https://github.com/VladChok/maya-toolkit/tree/dc68319c7fd54e673707da1851f204fb7552fee5/handoffs/v1-i1-1-library-evidence), [I1.3](https://github.com/VladChok/maya-toolkit/tree/7b5d94d73268c1f411605694866b853e41239b7a/handoffs/v1-i1-3-scroll-evidence), [I1.3.1](https://github.com/VladChok/maya-toolkit/tree/d6ed192dc3a66b9cef134716edee2fa7a1b79afb/handoffs/v1-i1-3-1-hardening-evidence), [I1.2](https://github.com/VladChok/maya-toolkit/tree/ba09c7262227e3edc922094c78adb87579da3fe3/handoffs/v1-i1-2-inspector-evidence). Относительные ссылки `handoffs/...` в `docs/ui/*` указывают на эти пакеты. Аудит состава: [PR #2 audit](https://github.com/VladChok/maya-toolkit/blob/e961f267f294798af25011244a207a89e070e9eb/handoffs/toolvault-pr2-audit/TOOLVAULT-PR2-FULL-STACK-AUDIT-REPORT.md).
+
+## Оставшиеся HOLD
+
+1. **C.4 acceptance** — отдельный этап после W2.
+2. **W3:** минимальный CI и итоговая full-stack регрессия; branch protection недоступна на текущем плане.
+3. **Live intake:** trusted root-handle bootstrap, race и файловая идентичность — отдельная архитектура и Windows proof.
+4. **Durability:** power-loss и same-account/cross-account модели Generation Store.
+5. **Merge в `main`** и снятие Draft с PR #2 — только по решению Friday.
 
 ## Источники для ревью
 
