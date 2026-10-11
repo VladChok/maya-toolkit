@@ -87,3 +87,15 @@ User pasted a successful Windows PowerShell session:
 ## Local Windows Inspector suite — PASS (user-provided stdout, 2026-10-11)
 
 After ENV_READY, the user ran `python -m unittest tests.test_toolvault_registry_inspector_v12 -v` inside an isolated Windows Playwright environment, with the repository pinned to `ba09c7262227e3edc922094c78adb87579da3fe3` from the previous checkout. Console output records **14/14 tests PASS, 0 failures, 0 errors, 17.771 seconds**. This is an independently executed *existing automated suite* rather than an independent exploratory interaction session. It supports technical acceptance but **does not satisfy the separate DYNAMIC ACCEPTANCE gate** as defined in Friday's acceptance contract. Keep `CONDITIONAL ACCEPT / P2 DEFER / MERGE BLOCKED` pending independently documented user interaction evidence.
+
+## Independent exploratory run 1 — 3 PASS / 1 harness error (2026-10-11)
+
+User executed separate browser script against pinned `ba09c726` and uploaded `qa-results.json`:
+- `mobile_pointer_show_all_show_first` PASS
+- `resize_reading_901_900_899_390_1180` PASS
+- `keyboard_entry_escape` PASS
+- `back_after_expansion` script FAIL at `Locator.click('#inspector-back')` on **1180×820**; locator exists but hidden.
+
+Source inspection confirms `toolvault/ui/registry.css` has `.back-action {display:none}` by default, enabled under `@media (max-width: 900px)`. Thus the scripted click at width 1180 is an **invalid test scenario**, not proven product regression. Re-run Back at 390×844 or 900×900 with visible button; independently check selected origin after return.
+
+**Gate: still pending.** Do not count Back as PASS until valid rerun; don't edit product. 409/503 recovery and scroll isolation still require independent execution for complete Friday matrix.
