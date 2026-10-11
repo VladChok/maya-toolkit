@@ -811,6 +811,30 @@ class RegistryHTTPTests(unittest.TestCase):
             if method == "GET":
                 self.assertEqual(body["error"]["code"], "catalog_unavailable")
 
+    def test_empty_query_marker_means_no_parameters(self):
+        """W3: a bare `?` (empty query string) is identical to no query; any non-empty query on a static
+        asset, including `?=` and `?&`, is rejected with 400. Applies to both providers."""
+        registry = self.serve(_SelectedRegistryStore(self.registry()))
+        fixture = make_server(0)
+        thread = threading.Thread(target=fixture.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(lambda: (fixture.shutdown(), fixture.server_close(), thread.join(timeout=3)))
+        for server, paths in ((registry, ("/", "/registry.html", "/tokens.css", "/api/v1/health", "/api/v1/catalog")),
+                              (fixture, ("/", "/app.js", "/tokens.css", "/api/v1/health", "/api/v1/catalog"))):
+            for path in paths:
+                with self.subTest(path=path, provider=server is registry):
+                    plain, marked = self.request(server, "GET", path), self.request(server, "GET", path + "?")
+                    self.assertEqual(plain[0], 200)
+                    self.assertEqual(marked[0], 200)
+                    if not path.startswith("/api/"):
+                        self.assertEqual(marked[2], plain[2])
+                    else:
+                        self.assertEqual(set(marked[2]), set(plain[2]))
+            for path in ("/?=", "/?&", "/?x=1", "/tokens.css?v=1"):
+                with self.subTest(path=path, provider=server is registry):
+                    status, _, body = self.request(server, "GET", path)
+                    self.assertEqual((status, body["error"]["code"]), (400, "bad_parameter"))
+
     def test_static_routes_match_once_decoded_path_only(self):
         """B2-P13-01: percent-encoded aliases of allowed files are served; nothing else becomes reachable."""
         registry = self.serve(_SelectedRegistryStore(self.registry()))

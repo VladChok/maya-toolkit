@@ -1,0 +1,96 @@
+# ToolVault W3 minimal CI: synthetic-only regression gate. Read-only permissions, pinned actions and
+# dependencies, no secrets, no deployment, no live intake. Results are evidence for review, not a release.
+name: toolvault-ci
+
+on:
+  push:
+    branches:
+      - "codex/toolvault-w3-ci-gate"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toolvault-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONIOENCODING: "utf-8"
+  PLAYWRIGHT_VERSION: "1.56.0"
+
+jobs:
+  linux:
+    name: Linux (Python, P12 JS, Chromium browser suites)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af  # v4.1.0
+        with:
+          node-version: "22"
+      - name: Install pinned Playwright and Chromium
+        run: |
+          python -m pip install "playwright==${PLAYWRIGHT_VERSION}"
+          python -m playwright install --with-deps chromium
+      - name: Gate - fixture byte integrity and preview HTTP 200
+        run: python -B tools/ci/toolvault_ci_gate.py fixtures --out gate-linux-fixtures.json
+      - name: Gate - static routes, aliases, empty query, read-only, 503
+        run: python -B tools/ci/toolvault_ci_gate.py http --out gate-linux-http.json
+      - name: Gate - full Python suite (only the 32 Windows-only tests may skip)
+        run: python -B tools/ci/toolvault_ci_gate.py suite --platform linux --out gate-linux-suite.json
+      - name: P12 JavaScript tests
+        run: node --test tests/js/registry-ui-adapter/request-controller.test.mjs tests/js/registry-ui-adapter/view-models.test.mjs
+      - name: Upload gate records
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882  # v4.4.3
+        with:
+          name: gate-linux
+          path: gate-linux-*.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  windows:
+    name: Windows (autocrlf=true, NTFS proofs, full suite)
+    runs-on: windows-2022
+    timeout-minutes: 40
+    steps:
+      - name: Use the Git for Windows default line-ending conversion
+        run: git config --global core.autocrlf true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af  # v4.1.0
+        with:
+          node-version: "22"
+      - name: Install pinned Playwright and Chromium
+        run: |
+          python -m pip install "playwright==$env:PLAYWRIGHT_VERSION"
+          python -m playwright install chromium
+      - name: Gate - fixture bytes preserved with core.autocrlf=true, preview HTTP 200
+        run: python -B tools/ci/toolvault_ci_gate.py fixtures --require-autocrlf --out gate-windows-fixtures.json
+      - name: Gate - 32 Windows-only tests (handle walker, NTFS Generation Store)
+        run: python -B tools/ci/toolvault_ci_gate.py windows-only --out gate-windows-only.json
+      - name: Gate - static routes, aliases, empty query, read-only, 503
+        run: python -B tools/ci/toolvault_ci_gate.py http --out gate-windows-http.json
+      - name: Gate - full Python suite (no skips allowed)
+        run: python -B tools/ci/toolvault_ci_gate.py suite --platform windows --out gate-windows-suite.json
+      - name: P12 JavaScript tests
+        run: node --test tests/js/registry-ui-adapter/request-controller.test.mjs tests/js/registry-ui-adapter/view-models.test.mjs
+      - name: Upload gate records
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882  # v4.4.3
+        with:
+          name: gate-windows
+          path: gate-windows-*.json
+          if-no-files-found: warn
+          retention-days: 30

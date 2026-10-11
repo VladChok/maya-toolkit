@@ -82,12 +82,12 @@ SQLite transaction atomicity и проверка после process restart по
 | P11 Generation Store | CONDITIONAL | W1-A: 15/15 NTFS process-proofs PASS (D01–D18) | Process kill ≠ power loss: долговечность при отключении питания, cross-account ACL (D20) и same-account adversary (D21/D22) не доказаны |
 | C.1 Registry Catalog Adapter | **ACCEPT** (synthetic) | W1-B2: [независимое ревью](https://github.com/VladChok/maya-toolkit/blob/2b14b6654ca3df949482dfcd3423d9428f2419b0/handoffs/toolvault-w1-b2/C1-C2-INDEPENDENT-SOURCE-REVIEW.md) | Доверенный синтетический Registry pipeline; истинность runtime-claims и произвольные внешние БД вне области |
 | C.2 HTTP Registry integration | CONDITIONAL → условия W2 закрыты | W1-B2 CONDITIONAL (B2-C2-01, B2-C2-02); W2 исправления и тесты в `tests/test_toolvault_read_api.py` | B2-C2-01: проверка закрытия pin синхронизирована с освобождением pin сервером (без sleep). B2-C2-02: после начатого ответа или обрыва соединения второй ответ не отправляется, pin закрывается. Повторная оценка — Friday |
-| P13 static serving | CONDITIONAL → контракт зафиксирован | W1-B2 B2-P13-01 | Путь декодируется один раз и должен точно совпасть с ключом allow-list: percent-encoded алиасы разрешённых файлов допустимы и отдают тот же файл; другие файлы, каталоги и пути вне `toolvault/ui` недоступны (комментарий в `read_api.py`, тест `test_static_routes_match_once_decoded_path_only`) |
+| P13 static serving | CONDITIONAL → контракт зафиксирован | W1-B2 B2-P13-01 | Путь декодируется один раз и должен точно совпасть с ключом allow-list: percent-encoded алиасы разрешённых файлов допустимы и отдают тот же файл; другие файлы, каталоги и пути вне `toolvault/ui` недоступны (комментарий в `read_api.py`, тест `test_static_routes_match_once_decoded_path_only`). Пустой маркер запроса `?` равен отсутствию параметров (тот же ответ, 200); любой непустой query у статического файла, включая `?=` и `?&`, даёт 400 (`test_empty_query_marker_means_no_parameters`). Историческая находка [W1-B](https://github.com/VladChok/maya-toolkit/blob/7ed056d3d8f54cd30630c3220b13b15c21171c48/handoffs/w1b-independent-review/C1-C2-INDEPENDENT-REVIEW.md) (алиасы и `?` нарушали прежнюю raw-path политику) сохранена; Friday затем утвердил once-decoded matching |
 | P12 adapter, P13 browser, M1 | CONDITIONAL | M1: [независимая приёмка](https://github.com/VladChok/maya-toolkit/blob/3e5443f128e1ba157c0ebf8c5f6f6ccdbefc4758/docs/ui/P13-UI-M1-INDEPENDENT-VISUAL-ACCEPTANCE-REPORT.md) PASS WITH CONDITIONS | Ранние P13 visual FAIL заменены M1 |
 | V1 Graphite: I1.1 / I1.3 / I1.3.1 | CONDITIONAL | [I1.1 A1](https://github.com/VladChok/maya-toolkit/blob/37b3e75dbba453b5f7eae99932ecfa61dc9161d7/docs/ui/V1-I1-1-A1-VISUAL-ACCEPTANCE-REPORT.md) FAIL (D1H) → исправлен в I1.3; [I1.3 A1](https://github.com/VladChok/maya-toolkit/blob/47bf36aad5755cc87e7ad7ce4b612a428647ae5e/docs/ui/V1-I1.3-A1-INDEPENDENT-VISUAL-ACCEPTANCE.md) → I1.3.1 | Конечное UI-состояние покрыто динамической приёмкой I1.2 |
 | V1-I1.2 Graphite Inspector | **ACCEPT** (scoped) | [Friday gate](https://github.com/VladChok/maya-toolkit/tree/de82259cc79ffb1dad2e7ef40484abfaf234832f/handoffs): UI Architect CONDITIONAL ACCEPT, Friday DYNAMIC ACCEPT | P2-01/P2-02 отложены |
 | C.4 acceptance | NOT RUN / HOLD | — | HTTP/Chromium smoke, 25 000 строк, privacy audit, concurrent publish/read |
-| CI / branch protection (W3) | NOT RUN / HOLD | — | Защита ветки недоступна на текущем плане репозитория |
+| CI / branch protection (W3) | CI добавлен в W3 (`.github/workflows/toolvault-ci.yml`, gate `tools/ci/toolvault_ci_gate.py`); статус прогонов — в отчёте W3 | — | Branch protection недоступна на текущем плане репозитория; CI не является обязательной проверкой merge |
 
 **Synthetic-only условия** (действуют для всей ветки): только синтетические Registry и fixture; без live intake, install/run/scan, upload и запуска Maya; walker изолирован; Generation Store проверен на прерывание процесса, не на отключение питания.
 
@@ -96,7 +96,7 @@ SQLite transaction atomicity и проверка после process restart по
 ## Оставшиеся HOLD
 
 1. **C.4 acceptance** — отдельный этап после W2.
-2. **W3:** минимальный CI и итоговая full-stack регрессия; branch protection недоступна на текущем плане.
+2. **W3:** минимальный CI и итоговая регрессия подготовлены; приёмка W3 — независимый Backend Reviewer и Friday. Branch protection недоступна на текущем плане.
 3. **Live intake:** trusted root-handle bootstrap, race и файловая идентичность — отдельная архитектура и Windows proof.
 4. **Durability:** power-loss и same-account/cross-account модели Generation Store.
 5. **Merge в `main`** и снятие Draft с PR #2 — только по решению Friday.
