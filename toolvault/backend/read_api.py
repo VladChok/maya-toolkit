@@ -24,6 +24,9 @@ MAX_CATALOG_QUERY = MAX_URL - len(CATALOG_PATH) - 1
 MAX_RESPONSE = 256 * 1024
 # Exact static allow-lists. Fixture mode keeps the P10 routes byte-for-byte; Registry mode serves the
 # P13 Registry Browser and the P12 adapter modules. Paths are matched exactly; nothing else is served.
+# B2-P13-01 (accepted contract): the request path is percent-decoded once and the decoded path must equal
+# a key below. Encoded spellings of an allowed path (for example /%72egistry.html) are therefore served as
+# that same file; they can never reach another file, a directory or a path outside UI.
 FIXTURE_STATIC = {"/": "index.html", "/index.html": "index.html",
                   "/app.js": "app.js", "/tokens.css": "tokens.css"}
 REGISTRY_STATIC = {
@@ -98,6 +101,9 @@ def make_server(port: int = 8765, catalog: Catalog | None = None, *,
             pass
 
         def _headers(self, status: int, content_type: str, size: int):
+            # B2-C2-02: from here on the client may have received a status line; a later failure must not
+            # be answered with a second response.
+            self._response_started = True
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(size))
@@ -288,12 +294,25 @@ def make_server(port: int = 8765, catalog: Catalog | None = None, *,
                 raise CatalogError(404, "not_found", "Unknown resource")
             self._send(200, result, head)
 
+        def _response_already_started(self, exc: BaseException | None = None) -> bool:
+            # B2-C2-02: once a status line may have reached the client, or the client connection itself failed
+            # (BrokenPipe/ConnectionReset/ConnectionAborted), never send a second response; drop the connection
+            # instead. Any pin was already released by its context manager while the exception unwound.
+            if self._response_started or isinstance(exc, ConnectionError):
+                self.close_connection = True
+                return True
+            return False
+
         def _handle(self, head: bool = False):
+            self._response_started = False
             try:
                 self._route(head)
             except CatalogError as exc:
-                self._error(exc.status, exc.code, exc.message, head)
-            except (GenerationError, RegistryError, sqlite3.Error, OSError, ValueError):
+                if not self._response_already_started(exc):
+                    self._error(exc.status, exc.code, exc.message, head)
+            except (GenerationError, RegistryError, sqlite3.Error, OSError, ValueError) as exc:
+                if self._response_already_started(exc):
+                    return
                 if provider == "registry":
                     self._error(503, "catalog_unavailable",
                                 "Published catalog is unavailable", head)

@@ -400,17 +400,28 @@ class _SelectedRegistryStore:
         self.path = path
         self.pin_calls = 0
         self.open_pins = 0
+        # W2 / B2-C2-01: the server closes its pin after the response bytes are written, so a client can
+        # finish reading before the server thread releases the pin. Tests synchronize on the release itself.
+        self._changed = threading.Condition()
 
     @contextmanager
     def pin(self):
-        self.pin_calls += 1
         registry = InventoryRegistry(self.path)
-        self.open_pins += 1
+        with self._changed:
+            self.pin_calls += 1
+            self.open_pins += 1
         try:
             yield SimpleNamespace(registry=registry)
         finally:
             registry.close()
-            self.open_pins -= 1
+            with self._changed:
+                self.open_pins -= 1
+                self._changed.notify_all()
+
+    def wait_closed(self, timeout=5.0):
+        """Block until every pin has been released by the server (event-driven, not a sleep)."""
+        with self._changed:
+            return self._changed.wait_for(lambda: self.open_pins == 0, timeout)
 
 
 class RegistryHTTPTests(unittest.TestCase):
@@ -502,6 +513,7 @@ class RegistryHTTPTests(unittest.TestCase):
         for secret in ("private-ref", "private-evidence", "hidden/file.py", str(path)):
             self.assertNotIn(secret, combined)
         self.assertEqual(store.pin_calls, 5)
+        self.assertTrue(store.wait_closed(), "server did not release its pin")
         self.assertEqual(store.open_pins, 0)
 
     def test_candidate_only_real_generation_store_and_fail_closed(self):
@@ -556,6 +568,7 @@ class RegistryHTTPTests(unittest.TestCase):
             self.assertEqual((status, body["error"]["code"]), (409, "stale_revision"))
             status, _, body = self.request(server, "GET", "/api/v1/categories?limit=1&cursor=" + category_cursor)
             self.assertEqual((status, body["error"]["code"]), (409, "stale_cursor"))
+        self.assertTrue(store.wait_closed(), "server did not release its pin")
         self.assertEqual(store.open_pins, 0)
 
     def test_pin_alive_during_serialization_and_closed_on_errors(self):
@@ -564,16 +577,22 @@ class RegistryHTTPTests(unittest.TestCase):
         handler = server.RequestHandlerClass
         original = handler._send
         observed = []
+        written = []
         def checked(instance, status, data, head=False):
             if status == 200:
                 observed.append(store.open_pins)
-            return original(instance, status, data, head)
+            result = original(instance, status, data, head)
+            if status == 200:
+                written.append(store.open_pins)   # the pin is still held after the response write
+            return result
         with mock.patch.object(handler, "_send", checked):
             self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 200)
             self.assertEqual(self.request(server, "GET", "/api/v1/tools/missing")[0], 404)
             with mock.patch("toolvault.backend.read_api.MAX_RESPONSE", 200):
                 self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[0], 413)
         self.assertEqual(observed, [1, 1])
+        self.assertEqual(written, [1])
+        self.assertTrue(store.wait_closed(), "server did not release its pin")
         self.assertEqual(store.open_pins, 0)
         self.assertEqual(store.pin_calls, 3)
 
@@ -698,6 +717,126 @@ class RegistryHTTPTests(unittest.TestCase):
         self.assertEqual(result["response"][0], 200)
         self.assertEqual(result["response"][2]["catalog_revision"], first.registry_revision)
         self.assertEqual(self.request(server, "GET", "/api/v1/catalog")[2]["catalog_revision"], second.registry_revision)
+
+    # ------------------------------------------------------------ W2 / B2-C2-01, B2-C2-02, B2-P13-01
+    def test_pin_closes_after_server_tail_not_before_client_read(self):
+        """B2-C2-01: the client can finish reading while the server still holds the pin; closure is awaited."""
+        release, tail = threading.Event(), threading.Event()
+
+        class TailHeldStore(_SelectedRegistryStore):
+            @contextmanager
+            def pin(self):
+                with super().pin() as pinned:
+                    try:
+                        yield pinned
+                    finally:
+                        tail.set()
+                        if not release.wait(5):
+                            raise AssertionError("tail release timeout")
+
+        store = TailHeldStore(self.registry())
+        server = self.serve(store)
+        self.addCleanup(release.set)
+        status, _, body = self.request(server, "GET", "/api/v1/catalog")
+        self.assertEqual((status, len(body["items"])), (200, 3))
+        self.assertTrue(tail.wait(5))
+        self.assertEqual(store.open_pins, 1)          # the response was complete; the server tail still holds the pin
+        release.set()
+        self.assertTrue(store.wait_closed())
+        self.assertEqual(store.open_pins, 0)
+
+    def _offline_handler(self, server, path, wfile):
+        from email.message import Message
+        handler = server.RequestHandlerClass.__new__(server.RequestHandlerClass)
+        headers = Message()
+        headers["Host"] = f"127.0.0.1:{server.server_port}"
+        handler.server, handler.path, handler.headers = server, path, headers
+        handler.command, handler.request_version = "GET", "HTTP/1.1"
+        handler.requestline, handler.client_address = f"GET {path} HTTP/1.1", ("127.0.0.1", 0)
+        handler.close_connection, handler.wfile = False, wfile
+        return handler
+
+    def test_disconnect_after_response_started_sends_nothing_more(self):
+        """B2-C2-02: a socket failure after the status line is not followed by a second (503) response."""
+        class Disconnected:
+            def write(self, data):
+                raise BrokenPipeError("synthetic disconnected peer")
+            def flush(self):
+                pass
+        store = _SelectedRegistryStore(self.registry())
+        server = make_server(0, provider="registry", registry_store=store)
+        self.addCleanup(server.server_close)
+        for path in ("/api/v1/catalog", "/api/v1/tools/family-000", "/registry.html"):
+            with self.subTest(path=path):
+                handler = self._offline_handler(server, path, Disconnected())
+                statuses = []
+                original = handler.send_response
+                handler.send_response = lambda code, message=None: (statuses.append(code), original(code, message))[1]
+                handler._handle()                       # must not raise
+                self.assertEqual(statuses, [200])
+                self.assertTrue(handler.close_connection)
+                self.assertEqual(store.open_pins, 0)
+
+    def test_connection_failure_before_headers_is_not_answered(self):
+        """B2-C2-02 (W1-B2 probe shape): a peer failure raised before any header byte gets no 503 retry."""
+        store = _SelectedRegistryStore(self.registry())
+        server = make_server(0, provider="registry", registry_store=store)
+        self.addCleanup(server.server_close)
+        handler = self._offline_handler(server, "/api/v1/catalog", None)
+        attempts = []
+        def disconnected(status, data, head=False):
+            attempts.append(status)
+            raise BrokenPipeError("synthetic disconnected peer")
+        handler._send = disconnected
+        handler._handle()                               # must not raise
+        self.assertEqual(attempts, [200])
+        self.assertTrue(handler.close_connection)
+        self.assertEqual(store.open_pins, 0)
+
+    def test_failure_before_response_still_returns_503(self):
+        """B2-C2-02 boundary: an OSError before any response byte keeps the generic 503 envelope."""
+        class Unavailable(_SelectedRegistryStore):
+            @contextmanager
+            def pin(self):
+                raise OSError("synthetic unavailable store")
+                yield  # pragma: no cover
+        server = self.serve(Unavailable(self.registry()))
+        for method in ("GET", "HEAD"):
+            status, headers, body = self.request(server, method, "/api/v1/catalog")
+            self.assertEqual(status, 503)
+            if method == "GET":
+                self.assertEqual(body["error"]["code"], "catalog_unavailable")
+
+    def test_static_routes_match_once_decoded_path_only(self):
+        """B2-P13-01: percent-encoded aliases of allowed files are served; nothing else becomes reachable."""
+        registry = self.serve(_SelectedRegistryStore(self.registry()))
+        fixture = make_server(0)
+        thread = threading.Thread(target=fixture.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(lambda: (fixture.shutdown(), fixture.server_close(), thread.join(timeout=3)))
+        for server, alias, canonical in (
+                (registry, "/%72egistry.html", "/registry.html"),
+                (registry, "/browser/adapters/registry/%69ndex.js", "/browser/adapters/registry/index.js"),
+                (registry, "/registry%2Dapp.js", "/registry-app.js"),
+                (fixture, "/%61pp.js", "/app.js"),
+                (fixture, "/%69ndex.html", "/index.html"),
+                # The standard library collapses leading slashes in the request target before routing.
+                (registry, "//registry.html", "/registry.html")):
+            with self.subTest(alias=alias):
+                expected = self.request(server, "GET", canonical)
+                actual = self.request(server, "GET", alias)
+                self.assertEqual((actual[0], actual[2]), (200, expected[2]))
+                self.assertEqual(actual[1]["Content-Type"], expected[1]["Content-Type"])
+        for server, path in (
+                (registry, "/%61pp.js"), (fixture, "/%72egistry.html"),
+                (registry, "/browser/adapters/registry/%2e%2e/index.js"),
+                (registry, "/browser/adapters/%2e%2e/%2e%2e/backend/read_api.py"),
+                (registry, "/%2e%2e/backend/read_api.py"), (registry, "/browser/package.json"),
+                (registry, "/browser/adapters/registry/%70ackage.json"), (registry, "/REGISTRY.HTML"),
+                (registry, "/registry.html%00"), (registry, "/registry.html/"), (registry, "//evil.example/registry.html"),
+                (registry, "/%2Fregistry.html"), (fixture, "/tokens.css%3F"), (fixture, "/fixtures/catalog-v0.1.json")):
+            with self.subTest(path=path):
+                self.assertEqual(self.request(server, "GET", path)[0], 404)
 
 
 
