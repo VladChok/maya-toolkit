@@ -765,7 +765,7 @@ class ValidatorCliTests(unittest.TestCase):
             with self.subTest(name):
                 records = synthetic_records()
                 mutate(records)
-                code, out = self.run_cli(records)
+                code, out = self.run_cli(records, stale_out=True)
                 self.assertEqual((code, out["verdict"]), (1, verdict), out["problems"][:4])
                 self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:4]))
 
@@ -874,6 +874,47 @@ class ValidatorCliTests(unittest.TestCase):
                 code, out = self.run_cli(records, envelope=env if env is not None else b"null", archives=archives)
                 self.assertEqual((code, out["verdict"]), (1, verdict), out["problems"][:4])
                 self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:4]))
+
+        # I0.2.1: attempt typing and raw ZIP names are also exercised by actual CLI subprocesses.
+        for collection in ("runs", "jobs", "both"):
+            for value in (True, 1.0, False, "1"):
+                env = copy.deepcopy(good_env)
+                entries = env["runs"] + env["jobs"] if collection == "both" else env[collection]
+                for item in entries:
+                    item["run_attempt"] = value
+                with self.subTest(f"{collection} run_attempt={value!r}"):
+                    code, out = self.run_cli(records, envelope=env, archives=good, stale_out=True)
+                    self.assertEqual((code, out["verdict"]), (1, "FAIL"), out["problems"][:4])
+                    self.assertTrue(any("run_attempt must be an integer equal to 1" in p for p in out["problems"]))
+        for i in (0, 1):                                      # fast Linux and fast Windows
+            path = good_env["artifacts"][i]["members"][0]["path"]
+            data = payload_bytes(records[i])
+            archive_cases = []
+            for ch in (0, 1, 9, 10, 31, 127):
+                original = make_zip([(path + "TAIL", data)])
+                self.assertEqual(original.count((path + "TAIL").encode()), 2)  # local + central names
+                malformed = original.replace((path + "TAIL").encode(), (path + chr(ch) + "AIL").encode())
+                archive_cases.append((f"control-{ch}", malformed, "raw member path contains forbidden controls"))
+            archive_cases += [
+                ("duplicate", make_zip([(path, data), (path, data)]), "duplicate/ambiguous entries"),
+                ("extra", make_zip([(path, data), ("other.json", b"{}")]), "differ from the envelope member"),
+                ("directory", make_zip([(path + "/", data)]), "unsafe entries"),
+                ("parent", make_zip([("../" + path, data)]), "unsafe entries"),
+                ("wrong raw path", make_zip([("./" + path, data)]), "differ from the envelope member"),
+                ("non-ASCII", make_zip([(path + chr(233), data)]), "raw member path contains forbidden controls/non-ASCII"),
+            ]
+            # Different local and central names: leave the approved central directory untouched.
+            inconsistent = make_zip([(path, data)]).replace(path.encode(), (path[:-1] + "X").encode(), 1)
+            archive_cases.append(("local/central mismatch", inconsistent, "unreadable"))
+            for name, blob, fragment in archive_cases:
+                env = copy.deepcopy(good_env)
+                env["artifacts"][i].update(zip_sha256=hashlib.sha256(blob).hexdigest(), zip_bytes=len(blob))
+                supplied = list(good)
+                supplied[i] = (supplied[i][0], blob)
+                with self.subTest(f"{records[i]['os']} {name}"):
+                    code, out = self.run_cli(records, envelope=env, archives=supplied, stale_out=True)
+                    self.assertEqual((code, out["verdict"]), (1, "FAIL"), out["problems"][:4])
+                    self.assertTrue(any(fragment in p for p in out["problems"]), out["problems"][:4])
 
     def test_cli_task_c_assertion_and_schedule_controls(self):
         self.run_controls([
@@ -1039,6 +1080,63 @@ class ValidatorCliTests(unittest.TestCase):
         self.assertEqual((code, out["verdict"]), (1, "FAIL"))
         self.assertTrue(any("constituents is not a non-empty object" in p for p in out["problems"]))
 
+        # I0.2.1: field-level controls live under this already required inventory-v5 test ID.
+        cases = []
+        for os_name, pick in (("linux", FASTL), ("windows", FASTW)):
+            names = ["suite", "fixtures", "http"] + (["windows_only"] if os_name == "windows" else [])
+            for name in names:
+                for field in MANIFEST["fast_constituents"]["schemas"]["environment"]:
+                    bad = 0 if field == "worktree_clean" else []
+                    cases.append((f"{os_name} {name} environment.{field}",
+                                  set_path(pick, "constituents", name, "environment", field, bad), "FAIL",
+                                  f"constituent {name} environment.{field} must be"))
+            for name in ("suite", "windows_only") if os_name == "windows" else ("suite",):
+                for value in (-1, True, "0"):
+                    cases.append((f"{os_name} {name} seconds {value!r}",
+                                  set_path(pick, "constituents", name, "results", 0, "seconds", value), "FAIL",
+                                  f"constituent {name} results[0].seconds must be"))
+                for value in (float("nan"), float("inf"), -float("inf")):
+                    cases.append((f"{os_name} {name} nonfinite seconds",
+                                  set_path(pick, "constituents", name, "results", 0, "seconds", value), "FAIL",
+                                  "non-standard JSON constant"))
+                for value in (32.0 if name == "windows_only" else 341.0, True, -1):
+                    cases.append((f"{os_name} {name} tests_run {value!r}",
+                                  set_path(pick, "constituents", name, "tests_run", value), "FAIL",
+                                  f"constituent {name} tests_run must be"))
+                cases.append((f"{os_name} {name} float PASS count",
+                              set_path(pick, "constituents", name, "counts", "PASS",
+                                       32.0 if name == "windows_only" else 309.0 if os_name == "linux" else 341.0),
+                              "FAIL", f"constituent {name} counts.PASS must be"))
+            for field in ("inventory_version", "required", "required_present", "skipped", "approved_windows_only_skips"):
+                value = float(pick(synthetic_records())["constituents"]["suite"]["inventory"][field])
+                cases.append((f"{os_name} inventory.{field}",
+                              set_path(pick, "constituents", "suite", "inventory", field, value), "FAIL",
+                              f"inventory.{field} must be"))
+            if os_name == "linux":
+                cases.append(("float skipped_by_kind", set_path(pick, "constituents", "suite", "inventory",
+                                                               "skipped_by_kind", "test", 32.0),
+                              "FAIL", "inventory.skipped_by_kind.test must be"))
+            cases.append((f"{os_name} float HTTP count", set_path(pick, "constituents", "http", "counts", "PASS", 24.0),
+                          "FAIL", "constituent http counts.PASS must be"))
+            cases.append((f"{os_name} boolean HTTP zero", set_path(pick, "constituents", "http", "counts", "FAIL", False),
+                          "FAIL", "constituent http counts.FAIL must be"))
+            for field in ("tests", "pass", "fail", "skipped", "todo", "cancelled"):
+                value = float(pick(synthetic_records())["constituents"]["js"][field])
+                cases.append((f"{os_name} JS {field}", set_path(pick, "constituents", "js", field, value), "FAIL",
+                              f"constituent js {field} must be"))
+            work = _mut("workload", os_name)
+            for field in THRESHOLDS["runner_environment_required"]["strings"]:
+                cases.append((f"{os_name} workload environment {field}", set_path(work, "environment", field, []),
+                              "FAIL", f"runner environment field {field} must be a non-empty string"))
+            for field in THRESHOLDS["runner_environment_required"]["positive_integers"]:
+                for value in (2.0, True):
+                    cases.append((f"{os_name} workload {field} {value!r}", set_path(work, "environment", field, value),
+                                  "FAIL", f"runner environment field {field} must be a positive integer"))
+        for field, value in (("handle_walker", 19.0), ("generation_store", 13.0)):
+            cases.append((f"Windows partition {field}", set_path(FASTW, "constituents", "windows_only", "partition",
+                                                               field, value), "FAIL", f"partition.{field} must be"))
+        self.run_controls(cases)
+
     def test_cli_i02_fixture_identity_controls(self):
         def files(fn):
             return lambda rs: fn(FASTW(rs)["constituents"]["fixtures"]["files"])
@@ -1065,6 +1163,38 @@ class ValidatorCliTests(unittest.TestCase):
             ("preview revision", set_path(FASTL, "constituents", "fixtures", "preview_source_revision", "ef" * 32),
              "FAIL", "preview status/source revision"),
         ])
+
+        # I0.2.1: every fixture path and both OS records are checked through real ZIPs/CLI.
+        cases = []
+        for os_name, pick in (("linux", FASTL), ("windows", FASTW)):
+            for path in gate.FIXTURES:
+                for field in ("worktree_sha256", "blob_sha256"):
+                    for value in (int("1" * 64), "1" * 64 + "\n", True, []):
+                        cases.append((f"{os_name} {path} {field} {value!r}",
+                                      set_path(pick, "constituents", "fixtures", "files", path, field, value),
+                                      "FAIL", "digests are not SHA-256 hex"))
+                for value in (["w/lf"], "i/crlf w/crlf not-w/lf", "i/lf w/lf w/crlf attr/-text",
+                              "i/lf w/lf w/lf attr/-text", "w/lf-extra", "i/lf w/lf attr/text", ""):
+                    cases.append((f"{os_name} {path} eol {value!r}",
+                                  set_path(pick, "constituents", "fixtures", "files", path, "eol", value),
+                                  "FAIL", "EOL/text attributes wrong: eol"))
+            # The report's exact integer-digest counterexample sets both fields together.
+            cases.append((f"{os_name} matching integer hashes",
+                          chain(set_path(pick, "constituents", "fixtures", "files", gate.FIXTURES[0],
+                                         "worktree_sha256", int("1" * 64)),
+                                set_path(pick, "constituents", "fixtures", "files", gate.FIXTURES[0],
+                                         "blob_sha256", int("1" * 64))),
+                          "FAIL", "digests are not SHA-256 hex"))
+        self.run_controls(cases)
+        valid = synthetic_records()
+        for pick in (FASTL, FASTW):
+            for doc in pick(valid)["constituents"].values():
+                if "environment" in doc:
+                    doc["environment"].update({"worktree_clean": False, "core.autocrlf": "(unset)"})
+            for entry in pick(valid)["constituents"]["fixtures"]["files"].values():
+                entry["eol"] = "i/lf    w/lf    attr/-text            "
+        code, out = self.run_cli(valid, stale_out=True)
+        self.assertEqual((code, out["verdict"], out["problems"]), (3, "CONTROL_PASS", []))
 
     def test_cli_i02_http_identity_controls(self):
         first = MANIFEST["fast_constituents"]["http"]["checks"][0]["check"]

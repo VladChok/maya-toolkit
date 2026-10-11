@@ -121,6 +121,11 @@ def canonical_sha256(value) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def is_sha256(value) -> bool:
+    """Digest fields are lowercase hex strings, never coerced JSON scalars."""
+    return isinstance(value, str) and HEX64.fullmatch(value) is not None
+
+
 def is_number(value, *, integer=False) -> bool:
     """Finite, non-negative, not a boolean; integers only where required (fractional bytes/counts rejected)."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -412,7 +417,7 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expec
     ev = Evaluation()
     check_contracts(manifest, thresholds, ev, pinned=pinned)
     manifest_sha, thresholds_sha = canonical_sha256(manifest), canonical_sha256(thresholds)
-    if not isinstance(expected_sha, str) or not SHA40.match(expected_sha):
+    if not isinstance(expected_sha, str) or not SHA40.fullmatch(expected_sha):
         ev.add("FAIL", f"expected SHA {expected_sha!r} is not a 40-hex commit")
     records = list(records or [])
     synthetic = False
@@ -596,7 +601,7 @@ def collect(ev, envelope, archives, expected_sha):
     if not isinstance(envelope, dict):
         bad("collector envelope missing or not an object; archives cannot be bound")
         return [], [], False
-    if envelope.get("envelope") != "toolvault-c4-collector-envelope" or envelope.get("version") != 1:
+    if envelope.get("envelope") != "toolvault-c4-collector-envelope" or not _is_id(envelope.get("version")) or envelope.get("version") != 1:
         bad("not a toolvault-c4-collector-envelope v1")
         return [], [], False
     if set(envelope) != ENVELOPE_KEYS:
@@ -611,8 +616,9 @@ def collect(ev, envelope, archives, expected_sha):
     if not isinstance(envelope["repository"], str) or not envelope["repository"]:
         bad("repository missing")
     col = envelope["collector"]
-    if not (isinstance(col, dict) and set(col) == COLLECTOR_KEYS and SHA40.match(str(col.get("source_commit")))
-            and col.get("schema_version") == 1 and isinstance(col.get("name"), str) and col["name"]
+    if not (isinstance(col, dict) and set(col) == COLLECTOR_KEYS
+            and isinstance(col.get("source_commit"), str) and SHA40.fullmatch(col["source_commit"])
+            and _is_id(col.get("schema_version")) and col["schema_version"] == 1 and isinstance(col.get("name"), str) and col["name"]
             and isinstance(col.get("collected_at"), str) and col["collected_at"]):
         bad("collector identity incomplete (name, source_commit, schema_version 1, collected_at)")
     runs, jobs, arts = {}, {}, {}
@@ -631,13 +637,17 @@ def collect(ev, envelope, archives, expected_sha):
                 continue
             store[item[key]] = item
     for run in runs.values():
-        if run["run_attempt"] not in PERMITTED_RUN_ATTEMPTS:
+        if not _is_id(run["run_attempt"]):
+            bad(f"run {run['run_id']} run_attempt must be an integer equal to 1")
+        elif run["run_attempt"] not in PERMITTED_RUN_ATTEMPTS:
             bad(f"run {run['run_id']} attempt {run['run_attempt']!r} is not a permitted acceptance attempt "
                 f"{list(PERMITTED_RUN_ATTEMPTS)} (a rerun cannot replace a failed attempt)")
         if run["conclusion"] != "success":
             bad(f"run {run['run_id']} conclusion {run['conclusion']!r} is not success")
     for job in jobs.values():
-        if job["run_id"] not in runs:
+        if not _is_id(job["run_attempt"]):
+            bad(f"job {job['job_id']} run_attempt must be an integer equal to 1")
+        if not _is_id(job["run_id"]) or job["run_id"] not in runs:
             bad(f"job {job['job_id']} references unknown run {job['run_id']}")
         elif job["run_attempt"] != runs[job["run_id"]]["run_attempt"] or job["run_attempt"] not in PERMITTED_RUN_ATTEMPTS:
             bad(f"job {job['job_id']} attempt {job['run_attempt']!r} is not the permitted run attempt")
@@ -649,7 +659,11 @@ def collect(ev, envelope, archives, expected_sha):
             bad(f"job {job['job_id']} has unknown suite/OS")
     by_slot, by_zip, by_job = Counter(), {}, Counter()
     for art in arts.values():
-        name, job = art["name"], jobs.get(art["job_id"])
+        name = art["name"]
+        if not _is_id(art["job_id"]):
+            bad(f"artifact {name} job_id must be a positive integer")
+            continue
+        job = jobs.get(art["job_id"])
         if job is None:
             bad(f"artifact {name} references unknown job {art['job_id']}")
             continue
@@ -659,17 +673,20 @@ def collect(ev, envelope, archives, expected_sha):
                 f"({job['suite']}/{job['os']})")
         if name != f"c4-evidence-{art['suite']}-{art['os']}":
             bad(f"artifact name {name!r} is not c4-evidence-{art['suite']}-{art['os']}")
-        if not HEX64.match(str(art["zip_sha256"])) or not _is_id(art["zip_bytes"]):
-            bad(f"artifact {name} ZIP digest/size malformed")
+        if not is_sha256(art["zip_sha256"]):
+            bad(f"artifact {name} zip_sha256 must be a 64-character lowercase hex string")
+            continue
+        if not _is_id(art["zip_bytes"]):
+            bad(f"artifact {name} zip_bytes must be a positive integer")
         if art["zip_sha256"] in by_zip:
             bad(f"artifacts {by_zip[art['zip_sha256']]} and {name} claim the same ZIP digest")
         by_zip[art["zip_sha256"]] = name
         members = art["members"]
         want_path = f"c4-evidence-{art['suite']}-{art['os']}.json"
         if not (isinstance(members, list) and len(members) == 1 and isinstance(members[0], dict)
-                and set(members[0]) == MEMBER_KEYS and HEX64.match(str(members[0]["sha256"]))
+                and set(members[0]) == MEMBER_KEYS and is_sha256(members[0]["sha256"])
                 and _is_id(members[0]["bytes"])):
-            bad(f"artifact {name} must declare exactly one well-formed member")
+            bad(f"artifact {name} must declare exactly one well-formed member (path, sha256 string, integer bytes)")
         elif members[0]["path"] != want_path:
             bad(f"artifact {name} member path {members[0]['path']!r} is not {want_path}")
         by_slot[(art["suite"], art["os"])] += 1
@@ -696,7 +713,17 @@ def collect(ev, envelope, archives, expected_sha):
         try:
             with zipfile.ZipFile(io.BytesIO(blob)) as archive:
                 infos = archive.infolist()
-                names = [i.filename for i in infos]
+                # ZipInfo.filename is sanitized (including NUL truncation); validate the original first.
+                raw_names = [i.orig_filename for i in infos]
+                invalid_raw = [n for n in raw_names if not n.isascii()
+                               or any(ord(c) < 32 or ord(c) == 127 for c in n)]
+                if invalid_raw:
+                    bad(f"archive {name} raw member path contains forbidden controls/non-ASCII: {invalid_raw!r}")
+                    continue
+                if any(i.orig_filename != i.filename for i in infos):
+                    bad(f"archive {name} raw member path was altered by normalization/sanitization")
+                    continue
+                names = raw_names
                 if len(names) != len(set(names)):
                     bad(f"archive {name} has duplicate/ambiguous entries {sorted(n for n, c in Counter(names).items() if c > 1)}")
                     continue
@@ -736,6 +763,14 @@ def collect(ev, envelope, archives, expected_sha):
 # ------------------------------------------------------------------------------------------------ fast constituents
 def _int(value) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _fixture_eol_ok(value) -> bool:
+    # Compact policy-control form or the exact Git ls-files --eol LF/-text producer form.
+    # Token tuples reject duplicate/contradictory w/*, substring matches and unknown tokens.
+    return isinstance(value, str) and tuple(value.split()) in (
+        ("w/lf",), ("i/lf", "w/lf", "attr/-text"),
+    )
 
 
 def _gate_env_ok(env, os_name, sha) -> bool:
@@ -802,6 +837,16 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
         env = doc["environment"]
         if not obj(f"{name}.environment", env, schemas.get("environment", ())):
             return False
+        valid_env = True
+        for field in schemas["environment"]:
+            value = env[field]
+            valid = isinstance(value, bool) if field == "worktree_clean" else isinstance(value, str) and bool(value)
+            if not valid:
+                expected = "a boolean" if field == "worktree_clean" else "a non-empty string"
+                fail(name, f"environment.{field} must be {expected}")
+                valid_env = False
+        if not valid_env:
+            return False
         if not _gate_env_ok(env, os_name, sha):
             fail(name, "environment contradicts SHA/OS/run/runner")
         runs.add(env.get("github_run"))
@@ -810,15 +855,38 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
             fail(name, f"is not a PASS {gate_name} gate record with no problems")
         return True
 
-    def rows_ok(name, rows) -> bool:
-        keys = set(schemas.get("result_row", ()))
-        if not isinstance(rows, list) or not rows or not all(
-                isinstance(r, dict) and set(r) == keys and isinstance(r["id"], str) and isinstance(r["kind"], str)
-                and isinstance(r["outcome"], str) and isinstance(r["detail"], str)
-                and isinstance(r["seconds"], (int, float)) and not isinstance(r["seconds"], bool) for r in rows):
-            fail(name, "has malformed raw result rows")
+    def counter(name, field, value) -> bool:
+        if not is_count(value):
+            fail(name, f"{field} must be a nonnegative integer (not bool or float)")
             return False
         return True
+
+    def counters(name, field, values, expected) -> None:
+        if not isinstance(values, dict) or set(values) != set(expected):
+            fail(name, f"{field} has the wrong counter schema")
+            return
+        for key, value in values.items():
+            counter(name, f"{field}.{key}", value)
+
+    def rows_ok(name, rows) -> bool:
+        keys = set(schemas.get("result_row", ()))
+        if not isinstance(rows, list) or not rows:
+            fail(name, "has malformed raw result rows")
+            return False
+        valid = True
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict) or set(row) != keys:
+                fail(name, f"has malformed raw result rows: results[{i}] schema")
+                valid = False
+                continue
+            for field in ("id", "kind", "outcome", "detail"):
+                if not isinstance(row[field], str):
+                    fail(name, f"results[{i}].{field} must be a string")
+                    valid = False
+            if not is_number(row["seconds"]):
+                fail(name, f"results[{i}].seconds must be finite, numeric, nonnegative and not boolean")
+                valid = False
+        return valid
 
     suite = cons.get("suite", _ABSENT)
     if suite is not _ABSENT and gate_doc("suite", suite, schemas.get("suite", ()), f"suite-{os_name}") \
@@ -826,6 +894,16 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
         rows = suite["results"]
         problems, summary = gate.evaluate_suite(rows, os_name, inventory)
         counts = dict(Counter(r["outcome"] for r in rows))
+        counter("suite", "tests_run", suite["tests_run"])
+        counters("suite", "counts", suite["counts"], counts)
+        if obj("suite.inventory", suite["inventory"], summary):
+            for key in ("inventory_version", "required", "required_present", "skipped", "approved_windows_only_skips"):
+                counter("suite", f"inventory.{key}", suite["inventory"][key])
+            counters("suite", "inventory.skipped_by_kind", suite["inventory"]["skipped_by_kind"],
+                     summary["skipped_by_kind"])
+            additions = suite["inventory"]["additions"]
+            if not isinstance(additions, list) or not all(isinstance(v, str) for v in additions):
+                fail("suite", "inventory.additions must be a list of test-ID strings")
         if problems:
             fail("suite", f"fails the gate policy on recheck: {problems[:3]}")
         if suite["inventory"] != summary or suite["counts"] != counts \
@@ -846,13 +924,21 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
             for path, entry in files.items():
                 if not isinstance(entry, dict) or set(entry) != set(fx["file_fields"]):
                     fail("fixtures", f"{path} entry schema invalid")
-                elif not (HEX64.match(str(entry["worktree_sha256"])) and HEX64.match(str(entry["blob_sha256"]))):
-                    fail("fixtures", f"{path} digests are not SHA-256 hex")
+                elif not (is_sha256(entry["worktree_sha256"]) and is_sha256(entry["blob_sha256"])):
+                    fail("fixtures", f"{path} digests are not SHA-256 hex: worktree_sha256/blob_sha256 "
+                                     "must be 64-character lowercase hex strings")
                 elif entry["worktree_sha256"] != entry["blob_sha256"]:
                     fail("fixtures", f"{path} worktree bytes differ from the committed blob")
-                elif entry["text_attr"] != fx["text_attr"] or fx["eol_contains"] not in str(entry["eol"]):
-                    fail("fixtures", f"{path} EOL/text attributes {entry['eol']!r}/{entry['text_attr']!r} wrong")
-            source = (files.get(fx.get("fingerprint_path")) or {}).get("worktree_sha256")
+                elif entry["text_attr"] != fx["text_attr"] or not _fixture_eol_ok(entry["eol"]):
+                    fail("fixtures", f"{path} EOL/text attributes wrong: eol must be 'w/lf' or "
+                                     "'i/lf w/lf attr/-text' tokens; text_attr must be 'unset'")
+            source_entry = files.get(fx.get("fingerprint_path"))
+            source = source_entry.get("worktree_sha256") if isinstance(source_entry, dict) else None
+            fingerprint = fixtures["catalog_fingerprint"]
+            if not isinstance(fingerprint, dict) or not all(is_sha256(v) for v in fingerprint.values()):
+                fail("fixtures", "catalog_fingerprint values must be SHA-256 strings")
+            if not is_sha256(fixtures["preview_source_revision"]):
+                fail("fixtures", "preview_source_revision must be a SHA-256 string")
             if fixtures["catalog_fingerprint"] != {fx.get("fingerprint_source"): source}:
                 fail("fixtures", "catalog source fingerprint differs from the source file digest")
             if not _int(fixtures["preview_status"]) or fixtures["preview_status"] != fx.get("preview_status") \
@@ -879,6 +965,7 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
                 if c["check"] in kinds and not _http_observed_ok(kinds[c["check"]], c["ok"], c["observed"]):
                     fail("http", f"check {c['check']!r} observation {c['observed']!r} contradicts ok={c['ok']}")
             recomputed = {"PASS": sum(c["ok"] for c in checks), "FAIL": sum(not c["ok"] for c in checks)}
+            counters("http", "counts", http["counts"], recomputed)
             if http["counts"] != recomputed:
                 fail("http", f"counts {http['counts']!r} contradict the checks {recomputed}")
             if recomputed != hs.get("counts"):
@@ -887,17 +974,23 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
     want_js = spec.get("js") or {}
     if js is not _ABSENT and obj("js", js, schemas.get("js", ())):
         numbers = ("tests", "pass", "fail", "skipped", "todo", "cancelled")
-        if not all(_int(js[k]) for k in numbers) or any(js[k] != v for k, v in want_js.items()) \
+        for field in numbers:
+            counter("js", field, js[field])
+        if not all(is_count(js[k]) for k in numbers) or any(js[k] != v for k, v in want_js.items()) \
                 or js["skipped"] or js["todo"] or js["cancelled"]:
             fail("js", f"is not {want_js.get('pass')}/{want_js.get('tests')} with no skip/todo/cancel")
         if js["head"] != sha or js["os"] != os_name or not (isinstance(js["github_run"], str) and js["github_run"].isdigit()):
             fail("js", "is not bound to this SHA/OS/run")
-        runs.add(js["github_run"])
+        if isinstance(js["github_run"], str):
+            runs.add(js["github_run"])
     wo = cons.get("windows_only", _ABSENT)
     want_wo = spec.get("windows_only") or {}
     if os_name == "windows" and wo is not _ABSENT and gate_doc("windows_only", wo, schemas.get("windows_only", ()),
                                                                "windows-only") and rows_ok("windows_only", wo["results"]):
         rows = wo["results"]
+        counter("windows_only", "tests_run", wo["tests_run"])
+        counters("windows_only", "counts", wo["counts"], want_wo["counts"])
+        counters("windows_only", "partition", wo["partition"], want_wo["partition"])
         passed = sorted(gate.normalize(r["id"]) for r in rows if r["outcome"] == "PASS")
         if (wo["counts"] != dict(Counter(r["outcome"] for r in rows)) or wo["counts"] != want_wo.get("counts")
                 or wo["partition"] != want_wo.get("partition") or wo["tests_run"] != len(rows)
@@ -921,11 +1014,15 @@ def _check_environment(ev, label, record, thresholds, sha) -> None:
         ev.add("INCOMPLETE", f"{label}: workload runner environment missing")
         return
     for key in need.get("strings", []):
-        if not isinstance(env.get(key), str) or not env[key]:
+        if key not in env:
             ev.add("INCOMPLETE", f"{label}: runner environment field {key} missing")
+        elif not isinstance(env[key], str) or not env[key]:
+            ev.add("FAIL", f"{label}: runner environment field {key} must be a non-empty string")
     for key in need.get("positive_integers", []):
-        if not is_count(env.get(key), positive=True):
-            ev.add("INCOMPLETE", f"{label}: runner environment field {key} missing or not a positive integer")
+        if key not in env:
+            ev.add("INCOMPLETE", f"{label}: runner environment field {key} missing")
+        elif not is_count(env[key], positive=True):
+            ev.add("FAIL", f"{label}: runner environment field {key} must be a positive integer")
     if env.get("runner_class") and env.get("runner_class") != ((thresholds.get("runner_class") or {}).get(record["os"]) or {}).get("id"):
         ev.add("FAIL", f"{label}: runner class {env.get('runner_class')!r} differs from the approved class")
     if env.get("head") != sha:
@@ -947,7 +1044,7 @@ def _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids) -
             for p, ident in ds.items():
                 recipe = manifest["profiles"][p]["recipe_sha256"]
                 if (not isinstance(ident, dict) or set(ident) != {"recipe_sha256", "dataset_sha256"}
-                        or ident["recipe_sha256"] != recipe or not HEX64.match(str(ident["dataset_sha256"]))
+                        or ident["recipe_sha256"] != recipe or not is_sha256(ident["dataset_sha256"])
                         or ident["dataset_sha256"] == recipe):
                     ev.add("FAIL", f"{where}: wrong recipe/dataset identity for profile {p}")
                 else:
@@ -1001,7 +1098,7 @@ def _check_schedule(ev, where, spec, got) -> None:
     if got.get("switch_after") != spec["switch_after"] or got.get("switch_sequence") != spec["switch_sequence"]:
         problems.append("switch schedule differs from the approved schedule")
     if not (isinstance(revisions, dict) and sorted(revisions) == sorted(spec["generations"])
-            and all(HEX64.match(str(v)) for v in revisions.values())
+            and all(is_sha256(v) for v in revisions.values())
             and len(set(revisions.values())) == len(revisions)):
         problems.append("generation/revision set is not the approved distinct set")
     elif not (isinstance(got.get("revisions_seen"), list) and got["revisions_seen"]
