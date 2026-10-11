@@ -1,0 +1,25 @@
+test_cli_control_1_one_xfail_exits_nonzero (tests.test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_1_one_xfail_exits_nonzero) ... ok
+test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero (tests.test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_2_permitted_reason_on_unrelated_test_exits_nonzero) ... ok
+test_cli_control_3_replaced_required_test_exits_nonzero (tests.test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_3_replaced_required_test_exits_nonzero) ... ok
+test_cli_control_4_missing_browser_test_exits_nonzero (tests.test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_4_missing_browser_test_exits_nonzero) ... ok
+test_cli_control_5_unexpected_windows_skip_exits_nonzero (tests.test_toolvault_ci_gate_policy.GateCliNegativeControls.test_cli_control_5_unexpected_windows_skip_exits_nonzero) ... ok
+test_positive_control_exit_zero (tests.test_toolvault_ci_gate_policy.GateCliNegativeControls.test_positive_control_exit_zero) ... ok
+test_seeded_inventory_and_confirmed_partition (tests.test_toolvault_ci_gate_policy.InventoryTests.test_seeded_inventory_and_confirmed_partition) ... ok
+test_tampered_inventory_is_rejected (tests.test_toolvault_ci_gate_policy.InventoryTests.test_tampered_inventory_is_rejected) ... ok
+test_control_1_xfail_and_other_bad_outcomes_fail (tests.test_toolvault_ci_gate_policy.PolicyTests.test_control_1_xfail_and_other_bad_outcomes_fail) ... ok
+test_control_2_unrelated_skip_with_permitted_reason_fails (tests.test_toolvault_ci_gate_policy.PolicyTests.test_control_2_unrelated_skip_with_permitted_reason_fails) ... ok
+test_control_3_required_test_replaced_with_same_total_fails (tests.test_toolvault_ci_gate_policy.PolicyTests.test_control_3_required_test_replaced_with_same_total_fails) ... ok
+test_control_4_missing_browser_test_fails (tests.test_toolvault_ci_gate_policy.PolicyTests.test_control_4_missing_browser_test_fails) ... ok
+test_control_5_unexpected_windows_skip_fails (tests.test_toolvault_ci_gate_policy.PolicyTests.test_control_5_unexpected_windows_skip_fails) ... ok
+test_correct_runs_pass_with_either_id_prefix (tests.test_toolvault_ci_gate_policy.PolicyTests.test_correct_runs_pass_with_either_id_prefix) ... ok
+test_duplicate_ids_after_normalization_fail (tests.test_toolvault_ci_gate_policy.PolicyTests.test_duplicate_ids_after_normalization_fail) ... ok
+test_problems_make_the_gate_exit_nonzero (tests.test_toolvault_ci_gate_policy.PolicyTests.test_problems_make_the_gate_exit_nonzero) ... TOOLVAULT GATE unit: FAIL 
+  problem: XFAIL x
+TOOLVAULT GATE unit: PASS 
+ok
+test_reviewed_additions_are_allowed (tests.test_toolvault_ci_gate_policy.PolicyTests.test_reviewed_additions_are_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.725s
+
+OK
