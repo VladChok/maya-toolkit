@@ -1,0 +1,24 @@
+test_bad_utf16_nul_and_short_name_length (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length) ... ok
+test_exact_windows_abi_layout (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_exact_windows_abi_layout) ... ok
+test_name_cannot_cross_next_record_boundary (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_name_cannot_cross_next_record_boundary) ... ok
+test_next_offset_alignment_progress_and_buffer_bounds (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_next_offset_alignment_progress_and_buffer_bounds) ... ok
+test_truncated_header_and_name_lengths (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_truncated_header_and_name_lengths) ... ok
+test_valid_final_without_padding_and_two_record_chain (tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_valid_final_without_padding_and_two_record_chain) ... ok
+test_child_handle_closes_after_recursive_depth_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_child_handle_closes_after_recursive_depth_error) ... ok
+test_handle_closes_after_recursive_enumeration_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_handle_closes_after_recursive_enumeration_error) ... ok
+test_mocked_identity_and_volume_mismatch_fail_closed (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_mocked_identity_and_volume_mismatch_fail_closed) ... ok
+test_new_root_handle_closes_after_validation_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_new_root_handle_closes_after_validation_error) ... ok
+test_real_ntfs_concurrent_file_replacement_rejected_by_identity (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_file_replacement_rejected_by_identity) ... ok
+test_real_ntfs_concurrent_swap_to_external_symlink_rejected (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_concurrent_swap_to_external_symlink_rejected) ... ok
+test_real_ntfs_depth_entry_and_time_bounds (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_depth_entry_and_time_bounds) ... ok
+test_real_ntfs_directory_symlink_rejected (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_directory_symlink_rejected) ... ok
+test_real_ntfs_file_access_denied_is_fail_closed (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_file_access_denied_is_fail_closed) ... ok
+test_real_ntfs_junction_rejected (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_junction_rejected) ... ok
+test_real_ntfs_long_name_when_supported (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_long_name_when_supported) ... ok
+test_real_ntfs_metadata_only_unicode_and_nested_tree (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_metadata_only_unicode_and_nested_tree) ... ok
+test_real_ntfs_missing_root_reports_win32_error (tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof.test_real_ntfs_missing_root_reports_win32_error) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.044s
+
+OK

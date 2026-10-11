@@ -1,0 +1,22 @@
+test_fresh_process_after_first_publication_d01 (tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_first_publication_d01) ... ok
+test_fresh_process_after_every_lineage_publication_d10 (tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_after_every_lineage_publication_d10) ... ok
+test_fresh_process_rejects_damaged_sealed_intent_d17 (tests.test_toolvault_generation_store.GenerationStoreTests.test_fresh_process_rejects_damaged_sealed_intent_d17) ... ok
+test_external_kill_before_build_d02 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_before_build_d02) ... ok
+test_external_kill_after_build_d03 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_build_d03) ... ok
+test_external_kill_after_file_verification_d05 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_file_verification_d05) ... ok
+test_external_kill_after_seal_d06 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_seal_d06) ... ok
+test_external_kill_during_pointer_transaction_d08 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_during_pointer_transaction_d08) ... ok
+test_external_kill_after_pointer_commit_d09 (tests.test_toolvault_generation_store.GenerationStoreTests.test_external_kill_after_pointer_commit_d09) ... ok
+test_multiprocess_reader_stays_pinned_d11 (tests.test_toolvault_generation_store.GenerationStoreTests.test_multiprocess_reader_stays_pinned_d11) ... ok
+test_missing_and_truncated_active_fail_on_fresh_process_d13_d14 (tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_active_fail_on_fresh_process_d13_d14) ... ok
+test_damaged_hot_journal_on_disposable_copies_d18 (tests.test_toolvault_generation_store.GenerationStoreTests.test_damaged_hot_journal_on_disposable_copies_d18)
+Damage only copies of a proven hot journal; observe raw SQLite. ... ok
+test_missing_and_truncated_control_fail_on_reopen_d18 (tests.test_toolvault_generation_store.GenerationStoreTests.test_missing_and_truncated_control_fail_on_reopen_d18) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 5.639s
+
+OK
+D18 copy intact integrity ok events 3
+D18 copy truncated integrity ok events 3
+D18 damaged copy damaged_header SQLite rejected
