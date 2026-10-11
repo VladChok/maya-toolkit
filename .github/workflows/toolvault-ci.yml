@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - "codex/toolvault-w3-ci-gate"
+      - "codex/toolvault-w3-1-gate-hardening"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
         run: python -B tools/ci/toolvault_ci_gate.py fixtures --out gate-linux-fixtures.json
       - name: Gate - static routes, aliases, empty query, read-only, 503
         run: python -B tools/ci/toolvault_ci_gate.py http --out gate-linux-http.json
-      - name: Gate - full Python suite (only the 32 Windows-only tests may skip)
+      - name: Gate - full Python suite (versioned required-test inventory; only the 32 Windows-only tests may skip)
         run: python -B tools/ci/toolvault_ci_gate.py suite --platform linux --out gate-linux-suite.json
       - name: P12 JavaScript tests
         run: node --test tests/js/registry-ui-adapter/request-controller.test.mjs tests/js/registry-ui-adapter/view-models.test.mjs
@@ -82,7 +83,7 @@ jobs:
         run: python -B tools/ci/toolvault_ci_gate.py windows-only --out gate-windows-only.json
       - name: Gate - static routes, aliases, empty query, read-only, 503
         run: python -B tools/ci/toolvault_ci_gate.py http --out gate-windows-http.json
-      - name: Gate - full Python suite (no skips allowed)
+      - name: Gate - full Python suite (versioned required-test inventory; no skips allowed)
         run: python -B tools/ci/toolvault_ci_gate.py suite --platform windows --out gate-windows-suite.json
       - name: P12 JavaScript tests
         run: node --test tests/js/registry-ui-adapter/request-controller.test.mjs tests/js/registry-ui-adapter/view-models.test.mjs

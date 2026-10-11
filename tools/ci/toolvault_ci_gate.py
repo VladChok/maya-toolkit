@@ -1,12 +1,14 @@
 """ToolVault W3 CI gate: runs the existing tests and checks; never edits product code or test expectations.
 
 Subcommands (run from the repository root):
-  suite        --platform linux|windows --out FILE   full unittest discovery with an explicit skip policy
-  windows-only --out FILE                            the 32 named Windows-only tests (handle walker + NTFS store)
+  suite          --platform linux|windows --out FILE  full discovery checked against the required-test inventory
+  windows-only   --out FILE                           the inventory's 32 Windows-only tests (19 walker + 13 store)
+  inventory-diff --out FILE                           reviewer aid: discovered IDs vs the inventory (read-only)
   fixtures     --out FILE                            fixture byte integrity, line-ending attributes and preview HTTP 200
   http         --out FILE                            static allow-list, encoded aliases, empty query marker, 405, 503
 
-Each subcommand writes a JSON record and exits non-zero on any failure. Synthetic data only: tests build their
+Each subcommand writes a JSON record and exits non-zero on any failure. W3.1: the required tests are listed in
+the versioned, reviewed inventory tools/ci/toolvault_required_tests.v<N>.json; XFAIL is always a failure. Synthetic data only: tests build their
 own disposable fixtures under the OS temp directory; nothing outside the checkout or temp is read or written.
 """
 from __future__ import annotations
@@ -23,35 +25,94 @@ import tempfile
 import threading
 import time
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path.cwd()
 sys.path.insert(0, str(ROOT))
 
-# Skip reasons that are allowed on non-Windows runners. Every other skip (for example a missing browser) fails.
+# Skip reasons that are allowed on non-Windows runners, and only for the inventory's 32 Windows-only IDs.
 WINDOWS_ONLY_REASONS = {"Windows NTFS process proof", "Windows ABI requires Windows",
                         "real Windows proof requires Windows"}
-WINDOWS_ONLY_TESTS = [
-    "tests.test_toolvault_windows_handle_walk.DirectoryBufferParserTests." + n for n in (
-        "test_bad_utf16_nul_and_short_name_length", "test_exact_windows_abi_layout",
-        "test_name_cannot_cross_next_record_boundary", "test_next_offset_alignment_progress_and_buffer_bounds",
-        "test_truncated_header_and_name_lengths", "test_valid_final_without_padding_and_two_record_chain")] + [
-    "tests.test_toolvault_windows_handle_walk.WindowsHandleWalkProof." + n for n in (
-        "test_child_handle_closes_after_recursive_depth_error", "test_handle_closes_after_recursive_enumeration_error",
-        "test_mocked_identity_and_volume_mismatch_fail_closed", "test_new_root_handle_closes_after_validation_error",
-        "test_real_ntfs_concurrent_file_replacement_rejected_by_identity",
-        "test_real_ntfs_concurrent_swap_to_external_symlink_rejected", "test_real_ntfs_depth_entry_and_time_bounds",
-        "test_real_ntfs_directory_symlink_rejected", "test_real_ntfs_file_access_denied_is_fail_closed",
-        "test_real_ntfs_junction_rejected", "test_real_ntfs_long_name_when_supported",
-        "test_real_ntfs_metadata_only_unicode_and_nested_tree", "test_real_ntfs_missing_root_reports_win32_error")] + [
-    "tests.test_toolvault_generation_store.GenerationStoreTests." + n for n in (
-        "test_damaged_hot_journal_on_disposable_copies_d18", "test_external_kill_after_build_d03",
-        "test_external_kill_after_file_verification_d05", "test_external_kill_after_pointer_commit_d09",
-        "test_external_kill_after_seal_d06", "test_external_kill_before_build_d02",
-        "test_external_kill_during_pointer_transaction_d08", "test_fresh_process_after_every_lineage_publication_d10",
-        "test_fresh_process_after_first_publication_d01", "test_fresh_process_rejects_damaged_sealed_intent_d17",
-        "test_missing_and_truncated_active_fail_on_fresh_process_d13_d14",
-        "test_missing_and_truncated_control_fail_on_reopen_d18", "test_multiprocess_reader_stays_pinned_d11")]
+DEFAULT_INVENTORY = Path(__file__).resolve().parent / "toolvault_required_tests.v1.json"
+# W3.1: confirmed partition of the Windows-only tests (19 handle walker = 6 ABI + 13 NTFS; 13 Generation Store).
+REQUIRED_PARTITION = {"handle_walker": 19, "generation_store": 13}
+# W3-A1-01: every outcome except PASS and the inventory's own Windows-only SKIPs rejects the gate. There is
+# deliberately no expected-failure exception list: XFAIL is a failure here.
+REJECTED_OUTCOMES = ("FAIL", "ERROR", "XPASS", "XFAIL")
+
+
+class InventoryError(Exception):
+    pass
+
+
+def normalize(test_id: str) -> str:
+    """Discovery yields 'test_mod.Class.test'; explicit loading yields 'tests.test_mod.Class.test'."""
+    return test_id[len("tests."):] if test_id.startswith("tests.") else test_id
+
+
+def load_inventory(path: Path | str = DEFAULT_INVENTORY) -> dict:
+    """Load and validate the versioned, reviewed required-test inventory. Any inconsistency is an error."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    required = data.get("required")
+    if not isinstance(data.get("version"), int) or data["version"] < 1:
+        raise InventoryError("inventory version must be a positive integer")
+    if not isinstance(required, list) or not all(isinstance(i, str) and i and i == normalize(i) for i in required):
+        raise InventoryError("required must be a list of normalized test IDs")
+    if len(set(required)) != len(required):
+        raise InventoryError("required test IDs are not unique")
+    if required != sorted(required):
+        raise InventoryError("required test IDs must be sorted (reviewable diffs)")
+    if data.get("required_count") != len(required):
+        raise InventoryError("required_count does not match the list")
+    if data.get("required_sha256") != hashlib.sha256("\n".join(required).encode("utf-8")).hexdigest():
+        raise InventoryError("required_sha256 does not match the list (unreviewed edit?)")
+    partition = data.get("windows_only") or {}
+    for group, size in REQUIRED_PARTITION.items():
+        ids = partition.get(group)
+        if not isinstance(ids, list) or len(ids) != size or len(set(ids)) != size:
+            raise InventoryError(f"windows_only.{group} must list exactly {size} unique IDs")
+    windows_only = partition["handle_walker"] + partition["generation_store"]
+    if len(set(windows_only)) != len(windows_only) or not set(windows_only) <= set(required):
+        raise InventoryError("windows_only IDs must be distinct and part of required")
+    browser_modules = data.get("browser_modules", [])
+    browser = [i for i in required if i.split(".")[0] in browser_modules]
+    if data.get("browser_count") != len(browser):
+        raise InventoryError("browser_count does not match the required browser test IDs")
+    data["_windows_only"] = sorted(windows_only)
+    data["_browser"] = browser
+    return data
+
+
+def evaluate_suite(rows: list[dict], platform_name: str, inventory: dict) -> tuple[list[str], dict]:
+    """Pure gate policy over recorded rows. Returns (problems, summary). No problems means PASS."""
+    problems = [f"{row['outcome']} {row['id']}" for row in rows if row["outcome"] in REJECTED_OUTCOMES]
+    tests = [row for row in rows if " (" not in row["id"]]           # subtest rows are already rejected above
+    ids = [normalize(row["id"]) for row in tests]
+    counts = Counter(ids)
+    problems += [f"duplicate test ID {test_id} ({n}x)" for test_id, n in sorted(counts.items()) if n > 1]
+    required, present = set(inventory["required"]), set(ids)
+    browser = set(inventory["_browser"])
+    for test_id in sorted(required - present):
+        kind = "browser test" if test_id in browser else "required test"
+        problems.append(f"missing {kind} {test_id}")
+    skipped = {normalize(row["id"]): row["detail"] for row in tests if row["outcome"] == "SKIP"}
+    windows_only = set(inventory["_windows_only"])
+    if platform_name == "windows":
+        problems += [f"unexpected skip on Windows: {i} ({reason})" for i, reason in sorted(skipped.items())]
+    else:
+        problems += [f"skip outside the Windows-only inventory: {i} ({reason})"
+                     for i, reason in sorted(skipped.items()) if i not in windows_only]
+        problems += [f"Windows-only skip with an unexpected reason: {i} ({reason})"
+                     for i, reason in sorted(skipped.items()) if i in windows_only and reason not in WINDOWS_ONLY_REASONS]
+        problems += [f"Windows-only test did not skip off Windows: {i}"
+                     for i in sorted(windows_only & present - set(skipped))]
+    summary = {"inventory_version": inventory["version"], "required": len(required),
+               "required_present": len(required & present), "additions": sorted(present - required),
+               "skipped": len(skipped)}
+    return problems, summary
+
+
 FIXTURES = ("toolvault/fixtures/catalog-v0.1.json", "toolvault/fixtures/sources/sample.py.txt")
 
 
@@ -124,29 +185,45 @@ def write(out: str, record: dict, problems: list[str]) -> int:
 
 
 def cmd_suite(args) -> int:
-    result, counts = run_tests(unittest.TestLoader().discover("tests"))
-    problems = [f"{row['outcome']} {row['id']}" for row in result.rows if row["outcome"] in {"FAIL", "ERROR", "XPASS"}]
-    skips = [row for row in result.rows if row["outcome"] == "SKIP"]
-    if args.platform == "windows":
-        problems += [f"unexpected skip on Windows: {row['id']} ({row['detail']})" for row in skips]
-    else:
-        problems += [f"skip not allowed off Windows: {row['id']} ({row['detail']})" for row in skips
-                     if row["detail"] not in WINDOWS_ONLY_REASONS]
-        if len(skips) != len(WINDOWS_ONLY_TESTS):
-            problems.append(f"expected exactly {len(WINDOWS_ONLY_TESTS)} Windows-only skips, got {len(skips)}")
-    if result.testsRun < args.min_tests:
-        problems.append(f"only {result.testsRun} tests ran (minimum {args.min_tests})")
+    inventory = load_inventory(args.inventory)
+    result, counts = run_tests(unittest.TestLoader().discover(args.start_dir))
+    problems, summary = evaluate_suite(result.rows, args.platform, inventory)
     return write(args.out, {"gate": f"suite-{args.platform}", "tests_run": result.testsRun, "counts": counts,
-                            "environment": environment(), "results": result.rows}, problems)
+                            "inventory": summary, "environment": environment(), "results": result.rows}, problems)
 
 
 def cmd_windows_only(args) -> int:
+    inventory = load_inventory(args.inventory)
+    names = ["tests." + test_id for test_id in inventory["_windows_only"]]
     problems = [] if os.name == "nt" else ["windows-only gate must run on Windows"]
-    result, counts = run_tests(unittest.TestLoader().loadTestsFromNames(WINDOWS_ONLY_TESTS))
-    if counts.get("PASS", 0) != len(WINDOWS_ONLY_TESTS) or result.testsRun != len(WINDOWS_ONLY_TESTS):
-        problems.append(f"expected {len(WINDOWS_ONLY_TESTS)} PASS, got {counts}")
+    result, counts = run_tests(unittest.TestLoader().loadTestsFromNames(names))
+    problems += [f"{row['outcome']} {row['id']}" for row in result.rows if row["outcome"] != "PASS"]
+    passed = sorted(normalize(row["id"]) for row in result.rows if row["outcome"] == "PASS")
+    if passed != inventory["_windows_only"]:
+        problems.append(f"expected the {len(names)} inventory Windows-only IDs to PASS, got {counts}")
     return write(args.out, {"gate": "windows-only", "tests_run": result.testsRun, "counts": counts,
+                            "partition": {k: len(v) for k, v in inventory["windows_only"].items()},
                             "environment": environment(), "results": result.rows}, problems)
+
+
+def cmd_inventory_diff(args) -> int:
+    """Reviewer aid: compare discovered test IDs with the inventory. Never edits the inventory."""
+    inventory = load_inventory(args.inventory)
+    suite = unittest.TestLoader().discover(args.start_dir)
+    discovered = sorted(normalize(t.id()) for t in _flatten(suite))
+    missing = sorted(set(inventory["required"]) - set(discovered))
+    added = sorted(set(discovered) - set(inventory["required"]))
+    record = {"gate": "inventory-diff", "inventory_version": inventory["version"], "discovered": len(discovered),
+              "missing": missing, "added": added, "environment": environment()}
+    return write(args.out, record, [f"missing required test {i}" for i in missing])
+
+
+def _flatten(suite):
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            yield from _flatten(item)
+        else:
+            yield item
 
 
 def serve(server):
@@ -259,16 +336,23 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     suite = sub.add_parser("suite")
     suite.add_argument("--platform", choices=("linux", "windows"), required=True)
-    suite.add_argument("--min-tests", type=int, default=254)
+    suite.add_argument("--inventory", default=str(DEFAULT_INVENTORY))
+    suite.add_argument("--start-dir", default="tests")
     suite.add_argument("--out", required=True)
-    sub.add_parser("windows-only").add_argument("--out", required=True)
+    windows_only = sub.add_parser("windows-only")
+    windows_only.add_argument("--inventory", default=str(DEFAULT_INVENTORY))
+    windows_only.add_argument("--out", required=True)
+    diff = sub.add_parser("inventory-diff")
+    diff.add_argument("--inventory", default=str(DEFAULT_INVENTORY))
+    diff.add_argument("--start-dir", default="tests")
+    diff.add_argument("--out", required=True)
     fixtures = sub.add_parser("fixtures")
     fixtures.add_argument("--require-autocrlf", action="store_true")
     fixtures.add_argument("--out", required=True)
     sub.add_parser("http").add_argument("--out", required=True)
     args = parser.parse_args()
-    return {"suite": cmd_suite, "windows-only": cmd_windows_only, "fixtures": cmd_fixtures,
-            "http": cmd_http}[args.command](args)
+    return {"suite": cmd_suite, "windows-only": cmd_windows_only, "inventory-diff": cmd_inventory_diff,
+            "fixtures": cmd_fixtures, "http": cmd_http}[args.command](args)
 
 
 if __name__ == "__main__":
