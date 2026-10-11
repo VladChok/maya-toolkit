@@ -1,0 +1,301 @@
+{
+ "base": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+ "head": "2d12d361726f7fb79c6255a7372b59eff2c59f01",
+ "product_commit": "ba09c7262227e3edc922094c78adb87579da3fe3",
+ "commit_count": 30,
+ "path_count": 564,
+ "by_class": {
+  "doc": {
+   "files": 18,
+   "bytes": 148807
+  },
+  "evidence-text": {
+   "files": 17,
+   "bytes": 1045729
+  },
+  "evidence-binary": {
+   "files": 487,
+   "bytes": 97050309
+  },
+  "test": {
+   "files": 19,
+   "bytes": 352809
+  },
+  "product": {
+   "files": 23,
+   "bytes": 328896
+  }
+ },
+ "commits": [
+  {
+   "sha": "091c952a9af247ef40d9055576ae375265a50af9",
+   "short": "091c952",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "feat: add fixture-backed read-only ToolVault slice",
+   "slice": "P10.3 fixture read-only slice",
+   "files": 12
+  },
+  {
+   "sha": "4e3b7bef91b7b51f7ef562ac34de682e974d025d",
+   "short": "4e3b7be",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Fix ToolVault responsive grid and Unicode cursors",
+   "slice": "P10.3 fixture read-only slice",
+   "files": 4
+  },
+  {
+   "sha": "85fd528d3d17c424c89f438289873d7216fa3264",
+   "short": "85fd528",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Keep ToolVault HTTP pagination within URL bounds",
+   "slice": "P10.3 fixture read-only slice",
+   "files": 2
+  },
+  {
+   "sha": "d63f12c2e28bb270ab0404a351ce9dcbbeaec8e8",
+   "short": "d63f12c",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Validate ToolVault cursors against original request URL",
+   "slice": "P10.3 fixture read-only slice",
+   "files": 2
+  },
+  {
+   "sha": "b98cacdebcae546fc862dff946f743b61be35298",
+   "short": "b98cacd",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Prototype metadata-only ToolVault inventory adapter",
+   "slice": "P11.1 inventory adapter prototype",
+   "files": 2
+  },
+  {
+   "sha": "847c2d993109b81cf4fff74cfce1d30a54727760",
+   "short": "847c2d9",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Document P11.2 inventory registry architecture",
+   "slice": "P11.2 registry decision (doc)",
+   "files": 1
+  },
+  {
+   "sha": "cde277a4b70efe5a0f7f293cc2db8b39f937d9d8",
+   "short": "cde277a",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Add synthetic SQLite inventory registry foundation",
+   "slice": "P11 Registry v1 foundation",
+   "files": 3
+  },
+  {
+   "sha": "21f803ab9bee70be42072bd7e89ba478b79e8879",
+   "short": "21f803a",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Harden registry text and catalog input contracts",
+   "slice": "P11 Registry v1 foundation",
+   "files": 2
+  },
+  {
+   "sha": "c78514ea1c9ba2318f97630d06a2a9e6c7533557",
+   "short": "c78514e",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Add Windows handle-relative metadata walker proof",
+   "slice": "P11 Windows handle walker proof",
+   "files": 2
+  },
+  {
+   "sha": "6b19b4abb291680fe8deeeaae687e0f8edb55a93",
+   "short": "6b19b4a",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Harden Windows directory enumeration parsing",
+   "slice": "P11 Windows handle walker proof",
+   "files": 2
+  },
+  {
+   "sha": "4af4e74c558a2fa66d2a0a8106e64a1f036e4cd5",
+   "short": "4af4e74",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Add typed synthetic inventory intake and canonical hashing",
+   "slice": "P11 typed synthetic intake",
+   "files": 2
+  },
+  {
+   "sha": "169fc9d8ebcc670af241090c6bdf5047d06b06ad",
+   "short": "169fc9d",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Harden synthetic intake hash and accepted batch projection",
+   "slice": "P11 typed synthetic intake",
+   "files": 2
+  },
+  {
+   "sha": "14fbb37b8ed6c8ddfe149f2e84bfbb020abc2e4f",
+   "short": "14fbb37",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Add synthetic SQLite generation store and atomic publication",
+   "slice": "P11 Generation Store",
+   "files": 5
+  },
+  {
+   "sha": "a86020f2ba60f24f591cde2f8653688f7df97ad2",
+   "short": "a86020f",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Harden synthetic generation retry and control immutability",
+   "slice": "P11 Generation Store",
+   "files": 3
+  },
+  {
+   "sha": "ff6ed7b85c35e7335075503bf585adb1c724f33e",
+   "short": "ff6ed7b",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Test synthetic generation crash recovery on NTFS",
+   "slice": "P11 Generation Store",
+   "files": 1
+  },
+  {
+   "sha": "878f00aa0adf19a9ef68012b5f7e15e91ce23601",
+   "short": "878f00a",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "test: complete synthetic generation store evidence",
+   "slice": "P11 Generation Store",
+   "files": 1
+  },
+  {
+   "sha": "33dc080474e3f95dd76b83337409bc02c0becf07",
+   "short": "33dc080",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "feat: add read-only registry catalog adapter",
+   "slice": "C.1 Registry Catalog Adapter",
+   "files": 2
+  },
+  {
+   "sha": "b943c0382755cf9e09505ac773ca9fece1b69e34",
+   "short": "b943c03",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Connect read-only HTTP API to pinned synthetic registry generations",
+   "slice": "C.2 HTTP Registry integration",
+   "files": 2
+  },
+  {
+   "sha": "afba5b6970b6f6f3b365816a8e616b708944159d",
+   "short": "afba5b6",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "Document ToolVault architecture and current gates",
+   "slice": "Docs: ToolVault architecture/gates",
+   "files": 1
+  },
+  {
+   "sha": "fe7108222f320c73573ad7da5f14c8fed3d3d84f",
+   "short": "fe71082",
+   "date": "2026-10-10",
+   "author": "durachok",
+   "subject": "docs(maya): publish architect profile v0.2",
+   "slice": "Docs: Maya Architect profile v0.2",
+   "files": 5
+  },
+  {
+   "sha": "70cc285e361f48e5c2dba30b06870e84703be9ce",
+   "short": "70cc285",
+   "date": "2026-10-10",
+   "author": "Claude",
+   "subject": "docs(ui): consolidate accepted UI contract and library specs",
+   "slice": "Docs: UI contract/library specs (UI2-B)",
+   "files": 3
+  },
+  {
+   "sha": "6e78c57253aa712cb1d8f664c9aba6e8e14dea8b",
+   "short": "6e78c57",
+   "date": "2026-10-10",
+   "author": "Claude",
+   "subject": "feat(ui): P12 read-only Registry UI adapter with contract tests",
+   "slice": "P12 Registry UI adapter",
+   "files": 8
+  },
+  {
+   "sha": "d349088f7e6cee2d6578f92b2141e2afe4fcb01b",
+   "short": "d349088",
+   "date": "2026-10-10",
+   "author": "Claude",
+   "subject": "feat(ui): P13 Registry browser on the P12 adapter",
+   "slice": "P13 Registry browser",
+   "files": 7
+  },
+  {
+   "sha": "d647a5b5557f291086f5d7dfd941bec0f440fe43",
+   "short": "d647a5b",
+   "date": "2026-10-10",
+   "author": "Claude",
+   "subject": "test(ui): P13 browser waits without eval; record stability findings",
+   "slice": "P13 Registry browser",
+   "files": 2
+  },
+  {
+   "sha": "b6487a1aa6076415e1a3eacdc4060f5ccd9499d2",
+   "short": "b6487a1",
+   "date": "2026-10-10",
+   "author": "Claude",
+   "subject": "feat(ui): P13 M1 fix pass \u2014 containment, mobile return, states, recovery focus",
+   "slice": "P13 M1 fix pass (UI2-B)",
+   "files": 149
+  },
+  {
+   "sha": "dc68319c7fd54e673707da1851f204fb7552fee5",
+   "short": "dc68319",
+   "date": "2026-10-11",
+   "author": "Claude",
+   "subject": "feat(ui): V1-I1.1 Graphite Library \u2014 Home, categories, Grid/Compact, D1/D2",
+   "slice": "V1-I1.1 Graphite Library",
+   "files": 104
+  },
+  {
+   "sha": "7b5d94d73268c1f411605694866b853e41239b7a",
+   "short": "7b5d94d",
+   "date": "2026-10-11",
+   "author": "Claude",
+   "subject": "feat(ui): V1-I1.3 independent Catalog/Inspector scroll and context (fixes D1H)",
+   "slice": "V1-I1.3 independent scroll",
+   "files": 85
+  },
+  {
+   "sha": "d6ed192dc3a66b9cef134716edee2fa7a1b79afb",
+   "short": "d6ed192",
+   "date": "2026-10-11",
+   "author": "Claude",
+   "subject": "V1-I1.3.1: resize & keyboard hardening (A1.3-02)",
+   "slice": "V1-I1.3.1 resize/keyboard hardening",
+   "files": 68
+  },
+  {
+   "sha": "ba09c7262227e3edc922094c78adb87579da3fe3",
+   "short": "ba09c72",
+   "date": "2026-10-11",
+   "author": "Claude",
+   "subject": "V1-I1.2: Graphite Inspector",
+   "slice": "V1-I1.2 Graphite Inspector",
+   "files": 123
+  },
+  {
+   "sha": "2d12d361726f7fb79c6255a7372b59eff2c59f01",
+   "short": "2d12d36",
+   "date": "2026-10-11",
+   "author": "VladChok",
+   "subject": "handoff: request independent Graphite Inspector visual acceptance",
+   "slice": "Handoff: I1.2 UI Architect request",
+   "files": 1
+  }
+ ]
+}

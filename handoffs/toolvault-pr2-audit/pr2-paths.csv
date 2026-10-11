@@ -1,0 +1,565 @@
+path,class,bytes,introduced_by,slice
+docs/architecture/MAYA-TOOLKIT-PROJECT-CONTEXT.md,doc,7560,fe71082,Docs: Maya Architect profile v0.2
+docs/roles/MAYA-ARCHITECT-CURRENT-HANDOFF.md,doc,4501,fe71082,Docs: Maya Architect profile v0.2
+docs/roles/MAYA-ARCHITECT-LAUNCH.md,doc,5238,fe71082,Docs: Maya Architect profile v0.2
+docs/roles/MAYA-ARCHITECT-LESSONS.md,doc,5567,fe71082,Docs: Maya Architect profile v0.2
+docs/roles/MAYA-ARCHITECT.md,doc,13728,fe71082,Docs: Maya Architect profile v0.2
+docs/toolvault/ARCHITECTURE-OVERVIEW.md,doc,13729,afba5b6,Docs: ToolVault architecture/gates
+docs/toolvault/DECISION-P11.2-inventory-registry.md,doc,12258,847c2d9,P11.2 registry decision (doc)
+docs/toolvault/P10.3-slice-verification.md,doc,4488,091c952,P10.3 fixture read-only slice
+docs/ui/P12-REGISTRY-UI-ADAPTER.md,doc,8547,6e78c57,P12 Registry UI adapter
+docs/ui/P13-REGISTRY-BROWSER-INTEGRATION.md,doc,10425,d349088,P13 Registry browser
+docs/ui/P13-UI-M1-FIX-PASS.md,doc,7619,b6487a1,P13 M1 fix pass (UI2-B)
+docs/ui/UI-LIBRARY-FOUNDATION-v0.1.md,doc,9603,70cc285,Docs: UI contract/library specs (UI2-B)
+docs/ui/UI2-B1-VISUAL-ACCEPTANCE.md,doc,5697,70cc285,Docs: UI contract/library specs (UI2-B)
+docs/ui/UI2-B2-CONTRACT-REVIEW.md,doc,9193,70cc285,Docs: UI contract/library specs (UI2-B)
+docs/ui/V1-I1-1-LIBRARY-IMPLEMENTATION.md,doc,8523,dc68319,V1-I1.1 Graphite Library
+docs/ui/V1-I1-2-GRAPHITE-INSPECTOR.md,doc,8793,ba09c72,V1-I1.2 Graphite Inspector
+docs/ui/V1-I1-3-1-RESIZE-KEYBOARD.md,doc,5869,d6ed192,V1-I1.3.1 resize/keyboard hardening
+docs/ui/V1-I1-3-SCROLL-CONTEXT.md,doc,7469,7b5d94d,V1-I1.3 independent scroll
+handoffs/V1-I1-2-UI-ARCHITECT-ACCEPTANCE.md,evidence-text,5379,2d12d36,Handoff: I1.2 UI Architect request
+handoffs/p13-ui-m1-fix-pass/README.md,evidence-text,2614,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/capture_m1.py,evidence-text,89568,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/m1-matrix.json,evidence-text,133502,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/m1-report.md,evidence-text,27124,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/A-navigation-390x844.webm,evidence-binary,801538,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/A-navigation-900x900.webm,evidence-binary,993781,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/B-hover-selected-focus-1500x900.webm,evidence-binary,1183177,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/C-evidence-keyboard-1500x900.webm,evidence-binary,525899,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/C-evidence-mouse-1500x900.webm,evidence-binary,354200,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/D-409-reload-keyboard-1500x900.webm,evidence-binary,353445,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/D-409-reload-mouse-1500x900.webm,evidence-binary,347571,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/D-503-retry-keyboard-1500x900.webm,evidence-binary,235503,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/D-503-retry-mouse-1500x900.webm,evidence-binary,214551,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/E-overflow-1180x820.webm,evidence-binary,479748,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/E-overflow-1500x900.webm,evidence-binary,751644,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/E-overflow-390x844.webm,evidence-binary,301841,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/E-overflow-900x900.webm,evidence-binary,362173,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R0-containment-1180x820.webm,evidence-binary,590312,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R0-containment-1500x900.webm,evidence-binary,450053,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R0-containment-390x844.webm,evidence-binary,427663,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R0-containment-899x900.webm,evidence-binary,410913,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R0-containment-900x900.webm,evidence-binary,431671,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R0-containment-901x900.webm,evidence-binary,421190,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R1-resize-tall.webm,evidence-binary,287433,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R1-return-390x844.webm,evidence-binary,359166,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R1-return-900x900.webm,evidence-binary,471339,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R1-variants-390x844.webm,evidence-binary,888780,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R13-states-dark.webm,evidence-binary,742373,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R13-states-light.webm,evidence-binary,679200,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R14-empty.webm,evidence-binary,163302,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R14-recovery-variants.webm,evidence-binary,700779,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R22-evidence-variants.webm,evidence-binary,975846,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-1180x820.webm,evidence-binary,78119,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-1500x900.webm,evidence-binary,77999,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-195x422.webm,evidence-binary,26151,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-390x844.webm,evidence-binary,55840,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-450x450.webm,evidence-binary,40606,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-750x450.webm,evidence-binary,43085,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-R23-badge-900x900.webm,evidence-binary,94073,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-breakpoint-899x900.webm,evidence-binary,102072,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-breakpoint-900x900.webm,evidence-binary,113254,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/recordings/M-breakpoint-901x900.webm,evidence-binary,129067,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/A-390x844-1-before-select.png,evidence-binary,81948,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/A-390x844-2-after-select.png,evidence-binary,85963,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/A-390x844-3-after-return.png,evidence-binary,82499,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/A-900x900-1-before-select.png,evidence-binary,134173,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/A-900x900-2-after-select.png,evidence-binary,114655,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/A-900x900-3-after-return.png,evidence-binary,134548,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/B-1-hover-unselected-no-selection.png,evidence-binary,123012,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/B-2-selected-pointer-away.png,evidence-binary,239468,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/B-3-hover-other-row-while-selected.png,evidence-binary,239996,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/B-4-keyboard-tab-into-list.png,evidence-binary,239613,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/B-5-keyboard-focus-on-selected-row.png,evidence-binary,303213,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/C-keyboard-1-before-load-more.png,evidence-binary,199085,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/C-keyboard-2-after-load-more.png,evidence-binary,198645,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/C-mouse-1-before-load-more.png,evidence-binary,198210,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/C-mouse-2-after-load-more.png,evidence-binary,198757,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-409-keyboard-1-stale.png,evidence-binary,94878,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-409-keyboard-2-after-reload.png,evidence-binary,195966,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-409-mouse-1-stale.png,evidence-binary,94878,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-409-mouse-2-after-reload.png,evidence-binary,195804,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-503-keyboard-1-unavailable.png,evidence-binary,74541,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-503-keyboard-2-after-retry.png,evidence-binary,122845,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-503-mouse-1-unavailable.png,evidence-binary,74471,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/D-503-mouse-2-after-retry.png,evidence-binary,122798,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1180x820-1-top.png,evidence-binary,106713,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1180x820-2-inspector-long-family.png,evidence-binary,204468,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1180x820-3-unbroken-name-row.png,evidence-binary,248408,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1180x820-4-full-page.png,evidence-binary,2605634,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1500x900-1-top.png,evidence-binary,122798,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1500x900-2-inspector-long-family.png,evidence-binary,239468,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1500x900-3-unbroken-name-row.png,evidence-binary,297454,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-1500x900-4-full-page.png,evidence-binary,2474371,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-390x844-1-top.png,evidence-binary,67036,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-390x844-2-inspector-long-family.png,evidence-binary,89552,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-390x844-3-unbroken-name-row.png,evidence-binary,89186,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-390x844-4-full-page.png,evidence-binary,2402980,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-900x900-1-top.png,evidence-binary,99250,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-900x900-2-inspector-long-family.png,evidence-binary,121481,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-900x900-3-unbroken-name-row.png,evidence-binary,145271,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/E-900x900-4-full-page.png,evidence-binary,2347034,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-BP-899x900-after-select.png,evidence-binary,79530,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-BP-900x900-after-select.png,evidence-binary,79541,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-BP-901x900-after-select.png,evidence-binary,178263,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-1180x820-1-unbroken-row.png,evidence-binary,118444,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-1180x820-2-inspector-01.png,evidence-binary,235605,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-1180x820-2-inspector-02.png,evidence-binary,274098,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-1180x820-2-inspector-03.png,evidence-binary,169686,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-1500x900-1-unbroken-row.png,evidence-binary,135407,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-1500x900-2-inspector-01.png,evidence-binary,309523,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-390x844-1-unbroken-row.png,evidence-binary,89186,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-390x844-2-inspector-01.png,evidence-binary,84151,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-390x844-2-inspector-02.png,evidence-binary,76937,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-390x844-2-inspector-03.png,evidence-binary,104028,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-390x844-2-inspector-04.png,evidence-binary,79743,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-899x900-1-unbroken-row.png,evidence-binary,118283,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-899x900-2-inspector-01.png,evidence-binary,131043,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-900x900-1-unbroken-row.png,evidence-binary,118300,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-900x900-2-inspector-01.png,evidence-binary,131052,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-901x900-1-unbroken-row.png,evidence-binary,116831,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R0-901x900-2-inspector-01.png,evidence-binary,229636,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-390x844-1-before-select.png,evidence-binary,82438,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-390x844-2-after-select.png,evidence-binary,85874,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-390x844-3-deep-in-inspector.png,evidence-binary,67584,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-390x844-4-after-back.png,evidence-binary,82996,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-900x900-1-before-select.png,evidence-binary,133695,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-900x900-2-after-select.png,evidence-binary,114573,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-900x900-3-deep-in-inspector.png,evidence-binary,84901,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1-900x900-4-after-back.png,evidence-binary,134064,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-dark-1-idle.png,evidence-binary,125448,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-dark-2-hover.png,evidence-binary,125520,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-dark-3-selected.png,evidence-binary,244658,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-dark-4-hover-other-while-selected.png,evidence-binary,244822,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-dark-5-keyboard-focus-unselected.png,evidence-binary,244918,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-dark-6-keyboard-focus-selected.png,evidence-binary,244761,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-light-1-idle.png,evidence-binary,122798,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-light-2-hover.png,evidence-binary,123012,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-light-3-selected.png,evidence-binary,239468,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-light-4-hover-other-while-selected.png,evidence-binary,239996,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-light-5-keyboard-focus-unselected.png,evidence-binary,239749,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R13-light-6-keyboard-focus-selected.png,evidence-binary,239605,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R14-1-shared-503.png,evidence-binary,74542,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R14-2-repeat-503.png,evidence-binary,74542,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R14-3-user-moved-focus.png,evidence-binary,123514,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R14-4-404-after-reload.png,evidence-binary,139650,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R14-5-empty-after-retry.png,evidence-binary,69491,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-0-partial-origin-back.png,evidence-binary,68303,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-a-after-evidence-pagination-back.png,evidence-binary,77048,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-b-row-gone-back.png,evidence-binary,58098,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-c-after-filter-change-back.png,evidence-binary,80647,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-d-new-revision-back.png,evidence-binary,80647,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-e-resize-back.png,evidence-binary,85699,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R1v-f-tall-row-back.png,evidence-binary,32334,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R22-1-multiple-append.png,evidence-binary,232881,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R22-2-failed-continuation.png,evidence-binary,239990,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R22-3-selection-change.png,evidence-binary,194729,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-1180x820-header.png,evidence-binary,106713,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-1500x900-header.png,evidence-binary,122798,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-195x422-header.png,evidence-binary,25742,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-390x844-header.png,evidence-binary,67036,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-450x450-header.png,evidence-binary,35449,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-750x450-header.png,evidence-binary,41646,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/p13-ui-m1-fix-pass/screenshots/M-R23-900x900-header.png,evidence-binary,99281,b6487a1,P13 M1 fix pass (UI2-B)
+handoffs/v1-i1-1-library-evidence/README.md,evidence-text,23975,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/capture_v1_i1_1.py,evidence-text,26988,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/evidence-matrix.json,evidence-text,79888,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/recordings/D1-1180x820-comfortable.webm,evidence-binary,198682,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/recordings/D2-1180x820-pointer.webm,evidence-binary,201243,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/recordings/D2-390x844-pointer.webm,evidence-binary,129196,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/recordings/J-390-home-category-tool-back.webm,evidence-binary,186496,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1180x820-comfortable-1-before.png,evidence-binary,104310,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1180x820-comfortable-2-after-inspector-opens.png,evidence-binary,118306,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1180x820-comfortable-3-after-compact.png,evidence-binary,176283,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1180x820-dense-1-before.png,evidence-binary,119307,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1180x820-dense-2-after-inspector-opens.png,evidence-binary,153326,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1500x900-comfortable-1-before.png,evidence-binary,190517,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1500x900-comfortable-2-after-inspector-opens.png,evidence-binary,194082,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1500x900-dense-1-before.png,evidence-binary,192519,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-1500x900-dense-2-after-inspector-opens.png,evidence-binary,231737,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-901x900-comfortable-1-before.png,evidence-binary,130832,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-901x900-comfortable-2-after-inspector-opens.png,evidence-binary,89117,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-901x900-dense-1-before.png,evidence-binary,155252,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D1-901x900-dense-2-after-inspector-opens.png,evidence-binary,103830,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-1180x820-enter-after-load-next.png,evidence-binary,157355,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-1180x820-pointer-after-load-next.png,evidence-binary,161658,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-1180x820-space-after-load-next.png,evidence-binary,157355,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-1500x900-enter-after-load-next.png,evidence-binary,202017,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-1500x900-pointer-after-load-next.png,evidence-binary,207694,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-1500x900-space-after-load-next.png,evidence-binary,202017,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-390x844-enter-after-load-next.png,evidence-binary,86739,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-390x844-pointer-after-load-next.png,evidence-binary,90789,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-390x844-space-after-load-next.png,evidence-binary,86739,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-899x900-enter-after-load-next.png,evidence-binary,156451,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-899x900-pointer-after-load-next.png,evidence-binary,160797,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-899x900-space-after-load-next.png,evidence-binary,156451,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-900x900-enter-after-load-next.png,evidence-binary,156120,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-900x900-pointer-after-load-next.png,evidence-binary,160139,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-900x900-space-after-load-next.png,evidence-binary,156120,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-901x900-enter-after-load-next.png,evidence-binary,120705,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-901x900-pointer-after-load-next.png,evidence-binary,125414,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/D2-901x900-space-after-load-next.png,evidence-binary,120705,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/J-390-1-category-before-select.png,evidence-binary,71482,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/J-390-2-inspector.png,evidence-binary,71303,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/J-390-3-after-back.png,evidence-binary,71429,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-409-after-reload.png,evidence-binary,232585,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-409-stale.png,evidence-binary,90517,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-413.png,evidence-binary,102053,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-503-home.png,evidence-binary,74544,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-empty-catalog.png,evidence-binary,68822,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-empty-home.png,evidence-binary,69273,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-no-match.png,evidence-binary,73666,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/ST-1180-unknown-statuses.png,evidence-binary,140340,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-01-home.png,evidence-binary,101431,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-02-categories.png,evidence-binary,102479,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-03-category-first.png,evidence-binary,126711,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-04-grid-comfortable.png,evidence-binary,221228,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-05-grid-dense.png,evidence-binary,240289,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-06-compact-dense.png,evidence-binary,193713,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-07-compact-comfortable.png,evidence-binary,177391,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1180x820-08-catalog-with-inspector.png,evidence-binary,243495,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-01-home.png,evidence-binary,149025,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-02-categories.png,evidence-binary,153816,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-03-category-first.png,evidence-binary,184265,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-04-grid-comfortable.png,evidence-binary,248821,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-05-grid-dense.png,evidence-binary,309039,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-06-compact-dense.png,evidence-binary,207142,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-07-compact-comfortable.png,evidence-binary,206157,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-1500x900-08-catalog-with-inspector.png,evidence-binary,353639,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-01-home.png,evidence-binary,69241,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-02-categories.png,evidence-binary,70361,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-03-category-first.png,evidence-binary,61715,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-04-grid-comfortable.png,evidence-binary,90122,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-05-grid-dense.png,evidence-binary,83192,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-06-compact-dense.png,evidence-binary,87824,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-07-compact-comfortable.png,evidence-binary,93678,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-390x844-08-catalog-with-inspector.png,evidence-binary,83291,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-01-home.png,evidence-binary,132023,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-02-categories.png,evidence-binary,131147,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-03-category-first.png,evidence-binary,116232,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-04-grid-comfortable.png,evidence-binary,145929,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-05-grid-dense.png,evidence-binary,196182,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-06-compact-dense.png,evidence-binary,178038,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-07-compact-comfortable.png,evidence-binary,145187,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-899x900-08-catalog-with-inspector.png,evidence-binary,135543,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-01-home.png,evidence-binary,132067,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-02-categories.png,evidence-binary,131190,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-03-category-first.png,evidence-binary,115968,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-04-grid-comfortable.png,evidence-binary,145735,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-05-grid-dense.png,evidence-binary,190727,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-06-compact-dense.png,evidence-binary,177914,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-07-compact-comfortable.png,evidence-binary,145201,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-900x900-08-catalog-with-inspector.png,evidence-binary,135555,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-01-home.png,evidence-binary,132592,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-02-categories.png,evidence-binary,131760,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-03-category-first.png,evidence-binary,121741,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-04-grid-comfortable.png,evidence-binary,146033,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-05-grid-dense.png,evidence-binary,195859,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-06-compact-dense.png,evidence-binary,184851,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-07-compact-comfortable.png,evidence-binary,156946,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-1-library-evidence/screenshots/V-901x900-08-catalog-with-inspector.png,evidence-binary,235131,dc68319,V1-I1.1 Graphite Library
+handoffs/v1-i1-2-inspector-evidence/README.md,evidence-text,24219,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/capture_v1_i1_2.py,evidence-text,27678,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/inspector-matrix.json,evidence-text,223297,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/F-transitions.webm,evidence-binary,605781,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/I-resize-reading.webm,evidence-binary,672599,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/I-show-all-1180x820.webm,evidence-binary,292565,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/I-show-all-390x844.webm,evidence-binary,211153,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/K-backward-1180x820.webm,evidence-binary,224972,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/K-forward-1180x820.webm,evidence-binary,126825,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/R-catalog-active-901-to-900.webm,evidence-binary,189360,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/recordings/R-inspector-active-901-to-900.webm,evidence-binary,194278,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1180x820-compact-dense-1-before-select.png,evidence-binary,112112,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1180x820-compact-dense-2-after-select.png,evidence-binary,168147,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1180x820-grid-comfortable-1-before-select.png,evidence-binary,109039,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1180x820-grid-comfortable-2-after-select.png,evidence-binary,178550,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1500x900-compact-dense-1-before-select.png,evidence-binary,137478,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1500x900-compact-dense-2-after-select.png,evidence-binary,219291,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1500x900-grid-comfortable-1-before-select.png,evidence-binary,188539,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-1500x900-grid-comfortable-2-after-select.png,evidence-binary,233362,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-901x900-compact-dense-1-before-select.png,evidence-binary,123341,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-901x900-compact-dense-2-after-select.png,evidence-binary,158663,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-901x900-grid-comfortable-1-before-select.png,evidence-binary,133084,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/A-901x900-grid-comfortable-2-after-select.png,evidence-binary,153784,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/B-1180x820-both-panes-scrolled.png,evidence-binary,176906,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/B-1500x900-both-panes-scrolled.png,evidence-binary,237530,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/B-901x900-both-panes-scrolled.png,evidence-binary,177654,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/C-1180x820-enter-grid-comfortable-after-load-next.png,evidence-binary,196671,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/C-1180x820-pointer-grid-comfortable-after-load-next.png,evidence-binary,199484,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/C-1500x900-enter-grid-comfortable-after-load-next.png,evidence-binary,255782,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/C-1500x900-pointer-grid-comfortable-after-load-next.png,evidence-binary,261052,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/C-901x900-enter-grid-comfortable-after-load-next.png,evidence-binary,176911,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/C-901x900-pointer-grid-comfortable-after-load-next.png,evidence-binary,181507,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/D-1500x900-evidence-enter.png,evidence-binary,284872,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/D-1500x900-evidence-pointer.png,evidence-binary,284745,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/E-back-ordinary-390x844.png,evidence-binary,89433,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/E-back-ordinary-900x900.png,evidence-binary,138361,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/E-back-partial-390x844.png,evidence-binary,90153,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/E-back-tall-390x240.png,evidence-binary,30220,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/F-transition-1180x600.png,evidence-binary,121309,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/F-transition-1180x820.png,evidence-binary,226361,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/F-transition-1500x900.png,evidence-binary,262679,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/F-transition-899x900.png,evidence-binary,141381,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/F-transition-900x900.png,evidence-binary,142409,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/F-transition-901x900.png,evidence-binary,209966,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/G-low-1180x600.png,evidence-binary,97788,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/G-low-1500x640.png,evidence-binary,123479,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/H-1500-409-after-reload.png,evidence-binary,250072,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/H-1500-409-stale.png,evidence-binary,113687,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/H-1500-503.png,evidence-binary,76894,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1180x820-claims-toggle-opened.png,evidence-binary,200670,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1180x820-compact-dense-1-top.png,evidence-binary,181521,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1180x820-grid-comfortable-1-top.png,evidence-binary,200523,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1180x820-versions-toggle-opened.png,evidence-binary,202294,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-409-after-reload.png,evidence-binary,252934,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-409-stale.png,evidence-binary,212929,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-413.png,evidence-binary,162316,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-503-after-retry.png,evidence-binary,253086,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-503.png,evidence-binary,204689,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-claims-toggle-opened.png,evidence-binary,260486,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-compact-dense-1-top.png,evidence-binary,236121,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-evidence-boundary.png,evidence-binary,268687,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-grid-comfortable-1-top.png,evidence-binary,252448,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-inspector-end.png,evidence-binary,260065,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-tab-end.png,evidence-binary,229422,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-unknown-empty.png,evidence-binary,242960,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-verified-record.png,evidence-binary,252448,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-1500x900-versions-toggle-opened.png,evidence-binary,257567,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-409-after-reload.png,evidence-binary,70599,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-409-stale.png,evidence-binary,31828,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-413.png,evidence-binary,40237,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-503-after-retry.png,evidence-binary,72170,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-503.png,evidence-binary,29518,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-back-after-expand.png,evidence-binary,76305,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-claims-toggle-opened.png,evidence-binary,85510,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-compact-dense-1-top.png,evidence-binary,69432,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-evidence-boundary.png,evidence-binary,84876,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-grid-comfortable-1-top.png,evidence-binary,69505,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-inspector-end.png,evidence-binary,69354,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-unknown-empty.png,evidence-binary,71986,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-verified-record.png,evidence-binary,69505,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-390x844-versions-toggle-opened.png,evidence-binary,78898,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-899x900-claims-toggle-opened.png,evidence-binary,156417,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-899x900-compact-dense-1-top.png,evidence-binary,112035,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-899x900-grid-comfortable-1-top.png,evidence-binary,111462,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-899x900-versions-toggle-opened.png,evidence-binary,122926,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-900x900-back-after-expand.png,evidence-binary,156103,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-900x900-claims-toggle-opened.png,evidence-binary,156411,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-900x900-compact-dense-1-top.png,evidence-binary,112040,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-900x900-grid-comfortable-1-top.png,evidence-binary,111472,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-900x900-tab-end.png,evidence-binary,134340,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-900x900-versions-toggle-opened.png,evidence-binary,122924,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-901x900-claims-toggle-opened.png,evidence-binary,172707,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-901x900-compact-dense-1-top.png,evidence-binary,179742,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-901x900-grid-comfortable-1-top.png,evidence-binary,164213,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-901x900-versions-toggle-opened.png,evidence-binary,169489,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-resize-1180x820-after.png,evidence-binary,166004,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-resize-1500x900-before.png,evidence-binary,268971,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-resize-390x844-after.png,evidence-binary,86237,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-resize-899x900-after.png,evidence-binary,137122,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-resize-900x900-after.png,evidence-binary,137127,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/I-resize-901x900-after.png,evidence-binary,181079,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/J-1180x820-inspector-end.png,evidence-binary,206615,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/J-1500x900-inspector-end.png,evidence-binary,326758,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/J-901x900-inspector-end.png,evidence-binary,190272,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-1180x820-backward-end.png,evidence-binary,169742,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-1180x820-forward-end.png,evidence-binary,186416,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-1500x900-backward-end.png,evidence-binary,267407,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-1500x900-forward-end.png,evidence-binary,249436,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-390x844-backward-end.png,evidence-binary,57354,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-390x844-forward-end.png,evidence-binary,79335,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-900x900-backward-end.png,evidence-binary,116612,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-900x900-forward-end.png,evidence-binary,121039,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-901x900-backward-end.png,evidence-binary,176037,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/K-901x900-forward-end.png,evidence-binary,167862,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/R-899x900-catalog-active-after.png,evidence-binary,141381,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/R-900x900-catalog-active-after.png,evidence-binary,142409,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/R-900x900-inspector-active-after.png,evidence-binary,110644,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/R-901x900-catalog-active-before.png,evidence-binary,210027,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-2-inspector-evidence/screenshots/R-901x900-inspector-active-before.png,evidence-binary,187259,ba09c72,V1-I1.2 Graphite Inspector
+handoffs/v1-i1-3-1-hardening-evidence/README.md,evidence-text,14031,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/capture_v1_i1_3_1.py,evidence-text,40713,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/hardening-matrix.json,evidence-text,140893,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/B-independent-1180x820.webm,evidence-binary,247634,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/C-D2-1180x820-pointer-grid-comfortable.webm,evidence-binary,181306,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/F-transitions.webm,evidence-binary,629655,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/K-backward-1180x820.webm,evidence-binary,220454,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/K-backward-390x844.webm,evidence-binary,169464,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/K-forward-1180x820.webm,evidence-binary,128057,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/K-forward-390x844.webm,evidence-binary,74414,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/R-catalog-active-901-to-900.webm,evidence-binary,203938,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/recordings/R-inspector-active-901-to-900.webm,evidence-binary,183495,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/A-1180x820-grid-comfortable-1-before-select.png,evidence-binary,109038,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/A-1180x820-grid-comfortable-2-after-select.png,evidence-binary,181650,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/A-1500x900-grid-comfortable-1-before-select.png,evidence-binary,188536,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/A-1500x900-grid-comfortable-2-after-select.png,evidence-binary,235091,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/A-901x900-grid-comfortable-1-before-select.png,evidence-binary,133084,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/A-901x900-grid-comfortable-2-after-select.png,evidence-binary,159706,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/B-1180x820-both-panes-scrolled.png,evidence-binary,175393,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/B-1500x900-both-panes-scrolled.png,evidence-binary,230964,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/B-901x900-both-panes-scrolled.png,evidence-binary,180558,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-1180x820-enter-grid-comfortable-after-load-next.png,evidence-binary,199658,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-1180x820-pointer-compact-dense-after-load-next.png,evidence-binary,187833,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-1180x820-pointer-grid-comfortable-after-load-next.png,evidence-binary,202592,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-1500x900-enter-grid-comfortable-after-load-next.png,evidence-binary,257617,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-1500x900-pointer-compact-dense-after-load-next.png,evidence-binary,246677,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-1500x900-pointer-grid-comfortable-after-load-next.png,evidence-binary,262866,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-901x900-enter-grid-comfortable-after-load-next.png,evidence-binary,183249,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-901x900-pointer-compact-dense-after-load-next.png,evidence-binary,190080,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/C-901x900-pointer-grid-comfortable-after-load-next.png,evidence-binary,187992,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/D-1500x900-evidence-enter.png,evidence-binary,293855,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/D-1500x900-evidence-pointer.png,evidence-binary,293743,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/E-back-ordinary-390x844.png,evidence-binary,89458,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/E-back-ordinary-900x900.png,evidence-binary,138361,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/E-back-partial-390x844.png,evidence-binary,90174,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/E-back-tall-390x240.png,evidence-binary,30220,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/F-transition-1180x600.png,evidence-binary,121309,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/F-transition-1180x820.png,evidence-binary,225028,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/F-transition-1500x900.png,evidence-binary,263486,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/F-transition-899x900.png,evidence-binary,141381,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/F-transition-900x900.png,evidence-binary,142409,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/F-transition-901x900.png,evidence-binary,206394,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/G-low-1180x600.png,evidence-binary,97788,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/G-low-1500x640.png,evidence-binary,123479,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/H-1500-409-after-reload.png,evidence-binary,249987,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/H-1500-409-stale.png,evidence-binary,113491,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/H-1500-503.png,evidence-binary,76333,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/J-1180x820-inspector-end.png,evidence-binary,217430,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/J-1500x900-inspector-end.png,evidence-binary,336017,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/J-901x900-inspector-end.png,evidence-binary,189103,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-1180x820-backward-end.png,evidence-binary,175400,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-1180x820-forward-end.png,evidence-binary,191433,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-1500x900-backward-end.png,evidence-binary,268870,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-1500x900-forward-end.png,evidence-binary,249127,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-390x844-backward-end.png,evidence-binary,57455,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-390x844-forward-end.png,evidence-binary,77798,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-900x900-backward-end.png,evidence-binary,116331,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-900x900-forward-end.png,evidence-binary,138318,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-901x900-backward-end.png,evidence-binary,174378,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/K-901x900-forward-end.png,evidence-binary,166732,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/R-899x900-catalog-active-after.png,evidence-binary,141381,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/R-900x900-catalog-active-after.png,evidence-binary,142409,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/R-900x900-inspector-active-after.png,evidence-binary,93247,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/R-901x900-catalog-active-before.png,evidence-binary,206437,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-1-hardening-evidence/screenshots/R-901x900-inspector-active-before.png,evidence-binary,191757,d6ed192,V1-I1.3.1 resize/keyboard hardening
+handoffs/v1-i1-3-scroll-evidence/README.md,evidence-text,27105,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/capture_v1_i1_3.py,evidence-text,32662,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/recordings/A-D1H-1180x820-grid-comfortable.webm,evidence-binary,118823,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/recordings/B-independent-1180x820.webm,evidence-binary,248826,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/recordings/C-D2-1180x820-pointer-grid-comfortable.webm,evidence-binary,172917,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/recordings/F-transitions.webm,evidence-binary,575261,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-compact-comfortable-1-before-select.png,evidence-binary,105795,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-compact-comfortable-2-after-select.png,evidence-binary,163111,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-compact-dense-1-before-select.png,evidence-binary,112106,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-compact-dense-2-after-select.png,evidence-binary,171269,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-grid-comfortable-1-before-select.png,evidence-binary,109038,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-grid-comfortable-2-after-select.png,evidence-binary,181650,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-grid-dense-1-before-select.png,evidence-binary,110385,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1180x820-grid-dense-2-after-select.png,evidence-binary,188355,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-compact-comfortable-1-before-select.png,evidence-binary,128761,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-compact-comfortable-2-after-select.png,evidence-binary,209598,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-compact-dense-1-before-select.png,evidence-binary,137478,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-compact-dense-2-after-select.png,evidence-binary,221087,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-grid-comfortable-1-before-select.png,evidence-binary,188537,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-grid-comfortable-2-after-select.png,evidence-binary,235120,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-grid-dense-1-before-select.png,evidence-binary,199921,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-1500x900-grid-dense-2-after-select.png,evidence-binary,255539,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-compact-comfortable-1-before-select.png,evidence-binary,107816,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-compact-comfortable-2-after-select.png,evidence-binary,163368,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-compact-dense-1-before-select.png,evidence-binary,123341,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-compact-dense-2-after-select.png,evidence-binary,165067,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-grid-comfortable-1-before-select.png,evidence-binary,133084,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-grid-comfortable-2-after-select.png,evidence-binary,159706,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-grid-dense-1-before-select.png,evidence-binary,136090,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/A-901x900-grid-dense-2-after-select.png,evidence-binary,165043,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/B-1180x820-both-panes-scrolled.png,evidence-binary,175408,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/B-1500x900-both-panes-scrolled.png,evidence-binary,230964,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/B-901x900-both-panes-scrolled.png,evidence-binary,180558,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1180x820-enter-grid-comfortable-after-load-next.png,evidence-binary,199658,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1180x820-pointer-compact-dense-after-load-next.png,evidence-binary,187833,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1180x820-pointer-grid-comfortable-after-load-next.png,evidence-binary,202592,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1180x820-space-grid-comfortable-after-load-next.png,evidence-binary,199658,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1500x900-enter-grid-comfortable-after-load-next.png,evidence-binary,257617,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1500x900-pointer-compact-dense-after-load-next.png,evidence-binary,246677,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1500x900-pointer-grid-comfortable-after-load-next.png,evidence-binary,262866,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-1500x900-space-grid-comfortable-after-load-next.png,evidence-binary,257617,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-901x900-enter-grid-comfortable-after-load-next.png,evidence-binary,183249,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-901x900-pointer-compact-dense-after-load-next.png,evidence-binary,190080,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-901x900-pointer-grid-comfortable-after-load-next.png,evidence-binary,187992,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/C-901x900-space-grid-comfortable-after-load-next.png,evidence-binary,183249,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/D-1500x900-evidence-enter.png,evidence-binary,293855,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/D-1500x900-evidence-pointer.png,evidence-binary,293692,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/E-back-ordinary-390x844.png,evidence-binary,89458,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/E-back-ordinary-900x900.png,evidence-binary,138361,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/E-back-partial-390x844.png,evidence-binary,90174,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/E-back-tall-390x240.png,evidence-binary,30220,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/F-transition-1180x600.png,evidence-binary,121309,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/F-transition-1180x820.png,evidence-binary,225028,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/F-transition-1500x900.png,evidence-binary,263486,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/F-transition-899x900.png,evidence-binary,155012,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/F-transition-900x900.png,evidence-binary,155898,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/F-transition-901x900.png,evidence-binary,206394,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/G-low-1180x600.png,evidence-binary,97788,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/G-low-1500x640.png,evidence-binary,123479,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1180x820-1-loading.png,evidence-binary,61118,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1180x820-2-generic-error.png,evidence-binary,74091,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1500-409-after-reload.png,evidence-binary,250020,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1500-409-stale.png,evidence-binary,113491,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1500-503.png,evidence-binary,76333,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1500x900-1-loading.png,evidence-binary,63061,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-1500x900-2-generic-error.png,evidence-binary,81277,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-390x844-1-loading.png,evidence-binary,54862,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-390x844-2-generic-error.png,evidence-binary,42527,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-899x900-1-loading.png,evidence-binary,61628,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-899x900-2-generic-error.png,evidence-binary,62734,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-900x900-1-loading.png,evidence-binary,61634,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-900x900-2-generic-error.png,evidence-binary,62733,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-901x900-1-loading.png,evidence-binary,61719,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/H-901x900-2-generic-error.png,evidence-binary,74738,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/I-1180-keyboard.png,evidence-binary,199210,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/J-1180x820-inspector-end.png,evidence-binary,217418,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/J-1500x900-inspector-end.png,evidence-binary,335980,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/screenshots/J-901x900-inspector-end.png,evidence-binary,189103,7b5d94d,V1-I1.3 independent scroll
+handoffs/v1-i1-3-scroll-evidence/scroll-matrix.json,evidence-text,126093,7b5d94d,V1-I1.3 independent scroll
+tests/js/registry-ui-adapter/fixtures.mjs,test,4623,6e78c57,P12 Registry UI adapter
+tests/js/registry-ui-adapter/request-controller.test.mjs,test,25807,6e78c57,P12 Registry UI adapter
+tests/js/registry-ui-adapter/view-models.test.mjs,test,13286,6e78c57,P12 Registry UI adapter
+tests/test_toolvault_contracts.py,test,3000,091c952,P10.3 fixture read-only slice
+tests/test_toolvault_generation_store.py,test,56903,14fbb37,P11 Generation Store
+tests/test_toolvault_inventory_adapter.py,test,6893,b98cacd,P11.1 inventory adapter prototype
+tests/test_toolvault_inventory_intake.py,test,17427,4af4e74,P11 typed synthetic intake
+tests/test_toolvault_inventory_registry.py,test,16510,cde277a,P11 Registry v1 foundation
+tests/test_toolvault_read_api.py,test,37333,091c952,P10.3 fixture read-only slice
+tests/test_toolvault_registry_browser.py,test,20644,d349088,P13 Registry browser
+tests/test_toolvault_registry_browser_m1.py,test,24606,b6487a1,P13 M1 fix pass (UI2-B)
+tests/test_toolvault_registry_catalog_adapter.py,test,17399,33dc080,C.1 Registry Catalog Adapter
+tests/test_toolvault_registry_inspector_v12.py,test,23420,ba09c72,V1-I1.2 Graphite Inspector
+tests/test_toolvault_registry_library_v1.py,test,23074,dc68319,V1-I1.1 Graphite Library
+tests/test_toolvault_registry_scroll_v13.py,test,17923,7b5d94d,V1-I1.3 independent scroll
+tests/test_toolvault_registry_scroll_v131.py,test,15123,d6ed192,V1-I1.3.1 resize/keyboard hardening
+tests/test_toolvault_registry_ui_static.py,test,10532,d349088,P13 Registry browser
+tests/test_toolvault_ui.py,test,3719,091c952,P10.3 fixture read-only slice
+tests/test_toolvault_windows_handle_walk.py,test,14587,c78514e,P11 Windows handle walker proof
+toolvault/backend/read_api.py,product,17318,091c952,P10.3 fixture read-only slice
+toolvault/core/catalog.py,product,14438,091c952,P10.3 fixture read-only slice
+toolvault/core/contracts.py,product,10053,091c952,P10.3 fixture read-only slice
+toolvault/core/generation_control_v1.sql,product,7960,14fbb37,P11 Generation Store
+toolvault/core/generation_store.py,product,33050,14fbb37,P11 Generation Store
+toolvault/core/inventory_adapter.py,product,16373,b98cacd,P11.1 inventory adapter prototype
+toolvault/core/inventory_intake.py,product,16375,4af4e74,P11 typed synthetic intake
+toolvault/core/inventory_registry.py,product,22608,cde277a,P11 Registry v1 foundation
+toolvault/core/inventory_schema_v1.sql,product,4257,cde277a,P11 Registry v1 foundation
+toolvault/core/registry_catalog_adapter.py,product,16520,33dc080,C.1 Registry Catalog Adapter
+toolvault/core/windows_handle_walk.py,product,15062,c78514e,P11 Windows handle walker proof
+toolvault/fixtures/catalog-v0.1.json,product,6099,091c952,P10.3 fixture read-only slice
+toolvault/fixtures/sources/sample.py.txt,product,164,091c952,P10.3 fixture read-only slice
+toolvault/ui/app.js,product,10919,091c952,P10.3 fixture read-only slice
+toolvault/ui/browser/adapters/registry/index.js,product,700,6e78c57,P12 Registry UI adapter
+toolvault/ui/browser/adapters/registry/request-controller.js,product,20501,6e78c57,P12 Registry UI adapter
+toolvault/ui/browser/adapters/registry/view-models.js,product,18790,6e78c57,P12 Registry UI adapter
+toolvault/ui/browser/package.json,product,23,6e78c57,P12 Registry UI adapter
+toolvault/ui/index.html,product,2814,091c952,P10.3 fixture read-only slice
+toolvault/ui/registry-app.js,product,62689,d349088,P13 Registry browser
+toolvault/ui/registry.css,product,19285,d349088,P13 Registry browser
+toolvault/ui/registry.html,product,6147,d349088,P13 Registry browser
+toolvault/ui/tokens.css,product,6751,091c952,P10.3 fixture read-only slice
