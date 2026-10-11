@@ -1,0 +1,2 @@
+# Fixture bytes are hashed by the P10 catalog (SHA-256 digest guard); keep them byte-exact on every checkout.
+toolvault/fixtures/** -text
