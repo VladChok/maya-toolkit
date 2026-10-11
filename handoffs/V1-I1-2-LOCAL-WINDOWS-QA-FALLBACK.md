@@ -99,3 +99,17 @@ User executed separate browser script against pinned `ba09c726` and uploaded `qa
 Source inspection confirms `toolvault/ui/registry.css` has `.back-action {display:none}` by default, enabled under `@media (max-width: 900px)`. Thus the scripted click at width 1180 is an **invalid test scenario**, not proven product regression. Re-run Back at 390×844 or 900×900 with visible button; independently check selected origin after return.
 
 **Gate: still pending.** Do not count Back as PASS until valid rerun; don't edit product. 409/503 recovery and scroll isolation still require independent execution for complete Friday matrix.
+
+## Independent exploratory run 2 — 4/4 PASS (2026-10-11)
+
+User ran the revised `toolvault_independent_qa_fixed.py` from ordinary Windows PowerShell against local checkout pinned at implementation `ba09c726`. User-pasted output:
+- `mobile_pointer_show_all_show_first`: **PASS**
+- `resize_reading_901_900_899_390_1180`: **PASS**
+- `back_after_expansion`: **PASS** (corrected test viewport)
+- `keyboard_entry_escape`: **PASS**
+- `SUMMARY 4 / 4 PASS`
+- Evidence output directory reported as `Downloads/toolvault-qa-results`.
+
+This supersedes the earlier invalid 1180px Back-click harness failure. Product code unchanged. The new screenshots and JSON were not uploaded for separate examination in this turn; this records user-observed command output, not independently reviewed binary evidence.
+
+**Remaining independent acceptance matrix:** 409/503 recovery-focus behavior and independent Catalog/Inspector pane scrolling (including evidence continuation/boundary where applicable). Do not declare full dynamic acceptance or authorize merge until those checks are independently executed and supported by fresh evidence.
