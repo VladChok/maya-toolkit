@@ -72,3 +72,14 @@ Do **not** run `capture_v1_i1_2.py` without redirecting its output: by design it
 - No merge into `main`.
 - Do not put locally generated Python environment files into repo or commit screenshots as product evidence without review.
 - Product commit stays pinned to `ba09c7262227e3edc922094c78adb87579da3fe3`.
+
+
+## Local operator result — ENV_READY (2026-10-11)
+
+User pasted a successful Windows PowerShell session:
+- `git clone --no-checkout` succeeded and checkout was pinned to `ba09c7262227e3edc922094c78adb87579da3fe3`.
+- Isolated `venv` installed `playwright 1.63.0`; Chromium for Testing `153.0.8010.12` and headless shell downloaded successfully.
+- A standalone Playwright script executed `chromium.launch()`, checked `<h1>Browser QA works</h1>`, called `page.screenshot(path="local-browser-smoke.png")`, then printed **ENV_READY**.
+- **ENV_READY is satisfied based on user-pasted process output**. The screenshot file itself has not been independently opened or uploaded, so image content was not visually inspected.
+- Product browser acceptance scenarios remain **NOT EXECUTED**; no `DYNAMIC ACCEPT` and no merge approval.
+- Next action: execute pinned existing inspector regression suite, then independently run the bounded interaction matrix with fresh output.
