@@ -159,7 +159,8 @@ class Diagnostic:
         while pending and time.perf_counter()<deadline:page.wait_for_function('() => window.__b10.pending.size === 0',timeout=1000)
         if pending:raise AssertionError('startup SDK requests still pending')
         snap=self.snapshot(page)
-        requests=[r for r in snap['requests'].values() if r['path'] in ('/api/v1/catalog','/api/v1/categories')]
+        requests=[next(r for r in reversed(list(snap['requests'].values())) if r['path']==path)
+                  for path in ('/api/v1/catalog','/api/v1/categories')]
         assert len(requests)==2 and all(r['status']==200 and r['body']['catalog_revision']==revision for r in requests)
         with self.ledger.lock:
             def released():
