@@ -1,0 +1,33 @@
+{
+  "check_kind": "STATIC_GIT_ONLY",
+  "base_sha": "e5931f7dc979d8cebb93bb1e24cb839c5f6b6b9a",
+  "branch": "codex/toolvault-native-g4-exp-i0",
+  "whitespace_exit": 0,
+  "production_and_existing_tests_diff_exit": 0,
+  "outside_allowed_scope": [],
+  "audited_paths": [
+    "experiments/g4_exp_i0/__init__.py",
+    "experiments/g4_exp_i0/evidence-contract.json",
+    "experiments/g4_exp_i0/fixture_actor.py",
+    "experiments/g4_exp_i0/fixtures.py",
+    "experiments/g4_exp_i0/lifecycle.py",
+    "experiments/g4_exp_i0/observer.py",
+    "experiments/g4_exp_i0/protocol.py",
+    "experiments/g4_exp_i0/runner.py",
+    "experiments/g4_exp_i0/schema.py",
+    "experiments/g4_exp_i0/static_checks.py",
+    "experiments/g4_exp_i0/test-matrix.json",
+    "experiments/g4_exp_i0/test_models.py",
+    "experiments/g4_exp_i0/transport.py",
+    "experiments/g4_exp_i0/verification.py",
+    "experiments/g4_exp_i0/windows.py",
+    "handoffs/toolvault-native-g4-exp-i0/IMPLEMENTATION-REPORT.md",
+    "handoffs/toolvault-native-g4-exp-i0/TEST-MATRIX.md",
+    "handoffs/toolvault-native-g4-exp-i0/fixture-manifest.json",
+    "handoffs/toolvault-native-g4-exp-i0/static-checks.json"
+  ],
+  "runtime_tests_executed": false,
+  "pushed": false,
+  "merged": false,
+  "initial_whitespace_failure": "Corrected LF, trailing spaces and duplicate EOF newlines before final commit"
+}

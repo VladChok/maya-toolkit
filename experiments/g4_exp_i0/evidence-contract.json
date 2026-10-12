@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "provenance_labels": [
+    "FAKE",
+    "SYNTHETIC",
+    "REAL_WINDOWS"
+  ],
+  "outcomes": [
+    "NOT_RUN",
+    "BLOCKED",
+    "UNKNOWN",
+    "INCOMPLETE",
+    "MODEL_ACCEPTED",
+    "MODEL_REJECTED"
+  ],
+  "rules": [
+    "Unexecuted cases are NOT_RUN or BLOCKED; no runtime PASS outcome exists in I0",
+    "FAKE means pure protocol/policy model; supplied identities are fixture assertions",
+    "SYNTHETIC means benign synthetic process/observer output, never native pending proof",
+    "REAL_WINDOWS requires separately executed native source/ABI/identity/custody verification; I0 has no accepting backend",
+    "Integrity hash/HMAC model is not OS identity and archived evidence has zero authority",
+    "Q requires terminal attempt ledger, caller/target exits, closed Job/handle authority, guard release, trace/endpoint closure, complete drainage and independent verification by deadline",
+    "Calibration requires native return and target accounting; no retirement substitute",
+    "Freshness uses same-clock monotonic capture/challenge acknowledgment; no guessed wall clock",
+    "Full read/source/query/checked reversion serialized per message; AFTER never inherits BEFORE authentication",
+    "Restart rotates receiver key/epoch/nonces; old authority is invalid even when still fresh; new bootstrap waits for prior independent cleanup"
+  ],
+  "required_real_observer_records": [
+    "Windows/CPython tuple and exact binary/fixture hashes",
+    "attempt/session/epoch/PID/birth/TID/thread lifetime",
+    "target volume/file identity and approved Jobs/handle ledger",
+    "audited single caller/no intervening reads",
+    "pinned ETW schema/raw records/QPC calibration",
+    "FileIo begin + IRP/generation + ACK_REQUIRED break + held interval + release + matching OpEnd + native return",
+    "event time distinct from delivery time; drainage and loss counters",
+    "independent native/owned accounting/cleanup"
+  ],
+  "required_real_transport_records": [
+    "exact actual protected DACL/owner and reciprocal instance identity",
+    "per-message kernel PID/live retained handle/birth/image",
+    "identification SID/AuthenticationId/session/level; successful checked reversion",
+    "canonical frame and fresh monotonic challenge/ack admission",
+    "session/epoch/nonce/sequence/host/namespace/root/pins/probe bindings",
+    "BEFORE digest + independently verified Q + AFTER comparison",
+    "still-fresh accepted-frame replay across actual receiver process restart",
+    "independent effect ledger and completed fixture cleanup"
+  ],
+  "export_fields": [
+    "version",
+    "pins",
+    "case_id",
+    "layer",
+    "outcome",
+    "executed",
+    "reasons",
+    "records",
+    "authority_on_import"
+  ],
+  "public_redaction": "No secret keys, live nonces, tokens, owner paths/content, environment or raw proprietary metadata. Keep private raw evidence outside publication.",
+  "filesystem_export": "I0 returns canonical bytes only; real sink needs independent SC-02..SC-05 no-follow/exclusive/private-root approval before writes."
+}
