@@ -1,0 +1,7 @@
+NATIVE-SECURITY {"proof": "N-6-parent-killed-before-resume", "os": "win32", "in_job_before_execution": true, "terminated": true}
+test_n6_parent_killed_while_child_suspended_in_job (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n6_parent_killed_while_child_suspended_in_job) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.284s
+
+OK

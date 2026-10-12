@@ -1,0 +1,19 @@
+{
+  "id": 11742919009,
+  "outer_bytes": 10368,
+  "digest": "sha256:ad4107dd00f5534b95d4d99c2c727dd15a39c1093ef174c310ff7b5fd3cbf4e3",
+  "members": {
+    "gate-linux-fixtures.json": {
+      "bytes": 1230,
+      "sha256": "1d6a210940381953d87f2e25039f0469f8a2d02b0cabdd6a16757aee84e5a8a0"
+    },
+    "gate-linux-http.json": {
+      "bytes": 3158,
+      "sha256": "14edd42c31fba09e42592d0c56a6d7e3e66075d0d739b6a8bafdaf035ee5fd17"
+    },
+    "gate-linux-suite.json": {
+      "bytes": 70495,
+      "sha256": "b6670a943432d3b8fc2954f3454a7629746d3e2755fca970d3e8f022130c6cdc"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+test_n8_child_binding_performs_no_reverse_dns (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n8_child_binding_performs_no_reverse_dns) ... ok
+test_n1_real_identity_and_job_before_execution (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n1_real_identity_and_job_before_execution) ... ok
+NATIVE-SECURITY {"proof": "N-1", "os": "win32", "job": ["job-member-and-suspended-before-resume"], "pid": 29536, "port": 62119, "listener": "127.0.0.1", "health": 200, "static": "exact-bytes"}
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.233s
+
+OK

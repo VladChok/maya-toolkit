@@ -1,0 +1,7 @@
+NATIVE-SECURITY {"proof": "N-3-exclusive-effective-endpoint", "os": "win32", "bind_attempts": [{"address": "127.0.0.1", "reuse": false, "blocked": true, "errno": 10048}, {"address": "127.0.0.1", "reuse": true, "blocked": true, "errno": 13}, {"address": "0.0.0.0", "reuse": false, "blocked": false}, {"address": "0.0.0.0", "reuse": true, "blocked": false}, {"address": "::", "reuse": false, "blocked": false}, {"address": "::", "reuse": true, "blocked": false}], "routing": [{"address": "0.0.0.0", "wildcard_bound": true, "loopback_served_by_owned_child": true, "detector": "foreign_listener"}, {"address": "::", "wildcard_bound": true, "loopback_served_by_owned_child": true, "detector": "foreign_listener"}]}
+test_n3_second_process_exclusive_endpoint_and_wildcards (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_second_process_exclusive_endpoint_and_wildcards) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.092s
+
+OK

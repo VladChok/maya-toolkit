@@ -1,0 +1,17 @@
+test_n1_real_identity_and_job_before_execution (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n1_real_identity_and_job_before_execution) ... ok
+test_n3_second_process_exclusive_endpoint_and_wildcards (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_second_process_exclusive_endpoint_and_wildcards) ... FAIL
+
+NATIVE-SECURITY {"proof": "N-1", "os": "win32", "job": ["job-member-and-suspended-before-resume"], "pid": 39816, "port": 58461, "listener": "127.0.0.1", "health": 200, "static": "exact-bytes"}
+======================================================================
+FAIL: test_n3_second_process_exclusive_endpoint_and_wildcards (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_second_process_exclusive_endpoint_and_wildcards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vladek\Documents\ChatGPT\MAYA\maya-toolkit-native-exp01\tests\test_toolvault_maya_native_launcher.py", line 250, in test_n3_second_process_exclusive_endpoint_and_wildcards
+    self.assertTrue(all(row["blocked"] for row in observed), observed)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : [{'address': '127.0.0.1', 'reuse': False, 'blocked': True, 'errno': 10048}, {'address': '127.0.0.1', 'reuse': True, 'blocked': True, 'errno': 13}, {'address': '0.0.0.0', 'reuse': False, 'blocked': False}, {'address': '0.0.0.0', 'reuse': True, 'blocked': False}, {'address': '::', 'reuse': False, 'blocked': False}, {'address': '::', 'reuse': True, 'blocked': False}]
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.935s
+
+FAILED (failures=1)

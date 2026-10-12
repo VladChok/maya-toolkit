@@ -1,0 +1,23 @@
+{
+  "id": 11742857672,
+  "outer_bytes": 11063,
+  "digest": "sha256:5c5febd168deed1eed7666da9ad08fa311ad4be77f486d0e24dcb02d43f663a4",
+  "members": {
+    "gate-windows-fixtures.json": {
+      "bytes": 1248,
+      "sha256": "1ea60f79eaf4356d8f2d0f9cdb7a2c4e3961258dfbc7cf92a1a76f2da7f5bc44"
+    },
+    "gate-windows-http.json": {
+      "bytes": 3303,
+      "sha256": "e4297df6e32d2cd3499fb7493bf26d37e075e734d6fa851b1b6f4055f0e8441e"
+    },
+    "gate-windows-only.json": {
+      "bytes": 7424,
+      "sha256": "06c2fefabc700b30cc0f362a6c395e7f93cda98d9ed2b067a081c4f1974ca65f"
+    },
+    "gate-windows-suite.json": {
+      "bytes": 69485,
+      "sha256": "6a0f23a0b9357e9633834e131b087db7948a267fed3fa75e69c6598d8674b1f3"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "baseline": "705020b2f090e4579eaa608542538298a654b1e5",
+  "design": "8c8eec798993ae6d998d81f4ff8b61c4e7be4156",
+  "branch": "codex/toolvault-native-exp01",
+  "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "sqlite": "3.50.4",
+  "allowed_files": {
+    "maya_module/ToolVaultNative.mod": "ed8f15c35384f33259b693c477bb9eea2e26517cc381a794ab5194943f824852",
+    "maya_module/shelves/shelf_ToolVault.mel": "3835c5d2e02a2ada9a299b39dbc76384b469cfb5cf98658a2fd8db6548c4a909",
+    "tests/test_toolvault_maya_native_launcher.py": "b8436e07992e15e3d37a3bab80b1e845b3a562efd5372631e9b384c9e43c2df2",
+    "tools/maya_native/G4-RUNBOOK.md": "bf84a6af56b992ac95195558b0cfab341b7a63afca1fb62e97b23d759f8d7d10",
+    "tools/maya_native/run_isolated_maya.ps1": "3714ac21f00598ba0b5de764fe9bdfd8a7289caa3789ea000f03d99acd599152",
+    "toolvault/maya_native/__init__.py": "11f3405bce7ad9995dfe8e9f2c3ef6eb4afd5bd143eb8945e5a04ab2d014e216",
+    "toolvault/maya_native/identity.py": "ac15d7699848552feb8bebdb1a31f8fe7dfeb5098b0f56e3ed54d94ba6538db4",
+    "toolvault/maya_native/jobguard.py": "c5b11071e33b17e5e98f47793eacc679733157879153592e1be557daafb4a407",
+    "toolvault/maya_native/launcher.py": "4f16b460fbf5145892d3f0b4f99f52ac723c925b482bd4f161d7f099034b1b19",
+    "toolvault/maya_native/maya_shelf.py": "3120e86b8552335d977dd7eea692859c7e7d2a1f141efef93e057b3c907a4538",
+    "toolvault/maya_native/server_entry.py": "2d588ee999c59030bdc3d70c43ad98ebe8177164c90def740e0876404a3c4929"
+  },
+  "syntax311": "PASS",
+  "normal_files_unchanged": true,
+  "implementation": "8fcb80945453fe2e538dd86824454bd497d626ef",
+  "parent": "c0326f32ad32da8bbcf79c9f638cd86af52432b7",
+  "changes": [
+    [
+      "A",
+      "maya_module/ToolVaultNative.mod"
+    ],
+    [
+      "A",
+      "maya_module/shelves/shelf_ToolVault.mel"
+    ],
+    [
+      "A",
+      "tests/test_toolvault_maya_native_launcher.py"
+    ],
+    [
+      "A",
+      "tools/maya_native/G4-RUNBOOK.md"
+    ],
+    [
+      "A",
+      "tools/maya_native/run_isolated_maya.ps1"
+    ],
+    [
+      "A",
+      "toolvault/maya_native/__init__.py"
+    ],
+    [
+      "A",
+      "toolvault/maya_native/identity.py"
+    ],
+    [
+      "A",
+      "toolvault/maya_native/jobguard.py"
+    ],
+    [
+      "A",
+      "toolvault/maya_native/launcher.py"
+    ],
+    [
+      "A",
+      "toolvault/maya_native/maya_shelf.py"
+    ],
+    [
+      "A",
+      "toolvault/maya_native/server_entry.py"
+    ]
+  ],
+  "diff_sha256": "a6b9260fe648b7e27b38ab7a9a67e60390f7b4e85836789cfaf439b85183187c",
+  "diff_check": "PASS",
+  "design_documents": {
+    "handoffs/toolvault-native-exp01/NATIVE-EXP-01-ARCHITECTURE.md": "a0aa91d92aef544f05e6e605637ac6d2e938a6894c1cc4ff6fc0a137f0de942a",
+    "handoffs/toolvault-native-exp01/NATIVE-EXP-01-IMPLEMENTATION-HANDOFF.md": "1af9ab310862fd2fa9bee1955dc9300564d263c48c158bac511ae98389d31f6f",
+    "handoffs/toolvault-native-exp01/NATIVE-EXP-01-PINNED-BASELINE.md": "8b4b8fb4ceff8eccb8a6e55cdea97a03cdaeb6f6929441fb772b6eacbe6c2e83",
+    "handoffs/toolvault-native-exp01/NATIVE-EXP-01-SECURITY-CONTRACT.md": "37f4e4c6d38c7af7003b38dc6089cb6b4321359fbf5b0916bf1e5491918f0073",
+    "handoffs/toolvault-native-exp01/NATIVE-EXP-01-TEST-MATRIX.md": "de5b6ba02d913b2d423e857f38b30406fa2d7564adae53cbc2c82f35a778901b"
+  }
+}

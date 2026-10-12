@@ -1,0 +1,37 @@
+test_c1_cleanup_registered_before_mid_test_failure (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_c1_cleanup_registered_before_mid_test_failure) ... ok
+test_fingerprint_mismatch_fail_closed (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_fingerprint_mismatch_fail_closed) ... ok
+test_focus_rechecks_owner_health_before_debounce (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_focus_rechecks_owner_health_before_debounce) ... ok
+test_health_malformed_and_exact_contract (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_health_malformed_and_exact_contract) ... ok
+test_n1_real_identity_and_job_before_execution (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n1_real_identity_and_job_before_execution) ... ok
+test_n2_invalid_configuration (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n2_invalid_configuration) ... ok
+test_n2_invalid_store_identity_exits_before_ready (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n2_invalid_store_identity_exits_before_ready) ... ok
+test_n2_missing_configuration_does_not_spawn (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n2_missing_configuration_does_not_spawn) ... ok
+test_n2_real_child_exit_before_ready (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n2_real_child_exit_before_ready) ... ok
+test_n2_real_ready_timeout_cleanup (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n2_real_ready_timeout_cleanup) ... ok
+test_n2_registry_health_503_no_fallback (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n2_registry_health_503_no_fallback) ... ok
+test_n3_actual_foreign_listener_rejected_before_health (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_actual_foreign_listener_rejected_before_health) ... ok
+test_n3_duplicate_and_wildcard_listeners_fail_closed (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_duplicate_and_wildcard_listeners_fail_closed) ... ok
+test_n3_forged_child_nonce_never_opens_browser (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_forged_child_nonce_never_opens_browser) ... ok
+test_n3_ready_strict_invalid_and_forged_fields (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_ready_strict_invalid_and_forged_fields) ... ok
+test_n3_second_process_exclusive_endpoint_and_wildcards (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_second_process_exclusive_endpoint_and_wildcards) ... ok
+test_n3_unrelated_port_collision_does_not_get_reused (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n3_unrelated_port_collision_does_not_get_reused) ... ok
+test_n4_busy_during_start_and_close_cancels (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n4_busy_during_start_and_close_cancels) ... ok
+test_n4_maya_layer_fake_one_script_job_no_maya_execution (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n4_maya_layer_fake_one_script_job_no_maya_execution) ... ok
+test_n4_repeated_open_focus_debounce_one_child (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n4_repeated_open_focus_debounce_one_child) ... ok
+test_n5_browser_failure_keeps_verified_server (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n5_browser_failure_keeps_verified_server) ... ok
+test_n6_close_idempotent_restart_and_dead_child_focus (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n6_close_idempotent_restart_and_dead_child_focus) ... ok
+test_n6_eof_shutdown_and_job_close (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n6_eof_shutdown_and_job_close) ... ok
+test_n6_parent_termination_owned_child_cleanup (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n6_parent_termination_owned_child_cleanup) ... ok
+test_n7_unicode_root_temp_store_paths (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n7_unicode_root_temp_store_paths) ... ok
+test_n8_s4_environment_isolation_and_loopback_only (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_n8_s4_environment_isolation_and_loopback_only) ... ok
+test_s1_s3_no_catalog_execution_or_sensitive_messages (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_s1_s3_no_catalog_execution_or_sensitive_messages) ... ok
+test_s2_read_only_existing_routes_no_new_endpoints (tests.test_toolvault_maya_native_launcher.NativeLauncherTests.test_s2_read_only_existing_routes_no_new_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 24.017s
+
+OK
+NATIVE-SECURITY {"proof": "N-1", "os": "win32", "job": ["job-member-and-suspended-before-resume"], "pid": 49600, "port": 58966, "listener": "127.0.0.1", "health": 200, "static": "exact-bytes"}
+NATIVE-SECURITY {"proof": "N-3-exclusive-effective-endpoint", "os": "win32", "bind_attempts": [{"address": "127.0.0.1", "reuse": false, "blocked": true, "errno": 10048}, {"address": "127.0.0.1", "reuse": true, "blocked": true, "errno": 13}, {"address": "0.0.0.0", "reuse": false, "blocked": false}, {"address": "0.0.0.0", "reuse": true, "blocked": false}, {"address": "::", "reuse": false, "blocked": false}, {"address": "::", "reuse": true, "blocked": false}], "routing": [{"address": "0.0.0.0", "wildcard_bound": true, "loopback_served_by_owned_child": true, "detector": "foreign_listener"}, {"address": "::", "wildcard_bound": true, "loopback_served_by_owned_child": true, "detector": "foreign_listener"}]}
+NATIVE-SECURITY {"proof": "N-6-close", "os": "win32", "mechanism": "KILL_ON_JOB_CLOSE", "terminated": true, "listener_absent": true}
+NATIVE-SECURITY {"proof": "N-6-parent-killed", "os": "win32", "terminated": true, "listener_absent": true}
