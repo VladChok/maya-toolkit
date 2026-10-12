@@ -22,6 +22,8 @@ import shutil
 import time
 from dataclasses import dataclass
 
+U32, U16, I32, PTR = C.c_uint32, C.c_uint16, C.c_int32, C.c_void_p
+
 MAX_FRAME = 65536
 MAX_EVIDENCE = 1048576
 PRIVILEGED = frozenset(("F0-01", "F0-02", "F0-03-source-negative"))
@@ -491,7 +493,6 @@ class Deadline:
 
 # Windows structures use fixed-width fields; ctypes.wintypes aliases must not
 # accidentally use host LP64 on a non-Windows metadata-control run.
-U32, U16, I32, PTR = C.c_uint32, C.c_uint16, C.c_int32, C.c_void_p
 
 
 class Overlapped(C.Structure):
