@@ -25,10 +25,16 @@ def main():
               and Path(sys.executable).name.lower() == "python.exe",
               "fixture: ordinary CPython")
     g.require(Path.cwd().name.startswith("toolvault-g4-control-"), "fixture: private cwd")
-    g.require(len(sys.argv) in (2, 3), "fixture: argv")
+    g.require(len(sys.argv) in (2, 3, 5), "fixture: argv")
     mode = sys.argv[1]
-    g.require(mode in ("idle", "open", "pipe", "creator"), "fixture: mode")
+    g.require(mode in ("idle", "open", "pipe", "creator", "controller"), "fixture: mode")
     win = g.Win()
+    if mode == "controller":
+        g.require(len(sys.argv) == 5, "fixture: controller argv")
+        handles = [int(x) for x in sys.argv[2:4]]
+        g.require(all(0 < h < 2**64 for h in handles), "fixture: inherited handles")
+        g.controller_death_fixture(win, *handles, sys.argv[4])
+        return 0
     if mode == "creator":
         g.require(len(sys.argv) == 2, "fixture: creator argv")
         g.creator_fixture(win)

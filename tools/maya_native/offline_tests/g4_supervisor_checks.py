@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import sys
 import time
+import struct
 import unittest
 
 sys.dont_write_bytecode = True
@@ -417,6 +418,212 @@ class F2ImageControl(WindowsControls):
             runtime.cleanup()
 
 
+
+def raw_etw(opcode=64, version=3, stamp=None, record_id=None, ttid=2, irp=100, path=None):
+    path = r"\Device\SYNTHETIC\python.exe" if path is None else path
+    stamp = (4 if opcode == 64 else 9) if stamp is None else stamp
+    header = {"provider": g.FILEIO_GUID, "version": version, "flags": 0x140,
+              "opcode": opcode, "qpc": stamp, "header_pid": 999, "header_tid": 888,
+              "boot": "SYNTHETIC_BOOT", "record_id": str(opcode) if record_id is None else record_id,
+              "origin": "SYNTHETIC_CONTROL"}
+    if opcode == 64:
+        layout = "<QQQIII" if version == 2 else "<QQIIII"
+        fields = (irp, ttid, 200, 1, 0x80, 7) if version == 2 else (irp, 200, ttid, 1, 0x80, 7)
+        payload = struct.pack(layout, *fields) + path.encode("utf-16-le") + b"\0\0"
+    else:
+        payload = struct.pack("<QQI", irp, 0, 0)
+    return header, payload
+
+
+def decoded_etw(opcode=64, **kwargs):
+    return g.decode_file_io(*raw_etw(opcode, **kwargs))
+
+
+def correlation_inputs():
+    attempt = {"id": "SYNTHETIC_ATTEMPT", "entry": 3, "break": 5,
+               "witness": 6, "release": 8, "returned": 10}
+    thread = {"pid": 1, "birth": 1, "tid": 2, "start": 1, "end": 20, "boot": "SYNTHETIC_BOOT"}
+    target = {"volume": 1, "file_id": "b" * 32, "nt_path": r"\Device\SYNTHETIC\python.exe"}
+    target["identity_digest"] = g.digest(target)
+    return [decoded_etw(), decoded_etw(76)], attempt, thread, target, {
+        "events": 0, "log_buffers": 0, "realtime_buffers": 0}, True, 6
+
+
+class F3DecoderControls(unittest.TestCase):
+    def test_v2_v3_binary_decoding(self):
+        for version in (2, 3):
+            e = decoded_etw(version=version)
+            self.assertEqual((e["irp"], e["ttid"], e["file_object"]), (100, 2, 200))
+            self.assertEqual(e["open_path"], r"\Device\SYNTHETIC\python.exe")
+            self.assertEqual((e["header_pid"], e["header_tid"]), (999, 888))
+            end = decoded_etw(76, version=version)
+            self.assertEqual(end["irp"], e["irp"])
+            self.assertIsNone(end["ttid"])
+            self.assertIsNone(end["open_path"])
+
+    def test_event_record_adapter_copies_native_layout(self):
+        h, raw = raw_etw()
+        memory = C.create_string_buffer(raw)
+        rec = g.EventRecord()
+        rec.header.size, rec.header.flags = 80, h["flags"]
+        rec.header.provider.d1, rec.header.provider.d2, rec.header.provider.d3 = (
+            0x90cbdc39, 0x4a3e, 0x11d1)
+        rec.header.provider.d4[:] = bytes.fromhex("84f40000f80464e3")
+        rec.header.descriptor.version, rec.header.descriptor.opcode = 3, 64
+        rec.header.timestamp, rec.header.pid, rec.header.tid = 4, 999, 888
+        rec.user_length, rec.user_data = len(raw), C.cast(memory, g.PTR)
+        copied = g.copy_file_io_record(rec, "SYNTHETIC_BOOT", "adapter", "SYNTHETIC_CONTROL")
+        self.assertEqual(copied["ttid"], 2)
+        memory[0] = b"x"  # Decoder owns a copy, not a callback buffer reference.
+        self.assertEqual(copied["irp"], 100)
+        rec.extended_count = 1
+        with self.assertRaises(g.Refusal):
+            g.copy_file_io_record(rec, "SYNTHETIC_BOOT", "adapter")
+        rec.extended_count, rec.user_length = 0, 0
+        with self.assertRaises(g.Refusal):
+            g.copy_file_io_record(rec, "SYNTHETIC_BOOT", "adapter")
+
+    def test_truncated_unknown_header_and_bad_utf16_refuse(self):
+        h, raw = raw_etw()
+        for bad in (raw[:-1], raw[:-2], raw[:31], raw[:-2] + b"x\0",
+                    raw[:32] + b"\0\0" + raw[32:], raw[:32] + b"\0\xd8\0\0"):
+            with self.subTest(payload_bytes=len(bad)):
+                with self.assertRaises(g.Refusal):
+                    g.decode_file_io(h, bad)
+        for change in ({"version": 4}, {"flags": 0x120}, {"flags": 320.0},
+                       {"opcode": 64.0}, {"provider": "unreviewed"}, {"qpc": True}):
+            with self.subTest(change=change):
+                with self.assertRaises(g.Refusal):
+                    g.decode_file_io(dict(h, **change), raw)
+        with self.assertRaises(g.Refusal):
+            g.decode_file_io(h, b"x" * 65537)
+
+    def test_arrival_reordering_is_safe_but_not_capability_proof(self):
+        args = correlation_inputs()
+        args[0].reverse()
+        r = g.correlate_file_io(*args)
+        self.assertEqual(r["status"], "CORRELATION_VALIDATED_UNATTESTED")
+        self.assertFalse(r["kernel_pending_proven"] or r["capability_proof"])
+
+    def test_missing_create_and_opend_refuse(self):
+        for index in (0, 1):
+            args = correlation_inputs()
+            args[0].pop(index)
+            with self.assertRaises(g.Refusal):
+                g.correlate_file_io(*args)
+
+    def test_duplicate_records_payloads_and_irp_reuse_refuse(self):
+        for index, same_id in ((0, True), (1, True), (0, False), (1, False)):
+            args = correlation_inputs()
+            extra = dict(args[0][index])
+            if not same_id:
+                extra["record_id"] += "duplicate"
+            args[0].append(extra)
+            with self.assertRaises(g.Refusal):
+                g.correlate_file_io(*args)
+        args = correlation_inputs()
+        args[0].append(decoded_etw(64, stamp=7, record_id="reused"))
+        with self.assertRaisesRegex(g.Refusal, "IRP"):
+            g.correlate_file_io(*args)
+
+    def test_temporally_reordered_events_refuse(self):
+        for begin, end in ((7, 9), (4, 2), (4, 7), (4, 11)):
+            args = correlation_inputs()
+            args[0] = [decoded_etw(stamp=begin), decoded_etw(76, stamp=end)]
+            with self.assertRaises(g.Refusal):
+                g.correlate_file_io(*args)
+
+    def test_wrong_thread_generation_and_boot_refuse(self):
+        args = correlation_inputs()
+        args[0][0] = decoded_etw(ttid=777)
+        with self.assertRaises(g.Refusal):
+            g.correlate_file_io(*args)
+        for change in ({"tid": 7}, {"start": 5}, {"end": 7}, {"boot": "other_boot"}):
+            args = correlation_inputs()
+            args[2].update(change)
+            with self.assertRaises(g.Refusal):
+                g.correlate_file_io(*args)
+
+    def test_wrong_target_identity_refuses(self):
+        args = correlation_inputs()
+        args[0][0] = decoded_etw(path=r"\Device\SYNTHETIC\foreign.exe")
+        with self.assertRaises(g.Refusal):
+            g.correlate_file_io(*args)
+        args = correlation_inputs()
+        args[3]["file_id"] = "c" * 32  # Digest no longer binds the frozen identity.
+        with self.assertRaises(g.Refusal):
+            g.correlate_file_io(*args)
+
+    def test_all_loss_counters_and_missing_drain_refuse(self):
+        for key in ("events", "log_buffers", "realtime_buffers"):
+            args = correlation_inputs()
+            args[4][key] = 1
+            with self.assertRaisesRegex(g.Refusal, "loss"):
+                g.correlate_file_io(*args)
+        args = correlation_inputs()
+        args = (*args[:5], False, args[6])
+        with self.assertRaises(g.Refusal):
+            g.correlate_file_io(*args)
+
+    def test_unpaired_irp_and_event_caps_refuse(self):
+        args = correlation_inputs()
+        args[0][1] = decoded_etw(76, irp=101)
+        with self.assertRaises(g.Refusal):
+            g.correlate_file_io(*args)
+        args = correlation_inputs()
+        args[0] *= 2049
+        with self.assertRaises(g.Refusal):
+            g.correlate_file_io(*args)
+
+    def test_returned_delivery_pending_never_genuinely_pending(self):
+        args = correlation_inputs()
+        args = (*args[:6], 11)
+        r = g.correlate_file_io(*args)
+        self.assertEqual(r["native_state"], "RETURNED_DELIVERY_PENDING")
+        self.assertFalse(r["kernel_pending_proven"])
+        self.assertEqual(g.classify_native(3, 10, 100), "RETURNED_DELIVERY_PENDING")
+
+    def test_version_match_does_not_authorize_f0(self):
+        old, pinned = g.runtime_applicability((3, 12, 14)), g.runtime_applicability((3, 13, 15))
+        self.assertFalse(old["version_pin_matches"])
+        self.assertTrue(pinned["version_pin_matches"])
+        self.assertFalse(old["f0_environment_ready"] or pinned["f0_environment_ready"])
+        self.assertFalse(g.runtime_applicability((3, 13, 14))["controls_version_admitted"])
+
+
+class F3WindowsControls(WindowsControls):
+    def test_private_file_identity_is_stable(self):
+        self.root.file("fixture.bin").write_bytes(b"F3 PRIVATE IDENTITY CONTROL")
+        first = g.capture_private_target(self.win, self.root)
+        self.assertEqual(first, g.capture_private_target(self.win, self.root))
+        self.assertEqual(len(first["file_id"]), 32)
+        g.OBSERVATIONS.append({"control": "F3_PRIVATE_TARGET_IDENTITY", "volume": first["volume"],
+                               "file_id": first["file_id"], "identity_digest": first["identity_digest"],
+                               "nt_path_sha256": g.digest(first["nt_path"]), "nofollow": True})
+
+    def test_actual_return_with_withheld_delivery(self):
+        r = g.run_supervised_call(self.win, self.root, "delayed_delivery")
+        self.assertGreater(r["native_return_qpc"], r["entry_qpc"])
+        self.assertIsNone(r["result_delivery_qpc"])
+        self.assertEqual(r["native_state"], "RETURNED_DELIVERY_PENDING")
+        self.assertFalse(r["kernel_pending_proven"])
+        self.assertGreater(r["creator_tid"], 0)
+        self.assertTrue(r["cleanup_complete"] and r["target_exit_observed"])
+
+    def test_controller_death_during_blocking_native_call(self):
+        r = g.check_controller_death(self.win, self.root, "blocking_file")
+        self.assertTrue(r["controller_exit_observed"] and r["creator_exit_observed"])
+        self.assertFalse(r["explicit_descendant_termination"])
+        self.assertEqual(r["outer_job_active_final"], 0)
+
+    def test_controller_death_after_returned_target(self):
+        r = g.check_controller_death(self.win, self.root, "returned_hang")
+        self.assertTrue(r["controller_exit_observed"] and r["creator_exit_observed"]
+                        and r["target_exit_observed"])
+        self.assertFalse(r["explicit_descendant_termination"])
+        self.assertEqual(r["outer_job_active_final"], 0)
+
+
 class RecordingResult(unittest.TestResult):
     def __init__(self):
         super().__init__()
@@ -451,8 +658,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--f2-safety", action="store_true")
     parser.add_argument("--f2-image", action="store_true")
+    parser.add_argument("--f3", action="store_true")
     args = parser.parse_args()
     g.admission(g.controls_config())
+    g.require(g.runtime_applicability()["controls_version_admitted"], "runtime: unapproved controls version")
+    if args.f3:
+        args.f2_image = True
     suite = unittest.TestSuite()
     suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(PolicyControls))
     suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(WindowsControls))
@@ -471,12 +682,21 @@ def main():
         elif args.f2_image:
             result.records.append({"test": "F2ImageControl", "status": "NOT_RUN",
                                    "reason": "independent creation/STOP safety gate failed"})
-    report = {"scope": "G4-F2 NONPRIVILEGED CONTROLS" if (args.f2_safety or args.f2_image)
+    if args.f3:
+        unittest.defaultTestLoader.loadTestsFromTestCase(F3DecoderControls).run(result)
+        if result.wasSuccessful() and not result.skipped and not g.QUARANTINE:
+            unittest.TestSuite(F3WindowsControls(name) for name in (
+                "test_private_file_identity_is_stable",
+                "test_actual_return_with_withheld_delivery",
+                "test_controller_death_during_blocking_native_call",
+                "test_controller_death_after_returned_target")).run(result)
+    report = {"scope": "G4-F3 NONPRIVILEGED CONTROLS" if args.f3 else "G4-F2 NONPRIVILEGED CONTROLS" if (args.f2_safety or args.f2_image)
               else "G4-F1 NONPRIVILEGED CONTROLS", "capability_proof": False,
               "python": sys.version, "platform": sys.platform, "host": list(sys.getwindowsversion()),
               "executed": result.testsRun, "skipped": len(result.skipped), "records": result.records,
               "observations": g.OBSERVATIONS, "unresolved_io": len(g.QUARANTINE),
               "safety_gate_passed": g.SAFETY_PASSED,
+              "runtime_applicability": g.runtime_applicability(),
               "proof_cells": dict.fromkeys(g.PRIVILEGED, "NOT_RUN")}
     print(g.canonical(report).decode("ascii"))
     return 0 if result.wasSuccessful() and not result.skipped and not g.QUARANTINE else 1

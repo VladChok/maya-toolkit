@@ -228,7 +228,7 @@ def validate_causal_evidence(record):
         exact_keys(event, ("provider", "version", "width", "opcode", "qpc", "irp",
                            "ttid", "pid", "birth", "target", "status"), "etw event")
         require(event["provider"] == contract()["etw"]["file_provider"]
-                and type(event["version"]) is int and event["version"] == 2
+                and type(event["version"]) is int and event["version"] in (2, 3)
                 and event["width"] == 64, "etw: unreviewed schema")
         require(type(event["qpc"]) is int and type(event["irp"]) is int
                 and 0 < event["irp"] < 2**64, "etw: event fields")
@@ -258,6 +258,219 @@ def validate_causal_evidence(record):
     return {"status": "METADATA_VALIDATED", "source": record["source"],
             "capability_proof": False, "pre": "PRE_ENTRY",
             "post": "RETURNED_DELIVERY_PENDING"}
+
+
+# F3 classic kernel FileIo decoder. Layout offsets are derived from the
+# Microsoft PerfView KernelTraceEventParser (FileIOCreate/FileIOOpEnd):
+# v2 amd64: Irp(0), TTID pointer slot(8), FileObject(16), options(24),
+# attributes(28), share(32), UTF16 path(36).
+# v3 amd64: Irp(0), FileObject(8), TTID DWORD(16), options(20),
+# attributes(24), share(28), UTF16 path(32). OpEnd is <QQI> for both.
+# This is a decoder/metadata validator, not a logger or provenance authority.
+FILEIO_GUID = "90cbdc39-4a3e-11d1-84f4-0000f80464e3"
+
+
+def integer(value, low, high, reason):
+    require(type(value) is int and low <= value <= high, reason)
+
+
+def decode_file_io(header, payload):
+    exact_keys(header, ("provider", "version", "flags", "opcode", "qpc",
+                        "header_pid", "header_tid", "boot", "record_id", "origin"), "ETW header")
+    require(header["provider"] == FILEIO_GUID, "ETW: classic FileIo provider")
+    integer(header["version"], 2, 3, "ETW: unsupported version")
+    integer(header["flags"], 0, 65535, "ETW: header flags")
+    integer(header["opcode"], 0, 255, "ETW: opcode type")
+    # Classic and explicitly 64-bit, never infer width from Python's process.
+    require(header["flags"] in (0x140, 0x150), "ETW: classic/64-bit header required")
+    require(header["opcode"] in (64, 76), "ETW: unsupported opcode")
+    integer(header["qpc"], 1, 2**63 - 1, "ETW: QPC")
+    for key in ("header_pid", "header_tid"):
+        integer(header[key], 0, 2**32 - 1, "ETW: header ID")
+    require(type(header["boot"]) is str and 0 < len(header["boot"]) <= 128,
+            "ETW: boot binding")
+    require(type(header["record_id"]) is str and 0 < len(header["record_id"]) <= 128,
+            "ETW: record identity")
+    require(header["origin"] in ("SYNTHETIC_CONTROL", "NATIVE_CALLBACK_UNATTESTED"),
+            "ETW: origin")
+    require(type(payload) is bytes and 0 < len(payload) <= 65536, "ETW: payload cap")
+    result = dict(header, width=64, raw_sha256=hashlib.sha256(payload).hexdigest(),
+                  raw_bytes=len(payload), ttid=None, file_object=None, open_path=None,
+                  options=None, attributes=None, share=None, extra=None, status=None)
+    if header["opcode"] == 64:
+        layout = "<QQQIII" if header["version"] == 2 else "<QQIIII"
+        offset = struct.calcsize(layout)
+        require(len(payload) >= offset + 2 and (len(payload) - offset) % 2 == 0,
+                "ETW: Create length")
+        fields = struct.unpack_from(layout, payload)
+        if header["version"] == 2:
+            irp, ttid, file_object, options, attributes, share = fields
+        else:
+            irp, file_object, ttid, options, attributes, share = fields
+        integer(ttid, 1, 2**32 - 1, "ETW: payload TTID")
+        integer(file_object, 1, 2**64 - 1, "ETW: FileObject")
+        tail = payload[offset:]
+        require(tail[-2:] == b"\0\0", "ETW: unterminated path")
+        try:
+            name = tail[:-2].decode("utf-16-le", errors="strict")
+        except UnicodeError as exc:
+            raise Refusal("ETW: invalid UTF16") from exc
+        require(name and "\0" not in name and len(name) <= 8192, "ETW: path")
+        result.update(ttid=ttid, file_object=file_object, open_path=name,
+                      options=options, attributes=attributes, share=share)
+    else:
+        require(len(payload) == 20, "ETW: OpEnd length")
+        irp, extra, status = struct.unpack("<QQI", payload)
+        # OpEnd does not contain the causal thread/path; never manufacture them
+        # from header IDs or copy a later Create event into the raw record.
+        result.update(extra=extra, status=status)
+    integer(irp, 1, 2**64 - 1, "ETW: IRP")
+    result["irp"] = irp
+    return result
+
+
+class Guid(C.Structure):
+    _fields_ = [("d1", U32), ("d2", U16), ("d3", U16), ("d4", C.c_ubyte * 8)]
+
+    def string(self):
+        b = bytes(self.d4)
+        return "%08x-%04x-%04x-%02x%02x-%s" % (
+            self.d1, self.d2, self.d3, b[0], b[1], b[2:].hex())
+
+
+class EventDescriptor(C.Structure):
+    _fields_ = [("id", U16), ("version", C.c_ubyte), ("channel", C.c_ubyte),
+                ("level", C.c_ubyte), ("opcode", C.c_ubyte), ("task", U16),
+                ("keyword", C.c_uint64)]
+
+
+class EventHeader(C.Structure):
+    _fields_ = [("size", U16), ("header_type", U16), ("flags", U16), ("property", U16),
+                ("tid", U32), ("pid", U32), ("timestamp", C.c_int64),
+                ("provider", Guid), ("descriptor", EventDescriptor),
+                ("cpu_time", C.c_uint64), ("activity", Guid)]
+
+
+class EventRecord(C.Structure):
+    _fields_ = [("header", EventHeader), ("buffer_context", U32),
+                ("extended_count", U16), ("user_length", U16),
+                ("extended_data", PTR), ("user_data", PTR), ("user_context", PTR)]
+
+
+def copy_file_io_record(record, boot, record_id, origin="NATIVE_CALLBACK_UNATTESTED"):
+    """Adapter for a trusted EVENT_RECORD callback lifetime; no raw JSON pointers.
+
+    Copies bounded UserData before returning to the callback. No StartTrace,
+    OpenTrace, ProcessTrace or privileged logger is invoked by this source.
+    Extended payloads/schemas are rejected pending separate implementation.
+    """
+    require(type(record) is EventRecord and C.sizeof(EventHeader) == 80
+            and C.sizeof(EventRecord) == 112, "ETW: EVENT_RECORD ABI")
+    require(record.header.size == 80 and record.extended_count == 0,
+            "ETW: header/extended schema")
+    require(0 < record.user_length <= 65536 and record.user_data, "ETW: callback length")
+    header = {"provider": record.header.provider.string(),
+              "version": int(record.header.descriptor.version), "flags": int(record.header.flags),
+              "opcode": int(record.header.descriptor.opcode), "qpc": int(record.header.timestamp),
+              "header_pid": int(record.header.pid), "header_tid": int(record.header.tid),
+              "boot": boot, "record_id": record_id, "origin": origin}
+    return decode_file_io(header, C.string_at(record.user_data, record.user_length))
+
+
+def correlate_file_io(events, attempt, thread, target, loss, drained, observed_qpc):
+    """Pair by IRP/QPC within one thread generation and frozen target identity.
+
+    Arrival order is irrelevant. Temporally reversed events, reuse/duplicates,
+    missing events, loss or uncertain bindings refuse. Even valid input is
+    UNATTESTED: no synthetic/callback label can authorize a capability PASS.
+    """
+    exact_keys(attempt, ("id", "entry", "break", "witness", "release", "returned"), "ETW attempt")
+    exact_keys(thread, ("pid", "birth", "tid", "start", "end", "boot"), "ETW thread")
+    exact_keys(target, ("volume", "file_id", "nt_path", "identity_digest"), "ETW target")
+    exact_keys(loss, ("events", "log_buffers", "realtime_buffers"), "ETW loss")
+    require(all(type(v) is int and v == 0 for v in loss.values()) and drained is True,
+            "ETW: loss or incomplete drain")
+    require(type(events) is list and 0 < len(events) <= 4096, "ETW: event count")
+    encoded_total = 0
+    require(type(attempt["id"]) is str and attempt["id"], "ETW: attempt identity")
+    for k in ("entry", "break", "witness", "release"):
+        integer(attempt[k], 1, 2**63 - 1, "ETW: attempt clock")
+    if attempt["returned"] is not None:
+        integer(attempt["returned"], 1, 2**63 - 1, "ETW: native return")
+    for k in ("pid", "tid"):
+        integer(thread[k], 1, 2**32 - 1, "ETW: thread ID")
+    for k in ("birth", "start", "end"):
+        integer(thread[k], 1, 2**63 - 1, "ETW: thread generation")
+    require(type(thread["boot"]) is str and thread["boot"], "ETW: thread boot")
+    integer(target["volume"], 1, 2**64 - 1, "ETW: volume")
+    require(type(target["file_id"]) is str and re.fullmatch(r"[0-9a-f]{32}", target["file_id"]),
+            "ETW: file identity")
+    require(type(target["nt_path"]) is str and target["nt_path"].startswith("\\Device\\"),
+            "ETW: frozen NT path")
+    require(target["identity_digest"] == digest({k: target[k] for k in ("volume", "file_id", "nt_path")}),
+            "ETW: target binding")
+    require(thread["start"] <= attempt["entry"] <= attempt["break"] <= attempt["witness"]
+            < attempt["release"] <= thread["end"], "ETW: witness interval")
+    require(attempt["returned"] is None or attempt["release"] <= attempt["returned"] <= thread["end"],
+            "ETW: completion before interval")
+    seen, fingerprints, begins = set(), set(), []
+    for e in events:
+        exact_keys(e, ("provider", "version", "flags", "opcode", "qpc", "header_pid", "header_tid",
+                       "boot", "record_id", "origin", "width", "raw_sha256", "raw_bytes", "ttid",
+                       "file_object", "open_path", "options", "attributes", "share", "extra",
+                       "status", "irp"), "decoded ETW record")
+        require(type(e["raw_sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", e["raw_sha256"])
+                and type(e["record_id"]) is str and len(e["record_id"]) <= 128
+                and type(e["boot"]) is str and len(e["boot"]) <= 128
+                and e["origin"] in ("SYNTHETIC_CONTROL", "NATIVE_CALLBACK_UNATTESTED"),
+                "ETW: decoded fields")
+        require(e["open_path"] is None or (type(e["open_path"]) is str
+                                          and len(e["open_path"]) <= 8192), "ETW: path cap")
+        integer(e["qpc"], 1, 2**63 - 1, "ETW: decoded QPC")
+        integer(e["irp"], 1, 2**64 - 1, "ETW: decoded IRP")
+        encoded_total += len(canonical(e))
+        require(encoded_total <= MAX_EVIDENCE, "ETW: evidence cap")
+        require(e["boot"] == thread["boot"] and e["provider"] == FILEIO_GUID
+                and e["version"] in (2, 3) and e["width"] == 64,
+                "ETW: schema/boot")
+        require(e["record_id"] not in seen, "ETW: duplicate record")
+        seen.add(e["record_id"])
+        signature = (e["opcode"], e["qpc"], e["raw_sha256"])
+        require(signature not in fingerprints, "ETW: duplicate payload event")
+        fingerprints.add(signature)
+        if e["opcode"] == 64 and (e["ttid"] == thread["tid"]
+                                  and e["open_path"] == target["nt_path"]
+                                  and attempt["entry"] <= e["qpc"] <= attempt["break"]):
+            begins.append(e)
+    require(len(begins) == 1, "ETW: missing/ambiguous creator thread/target Create")
+    begin = begins[0]
+    # No IRP reuse can be hidden inside this complete bounded attempt view.
+    paired = [e for e in events if e["irp"] == begin["irp"]]
+    require(len(paired) == 2 and sum(e["opcode"] == 64 for e in paired) == 1,
+            "ETW: missing/duplicated/reused IRP")
+    ends = [e for e in paired if e["opcode"] == 76]
+    require(len(ends) == 1 and ends[0]["ttid"] is None and ends[0]["open_path"] is None,
+            "ETW: missing or invented OpEnd attribution")
+    end = ends[0]
+    require(attempt["release"] <= end["qpc"] <= thread["end"]
+            and (attempt["returned"] is None or end["qpc"] <= attempt["returned"]),
+            "ETW: temporally reordered/completed interval")
+    return {"status": "CORRELATION_VALIDATED_UNATTESTED", "attempt": attempt["id"],
+            "irp": begin["irp"], "creator": {k: thread[k] for k in ("pid", "birth", "tid")},
+            "target_digest": target["identity_digest"], "begin_qpc": begin["qpc"],
+            "end_qpc": end["qpc"],
+            "native_state": classify_native(attempt["entry"], attempt["returned"], observed_qpc),
+            "kernel_pending_proven": False, "capability_proof": False}
+
+
+def runtime_applicability(version=None):
+    current = tuple(sys.version_info[:3]) if version is None else tuple(version)
+    return {"running_version": list(current), "pinned_version": [3, 13, 15],
+            "version_pin_matches": current == (3, 13, 15),
+            "controls_version_admitted": current in ((3, 12, 14), (3, 13, 15)),
+            "f0_environment_ready": False,
+            "reason": "A version match does not attest the complete F0 runtime/environment or authorize ETW."}
+
 
 
 @dataclass
@@ -378,6 +591,9 @@ class Win:
             "GetProcessId": (U32, [p]), "GetProcessTimes": (b, [p, p, p, p, p]),
             "QueryFullProcessImageNameW": (b, [p, U32, w, p]),
             "GetCurrentProcess": (p, []), "GetCurrentThread": (p, []),
+            "GetCurrentThreadId": (U32, []),
+            "GetFileInformationByHandleEx": (b, [p, I32, p, U32]),
+            "GetFinalPathNameByHandleW": (U32, [p, w, U32, U32]),
             "OpenProcess": (p, [U32, b, U32]), "GetExitCodeProcess": (b, [p, p]),
             "CreateNamedPipeW": (p, [w, U32, U32, U32, U32, U32, U32, p]),
             "ConnectNamedPipe": (b, [p, p]),
@@ -635,7 +851,7 @@ def atomic_create(win, image, argv, cwd, jobs, inherited=(), ledger=None, enteri
 
 
 def new_job(win, limit):
-    require(limit in (1, 2), "Job: actor cap")
+    require(limit in (1, 2, 3), "Job: actor cap")
     job = win.handle(win.k.CreateJobObjectW(None, None))
     try:
         limits = JobLimits()
@@ -977,7 +1193,8 @@ class SharedCall(C.Structure):
                 ("returned_qpc", C.c_int64), ("target_handle", C.c_uint64),
                 ("target_birth", C.c_uint64), ("target_pid", U32),
                 ("native_winerror", U32), ("worker_error", U32),
-                ("target_handles_closed", U32), ("finish_qpc", C.c_int64)]
+                ("target_handles_closed", U32), ("finish_qpc", C.c_int64),
+                ("creator_tid", U32), ("delivery_qpc", C.c_int64)]
 
 
 
@@ -1088,8 +1305,8 @@ class PrivateRuntime:
             directory.rmdir()
 
 
-def run_supervised_call(win, root, kind, runtime=None):
-    require(kind in ("blocking_file", "returned_hang", "image"), "experiment: fixed mode")
+def run_supervised_call(win, root, kind, runtime=None, death_observer=None):
+    require(kind in ("blocking_file", "returned_hang", "image", "delayed_delivery"), "experiment: fixed mode")
     if kind == "image":
         require(SAFETY_PASSED and isinstance(runtime, PrivateRuntime) and runtime.executed,
                 "experiment: safety gate")
@@ -1109,7 +1326,7 @@ def run_supervised_call(win, root, kind, runtime=None):
         view = win.k.MapViewOfFile(mapping.raw, 0xF001F, 0, 0, 4096)
         require(view, "experiment: mapping")
         state = SharedCall.from_address(view)
-        for name in ("ready", "start", "entry", "returned", "stop"):
+        for name in ("ready", "start", "entry", "returned", "stop", "delivery"):
             events[name] = win.event()
         roles = {"target_job": target_job, "mapping": mapping, **events}
         inherited = {}
@@ -1144,7 +1361,8 @@ def run_supervised_call(win, root, kind, runtime=None):
         require(win.wait(events["ready"].raw, Deadline.after(2)), "experiment: creator not ready")
         record["ready_qpc"] = state.ready_qpc
         start_at = time.monotonic()
-        stop_at = start_at + contract()["f2"]["stop_after_seconds"]
+        stop_at = start_at + (contract()["f2"]["stop_after_seconds"] if death_observer is None
+                              else contract()["f3"]["controller_death_seconds"])
         win.check(win.k.SetEvent(events["start"].raw))
         require(win.wait(events["entry"].raw, Deadline.after(0.5)), "experiment: entry not observed")
         record["entry_observed_qpc"] = qpc(win)
@@ -1166,6 +1384,19 @@ def run_supervised_call(win, root, kind, runtime=None):
                         win.check(win.k.IsProcessInJob(target.raw, job.raw, C.byref(owned)))
                         require(owned.value == 1, "experiment: atomic target " + label)
                     record["target_creation_time_jobs"] = True
+            if death_observer is not None and not death_observer[0].ready:
+                observed, ready_event = death_observer
+                eligible = target is not None if kind == "returned_hang" else (
+                    guard is not None and guard.record.get("ack_required") is True)
+                if eligible:
+                    observed.creator_handle = actor.raw
+                    observed.target_handle = 0 if target is None else target.raw
+                    observed.entry_qpc = state.entry_qpc
+                    observed.returned_qpc = state.returned_qpc
+                    observed.creator_tid = state.creator_tid
+                    observed.guard_ack_required = bool(guard is not None and guard.record.get("ack_required"))
+                    observed.ready = 1
+                    win.check(win.k.SetEvent(ready_event))
             # Image ACK/release is an intervention before the fixed STOP
             # deadline, so native return can be recorded without extending STOP.
             if kind == "image" and not guard.file.closed and time.monotonic() >= (
@@ -1218,7 +1449,8 @@ def run_supervised_call(win, root, kind, runtime=None):
                 record.update(native_return_qpc=state.returned_qpc or None,
                               native_winerror=state.native_winerror if state.returned_qpc else None,
                               worker_error=state.worker_error,
-                              worker_closed_target_handles=bool(state.target_handles_closed))
+                              worker_closed_target_handles=bool(state.target_handles_closed),
+                              creator_tid=state.creator_tid, result_delivery_qpc=state.delivery_qpc or None)
             record["cleanup_complete"] = not stop_errors
             if stop_errors:
                 root.preserve = True
@@ -1240,10 +1472,16 @@ def run_supervised_call(win, root, kind, runtime=None):
     if kind == "blocking_file":
         require(record.get("guard", {}).get("ack_required") is True
                 and not record["returned_before_stop"], "safety: blocking native control")
-    elif kind == "returned_hang":
+    elif kind in ("returned_hang", "delayed_delivery"):
         require(record.get("target_creation_time_jobs") is True
                 and record["returned_before_stop"] and record["native_winerror"] == 0,
                 "safety: returned target ownership")
+        record["native_state"] = classify_native(record["entry_qpc"], record["native_return_qpc"],
+                                                 record["stop_qpc"])
+        if kind == "delayed_delivery":
+            require(record["result_delivery_qpc"] is None
+                    and record["native_state"] == "RETURNED_DELIVERY_PENDING",
+                    "classification: returned call is not pending")
     else:
         record["outcome"] = ("ACK_REQUIRED_IMAGE_BREAK" if record.get("guard", {}).get("ack_required")
                              else "NO_ACK_REQUIRED_IMAGE_BREAK_OBSERVED")
@@ -1256,10 +1494,10 @@ def creator_fixture(win):
     """One fixed native call, then a bounded delivery hang. No target resume."""
     spec = strict_json((Path.cwd() / "experiment.json").read_bytes())
     exact_keys(spec, ("kind", "handles", "image", "creator_pid", "fixed_target_argv"), "creator spec")
-    require(spec["kind"] in ("blocking_file", "returned_hang", "image"), "creator: kind")
+    require(spec["kind"] in ("blocking_file", "returned_hang", "image", "delayed_delivery"), "creator: kind")
     require(spec["fixed_target_argv"] == ["-I", "-S", "-B", "-c", "pass"], "creator: argv")
     handles = spec["handles"]
-    exact_keys(handles, ("target_job", "mapping", "ready", "start", "entry", "returned", "stop"),
+    exact_keys(handles, ("target_job", "mapping", "ready", "start", "entry", "returned", "stop", "delivery"),
                "creator handles")
     view = win.k.MapViewOfFile(handles["mapping"], 0xF001F, 0, 0, 4096)
     require(view, "creator: mapping")
@@ -1270,6 +1508,7 @@ def creator_fixture(win):
         win.check(win.k.SetEvent(handles["ready"]))
         require(win.wait(handles["start"], Deadline.after(2)), "creator: start deadline")
         def entering():
+            state.creator_tid = win.k.GetCurrentThreadId()
             state.entry_qpc = qpc(win)
             win.check(win.k.SetEvent(handles["entry"]))
         def returned(pi, error, ok):
@@ -1301,7 +1540,11 @@ def creator_fixture(win):
                                Path.cwd(), [handles["target_job"]],
                                entering=entering, returned=returned)
             process, primary = win.handle(pi.process), win.handle(pi.thread)
-        win.wait(handles["stop"], Deadline.after(5))
+        if spec["kind"] == "delayed_delivery":
+            if win.wait(handles["delivery"], Deadline.after(5)):
+                state.delivery_qpc = qpc(win)
+        else:
+            win.wait(handles["stop"], Deadline.after(5))
     except BaseException:
         state.worker_error = 1
         raise
@@ -1314,6 +1557,126 @@ def creator_fixture(win):
         win.k.UnmapViewOfFile(view)
         for raw in handles.values():
             win.handle(raw).close()
+
+
+
+class FileIdInfo(C.Structure):
+    _fields_ = [("volume", C.c_uint64), ("file_id", C.c_ubyte * 16)]
+
+
+def capture_private_target(win, root):
+    require(isinstance(root, Disposable), "target: private root")
+    path = root.file("fixture.bin")
+    with win.handle(win.k.CreateFileW(str(path), 0x80 | 0x100000, 7, None, 3,
+                                     0x200000 | 0x80, None)) as handle:
+        tag = (U32 * 2)()
+        win.check(win.k.GetFileInformationByHandleEx(handle.raw, 9, tag, C.sizeof(tag)))
+        require(not tag[0] & 0x400, "target: reparse")
+        info = FileIdInfo()
+        win.check(win.k.GetFileInformationByHandleEx(handle.raw, 18, C.byref(info), C.sizeof(info)))
+        name = C.create_unicode_buffer(32768)
+        n = win.k.GetFinalPathNameByHandleW(handle.raw, name, len(name), 2)
+        require(0 < n < len(name), "target: NT identity path")
+        result = {"volume": info.volume, "file_id": bytes(info.file_id).hex(), "nt_path": name.value}
+        result["identity_digest"] = digest(result)
+        return result
+
+
+class DeathObservation(C.Structure):
+    _fields_ = [("creator_handle", C.c_uint64), ("target_handle", C.c_uint64),
+                ("entry_qpc", C.c_int64), ("returned_qpc", C.c_int64),
+                ("creator_tid", U32), ("guard_ack_required", U32), ("ready", U32)]
+
+
+def controller_death_fixture(win, mapping_handle, ready_event, profile):
+    require(profile in ("blocking_file", "returned_hang"), "death fixture: fixed profile")
+    view = win.k.MapViewOfFile(mapping_handle, 0xF001F, 0, 0, 4096)
+    require(view, "death fixture: mapping")
+    # This borrowed workspace is exclusively the observer's freshly created
+    # disposable cwd, selected only by the fixed fixture bootstrap.
+    root = object.__new__(Disposable)
+    root.path, root.preserve = Path.cwd().absolute(), False
+    require(root.path.name.startswith("toolvault-g4-control-"), "death fixture: private cwd")
+    try:
+        run_supervised_call(win, root, profile,
+                            death_observer=(DeathObservation.from_address(view), ready_event))
+    finally:
+        win.k.UnmapViewOfFile(view)
+        win.handle(mapping_handle).close()
+        win.handle(ready_event).close()
+
+
+def check_controller_death(win, root, profile):
+    """Kill one fixed controller by its retained handle, observe kernel cleanup.
+
+    The outside observer retains process handles, never duplicates the inner
+    Job handles; therefore it cannot keep the controller's kill-on-close Job
+    alive. No explicit descendant termination occurs in the success path.
+    """
+    require(profile in ("blocking_file", "returned_hang"), "death control: profile")
+    job = mapping = ready = actor = primary = creator = target = None
+    copies, view = [], None
+    ledger = {"control": "F3_CONTROLLER_DEATH_" + profile.upper(),
+              "capability_proof": False, "explicit_descendant_termination": False,
+              "cleanup_complete": False}
+    try:
+        job = new_job(win, 3)
+        mapping = win.handle(win.k.CreateFileMappingW(C.c_void_p(-1), None, 4, 0, 4096, None))
+        view = win.k.MapViewOfFile(mapping.raw, 0xF001F, 0, 0, 4096)
+        require(view, "death control: mapping")
+        state = DeathObservation.from_address(view)
+        ready = win.event()
+        copies = [duplicate(win, h.raw, inherit=True) for h in (mapping, ready)]
+        fixture = Path(__file__).parent / "offline_tests" / "owned_process_fixture.py"
+        argv = [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(fixture), "controller",
+                str(copies[0].raw), str(copies[1].raw), profile]
+        bootstrap = {}
+        pi = atomic_create(win, Path(sys.executable), argv, root.path, [job.raw],
+                           [h.raw for h in copies], bootstrap)
+        actor, primary = win.handle(pi.process), win.handle(pi.thread)
+        for h in copies:
+            h.close()
+        ledger.update(controller=native_instance(win, actor.raw), bootstrap=bootstrap)
+        win.check(win.k.ResumeThread(primary.raw) == 1)
+        require(win.wait(ready.raw, Deadline.after(2)), "death control: no owned readiness")
+        require(state.ready == 1 and state.creator_handle, "death control: ownership ledger")
+        creator = duplicate(win, state.creator_handle, actor.raw, access=0x1000 | 0x100000)
+        ledger["creator"] = native_instance(win, creator.raw)
+        if state.target_handle:
+            target = duplicate(win, state.target_handle, actor.raw, access=0x1000 | 0x100000)
+            ledger["target"] = native_instance(win, target.raw)
+        require((profile == "returned_hang" and target is not None and state.returned_qpc > 0)
+                or (profile == "blocking_file" and target is None
+                    and state.guard_ack_required == 1 and state.returned_qpc == 0),
+                "death control: wrong native branch")
+        ledger.update(entry_qpc=state.entry_qpc, native_return_qpc=state.returned_qpc or None,
+                      creator_tid=state.creator_tid, guard_ack_required=bool(state.guard_ack_required),
+                      death_request_qpc=qpc(win))
+        # Terminate ONLY the controller. Its own last Job handle closes on death.
+        win.check(win.k.TerminateProcess(actor.raw, 0xE053))
+        deadline = Deadline.after(contract()["f3"]["cleanup_seconds"])
+        for h, label in ((actor, "controller"), (creator, "creator"), (target, "target")):
+            if h is not None:
+                require(win.wait(h.raw, deadline), "death control: " + label + " exit unproved")
+                ledger[label + "_exit_observed"] = True
+        require(job_active(win, job.raw) == 0, "death control: descendant domain not empty")
+        ledger.update(outer_job_active_final=0, cleanup_complete=True, cleanup_qpc=qpc(win))
+    finally:
+        if not ledger["cleanup_complete"]:
+            root.preserve = True
+            ledger["explicit_descendant_termination"] = True
+            if job is not None:
+                win.check(win.k.TerminateJobObject(job.raw, 0xE054))
+                if actor is not None:
+                    win.wait(actor.raw, Deadline.after(2))
+        if view:
+            win.check(win.k.UnmapViewOfFile(view))
+        for h in (target, creator, primary, actor, *copies, ready, mapping, job):
+            if h is not None:
+                h.close()
+        ledger["observer_handles_closed"] = True
+        OBSERVATIONS.append(ledger)
+    return ledger
 
 
 
