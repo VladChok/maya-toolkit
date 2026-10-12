@@ -194,6 +194,41 @@ class NativeLauncherTests(unittest.TestCase):
                 identity.probe(foreign.getsockname()[1], 2147483647, "forged")
         self.assertEqual(caught.exception.status, "foreign_listener")
 
+    def test_n3_forged_ready_matching_foreign_health_and_static(self):
+        foreign = self.adapter()
+        self.assertEqual(foreign.open_catalog().status, L.READY)
+        foreign_port = foreign._port
+        self.assertEqual(request(foreign_port)[0], 200)
+        self.assertEqual(request(foreign_port, path="/")[1], (ROOT / "toolvault/ui/registry.html").read_bytes())
+        code = ('import json,sys,os; nonce=sys.stdin.buffer.readline().decode().strip(); '
+                'print("TOOLVAULT-NATIVE-READY " + json.dumps(dict(v=1,nonce=nonce,pid=os.getpid(),'
+                f'port={foreign_port},api="0.1")),flush=True); sys.stdin.buffer.read()')
+        forged_opener = mock.Mock(return_value=True)
+        forged = self.adapter(spawn=lambda argv, **kw: owned_script(code, **kw), opener=forged_opener)
+        self.assertEqual(forged.open_catalog().status, L.FOREIGN_LISTENER)
+        forged_opener.assert_not_called()
+        self.assertIsNone(foreign._child.poll())
+
+    def test_t1_injected_identity_failures_cleanup_without_opener(self):
+        for status, expected in (("unhealthy", L.UNHEALTHY), ("registry_unavailable", L.REGISTRY_UNAVAILABLE),
+                                 ("foreign_listener", L.FOREIGN_LISTENER), ("identity_mismatch", L.IDENTITY_MISMATCH)):
+            with self.subTest(status=status):
+                opener = mock.Mock(return_value=True)
+                adapter = self.adapter(opener=opener, probe=mock.Mock(side_effect=identity.IdentityError(status)))
+                self.assertEqual(adapter.open_catalog().status, expected)
+                self.assertIsNone(adapter._child)
+                opener.assert_not_called()
+
+    def test_s4_stderr_retention_bounded_and_reader_cleanup(self):
+        code = ('import sys,os,json; nonce=sys.stdin.buffer.readline().decode().strip(); '
+                'sys.stderr.buffer.write(b"x"*100000); sys.stderr.buffer.flush(); '
+                'print("TOOLVAULT-NATIVE-READY " + json.dumps(dict(v=1,nonce=nonce,pid=os.getpid(),port=12000,api="0.1")),flush=True); '
+                'sys.stdin.buffer.read()')
+        adapter = self.adapter(spawn=lambda argv, **kw: owned_script(code, **kw), probe=lambda *a, **kw: None)
+        self.assertEqual(adapter.open_catalog().status, L.READY)
+        self.assertEqual(len(adapter._stderr), 65536)
+        self.check_cleanup(adapter)
+
     def test_n3_duplicate_and_wildcard_listeners_fail_closed(self):
         row = identity.Listener("127.0.0.1", 20000, 100)
         for conflict in (row, identity.Listener("0.0.0.0", 20000, 100),
@@ -246,13 +281,73 @@ print(json.dumps(observed),flush=True)
         child = subprocess.run([sys.executable, "-I", "-B", "-c", code, str(adapter._port)],
                                capture_output=True, timeout=10, check=True)
         observed = json.loads(child.stdout)
-        if os.name == "nt":
-            self.assertTrue(all(row["blocked"] for row in observed), observed)
-        else:
-            # Linux can bind a disjoint IPv6-only endpoint; overlapping endpoints
-            # are all required to fail here (dualstack is explicitly enabled).
-            self.assertTrue(all(row["blocked"] for row in observed), observed)
-        print("NATIVE-SECURITY", json.dumps({"proof": "N-3-exclusive-bind", "os": sys.platform, "attempts": observed}))
+        exact = [row for row in observed if row["address"] == "127.0.0.1"]
+        self.assertTrue(all(row["blocked"] for row in exact), observed)
+        # Windows documented specific-exclusive semantics permit wildcard binds
+        # excluding the occupied address. Probe the effective endpoint separately;
+        # do not mistake whole-port exclusion for the approved loopback contract.
+        competitor_code = r"""
+import json,socket,sys,threading
+family=int(sys.argv[1]); address=sys.argv[2]; port=int(sys.argv[3])
+s=socket.socket(family,socket.SOCK_STREAM)
+if family==socket.AF_INET6: s.setsockopt(socket.IPPROTO_IPV6,socket.IPV6_V6ONLY,0)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+try:
+    s.bind((address,port)); s.listen()
+except OSError as exc:
+    print(json.dumps(dict(bound=False,errno=exc.errno)),flush=True)
+    raise SystemExit(0)
+print(json.dumps(dict(bound=True)),flush=True)
+# Respond with distinguishable content if any connection reaches this socket.
+def serve():
+    while True:
+        conn,_=s.accept()
+        with conn:
+            conn.recv(8192)
+            conn.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 7\r\nConnection: close\r\n\r\nFOREIGN')
+threading.Thread(target=serve,daemon=True).start()
+sys.stdin.buffer.read()
+s.close()
+"""
+        routing = []
+        for family, address in ((socket.AF_INET, "0.0.0.0"), (socket.AF_INET6, "::")):
+            competitor = subprocess.Popen([sys.executable, "-I", "-B", "-c", competitor_code,
+                         str(family), address, str(adapter._port)], stdin=subprocess.PIPE,
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            try:
+                rows = []
+                reader = threading.Thread(target=lambda: rows.append(competitor.stdout.readline(512)))
+                reader.start(); reader.join(5)
+                if reader.is_alive():
+                    competitor.kill(); competitor.wait(3); reader.join(2)
+                    self.fail("competitor did not report bind")
+                binding = json.loads(rows[0])
+                if binding["bound"]:
+                    # Competing listener is live while real GETs address127.0.0.1.
+                    for path in ("/api/v1/health", "/"):
+                        status, body = request(adapter._port, path=path)
+                        self.assertEqual(status, 200)
+                        self.assertNotEqual(body, b"FOREIGN")
+                        if path == "/":
+                            self.assertEqual(body, (ROOT / "toolvault/ui/registry.html").read_bytes())
+                        else:
+                            self.assertEqual(json.loads(body)["status"], "ok")
+                    with self.assertRaises(identity.IdentityError) as caught:
+                        identity.verify_listener(adapter._port, adapter._child.pid)
+                    self.assertEqual(caught.exception.status, "foreign_listener")
+                    routing.append(dict(address=address, wildcard_bound=True,
+                                        loopback_served_by_owned_child=True, detector="foreign_listener"))
+                else:
+                    self.assertIn(binding["errno"], (13, 98, 10048, 10013))
+                    routing.append(dict(address=address, wildcard_bound=False))
+            finally:
+                if competitor.poll() is None:
+                    competitor.stdin.close()
+                    competitor.wait(3)
+                for pipe in (competitor.stdin, competitor.stdout, competitor.stderr):
+                    pipe.close()
+        print("NATIVE-SECURITY", json.dumps({"proof": "N-3-exclusive-effective-endpoint", "os": sys.platform,
+                                             "bind_attempts": observed, "routing": routing}))
 
     def test_n4_repeated_open_focus_debounce_one_child(self):
         clock = mock.Mock(return_value=100.0)
@@ -375,10 +470,56 @@ threading.Event().wait()
         print("NATIVE-SECURITY", json.dumps({"proof": "N-6-parent-killed", "os": sys.platform,
               "terminated": True, "listener_absent": True}))
 
+    def test_n6_parent_killed_while_child_suspended_in_job(self):
+        if os.name != "nt":
+            guard = jobguard.JobGuard()
+            self.assertFalse(guard.supported)
+            self.assertIsNone(guard.handle)
+            guard.close()
+            return  # explicit unsupported contract, no Windows proof claimed
+        code = r"""
+import json,sys,threading
+from pathlib import Path
+from toolvault.maya_native.jobguard import JobGuard,spawn_owned
+from toolvault.maya_native.launcher import minimal_environment
+guard=JobGuard()
+def before_resume(child,job):
+    print(json.dumps(dict(pid=child.pid,suspended=child.suspended,in_job=job.contains(child))),flush=True)
+    threading.Event().wait()
+spawn_owned([sys.executable,'-I','-B','-c','raise SystemExit(91)'],cwd=sys.argv[1],env=minimal_environment(),guard=guard,before_resume=before_resume)
+"""
+        parent = subprocess.Popen([sys.executable, "-B", "-c", code, str(ROOT)], cwd=ROOT,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        def cleanup():
+            if parent.poll() is None:
+                parent.kill()
+            parent.wait(5)
+            parent.stdout.close(); parent.stderr.close()
+        self.addCleanup(cleanup)
+        lines = []
+        reader = threading.Thread(target=lambda: lines.append(parent.stdout.readline(1024)))
+        reader.start(); reader.join(10)
+        if reader.is_alive():
+            parent.kill(); parent.wait(5); reader.join(2)
+            self.fail("suspended phase proof unavailable")
+        row = json.loads(lines[0])
+        self.assertTrue(row["suspended"])
+        self.assertTrue(row["in_job"])
+        api = jobguard._api()
+        api.OpenProcess.argtypes = [ctypes.c_ulong, ctypes.c_int, ctypes.c_ulong]
+        api.OpenProcess.restype = ctypes.c_void_p
+        handle = api.OpenProcess(0x100000, False, row["pid"])
+        self.assertTrue(handle)
+        self.addCleanup(api.CloseHandle, handle)
+        parent.kill(); parent.wait(5)
+        self.assertEqual(api.WaitForSingleObject(handle, 5000), 0)
+        print("NATIVE-SECURITY", json.dumps({"proof": "N-6-parent-killed-before-resume", "os": sys.platform,
+                                          "in_job_before_execution": True, "terminated": True}))
+
     def test_n7_unicode_root_temp_store_paths(self):
-        with tempfile.TemporaryDirectory(prefix="TV-Профиль ünï '") as temporary:
+        with tempfile.TemporaryDirectory(prefix="TV-РџСЂРѕС„РёР»СЊ ГјnГЇ '") as temporary:
             path = Path(temporary)
-            root = path / "repo кириллица '"
+            root = path / "repo РєРёСЂРёР»Р»РёС†Р° '"
             shutil.copytree(ROOT / "toolvault", root / "toolvault", ignore=shutil.ignore_patterns("__pycache__"))
             # GenerationStore validates identity, so create under the real changed TEMP.
             with mock.patch.dict(os.environ, {"TEMP": temporary, "TMP": temporary, "TMPDIR": temporary}), mock.patch.object(tempfile, "tempdir", temporary):

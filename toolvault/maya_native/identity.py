@@ -126,7 +126,11 @@ def _windows_listeners(port):
 
 
 def verify_listener(port, pid, *, table=listeners):
-    rows = [row for row in table(port, pid)
+    try:
+        snapshot = table(port, pid)
+    except OSError as exc:
+        raise IdentityError("foreign_listener") from exc
+    rows = [row for row in snapshot
             if row.address in {"127.0.0.1", "0.0.0.0", "::", "::ffff:127.0.0.1", "::ffff:0.0.0.0"}]
     if len(rows) != 1 or rows[0].address != "127.0.0.1" or rows[0].pid != pid:
         raise IdentityError("foreign_listener")
