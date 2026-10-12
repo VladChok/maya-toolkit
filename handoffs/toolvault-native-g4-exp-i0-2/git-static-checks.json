@@ -1,0 +1,23 @@
+{
+  "check_kind": "STATIC_SOURCE_AND_GIT_ONLY",
+  "status": "STATIC_OK",
+  "baseline_sha": "d67d4d4728090f1045f848a08bf06710685a525a",
+  "implementation_branch": "codex/toolvault-native-g4-exp-i0-2-chronology",
+  "modified_existing_files": [
+    "experiments/g4_exp_i0/lifecycle.py",
+    "experiments/g4_exp_i0/qa-regressions.json",
+    "experiments/g4_exp_i0/static_checks.py",
+    "experiments/g4_exp_i0/test_qa_regressions.py"
+  ],
+  "all_other_baseline_tracked_files_unchanged": true,
+  "original_98_authored_tests_preserved": true,
+  "new_chronology_tests": 4,
+  "production_native_and_ci_unchanged": true,
+  "experiment_ids_and_R1_v2_sources_unchanged": true,
+  "schema_protocol_runner_and_windows_backend_unchanged": true,
+  "source_sha256_entries_independently_rechecked": 17,
+  "git_diff_check": "PASS",
+  "unit_tests_executed": false,
+  "experiment_modules_imported": false,
+  "runtime_pass": false
+}

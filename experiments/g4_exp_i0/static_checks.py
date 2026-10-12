@@ -7,8 +7,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments" / "g4_exp_i0"
-OUT = ROOT / "handoffs" / "toolvault-native-g4-exp-i0-1"
+OUT = ROOT / "handoffs" / "toolvault-native-g4-exp-i0-2"
 QA_REVIEW_SHA = "6047411a73209f2415b3fc23aefe001c7e54d3af"
+CORRECTION_BASE_SHA = "d67d4d4728090f1045f848a08bf06710685a525a"
 
 
 def main():
@@ -57,10 +58,16 @@ def main():
                  and m.name.startswith("test_")}
         for n in trees["test_qa_regressions.py"].body if isinstance(n, ast.ClassDef)}
     regression_count = sum(len(v) for v in regression_classes.values())
-    assert regression_count == 26
+    assert regression_count == 30
+    chronology_count = len(regression_classes["QA02QWatermark"])
+    assert chronology_count == 4
     classes.update(regression_classes)
     qa_inventory = json.loads((EXP / "qa-regressions.json").read_text(encoding="utf-8"))
+    assert qa_inventory["version"] == 2
     assert qa_inventory["qa_review_sha"] == QA_REVIEW_SHA
+    assert qa_inventory["correction_baseline_sha"] == CORRECTION_BASE_SHA
+    assert qa_inventory["correction_baseline_authored_tests"] == 98
+    assert qa_inventory["correction_new_regression_tests"] == chronology_count
     assert qa_inventory["baseline_sha"] == "ad9af45f9516bec15becd1a8d469d03b52e64c65"
     assert qa_inventory["new_regression_tests"] == regression_count
     assert qa_inventory["runtime_status"] == "NOT_RUN"
@@ -70,6 +77,9 @@ def main():
     for row in qa_inventory["findings"]:
         assert row["status"] == "AUTHORED_NOT_RUN"
         assert row["exact_counterexample_test"] in row["tests"]
+        if row["finding"] == "QA-02":
+            assert row["chronology_counterexample_test"] in row["tests"]
+            assert sum(ref.startswith("QA02QWatermark.") for ref in row["tests"]) == chronology_count
         for reference in row["tests"]:
             cls, method = reference.split(".")
             assert method in regression_classes[cls]
@@ -92,6 +102,7 @@ def main():
                        "O-15.W.valid_bound_collector_receipts",
                        "O-17.W.probe_denied_owner_simulation"))
     assert set(ids) == expected_a | expected_b
+    assert sum(len(v) for v in classes.values()) == 98 + chronology_count == 102
 
     banned = []
     for filename, tree in trees.items():
@@ -106,7 +117,9 @@ def main():
 
     manifest = {"version": 1, "kind": "DETERMINISTIC_CODE_ONLY_FIXTURE",
                 "pins": matrix["pins"], "source_sha256": hashes,
-                "baseline_sha": qa_inventory["baseline_sha"], "qa_review_sha": QA_REVIEW_SHA,
+                "baseline_sha": CORRECTION_BASE_SHA, "qa_review_sha": QA_REVIEW_SHA,
+                "regression_origin_baseline_sha": qa_inventory["baseline_sha"],
+                "chronology_review_source": qa_inventory["chronology_review_source"],
                 "matrix_ids": ids, "restart_policy": "INVALIDATE_ALL_PREVIOUS_AUTHORITY",
                 "fixture_layers": ["FAKE", "SYNTHETIC"],
                 "windows_tuple": None, "approved_actor_identities": None,
@@ -123,14 +136,15 @@ def main():
               "python_version": sys.version.split()[0],
               "matrix_unique_ids": len(ids), "matrix_counts": {"EXP-A": 9, "EXP-B": 35},
               "authored_model_test_count": sum(len(v) for v in classes.values()),
-              "baseline_authored_tests": 72, "qa_regression_tests": regression_count,
+              "baseline_sha": CORRECTION_BASE_SHA, "baseline_authored_tests": 98,
+              "qa_regression_tests": regression_count, "new_chronology_tests": chronology_count,
               "qa_review_sha": QA_REVIEW_SHA,
               "checks": ["AST parse and code-object compile without exec/import",
                          "strict literal inventory and exact 44 IDs",
                          "oracle v2 for both restart replay IDs",
                          "NOT_RUN/provenance/pins/budget consistency",
                          "offline test reference resolution",
-                         "five QA exact-counterexample references and 26 authored regressions",
+                         "five QA references and four remaining QA-02 chronology regressions; 30 QA regressions total",
                          "evidence contract v2 with unchanged provenance labels",
                          "no production Native/Maya/subprocess/multiprocessing imports",
                          "deterministic source SHA-256 manifest"],

@@ -308,8 +308,13 @@ class Ledger:
             if not complete:
                 self._latch("Q_incomplete_or_chronology")
                 return None
-            ledger_digest = self.snapshot_digest()
             cleanup_digest = sha(_json_tree(asdict(proof)))
+            # Q verification is part of the shared monotonic timeline, including
+            # subsequent cleanup observations and mutations. Record it before
+            # hashing so the live certificate binds the advanced boundary.
+            self._record("Q_verified", now_ns, cleanup_observed_ns=proof.observed_ns,
+                         cleanup_digest=cleanup_digest)
+            ledger_digest = self.snapshot_digest()
             body = {"layer": "FAKE", "session": self.session, "epoch": self.epoch,
                     "before_digest": self.before_digest, "ledger_digest": ledger_digest,
                     "cleanup_digest": cleanup_digest, "verified_ns": now_ns,

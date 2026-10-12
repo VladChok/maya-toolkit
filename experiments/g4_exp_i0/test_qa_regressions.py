@@ -1,6 +1,7 @@
-"""Adversarial G4-EXP-I0.1 regressions: AUTHORED / NOT RUN.
+"""Adversarial G4-EXP-I0.1/I0.2 regressions: AUTHORED / NOT RUN.
 
-Exact counterexamples are pinned to QA review 6047411a73209f2415b3fc23aefe001c7e54d3af.
+Original counterexamples: QA review 6047411a73209f2415b3fc23aefe001c7e54d3af.
+Repeated-Q chronology: FRIDAY's G4-EXP-I0.2 correction request in the conversation.
 No module-level workers or test execution. Every identity/effect/clock is FAKE.
 """
 from contextlib import contextmanager, nullcontext
@@ -291,6 +292,101 @@ class QA04LateReturn(unittest.TestCase):
         self.assertIsInstance(q, QCertificate)
         self.assertFalse(ledger.can_resume(1))
         self.assertNotIn(1, ledger.creation_targets)
+
+
+class QA02QWatermark(unittest.TestCase):
+    """Q issuance shares the event clock; all assertions remain FAKE / NOT RUN."""
+    def terminal_receiver(self):
+        r = receiver()
+        wire = r.issue_model_frame("BEFORE", 0, 0, "b" * 64)
+        self.assertTrue(r.receive(wire, Peer(COLLECTOR), 0).accepted)
+        ledger = r.ledger
+        ledger.register(replace(ATTEMPT, epoch=r.receiver_epoch, admitted_ns=0), True)
+        ledger.transition(1, State.ADMITTED, 0)
+        ledger.transition(1, State.OUTSTANDING, 0)
+        ledger.stop(0)
+        retire(ledger, request=1_000_000_000, exit_ns=2_000_000_000,
+               terminal=3_000_000_000)
+        return r
+
+    def first_q(self, r):
+        q = r.ledger.verify_q(cleanup(r.ledger, 8_000_000_000), 9_000_000_000)
+        self.assertIsInstance(q, QCertificate)
+        self.assertTrue(r.ledger.certificate_matches(q))
+        return q
+
+    def test_exact_Q9_then_cleanup4_Q5_latches_and_revokes_finalization(self):
+        r = self.terminal_receiver()
+        ledger = r.ledger
+        q = self.first_q(r)
+        r.bind_q(q, 9_000_000_000)
+        wire = r.issue_model_frame("AFTER", 9_100_000_000, 9_200_000_000, "b" * 64)
+        self.assertTrue(r.receive(wire, Peer(COLLECTOR), 9_300_000_000).accepted)
+        self.assertTrue(r.allows_finalization)
+
+        self.assertIsNone(ledger.verify_q(cleanup(ledger, 4_000_000_000), 5_000_000_000))
+        self.assertTrue(ledger.incomplete)
+        self.assertEqual(ledger.last_event_ns, 9_000_000_000)
+        self.assertEqual(q.verified_ns, 9_000_000_000)
+        self.assertFalse(ledger.certificate_matches(q))
+        self.assertFalse(r.allows_finalization)
+        # Later truthful clocks cannot repair the failed session or revive old Q.
+        self.assertIsNone(ledger.verify_q(cleanup(ledger, 9_400_000_000), 9_500_000_000))
+        self.assertTrue(ledger.incomplete)
+        self.assertFalse(ledger.certificate_matches(q))
+        self.assertFalse(r.allows_finalization)
+
+    def test_cleanup_before_last_Q_rejected_even_when_verification_is_later(self):
+        r = self.terminal_receiver()
+        q = self.first_q(r)
+        ledger = r.ledger
+        self.assertIsNone(ledger.verify_q(cleanup(ledger, 8_500_000_000), 9_500_000_000))
+        self.assertTrue(ledger.incomplete)
+        self.assertFalse(ledger.certificate_matches(q))
+        self.assertFalse(r.allows_finalization)
+
+    def test_backdated_mutations_after_Q_latch_without_recording_event(self):
+        for operation in ("stop", "caller_exit"):
+            with self.subTest(operation=operation):
+                r = self.terminal_receiver()
+                q = self.first_q(r)
+                ledger = r.ledger
+                previous_history = ledger.snapshot()["history"]
+                with self.assertRaisesRegex(ValueError, "global_time_order"):
+                    if operation == "stop":
+                        ledger.stop(8_500_000_000)
+                    else:
+                        ledger.record_caller_exit(1, True, now_ns=8_500_000_000)
+                self.assertTrue(ledger.incomplete)
+                self.assertEqual(ledger.snapshot()["history"], previous_history)
+                self.assertEqual(ledger.last_event_ns, 9_000_000_000)
+                self.assertFalse(ledger.certificate_matches(q))
+                self.assertIsNone(ledger.verify_q(cleanup(ledger, 9_500_000_000),
+                                                 9_600_000_000))
+                self.assertFalse(r.allows_finalization)
+
+    def test_increasing_Q_cleanup_and_mutations_preserve_valid_finalization(self):
+        r = self.terminal_receiver()
+        ledger = r.ledger
+        first = self.first_q(r)
+        self.assertEqual(ledger.last_event_ns, 9_000_000_000)
+        second = ledger.verify_q(cleanup(ledger, 9_100_000_000), 9_200_000_000)
+        self.assertIsInstance(second, QCertificate)
+        self.assertEqual(ledger.last_event_ns, 9_200_000_000)
+        self.assertFalse(ledger.certificate_matches(first))
+        self.assertTrue(ledger.certificate_matches(second))
+        ledger.stop(9_300_000_000)
+        self.assertEqual(ledger.stop_ns, 0)  # STOP+10 is never extended.
+        self.assertFalse(ledger.certificate_matches(second))
+        current = ledger.verify_q(cleanup(ledger, 9_400_000_000), 9_500_000_000)
+        self.assertIsInstance(current, QCertificate)
+        self.assertEqual(ledger.last_event_ns, 9_500_000_000)
+        self.assertFalse(ledger.incomplete)
+        self.assertTrue(ledger.certificate_matches(current))
+        r.bind_q(current, 9_500_000_000)
+        wire = r.issue_model_frame("AFTER", 9_600_000_000, 9_700_000_000, "b" * 64)
+        self.assertTrue(r.receive(wire, Peer(COLLECTOR), 9_800_000_000).accepted)
+        self.assertTrue(r.allows_finalization)
 
 
 class FakeClock:

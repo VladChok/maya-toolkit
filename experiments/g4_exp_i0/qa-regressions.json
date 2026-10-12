@@ -1,11 +1,11 @@
 {
-  "version": 1,
+  "version": 2,
   "baseline_sha": "ad9af45f9516bec15becd1a8d469d03b52e64c65",
   "qa_review_sha": "6047411a73209f2415b3fc23aefe001c7e54d3af",
   "runtime_status": "NOT_RUN",
   "layer": "FAKE",
   "baseline_authored_tests": 72,
-  "new_regression_tests": 26,
+  "new_regression_tests": 30,
   "findings": [
     {
       "finding": "QA-01",
@@ -30,8 +30,13 @@
         "QA02Chronology.test_STOP_cannot_predate_latest_event",
         "QA02Chronology.test_chronology_is_global_across_attempts",
         "QA02Chronology.test_post_STOP10_return_exit_and_repeat_STOP_rejected",
-        "QA02Chronology.test_retirement_request_deadline_latch_survives_timely_later_cleanup"
-      ]
+        "QA02Chronology.test_retirement_request_deadline_latch_survives_timely_later_cleanup",
+        "QA02QWatermark.test_exact_Q9_then_cleanup4_Q5_latches_and_revokes_finalization",
+        "QA02QWatermark.test_cleanup_before_last_Q_rejected_even_when_verification_is_later",
+        "QA02QWatermark.test_backdated_mutations_after_Q_latch_without_recording_event",
+        "QA02QWatermark.test_increasing_Q_cleanup_and_mutations_preserve_valid_finalization"
+      ],
+      "chronology_counterexample_test": "QA02QWatermark.test_exact_Q9_then_cleanup4_Q5_latches_and_revokes_finalization"
     },
     {
       "finding": "QA-03",
@@ -73,5 +78,9 @@
         "QA05Timeout.test_admitted_thread_remains_alive_until_cooperative_release"
       ]
     }
-  ]
+  ],
+  "correction_baseline_sha": "d67d4d4728090f1045f848a08bf06710685a525a",
+  "correction_baseline_authored_tests": 98,
+  "correction_new_regression_tests": 4,
+  "chronology_review_source": "FRIDAY G4-EXP-I0.2 correction request in this conversation (remaining QA-02 repeated-Q chronology counterexample)."
 }

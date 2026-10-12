@@ -1,0 +1,34 @@
+{
+  "authored_model_test_count": 102,
+  "baseline_authored_tests": 98,
+  "baseline_sha": "d67d4d4728090f1045f848a08bf06710685a525a",
+  "capability_discovery_executed": false,
+  "check_kind": "STATIC_ONLY",
+  "checks": [
+    "AST parse and code-object compile without exec/import",
+    "strict literal inventory and exact 44 IDs",
+    "oracle v2 for both restart replay IDs",
+    "NOT_RUN/provenance/pins/budget consistency",
+    "offline test reference resolution",
+    "five QA references and four remaining QA-02 chronology regressions; 30 QA regressions total",
+    "evidence contract v2 with unchanged provenance labels",
+    "no production Native/Maya/subprocess/multiprocessing imports",
+    "deterministic source SHA-256 manifest"
+  ],
+  "compiled_not_executed_python_files": 14,
+  "fixture_actor_executed": false,
+  "matrix_counts": {
+    "EXP-A": 9,
+    "EXP-B": 35
+  },
+  "matrix_unique_ids": 44,
+  "new_chronology_tests": 4,
+  "python_version": "3.12.14",
+  "qa_regression_tests": 30,
+  "qa_review_sha": "6047411a73209f2415b3fc23aefe001c7e54d3af",
+  "runner_executed": false,
+  "runtime_pass": false,
+  "status": "STATIC_OK",
+  "unit_tests_executed": false,
+  "windows_experiments_executed": false
+}
