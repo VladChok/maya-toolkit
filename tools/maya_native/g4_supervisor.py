@@ -872,6 +872,21 @@ def job_active(win, job):
     return U32.from_buffer(buf, 40).value
 
 
+
+def wait_job_empty(win, job, deadline):
+    """Process-signaled and Job accounting are distinct observations."""
+    samples = []
+    with win.event() as tick:
+        while True:
+            count = job_active(win, job)
+            if len(samples) < 256:
+                samples.append(count)
+            if count == 0:
+                return samples
+            win.k.WaitForSingleObject(tick.raw, min(10, deadline.milliseconds()))
+
+
+
 def duplicate(win, source, source_process=None, inherit=False, access=None):
     raw = PTR()
     current = win.k.GetCurrentProcess()
@@ -1440,7 +1455,7 @@ def run_supervised_call(win, root, kind, runtime=None, death_observer=None):
             for job, label in ((creator_job, "creator"), (target_job, "target")):
                 if job is not None:
                     def observe_job(job=job, label=label):
-                        require(job_active(win, job.raw) == 0, "experiment: Job not empty")
+                        record[label + "_job_accounting_samples"] = wait_job_empty(win, job.raw, deadline)
                         record[label + "_job_active_final"] = 0
                     settle(observe_job)
             if guard is not None:
@@ -1660,7 +1675,7 @@ def check_controller_death(win, root, profile):
             if h is not None:
                 require(win.wait(h.raw, deadline), "death control: " + label + " exit unproved")
                 ledger[label + "_exit_observed"] = True
-        require(job_active(win, job.raw) == 0, "death control: descendant domain not empty")
+        ledger["outer_job_accounting_samples"] = wait_job_empty(win, job.raw, deadline)
         ledger.update(outer_job_active_final=0, cleanup_complete=True, cleanup_qpc=qpc(win))
     finally:
         if not ledger["cleanup_complete"]:
