@@ -14,7 +14,7 @@
     const candidates=Object.values(d.requests).filter(r=>r.path===`/api/v1/${stream}` && r.body && r.status===200);
     const r=candidates[candidates.length-1]; if(!r || r.body.catalog_revision!==revision)return false;
     const actual=stream==='catalog'?rows().map(x=>x.id):categories().map(x=>x.id);
-    const expected=r.body.items.map(x=>stream==='catalog'?x.family_id:x.category_id);
+    const expected=r.body.items.map(x=>stream==='catalog'?x.tool_id:x.category_id);
     return JSON.stringify(actual)===JSON.stringify(expected);
   };
   let seq=0;const fetchOriginal=window.fetch.bind(window);
@@ -36,6 +36,12 @@
     },error=>{d.pending.delete(id);emit('fetch_failed',{id,error:String(error)});});
     return promise;
   };
+  let appliedSignature='';
+  new MutationObserver(()=>{
+    const renderedRows=rows(),renderedCategories=categories();
+    const signature=JSON.stringify([renderedRows,renderedCategories]);
+    if(signature!==appliedSignature){emit('dom_applied',{rows:renderedRows,categories:renderedCategories,pending:[...d.pending]});appliedSignature=signature;}
+  }).observe(document,{subtree:true,childList:true});
   const replace=Element.prototype.replaceChildren;
   Element.prototype.replaceChildren=function(...children){
     const root=this.id;const relevant=root==='catalog-list'||root==='category';const before=relevant?(root==='catalog-list'?rows():categories()):null;

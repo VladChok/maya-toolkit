@@ -265,7 +265,9 @@ class Diagnostic:
             events=self.ledger.slice(start_index)
             record={'phase':phase,'index':index,'label':label,'outcome':outcome,'stage':self.active['stage'],'seconds':time.perf_counter()-began,'error':error,'readiness_proof':proof,'browser':snapshot,'host_events':events,'evidence':references,'clock_rule':'Order within each domain; correlated by seq; browser and host clock values are never subtracted'}
             with (self.out/'iterations.jsonl').open('a',encoding='utf-8') as stream:stream.write(json.dumps(record,ensure_ascii=True)+'\n');stream.flush()
-            self.results.append(record);self.active=None;self.progress(stage='iteration_complete')
+            self.results.append(record);self.active=None
+            if self.failures>=3:self.stop='3 captured failing traces'
+            self.progress(stage='iteration_complete')
         if keep:return context,page,pending
         return None
     def run(self):
