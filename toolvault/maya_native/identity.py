@@ -130,8 +130,12 @@ def verify_listener(port, pid, *, table=listeners):
         snapshot = table(port, pid)
     except OSError as exc:
         raise IdentityError("foreign_listener") from exc
-    rows = [row for row in snapshot
-            if row.address in {"127.0.0.1", "0.0.0.0", "::", "::ffff:127.0.0.1", "::ffff:0.0.0.0"}]
+    def overlaps(row):
+        address = ipaddress.ip_address(row.address)
+        mapped = getattr(address, "ipv4_mapped", None)
+        effective = mapped if mapped is not None else address
+        return str(effective) == "127.0.0.1" or effective.is_unspecified
+    rows = [row for row in snapshot if overlaps(row)]
     if len(rows) != 1 or rows[0].address != "127.0.0.1" or rows[0].pid != pid:
         raise IdentityError("foreign_listener")
     return rows[0]

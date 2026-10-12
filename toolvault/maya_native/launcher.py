@@ -182,9 +182,12 @@ class NativeLauncherAdapter:
                 status = exc.status
             except identity.IdentityError as exc:
                 status = LaunchStatus(exc.status)
-            except (OSError, ValueError, subprocess.SubprocessError):
+            except Exception:
                 status = LaunchStatus.START_FAILED
-            self._cleanup()
+            try:
+                self._cleanup()
+            except (OSError, RuntimeError, subprocess.SubprocessError):
+                status = LaunchStatus.START_FAILED
             self._state = State.IDLE if status == LaunchStatus.CLOSED else State.FAILED
             return self._result(status)
         finally:
@@ -262,9 +265,12 @@ class NativeLauncherAdapter:
             status = exc.status
         except identity.IdentityError as exc:
             status = LaunchStatus(exc.status)
-        except (OSError, ValueError):
+        except Exception:
             status = LaunchStatus.UNHEALTHY
-        self._cleanup()
+        try:
+            self._cleanup()
+        except (OSError, RuntimeError, subprocess.SubprocessError):
+            status = LaunchStatus.START_FAILED
         self._state = State.FAILED
         return self._result(status)
 
@@ -276,7 +282,10 @@ class NativeLauncherAdapter:
         try:
             if child is not None:
                 if child.stdin is not None and not child.stdin.closed:
-                    child.stdin.close()  # cooperative EOF, then bounded forced termination
+                    try:
+                        child.stdin.close()  # cooperative EOF, then bounded forced termination
+                    except (BrokenPipeError, OSError):
+                        pass
                 try:
                     child.wait(5)
                 except subprocess.TimeoutExpired:
@@ -295,6 +304,8 @@ class NativeLauncherAdapter:
             if guard is not None:
                 guard.close()
         for thread in self._threads:
+            if thread.ident is None:  # thread creation failed before start
+                continue
             thread.join(2)
             if thread.is_alive():
                 raise RuntimeError("owned pipe reader did not stop")

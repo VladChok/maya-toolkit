@@ -219,6 +219,18 @@ class NativeLauncherTests(unittest.TestCase):
                 self.assertIsNone(adapter._child)
                 opener.assert_not_called()
 
+    def test_t1_unexpected_probe_error_is_explicit_and_cleans_up(self):
+        opener = mock.Mock(return_value=True)
+        adapter = self.adapter(opener=opener, probe=mock.Mock(side_effect=RuntimeError("injected dependency error")))
+        self.assertEqual(adapter.open_catalog().status, L.START_FAILED)
+        self.assertIsNone(adapter._child)
+        opener.assert_not_called()
+        adapter.probe = identity.probe
+        self.assertEqual(adapter.open_catalog().status, L.READY)
+        adapter.probe = mock.Mock(side_effect=RuntimeError("injected focus error"))
+        self.assertEqual(adapter.focus_catalog().status, L.UNHEALTHY)
+        self.assertIsNone(adapter._child)
+
     def test_s4_stderr_retention_bounded_and_reader_cleanup(self):
         code = ('import sys,os,json; nonce=sys.stdin.buffer.readline().decode().strip(); '
                 'sys.stderr.buffer.write(b"x"*100000); sys.stderr.buffer.flush(); '
@@ -232,7 +244,8 @@ class NativeLauncherTests(unittest.TestCase):
     def test_n3_duplicate_and_wildcard_listeners_fail_closed(self):
         row = identity.Listener("127.0.0.1", 20000, 100)
         for conflict in (row, identity.Listener("0.0.0.0", 20000, 100),
-                         identity.Listener("::", 20000, 101), identity.Listener("::ffff:127.0.0.1", 20000, 101)):
+                         identity.Listener("::", 20000, 101), identity.Listener("::ffff:127.0.0.1", 20000, 101),
+                         identity.Listener("::ffff:7f00:1", 20000, 101), identity.Listener("::ffff:0:0", 20000, 101)):
             with self.subTest(address=conflict.address), self.assertRaises(identity.IdentityError):
                 identity.verify_listener(20000, 100, table=lambda *_: [row, conflict])
 
