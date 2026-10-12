@@ -608,6 +608,18 @@ spawn_owned([sys.executable,'-I','-B','-c','raise SystemExit(91)'],cwd=sys.argv[
             self.assertEqual(adapter.open_catalog().status, L.READY)
         self.assertEqual(len(observed), 1)
 
+    def test_n8_child_binding_performs_no_reverse_dns(self):
+        from toolvault.maya_native.server_entry import ExclusiveServer
+        from http.server import BaseHTTPRequestHandler
+        with mock.patch("socket.getfqdn", side_effect=AssertionError("DNS forbidden")), \
+             mock.patch("socket.gethostbyaddr", side_effect=AssertionError("reverse DNS forbidden")):
+            server = ExclusiveServer(("127.0.0.1", 0), BaseHTTPRequestHandler)
+            try:
+                self.assertEqual(server.server_name, "127.0.0.1")
+                self.assertGreaterEqual(server.server_port, 1024)
+            finally:
+                server.server_close()
+
     def test_s1_s3_no_catalog_execution_or_sensitive_messages(self):
         prohibited = {"eval", "exec", "compile", "__import__", "runpy", "pickle", "marshal"}
         for path in (ROOT / "toolvault/maya_native").glob("*.py"):

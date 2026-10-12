@@ -9,6 +9,7 @@ import socket
 import sys
 import threading
 from http.server import ThreadingHTTPServer
+from socketserver import TCPServer
 
 # -I deliberately excludes script-directory imports; add only this fixed root.
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,7 +31,10 @@ class ExclusiveServer(ThreadingHTTPServer):
     def server_bind(self):
         if os.name == "nt":
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        super().server_bind()
+        # HTTPServer.server_bind calls getfqdn/gethostbyaddr. A numeric-only
+        # loopback server needs no DNS, including reverse lookups.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
 
     def get_request(self):
         connection, address = super().get_request()
