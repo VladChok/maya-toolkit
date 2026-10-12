@@ -36,7 +36,7 @@ jobs:
         if: matrix.os == 'windows'
         run: python -m playwright install chromium
       - name: Execute one bounded E-01 through E-05 batch
-        run: python -B tools/c4/diagnostics/b10_diagnostics.py --out b10-evidence --samples 200 --seconds 1200
+        run: python -B -m tools.c4.diagnostics.b10_diagnostics --out b10-evidence --samples 200 --seconds 1200
       - name: Upload original diagnostic evidence
         if: always()
         uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882

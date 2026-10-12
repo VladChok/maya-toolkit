@@ -26,7 +26,7 @@ from types import SimpleNamespace
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from b10_resources import available_ram, disk_bytes, owned, processes, terminate_worker, GIB
+from tools.c4.diagnostics.b10_resources import available_ram, disk_bytes, owned, processes, terminate_worker, GIB
 BASE='f006e636958beb8e72950328ecdc611a2b7d3602'
 PLAN='12f364b71aa4e9b094722460a837a8d55c6bf3fe'
 TARGETS={'E-01':200,'E-02':1,'E-03':1,'E-04':200,'E-05':1}
@@ -297,7 +297,7 @@ def supervise(args):
     limit=min(4*GIB,int(available_ram()*.7));start=time.perf_counter();peak=0;stop=None;samples=[]
     save(args.out/'supervisor-start.json',{'source_sha':BASE,'deadline_seconds':args.seconds,'memory_limit_bytes':limit,'available_ram_fraction':.7,'per_process_limit_bytes':int(1.5*GIB),'evidence_limit_bytes':512*1024**2,'temp_artifacts_limit_bytes':2*GIB,'samples':args.samples,'E01_E04_target':200,'max_failing_traces':3})
     with (args.out/'worker-first.log').open('wb') as stream:
-        proc=subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),'--worker','--out',str(args.out),'--samples',str(args.samples),'--seconds',str(args.seconds)],cwd=ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=os.name!='nt',creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP|subprocess.CREATE_NO_WINDOW) if os.name=='nt' else 0)
+        proc=subprocess.Popen([sys.executable,'-B','-m','tools.c4.diagnostics.b10_diagnostics','--worker','--out',str(args.out),'--samples',str(args.samples),'--seconds',str(args.seconds)],cwd=ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=os.name!='nt',creationflags=(subprocess.CREATE_NEW_PROCESS_GROUP|subprocess.CREATE_NO_WINDOW) if os.name=='nt' else 0)
         try:
             while proc.poll() is None:
                 rows=owned(processes(),proc.pid)
