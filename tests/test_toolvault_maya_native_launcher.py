@@ -464,6 +464,7 @@ threading.Event().wait()
         row = json.loads(rows[0])
         self.assertEqual(row["status"], "ready")
         handle = None
+        process_fd = None
         if os.name == "nt":
             api = jobguard._api()
             api.OpenProcess.argtypes = [ctypes.c_ulong, ctypes.c_int, ctypes.c_ulong]
@@ -471,12 +472,17 @@ threading.Event().wait()
             handle = api.OpenProcess(0x100000, False, row["pid"])
             self.assertTrue(handle)
             self.addCleanup(api.CloseHandle, handle)
+        else:
+            # A pidfd identifies this exact live child, not a reused numeric PID.
+            process_fd = os.pidfd_open(row["pid"])
+            self.addCleanup(os.close, process_fd)
         parent.kill(); parent.wait(5)
         if handle:
             self.assertEqual(api.WaitForSingleObject(handle, 5000), 0)
         else:
-            # Child closes the inherited stderr descriptor on process exit.
-            self.assertEqual(parent.stderr.read(1024), b"")
+            import select
+            ready, _, _ = select.select([process_fd], [], [], 5)
+            self.assertEqual(ready, [process_fd], "owned child did not exit after parent death")
         with socket.socket() as check:
             check.settimeout(0.5)
             self.assertNotEqual(check.connect_ex(("127.0.0.1", row["port"])), 0)
