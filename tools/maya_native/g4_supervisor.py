@@ -1260,7 +1260,8 @@ class PrivateRuntime:
         # configuration, project libraries, Pythonw/Maya or arbitrary commands.
         for dirname in ("Lib", "DLLs"):
             for current, dirs, files in os.walk(source / dirname, followlinks=False):
-                dirs[:] = sorted(d for d in dirs if d not in ("site-packages", "__pycache__")
+                dirs[:] = sorted(d for d in dirs if d not in (
+                    "site-packages", "__pycache__", "test", "tests", "idlelib", "turtledemo", "ensurepip")
                                  and not (Path(current) / d).is_symlink())
                 inputs.extend(Path(current) / f for f in sorted(files)
                               if not f.endswith((".pyc", ".pyo")))
