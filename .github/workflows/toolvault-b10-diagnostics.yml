@@ -1,0 +1,47 @@
+name: toolvault-b10-diagnostics
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    name: B10 diagnostics (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: linux
+            runner: ubuntu-24.04
+          - os: windows
+            runner: windows-2022
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONIOENCODING: "utf-8"
+      PLAYWRIGHT_VERSION: "1.56.0"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
+        with:
+          python-version: "3.13"
+      - name: Install pinned diagnostic runtime
+        run: python -m pip install --retries 0 "playwright==1.56.0"
+      - name: Chromium (Linux)
+        if: matrix.os == 'linux'
+        run: python -m playwright install --with-deps chromium
+      - name: Chromium (Windows)
+        if: matrix.os == 'windows'
+        run: python -m playwright install chromium
+      - name: Execute one bounded E-01 through E-05 batch
+        run: python -B tools/c4/diagnostics/b10_diagnostics.py --out b10-evidence --samples 200 --seconds 1200
+      - name: Upload original diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882
+        with:
+          name: b10-${{ matrix.os }}-attempt-${{ github.run_attempt }}
+          path: b10-evidence/
+          if-no-files-found: error
+          retention-days: 30
