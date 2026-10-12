@@ -772,6 +772,8 @@ class ValidatorCliTests(unittest.TestCase):
                 self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:4]))
 
     def test_cli_exit_codes(self):
+        from tests.toolvault_c4_output_precedence import exercise
+        exercise(self, "unicode")
         for raw in (b'null', b'false', b'0', b'0.0', b'"wrong-domain"', b'[]'):
             with self.subTest(envelope_root=raw):
                 code, out = self.run_cli(envelope=raw, archives=[], stale_out=True)
@@ -986,6 +988,8 @@ class ValidatorCliTests(unittest.TestCase):
         ])
 
     def test_cli_task_e_numeric_controls(self):
+        from tests.toolvault_c4_output_precedence import exercise
+        exercise(self, "precedence")
         def sample(i, value):
             return lambda rs: B04(rs)["samples"].__setitem__(i, value)
         self.run_controls([

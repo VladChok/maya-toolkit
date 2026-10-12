@@ -20,7 +20,7 @@ appear exactly once with its declared evidence class, profiles, dataset/recipe i
 schedule, privacy census (including the H-REAL input/runtime identity classes) and numeric evidence. Fast payloads
 must carry complete, schema-valid constituent gate records (suite + inventory v5, the exact two fixture paths, the 24
 frozen HTTP check identities, JavaScript 46/46, Windows-only 32/32 on Windows), re-checked here rather than trusted.
-Input is decoded strictly (no duplicate keys, no NaN/Infinity). A fresh structured result is always written to --out.
+Input is decoded strictly (no duplicate keys, no NaN/Infinity). A fresh structured result is written to writable --out destinations; output I/O failures are reported separately.
 
 Usage: python tools/ci/toolvault_c4_acceptance.py --expected-sha SHA --out FILE
            [--envelope ENVELOPE.json --archive ARTIFACT.zip ...] [PAYLOAD.json ...]
@@ -33,8 +33,10 @@ import importlib.util
 import io
 import json
 import math
+import os
 import re
 import sys
+import tempfile
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -71,6 +73,7 @@ SCENARIO_ID = re.compile(r"^[A-Z]{1,2}-\d{2}[a-zA-Z]?$")
 TOKEN_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
+SURROGATE = re.compile(r"[\ud800-\udfff]")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 UNITS = {"s", "ms", "bytes"}
 STATISTICS = {"p95": 30, "max": None}
@@ -104,7 +107,23 @@ def _float(text):
 def strict_loads(raw: bytes | str):
     if isinstance(raw, bytes):
         raw = raw.decode("utf-8")
-    return json.loads(raw, object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float)
+    value = json.loads(raw, object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float)
+    # JSON escapes can decode to lone surrogates even when the source bytes are valid UTF-8.
+    # Check keys AND values before any diagnostic or canonical UTF-8 encoding consumes them.
+    pending = [("$", value)]
+    while pending:
+        path, item = pending.pop()
+        if isinstance(item, str):
+            match = SURROGATE.search(item)
+            if match:
+                raise MalformedInput(f"isolated Unicode surrogate U+{ord(match[0]):04X} at {path}")
+        elif isinstance(item, dict):
+            for key, child in item.items():
+                pending.append((f"{path}[{ascii(key)}]", child))
+                pending.append((f"{path} object key {ascii(key)}", key))
+        elif isinstance(item, list):
+            pending.extend((f"{path}[{i}]", child) for i, child in enumerate(item))
+    return value
 
 
 def strict_load(path: Path, raw: bytes | None = None):
@@ -602,8 +621,9 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expec
                 if outcome != "PASS":
                     if outcome in OUTCOMES:
                         ev.add(OUTCOMES[outcome], f"{where}: outcome {outcome}")
-                    continue
-                _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids)
+                # Outcome completeness must not suppress malformed present fields or proven STOP.
+                _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids,
+                              complete=outcome == "PASS")
     for (profile, os_name), ids in dataset_ids.items():
         if len(ids) > 1:
             ev.add("FAIL", f"profile {profile} has inconsistent dataset identities on {os_name}")
@@ -1117,14 +1137,15 @@ def _check_environment(ev, label, record, thresholds, sha) -> None:
         ev.add("FAIL", f"{label}: runner environment head differs from the source SHA")
 
 
-def _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids) -> None:
+def _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids, *, complete=True) -> None:
     # Task A: evidence class, profiles, datasets/recipes
-    if r.get("evidence_class") != c["evidence_class"]:
+    if (complete or "evidence_class" in r) and r.get("evidence_class") != c["evidence_class"]:
         ev.add("FAIL", f"{where}: evidence class {r.get('evidence_class')!r} != required {c['evidence_class']!r}")
     profiles = r.get("profiles")
-    if not _strings(profiles) or sorted(profiles) != sorted(c["profiles"]) or len(set(profiles)) != len(profiles):
+    if (complete or "profiles" in r) and (not _strings(profiles) or sorted(profiles) != sorted(c["profiles"])
+                                           or len(set(profiles)) != len(profiles)):
         ev.add("FAIL", f"{where}: profiles {profiles!r} != required {c['profiles']}")
-    if c.get("datasets"):
+    if c.get("datasets") and (complete or "datasets" in r):
         ds = r.get("datasets")
         if not isinstance(ds, dict) or sorted(ds) != sorted(c["profiles"]):
             ev.add("FAIL", f"{where}: dataset identities missing or for the wrong profiles; expected datasets {c['profiles']}")
@@ -1142,7 +1163,7 @@ def _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids) -
     # Task C: exact assertions, schedule
     want = c.get("assertions")
     got = r.get("assertions")
-    if want:
+    if want and (complete or "assertions" in r):
         if not isinstance(got, dict):
             ev.add("FAIL", f"{where}: mandatory assertion evidence missing")
         else:
@@ -1155,17 +1176,17 @@ def _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids) -
                     ev.add("FAIL", f"{where}: assertion {a} is {got[a]!r}")
     elif got is not None:
         ev.add("FAIL", f"{where}: assertions supplied for a subcase without an assertion list")
-    if c.get("schedule"):
+    if c.get("schedule") and (complete or "schedule" in r):
         _check_schedule(ev, where, c["schedule"], r.get("schedule"))
     elif r.get("schedule") is not None:
         ev.add("FAIL", f"{where}: schedule supplied for a subcase without a schedule")
     # Task D: privacy
-    if c.get("privacy"):
+    if c.get("privacy") and (complete or "privacy" in r):
         _check_privacy(ev, where, c["privacy"], r.get("privacy"))
     elif r.get("privacy") is not None:
         ev.add("FAIL", f"{where}: privacy census supplied for a subcase without one")
     # Task E: numeric evidence
-    _check_measurements(ev, where, c, r, os_name, metrics)
+    _check_measurements(ev, where, c, r, os_name, metrics, complete=complete)
 
 
 def _check_schedule(ev, where, spec, got) -> None:
@@ -1265,33 +1286,42 @@ def _check_privacy(ev, where, spec, got) -> None:
         ev.add("FAIL", f"{where}: hidden canary disclosed ({hits!r} hits)")
 
 
-def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
+def _check_measurements(ev, where, c, r, os_name, metrics, *, complete=True) -> None:
     spec = c.get("samples")
     if spec:
         metric = metrics[c["metric"]]
         samples = r.get("samples")
         stop = metric["stop"]["value"]
-        if not isinstance(samples, list) or not all(is_number(v) for v in samples):
+        # Stage A: independent checks of every present field (no completeness short-circuit).
+        valid_samples = isinstance(samples, list) and all(is_number(v) for v in samples)
+        if (complete or "samples" in r) and not valid_samples:
             ev.add("FAIL", f"{where}: samples contain negative, non-finite, boolean or non-numeric values")
-        elif len(samples) != spec["timed"]:
-            ev.add("INCOMPLETE", f"{where}: incomplete sample count ({len(samples)} of {spec['timed']})")
-        elif "warmup" in r and not is_count(r["warmup"]):
+        if "warmup" in r and not is_count(r["warmup"]):
             ev.add("FAIL", f"{where}: warmup must be a nonnegative integer")
-        elif r.get("warmup") != spec["warmup"]:
-            ev.add("INCOMPLETE", f"{where}: warm-up count {r.get('warmup')!r} != {spec['warmup']}")
-        elif r.get("unit") != metric["unit"]:
+        if (complete or "unit" in r) and r.get("unit") != metric["unit"]:
             ev.add("FAIL", f"{where}: unit {r.get('unit')!r} != {metric['unit']}")
-        else:
-            if max(samples) > stop:
-                ev.add("FAIL", f"{where}: sample {max(samples)} exceeds hard STOP {stop} {metric['unit']}")
+        # Stage B: any typed sample can establish STOP, without inventing absent samples.
+        observed = [v for v in samples if is_number(v)] if isinstance(samples, list) else []
+        if observed and max(observed) > stop:
+            ev.add("FAIL", f"{where}: sample {max(observed)} exceeds hard STOP {stop} {metric['unit']}")
+        # Ordinary statistic/limit checks retain the approved timed AND warmup counts.
+        # Hard STOP above is independently provable even when those counts are incomplete.
+        if (valid_samples and len(samples) == spec["timed"] and samples
+                and is_count(r.get("warmup")) and r["warmup"] == spec["warmup"]
+                and r.get("unit") == metric["unit"]):
             value = statistic(samples, spec["statistic"])
             if value > metric["limit"][os_name]:
                 ev.add("FAIL", f"{where}: {c['metric']} {spec['statistic']} {value} > {metric['limit'][os_name]}")
+        # Stage C: only well-typed incomplete counts are NOT_COMPLETE.
+        if valid_samples and len(samples) != spec["timed"]:
+            ev.add("INCOMPLETE", f"{where}: incomplete sample count ({len(samples)} of {spec['timed']})")
+        if ("warmup" not in r or is_count(r["warmup"])) and r.get("warmup") != spec["warmup"]:
+            ev.add("INCOMPLETE", f"{where}: warm-up count {r.get('warmup')!r} != {spec['warmup']}")
     elif any(r.get(k) is not None for k in ("samples", "warmup", "unit")):
         ev.add("FAIL", f"{where}: samples supplied for a subcase without sampling")
     want = c.get("values") or []
     values = r.get("values", _ABSENT)
-    if want or values is not _ABSENT and values is not None:
+    if (want and complete) or values is not _ABSENT and (want or values is not None):
         if values is _ABSENT:
             ev.add("INCOMPLETE", f"{where}: missing measured values {want}")
             values = {}
@@ -1308,20 +1338,22 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
                 ev.add("INCOMPLETE", f"{where}: missing measured value for {name}")
             elif not isinstance(entry, dict):
                 ev.add("FAIL", f"{where}: values.{name} must be an object")
-            elif set(entry) != {"value", "unit"}:
-                ev.add("FAIL", f"{where}: {name} has unknown keys {sorted(set(entry) - {'value', 'unit'})}; "
-                               f"missing keys {sorted({'value', 'unit'} - set(entry))}")
-            elif not is_number(entry["value"], integer=integer):
-                ev.add("FAIL", f"{where}: {name} value {entry['value']!r} is negative, non-finite, boolean, "
-                               f"non-numeric{' or fractional' if integer else ''}")
-            elif entry["unit"] != metric["unit"]:
-                ev.add("FAIL", f"{where}: {name} unit {entry['unit']!r} != {metric['unit']}")
-            elif entry["value"] > metric["stop"]["value"]:
-                ev.add("FAIL", f"{where}: {name} {entry['value']} exceeds hard STOP {metric['stop']['value']}")
-            elif entry["value"] > metric["limit"][os_name]:
-                ev.add("FAIL", f"{where}: {name} {entry['value']} > {metric['limit'][os_name]}")
+            else:
+                if set(entry) != {"value", "unit"}:
+                    ev.add("FAIL", f"{where}: {name} has unknown keys {sorted(set(entry) - {'value', 'unit'})}; "
+                                   f"missing keys {sorted({'value', 'unit'} - set(entry))}")
+                typed = "value" in entry and is_number(entry["value"], integer=integer)
+                if "value" in entry and not typed:
+                    ev.add("FAIL", f"{where}: {name} value {entry['value']!r} is negative, non-finite, boolean, "
+                                   f"non-numeric{' or fractional' if integer else ''}")
+                if "unit" in entry and entry["unit"] != metric["unit"]:
+                    ev.add("FAIL", f"{where}: {name} unit {entry['unit']!r} != {metric['unit']}")
+                if typed and entry["value"] > metric["stop"]["value"]:
+                    ev.add("FAIL", f"{where}: {name} {entry['value']} exceeds hard STOP {metric['stop']['value']}")
+                elif typed and entry.get("unit") == metric["unit"] and entry["value"] > metric["limit"][os_name]:
+                    ev.add("FAIL", f"{where}: {name} {entry['value']} > {metric['limit'][os_name]}")
     size = r.get("max_json_body_bytes")
-    if c.get("json_bound"):
+    if c.get("json_bound") and (complete or "max_json_body_bytes" in r):
         bound = metrics["T9"]["limit"][os_name]
         if "max_json_body_bytes" not in r:
             ev.add("INCOMPLETE", f"{where}: missing max JSON body size (T9)")
@@ -1333,7 +1365,7 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
         ev.add("FAIL", f"{where}: JSON body size supplied for a subcase without T9")
     walk_spec = c.get("walk")
     walk = r.get("walk")
-    if walk_spec:
+    if walk_spec and (complete or "walk" in r):
         want_walk = {"pages": walk_spec["pages"], "ids": walk_spec["ids"], "unique_ids": walk_spec["ids"],
                      "ordered": True, "terminal": True, "revision_stable": True}
         domains = {k: (is_count, "a nonnegative integer") for k in ("pages", "ids", "unique_ids")}
@@ -1351,7 +1383,29 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
 
 # ------------------------------------------------------------------------------------------------ CLI
 def _write(out: Path, payload: dict) -> None:
-    out.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Serialize BEFORE opening anything. ASCII escapes preserve Unicode on JSON round-trip,
+    # and also safely represent a surrogate originating in an exception/path diagnostic.
+    raw = (json.dumps(payload, indent=1, ensure_ascii=True, allow_nan=False) + "\n").encode("utf-8")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=out.parent, prefix=".c4-verdict-", delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, out)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def _emit(message, stream=None) -> None:
+    stream = sys.stdout if stream is None else stream
+    # Windows redirected stdout can be cp1252/cp1251. Escape only unrepresentable
+    # characters for display; the JSON verdict retains every valid character.
+    encoding = stream.encoding or "utf-8"
+    safe = message.encode(encoding, errors="backslashreplace").decode(encoding)
+    print(safe, file=stream)
 
 
 def main(argv=None) -> int:
@@ -1365,8 +1419,6 @@ def main(argv=None) -> int:
     parser.add_argument("--archive", type=Path, action="append", default=[], help="downloaded artifact ZIP")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    # Fresh output first: a previous ACCEPT file can never survive a crash or malformed input.
-    _write(args.out, {"verdict": "NOT_COMPLETE", "exit_code": 1, "problems": ["INCOMPLETE: validator did not finish"]})
     try:
         manifest = strict_load(args.manifest)
         thresholds = strict_load(args.thresholds)
@@ -1383,11 +1435,16 @@ def main(argv=None) -> int:
         result = {"verdict": "FAIL", "exit_code": 1,
                   "problems": [f"FAIL: malformed input: {type(exc).__name__}: {exc}"],
                   "expected_sha": args.expected_sha, "records": len(args.records) + len(args.archive)}
-    _write(args.out, result)
-    print(f"TOOLVAULT C.4 ACCEPTANCE: {result['verdict']} ({len(result['problems'])} problems, "
+    try:
+        _write(args.out, result)
+    except OSError as exc:
+        _emit(f"TOOLVAULT C.4 OUTPUT I/O FAILURE: JSON verdict was not written: {type(exc).__name__}: {exc}",
+              sys.stderr)
+        return 1
+    _emit(f"TOOLVAULT C.4 ACCEPTANCE: {result['verdict']} ({len(result['problems'])} problems, "
           f"{result['records']} records)")
     for problem in result["problems"][:50]:
-        print("  ", problem)
+        _emit("   " + problem)
     return result["exit_code"]
 
 
