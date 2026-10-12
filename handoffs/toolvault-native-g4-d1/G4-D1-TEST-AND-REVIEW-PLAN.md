@@ -1,5 +1,7 @@
 # MAYA TOOLVAULT — NATIVE G4-D1 TEST AND REVIEW PLAN
 
+**D1.2 AMENDMENT (2026-10-13):** DESIGN ONLY / TAKE=0. Exact parent: 89a48a5e181286631bb0f7a492bc7922455fa045; original D1: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [A2 independent FAIL report @ 1cdcc09d21f8d8387c8f3e5717ae65a164e8937c](https://github.com/VladChok/maya-toolkit/blob/1cdcc09d21f8d8387c8f3e5717ae65a164e8937c/handoffs/toolvault-native-g4-d1-1-a2/G4-D1.1-A2-INDEPENDENT-REVIEW.md) was read before editing. Only A2-01/P2 and A2-02/P2 are amended. Both remain PENDING_RENEWED_INDEPENDENT_REVIEW_AND_FRIDAY_ACCEPTANCE. D1.2 supersedes conflicting observer, receipt-authentication and process-case timing wording below; all other D1.1 controls remain binding. No proposed case has been executed. Privileged observer preparation, changed diagnostic budgets and cross-host authentication require separate FRIDAY approval; this document grants none.
+
 **D1.1 AMENDMENT:** DESIGN ONLY / TAKE=0. Exact parent: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [independent FAIL report @ b1c0480be9c75265dc9f5d8053bb0fb10ca3e666](https://github.com/VladChok/maya-toolkit/blob/b1c0480be9c75265dc9f5d8053bb0fb10ca3e666/handoffs/toolvault-native-g4-d1-a1/G4-D1-A1-INDEPENDENT-REVIEW.md) was read before editing. All five findings remain PENDING_RENEWED_INDEPENDENT_ASSESSMENT. This amendment supersedes conflicting D1 lifecycle/authority wording; sound controls remain binding. No implementation, process/runtime tests, Maya/mayapy, CI dispatch, merge or runtime authorization.
 
 **STATUS:** DESIGN ONLY / TAKE=0
@@ -17,7 +19,7 @@ All filesystem-negative fixtures use an owned temporary tree with a simulated pr
 
 Parent pollution is introduced in a disposable test controller process, not persistent/user/machine env. Tests record and compare parent env, simulated protected files and external sentinel identity before/after. No broad process cleanup. Each frozen case ID has one execution, no automatic retries and no fixed sleeps; phase barriers use events, bounded pipe frames and retained process handles. Controlled virtual time covers state-machine deadlines; real Win32 waits prove actual exit.
 
-Offline safety budgets proposed for the implementation contract: one process topology at a time, <=8 restricted helper/creator/fixture processes plus one external read-only collector, <=10 seconds per process case including termination, <=40 minutes total offline suite (D1.1 proposed budget, replacing the unapproved 10-minute proposal to cover the finite expanded inventory), <=25 MiB logs and <=250 MiB fixture/evidence data total. Policy cases use deterministic injected faults, not wall-clock timing assertions. Capability absence is explicit BLOCKED/NOT RUN, never a silent PASS or reduced required count.
+Offline safety budget reconciliation is explicit in §7: D1.1 proposed <=10 seconds per process case and <=40 minutes aggregate; D1.2 requests, but does not authorize, <=20 seconds per W/process case and <=85 minutes aggregate, because setup and independent cleanup cannot fit alongside STOP+10. One topology at a time; <=8 restricted helper/creator/fixture processes including barrier guard, plus one external read-only collector. Proposed privileged observer and guardian are two additional external processes requiring separate infrastructure/resource approval. <=25 MiB total logs including ETW and <=250 MiB total fixture/evidence remain unchanged. Policy cases use deterministic injected faults, not wall-clock timing assertions. Capability absence is explicit BLOCKED/NOT RUN, never a silent PASS or reduced required count.
 
 ## 2. Required offline matrix
 
@@ -53,7 +55,7 @@ All IDs are retained. T §6 fixes every required subcase identity/layer/capabili
 | O-26 | Controller exit/freeze in both GUI/preparer domains at pre-entry, native-call pending, assigned-before-delivery and before-resume | Attempt/caller escrow, bounded retirement; no CLEAN_EXIT/next cell with outstanding authority; required I and W evidence distinct | SC-10/13/14/15 |
 | O-27 | Supervisor/watchdog/creator exit or freeze at each valid frozen phase in both domains | Independent retirement, complete Job/duplicate/caller accounting; creator is not tested as alive after normal exit; no fake cleanup success | SC-10/12/13/14/15 |
 | O-28 | Parent controller freezes or closes IPC; either helper freezes; log reader blocked/flooded; target unresponsive | Absolute deadline still fires; main watchdog not blocked on IO/join/EOF | SC-10/14/15 |
-| O-29 | STOP at each admission/return/resume boundary; success/error after grace; live call past retirement, zero Job with authority and creator-exit without owned proof | No clean final snapshot/delete/next cell while unresolved; actual late outcome/caller exit verified separately, never inferred | SC-10/13/14/15 |
+| O-29 | STOP at every boundary; I retains beyond-budget/zero-Job/late-return countermodels; W requires genuine pending witness followed by actual return or verified retirement; observer negatives | No clean final snapshot/delete/next cell while unresolved; safe retirement can win without invented late return; native provenance and Q separately verified | SC-10/13/14/15 |
 | O-30 | Fixture exits early with zero/nonzero code, before expected attestation/phase completion | Exit code and incomplete phase recorded; exit alone not readiness/PASS | SC-15/20 |
 | O-31 | Nonresponding graceful close | <=5-second graceful budget then owned Job termination and <=5-second verification; no unbounded wait | SC-14 |
 | O-32 | Fixture starts grandchild; helper dies; forbidden breakaway attempt | Descendant ownership/termination proven; no allowed breakaway workaround | SC-12/14 |
@@ -102,12 +104,14 @@ Each check records ID/subcase, SHA, fixture/env/path identity, injected phase, e
 
 PASS requires complete direct evidence. FAIL records observed violation. NOT RUN is unstarted. INCOMPLETE marks started but unfinished/capped/lost evidence. NOT PROVEN marks an unobserved runtime behavior. Unsupported essential Windows proof is BLOCKED. Runtime N-1…N-10 remains separate and entirely unexecuted by this plan.
 
-**D1 completed executions: 0. Implementation/regression tests: NOT RUN. Maya/mayapy: 0. No independent ACCEPT issued. STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+**D1 completed executions: 0. Implementation/regression tests: NOT RUN. Maya/mayapy: 0. No independent ACCEPT issued. STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
 
-## 6. D1.1 frozen subcase inventory and evidence validator
+## 6. D1.2 frozen subcase inventory and evidence validator
 
-**Inventory version:** G4-D11-CASES-1. **Canonical SHA-256:** 417d443a543530ad17a83c4656363ad2a972d9122fc143ed740ce08cac7f8a40.
-Literal required registry below: 454 identities = 262 injected/policy I, 184 real-Windows W and 8 deferred real-browser R. These are proposed evidence obligations, NOT executed iteration counts or CI threshold changes. O-01…O-40, SC-01…SC-20 and V-1…V-9 remain unchanged as identities.
+**Inventory version:** G4-D12-CASES-1. **Canonical SHA-256:** 18924490c9a25b0c8506e34e8350baf3b03664ffacd93f09d0401668b67a921a.
+
+Previous G4-D11-CASES-1: 262 I / 184 W / 8 R = 454; canonical SHA-256 417d443a543530ad17a83c4656363ad2a972d9122fc143ed740ce08cac7f8a40. Complete identity and semantic delta is in §7.
+Literal required registry below: 497 identities = 264 injected/policy I, 225 real-Windows W and 8 deferred real-browser R. These are proposed evidence obligations, NOT executed iteration counts or CI threshold changes. O-01…O-40, SC-01…SC-20 and V-1…V-9 remain unchanged as identities.
 
 The literal registry is authoritative; no optional/unlisted Cartesian products or author-selected omissions. Every identity specifies exactly one layer/capability profile. Unsupported required capability is BLOCKED/NOT RUN, not a reason to shrink the set. Unknown reparse tags have an injected fail-closed policy case; four named actual reparse cases are finite proof obligations, not a claim to enumerate all possible tags.
 
@@ -120,13 +124,14 @@ The literal registry is authoritative; no optional/unlisted Cartesian products o
 | WIN-FS | WIN-BASE plus private local fixed NTFS fixture, real no-follow handles, identity/locking/hardlink/ACL support; no fault writer given production roots. |
 | WIN-REPARSE | WIN-FS plus already approved fixture capability for actual junction, file symlink, directory symlink and volume mount-point ancestor. No D1.1 privilege/volume/ACL change. |
 | WIN-ALIAS | WIN-FS plus real prepared 8.3 alias and mount identity fixture. Absent aliases are not silently skipped. |
-| WIN-TOKEN | WIN-FS plus two existing separately approved collector/probe security contexts and simulated protected root; actual collector read/probe denial and token identity proof. No production ACL modification. |
-| WIN-KERNEL-PENDING | WIN-BASE plus approved native-entry/return/child-event observer/barrier proving an actual CreateProcessW call pending at the prescribed STOP timing; thread/process/call IDs and interval bound to records. Before-call pause or delayed protocol result alone is NOT this capability. |
+| WIN-TOKEN | WIN-FS plus two separately approved distinct collector/probe contexts and simulated protected root; actual local named-pipe DACL/peer instance/identification-token authentication, collector read/probe denial, positive BEFORE/AFTER and 32 actual negative receipts. Query failure blocks capability, no token/profile privilege repair. S §14. |
+| WIN-NATIVE-OBSERVER | WIN-BASE plus separately approved privileged disposable-VM NT Kernel Logger observer/guardian and private RWH image-oplock guard; calibration and eight real negative controls. Unverified image-open interaction or privileged setup blocks this profile; no injected substitution. S §13. |
+| WIN-KERNEL-PENDING | WIN-NATIVE-OBSERVER with passed causal calibration, loss-free matched thread/IRP/target native interval before the selected fault and bounded STOP/Q/cleanup; 24 real pending cases. Before-entry or delayed-delivery pauses cannot satisfy it. Retirement-winning alternative is explicit, never evidence of an unobserved return. |
 | BROWSER-ACTUAL | Separately authorized disposable actual default-browser/broker lifecycle campaign, exact OS/token/association/browser versions and structural route analysis; no D1.1 execution permission. Surrogate/injected evidence cannot satisfy R. |
 
 All W cases use ordinary CPython fixtures, no Maya/mayapy. Native-pending real timing must be observable/reproducible by the approved host capability; if the interval cannot be established within the bounded single attempt, that case is INCOMPLETE/BLOCKED, not a fake kernel delay or retry campaign. Per-phase Windows handles/Job closure tests are not represented as a universal OS termination guarantee.
 
-Campaign expected sets are closed: offline-Windows = all 262 I + all 184 W; offline-Linux = all 262 I only, with V-3 still outstanding; browser-gate = all 8 R only. R0 retains its four named C-00/C-10/C-01/C-11 cells and requires separate authorization. No arbitrary expected_subset parameter; partial campaigns may report diagnostics but cannot produce acceptance for a larger campaign.
+Campaign expected sets are closed: offline-Windows = all 264 I + all 225 W (489); offline-Linux = all 264 I only, with V-3 still outstanding; browser-gate = all 8 R only. R0 retains its four named C-00/C-10/C-01/C-11 cells and requires separate authorization. No arbitrary expected_subset parameter; partial campaigns may report diagnostics but cannot produce acceptance for a larger campaign.
 
 Canonical digest: sort literal rows by ASCII case_id; serialize a JSON array of objects with keys in exact order case_id, layer, capability, ASCII strings, separators comma/colon and no whitespace; SHA-256 UTF-8 bytes. Future g4_runtime_contract.v1.json must contain this exact version/digest/expected set; validator/checks implement it inside the existing seven paths. Documentation validation may compute this digest; no future runtime test is run in D1.1.
 
@@ -138,9 +143,9 @@ O-02 validator-negative identities deliberately feed a missing record, duplicate
 
 GUI/preparer are different protected payload domains. before_os_entry = admitted attempt with authority but OS call not entered; os_call_pending = real native call entered/not returned (modeled only in I); assigned_before_delivery = actual atomically assigned child with outcome not delivered/accounted; before_resume = creator already exited, admission gate held before payload resume. O-27 creator faults exclude before_resume because that creator no longer exists. No invalid combination is substituted for a required case.
 
-Controller/supervisor/watchdog exit and freeze are distinct. Test live wait loop plus stuck creation caller, not only a fully frozen supervisor. pending_beyond_retirement and zero_job_with_authority must keep the attempt unresolved past stop budget while no current Job process is visible. No CLEAN_EXIT/final AFTER/cleanup/next cell may be emitted. creator_exit_owned_not_verified must not count caller exit as payload/kernel completion.
+Controller/supervisor/watchdog exit and freeze are distinct. I pending_beyond_retirement and zero_job_with_authority intentionally model outstanding authority past the budget despite empty Job accounting; they must reject CLEAN_EXIT/final AFTER/cleanup/next cell. W no longer demands that Windows remain pending past the mandatory retirement deadline or fabricate zero occupancy: S §13 defines genuine pre-fault pending proof, immediate barrier release and actual return or verified retirement. creator_exit_owned_not_verified still must not count caller exit as complete payload/kernel proof.
 
-Late-success/error cases record actual native-return and delivery times separately from STOP/grace/retirement. If retirement wins before an observable return, preserve that outcome and uncertainty; do not fabricate a late return or revive caller authority. Such a missed required timing cannot replace the named W case. Resume/STOP linearization allows only a resume admission ordered before STOP; a result arriving after STOP never receives a new resume permit.
+Late-success/error countermodels in I retain their deterministic timing. Revised W *_or_retired cases require a genuine native pending witness, then separately record native-return and delivery times if observable. Verified retirement with complete Q is an explicit accepted alternative; do not call it an observed late success/error. Unknown native/owned completion is INCOMPLETE and cannot replace that proof. Resume/STOP linearization allows only a resume admission ordered before STOP; a result arriving after STOP never receives a new resume permit.
 
 Preparation O-21 actor-fault grid covers controller/supervisor/watchdog exit/freeze during generation, blocked output and before exit verification. Explicit healthy-owner generation/exit hangs and early preparer exit with a live descendant writer are included. Combined with preparer creation grids O-26/27/29 it spans creation, store writing, output capture and final exit. GUI admission must remain zero on every preparation failure.
 
@@ -148,7 +153,7 @@ O-40 W cases are actual Windows surrogates only. Eight R cases cover the real br
 
 ### Literal registry
 
-| Case ID | Layer | Capability |
+| case_id | layer | capability |
 |---|---|---|
 | O-01.I.exact_module_token | I | POLICY |
 | O-01.I.relative_paths_existing | I | POLICY |
@@ -228,6 +233,8 @@ O-40 W cases are actual Windows surrogates only. Eight R cases cover the real br
 | O-12.W.hardlink_overwrite | W | WIN-FS |
 | O-13.I.unicode_space_apostrophe_cyrillic | I | POLICY |
 | O-13.W.unicode_space_apostrophe_cyrillic | W | WIN-FS |
+| O-14.I.crosshost_auth_unapproved_blocks | I | POLICY |
+| O-14.I.crosshost_sid_not_authentication | I | POLICY |
 | O-14.I.manifest_reparse | I | POLICY |
 | O-14.I.probe_denied_not_missing | I | POLICY |
 | O-14.I.receipt_digest_mismatch | I | POLICY |
@@ -242,6 +249,38 @@ O-40 W cases are actual Windows surrogates only. Eight R cases cover the real br
 | O-14.I.receipt_wrong_token | I | POLICY |
 | O-14.I.unreadable | I | POLICY |
 | O-14.I.unstable_hash | I | POLICY |
+| O-14.W.after_altered_root_recomputed_digest_authenticated | W | WIN-TOKEN |
+| O-14.W.after_endpoint_squat | W | WIN-TOKEN |
+| O-14.W.after_forge_recomputed_digest | W | WIN-TOKEN |
+| O-14.W.after_identification_query_denied | W | WIN-TOKEN |
+| O-14.W.after_replay | W | WIN-TOKEN |
+| O-14.W.after_stale | W | WIN-TOKEN |
+| O-14.W.after_unapproved_collector_instance | W | WIN-TOKEN |
+| O-14.W.after_unapproved_collector_sid | W | WIN-TOKEN |
+| O-14.W.after_weak_endpoint_dacl | W | WIN-TOKEN |
+| O-14.W.after_wrong_epoch | W | WIN-TOKEN |
+| O-14.W.after_wrong_host | W | WIN-TOKEN |
+| O-14.W.after_wrong_nonce | W | WIN-TOKEN |
+| O-14.W.after_wrong_pins | W | WIN-TOKEN |
+| O-14.W.after_wrong_probe_token | W | WIN-TOKEN |
+| O-14.W.after_wrong_root | W | WIN-TOKEN |
+| O-14.W.after_wrong_session | W | WIN-TOKEN |
+| O-14.W.before_altered_root_recomputed_digest_authenticated | W | WIN-TOKEN |
+| O-14.W.before_endpoint_squat | W | WIN-TOKEN |
+| O-14.W.before_forge_recomputed_digest | W | WIN-TOKEN |
+| O-14.W.before_identification_query_denied | W | WIN-TOKEN |
+| O-14.W.before_replay | W | WIN-TOKEN |
+| O-14.W.before_stale | W | WIN-TOKEN |
+| O-14.W.before_unapproved_collector_instance | W | WIN-TOKEN |
+| O-14.W.before_unapproved_collector_sid | W | WIN-TOKEN |
+| O-14.W.before_weak_endpoint_dacl | W | WIN-TOKEN |
+| O-14.W.before_wrong_epoch | W | WIN-TOKEN |
+| O-14.W.before_wrong_host | W | WIN-TOKEN |
+| O-14.W.before_wrong_nonce | W | WIN-TOKEN |
+| O-14.W.before_wrong_pins | W | WIN-TOKEN |
+| O-14.W.before_wrong_probe_token | W | WIN-TOKEN |
+| O-14.W.before_wrong_root | W | WIN-TOKEN |
+| O-14.W.before_wrong_session | W | WIN-TOKEN |
 | O-14.W.collector_probe_separate_tokens | W | WIN-TOKEN |
 | O-14.W.manifest_reparse | W | WIN-FS |
 | O-14.W.unreadable | W | WIN-FS |
@@ -510,24 +549,33 @@ O-40 W cases are actual Windows surrogates only. Eight R cases cover the real br
 | O-29.I.preparer_stop_pending_error_after_grace | I | POLICY |
 | O-29.I.preparer_stop_pending_success_after_grace | I | POLICY |
 | O-29.I.preparer_zero_job_with_authority | I | POLICY |
+| O-29.W.delayed_result_delivery_not_native | W | WIN-NATIVE-OBSERVER |
 | O-29.W.gui_creator_exit_owned_not_verified | W | WIN-BASE |
-| O-29.W.gui_pending_beyond_retirement | W | WIN-KERNEL-PENDING |
+| O-29.W.gui_native_pending_q_not_job_count | W | WIN-KERNEL-PENDING |
+| O-29.W.gui_pending_at_retirement_boundary | W | WIN-KERNEL-PENDING |
 | O-29.W.gui_resume_stop_order | W | WIN-BASE |
 | O-29.W.gui_stop_assigned_before_delivery | W | WIN-BASE |
 | O-29.W.gui_stop_before_entry_late_admission | W | WIN-BASE |
 | O-29.W.gui_stop_before_resume | W | WIN-BASE |
-| O-29.W.gui_stop_pending_error_after_grace | W | WIN-KERNEL-PENDING |
-| O-29.W.gui_stop_pending_success_after_grace | W | WIN-KERNEL-PENDING |
-| O-29.W.gui_zero_job_with_authority | W | WIN-KERNEL-PENDING |
+| O-29.W.gui_stop_native_pending_error_or_retired | W | WIN-KERNEL-PENDING |
+| O-29.W.gui_stop_native_pending_success_or_retired | W | WIN-KERNEL-PENDING |
+| O-29.W.native_observer_calibration | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_dies_guard_released | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_events_lost | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_guard_release_unproved | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_missed_begin | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_unowned_target | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_wrong_ttid | W | WIN-NATIVE-OBSERVER |
+| O-29.W.preentry_pause_not_native | W | WIN-NATIVE-OBSERVER |
 | O-29.W.preparer_creator_exit_owned_not_verified | W | WIN-BASE |
-| O-29.W.preparer_pending_beyond_retirement | W | WIN-KERNEL-PENDING |
+| O-29.W.preparer_native_pending_q_not_job_count | W | WIN-KERNEL-PENDING |
+| O-29.W.preparer_pending_at_retirement_boundary | W | WIN-KERNEL-PENDING |
 | O-29.W.preparer_resume_stop_order | W | WIN-BASE |
 | O-29.W.preparer_stop_assigned_before_delivery | W | WIN-BASE |
 | O-29.W.preparer_stop_before_entry_late_admission | W | WIN-BASE |
 | O-29.W.preparer_stop_before_resume | W | WIN-BASE |
-| O-29.W.preparer_stop_pending_error_after_grace | W | WIN-KERNEL-PENDING |
-| O-29.W.preparer_stop_pending_success_after_grace | W | WIN-KERNEL-PENDING |
-| O-29.W.preparer_zero_job_with_authority | W | WIN-KERNEL-PENDING |
+| O-29.W.preparer_stop_native_pending_error_or_retired | W | WIN-KERNEL-PENDING |
+| O-29.W.preparer_stop_native_pending_success_or_retired | W | WIN-KERNEL-PENDING |
 | O-30.I.exit_nonzero_before_ready | I | POLICY |
 | O-30.I.exit_zero_before_ready | I | POLICY |
 | O-30.W.exit_nonzero_before_ready | W | WIN-BASE |
@@ -607,6 +655,148 @@ O-40 W cases are actual Windows surrogates only. Eight R cases cover the real br
 
 ### Review requirement
 
-Independent reviewer reproduces registry/digest/campaign set, layer provenance, token roles and retirement predicates before acceptance. No author can self-close A1 findings or label these proposed cases executed. All 454 cases currently NOT RUN. Structural Markdown/registry checking is distinct from executing the future validator or process suite.
+Independent reviewer reproduces registry/digest/campaign set, layer provenance, token roles and retirement predicates before acceptance. No author can self-close A1 findings or label these proposed cases executed. All 497 cases currently NOT RUN. Structural Markdown/registry checking is distinct from executing the future validator or process suite.
 
-**STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+**STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
+
+## 7. D1.2 complete delta, executable recipes and bounded oracles
+
+All cases below are PROPOSED / NOT RUN. Design correction does not self-close A2-01 or A2-02. The future validator must use §6's literal registry, its canonical digest and exact layer/provenance rules; a self-consistent manifest is not enough.
+
+### Complete identity delta
+
+Counts: old 262 I + 184 W + 8 R = 454; new 264 I + 225 W + 8 R = 497. Net additions: 2 I + 41 W = 43. Remove exactly the following eight W identities and add their eight named replacements (net zero); same profile, explicitly revised timing/oracle. No other identity is removed, renamed or reprofiled.
+
+| Removed old identity | Replacement identity | Retained layer / capability |
+|---|---|---|
+| O-29.W.gui_pending_beyond_retirement | O-29.W.gui_pending_at_retirement_boundary | W / WIN-KERNEL-PENDING |
+| O-29.W.gui_stop_pending_error_after_grace | O-29.W.gui_stop_native_pending_error_or_retired | W / WIN-KERNEL-PENDING |
+| O-29.W.gui_stop_pending_success_after_grace | O-29.W.gui_stop_native_pending_success_or_retired | W / WIN-KERNEL-PENDING |
+| O-29.W.gui_zero_job_with_authority | O-29.W.gui_native_pending_q_not_job_count | W / WIN-KERNEL-PENDING |
+| O-29.W.preparer_pending_beyond_retirement | O-29.W.preparer_pending_at_retirement_boundary | W / WIN-KERNEL-PENDING |
+| O-29.W.preparer_stop_pending_error_after_grace | O-29.W.preparer_stop_native_pending_error_or_retired | W / WIN-KERNEL-PENDING |
+| O-29.W.preparer_stop_pending_success_after_grace | O-29.W.preparer_stop_native_pending_success_or_retired | W / WIN-KERNEL-PENDING |
+| O-29.W.preparer_zero_job_with_authority | O-29.W.preparer_native_pending_q_not_job_count | W / WIN-KERNEL-PENDING |
+
+Reason for all eight replacements: require genuine native pending before STOP/fault, but never force survival past retirement, zero Job occupancy or a late native return. *_or_retired explicitly permits verified retirement/Q winning first. I identities and counterexamples remain unchanged.
+
+The following 43 identities are wholly new, not substitutes for the retained W/I set:
+
+| Added identity | Layer | Capability |
+|---|---|---|
+| O-29.W.native_observer_calibration | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_missed_begin | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_events_lost | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_wrong_ttid | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_unowned_target | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_dies_guard_released | W | WIN-NATIVE-OBSERVER |
+| O-29.W.observer_guard_release_unproved | W | WIN-NATIVE-OBSERVER |
+| O-29.W.preentry_pause_not_native | W | WIN-NATIVE-OBSERVER |
+| O-29.W.delayed_result_delivery_not_native | W | WIN-NATIVE-OBSERVER |
+| O-14.W.before_unapproved_collector_sid | W | WIN-TOKEN |
+| O-14.W.before_unapproved_collector_instance | W | WIN-TOKEN |
+| O-14.W.before_endpoint_squat | W | WIN-TOKEN |
+| O-14.W.before_weak_endpoint_dacl | W | WIN-TOKEN |
+| O-14.W.before_identification_query_denied | W | WIN-TOKEN |
+| O-14.W.before_forge_recomputed_digest | W | WIN-TOKEN |
+| O-14.W.before_altered_root_recomputed_digest_authenticated | W | WIN-TOKEN |
+| O-14.W.before_replay | W | WIN-TOKEN |
+| O-14.W.before_stale | W | WIN-TOKEN |
+| O-14.W.before_wrong_session | W | WIN-TOKEN |
+| O-14.W.before_wrong_epoch | W | WIN-TOKEN |
+| O-14.W.before_wrong_probe_token | W | WIN-TOKEN |
+| O-14.W.before_wrong_root | W | WIN-TOKEN |
+| O-14.W.before_wrong_pins | W | WIN-TOKEN |
+| O-14.W.before_wrong_nonce | W | WIN-TOKEN |
+| O-14.W.before_wrong_host | W | WIN-TOKEN |
+| O-14.W.after_unapproved_collector_sid | W | WIN-TOKEN |
+| O-14.W.after_unapproved_collector_instance | W | WIN-TOKEN |
+| O-14.W.after_endpoint_squat | W | WIN-TOKEN |
+| O-14.W.after_weak_endpoint_dacl | W | WIN-TOKEN |
+| O-14.W.after_identification_query_denied | W | WIN-TOKEN |
+| O-14.W.after_forge_recomputed_digest | W | WIN-TOKEN |
+| O-14.W.after_altered_root_recomputed_digest_authenticated | W | WIN-TOKEN |
+| O-14.W.after_replay | W | WIN-TOKEN |
+| O-14.W.after_stale | W | WIN-TOKEN |
+| O-14.W.after_wrong_session | W | WIN-TOKEN |
+| O-14.W.after_wrong_epoch | W | WIN-TOKEN |
+| O-14.W.after_wrong_probe_token | W | WIN-TOKEN |
+| O-14.W.after_wrong_root | W | WIN-TOKEN |
+| O-14.W.after_wrong_pins | W | WIN-TOKEN |
+| O-14.W.after_wrong_nonce | W | WIN-TOKEN |
+| O-14.W.after_wrong_host | W | WIN-TOKEN |
+| O-14.I.crosshost_sid_not_authentication | I | POLICY |
+| O-14.I.crosshost_auth_unapproved_blocks | I | POLICY |
+
+In-place semantic revisions (identities retained): the 16 O-26/O-27 WIN-KERNEL-PENDING rows now require S §13's concrete calibrated observer, bounded witness and retirement-winning cleanup oracle; together with the eight renamed rows these comprise exactly 24. O-14.W.collector_probe_separate_tokens, O-15.W.valid_bound_collector_receipts and O-17.W.probe_denied_owner_simulation now require S §14's actual pipe/OS-token authentication in addition to their existing separation/read-denial assertions. Their profile remains WIN-TOKEN. Global validator/campaign/version/budget references update accordingly. No other per-case semantics or accepted Native tests are weakened. O-01…40, SC-01…20 and V-1…9 are retained.
+
+### Native-pending recipes and real negative controls
+
+Before any of the 24 pending cases, run O-29.W.native_observer_calibration once: private copied ordinary-CPython image + fixed fixture, trace armed, RWH guard, audited single CreateProcessW thread, real kernel target-open begin/break/OpEnd and native return correlated as S §13 requires. Verify no event loss and full owned exit. If calibration is unavailable or fails within the finite witness bound, all dependent cases remain BLOCKED/NOT RUN; no retry or approximate observer is allowed.
+
+For each O-26 domain/controller exit-or-freeze row, establish a new real pending witness by t0+4 and fault only the retained controller handle, with independent surviving supervisor/watchdog/guardian performing STOP. For each O-27 domain/creator-supervisor-watchdog exit-or-freeze row, use the same native interval and fault precisely that actor; independent fixture guardian and remaining authority execute STOP/retirement. Freeze means an explicit reviewed fixture event gate on the actor's control thread, leaving the separate native caller observable when appropriate; creator-freeze does not turn a pre-entry event wait into a native call. The native caller itself must be genuinely blocked on the image I/O before the fault. A fixture control unavailable on the declared host leaves its case INCOMPLETE, not an invented SuspendProcess capability.
+
+For each domain's four revised O-29 rows, STOP immediately at the observed pending interval/retirement boundary and release the image barrier; request native success/error as the target outcome under test, but accept independently verified creator retirement/Q winning first. Never sabotage production I/O or hold the guard until STOP+10 to force that outcome. Late-success/error behavior remains fully required in the injected models; real cases never claim a return branch that retirement prevented. Empty Job count is only a misleading observation challenged by the Q oracle, not a required manufactured kernel state. Native witness + complete retirement/Q + recorded branch is mandatory for W completeness.
+
+Nine WIN-NATIVE-OBSERVER cases have these exact real-layer oracles:
+
+| Suffix of O-29.W. | Real fixture/control and required oracle |
+|---|---|
+| native_observer_calibration | The real hold/release chronology above establishes the pending causal interval; all identities, pairs and owned exits complete. Not a claim of feasibility before execution. |
+| observer_missed_begin | Deliberately configure the owned native trace without required begin events; real trace lacks a required witness. Refuse pending capability and clean certification; independently release/retire/clean. |
+| observer_events_lost | Bounded real fixture event load under the trace byte/time caps must produce an actual ETW loss counter to satisfy this negative. If it does not, NOT RUN/INCOMPLETE; no synthetic loss flag or unbounded load/retry. Lost trace cannot certify native Q. |
+| observer_wrong_ttid | Produce one real owned decoy-thread file open; it cannot stand in for the registered creator TID/attempt. Reject candidate provenance, preserve actual records and clean both owned actors. |
+| observer_unowned_target | Use a separate benign sentinel image/file outside the attempt target identity in the private tree; real event cannot be adopted. No cleanup of sentinel, complete owned accounting. |
+| observer_dies_guard_released | Retire only the retained observer handle after native witness; independent guardian must release guard/stop its owned trace and retire callers. Missing native accounting leaves INCOMPLETE, never inferred success. |
+| observer_guard_release_unproved | Stop/loss of the owned guard acknowledgment path after acquisition; mere close/termination request is insufficient. Guardian bounds cleanup; no Q/campaign acceptance without release and operation/owned proof. |
+| preentry_pause_not_native | Real event-gate pause before API entry, no target I/O interval: reject native classification, retire owned caller safely. |
+| delayed_result_delivery_not_native | Real successful call followed by an event-gated delivery pause: native-return/OpEnd precede pause; reject pending classification despite missing controller result. |
+
+Negative case PASS, if later earned, means the malformed observer evidence was correctly rejected and independent owned cleanup completed. Its invalid witness never certifies another case. Loss/opaque cleanup in the negative test itself leaves its execution INCOMPLETE. The bounded event-loss production recipe is NOT PROVEN; inability to realize it is another explicit host-capability blocker, not a policy-layer replacement.
+
+### Actual named-pipe receipt negatives
+
+The three retained WIN-TOKEN positives establish real distinct-token BEFORE/AFTER exchange, actual owner-read/probe-denied simulated root, independent authenticated instance/logon/session identity, and complete no-access/owned-effect evidence. Default DACL or same-token execution does not satisfy them. Negative fixtures do not use the owner's real profile.
+
+All 32 new O-14.W rows run the actual local pipe under the approved P/C contexts. For each suffix below run its separate before_ and after_ identity; no Cartesian extras and no combined PASS. Before variant: zero protected-session writes and zero new helper/creator/preparer/GUI admission after rejection. After variant: use an already independently verified benign Q/accepted BEFORE and reject finalization; zero CLEAN_EXIT/final AFTER success, deletion or next admission. Bootstrap actors/pipe are pre-existing, separately authorized and recorded.
+
+| Tail following before_ / after_ | Concrete native control; oracle |
+|---|---|
+| unapproved_collector_sid | Actual restricted P or other already approved negative-fixture SID connects/submits; OS token !=C rejected, including if frame claims C. No account creation. |
+| unapproved_collector_instance | Different real retained process under C, with same SID but wrong PID/birth/instance; rejected. Exact approved C instance remains valid positive. |
+| endpoint_squat | Pre-existing owned fixture server at exact proposed endpoint; FIRST_PIPE_INSTANCE/counterpart instance check refuses. Never adopt, overwrite or globally remove it. |
+| weak_endpoint_dacl | Fixture endpoint has a deliberately broader security descriptor than approved template; collector/probe verification refuses delivery/admission. Only disposable kernel endpoint affected, never profile/account ACLs. |
+| identification_query_denied | Actual client uses SECURITY_ANONYMOUS SQOS or an approved query-denied context; server cannot establish required identification token. Reject; no privilege/token-DACL repair. |
+| forge_recomputed_digest | Real unauthorized P peer emits an altered canonical frame with recomputed SHA-256 and claimed C fields; actual source authentication rejects even with matching digest. |
+| altered_root_recomputed_digest_authenticated | Registered C fixture sends an altered approved-root binding and recomputed digest; actual source passes, root binding rejects. This is a binding check, not proof against a malicious trusted collector's unobservable lies. |
+| replay | Deliver a previously consumed real frame again through authenticated transport; nonce/sequence/epoch consumption rejects. |
+| stale | Actually age a complete fixture capture beyond the unchanged freshness interval under a bounded monotonic event deadline, then send over freshly authenticated channel; reject despite correct source/hash. |
+| wrong_session | Authenticated C frame has another approved-fixture session ID; reject independently of valid digest. |
+| wrong_epoch | Authenticated frame from wrong epoch; reject. |
+| wrong_probe_token | Authenticated frame retains P SID but uses another preapproved fixture AuthenticationId LUID instead of independently attested P's logon identity; reject. Same SID alone does not repair wrong logon binding. |
+| wrong_root | Authenticated frame contains another real simulated root identity/volume/directory ID; reject. |
+| wrong_pins | Authenticated frame changes exact code/policy pins; reject. |
+| wrong_nonce | Authenticated frame uses nonmatching challenge nonce; reject. |
+| wrong_host | Authenticated frame claims wrong host/guest namespace/host identity; reject; local SID cannot repair host mismatch. |
+
+Stale-capture specimens are prepared once in the separately bounded common setup (<=40 seconds to cross the 30-second expiry using a monotonic timer/event, no fixed sleep/retry). Use two predeclared fixture sessions: stale BEFORE is captured for its exact later admission; stale AFTER is captured only after an accepted fresh BEFORE and independently verified benign Q in its own session. Preserve those exact bindings through later rejection; do not age an AFTER captured before Q. Empty benign owned domains are recorded explicitly, never confused with unresolved production attempts. Do not prepare them inside a 20-second case and silently exceed its budget. Record actual capture/admission age; no injected clock counts as W. Replay uses actual consumed receipt records. Authentication/semantic mutations are delivered through real pipe peers, not an injected transport adapter. Real DACL/peer token/result/effect records are required.
+
+O-14.I.crosshost_sid_not_authentication rejects a forwarded SID string as cross-host identity. O-14.I.crosshost_auth_unapproved_blocks denies VM receipt admission absent separately accepted mutual-TLS/key/mapping setup. These policy cases do not claim an executed TLS implementation.
+
+### Explicit budget amendment and acceptance prerequisites
+
+| Resource / interval | D1.1 proposed limit | D1.2 proposed change and permission |
+|---|---|---|
+| W/process case including cleanup | <=10 seconds | <=20 seconds, pending FRIDAY approval; schedule in S §13. No implicit execution authority. |
+| Offline aggregate | <=40 minutes | <=85 minutes, pending FRIDAY approval, with no retries. |
+| Restricted live actors | <=8 plus external collector | <=8 including guard plus collector; add at most 2 external privileged observer/guardian actors only after separate infrastructure approval. Sequential topologies. |
+| Logs / all evidence | <=25 MiB / <=250 MiB | Unchanged, includes raw ETW and copied runtime. Cap => INCOMPLETE; no evidence truncation to obtain PASS. |
+| Production STOP request / Q | +5 / +10 seconds | Unchanged. Diagnostic outer cleanup time is not creator grace. |
+| Synthetic preparation / stop | 30 / 10 seconds | Unchanged separate prerequisite. |
+| R0 / Native runtime | Existing separate proposed envelopes | Unchanged; no runtime authorization. |
+
+Finite aggregate ledger: 225 W x 20 = 4500 seconds; all 264 policy cases <=300 seconds aggregate; common staging/calibration prerequisite setup including stale-specimen aging <=120 seconds; total ceiling 4920 seconds (82 minutes), leaving <=180 seconds margin inside 85 minutes. The nine observer checks are among 225 W, not extra executions. Setup and diagnostic cleanup are not off-ledger. Ordinary manifest/CPython/path source preparation must fit these time/data caps or the campaign stops INCOMPLETE. This arithmetic reconciles ceilings, not proof that the unimplemented suite can meet them. No test may extend its own deadline to consume aggregate margin.
+
+Current design authority does not approve these enlarged resource limits or privileged preparation. If FRIDAY declines them, revise scope/architecture through review; do not run an impossible 10-second case or lower the expected set. A mandatory observer feature, event-loss fixture, authentication token query or transport requirement unavailable within the seven paths triggers STOP. All 497 executions remain NOT RUN; independent A2 findings remain PENDING.
+
+**STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**

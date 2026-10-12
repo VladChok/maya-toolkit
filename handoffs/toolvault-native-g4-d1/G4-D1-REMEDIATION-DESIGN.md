@@ -1,5 +1,7 @@
 # MAYA TOOLVAULT — NATIVE G4-D1 REMEDIATION DESIGN
 
+**D1.2 AMENDMENT (2026-10-13):** DESIGN ONLY / TAKE=0. Exact parent: 89a48a5e181286631bb0f7a492bc7922455fa045; original D1: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [A2 independent FAIL report @ 1cdcc09d21f8d8387c8f3e5717ae65a164e8937c](https://github.com/VladChok/maya-toolkit/blob/1cdcc09d21f8d8387c8f3e5717ae65a164e8937c/handoffs/toolvault-native-g4-d1-1-a2/G4-D1.1-A2-INDEPENDENT-REVIEW.md) was read before editing. Only A2-01/P2 and A2-02/P2 are amended. Both remain PENDING_RENEWED_INDEPENDENT_REVIEW_AND_FRIDAY_ACCEPTANCE. D1.2 supersedes conflicting observer, receipt-authentication and process-case timing wording below; all other D1.1 controls remain binding. No proposed case has been executed. Privileged observer preparation, changed diagnostic budgets and cross-host authentication require separate FRIDAY approval; this document grants none.
+
 **D1.1 AMENDMENT:** DESIGN ONLY / TAKE=0. Exact parent: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [independent FAIL report @ b1c0480be9c75265dc9f5d8053bb0fb10ca3e666](https://github.com/VladChok/maya-toolkit/blob/b1c0480be9c75265dc9f5d8053bb0fb10ca3e666/handoffs/toolvault-native-g4-d1-a1/G4-D1-A1-INDEPENDENT-REVIEW.md) was read before editing. All five findings remain PENDING_RENEWED_INDEPENDENT_ASSESSMENT. This amendment supersedes conflicting D1 lifecycle/authority wording; sound controls remain binding. No implementation, process/runtime tests, Maya/mayapy, CI dispatch, merge or runtime authorization.
 
 **FROM:** MAYA ARCHITECT
@@ -126,7 +128,7 @@ This is a proposal requiring a new implementation contract. D1 writes none of th
 
 Seven paths only: three modified, four added. No existing tests or CI policies changed. Runtime approval records and R0 control scripts are later separately reviewed artifacts, not implicitly approved template contents or additions to this write-set. Any need to touch toolvault/maya_native, core/backend/UI, shelf code, CI, production scripts or other paths stops implementation for scope review.
 
-The test/review plan defines merge-free, pinned gates and failure evidence. The R0 authorization prerequisites define the separate permission boundary. **STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+The test/review plan defines merge-free, pinned gates and failure evidence. The R0 authorization prerequisites define the separate permission boundary. **STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
 
 ## 9. D1.1 proposed finding-disposition matrix
 
@@ -148,4 +150,31 @@ Owner concurrency, privileged mutation and total host/VM failure remain external
 
 Full Native G4 remains BLOCKED unless the unchanged architecture proves lifetime-safe outside-Job dispatch. If this requires a controlled external broker integration or launcher dispatch change, Friday must authorize a separate architecture/write-set decision. No general breakaway, browser detachment, launcher edit or eighth file is allowed here. Seven-file feasibility is conditional design scope, not proof of implementation or independent ACCEPT.
 
-**STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+**STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
+
+## 11. D1.2 A2 correction disposition and feasibility decision
+
+The exact A2 FAIL pin is 1cdcc09d21f8d8387c8f3e5717ae65a164e8937c, reviewing D1.1 89a48a5e181286631bb0f7a492bc7922455fa045. Its complete report was read before these four-document edits. A2 recognized the sound preparer ownership, browser gate and frozen registry design; D1.2 preserves those controls and all outstanding-authority/Q/STOP semantics. Historical A1 disposition entries above are original submissions, not new author closure claims.
+
+| A2 finding | Proposed correction and direct review references | Remaining independent status |
+|---|---|---|
+| A2-01 / P2 — native-pending observation/timing | S §13 selects private-image RWH oplock + built-in NT Kernel Logger correlation, concrete actor/privilege/causal calibration protocol, real witness/negative controls and retirement-winning outcomes. T §7 records all 24 native cases, eight ID replacements and nine observer checks. Explicit unapproved 10-to-20-second case / 40-to-85-minute suite amendment; STOP+5/+10 unchanged. | PENDING_RENEWED_INDEPENDENT_REVIEW_AND_FRIDAY_ACCEPTANCE; native observer feasibility BLOCKED pending privileged architecture preparation and actual calibration. |
+| A2-02 / P2 — real receipt authentication | S §14 selects local reverse named pipe with exact DACL/endpoint ownership, per-message identification token/SID/logon/session and retained peer-instance checks. T §7 adds 32 real BEFORE/AFTER negatives, retains three distinct-token/root controls and adds two cross-host policy refusals. | PENDING_RENEWED_INDEPENDENT_REVIEW_AND_FRIDAY_ACCEPTANCE; real token-query/transport behavior NOT PROVEN; VM cross-host delivery BLOCKED. |
+
+Observer recipe is reproducible only after separately approved host preparation and successful causal calibration. Microsoft does not promise the image-open oplock interaction; no asserted installed-host capability fills that gap. Kernel tracing requires administrator/LocalSystem preparation and an independent guardian, with system-wide metadata side effects confined to an approved disposable VM. This is an explicit architectural prerequisite outside current authority. STOP before executing or implementing it. A driver/third-party instrument, eighth source path or changed topology requires another FRIDAY scope decision, never an injected substitution.
+
+The timing correction is explicit rather than silently enlarged: after setup, witness/STOP by t0+4, immediate barrier release, retirement request by STOP+5, Q or INCOMPLETE by STOP+10, independent diagnostic cleanup/evidence within t0+20. No grace extension for production creation authority. Safe verified retirement may prevent a requested late-success/error event; revised W oracles record that branch without claiming the event occurred. Injected late-return/beyond-budget/zero-Job countermodels remain mandatory. An unknown native/owned completion still prohibits CLEAN_EXIT, final AFTER success, cleanup/delete and any next launch/cell.
+
+Authentication uses the kernel's actual pipe client context on each message, not a recomputable digest or self-declared SID. The restricted server inspects a SecurityIdentification thread token only, checks RevertToSelf before effects, and never gets collector primary-token authority or owner-root handles. Denied query blocks the design; no privilege or ACL fallback. Collector authenticates the exact probe server endpoint/instance reciprocally. An invalid BEFORE blocks protected-session writes and new process admission; invalid AFTER blocks clean finalization. Trusted source may send a semantically wrong receipt, so binding/freshness checks remain independent of authentication.
+
+Cross-host host-owner to guest-probe delivery has a separate mutual-TLS/certificate/key/role/mapping prerequisite; local pipe/SID evidence cannot satisfy it. No TLS adapter, certificate provisioning or infrastructure change is authorized. Native browser outside-Job lifetime proof and all R0 startup/canary gates remain separate blockers.
+
+### Seven-file feasibility and permission boundary
+
+The §8 future implementation proposal remains exactly seven paths: three modifications and four additions. No implementation is written. Observer/guardian/guard and collector/authentication modes are proposed within g4_supervisor.py, fixed fixtures within owned_process_fixture.py, registry/config within the existing JSON, checks within the existing check file. This is conditional code-placement feasibility, not proof of working Windows behavior. Privileged VM preparation/trace authority is an external prerequisite; cross-host keys/adapter are not silently declared included. If either needs an eighth tracked file, launcher change, new persistent service, driver or additional transport architecture, STOP for an explicit revised approval. No unconditional seven-file execution readiness is claimed.
+
+The four-document write-set only supplies reviewable contracts. Neither budgets nor actor privileges are granted. No product/API/C.4/B10/Graphite/Native launcher behavior, runner, .mod, CI threshold, production account/profile or independent A1/A2 report is changed. No process, Job, transport, Maya/mayapy or CI test is executed. No main/PR #2 modification or merge.
+
+Remaining assumptions: exact supported ETW schema/event pairing; RWH process-image calibration within four seconds; real event-loss negative reproducibility within caps; guard/guardian cleanup; actual pipe identification token-query/peer metadata rights under approved P/C contexts; trustworthy collector/bootstrap; fixed host/root and clock mapping; data/time caps; nested Job and browser applicability. Every unproved mandatory assumption blocks its gate rather than becoming PASS.
+
+**Disposition: BLOCKED for future native-observer/cross-host execution prerequisites; documentation amendment submitted, both A2 findings PENDING. STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**

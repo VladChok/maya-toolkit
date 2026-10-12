@@ -1,5 +1,7 @@
 # MAYA TOOLVAULT — NATIVE G4-D1 R0 AUTHORIZATION PREREQUISITES
 
+**D1.2 AMENDMENT (2026-10-13):** DESIGN ONLY / TAKE=0. Exact parent: 89a48a5e181286631bb0f7a492bc7922455fa045; original D1: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [A2 independent FAIL report @ 1cdcc09d21f8d8387c8f3e5717ae65a164e8937c](https://github.com/VladChok/maya-toolkit/blob/1cdcc09d21f8d8387c8f3e5717ae65a164e8937c/handoffs/toolvault-native-g4-d1-1-a2/G4-D1.1-A2-INDEPENDENT-REVIEW.md) was read before editing. Only A2-01/P2 and A2-02/P2 are amended. Both remain PENDING_RENEWED_INDEPENDENT_REVIEW_AND_FRIDAY_ACCEPTANCE. D1.2 supersedes conflicting observer, receipt-authentication and process-case timing wording below; all other D1.1 controls remain binding. No proposed case has been executed. Privileged observer preparation, changed diagnostic budgets and cross-host authentication require separate FRIDAY approval; this document grants none.
+
 **D1.1 AMENDMENT:** DESIGN ONLY / TAKE=0. Exact parent: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [independent FAIL report @ b1c0480be9c75265dc9f5d8053bb0fb10ca3e666](https://github.com/VladChok/maya-toolkit/blob/b1c0480be9c75265dc9f5d8053bb0fb10ca3e666/handoffs/toolvault-native-g4-d1-a1/G4-D1-A1-INDEPENDENT-REVIEW.md) was read before editing. All five findings remain PENDING_RENEWED_INDEPENDENT_ASSESSMENT. This amendment supersedes conflicting D1 lifecycle/authority wording; sound controls remain binding. No implementation, process/runtime tests, Maya/mayapy, CI dispatch, merge or runtime authorization.
 
 **STATUS:** DESIGN ONLY / TAKE=0; R0 NOT AUTHORIZED
@@ -108,7 +110,7 @@ Friday independently reviews the combined and individual-switch results, path/ac
 
 Before N-1: separately authorize the corrected module/shelf probe, nested-Job and actual browser-outside-Job gate, then the full unchanged N-1…N-10 matrix including hostile-name data-only preparation. The external user browser is never killed; if containment and browser dispatch conflict, stay BLOCKED and request architecture review rather than general breakaway or launcher edits.
 
-**R0 starts in D1.1: 0. Maya/mayapy execution: 0. No R0 authorization or runtime PASS. STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+**R0 starts in D1.1: 0. Maya/mayapy execution: 0. No R0 authorization or runtime PASS. STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
 
 ## 9. D1.1 authority prerequisites and lifecycle amendment
 
@@ -130,7 +132,7 @@ Every runner/helper/creator/GUI creation attempt has a registered identity befor
 
 Use per-attempt creators and independently armed watchdog/Creator/GUI Jobs before creation; only supervisor resumes after creator exit/outcome settlement. At STOP retire the attested caller and stop its owned domain by fixed deadlines, verify caller exit plus every assigned/late target/Job/endpoint and guard closure. If native completion is opaque, report INCOMPLETE even after creator death. Never run the next cell, reuse store, delete evidence or report final preservation while unresolved. Diagnostic NOT_FINAL snapshots are permitted only as observations.
 
-The <=130-second per-cell envelope remains proposed: <=120-second execution plus <=10-second stop/retirement/verification, with retirement requested by STOP+5 seconds and evidence complete by STOP+10 or INCOMPLETE. This bounds attempted escalation; it does not guarantee OS process termination. No automatic extension/retry. Creator/collector/monitor resource budgets and exact existing host capabilities need explicit approval; offline suite's new proposed <=40-minute inventory budget is not an R0 execution allowance.
+The <=130-second per-cell envelope remains proposed: <=120-second execution plus <=10-second stop/retirement/verification, with retirement requested by STOP+5 seconds and evidence complete by STOP+10 or INCOMPLETE. This bounds attempted escalation; it does not guarantee OS process termination. No automatic extension/retry. Creator/collector/monitor resource budgets and exact existing host capabilities need explicit approval; D1.2's proposed <=85-minute offline inventory budget is separately unapproved and is not an R0 execution allowance.
 
 Synthetic preparer is not used in R0. Nevertheless the future Native-capable candidate must demonstrate ownership before preparer creation, <=30-second preparation plus <=10-second stop envelope, strict output/store seal and no GUI until complete. No R0-only omission can self-accept the preparer gap.
 
@@ -146,4 +148,34 @@ If the unchanged launcher/architecture cannot maintain persistent browser owners
 
 Future helper/creator/kernel/Job behavior, receipt authentication and token access, approved real pending-call/alias/reparse capabilities, actual account/VM/licensing/monitor setup, installed Maya startup and browser-route applicability remain NOT PROVEN. Unsupported essential W cases do not become PASS by injected substitution. Renewal of independent design assessment and Friday acceptance are required before implementation is even considered.
 
-**STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+**STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
+
+## 10. D1.2 observer/authentication prerequisites before authorization
+
+A2 FAIL 1cdcc09d21f8d8387c8f3e5717ae65a164e8937c remains the finding source. Both A2-01 and A2-02 are PENDING independent reassessment and FRIDAY acceptance. The exact parent is D1.1 89a48a5e181286631bb0f7a492bc7922455fa045. This section does not authorize preparation, execution or account/ACL changes.
+
+| Prerequisite | Required independently reviewable evidence before a future grant | Current classification |
+|---|---|---|
+| Native observer architecture | Explicit acceptance of private copied-CPython image RWH oplock + NT Kernel Logger recipe, privileged disposable-VM observer/guardian token setup, trace-session ownership, guard release and evidence/privacy caps; S §13. No claim that oplocks guarantee process-image blocking. | BLOCKED / architecture approval required |
+| Native causal calibration | Real target/TID/IRP begin-break-release-OpEnd/native-return pairing with zero relevant event loss on exact supported host; negative pre-entry and delayed-delivery controls; bounded real event-loss negative; no driver/tool substitution. | NOT PROVEN / NOT RUN |
+| Timing/resource amendment | Explicit disposition of <=20-second W/process case and <=85-minute aggregate, including <=8 restricted actors + collector + 2 separately approved external observer/guardian actors; S §13 and T §7 ledger. STOP+5/+10, prep 30+10 and runtime envelopes unchanged. | NOT APPROVED |
+| Local receipt capability | Approved distinct P/C bootstrap identities and local-only reverse named pipe; exact protected endpoint DACL, actual token identification/logon/session/peer instance checks, before-effect and after-clean refusal oracles; S §14. No owner access or privilege repair. | NOT PROVEN / NOT RUN |
+| Real authentication tests | Three retained WIN-TOKEN positive/separation cases plus all 32 actual before_/after_ negative IDs in T §7, not injected substitutes; kernel endpoint/token/result/effect evidence, valid distinct-token control. | NOT RUN |
+| Host-to-VM receipt delivery | Separately accepted mutual-TLS 1.3 transport, pinned collector/probe certificate roles/SPKI, key custody, host/guest/root and clock/challenge mapping. Local SID or named pipe is insufficient. | BLOCKED / architecture and provisioning approval required |
+| Full independent design renewal | Exact four-document commit/diff, canonical 497-case registry/delta/digest, A2 dispositions, seven-file conditional scope and explicit unresolved technical assumptions. | PENDING |
+
+No real owner manifest source is available to a restricted guest merely because a host collector emitted a matching hash. Owner-root collection stays on the trusted host. Guest remains denied/unexposed to owner profile; denial cannot produce Missing/empty/unchanged evidence. Local same-host authenticated receipts may satisfy only the reviewed disposable-account local topology. A VM topology cannot inherit those identity assumptions.
+
+### STOP and rollback boundaries carried into any later packet
+
+Before any preparer/helper/creator/GUI admission or protected-session write, independently approve/authenticate complete fresh BEFORE and token/root/session/pin bindings. Failed source, endpoint, token query, frame, nonce, freshness or completeness means zero protected effects. Authentication bootstrap actor/pipe preparation is a separate prerequisite with its own ownership; it is not hidden authorization to start the product.
+
+At STOP, linearize admission/resume revocation, release any observation barrier immediately, request attested creator retirement no later than +5 seconds and verify all caller/owned/Job/endpoint Q by +10 or mark INCOMPLETE. Later external diagnostic cleanup time never extends creation authority. A requested late return that loses to safe retirement is recorded honestly; opaque completion still blocks next launch/cell, final AFTER, deletion and evidence reuse.
+
+Authenticate AFTER afresh after verified Q and bind BEFORE/Q/root/session/epoch/token/pins/nonce/host/freshness. Invalid AFTER cannot produce CLEAN_EXIT even if the payload exited and digests match. Trusted external read-only recovery can preserve NOT_FINAL evidence; no automated owner-profile restore, account repair, broad kill, endpoint adoption or privileges upgrade.
+
+Trace collision/loss, unverified guard release, guardian failure, unknown target, missing peer identity, unsupported token-query context, cross-host credential/mapping gap, evidence cap or seventh-file boundary breach triggers STOP. A mandatory driver, third-party observer, privileged preparation or extra adapter/artifact requires explicit FRIDAY architecture decision; this contract supplies no such permission.
+
+R0 four cells, startup positive/negative canaries and runtime N-1…N-10 remain unchanged and NOT RUN. R0 no-store/no-browser/no-ToolVault remains binding. Native browser persistence outside cleanup must still be proven across all eight actual browser cases; no breakaway, launcher edit or ownership shift. Architecture/design acceptance itself is not runtime authorization.
+
+**R0/Maya/mayapy starts: 0. Observer/process/Job/transport tests: 0. Both A2 findings PENDING. Future execution is BLOCKED pending these prerequisites. STOP FOR INDEPENDENT REVIEW AND FRIDAY ACCEPTANCE.**
