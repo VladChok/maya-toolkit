@@ -6,7 +6,8 @@
     "native": "8fcb80945453fe2e538dd86824454bd497d626ef",
     "d12": "a2dd10c2ec631950e213e8f42476abd62f12bf7b",
     "a3": "847676b5b06dd180205bf8ee99cb0d17c66aa7f1",
-    "f0": "a4dcfe236c7ad825f7766808a94526ffc4a740f6"
+    "f0": "a4dcfe236c7ad825f7766808a94526ffc4a740f6",
+    "f1": "2e70f7afeb79a8b2220bde2cc35cc42404cc8c9c"
   },
   "limits": {
     "case_seconds": 20,
@@ -51,5 +52,21 @@
     "F0-01": "NOT_AUTHORIZED",
     "F0-02": "NOT_AUTHORIZED",
     "F0-03-source-negative": "NOT_AUTHORIZED"
+  },
+  "f2": {
+    "job_list_attribute": 131085,
+    "handle_list_attribute": 131074,
+    "late_assignment": false,
+    "creator_job_processes": 2,
+    "target_job_processes": 1,
+    "stop_after_seconds": 1,
+    "cleanup_seconds": 2,
+    "total_seconds": 10,
+    "runtime_copy_bytes": 134217728,
+    "runtime_copy_files": 1800,
+    "etw_proof": false,
+    "image_release_after_seconds": 0.5,
+    "own_handle_snapshot_class": 51,
+    "own_handle_snapshot_bytes": 65536
   }
 }

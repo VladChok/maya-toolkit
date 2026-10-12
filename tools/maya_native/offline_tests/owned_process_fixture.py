@@ -27,8 +27,12 @@ def main():
     g.require(Path.cwd().name.startswith("toolvault-g4-control-"), "fixture: private cwd")
     g.require(len(sys.argv) in (2, 3), "fixture: argv")
     mode = sys.argv[1]
-    g.require(mode in ("idle", "open", "pipe"), "fixture: mode")
+    g.require(mode in ("idle", "open", "pipe", "creator"), "fixture: mode")
     win = g.Win()
+    if mode == "creator":
+        g.require(len(sys.argv) == 2, "fixture: creator argv")
+        g.creator_fixture(win)
+        return 0
     if mode == "idle":
         g.require(len(sys.argv) == 2, "fixture: idle argv")
         time.sleep(5)  # Self-exit bound if controller disappears.

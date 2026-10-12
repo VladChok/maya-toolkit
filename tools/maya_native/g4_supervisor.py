@@ -18,6 +18,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import shutil
 import time
 from dataclasses import dataclass
 
@@ -302,6 +303,10 @@ class Startup(C.Structure):
                 ("stdin", PTR), ("stdout", PTR), ("stderr", PTR)]
 
 
+class StartupEx(C.Structure):
+    _fields_ = [("startup", Startup), ("attributes", PTR)]
+
+
 class ProcessInfo(C.Structure):
     _fields_ = [("process", PTR), ("thread", PTR), ("pid", U32), ("tid", U32)]
 
@@ -344,7 +349,8 @@ class Win:
         require(os.name == "nt" and C.sizeof(PTR) == 8, "Windows amd64 required")
         require(C.sizeof(Overlapped) == 32 and C.sizeof(OplockInput) == 12
                 and C.sizeof(OplockOutput) == 24 and C.sizeof(Startup) == 104
-                and C.sizeof(JobLimits) == 144, "Windows ABI mismatch")
+                and C.sizeof(JobLimits) == 144 and C.sizeof(StartupEx) == 112,
+                "Windows ABI mismatch")
         self.k = C.WinDLL("kernel32", use_last_error=True)
         self.a = C.WinDLL("advapi32", use_last_error=True)
         b, w, p = I32, C.c_wchar_p, PTR
@@ -355,9 +361,17 @@ class Win:
             "DeviceIoControl": (b, [p, U32, p, U32, p, U32, p, p]),
             "CancelIoEx": (b, [p, p]), "GetOverlappedResult": (b, [p, p, p, b]),
             "CreateProcessW": (b, [w, w, p, p, b, U32, p, w, p, p]),
+            "InitializeProcThreadAttributeList": (b, [p, U32, U32, p]),
+            "UpdateProcThreadAttribute": (b, [p, U32, C.c_size_t, p, C.c_size_t, p, p]),
+            "DeleteProcThreadAttributeList": (None, [p]),
+            "DuplicateHandle": (b, [p, p, p, p, U32, b, U32]),
+            "CreateFileMappingW": (p, [p, p, U32, U32, U32, w]),
+            "MapViewOfFile": (p, [p, U32, U32, U32, C.c_size_t]),
+            "UnmapViewOfFile": (b, [p]), "SetEvent": (b, [p]),
+            "QueryInformationJobObject": (b, [p, I32, p, U32, p]),
+            "QueryPerformanceCounter": (b, [p]), "QueryPerformanceFrequency": (b, [p]),
             "CreateJobObjectW": (p, [p, w]),
             "SetInformationJobObject": (b, [p, I32, p, U32]),
-            "AssignProcessToJobObject": (b, [p, p]),
             "IsProcessInJob": (b, [p, p, p]),
             "TerminateJobObject": (b, [p, U32]),
             "TerminateProcess": (b, [p, U32]), "ResumeThread": (U32, [p]),
@@ -556,7 +570,7 @@ class Disposable:
         self.preserve = False
 
     def file(self, name):
-        require(name in ("fixture.bin", "frame.bin", "peer.json"), "fixture: name")
+        require(name in ("fixture.bin", "frame.bin", "peer.json", "experiment.json"), "fixture: name")
         p = self.path / name
         if p.exists():
             stat = p.lstat()
@@ -570,21 +584,99 @@ class Disposable:
             OBSERVATIONS.append({"root_preserved": str(self.path), "status": "INCOMPLETE"})
             return
         # No recursive deletion: only our declared files, then our empty root.
-        for name in ("fixture.bin", "frame.bin", "peer.json"):
+        for name in ("fixture.bin", "frame.bin", "peer.json", "experiment.json"):
             p = self.file(name)
             if p.exists():
                 p.unlink()
         self.path.rmdir()
 
 
-class OwnedProcess:
-    """One fixed current-interpreter fixture, suspended before Job assignment.
 
-    Owns returned handles, never reacquires termination authority by PID. The
-    CreateProcessW call itself is not externally bounded in these controls:
-    pending native-call proof requires the separately gated F0 guardian.
+def atomic_create(win, image, argv, cwd, jobs, inherited=(), ledger=None, entering=None, returned=None):
+    """Actual STARTUPINFOEX JOB_LIST; no downgrade on unsupported/error."""
+    require(0 < len(jobs) <= 2 and len(inherited) <= 12, "creation: attribute caps")
+    values = [(0x2000D, (PTR * len(jobs))(*jobs))]
+    if inherited:
+        values.append((0x20002, (PTR * len(inherited))(*inherited)))
+    size = C.c_size_t()
+    ok = win.k.InitializeProcThreadAttributeList(None, len(values), 0, C.byref(size))
+    require(not ok and C.get_last_error() == 122 and 0 < size.value <= 4096,
+            "creation: attribute sizing")
+    attributes = C.create_string_buffer(size.value)
+    win.check(win.k.InitializeProcThreadAttributeList(attributes, len(values), 0, C.byref(size)))
+    pi = ProcessInfo()
+    env = {"SystemRoot": os.environ["SystemRoot"], "TEMP": str(cwd), "TMP": str(cwd)}
+    block = C.create_unicode_buffer("\0".join(k + "=" + v for k, v in sorted(env.items())) + "\0\0")
+    command = C.create_unicode_buffer(subprocess.list2cmdline(argv))
+    startup = StartupEx(startup=Startup(cb=C.sizeof(StartupEx)),
+                        attributes=C.cast(attributes, PTR))
+    try:
+        for key, value in values:
+            win.check(win.k.UpdateProcThreadAttribute(attributes, 0, key, value,
+                                                     C.sizeof(value), None, None))
+        if ledger is not None:
+            ledger["api_enter_ns"] = time.monotonic_ns()
+        if entering is not None:
+            entering()
+        ok = win.k.CreateProcessW(str(image), command, None, None, bool(inherited),
+                                 0x4 | 0x400 | 0x8000000 | 0x80000, block, str(cwd),
+                                 C.byref(startup), C.byref(pi))
+        error = 0 if ok else C.get_last_error()
+        if returned is not None:
+            returned(pi, error, bool(ok))
+        if ledger is not None:
+            ledger.update(api_return_ns=time.monotonic_ns(), winerror=error,
+                          job_attribute=0x2000D, late_assign_fallback=False)
+        if not ok:
+            raise C.WinError(error)
+        return pi
+    finally:
+        win.k.DeleteProcThreadAttributeList(attributes)
+
+
+def new_job(win, limit):
+    require(limit in (1, 2), "Job: actor cap")
+    job = win.handle(win.k.CreateJobObjectW(None, None))
+    try:
+        limits = JobLimits()
+        limits.basic.flags = 0x2000 | 0x8
+        limits.basic.active_limit = limit
+        win.check(win.k.SetInformationJobObject(job.raw, 9, C.byref(limits), C.sizeof(limits)))
+        return job
+    except BaseException:
+        job.close()
+        raise
+
+
+def job_active(win, job):
+    # JOBOBJECT_BASIC_ACCOUNTING_INFORMATION is 48 bytes on amd64.
+    buf = C.create_string_buffer(48)
+    win.check(win.k.QueryInformationJobObject(job, 1, buf, len(buf), None))
+    return U32.from_buffer(buf, 40).value
+
+
+def duplicate(win, source, source_process=None, inherit=False, access=None):
+    raw = PTR()
+    current = win.k.GetCurrentProcess()
+    win.check(win.k.DuplicateHandle(current if source_process is None else source_process,
+                                   source, current, C.byref(raw), 0 if access is None else access,
+                                   inherit, 2 if access is None else 0))
+    return win.handle(raw.value)
+
+
+def native_instance(win, handle):
+    stamps = [C.c_uint64() for _ in range(4)]
+    win.check(win.k.GetProcessTimes(handle, *(C.byref(x) for x in stamps)))
+    return {"pid": int(win.k.GetProcessId(handle)), "birth": stamps[0].value}
+
+
+class OwnedProcess:
+    """Fixed benign fixture with Job ownership set inside CreateProcessW.
+
+    No AssignProcessToJobObject or late-assignment fallback. New potentially
+    blocking image experiments use the independently controlled creator below.
     """
-    def __init__(self, win, workspace, mode="idle", endpoint=None):
+    def __init__(self, win, workspace, mode="idle", endpoint=None, runtime=None):
         require(mode in ("idle", "open", "pipe"), "process: arbitrary mode")
         require(isinstance(workspace, Disposable), "process: private root")
         require(sys.implementation.name == "cpython" and os.name == "nt"
@@ -603,32 +695,25 @@ class OwnedProcess:
                        "mode": mode, "api_enter_ns": None, "api_return_ns": None,
                        "assigned": False, "exit_observed": False, "handles_closed": False}
         fixture = Path(__file__).parent / "offline_tests" / "owned_process_fixture.py"
-        image = Path(sys.executable).absolute()
+        image = Path(sys.executable).absolute() if runtime is None else runtime.image
+        if runtime is not None:
+            require(isinstance(runtime, PrivateRuntime) and runtime.root is workspace,
+                    "process: unapproved image")
+            runtime.verify()
         self.ledger.update(image_sha256=file_hash(image), fixture_sha256=file_hash(fixture))
         argv = [str(image), "-I", "-S", "-B", "-X", "utf8", str(fixture), mode]
         if endpoint is not None:
             argv.append(endpoint)
-        env = {"SystemRoot": os.environ["SystemRoot"], "TEMP": str(workspace.path),
-               "TMP": str(workspace.path)}
-        block = C.create_unicode_buffer("\0".join(k + "=" + v for k, v in sorted(env.items())) + "\0\0")
-        startup, pi = Startup(cb=C.sizeof(Startup)), ProcessInfo()
         try:
             self.job = win.handle(win.k.CreateJobObjectW(None, None))
             limits = JobLimits()
             limits.basic.flags = 0x2000 | 0x8  # KILL_ON_JOB_CLOSE | ACTIVE_PROCESS
             limits.basic.active_limit = 1
             win.check(win.k.SetInformationJobObject(self.job.raw, 9, C.byref(limits), C.sizeof(limits)))
-            self.ledger["api_enter_ns"] = time.monotonic_ns()
-            ok = win.k.CreateProcessW(str(image), C.create_unicode_buffer(subprocess.list2cmdline(argv)),
-                                     None, None, False, 0x4 | 0x400 | 0x8000000,
-                                     block, str(workspace.path), C.byref(startup), C.byref(pi))
-            error = 0 if ok else C.get_last_error()
-            self.ledger["api_return_ns"] = time.monotonic_ns()
-            self.ledger["winerror"] = error
-            if not ok:
-                raise C.WinError(error)
+            pi = atomic_create(win, image, argv, workspace.path, [self.job.raw],
+                               ledger=self.ledger)
             self.process, self.thread = win.handle(pi.process), win.handle(pi.thread)
-            win.check(win.k.AssignProcessToJobObject(self.job.raw, self.process.raw))
+            self.ledger["creation_time_job"] = True
             in_job = I32()
             win.check(win.k.IsProcessInJob(self.process.raw, self.job.raw, C.byref(in_job)))
             require(in_job.value == 1, "process: Job ownership")
@@ -663,7 +748,7 @@ class OwnedProcess:
             return
         try:
             if self.process is not None and not self.exited:
-                # Direct retained handle also handles failed pre-Job assignment.
+                # Retained-handle retirement also covers a failed ownership observation.
                 if self.ledger["assigned"]:
                     self.win.check(self.win.k.TerminateJobObject(self.job.raw, 0xE041))
                 else:
@@ -686,15 +771,21 @@ class OwnedProcess:
 
 class RwhGuard:
     """RWH on the fixed disposable data file, never an executable or owner file."""
-    def __init__(self, win, workspace):
+    def __init__(self, win, workspace, runtime=None):
         require(isinstance(workspace, Disposable), "oplock: private fixture")
+        if runtime is not None:
+            require(SAFETY_PASSED and isinstance(runtime, PrivateRuntime)
+                    and runtime.root is workspace and runtime.executed,
+                    "oplock: executable safety gate")
+        path = workspace.file("fixture.bin") if runtime is None else runtime.image
         self.win, self.file, self.event = win, None, None
         self.output, self.overlapped = OplockOutput(), None
         self.pending = False
-        self.record = {"scope": "DATA_FILE_CONTROL", "capability_proof": False}
+        self.record = {"scope": "DATA_FILE_CONTROL" if runtime is None else "PRIVATE_EXECUTABLE_IMAGE",
+                       "capability_proof": False, "acquire_qpc": qpc(win)}
         try:
             self.file = win.handle(win.k.CreateFileW(
-                str(workspace.file("fixture.bin")), 0xC0000000, 7, None, 3,
+                str(path), 0xC0000000, 7, None, 3,
                 0x40000000 | 0x200000 | 0x80, None))
             self.event = win.event()
             self.overlapped = Overlapped(hEvent=self.event.raw)
@@ -707,6 +798,7 @@ class RwhGuard:
             require(not ok and error == 997, "oplock: RWH not granted")
             self.pending = True
             self.record["acquired_ns"] = time.monotonic_ns()
+            self.record["granted_qpc"] = qpc(win)
         except BaseException:
             self.close()
             raise
@@ -720,22 +812,31 @@ class RwhGuard:
         self.pending = False
         require(count.value == 24 and self.output.version == 1 and self.output.length == 24,
                 "oplock: output ABI")
-        self.record.update(break_ns=time.monotonic_ns(), original=self.output.original,
+        self.record.update(break_ns=time.monotonic_ns(), break_qpc=qpc(self.win),
+                           original=self.output.original,
                            new=self.output.new, flags=self.output.flags,
                            ack_required=bool(self.output.flags & 1),
                            ntstatus=int(self.overlapped.Internal & 0xFFFFFFFF))
         require(self.output.original == 7, "oplock: not RWH")
         return dict(self.record)
 
-    def close(self):
-        if self.file is None or self.file.closed:
+    def close(self, deadline=None, release_only=False):
+        if self.file is None:
             return
-        # Closing the guard handle releases the barrier immediately. Do not
-        # renew an oplock during STOP. Keep async storage until completion.
-        self.file.close()
-        self.record["release_ns"] = time.monotonic_ns()
+        if not self.file.closed:
+            self.file.close()
+            self.record.update(release_ns=time.monotonic_ns(), release_qpc=qpc(self.win),
+                               release_method="CLOSE_OWNED_GUARD_HANDLE")
+        if release_only:
+            return
+        if self.event is not None and self.event.closed:
+            return
         if self.pending:
-            if not self.win.wait(self.event.raw, Deadline.after(2)):
+            try:
+                completed = self.win.wait(self.event.raw, deadline or Deadline.after(2))
+            except Refusal:
+                completed = False
+            if not completed:
                 QUARANTINE.append((self.event, self.overlapped, self.input, self.output))
                 raise Incomplete("oplock: close completion not observed")
             self.pending = False
@@ -857,6 +958,363 @@ def pipe_client_send(win, endpoint, parent, parent_token, frame, deadline):
         handle.close()
         if parent_handle is not None:
             parent_handle.close()
+
+
+# F2 fixtures use an independent creator process. The controller never enters
+# the possibly blocked target CreateProcessW, never joins its thread or waits
+# for fixture log output on its STOP path.
+SAFETY_PASSED = False
+
+
+def qpc(win):
+    stamp = C.c_int64()
+    win.check(win.k.QueryPerformanceCounter(C.byref(stamp)))
+    return stamp.value
+
+
+class SharedCall(C.Structure):
+    _fields_ = [("ready_qpc", C.c_int64), ("entry_qpc", C.c_int64),
+                ("returned_qpc", C.c_int64), ("target_handle", C.c_uint64),
+                ("target_birth", C.c_uint64), ("target_pid", U32),
+                ("native_winerror", U32), ("worker_error", U32),
+                ("target_handles_closed", U32), ("finish_qpc", C.c_int64)]
+
+
+
+def own_handle_types(win):
+    """Read-only bounded current-process handle snapshot, no names/foreign PIDs.
+
+    Diagnostic ABI pinned to the actual Windows 19045 amd64 control tuple.
+    Unknown/unsupported responses fail closed. Never close runtime-owned handles.
+    """
+    nt = C.WinDLL("ntdll")
+    nt.NtQueryInformationProcess.restype, nt.NtQueryInformationProcess.argtypes = (
+        I32, [PTR, U32, PTR, U32, PTR])
+    nt.NtQueryObject.restype, nt.NtQueryObject.argtypes = (I32, [PTR, U32, PTR, U32, PTR])
+    buf, size = C.create_string_buffer(65536), U32()
+    require(nt.NtQueryInformationProcess(win.k.GetCurrentProcess(), 51, buf, len(buf),
+                                       C.byref(size)) == 0, "handles: snapshot unsupported")
+    count = C.c_uint64.from_buffer(buf).value
+    require(count < 1024 and 16 + count * 40 <= len(buf), "handles: snapshot ABI")
+    result = {}
+    for i in range(count):
+        handle = C.c_uint64.from_buffer(buf, 16 + i * 40).value
+        info, length = C.create_string_buffer(4096), U32()
+        require(nt.NtQueryObject(handle, 2, info, len(info), C.byref(length)) == 0,
+                "handles: type query")
+        n, pointer = U16.from_buffer(info).value, PTR.from_buffer(info, 8).value
+        require(n <= 512 and n % 2 == 0 and C.addressof(info) <= pointer
+                and pointer + n <= C.addressof(info) + len(info), "handles: type ABI")
+        result[handle] = C.wstring_at(pointer, n // 2)
+    return result
+
+
+class PrivateRuntime:
+    """Bounded ordinary-CPython runtime copy, with byte-for-byte hash ledger."""
+    def __init__(self, root):
+        require(SAFETY_PASSED and isinstance(root, Disposable), "runtime: safety gate")
+        self.root, self.path = root, root.path / "runtime"
+        self.image, self.executed = self.path / "python.exe", False
+        self.manifest, self.directories = [], []
+        source = Path(sys.executable).parent
+        self.path.mkdir()
+        self.directories.append(self.path)
+        names = ("python.exe", "python3.dll", "python%d%d.dll" % sys.version_info[:2],
+                 "vcruntime140.dll", "vcruntime140_1.dll")
+        inputs = [source / name for name in names if (source / name).is_file()]
+        require(inputs and inputs[0].name == "python.exe", "runtime: executable")
+        # Copy standard runtime only; never site-packages, user-site, profiles,
+        # configuration, project libraries, Pythonw/Maya or arbitrary commands.
+        for dirname in ("Lib", "DLLs"):
+            for current, dirs, files in os.walk(source / dirname, followlinks=False):
+                dirs[:] = sorted(d for d in dirs if d not in ("site-packages", "__pycache__")
+                                 and not (Path(current) / d).is_symlink())
+                inputs.extend(Path(current) / f for f in sorted(files)
+                              if not f.endswith((".pyc", ".pyo")))
+        cap, total = contract()["f2"], 0
+        try:
+            require(len(inputs) <= cap["runtime_copy_files"], "runtime: file cap")
+            for src in inputs:
+                stat = src.lstat()
+                require(not src.is_symlink() and not getattr(stat, "st_file_attributes", 0) & 0x400
+                        and stat.st_nlink == 1, "runtime: alias/reparse")
+                total += stat.st_size
+                require(total <= cap["runtime_copy_bytes"], "runtime: byte cap")
+                relative = src.relative_to(source)
+                target = self.path / relative
+                missing = []
+                parent = target.parent
+                while not parent.exists():
+                    missing.append(parent)
+                    parent = parent.parent
+                for directory in reversed(missing):
+                    directory.mkdir()
+                    self.directories.append(directory)
+                original = file_hash(src)
+                shutil.copyfile(src, target)
+                self.manifest.append({"name": relative.as_posix(), "sha256": original,
+                                      "bytes": stat.st_size})
+                require(file_hash(target) == original, "runtime: copy hash")
+            self.verify()
+            OBSERVATIONS.append({"control": "PRIVATE_RUNTIME_STAGING", "files": len(inputs),
+                                 "bytes": total, "manifest_digest": digest(self.manifest),
+                                 "image_sha256": file_hash(self.image), "hash_verified": True})
+        except BaseException:
+            self.cleanup()
+            raise
+
+    def verify(self):
+        require(self.path.parent == self.root.path and self.path.is_dir()
+                and not self.path.is_symlink(), "runtime: private root")
+        for item in self.manifest:
+            p = self.path / item["name"]
+            stat = p.lstat()
+            require(stat.st_nlink == 1 and not p.is_symlink()
+                    and not getattr(stat, "st_file_attributes", 0) & 0x400
+                    and stat.st_size == item["bytes"] and file_hash(p) == item["sha256"],
+                    "runtime: verification")
+        # All verification streams have closed before any guard/API admission.
+
+    def cleanup(self):
+        if self.root.preserve or QUARANTINE:
+            return
+        # Delete only recorded copy outputs after all owned actors are retired.
+        require(self.path.parent == self.root.path, "runtime: cleanup containment")
+        for item in reversed(self.manifest):
+            p = self.path / item["name"]
+            require(p.is_relative_to(self.path), "runtime: cleanup escape")
+            p.unlink()
+        for directory in reversed(self.directories):
+            directory.rmdir()
+
+
+def run_supervised_call(win, root, kind, runtime=None):
+    require(kind in ("blocking_file", "returned_hang", "image"), "experiment: fixed mode")
+    if kind == "image":
+        require(SAFETY_PASSED and isinstance(runtime, PrivateRuntime) and runtime.executed,
+                "experiment: safety gate")
+        runtime.verify()
+    creator_job = target_job = mapping = actor = primary = target = guard = None
+    duplicates, events, view = [], {}, None
+    record = {"control": "F2_" + kind.upper(), "attempt": os.urandom(16).hex(),
+              "capability_proof": False, "kernel_pending_proven": False,
+              "late_assign_fallback": False, "target_resumed": False,
+              "registered_qpc": qpc(win), "cleanup_complete": False}
+    frequency = C.c_int64()
+    win.check(win.k.QueryPerformanceFrequency(C.byref(frequency)))
+    record["qpc_frequency"] = frequency.value
+    try:
+        creator_job, target_job = new_job(win, 2), new_job(win, 1)
+        mapping = win.handle(win.k.CreateFileMappingW(C.c_void_p(-1), None, 4, 0, 4096, None))
+        view = win.k.MapViewOfFile(mapping.raw, 0xF001F, 0, 0, 4096)
+        require(view, "experiment: mapping")
+        state = SharedCall.from_address(view)
+        for name in ("ready", "start", "entry", "returned", "stop"):
+            events[name] = win.event()
+        roles = {"target_job": target_job, "mapping": mapping, **events}
+        inherited = {}
+        for name, handle in roles.items():
+            copy = duplicate(win, handle.raw, inherit=True)
+            duplicates.append(copy)
+            inherited[name] = copy.raw
+        image = Path(sys.executable) if runtime is None else runtime.image
+        root.file("experiment.json").write_bytes(canonical({
+            "kind": kind, "handles": inherited, "image": str(image),
+            "creator_pid": os.getpid(), "fixed_target_argv": ["-I", "-S", "-B", "-c", "pass"]}))
+        if kind == "blocking_file":
+            root.file("fixture.bin").write_bytes(b"PRIVATE F2 BLOCKING FILE CONTROL\n")
+            guard = RwhGuard(win, root)
+        elif kind == "image":
+            guard = RwhGuard(win, root, runtime)
+        fixture = Path(__file__).parent / "offline_tests" / "owned_process_fixture.py"
+        argv = [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(fixture), "creator"]
+        bootstrap = {}
+        pi = atomic_create(win, Path(sys.executable), argv, root.path,
+                           [creator_job.raw], [h.raw for h in duplicates], bootstrap)
+        actor, primary = win.handle(pi.process), win.handle(pi.thread)
+        for copy in duplicates:
+            copy.close()
+        record["bootstrap"] = bootstrap
+        in_job = I32()
+        win.check(win.k.IsProcessInJob(actor.raw, creator_job.raw, C.byref(in_job)))
+        require(in_job.value == 1 and job_active(win, creator_job.raw) == 1,
+                "experiment: atomic creator ownership")
+        record["creator"] = native_instance(win, actor.raw)
+        win.check(win.k.ResumeThread(primary.raw) == 1)
+        require(win.wait(events["ready"].raw, Deadline.after(2)), "experiment: creator not ready")
+        record["ready_qpc"] = state.ready_qpc
+        start_at = time.monotonic()
+        stop_at = start_at + contract()["f2"]["stop_after_seconds"]
+        win.check(win.k.SetEvent(events["start"].raw))
+        require(win.wait(events["entry"].raw, Deadline.after(0.5)), "experiment: entry not observed")
+        record["entry_observed_qpc"] = qpc(win)
+        while time.monotonic() < stop_at:
+            if guard is not None and not guard.file.closed and guard.pending and win.k.WaitForSingleObject(guard.event.raw, 0) == 0:
+                guard.observe_break(Deadline.after(0.1))
+            if target is None and win.k.WaitForSingleObject(events["returned"].raw, 0) == 0:
+                record["return_observed_qpc"] = qpc(win)
+                if state.target_handle:
+                    # Duplicate from the retained live creator after its return
+                    # event. Never let the creator allocate a hidden parent handle.
+                    target = duplicate(win, state.target_handle, actor.raw,
+                                       access=0x1000 | 0x100000)
+                    record["target"] = native_instance(win, target.raw)
+                    require(record["target"] == {"pid": state.target_pid, "birth": state.target_birth},
+                            "experiment: target instance")
+                    for job, label in ((creator_job, "creator"), (target_job, "target")):
+                        owned = I32()
+                        win.check(win.k.IsProcessInJob(target.raw, job.raw, C.byref(owned)))
+                        require(owned.value == 1, "experiment: atomic target " + label)
+                    record["target_creation_time_jobs"] = True
+            # Image ACK/release is an intervention before the fixed STOP
+            # deadline, so native return can be recorded without extending STOP.
+            if kind == "image" and not guard.file.closed and time.monotonic() >= (
+                    start_at + contract()["f2"]["image_release_after_seconds"]):
+                guard.close(release_only=True)
+                record["image_release_qpc"] = guard.record["release_qpc"]
+            # A bounded native event wait, not creator join/output/EOF.
+            win.k.WaitForSingleObject(events["stop"].raw, 10)
+        record.update(returned_before_stop=bool(state.returned_qpc),
+                      stop_qpc=qpc(win), entry_qpc=state.entry_qpc)
+    finally:
+        record.setdefault("stop_qpc", qpc(win))
+        deadline = Deadline.after(contract()["f2"]["cleanup_seconds"])
+        stop_errors = []
+        def settle(operation):
+            try:
+                operation()
+            except BaseException as exc:
+                stop_errors.append(type(exc).__name__ + ": " + str(exc))
+        # Release the barrier first, without waiting for completion/drain.
+        # Independent Job retirement must proceed even if guard/STOP IO fails.
+        if guard is not None:
+            settle(lambda: guard.close(release_only=True))
+        if events.get("stop") is not None:
+            settle(lambda: win.check(win.k.SetEvent(events["stop"].raw)))
+        for job in (creator_job, target_job):
+            if job is not None:
+                settle(lambda job=job: win.check(win.k.TerminateJobObject(job.raw, 0xE052)))
+        try:
+            if actor is not None:
+                def observe_actor():
+                    require(win.wait(actor.raw, deadline), "experiment: creator exit unproved")
+                    record["creator_exit_observed"] = True
+                settle(observe_actor)
+            if target is not None:
+                def observe_target():
+                    require(win.wait(target.raw, deadline), "experiment: target exit unproved")
+                    record["target_exit_observed"] = True
+                settle(observe_target)
+            for job, label in ((creator_job, "creator"), (target_job, "target")):
+                if job is not None:
+                    def observe_job(job=job, label=label):
+                        require(job_active(win, job.raw) == 0, "experiment: Job not empty")
+                        record[label + "_job_active_final"] = 0
+                    settle(observe_job)
+            if guard is not None:
+                settle(lambda: guard.close(deadline))
+                record["guard"] = dict(guard.record)
+            if view:
+                record.update(native_return_qpc=state.returned_qpc or None,
+                              native_winerror=state.native_winerror if state.returned_qpc else None,
+                              worker_error=state.worker_error,
+                              worker_closed_target_handles=bool(state.target_handles_closed))
+            record["cleanup_complete"] = not stop_errors
+            if stop_errors:
+                root.preserve = True
+        finally:
+            if view:
+                settle(lambda: win.check(win.k.UnmapViewOfFile(view)))
+            for handle in (target, primary, actor, *duplicates, *events.values(),
+                           mapping, target_job, creator_job):
+                if handle is not None:
+                    settle(handle.close)
+            record.update(cleanup_qpc=qpc(win), parent_handles_closed=not stop_errors,
+                          stop_errors=stop_errors)
+            if stop_errors:
+                root.preserve = True
+                record["cleanup_complete"] = False
+            OBSERVATIONS.append(record)
+        if stop_errors:
+            raise Incomplete("experiment: independent STOP incomplete")
+    if kind == "blocking_file":
+        require(record.get("guard", {}).get("ack_required") is True
+                and not record["returned_before_stop"], "safety: blocking native control")
+    elif kind == "returned_hang":
+        require(record.get("target_creation_time_jobs") is True
+                and record["returned_before_stop"] and record["native_winerror"] == 0,
+                "safety: returned target ownership")
+    else:
+        record["outcome"] = ("ACK_REQUIRED_IMAGE_BREAK" if record.get("guard", {}).get("ack_required")
+                             else "NO_ACK_REQUIRED_IMAGE_BREAK_OBSERVED")
+        record["native_state"] = ("RETURNED" if record["returned_before_stop"]
+                                  else "ENTRY_MARKER_WITHOUT_OBSERVED_RETURN")
+    return record
+
+
+def creator_fixture(win):
+    """One fixed native call, then a bounded delivery hang. No target resume."""
+    spec = strict_json((Path.cwd() / "experiment.json").read_bytes())
+    exact_keys(spec, ("kind", "handles", "image", "creator_pid", "fixed_target_argv"), "creator spec")
+    require(spec["kind"] in ("blocking_file", "returned_hang", "image"), "creator: kind")
+    require(spec["fixed_target_argv"] == ["-I", "-S", "-B", "-c", "pass"], "creator: argv")
+    handles = spec["handles"]
+    exact_keys(handles, ("target_job", "mapping", "ready", "start", "entry", "returned", "stop"),
+               "creator handles")
+    view = win.k.MapViewOfFile(handles["mapping"], 0xF001F, 0, 0, 4096)
+    require(view, "creator: mapping")
+    state = SharedCall.from_address(view)
+    process = primary = opened = None
+    try:
+        state.ready_qpc = qpc(win)
+        win.check(win.k.SetEvent(handles["ready"]))
+        require(win.wait(handles["start"], Deadline.after(2)), "creator: start deadline")
+        def entering():
+            state.entry_qpc = qpc(win)
+            win.check(win.k.SetEvent(handles["entry"]))
+        def returned(pi, error, ok):
+            state.returned_qpc = qpc(win)
+            state.native_winerror = error
+            if ok:
+                state.target_handle = pi.process
+                instance = native_instance(win, pi.process)
+                state.target_pid, state.target_birth = instance["pid"], instance["birth"]
+            win.check(win.k.SetEvent(handles["returned"]))
+        if spec["kind"] == "blocking_file":
+            entering()
+            raw = win.k.CreateFileW(str(Path.cwd() / "fixture.bin"), 0xC0000000, 7,
+                                   None, 3, 0x200000 | 0x80, None)
+            error = 0 if raw not in (None, C.c_void_p(-1).value) else C.get_last_error()
+            state.returned_qpc, state.native_winerror = qpc(win), error
+            if not error:
+                opened = win.handle(raw)
+            win.check(win.k.SetEvent(handles["returned"]))
+        else:
+            image = Path(spec["image"])
+            require(image.name == "python.exe" and image.is_absolute(), "creator: image")
+            if spec["kind"] == "image":
+                require(image == Path.cwd() / "runtime" / "python.exe", "creator: private image")
+            else:
+                require(image == Path(sys.executable), "creator: fixed image")
+            # No image verification/read between entry marker and native call.
+            pi = atomic_create(win, image, [str(image), *spec["fixed_target_argv"]],
+                               Path.cwd(), [handles["target_job"]],
+                               entering=entering, returned=returned)
+            process, primary = win.handle(pi.process), win.handle(pi.thread)
+        win.wait(handles["stop"], Deadline.after(5))
+    except BaseException:
+        state.worker_error = 1
+        raise
+    finally:
+        for handle in (opened, primary, process):
+            if handle is not None:
+                handle.close()
+        state.target_handles_closed = 1
+        state.finish_qpc = qpc(win)
+        win.k.UnmapViewOfFile(view)
+        for raw in handles.values():
+            win.handle(raw).close()
+
 
 
 def main():

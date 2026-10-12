@@ -5,6 +5,7 @@ Outputs one JSON report to stdout. No evidence/source/config file is overwritten
 Preserve stdout from the first run before any correction/retest.
 """
 import copy
+import argparse
 import ctypes as C
 import os
 from pathlib import Path
@@ -356,6 +357,66 @@ class WindowsControls(unittest.TestCase):
         self.exchange(wrong_instance=True)
 
 
+
+@unittest.skipUnless(os.name == "nt" and C.sizeof(C.c_void_p) == 8, "Windows amd64 only")
+class F2SafetyControls(WindowsControls):
+    # Suite explicitly selects these three methods, without duplicating F1.
+    def test_atomic_job_attribute_rejects_non_job(self):
+        event = self.win.event()
+        try:
+            with self.assertRaises(OSError):
+                g.atomic_create(self.win, Path(sys.executable),
+                                [sys.executable, "-I", "-S", "-B", "-c", "pass"],
+                                self.root.path, [event.raw])
+        finally:
+            event.close()
+
+    def test_blocking_native_call_independent_stop(self):
+        r = g.run_supervised_call(self.win, self.root, "blocking_file")
+        self.assertTrue(r["cleanup_complete"] and r["creator_exit_observed"])
+        self.assertFalse(r["returned_before_stop"] or r["kernel_pending_proven"])
+        self.assertLess((r["cleanup_qpc"] - r["stop_qpc"]) / r["qpc_frequency"], 2)
+
+    def test_returned_call_delivery_hang_independent_stop(self):
+        r = g.run_supervised_call(self.win, self.root, "returned_hang")
+        self.assertTrue(r["cleanup_complete"] and r["target_creation_time_jobs"])
+        self.assertTrue(r["target_exit_observed"] and r["returned_before_stop"])
+
+
+class F2ImageControl(WindowsControls):
+    def test_private_runtime_image_rwh(self):
+        self.assertTrue(g.SAFETY_PASSED, "safety controls must pass first")
+        runtime = g.PrivateRuntime(self.root)
+        child = None
+        try:
+            before = g.own_handle_types(self.win)
+            child = g.OwnedProcess(self.win, self.root, runtime=runtime)
+            child.resume()
+            self.assertTrue(child.wait(g.Deadline.after(7)))
+            self.assertEqual(child.ledger["exit_code"], 0)
+            child.cleanup()
+            after = g.own_handle_types(self.win)
+            additions = [after[h] for h in set(after) - set(before)]
+            self.assertTrue(set(before) <= set(after))
+            self.assertTrue(all(t == "EtwRegistration" for t in additions),
+                            "unexplained handle growth during private runtime validation")
+            g.OBSERVATIONS.append({"control": "PRIVATE_RUNTIME_FIRST_USE",
+                                   "initial_handles": len(before), "baseline_handles": len(after),
+                                   "new_handle_types": additions,
+                                   "runtime_handles_retained_until_controller_exit": True})
+            # Exact zero-growth measurement starts after recorded initialization,
+            # as for F1. Any non-registration growth remains a failure.
+            self.initial_handles = self.handles()
+            runtime.executed = True
+            r = g.run_supervised_call(self.win, self.root, "image", runtime)
+            self.assertTrue(r["cleanup_complete"])
+            self.assertFalse(r["kernel_pending_proven"])
+        finally:
+            if child is not None:
+                child.cleanup()
+            runtime.cleanup()
+
+
 class RecordingResult(unittest.TestResult):
     def __init__(self):
         super().__init__()
@@ -387,14 +448,35 @@ class RecordingResult(unittest.TestResult):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--f2-safety", action="store_true")
+    parser.add_argument("--f2-image", action="store_true")
+    args = parser.parse_args()
     g.admission(g.controls_config())
-    suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+    suite = unittest.TestSuite()
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(PolicyControls))
+    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(WindowsControls))
     result = RecordingResult()
     suite.run(result)
-    report = {"scope": "G4-F1 NONPRIVILEGED CONTROLS", "capability_proof": False,
-              "python": sys.version, "platform": sys.platform, "executed": result.testsRun,
-              "skipped": len(result.skipped), "records": result.records,
+    if args.f2_safety or args.f2_image:
+        if result.wasSuccessful() and not result.skipped:
+            safety = unittest.TestSuite(F2SafetyControls(name) for name in (
+                "test_atomic_job_attribute_rejects_non_job",
+                "test_blocking_native_call_independent_stop",
+                "test_returned_call_delivery_hang_independent_stop"))
+            safety.run(result)
+        g.SAFETY_PASSED = result.wasSuccessful() and not result.skipped and not g.QUARANTINE
+        if args.f2_image and g.SAFETY_PASSED:
+            unittest.TestSuite([F2ImageControl("test_private_runtime_image_rwh")]).run(result)
+        elif args.f2_image:
+            result.records.append({"test": "F2ImageControl", "status": "NOT_RUN",
+                                   "reason": "independent creation/STOP safety gate failed"})
+    report = {"scope": "G4-F2 NONPRIVILEGED CONTROLS" if (args.f2_safety or args.f2_image)
+              else "G4-F1 NONPRIVILEGED CONTROLS", "capability_proof": False,
+              "python": sys.version, "platform": sys.platform, "host": list(sys.getwindowsversion()),
+              "executed": result.testsRun, "skipped": len(result.skipped), "records": result.records,
               "observations": g.OBSERVATIONS, "unresolved_io": len(g.QUARANTINE),
+              "safety_gate_passed": g.SAFETY_PASSED,
               "proof_cells": dict.fromkeys(g.PRIVILEGED, "NOT_RUN")}
     print(g.canonical(report).decode("ascii"))
     return 0 if result.wasSuccessful() and not result.skipped and not g.QUARANTINE else 1
