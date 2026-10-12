@@ -1,8 +1,8 @@
-"""Offline unittest runner with absolute watchdog cap. Real campaign is disabled.
+"""Offline-only runner with deadline admission gate and permanent INCOMPLETE latch.
 
-This file has not been executed under the implementation-only grant.
-A timed-out daemon worker is not cleaned or certified: INCOMPLETE and no next run.
-There is no native creation/termination/cleanup authority in this runner.
+Cooperative stop prevents subsequent cases. An admitted uncooperative Python
+thread may remain alive: no forced thread termination or native cleanup claim.
+No tests are executed by imports or static validation.
 """
 import argparse
 import io
@@ -16,6 +16,7 @@ from .schema import require, integer
 
 OFFLINE_CAP_SECONDS = 300
 
+
 class BoundedLog(io.StringIO):
     def __init__(self):
         super().__init__()
@@ -27,41 +28,178 @@ class BoundedLog(io.StringIO):
         self.size += incoming
         return super().write(value)
 
-def run_offline(seconds=OFFLINE_CAP_SECONDS):
-    require(sys.implementation.name == "cpython" and "mayapy" not in sys.executable.lower(),
-            "ordinary_CPython_only")
-    integer(seconds, "offline_cap", 1)
-    require(seconds <= OFFLINE_CAP_SECONDS, "offline_cap")
-    done = threading.Event()
-    result_box = {}
-    deadline = time.monotonic_ns() + seconds * 1_000_000_000
 
-    def worker():
-        try:
-            # Explicit experiment-local tests; no production Native/CI discovery.
-            from . import test_models
-            suite = unittest.defaultTestLoader.loadTestsFromModule(test_models)
-            sink = BoundedLog()
-            result = unittest.TextTestRunner(stream=sink, verbosity=0).run(suite)
-            result_box.update(status="MODEL_TESTS_OK" if result.wasSuccessful() else "MODEL_TESTS_FAILED",
-                              tests=result.testsRun, failures=len(result.failures),
-                              errors=len(result.errors))
-        except BaseException as error:
-            result_box.update(status="INCOMPLETE", error_type=type(error).__name__)
-        finally:
-            done.set()
+class AdmissionClosed(RuntimeError):
+    """Raised before unittest enters a case whose admission is revoked."""
 
-    thread = threading.Thread(target=worker, name="g4-offline-models", daemon=True)
-    thread.start()
-    remaining = max(0, (deadline - time.monotonic_ns()) / 1_000_000_000)
-    completed = done.wait(remaining)
-    timely = completed and time.monotonic_ns() <= deadline
-    if not timely:
-        return {"status": "INCOMPLETE", "reason": "hard_deadline",
-                "worker_outstanding": thread.is_alive(), "next_case_allowed": False,
-                "layer": "FAKE", "runtime_pass": False}
-    return dict(result_box, layer="FAKE", runtime_pass=False,
-                worker_outstanding=False, deadline_seconds=seconds)
+
+class DeadlineResult(unittest.TextTestResult):
+    def __init__(self, *args, owner, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.owner = owner
+        owner._install_result(self)
+
+    def startTest(self, test):
+        # startTest is the serialized unittest case-admission boundary.
+        # No lock is held across setUp/test body/tearDown or blocking fixture code.
+        with self.owner.lock:
+            self.owner._admit_locked(self)
+            super().startTest(test)
+            self.owner._tests_started += 1
+
+
+class OfflineRunner:
+    """A timeout is permanent for this runner; the default runner is process-local."""
+    def __init__(self):
+        self.lock = threading.RLock()
+        self._incomplete = False
+        self._running = False
+        self._status = "NOT_RUN"
+        self._reason = ""
+        self._worker = None
+        self._result = None
+        self._tests_started = 0
+        self._counts = {}
+        self._stop = threading.Event()
+        self._wake = threading.Event()
+        self._done = threading.Event()
+
+    @property
+    def state(self):
+        with self.lock:
+            return self._status
+
+    def _latch_locked(self, reason):
+        if not self._incomplete:
+            self._reason = reason
+        self._incomplete = True
+        self._status = "INCOMPLETE"
+        self._stop.set()
+        if self._result is not None:
+            self._result.stop()
+        self._wake.set()
+
+    def _install_result(self, result):
+        with self.lock:
+            self._result = result
+            if self._incomplete or self._stop.is_set():
+                result.stop()
+
+    def _admit_locked(self, result):
+        if self._incomplete or self._stop.is_set():
+            result.stop()
+            raise AdmissionClosed("runner_INCOMPLETE")
+        if self._clock() >= self._deadline:
+            self._latch_locked("hard_deadline")
+            result.stop()
+            raise AdmissionClosed("hard_deadline")
+
+    def enforce_deadline(self):
+        """Watchdog operation; injected clocks are FAKE regression fixtures only."""
+        with self.lock:
+            if self._running and self._clock() >= self._deadline:
+                self._latch_locked("hard_deadline")
+            return self._incomplete
+
+    def _report_locked(self):
+        return dict(self._counts, status=self._status, reason=self._reason,
+                    tests_started=self._tests_started, layer="FAKE", runtime_pass=False,
+                    worker_outstanding=self._worker is not None and self._worker.is_alive(),
+                    next_case_allowed=not self._incomplete,
+                    forced_thread_termination=False)
+
+    def run(self, seconds=OFFLINE_CAP_SECONDS, *, suite_factory=None, clock=time.monotonic_ns):
+        require(sys.implementation.name == "cpython" and "mayapy" not in sys.executable.lower(),
+                "ordinary_CPython_only")
+        integer(seconds, "offline_cap", 1)
+        require(seconds <= OFFLINE_CAP_SECONDS, "offline_cap")
+        with self.lock:
+            if self._incomplete:
+                return self._report_locked()
+            if self._running:
+                self._latch_locked("concurrent_runner_invocation")
+                return self._report_locked()
+            self._running = True
+            self._clock = clock
+            self._deadline = clock() + seconds * 1_000_000_000
+            self._status = "RUNNING"
+            self._reason = ""
+            self._result = None
+            self._counts = {}
+            self._tests_started = 0
+            self._wake.clear()
+            self._done.clear()
+
+        def default_suite():
+            # Explicit experiment-only modules, not production test discovery.
+            from . import test_models, test_qa_regressions
+            suite = unittest.TestSuite()
+            for module in (test_models, test_qa_regressions):
+                suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(module))
+            return suite
+
+        def worker():
+            try:
+                suite = (default_suite if suite_factory is None else suite_factory)()
+                runner = unittest.TextTestRunner(
+                    stream=BoundedLog(), verbosity=0,
+                    resultclass=lambda *args, **kwargs: DeadlineResult(
+                        *args, owner=self, **kwargs))
+                result = runner.run(suite)
+                with self.lock:
+                    self._counts = {"tests": result.testsRun,
+                                    "failures": len(result.failures), "errors": len(result.errors)}
+                    if clock() >= self._deadline:
+                        self._latch_locked("hard_deadline")
+                    elif not self._incomplete:
+                        self._status = ("MODEL_TESTS_OK" if result.wasSuccessful()
+                                        else "MODEL_TESTS_FAILED")
+            except AdmissionClosed:
+                with self.lock:
+                    self._latch_locked("hard_deadline")
+            except BaseException as error:
+                with self.lock:
+                    self._latch_locked("worker_error")
+                    self._counts = {"error_type": type(error).__name__}
+            finally:
+                self._done.set()
+                self._wake.set()
+
+        with self.lock:
+            # Concurrent rejected invocation may have latched after initialization.
+            if self._incomplete:
+                return self._report_locked()
+            self._worker = threading.Thread(target=worker, name="g4-offline-models", daemon=True)
+            try:
+                self._worker.start()
+            except BaseException:
+                self._latch_locked("worker_start_failure")
+                return self._report_locked()
+        remaining = max(0, (self._deadline - clock()) / 1_000_000_000)
+        self._wake.wait(remaining)
+        self.enforce_deadline()
+        with self.lock:
+            if not self._incomplete and not self._done.is_set():
+                self._latch_locked("hard_deadline")
+            should_join = not self._incomplete and self._done.is_set()
+        if should_join:
+            remaining = max(0, (self._deadline - clock()) / 1_000_000_000)
+            self._worker.join(remaining)
+        with self.lock:
+            if not self._incomplete:
+                if self._worker.is_alive() or clock() >= self._deadline:
+                    self._latch_locked("worker_exit_not_timely")
+                else:
+                    self._running = False
+            return self._report_locked()
+
+
+# No reset API. Repeated calls after timeout cannot create a new worker or suite.
+_DEFAULT_RUNNER = OfflineRunner()
+
+
+def run_offline(seconds=OFFLINE_CAP_SECONDS, *, suite_factory=None, clock=time.monotonic_ns):
+    return _DEFAULT_RUNNER.run(seconds, suite_factory=suite_factory, clock=clock)
 
 
 class CampaignClock:

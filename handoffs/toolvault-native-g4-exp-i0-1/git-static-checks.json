@@ -1,0 +1,32 @@
+{
+  "check_kind": "STATIC_GIT_ONLY",
+  "status": "STATIC_OK",
+  "base_sha": "ad9af45f9516bec15becd1a8d469d03b52e64c65",
+  "branch": "codex/toolvault-native-g4-exp-i0-1-qa-fixes",
+  "qa_review_sha": "6047411a73209f2415b3fc23aefe001c7e54d3af",
+  "whitespace_exit": 0,
+  "production_native_and_ci_diff_exit": 0,
+  "strict_schema_matrix_windows_boundary_diff_exit": 0,
+  "privacy_patterns_hits": [],
+  "source_hashes_verified": 17,
+  "audited_paths": [
+    "experiments/g4_exp_i0/evidence-contract.json",
+    "experiments/g4_exp_i0/fixtures.py",
+    "experiments/g4_exp_i0/lifecycle.py",
+    "experiments/g4_exp_i0/protocol.py",
+    "experiments/g4_exp_i0/qa-regressions.json",
+    "experiments/g4_exp_i0/runner.py",
+    "experiments/g4_exp_i0/static_checks.py",
+    "experiments/g4_exp_i0/test_models.py",
+    "experiments/g4_exp_i0/test_qa_regressions.py",
+    "handoffs/toolvault-native-g4-exp-i0-1/IMPLEMENTATION-REPORT.md",
+    "handoffs/toolvault-native-g4-exp-i0-1/REGRESSION-INVENTORY.md",
+    "handoffs/toolvault-native-g4-exp-i0-1/fixture-manifest.json",
+    "handoffs/toolvault-native-g4-exp-i0-1/static-checks.json"
+  ],
+  "unit_tests_executed": false,
+  "runner_executed": false,
+  "windows_experiments_executed": false,
+  "pushed": false,
+  "merged": false
+}

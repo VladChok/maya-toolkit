@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "provenance_labels": [
     "FAKE",
     "SYNTHETIC",
@@ -23,7 +23,12 @@
     "Calibration requires native return and target accounting; no retirement substitute",
     "Freshness uses same-clock monotonic capture/challenge acknowledgment; no guessed wall clock",
     "Full read/source/query/checked reversion serialized per message; AFTER never inherits BEFORE authentication",
-    "Restart rotates receiver key/epoch/nonces; old authority is invalid even when still fresh; new bootstrap waits for prior independent cleanup"
+    "Restart rotates receiver key/epoch/nonces; old authority is invalid even when still fresh; new bootstrap waits for prior independent cleanup",
+    "QA-01: Resume requires a recorded successful creation, the exact associated owned target and observed caller exit; failure settlement never permits resume",
+    "QA-02: All ledger event timestamps, STOP, cleanup and Q use one monotonic model timeline; events after STOP+10 are rejected and INCOMPLETE is sticky",
+    "QA-03: Q is issued by the live current terminal ledger for the exact session/epoch/accepted BEFORE; a copied/foreign/premature certificate has no authority",
+    "QA-04: Internal nested tuple history is recursively normalized to JSON before hashing; strict canonical wire/schema validation is unchanged",
+    "QA-05: The process-local default offline runner permanently latches INCOMPLETE, calls TestResult.stop and gates each case admission after timeout; an already admitted uncooperative thread is not forcibly terminated"
   ],
   "required_real_observer_records": [
     "Windows/CPython tuple and exact binary/fixture hashes",
@@ -57,5 +62,6 @@
     "authority_on_import"
   ],
   "public_redaction": "No secret keys, live nonces, tokens, owner paths/content, environment or raw proprietary metadata. Keep private raw evidence outside publication.",
-  "filesystem_export": "I0 returns canonical bytes only; real sink needs independent SC-02..SC-05 no-follow/exclusive/private-root approval before writes."
+  "filesystem_export": "I0 returns canonical bytes only; real sink needs independent SC-02..SC-05 no-follow/exclusive/private-root approval before writes.",
+  "qa_review_sha": "6047411a73209f2415b3fc23aefe001c7e54d3af"
 }

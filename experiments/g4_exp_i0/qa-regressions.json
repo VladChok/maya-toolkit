@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "baseline_sha": "ad9af45f9516bec15becd1a8d469d03b52e64c65",
+  "qa_review_sha": "6047411a73209f2415b3fc23aefe001c7e54d3af",
+  "runtime_status": "NOT_RUN",
+  "layer": "FAKE",
+  "baseline_authored_tests": 72,
+  "new_regression_tests": 26,
+  "findings": [
+    {
+      "finding": "QA-01",
+      "closure": "IMPLEMENTED_PENDING_EXECUTION_AND_INDEPENDENT_REVIEW",
+      "status": "AUTHORED_NOT_RUN",
+      "exact_counterexample_test": "QA01Resume.test_exact_failed_creation_settled_caller_exit_never_resumes",
+      "tests": [
+        "QA01Resume.test_exact_failed_creation_settled_caller_exit_never_resumes",
+        "QA01Resume.test_success_resume_is_bound_to_exact_owned_target",
+        "QA01Resume.test_resume_requires_target_and_handle_remaining_owned",
+        "QA01Resume.test_failure_cannot_smuggle_success_target"
+      ]
+    },
+    {
+      "finding": "QA-02",
+      "closure": "IMPLEMENTED_PENDING_EXECUTION_AND_INDEPENDENT_REVIEW",
+      "status": "AUTHORED_NOT_RUN",
+      "exact_counterexample_test": "QA02Chronology.test_exact_STOP0_retired11_cleanup9_never_Q_and_sticky",
+      "tests": [
+        "QA02Chronology.test_exact_STOP0_retired11_cleanup9_never_Q_and_sticky",
+        "QA02Chronology.test_cleanup_cannot_predate_timely_terminal_event",
+        "QA02Chronology.test_STOP_cannot_predate_latest_event",
+        "QA02Chronology.test_chronology_is_global_across_attempts",
+        "QA02Chronology.test_post_STOP10_return_exit_and_repeat_STOP_rejected",
+        "QA02Chronology.test_retirement_request_deadline_latch_survives_timely_later_cleanup"
+      ]
+    },
+    {
+      "finding": "QA-03",
+      "closure": "IMPLEMENTED_PENDING_EXECUTION_AND_INDEPENDENT_REVIEW",
+      "status": "AUTHORED_NOT_RUN",
+      "exact_counterexample_test": "QA03BoundQ.test_exact_BEFORE300_Q50_AFTER100_200_cannot_finalize",
+      "tests": [
+        "QA03BoundQ.test_exact_BEFORE300_Q50_AFTER100_200_cannot_finalize",
+        "QA03BoundQ.test_foreign_session_epoch_and_BEFORE_rejected",
+        "QA03BoundQ.test_premature_outstanding_ledger_cannot_issue_or_bind_Q",
+        "QA03BoundQ.test_same_context_and_digest_from_different_ledger_has_no_authority",
+        "QA03BoundQ.test_changed_ledger_revokes_Q_even_after_valid_AFTER",
+        "QA03BoundQ.test_valid_BEFORE_Q_AFTER_and_capture_before_Q_rejected",
+        "QA03BoundQ.test_copied_certificate_fields_do_not_restore_live_issuance"
+      ]
+    },
+    {
+      "finding": "QA-04",
+      "closure": "IMPLEMENTED_PENDING_EXECUTION_AND_INDEPENDENT_REVIEW",
+      "status": "AUTHORED_NOT_RUN",
+      "exact_counterexample_test": "QA04LateReturn.test_exact_late_success_account_retire_cleanup_Q_then_AFTER",
+      "tests": [
+        "QA04LateReturn.test_exact_late_success_account_retire_cleanup_Q_then_AFTER",
+        "QA04LateReturn.test_late_target_must_be_accounted_before_retirement_and_Q",
+        "QA04LateReturn.test_internal_normalization_does_not_weaken_canonical_wire_schema",
+        "QA04LateReturn.test_late_failure_has_no_resume_and_serializes_to_Q"
+      ]
+    },
+    {
+      "finding": "QA-05",
+      "closure": "IMPLEMENTED_PENDING_EXECUTION_AND_INDEPENDENT_REVIEW",
+      "status": "AUTHORED_NOT_RUN",
+      "exact_counterexample_test": "QA05Timeout.test_exact_first_released_after_timeout_second_never_begins",
+      "tests": [
+        "QA05Timeout.test_exact_first_released_after_timeout_second_never_begins",
+        "QA05Timeout.test_repeat_default_run_offline_is_permanently_blocked",
+        "QA05Timeout.test_case_admission_checks_deadline_without_waiting_for_watchdog",
+        "QA05Timeout.test_late_worker_completion_cannot_overwrite_INCOMPLETE",
+        "QA05Timeout.test_admitted_thread_remains_alive_until_cooperative_release"
+      ]
+    }
+  ]
+}

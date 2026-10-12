@@ -6,6 +6,7 @@ import secrets
 import re
 import struct
 from threading import RLock
+from .lifecycle import Ledger, QCertificate
 from .schema import (Layer, MAX_FRAME, FRESH_NS, canonical, strict_json, fields,
                      require, integer, label, digest, sha, ProcessIdentity)
 
@@ -56,20 +57,6 @@ class Decision:
         label(self.reason, "reason")
 
 
-@dataclass(frozen=True)
-class QCertificate:
-    digest: str
-    verified_ns: int
-    independent_verifier: str
-    layer: Layer = Layer.FAKE
-
-    def __post_init__(self):
-        digest(self.digest, "q_digest")
-        integer(self.verified_ns, "q_time")
-        label(self.independent_verifier, "q_verifier")
-        require(self.layer is Layer.FAKE, "no_real_Q_adapter")
-
-
 FRAME_FIELDS = {"version", "kind", "binding", "receiver_epoch", "nonce", "sequence",
                 "capture_start_ns", "capture_end_ns", "ledger_digest", "complete",
                 "before_digest", "q_digest", "comparison"}
@@ -114,6 +101,8 @@ class Receiver:
         self.last_sequence = 0
         self.consumed = set()
         self.before_digest = ""
+        self.before_accepted_ns = None
+        self._ledger = None
         self.q = None
         self.history = []
         self.lock = RLock()
@@ -148,11 +137,37 @@ class Receiver:
                     "restart_cleanup_required")
             self.state = "WAIT_BEFORE"
 
-    def bind_q(self, certificate):
+    @property
+    def ledger(self):
+        """The one live FAKE ledger allocated for this accepted BEFORE."""
+        return self._ledger
+
+    def _q_still_valid(self):
+        return (self.q is not None and self._ledger is not None
+                and self._ledger.certificate_matches(self.q)
+                and (self.q.session, self.q.epoch, self.q.before_digest)
+                == (self.binding.session, self.receiver_epoch, self.before_digest)
+                and self.before_accepted_ns <= self.q.verified_ns)
+
+    def bind_q(self, certificate, now_ns):
         with self.lock:
-            require(self.state == "BEFORE_ACCEPTED" and not self.stopped, "q_state")
-            require(type(certificate) is QCertificate, "q_certificate")
-            self.q = certificate
+            try:
+                integer(now_ns, "q_bind_clock")
+                require(self.state == "BEFORE_ACCEPTED" and not self.stopped, "q_state")
+                require(type(certificate) is QCertificate, "q_certificate")
+                require(self.before_accepted_ns <= certificate.verified_ns <= now_ns,
+                        "Q_BEFORE_chronology")
+                require((certificate.session, certificate.epoch, certificate.before_digest)
+                        == (self.binding.session, self.receiver_epoch, self.before_digest),
+                        "Q_session_binding")
+                require(self._ledger is not None
+                        and self._ledger.certificate_matches(certificate), "Q_terminal_ledger")
+                self.q = certificate
+            except ValueError:
+                self.q = None
+                self.stopped = True
+                self.state = "INCOMPLETE"
+                raise
 
     def _source(self, peer):
         require(type(peer) is Peer and peer.layer is Layer.FAKE, "fake_transport_only")
@@ -192,9 +207,12 @@ class Receiver:
                     require(body["before_digest"] == body["q_digest"] == ""
                             and body["comparison"] == "NOT_APPLICABLE", "before_association")
                     self.before_digest = receipt_digest
+                    self.before_accepted_ns = now_ns
+                    self._ledger = Ledger(self.binding.session, self.receiver_epoch,
+                                          receipt_digest, before_accepted_ns=now_ns)
                     self.state = "BEFORE_ACCEPTED"
                 else:
-                    require(self.state == "BEFORE_ACCEPTED" and self.q is not None, "q_required")
+                    require(self.state == "BEFORE_ACCEPTED" and self._q_still_valid(), "q_required")
                     require(body["sequence"] == 2, "sequence_gap")
                     require(body["before_digest"] == self.before_digest
                             and body["q_digest"] == self.q.digest, "after_association")
@@ -220,8 +238,11 @@ class Receiver:
 
     @property
     def allows_session_effects(self):
-        return not self.stopped and self.state == "BEFORE_ACCEPTED"
+        return (not self.stopped and self.state == "BEFORE_ACCEPTED"
+                and self._ledger is not None and self._ledger.stop_ns is None
+                and not self._ledger.incomplete)
 
     @property
     def allows_finalization(self):
-        return not self.stopped and self.state == "AFTER_ACCEPTED"
+        return (not self.stopped and self.state == "AFTER_ACCEPTED"
+                and self._q_still_valid())

@@ -83,7 +83,7 @@ class SchemaTests(unittest.TestCase):
 
 class LifecycleTests(unittest.TestCase):
     def test_normal_transitions_and_accounting(self):
-        l = Ledger(BINDING.session, ATTEMPT.epoch)
+        l = Ledger(BINDING.session, ATTEMPT.epoch, "b" * 64)
         l.register(ATTEMPT, True)
         with self.assertRaises(ValueError):
             l.transition(1, State.SETTLED, 1)
@@ -94,14 +94,14 @@ class LifecycleTests(unittest.TestCase):
         l.transition(1, State.ACCOUNTED, 2, accounting_complete=True)
         l.transition(1, State.SETTLED, 3, accounting_complete=True)
         self.assertFalse(l.can_resume(1))
-        l.record_caller_exit(1, True)
+        l.record_caller_exit(1, True, now_ns=4)
         self.assertTrue(l.can_resume(1))
         l.stop(100)
         self.assertFalse(l.can_resume(1))
         self.assertIsNotNone(l.verify_q(cleanup(l), 300))
 
     def test_missing_return_zero_jobs_not_Q(self):
-        l = Ledger(BINDING.session, ATTEMPT.epoch)
+        l = Ledger(BINDING.session, ATTEMPT.epoch, "b" * 64)
         l.register(ATTEMPT, True)
         l.transition(1, State.ADMITTED, 1)
         l.transition(1, State.OUTSTANDING, 2)
@@ -110,7 +110,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertIsNone(l.verify_q(cleanup(l), 300))
 
     def test_retirement_requires_completion_and_owned_authority(self):
-        l = Ledger(BINDING.session, ATTEMPT.epoch)
+        l = Ledger(BINDING.session, ATTEMPT.epoch, "b" * 64)
         l.register(ATTEMPT, True)
         l.stop(100)
         l.transition(1, State.RETIRE_REQUESTED, 200)
@@ -124,17 +124,17 @@ class LifecycleTests(unittest.TestCase):
         self.assertIsNone(l.verify_q(replace(proof, closed_authority_ids=()), 350))
 
     def test_stop_no_new_attempt_late_target_no_resume(self):
-        l = Ledger(BINDING.session, ATTEMPT.epoch)
+        l = Ledger(BINDING.session, ATTEMPT.epoch, "b" * 64)
         l.register(ATTEMPT, True)
         l.stop(100)
         with self.assertRaises(ValueError):
             l.register(replace(ATTEMPT, attempt_id=2), True)
-        l.record_late_return(1, True, (400, 20, "late.target.handle"))
+        l.record_late_return(1, True, (400, 20, "late.target.handle"), now_ns=101)
         self.assertFalse(l.can_resume(1))
         self.assertIn((400, 20, "late.target.handle"), l.owned_processes)
 
     def test_deadline_latches_incomplete(self):
-        l = Ledger(BINDING.session, ATTEMPT.epoch)
+        l = Ledger(BINDING.session, ATTEMPT.epoch, "b" * 64)
         l.register(ATTEMPT, True)
         l.stop(0)
         l.transition(1, State.RETIRE_REQUESTED, 5_000_000_001)

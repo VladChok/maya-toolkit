@@ -1,6 +1,6 @@
 """Deterministic offline fixtures, never real Windows credentials or processes."""
 from dataclasses import replace, asdict
-from .schema import ProcessIdentity, Attempt, PINS, sha, require
+from .schema import ProcessIdentity, Attempt, CleanupEvidence, Layer, PINS, sha, require
 from .protocol import Binding, Receiver, Peer, QCertificate, encode_frame, decode_frame
 
 MODEL_KEY = b"FAKE-ONLY-FIXTURE-KEY-000000000000"
@@ -32,7 +32,13 @@ def accepted_before(r):
 def prepare_phase(r, phase):
     if phase == "AFTER":
         accepted_before(r)
-        r.bind_q(QCertificate("d" * 64, 400, "independent.fixture.guardian"))
+        # Explicit benign empty owned domain, created only after this BEFORE.
+        r.ledger.stop(350)
+        proof = CleanupEvidence(Layer.FAKE, "independent.fixture.guardian", "fixture.receiver",
+                                400, (), (), (), (), (), (), True)
+        certificate = r.ledger.verify_q(proof, 400)
+        require(certificate is not None, "fixture_Q")
+        r.bind_q(certificate, 400)
         return r.issue_model_frame("AFTER", 500, 600, "b" * 64), 700
     return r.issue_model_frame("BEFORE", 100, 200, "b" * 64), 300
 

@@ -7,7 +7,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments" / "g4_exp_i0"
-OUT = ROOT / "handoffs" / "toolvault-native-g4-exp-i0"
+OUT = ROOT / "handoffs" / "toolvault-native-g4-exp-i0-1"
+QA_REVIEW_SHA = "6047411a73209f2415b3fc23aefe001c7e54d3af"
 
 
 def main():
@@ -21,7 +22,7 @@ def main():
         compile(tree, str(p), "exec", dont_inherit=True)
         trees[p.name] = tree
         hashes[p.relative_to(ROOT).as_posix()] = hashlib.sha256(raw).hexdigest()
-    for name in ("test-matrix.json", "evidence-contract.json"):
+    for name in ("test-matrix.json", "evidence-contract.json", "qa-regressions.json"):
         p = EXP / name
         json.loads(p.read_text(encoding="utf-8"))
         hashes[p.relative_to(ROOT).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -49,6 +50,35 @@ def main():
     classes = {n.name: {m.name for m in n.body if isinstance(m, ast.FunctionDef)
                        and m.name.startswith("test_")}
                for n in trees["test_models.py"].body if isinstance(n, ast.ClassDef)}
+    baseline_explicit = sum(len(v) for v in classes.values())
+    assert baseline_explicit == 40
+    regression_classes = {
+        n.name: {m.name for m in n.body if isinstance(m, ast.FunctionDef)
+                 and m.name.startswith("test_")}
+        for n in trees["test_qa_regressions.py"].body if isinstance(n, ast.ClassDef)}
+    regression_count = sum(len(v) for v in regression_classes.values())
+    assert regression_count == 26
+    classes.update(regression_classes)
+    qa_inventory = json.loads((EXP / "qa-regressions.json").read_text(encoding="utf-8"))
+    assert qa_inventory["qa_review_sha"] == QA_REVIEW_SHA
+    assert qa_inventory["baseline_sha"] == "ad9af45f9516bec15becd1a8d469d03b52e64c65"
+    assert qa_inventory["new_regression_tests"] == regression_count
+    assert qa_inventory["runtime_status"] == "NOT_RUN"
+    assert [row["finding"] for row in qa_inventory["findings"]] == [
+        "QA-01", "QA-02", "QA-03", "QA-04", "QA-05"]
+    listed = []
+    for row in qa_inventory["findings"]:
+        assert row["status"] == "AUTHORED_NOT_RUN"
+        assert row["exact_counterexample_test"] in row["tests"]
+        for reference in row["tests"]:
+            cls, method = reference.split(".")
+            assert method in regression_classes[cls]
+            listed.append(reference)
+    assert len(listed) == len(set(listed)) == regression_count
+    evidence_contract = json.loads((EXP / "evidence-contract.json").read_text(encoding="utf-8"))
+    assert evidence_contract["version"] == 2
+    assert evidence_contract["qa_review_sha"] == QA_REVIEW_SHA
+    assert evidence_contract["provenance_labels"] == ["FAKE", "SYNTHETIC", "REAL_WINDOWS"]
     # Dynamic negative expansion is checked from its literal finite fixture list.
     classes["TransportNegatives"] = {"test_" + phase + "_" + tail
                                     for phase in ("before", "after") for tail in negatives}
@@ -76,6 +106,7 @@ def main():
 
     manifest = {"version": 1, "kind": "DETERMINISTIC_CODE_ONLY_FIXTURE",
                 "pins": matrix["pins"], "source_sha256": hashes,
+                "baseline_sha": qa_inventory["baseline_sha"], "qa_review_sha": QA_REVIEW_SHA,
                 "matrix_ids": ids, "restart_policy": "INVALIDATE_ALL_PREVIOUS_AUTHORITY",
                 "fixture_layers": ["FAKE", "SYNTHETIC"],
                 "windows_tuple": None, "approved_actor_identities": None,
@@ -92,11 +123,15 @@ def main():
               "python_version": sys.version.split()[0],
               "matrix_unique_ids": len(ids), "matrix_counts": {"EXP-A": 9, "EXP-B": 35},
               "authored_model_test_count": sum(len(v) for v in classes.values()),
+              "baseline_authored_tests": 72, "qa_regression_tests": regression_count,
+              "qa_review_sha": QA_REVIEW_SHA,
               "checks": ["AST parse and code-object compile without exec/import",
                          "strict literal inventory and exact 44 IDs",
                          "oracle v2 for both restart replay IDs",
                          "NOT_RUN/provenance/pins/budget consistency",
                          "offline test reference resolution",
+                         "five QA exact-counterexample references and 26 authored regressions",
+                         "evidence contract v2 with unchanged provenance labels",
                          "no production Native/Maya/subprocess/multiprocessing imports",
                          "deterministic source SHA-256 manifest"],
               "unit_tests_executed": False, "runner_executed": False,
