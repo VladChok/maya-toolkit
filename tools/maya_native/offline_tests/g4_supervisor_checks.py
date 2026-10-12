@@ -445,8 +445,8 @@ def correlation_inputs():
     thread = {"pid": 1, "birth": 1, "tid": 2, "start": 1, "end": 20, "boot": "SYNTHETIC_BOOT"}
     target = {"volume": 1, "file_id": "b" * 32, "nt_path": r"\Device\SYNTHETIC\python.exe"}
     target["identity_digest"] = g.digest(target)
-    return [decoded_etw(), decoded_etw(76)], attempt, thread, target, {
-        "events": 0, "log_buffers": 0, "realtime_buffers": 0}, True, 6
+    return [[decoded_etw(), decoded_etw(76)], attempt, thread, target, {
+        "events": 0, "log_buffers": 0, "realtime_buffers": 0}, True, 6]
 
 
 class F3DecoderControls(unittest.TestCase):
