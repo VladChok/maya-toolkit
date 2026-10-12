@@ -1,5 +1,7 @@
 # MAYA TOOLVAULT — NATIVE G4-D1 REMEDIATION DESIGN
 
+**D1.1 AMENDMENT:** DESIGN ONLY / TAKE=0. Exact parent: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [independent FAIL report @ b1c0480be9c75265dc9f5d8053bb0fb10ca3e666](https://github.com/VladChok/maya-toolkit/blob/b1c0480be9c75265dc9f5d8053bb0fb10ca3e666/handoffs/toolvault-native-g4-d1-a1/G4-D1-A1-INDEPENDENT-REVIEW.md) was read before editing. All five findings remain PENDING_RENEWED_INDEPENDENT_ASSESSMENT. This amendment supersedes conflicting D1 lifecycle/authority wording; sound controls remain binding. No implementation, process/runtime tests, Maya/mayapy, CI dispatch, merge or runtime authorization.
+
 **FROM:** MAYA ARCHITECT
 **TO:** FRIDAY / INDEPENDENT SECURITY REVIEWER
 **STATUS:** DESIGN ONLY / TAKE=0
@@ -9,7 +11,7 @@
 
 Repository VladChok/maya-toolkit. Native implementation: 8fcb80945453fe2e538dd86824454bd497d626ef. G4 preflight: 506aece42dcd9bd2dad4b8dcdd4296e7ff269bc4. Previous independent offline ACCEPT: 9ba8c5aa838253e8c08551c4a2a6c0e09b308a87. The architecture/security contracts at 8c8eec798993ae6d998d81f4ff8b61c4e7be4156 remain applicable.
 
-D1 review branch: codex/toolvault-native-g4-d1-review, based directly on the Native implementation. Only the four D1 Markdown deliverables are added. Preflight is an evidence reference, not a claim that its findings have been corrected. Preflight B-01/B-02/B-03 are called G4-B01/G4-B02/G4-B03 here.
+D1.1 branch: codex/toolvault-native-g4-d1-1-review, based on exact original D1 24797e08c53e38743d0f3e7736e20a541a1b31d1. Only the four existing D1 Markdown files are modified. The independent report/branch is not overwritten. Preflight is an evidence reference, not a claim that its findings have been corrected. Preflight B-01/B-02/B-03 are called G4-B01/G4-B02/G4-B03 here.
 
 The proposal corrects module integration and the external experimental runner. It does not change the Native Launcher, shelf callback, read API, store implementation, Graphite, C.4, B10, CI policy, main or PR #2. No account, VM, ACL, product or runtime change is made by D1. No executable helper, test, config, runner edit or module edit is delivered here.
 
@@ -29,11 +31,11 @@ Static gates establish exact grammar and existing relative targets; they cannot 
 
 ## 3. G4-B02: smallest external supervisor
 
-Keep tools/maya_native/run_isolated_maya.ps1 as a thin authorization/parameter wrapper. Replace its mutable parent-env / Start-Process / unbounded WaitForExit implementation with one new ordinary-CPython helper, tools/maya_native/g4_supervisor.py. It contains path policy, stable manifests, explicit child environments and Windows GUI supervision, with supervisor and watchdog roles in separate processes using the same reviewed file. It is outside toolvault/maya_native and must not import or edit the launcher. Use stdlib/ctypes only; launch the ordinary-CPython helper with -I -S -B -X utf8 to avoid user and global site-hook bootstrap. The -S option disables automatic site initialization; it is an ordinary-CPython bootstrap rule, not a Maya flag. [Python 3.13 command-line options](https://docs.python.org/3.13/using/cmdline.html#cmdoption-S). No service, driver, compiled binary, dependency install or product refactor.
+Keep tools/maya_native/run_isolated_maya.ps1 as a thin authorization/parameter wrapper. Replace its mutable parent-env / Start-Process / unbounded WaitForExit implementation with one new ordinary-CPython helper, tools/maya_native/g4_supervisor.py. It contains path policy, stable manifests, explicit child environments and Windows GUI supervision, with supervisor, watchdog, per-attempt creator and read-only collector roles using the same reviewed file in separate processes/tokens. It is outside toolvault/maya_native and must not import or edit the launcher. Use stdlib/ctypes only; launch the ordinary-CPython helper with -I -S -B -X utf8 to avoid user and global site-hook bootstrap. The -S option disables automatic site initialization; it is an ordinary-CPython bootstrap rule, not a Maya flag. [Python 3.13 command-line options](https://docs.python.org/3.13/using/cmdline.html#cmdoption-S). No service, driver, compiled binary, dependency install or product refactor.
 
-PowerShell is the experiment controller. The supervisor helper and independent watchdog are two ordinary-CPython processes outside the GUI Job. Both verify retained controller/supervisor identities and finite deadlines. The supervisor owns the GUI Job and a separate companion Job containing only the watchdog; both Jobs use kill-on-close. The watchdog is assigned to its companion Job atomically, then receives one explicit non-inheritable GUI Job duplicate with query/terminate rights and the verified supervisor process handle. Neither Job handle enters GUI inheritance.
+PowerShell is the experiment controller. The supervisor helper and independent watchdog are two ordinary-CPython processes outside the GUI Job. Both verify retained controller/supervisor identities and finite deadlines. D1.1 adds per-attempt ordinary-CPython creators, atomically owned in a kill-on-close Creator Job before any preparer/GUI call. A creator holds only a bounded target-Job duplicate, never its own Creator Job handle. Supervisor/watchdog guard its Creator Job for the payload lifetime. The supervisor owns the GUI Job and a separate companion Job containing only the watchdog; both Jobs use kill-on-close. The watchdog is assigned to its companion Job atomically, then receives one explicit non-inheritable GUI Job duplicate with query/terminate rights and the verified supervisor process handle. Neither Job handle enters GUI inheritance.
 
-Controller death causes bounded owned stop. If the supervisor dies, OS closure of its companion Job kills the watchdog; closure of both GUI Job handles then kills the GUI tree. If the supervisor freezes, the separate watchdog explicitly terminates the GUI Job and the attested supervisor, which also closes the companion Job. If the watchdog dies/freezes, the controller/supervisor's independent deadline path stops the GUI Job. PowerShell retains the supervisor handle and a finite outer completion deadline. A finally block or heartbeat alone is never the safety mechanism.
+Controller death causes bounded owned stop. If the supervisor dies, companion and Creator Job guard closure must terminate watchdog/creators and release every registered target-Job duplicate; final target-Job closure then stops the owned tree. Unknown native-call completion still prevents a clean-exit certificate. If the supervisor freezes, the separate watchdog explicitly terminates the GUI Job and the attested supervisor, which also closes the companion Job. If the watchdog dies/freezes, the controller/supervisor's independent deadline path stops the GUI Job. PowerShell retains the supervisor handle and a finite outer completion deadline. A finally block or heartbeat alone is never the safety mechanism.
 
 The existing accepted JobGuard/WindowsChild is a source pattern, not a GUI-spawn API: its hidden/no-window child behavior and product scope must not be reused blindly. The external helper gets its own narrowly reviewed Win32 adapter. The launcher retains its server child Job and all existing identity checks.
 
@@ -41,22 +43,25 @@ The existing accepted JobGuard/WindowsChild is a source pattern, not a GUI-spawn
 
 | State | Required condition / next action |
 |---|---|
-| VALIDATE_READ_ONLY | Bind reviewed stage, implementation/hash, exe/hash, ordinary Python, host/token, resource policy, protected roots and allowed evidence parent. Resolve paths and controller identity. No filesystem write or target process creation. |
-| SNAPSHOT_BEFORE | Read bounded, stable protected-profile manifests into memory; fail on reparse/read/identity/cap errors or incomplete enumeration. Missing root is an explicit state. |
-| CREATE_OWNED_STATE | Exclusively create a fresh session root under the verified parent; reopen/revalidate identity before each write. Create isolated profile/temp/cwd/log/env/project directories. Persist before evidence. |
-| PREPARE_SYNTHETIC | For approved Native stages only, build the accepted synthetic fixture with ordinary Python -I -S -B -X utf8 and the same owned TEMP/TMP. R0 has no store. Validate exit, strict output, store root/ID/revision. |
-| ARM_WATCHDOG | Create/verify GUI and watchdog-companion Jobs; atomically start watchdog, transfer minimal explicit handles, complete bounded identity handshake. Arm independent controller/supervisor/watchdog deadlines and STOP; no GUI yet. |
-| CREATE_SUSPENDED | Create target with explicit application path, environment and cwd using STARTUPINFOEXW + JOB_LIST + restricted HANDLE_LIST + CREATE_SUSPENDED. Assign to the GUI Job at creation, not afterwards. |
-| ATTEST_BEFORE_RESUME | Verify returned process image, creation time and Job membership; check latched STOP/controller liveness/deadline; preserve target identity. No ResumeThread on failure. |
-| RUN_BOUNDED | Resume once; wait on owned handles/events with remaining deadline. Drain bounded logs independently; no block on user input, pipe EOF or worker join. |
-| STOPPING | Latch STOP permanently, reject new launches/resumes/clicks, attempt reviewed owned-window graceful close for at most 5 seconds, then terminate the owned GUI Job. |
-| VERIFY_EXIT | Wait at most 5 additional seconds on target handles and query Job accounting; prove no owned descendants/listener. Unproved cleanup is INCOMPLETE, never successful exit. |
-| SNAPSHOT_AFTER | Only after owned exit: fresh stable profile comparison and evidence finalization under bounds. Retain originals and all failure causes. |
-| RETAINED | No automatic deletion. Controlled cleanup requires separate review and canonical ownership revalidation. |
+| VALIDATE_READ_ONLY | Restricted probe validates local policy/token. Trusted external collector validates owner roots; probe never opens the owner's profile. |
+| EXTERNAL_BEFORE_BOUND | Collector completes a stable owner capture and fresh authenticated session/root/token/pin-bound BEFORE receipt. No probe session writes without it. |
+| CREATE_OWNED_STATE | Exclusively create/revalidate owned root; persist receipt/digest metadata, never raw owner manifests. |
+| ARM_ALL_DOMAINS | Independent watchdog, companion, Creator, Preparation and GUI Job protections/deadlines ready. Attempt registry escrowed before any preparer or GUI creation admission. |
+| PREPARER_CREATE_ATTEMPT | Native only: register creator/target attempt before OS entry; atomically Job-owned suspended payload; transfer/attest handles and prove creator exit before resume. R0 skips store preparation. |
+| PREPARER_RUN_VERIFY | Bounded generation/output/exit; no descendants/outstanding authority; strict synthetic store seal. Any failure permanently forbids GUI admission. |
+| GUI_CREATE_ATTEMPT | Register epoch/attempt, create suspended payload, attest/transfer handles, retire creator. Zero current Job count does not settle an outstanding call. |
+| RESUME_SERIALIZED | Supervisor alone admits resume under the STOP/epoch gate after settled creation, verified creator exit and membership. Creators never resume payloads. |
+| RUN_BOUNDED | Finite independent waits and logs; accepted Native child ownership unchanged. |
+| STOP_AND_RETIRE | Irreversible STOP; revoke creation/resume admission, terminate appropriate payload/Creator Jobs and retire attested caller within fixed stop budget. Never lock STOP across a blocking OS call. |
+| AUTHORITY_QUIESCENT | Every attempt SETTLED or RETIRED_VERIFIED, every relevant caller exited and all owned/late-result accounting complete. Unknown remains INCOMPLETE. |
+| EXTERNAL_AFTER_BOUND | Only after quiescence/owned exit: collector AFTER links BEFORE and exit-certificate digests. No earlier final unchanged-profile claim. |
+| RETAINED | No delete, new launch or next R0 cell while authority, exit or after evidence is unresolved. |
 
-Watchdog is armed before process creation. Any slow creation/attestation/log worker runs outside its deadline wait loop. STOP remains latched across a late CreateProcess result: the worker must terminate that result, never resume it. The watchdog must not share a thread/interpreter/GIL with the supervisor. It keeps minimal private stop evidence before terminating owned state without delaying safety. Supervisor crash closes its companion Job; companion termination closes the GUI Job duplicate, completing kill-on-close. Missing final evidence is recovered by an external read-only auditor, not by assuming finally ran.
+A distinct per-attempt creator can be retired without relying on its eventual OS return. The same helper file supplies this mode; no eighth file. Its payload inherits the Creator Job chain and joins its specific Preparation/GUI Job at creation. Keep Creator Job guards until payload exit, even after normal creator exit.
 
-Atomic JOB_LIST creation removes the running-or-suspended create-to-assign orphan window. Unsupported attributes, incompatible inherited/nested Jobs or Job membership failure refuse execution; there is no Start-Process/late-assignment fallback. [Microsoft creation attributes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute). Job kill-on-close depends on the last handle; account for exactly the supervisor handle and one reviewed watchdog duplicate, whose lifetime is bounded by the separate companion Job. No target or unrelated process may retain a duplicate. [Microsoft Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects).
+All runner-owned creation calls, including helper/bootstrap calls, are registered before OS entry. No bootstrap loss may authorize effects or clean exit. An unretirable/unobservable bootstrap caller is INCOMPLETE. STOP revokes new admissions; already admitted calls remain outstanding through late success/error/handle disposal or independently verified retirement. No resume admission after STOP; a pre-STOP in-flight resume remains owned stop work. No call/clock timeout is interpreted as OS completion.
+
+Atomic JOB_LIST creation removes the running-or-suspended create-to-assign orphan window. Unsupported attributes, incompatible inherited/nested Jobs or Job membership failure refuse execution; there is no Start-Process/late-assignment fallback. [Microsoft creation attributes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute). Job kill-on-close depends on the last handle; account for supervisor/watchdog guards and each temporary creator target-Job duplicate. Creator Job kill-on-close bounds that duplicate; no payload inherits Job handles. Close guards only after authority and owned-exit verification. No target or unrelated process may retain a duplicate. [Microsoft Job Objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects).
 
 A Job is lifecycle supervision, not filesystem/token/network isolation. It cannot by itself protect owner data.
 
@@ -70,7 +75,7 @@ Protected roots include every owner Maya profile discovered through the actual D
 
 Hold validated ancestor handles with deletion/rename sharing denied, or use reviewed handle-relative operations; revalidate each created component before traversal or writing. Reject hard-linked existing evidence files (link count not one); exclusively create new evidence files rather than overwrite a supplied name. Existing manifest input may be hard-linked: record it, do not modify it. Failure to obtain handles or distinguish identity is STOP, not a lexical fallback.
 
-Snapshot first, then create/write; validation failure produces structured status to the controller only. Never create an error log at an invalid EvidenceRoot. Evidence creation cannot modify owner paths before the before manifest.
+External collector BEFORE receipt precedes probe session writes. Probe never hashes owner files; validation/receipt failure is reported to the controller only. Never create an error log at an invalid EvidenceRoot. Evidence creation cannot modify owner paths before the before manifest.
 
 ## 5. Explicit GUI environment and cwd
 
@@ -101,7 +106,7 @@ Do not pass GUI env wholesale to the native child or bypass its minimal_environm
 
 The outer GUI Job can capture Maya descendants, including a newly spawned browser or helper. That is a potential conflict with the accepted rule that the external browser belongs to the user and is not closed by ToolVault. It is a design risk, not an observed Maya failure.
 
-R0 launches no browser and can use no-breakaway Job containment. Before any Native N-1 authorization, independently prove the chosen default-browser dispatch uses an already-running external browser/approved OS broker outside the GUI Job, without capturing a persistent browser process. Use benign offline dispatch fixtures first, then separately authorized real-browser evidence in the disposable environment.
+R0 launches no browser and can use no-breakaway Job containment. Before any Native N-1 authorization, prove durable outside-Job ownership for warm/cold dispatch, browser/broker loss including the verification-to-dispatch race, and every later open/focus after debounce. Warm liveness alone is insufficient; a membership check after capture cannot undo association. Use benign offline dispatch fixtures first, then separately authorized real-browser evidence in the disposable environment.
 
 Do not enable general breakaway, change webbrowser/launcher behavior, detach arbitrary descendants, or weaken server ownership to make the test pass. If the actual route cannot satisfy both GUI containment and browser preservation, keep full Native G4 BLOCKED and request a separate architecture decision. No launcher modification is included in this write-set. The unchanged child Job must also function nested under the GUI Job. [Microsoft nested Jobs](https://learn.microsoft.com/en-us/windows/win32/procthread/nested-jobs).
 
@@ -114,11 +119,33 @@ This is a proposal requiring a new implementation contract. D1 writes none of th
 | maya_module/ToolVaultNative.mod | One-token condition correction only |
 | tools/maya_native/run_isolated_maya.ps1 | Thin explicit wrapper; no env mutation or unbounded GUI start |
 | tools/maya_native/G4-RUNBOOK.md | Correct prerequisites, supervisor invocation, evidence/STOP and R0/full-G4 gates |
-| tools/maya_native/g4_supervisor.py | New external stdlib/Win32 path/environment/manifest helper with separate supervisor/watchdog process modes |
-| tools/maya_native/g4_runtime_contract.v1.json | New strict contract template/schema vocabulary; defaults NOT_AUTHORIZED, explicit stage/pins/budgets/protected roots |
+| tools/maya_native/g4_supervisor.py | New stdlib/Win32 helper with supervisor/watchdog/creator/probe/collector/validator modes; collector cannot spawn payloads or lend its token |
+| tools/maya_native/g4_runtime_contract.v1.json | New strict contract/schema: NOT_AUTHORIZED default, attempt retirement, token/root receipts, frozen subcases/layers plus existing pins/budgets |
 | tools/maya_native/offline_tests/g4_supervisor_checks.py | New explicitly invoked offline checks; not default test-discovery filename |
 | tools/maya_native/offline_tests/owned_process_fixture.py | New benign fixed process fixture: event waits, child, bounded output and optional test listener |
 
 Seven paths only: three modified, four added. No existing tests or CI policies changed. Runtime approval records and R0 control scripts are later separately reviewed artifacts, not implicitly approved template contents or additions to this write-set. Any need to touch toolvault/maya_native, core/backend/UI, shelf code, CI, production scripts or other paths stops implementation for scope review.
 
-The test/review plan defines merge-free, pinned gates and failure evidence. The R0 authorization prerequisites define the separate permission boundary. **STOP FOR FRIDAY REVIEW.**
+The test/review plan defines merge-free, pinned gates and failure evidence. The R0 authorization prerequisites define the separate permission boundary. **STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+
+## 9. D1.1 proposed finding-disposition matrix
+
+No finding is self-closed. Proposed obligations and coverage are submitted against the exact A1 FAIL pin.
+
+| Finding | Proposed correction | Contract / frozen coverage | Independent status |
+|---|---|---|---|
+| G4-D1-A1-01 / P1 | Registered creation authority, serialized STOP/resume, bounded creator retirement; no clean proof or next cell while outstanding | S §8; SC-10…15; O-26/27/29 I/W phases, O-31/34/38 | PENDING_RENEWED_INDEPENDENT_ASSESSMENT |
+| G4-D1-A1-02 / P2 | Protection before preparer creation; generation/output/exit deadline and store seal before GUI | S §9; SC-09…15; O-21 fault grid, preparer domain O-26/27/29 | PENDING_RENEWED_INDEPENDENT_ASSESSMENT |
+| G4-D1-A1-03 / P2 | Trusted external collector and restricted probe; authenticated fresh root/token/pin-bound BEFORE/AFTER | S §10; SC-04/06/08/15/19; O-14/15/17 WIN-TOKEN | PENDING_RENEWED_INDEPENDENT_ASSESSMENT |
+| G4-D1-A1-04 / P2 | Browser lifetime gate covers warm/cold, loss, race and repeated debounce calls; no post-capture fix | S §11; SC-16; O-40 I/W and 8 deferred actual R cases | PENDING_RENEWED_INDEPENDENT_ASSESSMENT |
+| G4-D1-A1-05 / P3 | Literal finite cases/layers/capabilities; missing/duplicate/unexpected/substitution rejected | T §6; SC-01/15/20; V-3/4/8; O-02 validator negatives | PENDING_RENEWED_INDEPENDENT_ASSESSMENT |
+
+## 10. Assumptions and blockers
+
+Windows caller retirement/kernel completion, Job nesting/handle lifetime/ABI, two-token receipts, host/VM mapping, durable browser dispatch and Maya startup remain NOT PROVEN. A required real native-call-pending capability may be unavailable; injected delay cannot fill its W result. Such a missing capability blocks future acceptance.
+
+Owner concurrency, privileged mutation and total host/VM failure remain external risks; no owner-profile restoration is permitted. Denied probe access is expected containment, not missing/unchanged owner data. Raw owner manifests remain external/private.
+
+Full Native G4 remains BLOCKED unless the unchanged architecture proves lifetime-safe outside-Job dispatch. If this requires a controlled external broker integration or launcher dispatch change, Friday must authorize a separate architecture/write-set decision. No general breakaway, browser detachment, launcher edit or eighth file is allowed here. Seven-file feasibility is conditional design scope, not proof of implementation or independent ACCEPT.
+
+**STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**

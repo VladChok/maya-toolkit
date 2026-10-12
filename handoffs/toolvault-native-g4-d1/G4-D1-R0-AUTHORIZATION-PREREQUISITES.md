@@ -1,5 +1,7 @@
 # MAYA TOOLVAULT — NATIVE G4-D1 R0 AUTHORIZATION PREREQUISITES
 
+**D1.1 AMENDMENT:** DESIGN ONLY / TAKE=0. Exact parent: 24797e08c53e38743d0f3e7736e20a541a1b31d1. The complete [independent FAIL report @ b1c0480be9c75265dc9f5d8053bb0fb10ca3e666](https://github.com/VladChok/maya-toolkit/blob/b1c0480be9c75265dc9f5d8053bb0fb10ca3e666/handoffs/toolvault-native-g4-d1-a1/G4-D1-A1-INDEPENDENT-REVIEW.md) was read before editing. All five findings remain PENDING_RENEWED_INDEPENDENT_ASSESSMENT. This amendment supersedes conflicting D1 lifecycle/authority wording; sound controls remain binding. No implementation, process/runtime tests, Maya/mayapy, CI dispatch, merge or runtime authorization.
+
 **STATUS:** DESIGN ONLY / TAKE=0; R0 NOT AUTHORIZED
 **BASELINE:** Native 8fcb80945453fe2e538dd86824454bd497d626ef; preflight 506aece42dcd9bd2dad4b8dcdd4296e7ff269bc4; independent offline ACCEPT 9ba8c5aa838253e8c08551c4a2a6c0e09b308a87.
 
@@ -17,15 +19,15 @@ Every row is a prerequisite. Current status means status at D1, not a future imp
 
 | ID | Required before any R0 Maya start | Current status |
 |---|---|---|
-| A-01 | Friday approves the exact D1 design/security contract and a separate bounded implementation scope | NOT AUTHORIZED |
-| A-02 | Future seven-path implementation and exact new SHA independently accepted with V-1…V-8/O-01…O-40 evidence | NOT IMPLEMENTED / NOT PROVEN |
+| A-01 | Renewed independent D1.1 assessment followed by Friday acceptance, then a separate bounded implementation scope | NOT AUTHORIZED |
+| A-02 | Future seven-path candidate independently accepted with V-1…V-8 and the frozen I/W inventory, creator/preparer authority and collector/probe evidence | NOT IMPLEMENTED / NOT PROVEN |
 | A-03 | Friday issues an explicit R0 contract resolving the runbook's "STOP before startup if unproven" gate, naming cells, account/VM, exe/hash, fixture hashes, budgets and STOP operator | NOT AUTHORIZED |
 | A-04 | Verified disposable containment, owner data inaccessible, production installation protected, vendor licensing lawful/valid, no host production ACL/profile changes | NOT PROVEN |
 | A-05 | Read-only vetted Maya/core/plugin/module/package/Python startup view; all necessary third-party startup inputs enumerated or removed only inside disposable copy | NOT PROVEN |
 | A-06 | Token-consistent isolated environment/cwd, approved vendor necessities, actual controller/Job/watchdog topology and no uncontrolled writes/breakaway | NOT PROVEN |
 | A-07 | Exact reviewed independent canaries and bootstrap/completion observation, with no ToolVault/catalog/library capability | NOT PREPARED / NOT PROVEN |
-| A-08 | Fresh external before manifests and write/access monitoring; privacy/resource limits and missing-event handling | NOT PREPARED FOR R0 |
-| A-09 | Benign offline rehearsal proves controller failure and separate supervisor/watchdog crash or freeze, suspended creation, late completion, termination and recovery in the exact containment host | NOT RUN |
+| A-08 | Trusted external collector fresh authenticated BEFORE/AFTER receipts, distinct token/root namespaces, Q certificate and monitoring; probe never reads owner profile | NOT PREPARED FOR R0 |
+| A-09 | Benign rehearsal proves controller/supervisor/watchdog/creator failure, outstanding native calls and retirement, owned verification and next-cell inhibition in the exact host | NOT RUN |
 | A-10 | Human STOP operator, verified handles, retained first-failure evidence, post-stop audit and no automatic production restore | PLAN ONLY |
 
 The old offline ACCEPT is not A-02; G4 preflight equality is not A-08 at runtime; a configuration flag/template cannot satisfy A-03. Missing any essential row leaves R0 BLOCKED.
@@ -106,4 +108,42 @@ Friday independently reviews the combined and individual-switch results, path/ac
 
 Before N-1: separately authorize the corrected module/shelf probe, nested-Job and actual browser-outside-Job gate, then the full unchanged N-1…N-10 matrix including hostile-name data-only preparation. The external user browser is never killed; if containment and browser dispatch conflict, stay BLOCKED and request architecture review rather than general breakaway or launcher edits.
 
-**R0 starts in D1: 0. Maya/mayapy execution: 0. No R0 authorization or runtime PASS. STOP FOR FRIDAY REVIEW.**
+**R0 starts in D1.1: 0. Maya/mayapy execution: 0. No R0 authorization or runtime PASS. STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
+
+## 9. D1.1 authority prerequisites and lifecycle amendment
+
+The A1 report at b1c0480be9c75265dc9f5d8053bb0fb10ca3e666 is a FAIL finding source, not an implementation or runtime acceptance. Every proposed closure remains pending independent reassessment/Friday. The original seven-file future path boundary is unchanged; SC-01…20, O-01…40 and V-1…9 are retained.
+
+### Collector/probe boundary before each cell
+
+Trusted external collector runs under an approved owner-read security context on the actual owner host; restricted controller/supervisor/watchdog/creators/GUI run under the disposable SID/VM context. They may use different modes of the same reviewed helper file, but not one borrowed token. Collector performs approved root snapshots only, never GUI/preparer creation, arbitrary-root service or token/owner-handle transfer.
+
+Record collector SID/process identity/code hash, probe SID/host/guest identity, protected-root volume/directory identities and host↔guest namespace mapping. Vetted installation/source reads are allowed; owner profile/library access by probe is forbidden. Guest denial/unexposed root is not an empty/missing host manifest. No production ACL changes to make the probe a collector.
+
+For C-00, C-10, C-01 and C-11 independently: collector BEFORE is complete, one-use fresh within 30 seconds on its clock and bound to cell/session/epoch/pins/root-set/probe token/digest/authenticated channel. Probe consumes metadata only, with <=5-second verified wall-clock skew if cross-host freshness uses wall time. No raw owner manifest transferred to probe and no launch/session write without valid receipt. Stale/wrong host/root/SID/nonce/digest/completeness is refusal.
+
+After each cell, require authority quiescence Q before requesting final collector AFTER; bind it to BEFORE and Q digest with a fresh capture begun within 30 seconds of verified Q delivery. External collector alone compares complete ledgers. Collector denial is INCOMPLETE; expected probe denial proves boundary only. Hash equality does not prove absence of transient/reverted writes: external access/write monitoring remains essential.
+
+### Outstanding calls and emergency ordering
+
+Every runner/helper/creator/GUI creation attempt has a registered identity before OS entry and a retained caller identity. All admission/resume rights belong to the session epoch. STOP revokes new admission, but an already admitted call can remain outstanding or return late. Current Job zero/process timeout cannot retire that authority.
+
+Use per-attempt creators and independently armed watchdog/Creator/GUI Jobs before creation; only supervisor resumes after creator exit/outcome settlement. At STOP retire the attested caller and stop its owned domain by fixed deadlines, verify caller exit plus every assigned/late target/Job/endpoint and guard closure. If native completion is opaque, report INCOMPLETE even after creator death. Never run the next cell, reuse store, delete evidence or report final preservation while unresolved. Diagnostic NOT_FINAL snapshots are permitted only as observations.
+
+The <=130-second per-cell envelope remains proposed: <=120-second execution plus <=10-second stop/retirement/verification, with retirement requested by STOP+5 seconds and evidence complete by STOP+10 or INCOMPLETE. This bounds attempted escalation; it does not guarantee OS process termination. No automatic extension/retry. Creator/collector/monitor resource budgets and exact existing host capabilities need explicit approval; offline suite's new proposed <=40-minute inventory budget is not an R0 execution allowance.
+
+Synthetic preparer is not used in R0. Nevertheless the future Native-capable candidate must demonstrate ownership before preparer creation, <=30-second preparation plus <=10-second stop envelope, strict output/store seal and no GUI until complete. No R0-only omission can self-accept the preparer gap.
+
+### Browser proof after R0
+
+R0 remains no-browser/no-ToolVault. Before Native activation, the actual route must satisfy all eight frozen O-40.R identities plus structural outside-Job/fail-closed analysis: warm/cold, browser/broker/both death, race between gate and dispatch, repeated post-debounce open and focus. A warm browser observed once or any liveness poll is insufficient; after-capture membership detection cannot detach it.
+
+Each actual-browser campaign needs separate authorization, including any external browser/broker termination by the disposable test actor. Native cleanup never owns those processes. A route change invalidates proof; surrogate/injected results cannot authorize the actual path.
+
+If the unchanged launcher/architecture cannot maintain persistent browser ownership outside cleanup across all transitions, keep every Native N stage BLOCKED. Required architectural decision: separately approve a race-safe controlled external broker/dispatch integration and an explicit revised write-set, or retain R0-only capability. No launcher patch, BROWSER/env routing trick, general breakaway or silent browser ownership change is authorized by D1.1.
+
+### Remaining blockers
+
+Future helper/creator/kernel/Job behavior, receipt authentication and token access, approved real pending-call/alias/reparse capabilities, actual account/VM/licensing/monitor setup, installed Maya startup and browser-route applicability remain NOT PROVEN. Unsupported essential W cases do not become PASS by injected substitution. Renewal of independent design assessment and Friday acceptance are required before implementation is even considered.
+
+**STOP FOR INDEPENDENT D1.1 REVIEW AND FRIDAY ACCEPTANCE.**
