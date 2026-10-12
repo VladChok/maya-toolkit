@@ -727,7 +727,7 @@ def http_checks(pick, fn):
 
 class ValidatorCliTests(unittest.TestCase):
     def run_cli(self, records=None, *, envelope="auto", synthetic=True, files=None, manifest=None, thresholds=None,
-                stale_out=False, archives=None):
+                stale_out=False, archives=None, inventory=None):
         records = synthetic_records() if records is None else records
         with tempfile.TemporaryDirectory(prefix="toolvault-c4-acc-") as temp:
             temp = Path(temp)
@@ -750,15 +750,17 @@ class ValidatorCliTests(unittest.TestCase):
             for name, raw in (files or {}).items():
                 (temp / name).write_bytes(raw)
                 args.append(str(temp / name))
-            for flag, doc in (("--manifest", manifest), ("--thresholds", thresholds)):
+            for flag, doc in (("--manifest", manifest), ("--thresholds", thresholds), ("--inventory", inventory)):
                 if doc is not None:
                     (temp / flag[2:]).write_bytes(doc if isinstance(doc, bytes) else json.dumps(doc).encode())
                     args += [flag, str(temp / flag[2:])]
             out = temp / "verdict.json"
             if stale_out:
-                out.write_text(json.dumps({"verdict": "ACCEPT", "problems": []}), encoding="utf-8")
+                out.write_text(json.dumps({"verdict": "ACCEPT", "problems": [], "stale": True}), encoding="utf-8")
             process = subprocess.run([*args, "--out", str(out)], cwd=ROOT, capture_output=True, text=True, timeout=180)
-            return process.returncode, json.loads(out.read_text(encoding="utf-8"))
+            verdict = json.loads(out.read_text(encoding="utf-8"))
+            self.assertNotIn("stale", verdict)
+            return process.returncode, verdict
 
     def run_controls(self, cases):
         for name, mutate, verdict, fragment in cases:
@@ -770,6 +772,25 @@ class ValidatorCliTests(unittest.TestCase):
                 self.assertTrue(any(fragment in p for p in out["problems"]), (fragment, out["problems"][:4]))
 
     def test_cli_exit_codes(self):
+        for raw in (b'null', b'false', b'0', b'0.0', b'"wrong-domain"', b'[]'):
+            with self.subTest(envelope_root=raw):
+                code, out = self.run_cli(envelope=raw, archives=[], stale_out=True)
+                self.assertEqual((code, out["verdict"]), (1, "FAIL"))
+                self.assertTrue(any("envelope must be a JSON object" in p for p in out["problems"]))
+        _, blobs = package(synthetic_records())
+        code, out = self.run_cli([], envelope=None, archives=blobs, stale_out=True)
+        self.assertEqual((code, out["verdict"]), (1, "FAIL"))
+        self.assertTrue(any("collector envelope missing" in p for p in out["problems"]))
+        numeric = synthetic_records()
+        for record in numeric:
+            for row in record["results"]:
+                if "samples" in row:
+                    row["samples"] = [1] * len(row["samples"])
+                for metric, entry in row.get("values", {}).items():
+                    if THRESHOLDS["metrics"][metric]["value_type"] == "number":
+                        entry["value"] = 1.0
+        code, out = self.run_cli(numeric, stale_out=True)
+        self.assertEqual((code, out["verdict"], out["problems"]), (3, "CONTROL_PASS", []))
         code, verdict = self.run_cli()
         self.assertEqual((code, verdict["verdict"], verdict["problems"]), (3, "CONTROL_PASS", []))
         self.assertEqual(verdict["envelope"], "synthetic")
@@ -868,7 +889,7 @@ class ValidatorCliTests(unittest.TestCase):
         env = copy.deepcopy(good_env)
         env["head_sha"] = "ee" * 20
         cases.append(("envelope SHA", env, good, "FAIL", "differs from the expected SHA"))
-        cases.append(("archives without envelope", None, good, "FAIL", "collector envelope missing"))
+        cases.append(("null envelope with archives", None, good, "FAIL", "envelope must be a JSON object"))
         for name, env, archives, verdict, fragment in cases:
             with self.subTest(name):
                 code, out = self.run_cli(records, envelope=env if env is not None else b"null", archives=archives)
@@ -981,7 +1002,7 @@ class ValidatorCliTests(unittest.TestCase):
             ("extra value field", set_path(B02, "values", "T1", "p50", 1), "FAIL", "T1 has unknown keys ['p50']"),
             ("fractional JSON bound", set_path(B04, "max_json_body_bytes", 1000.5), "FAIL",
              "max JSON body size 1000.5 is not a positive integer"),
-            ("bool warmup", set_path(B04, "warmup", True), "NOT_COMPLETE", "warm-up count True != 3"),
+            ("bool warmup", set_path(B04, "warmup", True), "FAIL", "warmup must be a nonnegative integer"),
         ])
         nonfinite = synthetic_records()
         raw = payload_bytes(find(nonfinite, "workload", "linux")).replace(b'"samples": [1.0,', b'"samples": [NaN,', 1)
@@ -996,6 +1017,9 @@ class ValidatorCliTests(unittest.TestCase):
                 self.assertTrue(any(fragment in p for p in out["problems"]), out["problems"])
 
     def test_cli_task_f_raw_and_schema_controls(self):
+        # C.4-I0.2.2: preserve the 341 frozen identities, expand this existing raw-domain control.
+        from tests.toolvault_c4_field_domains import exercise_domains
+        exercise_domains(self)
         self.run_controls([
             ("Windows-only subcase in Linux record", add_result(FASTL, "C-09", "C-09b-W"), "FAIL",
              "inapplicable result C-09/C-09b-W in a linux record"),

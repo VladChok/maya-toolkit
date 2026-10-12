@@ -139,6 +139,20 @@ def is_count(value, *, positive=False) -> bool:
     return is_number(value, integer=True) and (value > 0 or not positive)
 
 
+def _fields(ev, where, doc, domains) -> bool:
+    """Check JSON types before equality, hashing, sorting or truthiness. Missing policy stays at the caller."""
+    valid = True
+    for field, (predicate, description) in domains.items():
+        if field in doc and not predicate(doc[field]):
+            ev.add("FAIL", f"{where}.{field} must be {description}")
+            valid = False
+    return valid
+
+
+def _strings(value) -> bool:
+    return isinstance(value, list) and all(isinstance(v, str) for v in value)
+
+
 def statistic(samples: list[float], name: str) -> float:
     ordered = sorted(samples)
     if name == "p95":
@@ -435,6 +449,24 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expec
             owner[(s.get("id"), c.get("id"))] = (s, c)
     gate = _load_gate()
     try:
+        inventory_doc = strict_load(inventory_path)
+        if not isinstance(inventory_doc, dict):
+            raise MalformedInput("inventory must be an object")
+        valid = _fields(ev, "inventory", inventory_doc, {
+            "version": (lambda v: is_count(v, positive=True), "a positive integer"),
+            "required_count": (is_count, "a nonnegative integer"),
+            "browser_count": (is_count, "a nonnegative integer"),
+            "browser_modules": (_strings, "an array of strings"),
+            "required": (_strings, "an array of strings"),
+            "required_sha256": (is_sha256, "a SHA-256 string"),
+            "windows_only": (lambda v: isinstance(v, dict), "an object"),
+        })
+        partition = inventory_doc.get("windows_only")
+        if isinstance(partition, dict):
+            valid = _fields(ev, "inventory.windows_only", partition,
+                            {k: (_strings, "an array of strings") for k in gate.REQUIRED_PARTITION}) and valid
+        if not valid:
+            raise MalformedInput("inventory field domains invalid")
         inventory = gate.load_inventory(inventory_path)
     except Exception as exc:                                     # noqa: BLE001 - reported as FAIL
         inventory = None
@@ -452,12 +484,20 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expec
         binding = bindings[n]
         label = f"record #{n} ({record.get('suite') if isinstance(record, dict) else '?'}/" \
                 f"{record.get('os') if isinstance(record, dict) else '?'})"
-        if not isinstance(record, dict) or record.get("record") != "toolvault-c4-evidence" or record.get("version") != 3:
-            ev.add("FAIL", f"{label}: not a C.4 producer payload v3")
+        if (not isinstance(record, dict) or record.get("record") != "toolvault-c4-evidence"
+                or not is_count(record.get("version")) or record.get("version") != 3):
+            ev.add("FAIL", f"{label}: not a C.4 producer payload v3 (record/version)")
             continue
         unknown = sorted(set(record) - RECORD_KEYS)
         if unknown:
             ev.add("FAIL", f"{label}: unknown payload keys {unknown} (post-upload provenance belongs in the envelope)")
+        if not _fields(ev, label, record, {
+            "suite": (lambda v: isinstance(v, str), "a string"),
+            "os": (lambda v: isinstance(v, str), "a string"),
+            "manifest_version": (is_count, "a nonnegative integer"),
+            "thresholds_version": (is_count, "a nonnegative integer"),
+        }):
+            continue
         suite, os_name = record.get("suite"), record.get("os")
         if suite not in SUITES or os_name not in (manifest.get("os") or []):
             ev.add("FAIL", f"{label}: unknown suite or OS")
@@ -473,11 +513,14 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expec
             ev.add("FAIL", f"{label}: threshold contract version/hash mismatch")
         proc = record.get("process") if isinstance(record.get("process"), dict) else {}
         results = record.get("results")
-        if not isinstance(results, list) or not results:
+        if "results" in record and not isinstance(results, list):
+            ev.add("FAIL", f"{label}.results must be an array")
+            results = []
+        elif not results:
             ev.add("INCOMPLETE", f"{label}: empty report")
             results = []
-        if proc.get("exit_code") != 0 or isinstance(proc.get("exit_code"), bool):
-            ev.add("FAIL", f"{label}: process exit code {proc.get('exit_code')!r}")
+        if not is_count(proc.get("exit_code")) or proc.get("exit_code") != 0:
+            ev.add("FAIL", f"{label}: process exit_code (process exit code) {proc.get('exit_code')!r}")
         elif not is_count(proc.get("assertion_failures")) or proc.get("assertion_failures") \
                 or any(isinstance(r, dict) and r.get("outcome") in ("FAIL", "ERROR") for r in results):
             ev.add("FAIL", f"{label}: failed assertions hidden behind process exit 0")
@@ -498,6 +541,9 @@ def evaluate(manifest: dict, thresholds: dict, records: list[dict] | None, expec
             extra = sorted(set(r) - RESULT_KEYS)
             if extra:
                 ev.add("FAIL", f"{where}: unknown result keys {extra}")
+            if not _fields(ev, where, r, {k: (lambda v: isinstance(v, str), "a string")
+                                          for k in ("outcome", "scenario", "subcase")}):
+                continue
             outcome = r.get("outcome")
             if outcome in PROHIBITED_OUTCOMES:
                 ev.add("FAIL", f"{where} {r.get('scenario')}/{r.get('subcase')}: prohibited outcome {outcome}")
@@ -630,10 +676,22 @@ def collect(ev, envelope, archives, expected_sha):
             continue
         for item in items:
             if not isinstance(item, dict) or set(item) != keys or not _is_id(item.get(key)):
-                bad(f"malformed {kind} entry {item!r:.120}")
+                bad(f"malformed {kind} entry: expected object fields {sorted(keys)} with positive integer {key}; got {item!r:.120}")
                 continue
             if item[key] in store:
                 bad(f"duplicate {kind} {item[key]}")
+                continue
+            domains = {
+                "run": {"run_attempt": (_is_id, "an integer equal to 1"),
+                        "conclusion": (lambda v: isinstance(v, str), "a string")},
+                "job": {"run_id": (_is_id, "a positive integer"),
+                        "run_attempt": (_is_id, "an integer equal to 1"),
+                        **{k: (lambda v: isinstance(v, str), "a string")
+                           for k in ("suite", "os", "head_sha", "conclusion")}},
+                "artifact": {"job_id": (_is_id, "a positive integer"),
+                             **{k: (lambda v: isinstance(v, str), "a string") for k in ("name", "suite", "os")}},
+            }
+            if not _fields(ev, f"envelope {kind} {item[key]}", item, domains[kind]):
                 continue
             store[item[key]] = item
     for run in runs.values():
@@ -732,7 +790,8 @@ def collect(ev, envelope, archives, expected_sha):
                 if unsafe:
                     bad(f"archive {name} has unsafe entries {unsafe}")
                     continue
-                member = art["members"][0] if isinstance(art["members"], list) and art["members"] else {}
+                member = (art["members"][0] if isinstance(art["members"], list) and art["members"]
+                          and isinstance(art["members"][0], dict) else {})
                 if names != [member.get("path")]:
                     bad(f"archive {name} entries {names} differ from the envelope member {member.get('path')!r}")
                     continue
@@ -863,7 +922,7 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
 
     def counters(name, field, values, expected) -> None:
         if not isinstance(values, dict) or set(values) != set(expected):
-            fail(name, f"{field} has the wrong counter schema")
+            fail(name, f"{field} has the wrong counter schema; expected {sorted(expected)}")
             return
         for key, value in values.items():
             counter(name, f"{field}.{key}", value)
@@ -876,13 +935,16 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
         valid = True
         for i, row in enumerate(rows):
             if not isinstance(row, dict) or set(row) != keys:
-                fail(name, f"has malformed raw result rows: results[{i}] schema")
+                fail(name, f"has malformed raw result rows: results[{i}] schema; expected {sorted(keys)}")
                 valid = False
                 continue
             for field in ("id", "kind", "outcome", "detail"):
                 if not isinstance(row[field], str):
                     fail(name, f"results[{i}].{field} must be a string")
                     valid = False
+            if isinstance(row["outcome"], str) and row["outcome"] not in {"PASS", "SKIP", *gate.REJECTED_OUTCOMES}:
+                fail(name, f"results[{i}].outcome is not an approved raw gate outcome")
+                valid = False
             if not is_number(row["seconds"]):
                 fail(name, f"results[{i}].seconds must be finite, numeric, nonnegative and not boolean")
                 valid = False
@@ -923,7 +985,7 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
         else:
             for path, entry in files.items():
                 if not isinstance(entry, dict) or set(entry) != set(fx["file_fields"]):
-                    fail("fixtures", f"{path} entry schema invalid")
+                    fail("fixtures", f"{path} entry schema invalid; expected {fx['file_fields']}")
                 elif not (is_sha256(entry["worktree_sha256"]) and is_sha256(entry["blob_sha256"])):
                     fail("fixtures", f"{path} digests are not SHA-256 hex: worktree_sha256/blob_sha256 "
                                      "must be 64-character lowercase hex strings")
@@ -961,7 +1023,17 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
                 fail("http", f"missing check {cid!r}")
             for cid in sorted(set(ids) - set(kinds)):
                 fail("http", f"unknown/replaced check {cid!r}")
-            for c in checks:
+            for i, c in enumerate(checks):
+                kind = kinds.get(c["check"])
+                observed = c["observed"]
+                domains = {"alias": {"alias": (_int, "an integer"), "canonical": (_int, "an integer"),
+                                     "same_bytes": (lambda v: isinstance(v, bool), "a boolean")},
+                           "empty_query": {k: (_int, "an integer") for k in ("plain", "marked")},
+                           "unavailable": {"status": (_int, "an integer")}}
+                if kind in domains and isinstance(observed, dict):
+                    _fields(ev, f"{label}: constituent http.checks[{i}].observed", observed, domains[kind])
+                    for field in set(domains[kind]) - set(observed):
+                        fail("http", f"checks[{i}].observed.{field} missing")
                 if c["check"] in kinds and not _http_observed_ok(kinds[c["check"]], c["ok"], c["observed"]):
                     fail("http", f"check {c['check']!r} observation {c['observed']!r} contradicts ok={c['ok']}")
             recomputed = {"PASS": sum(c["ok"] for c in checks), "FAIL": sum(not c["ok"] for c in checks)}
@@ -991,9 +1063,20 @@ def _check_constituents(ev, label, record, manifest, inventory, gate, sha, run_i
         counter("windows_only", "tests_run", wo["tests_run"])
         counters("windows_only", "counts", wo["counts"], want_wo["counts"])
         counters("windows_only", "partition", wo["partition"], want_wo["partition"])
-        passed = sorted(gate.normalize(r["id"]) for r in rows if r["outcome"] == "PASS")
-        if (wo["counts"] != dict(Counter(r["outcome"] for r in rows)) or wo["counts"] != want_wo.get("counts")
-                or wo["partition"] != want_wo.get("partition") or wo["tests_run"] != len(rows)
+        leaf = [r for r in rows if r["kind"] == "test"]
+        for i, row in enumerate(rows):
+            if row["kind"] != "test":
+                fail("windows_only", f"results[{i}].kind must be 'test'")
+            if row["outcome"] != "PASS":
+                fail("windows_only", f"results[{i}].outcome must be 'PASS'")
+        passed = sorted(gate.normalize(r["id"]) for r in leaf if r["outcome"] == "PASS")
+        recomputed = dict(Counter(r["outcome"] for r in leaf))
+        partition = {name: sum(gate.normalize(r["id"]) in inventory["windows_only"][name] for r in leaf)
+                     for name in want_wo["partition"]}
+        if wo["partition"] != partition:
+            fail("windows_only", "partition contradicts its leaf-test identities")
+        if (wo["counts"] != recomputed or wo["counts"] != want_wo.get("counts")
+                or wo["partition"] != want_wo.get("partition") or wo["tests_run"] != len(leaf)
                 or len(rows) != len(passed) or passed != inventory["_windows_only"]):
             fail("windows_only", "is not 32/32 inventory PASS")
     if len(runners) > 1:
@@ -1008,10 +1091,13 @@ _ABSENT = object()
 
 
 def _check_environment(ev, label, record, thresholds, sha) -> None:
-    env = record.get("environment")
+    env = record.get("environment", _ABSENT)
     need = thresholds.get("runner_environment_required") or {}
-    if not isinstance(env, dict):
+    if env is _ABSENT:
         ev.add("INCOMPLETE", f"{label}: workload runner environment missing")
+        return
+    if not isinstance(env, dict):
+        ev.add("FAIL", f"{label}: workload runner environment must be an object")
         return
     for key in need.get("strings", []):
         if key not in env:
@@ -1023,7 +1109,9 @@ def _check_environment(ev, label, record, thresholds, sha) -> None:
             ev.add("INCOMPLETE", f"{label}: runner environment field {key} missing")
         elif not is_count(env[key], positive=True):
             ev.add("FAIL", f"{label}: runner environment field {key} must be a positive integer")
-    if env.get("runner_class") and env.get("runner_class") != ((thresholds.get("runner_class") or {}).get(record["os"]) or {}).get("id"):
+    runner_class = env.get("runner_class")
+    approved = ((thresholds.get("runner_class") or {}).get(record["os"]) or {}).get("id")
+    if isinstance(runner_class, str) and runner_class and runner_class != approved:
         ev.add("FAIL", f"{label}: runner class {env.get('runner_class')!r} differs from the approved class")
     if env.get("head") != sha:
         ev.add("FAIL", f"{label}: runner environment head differs from the source SHA")
@@ -1034,12 +1122,12 @@ def _check_result(ev, where, s, c, r, os_name, metrics, manifest, dataset_ids) -
     if r.get("evidence_class") != c["evidence_class"]:
         ev.add("FAIL", f"{where}: evidence class {r.get('evidence_class')!r} != required {c['evidence_class']!r}")
     profiles = r.get("profiles")
-    if not isinstance(profiles, list) or sorted(profiles) != sorted(c["profiles"]) or len(set(profiles)) != len(profiles):
+    if not _strings(profiles) or sorted(profiles) != sorted(c["profiles"]) or len(set(profiles)) != len(profiles):
         ev.add("FAIL", f"{where}: profiles {profiles!r} != required {c['profiles']}")
     if c.get("datasets"):
         ds = r.get("datasets")
         if not isinstance(ds, dict) or sorted(ds) != sorted(c["profiles"]):
-            ev.add("FAIL", f"{where}: dataset identities missing or for the wrong profiles")
+            ev.add("FAIL", f"{where}: dataset identities missing or for the wrong profiles; expected datasets {c['profiles']}")
         else:
             for p, ident in ds.items():
                 recipe = manifest["profiles"][p]["recipe_sha256"]
@@ -1084,30 +1172,49 @@ def _check_schedule(ev, where, spec, got) -> None:
     if not isinstance(got, dict):
         ev.add("FAIL", f"{where}: schedule evidence missing")
         return
+    for key in ("records", "worker_exceptions", "per_worker", "switch_after", "switch_sequence", "revisions",
+                "revisions_seen", "statuses", "open_pins_end"):
+        if key not in got:
+            ev.add("FAIL", f"{where}: schedule.{key} missing")
+    _fields(ev, f"{where}.schedule", got, {
+        **{k: (is_count, "a nonnegative integer") for k in ("records", "worker_exceptions", "open_pins_end")},
+        **{k: (lambda v: isinstance(v, list) and all(is_count(i) for i in v), "an array of integers")
+           for k in ("per_worker", "switch_after")},
+        **{k: (_strings, "an array of strings") for k in ("switch_sequence", "revisions_seen")},
+        **{k: (lambda v: isinstance(v, dict), "an object") for k in ("revisions", "statuses")},
+    })
     revisions = got.get("revisions")
+    if isinstance(revisions, dict):
+        for generation in set(spec["generations"]) - set(revisions):
+            ev.add("FAIL", f"{where}.schedule.revisions.{generation} missing")
+        for generation, revision in revisions.items():
+            if not is_sha256(revision):
+                ev.add("FAIL", f"{where}.schedule.revisions.{generation} must be a SHA-256 string")
     statuses = got.get("statuses")
     per_worker = got.get("per_worker")
     problems = []
     if got.get("records") != spec["records"] or not is_count(got.get("records")):
         problems.append(f"{got.get('records')!r} of {spec['records']} records")
-    if got.get("worker_exceptions") != 0 or isinstance(got.get("worker_exceptions"), bool):
+    if not is_count(got.get("worker_exceptions")) or got.get("worker_exceptions") != 0:
         problems.append(f"worker exceptions {got.get('worker_exceptions')!r}")
     if not (isinstance(per_worker, list) and len(per_worker) == spec["workers"]
             and all(v == spec["per_worker"] and is_count(v) for v in per_worker)):
         problems.append("per-worker record counts differ from the schedule")
+    if not (isinstance(got.get("switch_after"), list) and all(is_count(v) for v in got["switch_after"])):
+        problems.append("switch_after must be an array of nonnegative integers")
     if got.get("switch_after") != spec["switch_after"] or got.get("switch_sequence") != spec["switch_sequence"]:
-        problems.append("switch schedule differs from the approved schedule")
+        problems.append("switch schedule differs from the approved schedule (switch_after/switch_sequence)")
     if not (isinstance(revisions, dict) and sorted(revisions) == sorted(spec["generations"])
             and all(is_sha256(v) for v in revisions.values())
             and len(set(revisions.values())) == len(revisions)):
-        problems.append("generation/revision set is not the approved distinct set")
-    elif not (isinstance(got.get("revisions_seen"), list) and got["revisions_seen"]
+        problems.append("generation/revision set is not the approved distinct set (revisions)")
+    elif not (_strings(got.get("revisions_seen")) and got["revisions_seen"]
               and set(got["revisions_seen"]) <= set(revisions.values())):
-        problems.append("records observed a revision outside the approved set")
+        problems.append("records observed a revision outside the approved set (revisions_seen)")
     if not (isinstance(statuses, dict) and set(statuses) <= {str(s) for s in spec["allowed_statuses"]}
             and all(is_count(v) for v in statuses.values()) and sum(statuses.values()) == spec["records"]):
         problems.append(f"status census {statuses!r} is not {spec['records']} records of {spec['allowed_statuses']}")
-    if got.get("open_pins_end") != 0 or isinstance(got.get("open_pins_end"), bool):
+    if not is_count(got.get("open_pins_end")) or got.get("open_pins_end") != 0:
         problems.append(f"{got.get('open_pins_end')!r} pins not released")
     for p in problems:
         ev.add("FAIL", f"{where}: schedule {p}")
@@ -1122,7 +1229,7 @@ def _check_privacy(ev, where, spec, got) -> None:
         cov = surfaces.get(name)
         if not isinstance(cov, dict) or set(cov) != {"items", "bytes"} \
                 or not is_count(cov.get("items"), positive=True) or not is_count(cov.get("bytes"), positive=True):
-            ev.add("FAIL", f"{where}: privacy surface {name} missing or with zero coverage")
+            ev.add("FAIL", f"{where}: privacy surface {name} missing or with zero coverage (items/bytes)")
     for name in sorted(set(surfaces) - set(spec["surfaces"])):
         ev.add("FAIL", f"{where}: unexpected privacy surface {name} (not a mandatory surface)")
     for key in sorted(set(got) - PRIVACY_RESULT_KEYS):
@@ -1148,13 +1255,13 @@ def _check_privacy(ev, where, spec, got) -> None:
     if control is not None:
         if not (isinstance(found, dict) and found.get("field") == control["field"]
                 and found.get("token") == control["token"] and is_count(found.get("found"), positive=True)):
-            ev.add("FAIL", f"{where}: designated public control {control['field']} not observed")
+            ev.add("FAIL", f"{where}: designated public control {control['field']} not observed (field/token/found)")
     elif found is not None:
         ev.add("FAIL", f"{where}: public control supplied where none is designated")
     if got.get("self_control") != "PASS":
         ev.add("FAIL", f"{where}: scanner self-control did not PASS")
     hits = got.get("hits")
-    if hits != 0 or isinstance(hits, bool):
+    if not is_count(hits) or hits != 0:
         ev.add("FAIL", f"{where}: hidden canary disclosed ({hits!r} hits)")
 
 
@@ -1168,7 +1275,9 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
             ev.add("FAIL", f"{where}: samples contain negative, non-finite, boolean or non-numeric values")
         elif len(samples) != spec["timed"]:
             ev.add("INCOMPLETE", f"{where}: incomplete sample count ({len(samples)} of {spec['timed']})")
-        elif r.get("warmup") != spec["warmup"] or isinstance(r.get("warmup"), bool):
+        elif "warmup" in r and not is_count(r["warmup"]):
+            ev.add("FAIL", f"{where}: warmup must be a nonnegative integer")
+        elif r.get("warmup") != spec["warmup"]:
             ev.add("INCOMPLETE", f"{where}: warm-up count {r.get('warmup')!r} != {spec['warmup']}")
         elif r.get("unit") != metric["unit"]:
             ev.add("FAIL", f"{where}: unit {r.get('unit')!r} != {metric['unit']}")
@@ -1181,21 +1290,27 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
     elif any(r.get(k) is not None for k in ("samples", "warmup", "unit")):
         ev.add("FAIL", f"{where}: samples supplied for a subcase without sampling")
     want = c.get("values") or []
-    values = r.get("values")
-    if want or values is not None:
-        if not isinstance(values, dict):
+    values = r.get("values", _ABSENT)
+    if want or values is not _ABSENT and values is not None:
+        if values is _ABSENT:
             ev.add("INCOMPLETE", f"{where}: missing measured values {want}")
+            values = {}
+        elif not isinstance(values, dict):
+            ev.add("FAIL", f"{where}: values must be an object")
             values = {}
         for name in sorted(set(values) - set(want)):
             ev.add("FAIL", f"{where}: unknown numeric key {name}")
         for name in want:
             metric = metrics[name]
-            entry = values.get(name)
+            entry = values.get(name, _ABSENT)
             integer = metric["value_type"] == "integer"
-            if not isinstance(entry, dict):
+            if entry is _ABSENT:
                 ev.add("INCOMPLETE", f"{where}: missing measured value for {name}")
+            elif not isinstance(entry, dict):
+                ev.add("FAIL", f"{where}: values.{name} must be an object")
             elif set(entry) != {"value", "unit"}:
-                ev.add("FAIL", f"{where}: {name} has unknown keys {sorted(set(entry) - {'value', 'unit'})}")
+                ev.add("FAIL", f"{where}: {name} has unknown keys {sorted(set(entry) - {'value', 'unit'})}; "
+                               f"missing keys {sorted({'value', 'unit'} - set(entry))}")
             elif not is_number(entry["value"], integer=integer):
                 ev.add("FAIL", f"{where}: {name} value {entry['value']!r} is negative, non-finite, boolean, "
                                f"non-numeric{' or fractional' if integer else ''}")
@@ -1208,7 +1323,7 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
     size = r.get("max_json_body_bytes")
     if c.get("json_bound"):
         bound = metrics["T9"]["limit"][os_name]
-        if size is None:
+        if "max_json_body_bytes" not in r:
             ev.add("INCOMPLETE", f"{where}: missing max JSON body size (T9)")
         elif not is_count(size, positive=True):
             ev.add("FAIL", f"{where}: max JSON body size {size!r} is not a positive integer")
@@ -1221,7 +1336,14 @@ def _check_measurements(ev, where, c, r, os_name, metrics) -> None:
     if walk_spec:
         want_walk = {"pages": walk_spec["pages"], "ids": walk_spec["ids"], "unique_ids": walk_spec["ids"],
                      "ordered": True, "terminal": True, "revision_stable": True}
-        if not isinstance(walk, dict) or walk != want_walk or any(isinstance(walk[k], bool) for k in ("pages", "ids", "unique_ids")):
+        domains = {k: (is_count, "a nonnegative integer") for k in ("pages", "ids", "unique_ids")}
+        domains.update({k: (lambda v: isinstance(v, bool), "a boolean")
+                        for k in ("ordered", "terminal", "revision_stable")})
+        if isinstance(walk, dict):
+            for key in set(want_walk) - set(walk):
+                ev.add("FAIL", f"{where}.walk.{key} missing")
+        typed = isinstance(walk, dict) and _fields(ev, f"{where}.walk", walk, domains)
+        if not typed or walk != want_walk:
             ev.add("FAIL", f"{where}: partial or inconsistent catalog walk {walk}")
     elif walk is not None:
         ev.add("FAIL", f"{where}: walk supplied for a subcase without a walk")
@@ -1250,6 +1372,8 @@ def main(argv=None) -> int:
         thresholds = strict_load(args.thresholds)
         records = [strict_load(path) for path in args.records]
         envelope = strict_load(args.envelope) if args.envelope else None
+        if args.envelope and not isinstance(envelope, dict):
+            raise MalformedInput(f"{args.envelope.name}: envelope must be a JSON object")
         archives = [(Path(p).name, Path(p).read_bytes()) for p in args.archive]
         if not isinstance(manifest, dict) or not isinstance(thresholds, dict):
             raise MalformedInput("contract is not a JSON object")
