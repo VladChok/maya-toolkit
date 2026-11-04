@@ -85,6 +85,51 @@ class IntegrationSafety(unittest.TestCase):
             files.publish(preview,root/"accepted",reviewed=True)
             self.assertEqual(files.sha256(root/"accepted/BaseColor_Mirrored.png"),checksum)
 
+    def test_managed_candidate_stays_bound_after_copy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            preview = root/"detached"
+            preview.mkdir()
+            candidate = preview/"BaseColor_Preview.png"
+            candidate.write_bytes(b"candidate")
+            digest = files.sha256(candidate)
+            manifest = dict(status="READY_FOR_REVIEW", issues=[], artifacts={candidate.name:digest})
+            for ctx in (dict(agent_plan_id="reviewed-plan"),
+                        dict(maya_api=20260000, texture_path="previous/run/staged_inputs/BaseColor.png")):
+                manifest["context"] = ctx
+                (preview/"Transfer_Report.json").write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(Diagnostic, "verified run"):
+                    files.publish(preview, root/"bad", reviewed=True)
+            managed = root/"work_products"/"preview"
+            managed.parent.mkdir()
+            preview.rename(managed)
+            manifest["context"] = dict(agent_plan_id="reviewed-plan")
+            (managed/"Transfer_Report.json").write_text(json.dumps(manifest))
+            record = dict(status="TECHNICALLY_VERIFIED", originals_unchanged=True,
+                          verified_outputs={"preview/"+candidate.name:digest}, plan={"id":"other-plan"})
+            (root/"Agent_Report.json").write_text(json.dumps(record))
+            with self.assertRaisesRegex(Diagnostic, "another agent plan"):
+                files.publish(managed, root/"bad", reviewed=True)
+            self.assertFalse((root/"bad").exists())
+            record["plan"]["id"] = "reviewed-plan"
+            (root/"Agent_Report.json").write_text(json.dumps(record))
+            self.assertEqual(files.sha256(files.publish(managed, root/"accepted", reviewed=True)), digest)
+
+    def test_invalid_crc_and_missing_iend_are_rejected(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"sample.png"
+            Image.new("RGB",(16,16)).save(path)
+            valid = path.read_bytes()
+            chunk = valid.index(b"IDAT")
+            length = int.from_bytes(valid[chunk-4:chunk],"big")
+            damaged = bytearray(valid)
+            damaged[chunk+4+length] ^= 1
+            for data in (damaged, valid[:-12]):
+                path.write_bytes(data)
+                with self.assertRaises(Diagnostic):
+                    files.read_png(path)
+
     def test_visual_adapter_cannot_rebind_the_initial_package(self):
         initial = dict(package_id="first")
         class ReplacingAdapter:

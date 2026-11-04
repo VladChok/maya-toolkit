@@ -1,7 +1,7 @@
 """PNG-only preview and opt-in publishing. Never overwrites existing files."""
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import shutil
 import struct
 from .geometry import Diagnostic, require
@@ -34,6 +34,16 @@ def read_png(path, *, max_pixels=4_194_304):
             "UNSUPPORTED_IMAGE", "Only 8-bit PNG is supported; no silent bit-depth conversion.")
     width,height=struct.unpack(">II",header[16:24])
     require(0 < width*height <= max_pixels,"RESOURCE_LIMIT","PNG exceeds pixel budget before decoding.")
+    # Pillow can decode intact pixels even when IDAT has a bad CRC or IEND is absent.
+    with path.open("rb") as stream:
+        stream.seek(-12, 2)
+        require(stream.read()==bytes.fromhex("0000000049454e44ae426082"),
+                "INVALID_PNG", "PNG must end with a valid IEND chunk.")
+    try:
+        with Image.open(path) as encoded:
+            encoded.verify()
+    except (OSError, SyntaxError, ValueError, struct.error) as exc:
+        raise Diagnostic("INVALID_PNG", "Invalid PNG chunk data or checksum.") from exc
     with Image.open(path) as image:
         require(image.mode in ("RGB","RGBA"), "UNSUPPORTED_IMAGE", "Expected RGB/RGBA PNG.")
         pixels=np.array(image)
@@ -93,18 +103,27 @@ def publish(preview_directory,destination_directory,*,reviewed=False):
             "DIAGNOSTIC_ONLY","A diagnostic result cannot be published.")
     require(report.get("artifacts",{}).get("BaseColor_Preview.png"),"MISSING_ARTIFACT","No texture candidate.")
     run = preview.parent.parent
-    if preview.name=="preview" and preview.parent.name=="work_products" and (run/"staged_inputs").is_dir():
+    context=report.get("context",{})
+    # Older agent reports only identify their staged BaseColor. This is a lexical
+    # check: never follow a location from a detached report to find its authority.
+    staged_source = ("agent_plan_id" not in context and context.get("maya_api")
+                     and PureWindowsPath(context.get("texture_path","")).match("staged_inputs/BaseColor.png"))
+    layout = preview.name=="preview" and preview.parent.name=="work_products"
+    if context.get("agent_plan_id") is not None or staged_source or (layout and (run/"staged_inputs").is_dir()):
+        require(layout,"RUN_NOT_VERIFIED","Review the managed candidate inside its verified run.")
         terminal = run/"Agent_Report.json"
         require(terminal.is_file(),"RUN_NOT_VERIFIED","Agent run lacks a final validation record.")
         agent = json.loads(terminal.read_text(encoding="utf-8"))
         require(agent.get("status")=="TECHNICALLY_VERIFIED" and agent.get("originals_unchanged") is True
                 and agent.get("verified_outputs",{}).get("preview/BaseColor_Preview.png")==report["artifacts"]["BaseColor_Preview.png"],
                 "RUN_NOT_VERIFIED","Agent run did not verify this candidate.")
+        if context.get("agent_plan_id") is not None:
+            require(agent.get("plan",{}).get("id")==context["agent_plan_id"],
+                    "RUN_NOT_VERIFIED","Candidate belongs to another agent plan.")
     for name,digest in report["artifacts"].items():
         path = local_file_path(name, preview, literal=True)
         require(name==Path(name).name and path is not None,"INVALID_ARTIFACT","Artifact paths must be local filenames.")
         require(sha256(path)==digest,"PREVIEW_CHANGED","Preview artifact changed after analysis.",artifact=name)
-    context=report.get("context",{})
     for field in ("texture", "snapshot"):
         if context.get(field+"_path"):
             path = local_file_path(context[field+"_path"], literal=True)
