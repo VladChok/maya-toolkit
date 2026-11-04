@@ -17,9 +17,15 @@ def main():
     modes.add_argument("--apply", action="store_true", help="Execute the registered copy-only plan")
     modes.add_argument("--dry-run", action="store_true")
     parser.add_argument("--general-repair", action="store_true", help="Plan registered static-mesh repairs")
+    parser.add_argument("--visual-capture", action="store_true", help="Create a read-only diagnostic image package")
+    parser.add_argument("--asset-profile", type=Path, help="Optional visual asset profile JSON")
     parser.add_argument("--pivot-strategy", choices=("keep","bounds-center","bounds-base"), default="keep")
     parser.add_argument("--approve-plan", help="Confirm the exact digest shown by the dry-run for a reviewed edit")
     args = parser.parse_args()
+    if args.visual_capture and (args.apply or args.approve_plan or args.general_repair or args.source or args.target or args.history):
+        parser.error("--visual-capture runs separately from repairs and mirror requests")
+    if args.asset_profile and not args.visual_capture:
+        parser.error("--asset-profile requires --visual-capture")
     if args.general_repair and (args.source or args.target or args.history):
         parser.error("--general-repair requires a separate run from a mirror pair or UV history")
     if args.pivot_strategy != "keep" and not args.general_repair:

@@ -1,0 +1,357 @@
+{
+  "tool": "MAYA-028",
+  "base_pr": 6,
+  "base_sha": "b5f68fe3a8ab93660a18af4572cbb61692ae0cee",
+  "maya_runtime": "VERIFIED",
+  "maya_api": 20260300,
+  "unit_tests": {
+    "total": 89,
+    "status": "PASS"
+  },
+  "runtime_cases": {
+    "Control": {
+      "package_id": "5ca5c415276687b74151d5e4a77781a32bb6efc1ffc860128dfcfa4f9aca18bc",
+      "inputs": {
+        "model": "58b8523401eb7ff9f3365e6586bb96f2a400b892a090bc23aa781596eb6269ac",
+        "texture": "3f03d2597613d332cfb6861d48a6286e64850d6585338504bdfd3186e2b54676",
+        "asset_profile": "fb02f957c7890f600e0f02ab78dd07e3d85b49f9909ab14ffc377020a62016ed"
+      },
+      "mesh_count": 11,
+      "image_count": 31,
+      "originals_unchanged": true,
+      "hash_checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    },
+    "Sample": {
+      "package_id": "e6a5c77733b4828eb711fa8c4238f798e1281643e0af7a80f6cc8360d411c282",
+      "inputs": {
+        "model": "58b8523401eb7ff9f3365e6586bb96f2a400b892a090bc23aa781596eb6269ac",
+        "texture": "fe1d7f6fd930b2d9e6ac39cf83b6774bb7d5fe5779579897648e787a869392f9",
+        "asset_profile": "fb02f957c7890f600e0f02ab78dd07e3d85b49f9909ab14ffc377020a62016ed"
+      },
+      "mesh_count": 11,
+      "image_count": 31,
+      "originals_unchanged": true,
+      "hash_checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    },
+    "Repeat": {
+      "package_id": "e6a5c77733b4828eb711fa8c4238f798e1281643e0af7a80f6cc8360d411c282",
+      "inputs": {
+        "model": "58b8523401eb7ff9f3365e6586bb96f2a400b892a090bc23aa781596eb6269ac",
+        "texture": "fe1d7f6fd930b2d9e6ac39cf83b6774bb7d5fe5779579897648e787a869392f9",
+        "asset_profile": "fb02f957c7890f600e0f02ab78dd07e3d85b49f9909ab14ffc377020a62016ed"
+      },
+      "mesh_count": 11,
+      "image_count": 31,
+      "originals_unchanged": true,
+      "hash_checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    },
+    "MaterialOnly": {
+      "package_id": "a8c4088797e8f996995ce1d227d98dafc48880d73b621a44a47045eb80fbf7ad",
+      "inputs": {
+        "model": "58b8523401eb7ff9f3365e6586bb96f2a400b892a090bc23aa781596eb6269ac"
+      },
+      "mesh_count": 11,
+      "image_count": 31,
+      "originals_unchanged": true,
+      "hash_checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    },
+    "Squid": {
+      "package_id": "59369606549a8b31b52e022f47c0e87ffde57fb3a1bf5166f4313a7cb71b2a41",
+      "inputs": {
+        "model": "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+        "texture": "ecd0921bcb8d44f08208114e574289dbbfb6e911c3758ba9dbac0c4b96003b68",
+        "asset_profile": "722a26b15683dd476b205d28d166a65631c9895ef287eaaa35ec63744c457427"
+      },
+      "mesh_count": 12,
+      "image_count": 31,
+      "originals_unchanged": true,
+      "hash_checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    },
+    "Cap": {
+      "package_id": "0ef0575f91d70fea04003a03b75aea7ef6058ded48ea08aeda5b3dbb8bb165e9",
+      "inputs": {
+        "model": "97868f434fb2967b5057fa86fd9bcc9e43a6a120704b4753efec543e3f843888"
+      },
+      "mesh_count": 1,
+      "image_count": 31,
+      "originals_unchanged": true,
+      "hash_checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    }
+  },
+  "repeat": "identical camera states, package ID and all 31 PNG hashes",
+  "control_pixel_differences": {
+    "shaded": [],
+    "textured": [
+      "Front",
+      "Back",
+      "Right",
+      "Front_3Q",
+      "Back_3Q"
+    ],
+    "wireframe": [],
+    "normal": [],
+    "material_id": []
+  },
+  "control_and_sample_technical_scan_equal": true,
+  "paired_measurements": {
+    "Control": [
+      {
+        "request": [
+          "SleeveA",
+          "SleeveB"
+        ],
+        "status": "GEOMETRY_MATCH",
+        "subjects": [
+          "|SleeveA|SleeveAShape",
+          "|SleeveB|SleeveBShape"
+        ],
+        "geometry": {
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset": 0.0,
+          "max_vertex_distance": 0.0,
+          "tolerance": 2.3900001049041746e-06,
+          "max_normal_degrees": 0.0,
+          "geometric_normal_fallback_triangles": 0,
+          "vertices": 8,
+          "triangles": 12,
+          "exact_single_tip_proof": false,
+          "crossing_depth_limit": null,
+          "candidate_count": 3,
+          "detection": "automatic_centroids_world_axes_pca"
+        },
+        "paint_samples": {
+          "method": "one matched triangle centroid per triangle, RGB byte values",
+          "count": 12,
+          "different": 0,
+          "max_rgb_delta": 0
+        }
+      }
+    ],
+    "Sample": [
+      {
+        "request": [
+          "SleeveA",
+          "SleeveB"
+        ],
+        "status": "GEOMETRY_MATCH",
+        "subjects": [
+          "|SleeveA|SleeveAShape",
+          "|SleeveB|SleeveBShape"
+        ],
+        "geometry": {
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset": 0.0,
+          "max_vertex_distance": 0.0,
+          "tolerance": 2.3900001049041746e-06,
+          "max_normal_degrees": 0.0,
+          "geometric_normal_fallback_triangles": 0,
+          "vertices": 8,
+          "triangles": 12,
+          "exact_single_tip_proof": false,
+          "crossing_depth_limit": null,
+          "candidate_count": 3,
+          "detection": "automatic_centroids_world_axes_pca"
+        },
+        "paint_samples": {
+          "method": "one matched triangle centroid per triangle, RGB byte values",
+          "count": 12,
+          "different": 12,
+          "max_rgb_delta": 135
+        }
+      }
+    ],
+    "Squid": [
+      {
+        "request": [
+          "squid_leg_r",
+          "squid_leg_l"
+        ],
+        "status": "GEOMETRY_MATCH",
+        "subjects": [
+          "|squid_leg_r|squid_leg_rShape",
+          "|squid_leg_l|squid_leg_lShape"
+        ],
+        "geometry": {
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "offset": 0.0,
+          "max_vertex_distance": 0.0,
+          "tolerance": 2.7509415149297227e-06,
+          "max_normal_degrees": 0.0,
+          "geometric_normal_fallback_triangles": 0,
+          "vertices": 481,
+          "triangles": 939,
+          "exact_single_tip_proof": true,
+          "crossing_depth_limit": 0.00027509415149297233,
+          "candidate_count": 5,
+          "detection": "automatic_centroids_world_axes_pca"
+        },
+        "paint_samples": {
+          "method": "one matched triangle centroid per triangle, RGB byte values",
+          "count": 939,
+          "different": 867,
+          "max_rgb_delta": 247
+        }
+      }
+    ]
+  },
+  "sample_camera": {
+    "matrix": [
+      0.8191520442889918,
+      0.0,
+      -0.573576436351046,
+      0.0,
+      -0.11925324669497091,
+      0.9781476007338057,
+      -0.17031128656494837,
+      0.0,
+      0.5610424150542221,
+      0.20791169081775934,
+      0.8012516067574694,
+      0.0,
+      3.519582684354777,
+      2.9617906403493315,
+      5.058984994033242,
+      1.0
+    ],
+    "target": [
+      0.0,
+      1.6574999713338912,
+      0.032499998807907104
+    ],
+    "width": 4.116370696231897,
+    "near": 3.9730846966521467,
+    "far": 8.573498555933579,
+    "yaw": 35,
+    "pitch": 12
+  },
+  "sample_image_sha256": {
+    "Front_shaded": "1739b64b04e5a4c420ffd10a9aebd1bc9ea4a76964be777bac7fe12a896f4fe5",
+    "Back_shaded": "d7c2e17852e4bf988812b8274a8178d2078e947ad6698c5b7cccd2559bd50a56",
+    "Left_shaded": "ee834f2787e5f617f0273c2d6d251e5aab92b92105f856be3cc49c41f025b920",
+    "Right_shaded": "29d752fdb66c95848256895f9a31a282926cf806b79025526e300f7a060423fc",
+    "Front_3Q_shaded": "2c00717931b0afa52ea8affbaa69b9e6e547f1ab0537493304bf887bcd8954c8",
+    "Back_3Q_shaded": "d974d097598734a2ad6ebe51b2971727e94c22c91ce909351a263b91edc650db",
+    "Front_textured": "6cda537d128d8d5f57d13b016f8e93ebfb9450702e2418a0b28a1b9a48305915",
+    "Back_textured": "0205ffcea870c12f6aa67b23be5ee3c06c1d9ea1d4c2c7c000d9c17fa58d4693",
+    "Left_textured": "aef5bcfa91b1008784e00de599409042b81960c541fa9c274e407735b90671ee",
+    "Right_textured": "cbe35882f8b6171f4f7095d8daa00d9996a80ab82c473c69ba20d48e2af0b224",
+    "Front_3Q_textured": "7a9b7e73241d91245a5372c53d49d8473d0849e48a16fb827751dbcbe6721543",
+    "Back_3Q_textured": "abf34e5e11765664c03c508a19109f1e608d3701d213b03f3b82fe9b456e876e",
+    "Front_wireframe": "7bab0c739ca87af3d1cbe9e685c3d42846fe2f6baa39780b08a07c73bcc05839",
+    "Back_wireframe": "3a4d42682f3bb87246eb186d8d66e71617c9b2530fc164cc902eec0215fcdb9d",
+    "Left_wireframe": "adb4f76d17bc7cff249c098dba784a27bce15c8100336d645f3cf4225433660d",
+    "Right_wireframe": "aaad803303b1fe501cfa06f4c76755f74ac59d2b93bf56f43883b9ec2655edf0",
+    "Front_3Q_wireframe": "9f15c916cdcaa1ad1e0508dfe3248f70aa6b1d7ecb9192986bd8ccc49c10dbf7",
+    "Back_3Q_wireframe": "1b1a8b548477223adb0feb6a23323b258b94f40b5d30ba2fc034de76be50621f",
+    "Front_normal": "8fe8201a1a4fced53b1972449b1e15683ebc515d0bf952df873526dd6916a07c",
+    "Back_normal": "6f93b4274f08bc3f9b60c67bca112e36ad7c551bd1d7f7a70a89d783e65b7233",
+    "Left_normal": "acd7431bdc4ede703deca6c050afce3e22295563dbec2062a6cf9b03b5fb0974",
+    "Right_normal": "22e4c80256384f0f34e286dc38ed3ddcfdcccb6ae60a9fc12e6abfe3f84d0f10",
+    "Front_3Q_normal": "f27899fbaaa80631f0ea53d92d8d6dbf6832310626696925bdcd1224f483efb1",
+    "Back_3Q_normal": "16e5f7a9cc2df23c9f74fd81e4145c8b71c34c1392fed3ee89c15e9a0789c205",
+    "Front_material_id": "ffdf22b0da34f8d719a8b3b0533a9bd6c02513514df27643e7e3ca5542e973f7",
+    "Back_material_id": "153f42fc927d5e44981d8a957e44c7776da12cf23862388d443a5a3128dc396c",
+    "Left_material_id": "865e7a4e155b035cfad1404bb796471ade96266335dc71aec4490ce626490c14",
+    "Right_material_id": "cb5cb8dd175e3fe9e90390b8cdcdcd5e102cd733aca9961f393374198affddf2",
+    "Front_3Q_material_id": "399c55f397958e12229eac485e1581a59c41c0fce7fb1fdfa87bf6313eed3997",
+    "Back_3Q_material_id": "b05134d6c65e1c100f2f149f46250a1ad5f524232b512fa454c5c97681229ff5",
+    "UV_layout": "d08b9e6ff2da305772bcdbfa3b482d18319e33cb158c2683f4edde9ff6c3925f"
+  },
+  "pilot": {
+    "reviewer": "Codex multimodal image inspection in the active chat",
+    "mode": "local PNG viewing and offline observation matching",
+    "independently_blinded": false,
+    "external_inference_calls": 0,
+    "additional_api_cost_usd": 0,
+    "session_billing": "not exposed",
+    "hypotheses": {
+      "Sample": [
+        {
+          "kind": "paint_asymmetry",
+          "status": "TECHNICALLY_SUPPORTED",
+          "views": [
+            "Back",
+            "Front_3Q"
+          ],
+          "images": [
+            "Front_3Q_textured",
+            "Back_textured"
+          ],
+          "hypothesis": "The sleeve on the viewer's right in the front three-quarter view is uniformly pale. Its counterpart has orange, cream and dark horizontal bands. The difference follows the same arm in the back view."
+        }
+      ],
+      "Squid": [
+        {
+          "kind": "paint_asymmetry",
+          "status": "TECHNICALLY_SUPPORTED",
+          "views": [
+            "Back",
+            "Back_3Q",
+            "Front"
+          ],
+          "images": [
+            "Front_textured",
+            "Back_textured",
+            "Back_3Q_textured"
+          ],
+          "hypothesis": "The highlights and dark contours on the legs do not mirror one another. The difference is visible around the knees in front and on the backs of the lower legs."
+        },
+        {
+          "kind": "missing_paint",
+          "status": "REVIEW",
+          "views": [
+            "Back",
+            "Front"
+          ],
+          "images": [
+            "Front_textured",
+            "Back_textured"
+          ],
+          "hypothesis": "Uneven detail on the paired legs could reflect incomplete paint. The images alone do not identify which marks the artist intended."
+        }
+      ]
+    }
+  },
+  "regressions": {
+    "maya_026": "TECHNICALLY_VERIFIED",
+    "maya_027": "TECHNICALLY_VERIFIED"
+  },
+  "visual_qa": "NOT_VERIFIED",
+  "production": "NOT_READY"
+}

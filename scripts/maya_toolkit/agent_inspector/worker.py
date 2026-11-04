@@ -86,6 +86,8 @@ def inspect_and_run(args, out, stage, report):
         paths["texture"] = args.texture.resolve()
     if args.history:
         paths["history"] = args.history.resolve()
+    if getattr(args, "asset_profile", None):
+        paths["asset_profile"] = args.asset_profile.resolve()
     hashes = {k:sha256(v) for k,v in paths.items()}
     inputs = dict(hashes, source=args.source, target=args.target)
     report["inputs"] = inputs
@@ -130,6 +132,17 @@ def inspect_and_run(args, out, stage, report):
                                              "Historical evidence does not match this run."))
         report["phases"].extend(["ISSUE", "PLAN"])
         report["issues_before"] = findings + uv_issues(uv, args.target, "live")
+        if getattr(args, "visual_capture", False):
+            from ..visual_inspector.capture import capture
+            report["planner"] = "MAYA-028"
+            if args.dry_run:
+                report.update(status="DRY_RUN", capture_intent="Six camera poses, five passes each and one UV layout")
+            elif texture and image is None:
+                report["status"] = "BLOCKED"
+            else:
+                report["visual_package"] = capture(out/"Visual", stage, args, hashes, model, image)
+                report.update(status="INSPECTION_ONLY", phases=report["phases"]+["CAPTURE","VALIDATE"])
+            return
         if getattr(args, "general_repair", False):
             from .general_repair import execute
             execute(args, out, stage, report, inputs, model_copy, texture, image, findings)

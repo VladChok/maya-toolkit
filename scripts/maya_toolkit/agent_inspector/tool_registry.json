@@ -197,6 +197,17 @@
         "read_only"
       ],
       "rollback": "Discard proposal."
+    },
+    {
+      "id": "MAYA-028",
+      "role": "inspect",
+      "supported_issues": ["VISUAL_CAPTURE_REQUEST"],
+      "preconditions": ["disposable_scene"],
+      "risk": "read_only",
+      "inputs": ["staged FBX", "optional BaseColor and asset profile"],
+      "outputs": ["diagnostic PNGs", "camera and evidence manifest"],
+      "verification": ["all_views", "images_readable", "inputs_unchanged"],
+      "rollback": "Discard the capture directory."
     }
   ]
 }
