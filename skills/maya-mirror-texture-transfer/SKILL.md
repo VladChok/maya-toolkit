@@ -22,6 +22,8 @@ source artwork. `READY_FOR_REVIEW` is an analysis result, not visual verificatio
 Do not override a target UV conflict, missing material, normal mismatch or uncertain
 geometry correspondence by broadening tolerances. Return the diagnostic and its
 triangle IDs/error bounds when P01 cannot establish a safe transfer.
+Route a writable overlap to [MAYA-025](../maya-uv-conflict-inspector/SKILL.md)
+before selecting a separate-copy repair. Re-run both tools on the saved copy.
 
 Publish through `maya.publish_preview(..., reviewed=True)` only after actual review
 within the user's authorized scope; it rechecks the scene, input and preview hashes.

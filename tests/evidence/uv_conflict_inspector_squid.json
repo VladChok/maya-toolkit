@@ -1,0 +1,435 @@
+{
+  "tool_id": "MAYA-025",
+  "base_commit": "23f3932017648047128610b73078209a36353b60",
+  "date_local": "2026-11-04",
+  "source_region": "squid_leg_r",
+  "target_region": "squid_leg_l",
+  "resolution": [
+    1024,
+    1024
+  ],
+  "atlas_meshes": 12,
+  "original_maya024": "DIAGNOSTIC_OVERLAPPING_UV",
+  "repaired_maya024": "READY_FOR_REVIEW",
+  "original_target_overlaps": [
+    {
+      "triangles": [
+        680,
+        881
+      ],
+      "area_uv2": 4.2432001412517906e-08,
+      "area_texel2": 0.044493178313132375,
+      "shared_centers": 0,
+      "shared_bilinear_support_texels": 13,
+      "conflicting_write_centers": 0,
+      "resolution_comparison": [
+        {
+          "size": [
+            512,
+            512
+          ],
+          "shared_centers": 0,
+          "shared_filter_texels": 13
+        },
+        {
+          "size": [
+            2048,
+            2048
+          ],
+          "shared_centers": 0,
+          "shared_filter_texels": 14
+        }
+      ],
+      "witnesses": [
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.836921034202872,
+            0.5822210033979516
+          ],
+          "pixel_xy": null,
+          "first": [
+            103,
+            37,
+            87,
+            255
+          ],
+          "second": [
+            99,
+            36,
+            84,
+            255
+          ]
+        },
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.8370699286460876,
+            0.582365095615387
+          ],
+          "pixel_xy": null,
+          "first": [
+            107,
+            38,
+            90,
+            255
+          ],
+          "second": [
+            106,
+            39,
+            90,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "triangles": [
+        681,
+        881
+      ],
+      "area_uv2": 5.3378291481331885e-08,
+      "area_texel2": 0.05597119536832906,
+      "shared_centers": 0,
+      "shared_bilinear_support_texels": 14,
+      "conflicting_write_centers": 0,
+      "resolution_comparison": [
+        {
+          "size": [
+            512,
+            512
+          ],
+          "shared_centers": 0,
+          "shared_filter_texels": 12
+        },
+        {
+          "size": [
+            2048,
+            2048
+          ],
+          "shared_centers": 0,
+          "shared_filter_texels": 16
+        }
+      ],
+      "witnesses": [
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.8370424037416228,
+            0.5820994600999468
+          ],
+          "pixel_xy": null,
+          "first": [
+            93,
+            33,
+            78,
+            255
+          ],
+          "second": [
+            87,
+            32,
+            74,
+            255
+          ]
+        },
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.8371362483759086,
+            0.5817122812865022
+          ],
+          "pixel_xy": null,
+          "first": [
+            57,
+            21,
+            49,
+            255
+          ],
+          "second": [
+            48,
+            18,
+            41,
+            255
+          ]
+        },
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.8370699286460876,
+            0.582365095615387
+          ],
+          "pixel_xy": null,
+          "first": [
+            107,
+            38,
+            90,
+            255
+          ],
+          "second": [
+            106,
+            39,
+            90,
+            255
+          ]
+        },
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.836921034202872,
+            0.5822210033979516
+          ],
+          "pixel_xy": null,
+          "first": [
+            103,
+            37,
+            87,
+            255
+          ],
+          "second": [
+            99,
+            36,
+            84,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "triangles": [
+        881,
+        886
+      ],
+      "area_uv2": 1.1973317739222278e-06,
+      "area_texel2": 1.255493362172274,
+      "shared_centers": 2,
+      "shared_bilinear_support_texels": 40,
+      "conflicting_write_centers": 1,
+      "resolution_comparison": [
+        {
+          "size": [
+            512,
+            512
+          ],
+          "shared_centers": 1,
+          "shared_filter_texels": 23
+        },
+        {
+          "size": [
+            2048,
+            2048
+          ],
+          "shared_centers": 5,
+          "shared_filter_texels": 77
+        }
+      ],
+      "witnesses": [
+        {
+          "kind": "write_center",
+          "uv": [
+            0.83642578125,
+            0.58349609375
+          ],
+          "pixel_xy": [
+            856,
+            426
+          ],
+          "first": [
+            107,
+            37,
+            90,
+            255
+          ],
+          "second": [
+            106,
+            37,
+            90,
+            255
+          ]
+        },
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.8344162064271178,
+            0.5882659139272206
+          ],
+          "pixel_xy": null,
+          "first": [
+            84,
+            31,
+            78,
+            255
+          ],
+          "second": [
+            84,
+            32,
+            78,
+            255
+          ]
+        },
+        {
+          "kind": "overlap_uv",
+          "uv": [
+            0.8370699286460876,
+            0.582365095615387
+          ],
+          "pixel_xy": null,
+          "first": [
+            106,
+            39,
+            90,
+            255
+          ],
+          "second": [
+            107,
+            38,
+            90,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "original_target_shells": {
+    "count": 5,
+    "boundary_edges": 209,
+    "by_shell": {
+      "353": 66,
+      "573": 28,
+      "610": 28,
+      "726": 25,
+      "822": 62
+    },
+    "nonmanifold_uv_edges": 0
+  },
+  "original_duplicate_writes": {
+    "unequal_centers": 1,
+    "examples_xy": [
+      [
+        856,
+        426
+      ]
+    ]
+  },
+  "repaired_duplicate_writes": {
+    "unequal_centers": 0,
+    "examples_xy": []
+  },
+  "repair": {
+    "maya_api": 20260300,
+    "source_fbx_sha256": "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+    "source_png_sha256": "ecd0921bcb8d44f08208114e574289dbbfb6e911c3758ba9dbac0c4b96003b68",
+    "fixed_scene_sha256": "0f88b89d5e014b6dd3f119a03586d04e79f3fa42842aa3f355b9a01a14a270e7",
+    "originals_rehashed_unchanged": true,
+    "saved_copy_reopened": true,
+    "protected_meshes_unchanged": 11,
+    "target_geometry_normals_materials_unchanged": true,
+    "uv_id": 424,
+    "triangles": [
+      680,
+      681,
+      886
+    ],
+    "before_uv": [
+      0.8370699286460876,
+      0.582365095615387
+    ],
+    "after_uv": [
+      0.8368000984191895,
+      0.5822509527206421
+    ],
+    "displacement_texels": 0.3000109456966272,
+    "winding_preserved": true,
+    "metrics": {
+      "target_texels": 79277,
+      "covered_texels": 79277,
+      "uncovered_texels": 0,
+      "changed_texels": 81665,
+      "changed_surface_texels": 71232,
+      "padding_texels": 10469,
+      "protected_changed_texels": 0,
+      "outside_scope_changed_texels": 0,
+      "alpha_changed_texels": 0
+    },
+    "symmetry": {
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "offset": 0.0,
+      "max_vertex_distance": 0.0,
+      "tolerance": 2.7509415149297227e-06,
+      "max_normal_degrees": 0.0,
+      "geometric_normal_fallback_triangles": 0,
+      "vertices": 481,
+      "triangles": 939,
+      "exact_single_tip_proof": true,
+      "crossing_depth_limit": 0.00027509415149297233,
+      "candidate_count": 5,
+      "detection": "automatic_centroids_world_axes_pca"
+    },
+    "uv_assignments_unchanged": true,
+    "padding_comparison": {
+      "0": {
+        "possible_gutter": 0,
+        "gutter_in_protected_filter": 0,
+        "target_filter_outside_surface_and_gutter": 3268
+      },
+      "4": {
+        "possible_gutter": 10469,
+        "gutter_in_protected_filter": 0,
+        "target_filter_outside_surface_and_gutter": 3
+      }
+    },
+    "writes": {
+      "changed": 81665,
+      "changed_surface": 71232,
+      "changed_gutter": 10433,
+      "protected_centers": 0,
+      "protected_filter": 0,
+      "outside_scope": 0,
+      "alpha": 0
+    },
+    "candidate_sha256": "1a4fc37752846dc85f9315831a786529de9d2277f18e54550a4947a904e92382"
+  },
+  "maya_runtime": {
+    "status": "VERIFIED_STANDALONE_SQUID",
+    "api": 20260300,
+    "prior_runtime_regressions": 12,
+    "original_mesh_and_png_rehashed": true,
+    "publication_scene_signature_rechecked": true
+  },
+  "visual_qa": {
+    "status": "VERIFIED_GUI_VP2_BASECOLOR_THIS_ASSET",
+    "views": [
+      "Front",
+      "Back",
+      "Left 3/4",
+      "Right 3/4"
+    ],
+    "captures_sha256": {
+      "Before_Front.png": "787db510d6225e8510e5907f5689890b9690a4dcdff6caf75b052403f3d2d42b",
+      "After_Front.png": "d3fb0f93007c2d172d35dbbf025faebb5d8e4c0bbf8835e9ad2f686d3b6061fa",
+      "Before_Back.png": "7a109404a6f6dc4c941154ec69a4ad9c1dd0613f736f1ad739849788fdf6a786",
+      "After_Back.png": "25917cd71bb13a1b2f6ec19caa75b066699dc6ac0466a28f2f27816884b5713a",
+      "Before_Left_3-4.png": "0002675416230b1edc1cf723e9ac9a21e6bc964087db3e8ac85d2e54da35024e",
+      "After_Left_3-4.png": "de892593df70bcdcf0e77e9c9110c527c940b5967f02bb7acc2f94743b358e1d",
+      "Before_Right_3-4.png": "2b08fe43fec6757612d976490f70fe0d9588ed34582debbc4210647f1e896965",
+      "After_Right_3-4.png": "42424701472baebc5055f4a1e931153118b4a9c8ae6406c7b9af9fe476d20d29"
+    },
+    "contact_sheet_sha256": "9d91e5295bb4ad92966a038f7c8c6db2b359d98715eb88b574bc57ed91f0891e",
+    "method": "Separate Maya 2026 GUI process, vp2Renderer orthographic camera, 704x640 playblasts, temporary surfaceShader, same framing. Before uses original FBX and PNG. After uses reopened repaired MB and reviewed candidate. No shading assignments saved.",
+    "observations": "No blank inner-leg strip or dark band on repaired skin in the four views. Knee and sucker patterns reverse. A fine line at the shorts hem and narrow painted/seam details on the legs remain visible.",
+    "scope": "BaseColor only. Engine import, mip chains, animation and final production material unverified."
+  },
+  "production": "NOT_READY",
+  "unit_tests": {
+    "status": "PASS",
+    "run": 59,
+    "failures": 0,
+    "errors": 0,
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  }
+}
