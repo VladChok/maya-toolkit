@@ -61,6 +61,14 @@ scene changed whether fresh Maya Software processes reproduced the same Front/Ba
 pixels. An immediate rerender in the same scene was stable. Across processes a fixed
 scene and fixed camera parameters alone do not establish identical pixels.
 
+The capture worker creates one temporary shading engine per visible mesh and original
+material partition in sorted DAG-path order. It keeps that engine's face membership for
+all four native passes and switches its surface shader connection. Shader nodes and
+texture nodes remain shared. This avoids variable enumeration of several mesh members
+in a single diagnostic shading engine and preserves multi-material face assignments.
+The manifest records this layout in the scene settings. The Squid acceptance harness
+requires all 31 file hashes and the package ID to match across three fresh workers.
+
 For a calibrated asset and host, the offline release check accepts an external lock
 containing the ordered IDs of 3–64 independently captured reference packages. Freeze its
 SHA-256 before starting held-out runs. Retain the model, atlas, profile, Maya/Python and

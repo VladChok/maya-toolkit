@@ -87,11 +87,10 @@ def collect(asset_dir):
             if group not in materials:
                 materials[group] = _material(cmds, group if group != "<unassigned>" else None, asset_dir)
             ids = [i for i, g in enumerate(assignment) if g == group]
-            dest = members.setdefault(group, [])
             if len(ids) == fn.numPolygons:
-                dest.append(shape)
+                members[shape,group] = shape
             else:
-                dest.extend(shape+".f["+str(i)+"]" for i in ids)
+                members[shape,group] = [shape+".f["+str(i)+"]" for i in ids]
         sets = {}
         for uv_set in fn.getUVSetNames():
             u, v = fn.getUVs(uv_set)

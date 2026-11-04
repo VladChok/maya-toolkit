@@ -89,7 +89,11 @@ def run(mayapy, out, squid, texture):
             squid_profile=out/"Squid_Profile.json"
             squid_profile.write_text(json.dumps(dict(asset_type="character",symmetry_intent="expected_match",
                 pairs=[["squid_leg_r","squid_leg_l"]],front_axis="+Z")),encoding="utf-8")
-            capture("Squid",squid,texture,squid_profile)
+            reference=capture("Squid",squid,texture,squid_profile)
+            for tag in ("SquidRepeatA","SquidRepeatB"):
+                repeated=capture(tag,squid,texture,squid_profile)
+                assert reference["images"]==repeated["images"]
+                assert reference["package_id"]==repeated["package_id"]
         evidence=dict(schema_version=1,tool_id="MAYA-028",runs=summary,
                       independent_repeat="identical camera states, package ID and all 31 PNG hashes",
                       unchanged_technical_scan=True,control_pixel_differences=counts,

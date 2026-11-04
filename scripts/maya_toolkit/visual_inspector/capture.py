@@ -16,25 +16,23 @@ SIZE = 512
 
 def _shader(cmds, kind="surfaceShader", color=None):
     node = cmds.shadingNode(kind, asShader=True)
-    group = cmds.sets(renderable=True, noSurfaceShader=True, empty=True)
-    cmds.connectAttr(node+".outColor", group+".surfaceShader")
     if color is not None:
         cmds.setAttr(node+(".color" if kind=="lambert" else ".outColor"), *color)
-    return node, group
+    return node
 
 
 def _texture(cmds, path):
-    shader, group = _shader(cmds)
+    shader = _shader(cmds)
     tex = cmds.shadingNode("file", asTexture=True)
     cmds.setAttr(tex+".fileTextureName", str(path), type="string")
     cmds.setAttr(tex+".colorSpace", "Raw", type="string")
     cmds.setAttr(tex+".filterType", 0)
     cmds.connectAttr(tex+".outColor", shader+".outColor")
-    return group
+    return shader
 
 
 def _normals(cmds):
-    shader, group = _shader(cmds)
+    shader = _shader(cmds)
     info = cmds.shadingNode("samplerInfo", asUtility=True)
     mul = cmds.shadingNode("multiplyDivide", asUtility=True)
     add = cmds.shadingNode("plusMinusAverage", asUtility=True)
@@ -43,7 +41,7 @@ def _normals(cmds):
     cmds.connectAttr(mul+".output", add+".input3D[0]")
     cmds.setAttr(add+".input3D[1]", .5,.5,.5)
     cmds.connectAttr(add+".output3D", shader+".outColor")
-    return group
+    return shader
 
 
 def _wire(path, geometry, cam):
@@ -116,7 +114,7 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
     for group, m in sorted(mats.items()):
         idx = material_keys.index(m["shader"] or "<unassigned>")
         rgb = tuple(round(255*c) for c in colorsys.hsv_to_rgb((.09+idx*.61803398875)%1,.72,.92))
-        ids[group] = _shader(cmds,color=[c/255 for c in rgb])[1]
+        ids[group] = _shader(cmds,color=[c/255 for c in rgb])
         m["id_rgb"] = rgb
         p = atlas or m.get("local_path")
         if p:
@@ -131,16 +129,24 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
                 paths[key] = _texture(cmds,p)
             textured[group] = paths[key]
         else:
-            textured[group] = _shader(cmds,color=m.get("color",(.85,.04,.7)))[1]
+            textured[group] = _shader(cmds,color=m.get("color",(.85,.04,.7)))
         m["capture_source"] = "explicit_atlas" if atlas else m["source"]
-    shaders = {"shaded":_shader(cmds,"lambert",(.65,.65,.65))[1],"normal":_normals(cmds),
+    shaders = {"shaded":_shader(cmds,"lambert",(.65,.65,.65)),"normal":_normals(cmds),
                "material_id":ids,"textured":textured}
+    # Native Maya Software can rasterize a shared set in different member orders.
+    # Keep each mesh's original face partitions fixed and switch only the shader plug.
+    engines = []
+    for (_, group), components in sorted(members.items()):
+        engine = cmds.sets(renderable=True, noSurfaceShader=True, empty=True)
+        cmds.sets(components,e=True,forceElement=engine)
+        engines.append((group,engine))
     images = {}
     for mode in MODES:
         mapping = shaders.get(mode)
         if mapping is not None:
-            for group, components in members.items():
-                cmds.sets(components,e=True,forceElement=mapping[group] if isinstance(mapping,dict) else mapping)
+            for group, engine in engines:
+                shader = mapping[group] if isinstance(mapping,dict) else mapping
+                cmds.connectAttr(shader+".outColor",engine+".surfaceShader",force=True)
         for view, params in presets.items():
             stem = view+"_"+mode
             dest = out/(stem+".png")
@@ -181,6 +187,7 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
                               up_axis=up,bounds=bounds,resolution=[SIZE,SIZE],renderer="Maya Software",color_management=False,
                               background_rgb=[.075,.09,.11],shaded_light="Maya default",normal_space="camera RGB=N*0.5+0.5",
                               jitter_final_color=False,edge_anti_aliasing=3,shading_samples=1,
+                              diagnostic_shading_groups="one per mesh and source material group",
                               wireframe="all polygon edges, orthographic X-ray",uv_layout="active UV set, 0-1 tile",
                               textured="unlit RGB only, optional explicit shared atlas; unresolved bindings shown in magenta"),
                    cameras=presets,images=images,inspector=scan,meshes=records,materials=mats,pair_checks=pair_checks,
