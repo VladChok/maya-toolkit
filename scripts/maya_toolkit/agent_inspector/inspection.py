@@ -1,10 +1,9 @@
 """Read-only scene inventory on Maya's main thread. Severity is relative to a copy-only bake."""
 from collections import Counter
-from pathlib import Path
-import os
 import re
 import numpy as np
 from ..mirror_texture_transfer import maya
+from ..asset_paths import local_file_path
 from ..mirror_texture_transfer.geometry import Diagnostic, overlap_pairs
 from .policy import issue
 
@@ -73,15 +72,12 @@ def scan_scene(asset_dir):
     files = sorted(cmds.ls(type="file") or [])
     for node in files:
         path = cmds.getAttr(node+".fileTextureName") or ""
-        if not path or path.startswith(("//", chr(92)*2)) or any(token in path for token in ("<", ">", "#", "%")):
+        resolved = local_file_path(path, asset_dir)
+        if resolved is None:
             found.append(issue("TEXTURE_PATH_UNRESOLVED", "materials_textures", node,
                                "File node requires an explicit local texture path.", severity="review"))
-        else:
-            resolved = Path(os.path.expandvars(path))
-            if not resolved.is_absolute():
-                resolved = asset_dir/resolved
-            if not resolved.is_file():
-                found.append(issue("MISSING_TEXTURE_FILE", "materials_textures", node,
-                                   "File node references a missing image.", severity="review", filename=resolved.name))
+        elif not resolved.is_file():
+            found.append(issue("MISSING_TEXTURE_FILE", "materials_textures", node,
+                               "File node references a missing image.", severity="review", filename=resolved.name))
     return dict(meshes=len(shapes), objects=len(objects), file_nodes=len(files),
                 domains=list(DOMAINS), issues=found)

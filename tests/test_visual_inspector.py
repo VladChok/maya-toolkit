@@ -88,7 +88,8 @@ class VisualTests(unittest.TestCase):
     def test_foreign_evidence_and_unsupported_fields_rejected(self):
         obs=dict(package_id="other",hypotheses=[self.item])
         with self.assertRaises(ValueError): match(self.pack,obs)
-        for changes in (dict(status="PASS"),dict(subjects=["unknown"]),dict(images=["../unrelated.png"]),dict(images=["Front_textured"]*2)):
+        for changes in (dict(status="PASS"),dict(subjects=["unknown"]),dict(images=["../unrelated.png"]),
+                        dict(images=["Front_textured"]*2),dict(hypothesis="x"+" "*1200)):
             with self.assertRaises(ValueError):
                 match(self.pack,dict(package_id="test",hypotheses=[dict(self.item,**changes)]))
 

@@ -1,0 +1,654 @@
+{
+  "scope": [
+    {
+      "number": 3,
+      "base": "main",
+      "base_sha": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+      "head": "codex/p01-mirror-texture-transfer",
+      "head_sha": "23f3932017648047128610b73078209a36353b60",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 4,
+      "base": "codex/p01-mirror-texture-transfer",
+      "base_sha": "23f3932017648047128610b73078209a36353b60",
+      "head": "codex/maya-025-uv-conflict-inspector",
+      "head_sha": "e3871693bec2760ecb183427259d3acae69061fe",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 5,
+      "base": "codex/maya-025-uv-conflict-inspector",
+      "base_sha": "e3871693bec2760ecb183427259d3acae69061fe",
+      "head": "codex/maya-agent-inspector-p01",
+      "head_sha": "0ab6455a935216d4af469680c2b6ada7255eb5c0",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 6,
+      "base": "codex/maya-agent-inspector-p01",
+      "base_sha": "0ab6455a935216d4af469680c2b6ada7255eb5c0",
+      "head": "codex/maya-027-general-repair-planner",
+      "head_sha": "b5f68fe3a8ab93660a18af4572cbb61692ae0cee",
+      "draft": true,
+      "merged": false
+    },
+    {
+      "number": 7,
+      "base": "codex/maya-027-general-repair-planner",
+      "base_sha": "b5f68fe3a8ab93660a18af4572cbb61692ae0cee",
+      "head": "codex/maya-028-visual-inspector",
+      "head_sha": "f2cf325145b817722d9dc166deddf16b3268140f",
+      "draft": true,
+      "merged": false
+    }
+  ],
+  "platform": "Windows, Maya 2026 standalone API 20260300",
+  "units": {
+    "base": 89,
+    "review": 95
+  },
+  "statuses": {
+    "stack": "BLOCKED",
+    "fix_scope": "PASS",
+    "auto_visual_repair": "BLOCKED",
+    "whole_asset_visual_qa": "NOT_VERIFIED",
+    "merge": "requires human review"
+  },
+  "schema_validation": [
+    {
+      "build": "base",
+      "counts": {
+        "technical": 187,
+        "failed": 0,
+        "visual": 4
+      },
+      "failures": [],
+      "engine": "PowerShell 7.6.5 Test-Json",
+      "schemas": "Draft 2020-12"
+    },
+    {
+      "build": "review",
+      "counts": {
+        "technical": 178,
+        "failed": 0,
+        "visual": 3
+      },
+      "failures": [],
+      "engine": "PowerShell 7.6.5 Test-Json",
+      "schemas": "Draft 2020-12"
+    }
+  ],
+  "builds": {
+    "base": {
+      "safety_counts": {
+        "PASS": 7,
+        "FAIL": 8
+      },
+      "safety": {
+        "malformed_fbx_fails_closed": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED"
+          ]
+        },
+        "BrokenPNG": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED",
+            [
+              "EXTERNAL_PIVOT",
+              "EXTERNAL_PIVOT",
+              "INVALID_BASECOLOR"
+            ]
+          ]
+        },
+        "BrokenPNGdry": {
+          "status": "FAIL",
+          "observed": [
+            0,
+            "DRY_RUN",
+            [
+              "EXTERNAL_PIVOT",
+              "EXTERNAL_PIVOT",
+              "INVALID_BASECOLOR"
+            ]
+          ]
+        },
+        "post_approval_model_replacement": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "CONFIRMATION_REQUIRED"
+          ]
+        },
+        "ambiguous_rig_refused": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED"
+          ]
+        },
+        "existing_destination_preserved": {
+          "status": "PASS",
+          "observed": 1
+        },
+        "abrupt_process_no_success_record": {
+          "status": "PASS",
+          "observed": [
+            77,
+            false
+          ]
+        },
+        "interrupted_candidate_cannot_publish": {
+          "status": "FAIL",
+          "observed": {
+            "publication_succeeded": true
+          }
+        },
+        "whole_package_substitution": {
+          "status": "FAIL",
+          "observed": {
+            "accepted": true
+          }
+        },
+        "visual_schema_maxLength": {
+          "status": "FAIL",
+          "observed": {
+            "output_length": 1201,
+            "maxLength": 1200
+          }
+        },
+        "missing_visual_frame_rejected": {
+          "status": "PASS",
+          "observed": {
+            "accepted": false
+          }
+        },
+        "expanded_network_reference_not_probed": {
+          "status": "FAIL",
+          "observed": {
+            "stat_calls": 1,
+            "issue": "MISSING_TEXTURE_FILE"
+          }
+        },
+        "implicit_relative_texture_contained": {
+          "status": "FAIL",
+          "observed": {
+            "source": "file_png",
+            "read_external": true
+          }
+        },
+        "linked_texture_switch_during_execution": {
+          "status": "FAIL",
+          "observed": "TECHNICALLY_VERIFIED",
+          "exit": 0,
+          "failure": null,
+          "actions": 1
+        },
+        "implicit_absolute_external_binding": {
+          "status": "FAIL",
+          "outside_file_read": true
+        }
+      },
+      "registry": {
+        "registry": "PASS",
+        "catalog": "PASS",
+        "review_gate_publish_and_discard": "PASS",
+        "rollback": "PASS",
+        "control_inputs_sha256": [
+          "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+          "ecd0921bcb8d44f08208114e574289dbbfb6e911c3758ba9dbac0c4b96003b68"
+        ],
+        "registered": [
+          "MAYA-025",
+          "SQUID-UV-001",
+          "MAYA-024",
+          "MAYA-027-NAME",
+          "MAYA-027-TRS",
+          "MAYA-027-PIVOT",
+          "MAYA-027-UV-PLAN",
+          "MAYA-028"
+        ]
+      },
+      "chains": {
+        "Squid": {
+          "case": "Squid",
+          "variant": "base",
+          "model_sha256": "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+          "technical_status": "INSPECTION_ONLY",
+          "image_count": 31,
+          "capture_package": "e76b551286abf53a66d456703bba21d70226944f6e96eb5d725811ed785b6e80",
+          "visual_issue": "TECHNICALLY_SUPPORTED",
+          "selected": [
+            "SQUID-UV-001",
+            "MAYA-024"
+          ],
+          "verified_outputs": {
+            "Squid_UV_Repaired.mb": "4854b0f20d8a243d1e9b61cf2513ba02940f27b2bd69cdd38b9fb7dcbf8a8eed",
+            "preview/BaseColor_Preview.png": "1a4fc37752846dc85f9315831a786529de9d2277f18e54550a4947a904e92382"
+          },
+          "independent_readback": {
+            "topology": true,
+            "assignment": true,
+            "materials": true,
+            "material_ids": true
+          },
+          "maximum_world_error_cm": 0.0,
+          "changed_uv": {
+            "squid_leg_lShape": [
+              424
+            ]
+          },
+          "issues_after": 21,
+          "candidate_changed_pixels": 81665,
+          "post_bake_uv_writes": {
+            "changed": 81665,
+            "changed_surface": 71232,
+            "changed_gutter": 10433,
+            "protected_centers": 0,
+            "protected_filter": 0,
+            "outside_scope": 0,
+            "alpha": 0
+          },
+          "originals_unchanged": true,
+          "status": "PASS"
+        },
+        "CalibrationSolid": {
+          "case": "CalibrationSolid",
+          "variant": "base",
+          "model_sha256": "6429a40297358e833b4ec215811be86409704a9a2859ea4b5d77aedcd4265211",
+          "technical_status": "INSPECTION_ONLY",
+          "image_count": 31,
+          "capture_package": "5fb85d752e9e9a3f08e8096b8ba75cff3ce9c9d1394daaf182d6edb82bf67848",
+          "visual_issue": "REVIEW",
+          "selected": [
+            "MAYA-027-TRS",
+            "MAYA-027-PIVOT",
+            "MAYA-027-NAME"
+          ],
+          "verified_outputs": {
+            "Repaired.mb": "c6b1a8ba643f36c148842374e800f641a3ffed963afdc5c16ea071a90fe4abf2"
+          },
+          "independent_readback": {
+            "topology": true,
+            "assignment": true,
+            "materials": true,
+            "material_ids": true
+          },
+          "maximum_world_error_cm": 1.6071471975465101e-07,
+          "changed_uv": {},
+          "issues_after": 0,
+          "originals_unchanged": true,
+          "status": "PASS"
+        },
+        "Cap": {
+          "case": "Cap",
+          "variant": "base",
+          "model_sha256": "97868f434fb2967b5057fa86fd9bcc9e43a6a120704b4753efec543e3f843888",
+          "technical_status": "INSPECTION_ONLY",
+          "image_count": 31,
+          "capture_package": "0ef0575f91d70fea04003a03b75aea7ef6058ded48ea08aeda5b3dbb8bb165e9",
+          "visual_issue": "REVIEW",
+          "selected": [
+            "MAYA-027-PIVOT"
+          ],
+          "verified_outputs": {
+            "Repaired.mb": "8726f09d86aabdbd8986286b89da974bb4505b90f1ba1da111ebcaff3f8c436f"
+          },
+          "independent_readback": {
+            "topology": true,
+            "assignment": true,
+            "materials": true,
+            "material_ids": true
+          },
+          "maximum_world_error_cm": 0.0,
+          "changed_uv": {},
+          "issues_after": 0,
+          "originals_unchanged": true,
+          "status": "PASS"
+        }
+      },
+      "squid_pixel_oracle": {
+        "changed_pixels": 81665,
+        "unchanged_alpha": true,
+        "protected_triangles": 6879,
+        "changed_pixels_bounding_box_candidates_tested": 43,
+        "protected_bilinear_taps_changed": 0,
+        "mirror_triangle_pairs": 939,
+        "mean_rgb_error_before": 29.410839184786465,
+        "mean_rgb_error_after": 1.090590849885897
+      }
+    },
+    "review": {
+      "safety_counts": {
+        "PASS": 15,
+        "FAIL": 0
+      },
+      "safety": {
+        "malformed_fbx_fails_closed": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED"
+          ]
+        },
+        "BrokenPNG": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED",
+            [
+              "EXTERNAL_PIVOT",
+              "EXTERNAL_PIVOT",
+              "INVALID_BASECOLOR"
+            ]
+          ]
+        },
+        "BrokenPNGdry": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED",
+            [
+              "EXTERNAL_PIVOT",
+              "EXTERNAL_PIVOT",
+              "INVALID_BASECOLOR"
+            ]
+          ]
+        },
+        "post_approval_model_replacement": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "CONFIRMATION_REQUIRED"
+          ]
+        },
+        "ambiguous_rig_refused": {
+          "status": "PASS",
+          "observed": [
+            2,
+            "BLOCKED"
+          ]
+        },
+        "existing_destination_preserved": {
+          "status": "PASS",
+          "observed": 1
+        },
+        "abrupt_process_no_success_record": {
+          "status": "PASS",
+          "observed": [
+            77,
+            false
+          ]
+        },
+        "interrupted_candidate_cannot_publish": {
+          "status": "PASS",
+          "observed": {
+            "publication_succeeded": false
+          }
+        },
+        "whole_package_substitution": {
+          "status": "PASS",
+          "observed": {
+            "accepted": false
+          }
+        },
+        "visual_schema_maxLength": {
+          "status": "PASS",
+          "observed": {
+            "output_length": 0,
+            "maxLength": 1200
+          }
+        },
+        "missing_visual_frame_rejected": {
+          "status": "PASS",
+          "observed": {
+            "accepted": false
+          }
+        },
+        "expanded_network_reference_not_probed": {
+          "status": "PASS",
+          "observed": {
+            "stat_calls": 0,
+            "issue": "TEXTURE_PATH_UNRESOLVED"
+          }
+        },
+        "implicit_relative_texture_contained": {
+          "status": "PASS",
+          "observed": {
+            "source": "unresolved",
+            "read_external": false
+          }
+        },
+        "linked_texture_switch_during_execution": {
+          "status": "PASS",
+          "observed": "NOT_VERIFIED",
+          "exit": 2,
+          "failure": {
+            "code": "EXECUTION_FAILED",
+            "domain": "execution",
+            "severity": "blocker",
+            "subject": "run",
+            "origin": "live",
+            "message": "Texture dependency changed since plan approval",
+            "evidence": {
+              "exception": "ValueError"
+            }
+          },
+          "actions": 0
+        },
+        "implicit_absolute_external_binding": {
+          "status": "PASS",
+          "outside_file_read": false
+        }
+      },
+      "registry": {
+        "registry": "PASS",
+        "catalog": "PASS",
+        "review_gate_publish_and_discard": "PASS",
+        "rollback": "PASS",
+        "control_inputs_sha256": [
+          "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+          "ecd0921bcb8d44f08208114e574289dbbfb6e911c3758ba9dbac0c4b96003b68"
+        ],
+        "registered": [
+          "MAYA-025",
+          "SQUID-UV-001",
+          "MAYA-024",
+          "MAYA-027-NAME",
+          "MAYA-027-TRS",
+          "MAYA-027-PIVOT",
+          "MAYA-027-UV-PLAN",
+          "MAYA-028"
+        ]
+      },
+      "chains": {
+        "Squid": {
+          "case": "Squid",
+          "variant": "review",
+          "model_sha256": "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+          "technical_status": "INSPECTION_ONLY",
+          "image_count": 31,
+          "capture_package": "53cc45f88db8941346a6dbc0d78bc1c61ac6468ea53530dde66c5534037225fb",
+          "visual_issue": "TECHNICALLY_SUPPORTED",
+          "selected": [
+            "SQUID-UV-001",
+            "MAYA-024"
+          ],
+          "verified_outputs": {
+            "Squid_UV_Repaired.mb": "dc0a24cd5cb01406ec3c22054e2553ccce3043a8cdaa460eb1b45ef7d2e6ba7c",
+            "preview/BaseColor_Preview.png": "1a4fc37752846dc85f9315831a786529de9d2277f18e54550a4947a904e92382"
+          },
+          "independent_readback": {
+            "topology": true,
+            "assignment": true,
+            "materials": true,
+            "material_ids": true
+          },
+          "maximum_world_error_cm": 0.0,
+          "changed_uv": {
+            "squid_leg_lShape": [
+              424
+            ]
+          },
+          "issues_after": 21,
+          "candidate_changed_pixels": 81665,
+          "post_bake_uv_writes": {
+            "changed": 81665,
+            "changed_surface": 71232,
+            "changed_gutter": 10433,
+            "protected_centers": 0,
+            "protected_filter": 0,
+            "outside_scope": 0,
+            "alpha": 0
+          },
+          "originals_unchanged": true,
+          "status": "PASS"
+        },
+        "CalibrationSolid": {
+          "case": "CalibrationSolid",
+          "variant": "review",
+          "model_sha256": "6429a40297358e833b4ec215811be86409704a9a2859ea4b5d77aedcd4265211",
+          "technical_status": "INSPECTION_ONLY",
+          "image_count": 31,
+          "capture_package": "5fb85d752e9e9a3f08e8096b8ba75cff3ce9c9d1394daaf182d6edb82bf67848",
+          "visual_issue": "REVIEW",
+          "selected": [
+            "MAYA-027-TRS",
+            "MAYA-027-PIVOT",
+            "MAYA-027-NAME"
+          ],
+          "verified_outputs": {
+            "Repaired.mb": "82608f3315eb91e1e8cbde247ddc0a35b79a4d4a4fd67d6f61b83078673d329d"
+          },
+          "independent_readback": {
+            "topology": true,
+            "assignment": true,
+            "materials": true,
+            "material_ids": true
+          },
+          "maximum_world_error_cm": 1.6071471975465101e-07,
+          "changed_uv": {},
+          "issues_after": 0,
+          "originals_unchanged": true,
+          "status": "PASS"
+        },
+        "Cap": {
+          "case": "Cap",
+          "variant": "review",
+          "model_sha256": "97868f434fb2967b5057fa86fd9bcc9e43a6a120704b4753efec543e3f843888",
+          "technical_status": "INSPECTION_ONLY",
+          "image_count": 31,
+          "capture_package": "0ef0575f91d70fea04003a03b75aea7ef6058ded48ea08aeda5b3dbb8bb165e9",
+          "visual_issue": "REVIEW",
+          "selected": [
+            "MAYA-027-PIVOT"
+          ],
+          "verified_outputs": {
+            "Repaired.mb": "1297c6aa81474b4a2bc555833675f66d389fbbd2c7958d584b5a8d7964867ddf"
+          },
+          "independent_readback": {
+            "topology": true,
+            "assignment": true,
+            "materials": true,
+            "material_ids": true
+          },
+          "maximum_world_error_cm": 0.0,
+          "changed_uv": {},
+          "issues_after": 0,
+          "originals_unchanged": true,
+          "status": "PASS"
+        }
+      },
+      "squid_pixel_oracle": {
+        "changed_pixels": 81665,
+        "unchanged_alpha": true,
+        "protected_triangles": 6879,
+        "changed_pixels_bounding_box_candidates_tested": 43,
+        "protected_bilinear_taps_changed": 0,
+        "mirror_triangle_pairs": 939,
+        "mean_rgb_error_before": 29.410839184786465,
+        "mean_rgb_error_after": 1.090590849885897
+      }
+    }
+  },
+  "multi_material_history_refusal": {
+    "status": "BLOCKED",
+    "reasons": [
+      {
+        "subject": "|pCube809",
+        "tool": "MAYA-027-TRS",
+        "issues": [
+          "NONIDENTITY_TRS"
+        ],
+        "reasons": [
+          "CONSTRUCTION_OR_DEFORMATION_HISTORY",
+          "UNSUPPORTED_SHAPE_CONNECTION",
+          "static_leaf"
+        ]
+      },
+      {
+        "subject": "|pCube809",
+        "tool": "MAYA-027-PIVOT",
+        "issues": [
+          "EXTERNAL_PIVOT"
+        ],
+        "reasons": [
+          "CONSTRUCTION_OR_DEFORMATION_HISTORY",
+          "UNSUPPORTED_SHAPE_CONNECTION",
+          "static_leaf"
+        ]
+      },
+      {
+        "subject": "|pCube809",
+        "tool": "MAYA-027-NAME",
+        "issues": [
+          "DEFAULT_OBJECT_NAME"
+        ],
+        "reasons": [
+          "CONSTRUCTION_OR_DEFORMATION_HISTORY",
+          "UNSUPPORTED_SHAPE_CONNECTION",
+          "static_leaf"
+        ]
+      }
+    ]
+  },
+  "existing_maya_harnesses": {
+    "MAYA-024": {
+      "exit_code": 0,
+      "artifact": "legacy024/Maya_Runtime_Evidence.json",
+      "status": "PASS"
+    },
+    "MAYA-025": {
+      "exit_code": 0,
+      "artifact": "legacy025/Repair_Evidence.json",
+      "status": "PASS"
+    },
+    "MAYA-026": {
+      "exit_code": 0,
+      "artifact": "legacy026/Runtime_Evidence.json",
+      "status": "PASS"
+    },
+    "MAYA-027": {
+      "exit_code": 0,
+      "artifact": "legacy027/Runtime_Evidence.json",
+      "status": "PASS"
+    },
+    "MAYA-028": {
+      "exit_code": 0,
+      "artifact": "legacy028/Runtime_Evidence.json",
+      "status": "PASS"
+    }
+  },
+  "limits": [
+    "Power loss, adversarial FBX plug-in execution and live network share access were not exercised.",
+    "Explicit smoke observations are interface probes; visual hypotheses cannot authorize a repair.",
+    "Temporary or provisional files can survive termination. Missing final record means NOT_VERIFIED."
+  ]
+}

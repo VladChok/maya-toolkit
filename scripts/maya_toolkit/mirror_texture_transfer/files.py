@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import struct
 from .geometry import Diagnostic, require
+from ..asset_paths import local_file_path
 
 
 def sha256(path):
@@ -13,6 +14,13 @@ def sha256(path):
         for block in iter(lambda:stream.read(1024*1024),b""):
             h.update(block)
     return h.hexdigest()
+
+
+def read_bound_json(path, expected):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError("JSON input changed after initial inspection")
+    return json.loads(data.decode("utf-8"))
 
 
 def read_png(path, *, max_pixels=4_194_304):
@@ -77,19 +85,31 @@ def publish(preview_directory,destination_directory,*,reviewed=False):
     File-only callers are responsible for checking current geometry externally.
     """
     require(reviewed is True,"REVIEW_REQUIRED","Review candidate and diagnostics before publishing.")
-    preview=Path(preview_directory);destination=Path(destination_directory)
+    preview=Path(preview_directory).resolve();destination=Path(destination_directory)
+    require(not (preview.name==".pending-preview" and preview.parent.name=="staged_inputs"),
+            "RUN_NOT_VERIFIED","An agent preview is still pending final validation.")
     report=json.loads((preview/"Transfer_Report.json").read_text(encoding="utf-8"))
     require(report.get("status")=="READY_FOR_REVIEW" and not report.get("issues"),
             "DIAGNOSTIC_ONLY","A diagnostic result cannot be published.")
     require(report.get("artifacts",{}).get("BaseColor_Preview.png"),"MISSING_ARTIFACT","No texture candidate.")
+    run = preview.parent.parent
+    if preview.name=="preview" and preview.parent.name=="work_products" and (run/"staged_inputs").is_dir():
+        terminal = run/"Agent_Report.json"
+        require(terminal.is_file(),"RUN_NOT_VERIFIED","Agent run lacks a final validation record.")
+        agent = json.loads(terminal.read_text(encoding="utf-8"))
+        require(agent.get("status")=="TECHNICALLY_VERIFIED" and agent.get("originals_unchanged") is True
+                and agent.get("verified_outputs",{}).get("preview/BaseColor_Preview.png")==report["artifacts"]["BaseColor_Preview.png"],
+                "RUN_NOT_VERIFIED","Agent run did not verify this candidate.")
     for name,digest in report["artifacts"].items():
-        require(name==Path(name).name,"INVALID_ARTIFACT","Artifact paths must be local filenames.")
-        require(sha256(preview/name)==digest,"PREVIEW_CHANGED","Preview artifact changed after analysis.",artifact=name)
+        path = local_file_path(name, preview, literal=True)
+        require(name==Path(name).name and path is not None,"INVALID_ARTIFACT","Artifact paths must be local filenames.")
+        require(sha256(path)==digest,"PREVIEW_CHANGED","Preview artifact changed after analysis.",artifact=name)
     context=report.get("context",{})
-    if context.get("texture_path"):
-        require(sha256(context["texture_path"])==context["texture_sha256"],"INPUT_CHANGED","Input texture changed after preview.")
-    if context.get("snapshot_path"):
-        require(sha256(context["snapshot_path"])==context["snapshot_sha256"],"INPUT_CHANGED","Geometry snapshot changed after preview.")
+    for field in ("texture", "snapshot"):
+        if context.get(field+"_path"):
+            path = local_file_path(context[field+"_path"], literal=True)
+            require(path is not None,"INVALID_ARTIFACT","Input reference must be a local file.")
+            require(sha256(path)==context[field+"_sha256"],"INPUT_CHANGED","Input changed after preview.")
     destination.mkdir(parents=True,exist_ok=False)
     created=[]
     try:

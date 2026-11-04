@@ -60,7 +60,7 @@ def match(package, observations):
         kind = item["kind"]
         subjects = item["subjects"]
         refs = item["images"]
-        if (kind not in KINDS or not isinstance(item["hypothesis"],str) or not 1<=len(item["hypothesis"].strip())<=1200
+        if (kind not in KINDS or not isinstance(item["hypothesis"],str) or not item["hypothesis"].strip() or len(item["hypothesis"])>1200
                 or not _strings(subjects,package["meshes"],8) or not _strings(refs,package["images"],12)):
             raise ValueError("Unrecognized subject, image, kind or empty hypothesis")
         meshes = {s:package["meshes"][s] for s in subjects}
@@ -105,6 +105,9 @@ def match(package, observations):
 
 def analyze(folder, adapter: MultimodalAdapter):
     package, images = open_package(folder)
+    requested_id = package["package_id"]
     observations = adapter.observe(package,images)
     verified, _ = open_package(folder)
+    if verified["package_id"] != requested_id:
+        raise ValueError("Capture package changed during observation")
     return match(verified, observations)

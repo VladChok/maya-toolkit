@@ -50,6 +50,13 @@ def run(mayapy, out, squid, texture):
         profile=fixtures/"Profile.json"
         sample=fixtures/"Sample.png"
         capture("Dry",model,sample,profile,True)
+        invalid=fixtures/"corrupt.png"
+        invalid.write_bytes(b"invalid PNG")
+        rejected=out/"InvalidDry"
+        result=subprocess.run(base+["--model",str(model),"--texture",str(invalid),"--dry-run","--output",str(rejected)],
+                              env=env,capture_output=True)
+        diagnostic=json.loads((rejected/"Agent_Report.json").read_text(encoding="utf-8"))
+        assert result.returncode==2 and diagnostic["status"]=="BLOCKED" and not (rejected/"Visual").exists()
         before=capture("Control",model,fixtures/"Control.png",profile)
         after=capture("Sample",model,sample,profile)
         replay=capture("Repeat",model,sample,profile)

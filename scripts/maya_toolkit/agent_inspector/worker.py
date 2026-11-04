@@ -6,7 +6,7 @@ import shutil
 import tempfile
 
 from ..mirror_texture_transfer import Settings, maya
-from ..mirror_texture_transfer.files import sha256, read_png
+from ..mirror_texture_transfer.files import sha256, read_png, read_bound_json
 from ..mirror_texture_transfer.geometry import Diagnostic
 from ..uv_conflict_inspector import inspect_scene
 from . import policy
@@ -124,7 +124,7 @@ def inspect_and_run(args, out, stage, report):
             uv = uv_check(inputs, texture, opts)
             write_json(out/"UV_Before.json", uv)
         if args.history:
-            old = policy.uv_summary(json.loads(paths["history"].read_text(encoding="utf-8")))
+            old = policy.uv_summary(read_bound_json(paths["history"], hashes["history"]))
             live = policy.uv_summary(uv) if uv and uv.get("schema_version")==1 else None
             report["historical_comparison"] = dict(origin="historical", summary=old, agrees_with_live=old==live)
             if old != live:
@@ -134,13 +134,16 @@ def inspect_and_run(args, out, stage, report):
         report["issues_before"] = findings + uv_issues(uv, args.target, "live")
         if getattr(args, "visual_capture", False):
             from ..visual_inspector.capture import capture
+            from ..visual_inspector.presets import profile
             report["planner"] = "MAYA-028"
-            if args.dry_run:
-                report.update(status="DRY_RUN", capture_intent="Six camera poses, five passes each and one UV layout")
-            elif texture and image is None:
+            settings = profile(read_bound_json(paths["asset_profile"], hashes["asset_profile"])
+                               if "asset_profile" in paths else {})
+            if texture and image is None:
                 report["status"] = "BLOCKED"
+            elif args.dry_run:
+                report.update(status="DRY_RUN", capture_intent="Six camera poses, five passes each and one UV layout")
             else:
-                report["visual_package"] = capture(out/"Visual", stage, args, hashes, model, image)
+                report["visual_package"] = capture(out/"Visual", stage, args, hashes, model, image, settings=settings)
                 report.update(status="INSPECTION_ONLY", phases=report["phases"]+["CAPTURE","VALIDATE"])
             return
         if getattr(args, "general_repair", False):
@@ -185,7 +188,7 @@ def inspect_and_run(args, out, stage, report):
                                 fresh_uv_clear=True)
             elif tool_id == "MAYA-024":
                 pre_bake_regions = current["regions"]
-                preview = maya.prepare(args.source, args.target, texture, products/"preview", settings=opts)
+                preview = maya.prepare(args.source, args.target, texture, stage/".pending-preview", settings=opts)
                 transfer = json.loads((preview/"Transfer_Report.json").read_text(encoding="utf-8"))
                 if transfer.get("status") != "READY_FOR_REVIEW":
                     raise ValueError("MAYA-024 diagnostic: " + str(transfer.get("issues")))
@@ -215,7 +218,8 @@ def inspect_and_run(args, out, stage, report):
         if not candidate or not report["actions"] or any(e["verification"] != "VERIFIED_THIS_RUN" for e in report["actions"]):
             raise ValueError("Incomplete verification chain")
         for name, expected in outputs.items():
-            if sha256(products/name) != expected:
+            path = candidate if name == "preview/"+candidate.name else products/name
+            if sha256(path) != expected:
                 raise ValueError("Output changed after verification")
         report.update(status="TECHNICALLY_VERIFIED", technical_validation="VERIFIED_THIS_RUN", verified_outputs=outputs)
     finally:
@@ -235,6 +239,8 @@ def run(args):
             stage = out/"staged_inputs"
             stage.mkdir()
             inspect_and_run(args, out, stage, report)
+            if report["status"] == "TECHNICALLY_VERIFIED" and (stage/".pending-preview").is_dir():
+                (stage/".pending-preview").rename(out/"work_products"/"preview")
         else:
             with tempfile.TemporaryDirectory(dir=out) as tmp:
                 inspect_and_run(args, out, Path(tmp), report)
@@ -244,6 +250,8 @@ def run(args):
         report.update(status="NOT_VERIFIED", technical_validation="NOT_VERIFIED", verified_outputs={},
                       failure=policy.issue("EXECUTION_FAILED", "execution", "run", str(exc) or type(exc).__name__,
                                            exception=type(exc).__name__))
-    write_json(out/"Agent_Report.json", report)
     write_summary(out, report)
+    pending = out/".Agent_Report.pending"
+    write_json(pending, report)
+    pending.rename(out/"Agent_Report.json")
     return report
