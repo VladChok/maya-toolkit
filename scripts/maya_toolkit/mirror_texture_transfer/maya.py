@@ -90,6 +90,32 @@ def scene_signature():
                 modified=bool(cmds.file(query=True,modified=True)),scene=cmds.file(query=True,sceneName=True))
 
 
+def snapshot_regions(source, target, scene_meshes, *, source_faces=None, target_faces=None, uv_set=None):
+    """Snapshot chosen regions and the full remaining atlas scope from the scene signature."""
+    om, _ = _api()
+    source_path, target_path = (_shape(n).fullPathName() for n in (source, target))
+    selections = {}
+    if source_path == target_path:
+        require(source_faces is not None and target_faces is not None and
+                set(source_faces).isdisjoint(target_faces), "OVERLAPPING_SELECTION",
+                "Same mesh needs disjoint explicit face regions.")
+        selections[source_path] = set(source_faces) | set(target_faces)
+    else:
+        selections = {source_path: source_faces, target_path: target_faces}
+    src = snapshot(source_path, faces=source_faces, uv_set=uv_set)
+    dst = snapshot(target_path, faces=target_faces, uv_set=uv_set)
+    protected = []
+    for name in scene_meshes:
+        if name not in selections:
+            protected.append(snapshot(name, uv_set=uv_set))
+        elif selections[name] is not None:
+            count = om.MFnMesh(_shape(name)).numPolygons
+            remaining = sorted(set(range(count)).difference(selections[name]))
+            if remaining:
+                protected.append(snapshot(name, faces=remaining, uv_set=uv_set))
+    return src, dst, protected
+
+
 def prepare(source,target,texture_path,preview_directory,*,source_faces=None,target_faces=None,
             uv_set=None,settings=None,plane=None,render_views=True):
     """Build an unassigned candidate; every other scene mesh is protected.
@@ -106,38 +132,8 @@ def prepare(source,target,texture_path,preview_directory,*,source_faces=None,tar
                  maya_api=cmds.about(apiVersion=True),python_version=__import__("sys").version)
     try:
         before_state=scene_signature()
-        source_path=_shape(source).fullPathName();target_path=_shape(target).fullPathName()
-        require(source_path!=target_path or (source_faces is not None and target_faces is not None
-                and not(set(source_faces)&set(target_faces))),"OVERLAPPING_SELECTION","Same mesh needs disjoint explicit face regions.")
-        src=snapshot(source_path,faces=source_faces,uv_set=uv_set)
-        dst=snapshot(target_path,faces=target_faces,uv_set=uv_set)
-        protected=[]
-        for name in before_state["meshes"]:
-            if name==target_path:
-                count=om.MFnMesh(_shape(name)).numPolygons
-                remaining=sorted(set(range(count))-set(range(count) if target_faces is None else target_faces))
-                if remaining:
-                    protected.append(snapshot(name,faces=remaining,uv_set=uv_set))
-            elif name==source_path:
-                if source_faces is not None:
-                    count=om.MFnMesh(_shape(name)).numPolygons
-                    remaining=sorted(set(range(count))-set(source_faces))
-                    if remaining:
-                        protected.append(snapshot(name,faces=remaining,uv_set=uv_set))
-            else:
-                protected.append(snapshot(name,uv_set=uv_set))
-        # For one combined mesh, source is already automatically protected by
-        # the core; remove it from the remaining region to avoid double reads.
-        if source_path==target_path:
-            protected=[]
-            for name in before_state["meshes"]:
-                if name!=target_path:
-                    protected.append(snapshot(name,uv_set=uv_set))
-                else:
-                    count=om.MFnMesh(_shape(name)).numPolygons
-                    remaining=sorted(set(range(count))-set(source_faces)-set(target_faces))
-                    if remaining:
-                        protected.append(snapshot(name,faces=remaining,uv_set=uv_set))
+        src, dst, protected = snapshot_regions(source, target, before_state["meshes"],
+            source_faces=source_faces, target_faces=target_faces, uv_set=uv_set)
         image,metadata,digest=read_png(texture_path,max_pixels=(settings or Settings()).max_pixels);context["texture_sha256"]=digest
         result=transfer(src,dst,protected,image,settings=settings,plane=plane,atlas_complete=True)
         views=None

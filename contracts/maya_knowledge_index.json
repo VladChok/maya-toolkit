@@ -343,6 +343,26 @@
         "local_squid_fixture": "DIAGNOSTIC_OVERLAPPING_UV"
       },
       "notes": "Different UV layouts, automatic candidate symmetry planes, exact mirrored topology, protected atlas masks, preview and explicit file-only publication. Maya verification is fixture-scoped; no GUI/material assignment or production claim."
+    },
+    {
+      "id": "MAYA-025",
+      "name": "UV Conflict Inspector",
+      "status": "IMPLEMENTED",
+      "source_recovered": false,
+      "maya_verified": true,
+      "source_path": "scripts/maya_toolkit/uv_conflict_inspector.py",
+      "tool_card": "docs/tools/MAYA-025-uv-conflict-inspector.md",
+      "skill_path": "skills/maya-uv-conflict-inspector/SKILL.md",
+      "test_path": "tests/test_uv_conflict_inspector.py",
+      "runtime_test_path": "tests/maya_uv_conflict_squid.py",
+      "validation_record": "tests/evidence/uv_conflict_inspector_squid.json",
+      "validation": {
+        "unit_tests": "PASS",
+        "maya_runtime": "VERIFIED_STANDALONE_SQUID",
+        "visual_qa": "REVIEWED_MAYA_GUI_VP2_SQUID_FOUR_VIEWS",
+        "production": "NOT_READY"
+      },
+      "notes": "Read-only atlas UV and base-level filter inspection. Pinned real fixture has a separate-copy one-UV repair."
     }
   ],
   "audit_path": "contracts/recovery_f_audit.json",

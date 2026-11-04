@@ -9,6 +9,10 @@ P01 has independent geometry tests and scoped Maya standalone evidence; it is
 
 ## Implemented tools
 
+- [MAYA-025 · UV Conflict Inspector](docs/tools/MAYA-025-uv-conflict-inspector.md)
+  measures shared texels, bilinear sampling and protected writes. The Squid
+  fixture includes a separate-copy repair and four reviewed Maya VP2 views.
+
 - [MAYA-024 — Mirror Texture Transfer](docs/tools/MAYA-024-mirror-texture-transfer.md):
   geometry-based BaseColor transfer, different UV layouts, immutable snapshots,
   conservative diagnostics, preview and explicit publication to a new file.

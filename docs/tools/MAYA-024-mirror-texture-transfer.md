@@ -99,6 +99,9 @@ plane, distance/normal bounds, source/mesh fingerprints, coverage and protected
 write counts. Do not publish a `DIAGNOSTIC` result or widen tolerances simply to
 remove a failure. Known original Squid fixture: subpixel target UV overlap is
 rejected; see [recorded evidence](../../tests/evidence/mirror_texture_transfer_p01.md).
+For complete overlap classification, or an exact pair with a single tip crossing
+the midplane, see [MAYA-025 and the Squid repair](MAYA-025-uv-conflict-inspector.md).
+The separate repaired asset has its own verification record.
 
 ## Validation and safe cancellation
 

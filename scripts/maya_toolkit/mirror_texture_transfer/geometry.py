@@ -25,8 +25,10 @@ class Settings:
     max_pixels: int = 4_194_304
     max_vertex_pairs: int = 4_000_000
     max_uv_pairs: int = 20_000_000
+    exact_crossing_pair: bool = False
 
     def validate(self):
+        require(type(self.exact_crossing_pair) is bool, "INVALID_SETTINGS", "Expected a Boolean proof mode.")
         require(np.isfinite(self.relative_tolerance) and 0 <= self.relative_tolerance <= 1e-4,
                 "INVALID_SETTINGS", "P01 symmetry tolerance must remain conservative.")
         require(np.isfinite(self.absolute_tolerance) and self.absolute_tolerance >= 0,
@@ -107,8 +109,9 @@ class Mesh:
         scale = max(float(np.ptp(v, axis=0).max()), 1e-12)
         require(np.all(area > scale * scale * 1e-14), "DEGENERATE_GEOMETRY", "Degenerate geometry triangle.", mesh=self.name)
         ua, ub = uv[:, 1]-uv[:, 0], uv[:, 2]-uv[:, 0]
-        require(np.all(np.abs(ua[:, 0]*ub[:, 1]-ua[:, 1]*ub[:, 0]) > 1e-14),
-                "DEGENERATE_UV", "Zero-area UV triangle.", mesh=self.name)
+        degenerate = np.flatnonzero(np.abs(ua[:, 0]*ub[:, 1]-ua[:, 1]*ub[:, 0]) <= 1e-14)
+        require(not len(degenerate), "DEGENERATE_UV", "Zero or numerically degenerate UV triangle.",
+                mesh=self.name, count=len(degenerate), triangles=degenerate[:64].tolist())
         n = self.corner_normals()
         require(n.shape == (len(t), 3, 3) and np.all(np.isfinite(n)),
                 "INVALID_NORMALS", "Malformed or nonfinite corner normals.", mesh=self.name)
@@ -132,7 +135,16 @@ def _match(source, target, plane, tolerance, settings):
     td = target.vertices @ n - offset
     separated = ((sd.max() <= tolerance and td.min() >= -tolerance) or
                  (td.max() <= tolerance and sd.min() >= -tolerance))
-    require(separated and abs(sd.mean()-td.mean()) > tolerance,
+    # A single tip may cross the centerline on an otherwise exact pair. Only
+    # the opt-in proof accepts this case, with bit-exact reflected positions
+    # and the same unique topology, winding and normal checks below.
+    crossed = not separated
+    depth_limit = np.ptp(np.r_[sd, td])*1e-4
+    single_tip = (sd.mean()*td.mean() < 0 and
+                  min((sd*np.sign(sd.mean())).min(), (td*np.sign(td.mean())).min()) >= -depth_limit and
+                  np.count_nonzero(sd*np.sign(sd.mean()) < -tolerance) == 1 and
+                  np.count_nonzero(td*np.sign(td.mean()) < -tolerance) == 1)
+    require((separated or (settings.exact_crossing_pair and single_tip)) and abs(sd.mean()-td.mean()) > tolerance,
             "PLANE_NOT_SEPARATING", "Plane does not separate the two regions.")
     require(len(source.vertices) == len(target.vertices), "TOPOLOGY_MISMATCH", "Different vertex counts.")
     require(len(source.vertices)*len(target.vertices) <= settings.max_vertex_pairs,
@@ -141,6 +153,9 @@ def _match(source, target, plane, tolerance, settings):
     distance = np.linalg.norm(points[:, None, :] - source.vertices[None, :, :], axis=2)
     mapping = distance.argmin(axis=1)
     error = distance[np.arange(len(mapping)), mapping]
+    if crossed:
+        require(np.array_equal(points, source.vertices[mapping]), "INEXACT_CROSSING_PAIR",
+                "The single-tip proof requires exactly mirrored positions for every vertex.")
     require(float(error.max()) <= tolerance, "ASYMMETRIC_GEOMETRY", "Reflected vertices exceed tolerance.",
             max_distance=float(error.max()), tolerance=tolerance)
     require(len(np.unique(mapping)) == len(mapping), "AMBIGUOUS_CORRESPONDENCE", "Vertex mapping is not bijective.")
@@ -182,7 +197,8 @@ def _match(source, target, plane, tolerance, settings):
     return np.array(ordered_uv), dict(normal=n.tolist(), offset=offset,
             max_vertex_distance=float(error.max()), tolerance=tolerance,
             max_normal_degrees=max(normal_angles), geometric_normal_fallback_triangles=fallback_triangles,
-            vertices=len(mapping), triangles=len(used))
+            vertices=len(mapping), triangles=len(used), exact_single_tip_proof=crossed,
+            crossing_depth_limit=float(depth_limit) if crossed else None)
 
 
 def correspondence(source, target, settings, plane=None):
@@ -216,7 +232,7 @@ def correspondence(source, target, settings, plane=None):
     return uv, report
 
 
-def _intersection_area(a, b):
+def intersection_polygon(a, b):
     """Convex triangle clipping; shared boundaries have zero area."""
     polygon = [p.copy() for p in a]
     u, v = b[1]-b[0], b[2]-b[0]
@@ -224,7 +240,7 @@ def _intersection_area(a, b):
     direction = 1 if signed > 0 else -1
     for i in range(3):
         if not polygon:
-            return 0.0
+            break
         p, q = b[i], b[(i+1) % 3]
         edge = q-p
         def side(x):
@@ -240,13 +256,16 @@ def _intersection_area(a, b):
                 clipped.append(current)
             previous, ps = current, cs
         polygon = clipped
-    if len(polygon) < 3:
+    return np.asarray(polygon).reshape(-1, 2)
+
+
+def polygon_area(p):
+    if len(p) < 3:
         return 0.0
-    p = np.asarray(polygon)
     return abs(float(np.sum(p[:, 0]*np.roll(p[:, 1], -1)-p[:, 1]*np.roll(p[:, 0], -1))))/2
 
 
-def check_overlap(a, b=None, budget=20_000_000, label="uv"):
+def overlap_pairs(a, b=None, budget=20_000_000):
     other = a if b is None else b
     require(len(a)*len(other) <= budget, "RESOURCE_LIMIT", "UV intersection budget exceeded.")
     lo, hi = other.min(axis=1), other.max(axis=1)
@@ -256,7 +275,13 @@ def check_overlap(a, b=None, budget=20_000_000, label="uv"):
         for j in candidates:
             if b is None and j <= i:
                 continue
-            area = _intersection_area(triangle, other[j])
+            polygon = intersection_polygon(triangle, other[j])
+            area = polygon_area(polygon)
             if area > 1e-12:
-                raise Diagnostic("OVERLAPPING_UV", "Positive-area UV overlap; refusing to guess.",
-                    region=label, triangle=i, other_triangle=int(j), intersection_area_uv=area)
+                yield i, int(j), polygon, area
+
+
+def check_overlap(a, b=None, budget=20_000_000, label="uv"):
+    for i, j, _, area in overlap_pairs(a, b, budget):
+        raise Diagnostic("OVERLAPPING_UV", "Positive-area UV overlap; refusing to guess.",
+                         region=label, triangle=i, other_triangle=j, intersection_area_uv=area)
