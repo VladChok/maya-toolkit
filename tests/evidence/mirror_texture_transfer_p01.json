@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "tool_id": "MAYA-024",
+  "review_date": "2026-11-04",
+  "base_commit": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+  "unit_tests": {
+    "status": "PASS",
+    "tests_run": 45,
+    "failures": 0,
+    "errors": 0,
+    "command": "python -m unittest discover -s tests -p \"test_*.py\" -v",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "maya_runtime": {
+    "maya_version": "2026",
+    "maya_api": 20260300,
+    "batch": true,
+    "python": "3.11.9 (tags/v3.11.9-dirty:de54cf5be37, Oct 18 2024, 09:47:19) [MSC v.1938 64 bit (AMD64)]",
+    "numpy": "1.26.4",
+    "pillow": "12.3.0",
+    "checks": [
+      {
+        "name": "different_uv_prepare",
+        "status": "PASS",
+        "issues": []
+      },
+      {
+        "name": "scene_geometry_uv_normals_materials_selection_unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "publish_new_copy",
+        "status": "PASS"
+      },
+      {
+        "name": "stale_geometry_rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "asymmetry_diagnostic",
+        "status": "PASS"
+      },
+      {
+        "name": "uv_overlap_diagnostic",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_material_diagnostic",
+        "status": "PASS"
+      },
+      {
+        "name": "unconnected_shading_group_diagnostic",
+        "status": "PASS"
+      },
+      {
+        "name": "combined_face_regions",
+        "status": "PASS",
+        "issues": []
+      },
+      {
+        "name": "local_asset_import",
+        "status": "PASS"
+      },
+      {
+        "name": "local_asset_expected_diagnostic",
+        "status": "PASS",
+        "issues": [
+          {
+            "code": "OVERLAPPING_UV",
+            "message": "Positive-area UV overlap; refusing to guess.",
+            "details": {
+              "region": "target:|squid_leg_l|squid_leg_lShape",
+              "triangle": 680,
+              "other_triangle": 881,
+              "intersection_area_uv": 4.2432001412517906e-08
+            }
+          }
+        ]
+      },
+      {
+        "name": "local_original_files_unchanged",
+        "status": "PASS"
+      }
+    ],
+    "status": "VERIFIED",
+    "visual_qa": "NOT_REVIEWED",
+    "production": "NOT_READY",
+    "local_asset_transfer_status": "DIAGNOSTIC"
+  },
+  "visual_qa": {
+    "status": "VERIFIED_SYNTHETIC_CPU_PREVIEWS_ONLY",
+    "reviewer": "Codex visual inspection",
+    "inspected": [
+      "Front.png",
+      "Back.png",
+      "Left_3-4.png",
+      "Right_3-4.png"
+    ],
+    "findings": "Synthetic target colors mirror the source in all four CPU BaseColor views; source is retained. Not a hand-painted character/material or Maya viewport acceptance.",
+    "maya_viewport": "NOT_VERIFIED",
+    "production_asset": "NOT_VERIFIED"
+  },
+  "skill_validation": {
+    "status": "PASS",
+    "validator": "skill-creator/scripts/quick_validate.py",
+    "note": "Executed with an existing local PyYAML package; no dependency installation or global skill installation."
+  },
+  "production": {
+    "status": "NOT_READY",
+    "reasons": [
+      "Target UV overlap blocks the original Squid fixture.",
+      "Maya GUI, intended renderer and production hand-painted asset acceptance remain unverified.",
+      "Asymmetric geometry, different triangle topology, UDIM and normal-map semantics are not supported in P01."
+    ]
+  },
+  "environment_warnings": [
+    "FBX standalone logged a frame-rate mismatch and missing time-display MEL helper.",
+    "Autodesk CER log write was unavailable; standalone checks and readback completed."
+  ],
+  "implementation_sha256": {
+    "scripts/maya_toolkit/__init__.py": "a39b9b1eba8e5d84fda995b55477c17efa50e2fff410e2fa6fd1efdb4eb1d249",
+    "scripts/maya_toolkit/mirror_texture_transfer/__init__.py": "1806d7c148aaf791951b8c8e781195235d12d9ee61f22ee6da8799561636f298",
+    "scripts/maya_toolkit/mirror_texture_transfer/__main__.py": "8bc035ebffd6bfe7fe1fd041dde51dd2c0e7a2b6028e824baf553bd7e7ac0242",
+    "scripts/maya_toolkit/mirror_texture_transfer/files.py": "73a8d5078ec0683f4a37a1b046a3c7b06225bd705b67af0d9d5e5ff3f078e99e",
+    "scripts/maya_toolkit/mirror_texture_transfer/geometry.py": "693187a0b00b9ed19f46b930c3969a51af71450a8c0f9a3ac57efa1d0245582b",
+    "scripts/maya_toolkit/mirror_texture_transfer/maya.py": "8f5e4884087b03ebe5fd1aa24d897b9ebebe5c2351634f00312c86f74a02b516",
+    "scripts/maya_toolkit/mirror_texture_transfer/review.py": "11e031a84b96bb16584ba241776238b241f63359e6cb2dff4a63380e4fc7ebd9",
+    "scripts/maya_toolkit/mirror_texture_transfer/transfer.py": "3ecf938a8f88e3cfa1286f501dea1438a275ebaec296aece22a5ae1c703b7662",
+    "tests/maya_runtime_smoke.py": "40d1ea1c904233acc27b6f7253ba010f6315abdbf3cb92aca65210d42636199b",
+    "tests/test_mirror_texture_transfer.py": "a9943c45c4a4d378ef9f3d51b5b3f42bb5edd55fa762bf46cf38267dab3b8d69",
+    "tests/test_tool_catalog.py": "f387d941b7cc30b8461b3411dadd9bb674d8aed96158351576c777464d9b35e4"
+  }
+}

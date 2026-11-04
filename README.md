@@ -3,7 +3,24 @@
 Private knowledge base and recovery workspace for Autodesk Maya tooling, scripting, Viewport 2.0 and V-Ray workflows.
 
 ## Current phase
-**RECOVERY_A — source inventory and provenance.** This repository is not yet a collection of verified production tools.
+Historical recovery catalog plus **P01 — Mirror Texture Transfer (draft)**.
+P01 has independent geometry tests and scoped Maya standalone evidence; it is
+**not production ready**. Historical recovery records retain their own statuses.
+
+## Implemented tools
+
+- [MAYA-024 — Mirror Texture Transfer](docs/tools/MAYA-024-mirror-texture-transfer.md):
+  geometry-based BaseColor transfer, different UV layouts, immutable snapshots,
+  conservative diagnostics, preview and explicit publication to a new file.
+- [Tool lifecycle](docs/architecture/TOOL-LIFECYCLE.md) and
+  [P01 design/source audit](docs/architecture/MIRROR-TEXTURE-TRANSFER-P01.md).
+- [Codex skill](skills/maya-mirror-texture-transfer/SKILL.md) and
+  [validation record](tests/evidence/mirror_texture_transfer_p01.md).
+
+Put `scripts/` on `PYTHONPATH` (Maya: on `sys.path`) or install this package.
+Core requires Python 3.10+ and NumPy; PNG I/O/review needs Pillow.
+Run `python -m unittest discover -s tests -p "test_*.py" -v` from repository root.
+See the tool card for Maya launch and disposable standalone runtime checks.
 
 ## Structure
 - `docs/architecture/` — technical designs and decisions
@@ -28,4 +45,6 @@ Private knowledge base and recovery workspace for Autodesk Maya tooling, scripti
 - [Candidate inventory](docs/recovery/INVENTORY.md)
 - [Registry](contracts/maya_knowledge_index.json)
 
-This initial catalogue consists of **leads from project conversation context**. No implementation source files have yet been confirmed or imported.
+The original recovery catalogue consists of historical leads and recovered source
+with separate evidence states. New implementations are registered alongside it;
+their tests do not promote unrelated recovered tools to VERIFIED.

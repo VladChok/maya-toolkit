@@ -1,0 +1,5 @@
+# Keep the raw-byte evidence hashes stable on Windows checkouts.
+scripts/**/*.py text eol=lf
+tests/**/*.py text eol=lf
+tests/evidence/*.json text eol=lf
+skills/**/SKILL.md text eol=lf
