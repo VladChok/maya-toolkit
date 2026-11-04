@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "id": "MAYA-025",
+      "role": "inspect",
+      "supported_issues": [
+        "MIRROR_REQUEST",
+        "WRITABLE_UV_OVERLAP",
+        "UNRESOLVED_SHARED_WRITE",
+        "CHECK_CANDIDATE"
+      ],
+      "preconditions": [
+        "named_pair",
+        "texture_available"
+      ],
+      "risk": "read_only",
+      "inputs": [
+        "whole asset scene",
+        "BaseColor",
+        "source and target",
+        "optional candidate"
+      ],
+      "outputs": [
+        "UV report"
+      ],
+      "verification": [
+        "scene_readback",
+        "input_sha256"
+      ],
+      "rollback": "Discard the report."
+    },
+    {
+      "id": "SQUID-UV-001",
+      "role": "fix",
+      "supported_issues": [
+        "WRITABLE_UV_OVERLAP",
+        "UNRESOLVED_SHARED_WRITE"
+      ],
+      "preconditions": [
+        "named_pair",
+        "texture_available",
+        "pinned_squid",
+        "original_conflict_signature"
+      ],
+      "risk": "reviewed_copy_edit",
+      "inputs": [
+        "isolated copy of pinned Squid",
+        "fresh original UV report",
+        "approved plan digest"
+      ],
+      "outputs": [
+        "reopened repaired Maya Binary copy"
+      ],
+      "verification": [
+        "one_uv_changed",
+        "protected_meshes_unchanged",
+        "fresh_uv_clear",
+        "rescan_model"
+      ],
+      "rollback": "Discard the new scene and reopen the original FBX."
+    },
+    {
+      "id": "MAYA-024",
+      "role": "fix",
+      "supported_issues": [
+        "MIRROR_REQUEST"
+      ],
+      "preconditions": [
+        "named_pair",
+        "texture_available",
+        "fresh_uv_clear"
+      ],
+      "risk": "new_preview",
+      "inputs": [
+        "isolated scene",
+        "source and target",
+        "original BaseColor"
+      ],
+      "outputs": [
+        "unassigned candidate PNG",
+        "transfer report"
+      ],
+      "verification": [
+        "full_coverage",
+        "candidate_sha256",
+        "protected_writes_zero",
+        "rescan_model"
+      ],
+      "rollback": "Discard the preview directory."
+    }
+  ]
+}

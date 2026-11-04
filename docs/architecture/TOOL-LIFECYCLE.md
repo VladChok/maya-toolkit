@@ -17,6 +17,8 @@ their current meaning; new tools use the same `contracts/maya_knowledge_index.js
 
 A tool's registry entry links these files and records independent validation
 dimensions. A successful unit suite cannot set `maya_runtime` or `visual_qa`.
+For agent execution, the catalog links the packaged [operation contracts](../../scripts/maya_toolkit/agent_inspector/tool_registry.json).
+The [P01 worker](AGENT-INSPECTOR-P01.md) executes only registered, compiled-in handlers.
 Maya standalone evidence is explicitly scoped to its fixtures; it does not
 prove GUI operation, a production renderer, all asset formats, or all Maya
 versions. `production_ready` stays false until the tool's acceptance criteria

@@ -14,3 +14,6 @@ image = ["Pillow>=9.4"]
 
 [tool.setuptools.packages.find]
 where = ["scripts"]
+
+[tool.setuptools.package-data]
+"maya_toolkit.agent_inspector" = ["tool_registry.json"]
