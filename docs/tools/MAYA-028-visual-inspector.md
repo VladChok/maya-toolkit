@@ -51,6 +51,48 @@ python -m maya_toolkit.visual_inspector --package capture-01/Visual --observatio
 
 ## Limits and validation
 
+### Comparing independent captures
+
+Each package keeps its own SHA-256 identity, even when two renders look alike. Verify each
+terminal Agent_Report and Package before comparing runs. Input hashes, camera matrices,
+render settings, technical inventory, material assignments and pass descriptors must match.
+In P03, changing the relative camera depth of two opaque Squid meshes in a disposable
+scene changed whether fresh Maya Software processes reproduced the same Front/Back
+pixels. An immediate rerender in the same scene was stable. Across processes a fixed
+scene and fixed camera parameters alone do not establish identical pixels.
+
+The capture worker creates one temporary shading engine per visible mesh and original
+material partition in sorted DAG-path order. It keeps that engine's face membership for
+all four native passes and switches its surface shader connection. Shader nodes and
+texture nodes remain shared. This avoids variable enumeration of several mesh members
+in a single diagnostic shading engine and preserves multi-material face assignments.
+The manifest records this layout in the scene settings. The Squid acceptance harness
+requires all 31 file hashes and the package ID to match across three fresh workers.
+
+For a calibrated asset and host, the offline release check accepts an external lock
+containing the ordered IDs of 3–64 independently captured reference packages. Freeze its
+SHA-256 before starting held-out runs. Retain the model, atlas, profile, Maya/Python and
+renderer build with the evidence. Use new references and a separate review after an input
+or environment change. Keep the prior lock when investigating an unexpected result.
+
+```text
+python tests/visual_repeat_gate.py --references ref01 ref02 ref03 --candidate new-run --lock reference-ids.json --lock-sha256 APPROVED_DIGEST
+```
+
+Give the run directories containing Agent_Report.json and Visual/. The gate checks all 31
+frames. Wireframe, material ID and UV layout must agree exactly in decoded RGBA across
+the references and candidate. For shaded, textured and normal passes, every candidate
+RGBA tuple must occur at the same coordinate in the same frame in at least one approved
+reference. PNG mode and decoded image metadata must agree. One unseen tuple gives
+REVIEW. Damaged packages, changed state and missing calibration give no equivalence.
+There is no percentage, channel-distance or image similarity threshold.
+
+WITHIN_REFERENCE_OBSERVATIONS describes the sampled population. It can admit a new
+combination of individually observed pixels and can flag a legitimate renderer outcome
+absent from calibration. It grants no artistic approval, no transfer of observations to
+another package ID, and no permission to repair. Uncalibrated assets can still be captured
+and reviewed individually. Beacon retains its exact-repeat regression check.
+
 P01 captures evaluated visible polygon meshes at one frame. The bounded inventory covers up to 256 meshes and 500,000 edges. Instancing, unsupported renderable surface types and empty frame readbacks can stop capture. UV diagnostics cover one tile. Unlit previews omit transparency, layered shading, procedural graphs, arbitrary UV transforms and the production renderer. Region labels come from the supplied observation. The matcher checks mesh identity and technical evidence, without predicting a pixel-level segmentation.
 
 The [acceptance runner](../../tests/visual_capture_acceptance.py) generates a two-atlas character, captures both atlases, reruns the sample independently, checks control differences per pass and exercises material-only capture. Pass `--squid` and `--texture` to include the real Squid. The [recorded evidence](../../tests/evidence/visual_inspector_p01.json) separates runtime reproducibility, the scoped Codex image review and production QA.
