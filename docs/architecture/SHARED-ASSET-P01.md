@@ -1,5 +1,7 @@
 # Shared Asset Contract P01
 
+The [normalized Clean Maya scene handoff](NORMALIZED-CLEAN-HANDOFF.md) extends this adapter with an independently verified native scene input to MAYA-026/027/028.
+
 Use this read-only file adapter between a Mesh Scout Clean Import job and the existing MAYA-026/027/028 workers. It covers one static GLB, one mesh, one material and one local BaseColor PNG from the P09 converter. The repair registry and the original receipt retain their own contracts.
 
 1. From a trusted job, record SHA-256 for the original disk receipt, GLB, working GLB, FBX, material manifest, weld report and PNG. Store those seven relative paths in a local manifest's `pins` map. Also record `job_id`, `source_provenance`, `bridge_source`, `toolkit_base`, `mayapy_sha256` and `maya_exe_sha256`. Keep the manifest's own digest separately. Preserve the job at `<private-root>/intake/<job UUID>/`.

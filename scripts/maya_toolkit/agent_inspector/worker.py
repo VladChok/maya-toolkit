@@ -92,9 +92,16 @@ def inspect_and_run(args, out, stage, report):
     inputs = dict(hashes, source=args.source, target=args.target)
     report["inputs"] = inputs
     try:
-        if args.model.suffix.lower() != ".fbx":
-            raise ValueError("P01 reads FBX models")
-        model_copy = stage/"asset.fbx"
+        native = getattr(args, "clean_contract_sha256", None)
+        if native:
+            from .. import clean_handoff
+            if (args.model.suffix.lower() != ".mb" or args.source or args.target or args.texture or args.history
+                    or not getattr(args, "qa_root", None)):
+                raise ValueError("HOLD_UNSUPPORTED_CLEAN_REQUEST")
+            inputs["clean_contract_sha256"] = native
+        elif args.model.suffix.lower() != ".fbx":
+            raise ValueError("A native scene requires the independently pinned Clean handoff")
+        model_copy = stage/("asset.mb" if native else "asset.fbx")
         shutil.copyfile(paths["model"], model_copy)
         texture = None
         if "texture" in paths:
@@ -102,8 +109,11 @@ def inspect_and_run(args, out, stage, report):
             shutil.copyfile(paths["texture"], texture)
         if sha256(model_copy) != hashes["model"] or (texture and sha256(texture) != hashes["texture"]):
             raise ValueError("Input changed during staging")
-        cmds.loadPlugin("fbxmaya", quiet=True)
-        cmds.file(str(model_copy), i=True, type="FBX", executeScriptNodes=False, ignoreVersion=True)
+        if native:
+            report["clean_handoff"] = clean_handoff.open_verified(paths["model"],model_copy,native,args.qa_root)
+        else:
+            cmds.loadPlugin("fbxmaya", quiet=True)
+            cmds.file(str(model_copy), i=True, type="FBX", executeScriptNodes=False, ignoreVersion=True)
         report["phases"].append("INSPECT")
         model = scan_scene(paths["model"].parent)
         report["model_scan"] = model
@@ -224,6 +234,9 @@ def inspect_and_run(args, out, stage, report):
                 raise ValueError("Output changed after verification")
         report.update(status="TECHNICALLY_VERIFIED", technical_validation="VERIFIED_THIS_RUN", verified_outputs=outputs)
     finally:
+        if getattr(args, "clean_contract_sha256", None):
+            from ..clean_handoff import custody
+            custody(paths["model"].parent,args.clean_contract_sha256)
         report["originals_unchanged"] = all(path.is_file() and sha256(path)==hashes[k] for k,path in paths.items())
         if not report["originals_unchanged"]:
             raise ValueError("An input changed during this run")
