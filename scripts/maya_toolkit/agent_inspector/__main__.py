@@ -1,0 +1,32 @@
+"""Run under mayapy in a fresh process. Dry-run is the default."""
+import argparse
+import json
+from pathlib import Path
+from .worker import run
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path, help="New directory")
+    parser.add_argument("--texture", type=Path)
+    parser.add_argument("--source", help="Painted mesh")
+    parser.add_argument("--target", help="Opposite writable mesh")
+    parser.add_argument("--history", type=Path, help="Optional historical MAYA-025 report for comparison")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--apply", action="store_true", help="Execute the registered copy-only plan")
+    modes.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--approve-plan", help="Confirm the exact digest shown by the dry-run for a reviewed edit")
+    args = parser.parse_args()
+    import maya.standalone
+    maya.standalone.initialize(name="python")
+    try:
+        report = run(args)
+        print(json.dumps(dict(status=report["status"], plan=report.get("plan"), failure=report.get("failure"))))
+        return 0 if report["status"] in {"DRY_RUN","TECHNICALLY_VERIFIED","INSPECTION_ONLY"} else 2
+    finally:
+        maya.standalone.uninitialize()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

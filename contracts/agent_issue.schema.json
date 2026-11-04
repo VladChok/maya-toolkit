@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Maya agent inspection issue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "domain",
+    "severity",
+    "subject",
+    "origin",
+    "message",
+    "evidence"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain": {
+      "enum": [
+        "geometry",
+        "uv",
+        "materials_textures",
+        "names",
+        "pivots_transforms",
+        "execution"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "blocker",
+        "review"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "enum": [
+        "live",
+        "historical"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "base_commit": "e3871693bec2760ecb183427259d3acae69061fe",
+  "tool_id": "MAYA-026",
+  "maya_api": 20260300,
+  "synthetic": {
+    "maya_api": 20260300,
+    "detected": [
+      "DEFAULT_OBJECT_NAME",
+      "DEGENERATE_GEOMETRY",
+      "DEGENERATE_UV",
+      "EXTERNAL_PIVOT",
+      "MISSING_MATERIAL",
+      "MISSING_TEXTURE_FILE",
+      "SINGULAR_TRANSFORM"
+    ],
+    "domains": [
+      "geometry",
+      "uv",
+      "materials_textures",
+      "names",
+      "pivots_transforms"
+    ],
+    "meshes": 4,
+    "status": "VERIFIED_THIS_RUN"
+  },
+  "dry_run": "DRY_RUN",
+  "stale_plan": "CONFIRMATION_REQUIRED",
+  "fresh_execution": "TECHNICALLY_VERIFIED",
+  "original_sha256": {
+    "fbx": "33dd8946563c4cd5da9928790cc6f765e450f40e889f3020d29c51dc72e72a32",
+    "texture": "ecd0921bcb8d44f08208114e574289dbbfb6e911c3758ba9dbac0c4b96003b68"
+  },
+  "originals_unchanged": true,
+  "plan": {
+    "steps": [
+      "SQUID-UV-001",
+      "MAYA-024"
+    ],
+    "operations": [
+      {
+        "id": "SQUID-UV-001",
+        "risk": "reviewed_copy_edit",
+        "inputs": [
+          "isolated copy of pinned Squid",
+          "fresh original UV report",
+          "approved plan digest"
+        ],
+        "outputs": [
+          "reopened repaired Maya Binary copy"
+        ],
+        "preconditions": [
+          "named_pair",
+          "texture_available",
+          "pinned_squid",
+          "original_conflict_signature"
+        ],
+        "verification": [
+          "one_uv_changed",
+          "protected_meshes_unchanged",
+          "fresh_uv_clear",
+          "rescan_model"
+        ],
+        "rollback": "Discard the new scene and reopen the original FBX."
+      },
+      {
+        "id": "MAYA-024",
+        "risk": "new_preview",
+        "inputs": [
+          "isolated scene",
+          "source and target",
+          "original BaseColor"
+        ],
+        "outputs": [
+          "unassigned candidate PNG",
+          "transfer report"
+        ],
+        "preconditions": [
+          "named_pair",
+          "texture_available",
+          "fresh_uv_clear"
+        ],
+        "verification": [
+          "full_coverage",
+          "candidate_sha256",
+          "protected_writes_zero",
+          "rescan_model"
+        ],
+        "rollback": "Discard the preview directory."
+      }
+    ],
+    "reason": null,
+    "requires_confirmation": true,
+    "id": "060f9efb2cef7745885c5f61c76b81d1d1dc4fe4aeff2c39ceade6b2be93dc91",
+    "status": "PLANNED"
+  },
+  "historical_report_sha256": "127c74b1cc4e4713e1c6769ed22b4ca472634cb3d83c28fce93c333f492be924",
+  "historical_comparison": "Matched on fresh import; supplied only as reference. No previous candidate or scene was input.",
+  "mesh_count": 12,
+  "actions": [
+    {
+      "tool": "SQUID-UV-001",
+      "verification": "VERIFIED_THIS_RUN",
+      "required": [
+        "one_uv_changed",
+        "protected_meshes_unchanged",
+        "fresh_uv_clear",
+        "rescan_model"
+      ],
+      "readback": {
+        "saved_copy_reopened": true,
+        "protected_meshes_unchanged": 11,
+        "target_geometry_normals_materials_unchanged": true,
+        "uv_id": 424,
+        "triangles": [
+          680,
+          681,
+          886
+        ],
+        "before_uv": [
+          0.8370699286460876,
+          0.582365095615387
+        ],
+        "after_uv": [
+          0.8368000984191895,
+          0.5822509527206421
+        ],
+        "displacement_texels": 0.3000109456966272,
+        "winding_preserved": true,
+        "uv_assignments_unchanged": true
+      },
+      "checks": {
+        "one_uv_changed": true,
+        "protected_meshes_unchanged": true,
+        "fresh_uv_clear": true,
+        "rescan_model": true
+      }
+    },
+    {
+      "tool": "MAYA-024",
+      "verification": "VERIFIED_THIS_RUN",
+      "required": [
+        "full_coverage",
+        "candidate_sha256",
+        "protected_writes_zero",
+        "rescan_model"
+      ],
+      "metrics": {
+        "target_texels": 79277,
+        "covered_texels": 79277,
+        "uncovered_texels": 0,
+        "changed_texels": 81665,
+        "changed_surface_texels": 71232,
+        "padding_texels": 10469,
+        "protected_changed_texels": 0,
+        "outside_scope_changed_texels": 0,
+        "alpha_changed_texels": 0
+      },
+      "writes": {
+        "changed": 81665,
+        "changed_surface": 71232,
+        "changed_gutter": 10433,
+        "protected_centers": 0,
+        "protected_filter": 0,
+        "outside_scope": 0,
+        "alpha": 0
+      },
+      "checks": {
+        "full_coverage": true,
+        "candidate_sha256": true,
+        "protected_writes_zero": true,
+        "rescan_model": true
+      }
+    }
+  ],
+  "verified_outputs": {
+    "Squid_UV_Repaired.mb": "5407922881d1871f80c11902baeb988a135e9b1c1291425bc6cffd7fce27842f",
+    "preview/BaseColor_Preview.png": "1a4fc37752846dc85f9315831a786529de9d2277f18e54550a4947a904e92382"
+  },
+  "visual_qa": "NOT_VERIFIED",
+  "production": "NOT_READY",
+  "unit_tests": {
+    "status": "PASS",
+    "tests_run": 73,
+    "failures": 0,
+    "errors": 0
+  },
+  "legacy_maya025_entrypoint": "Re-executed in standalone; reopened copy passed its original assertions and candidate checksum matched.",
+  "runtime_notes": [
+    "FBX import warned of the scene time unit and a missing display-only MEL helper. Neither prevented import or readback."
+  ],
+  "residual_issues": {
+    "EXTERNAL_PIVOT": 20,
+    "UV_STACK_REVIEW": 1
+  }
+}

@@ -3,11 +3,16 @@
 Private knowledge base and recovery workspace for Autodesk Maya tooling, scripting, Viewport 2.0 and V-Ray workflows.
 
 ## Current phase
-Historical recovery catalog plus **P01 — Mirror Texture Transfer (draft)**.
+Historical recovery catalog plus **Mirror Texture Transfer, UV Conflict Inspector
+and the Agent Inspector P01 (draft)**.
 P01 has independent geometry tests and scoped Maya standalone evidence; it is
 **not production ready**. Historical recovery records retain their own statuses.
 
 ## Implemented tools
+
+- [MAYA-026 · Agent Inspector](docs/tools/MAYA-026-agent-inspector.md)
+  runs model inspection, contract-based planning, copy-only actions and postchecks
+  in a disposable Maya process. See the [agent architecture](docs/architecture/AGENT-INSPECTOR-P01.md).
 
 - [MAYA-025 · UV Conflict Inspector](docs/tools/MAYA-025-uv-conflict-inspector.md)
   measures shared texels, bilinear sampling and protected writes. The Squid
