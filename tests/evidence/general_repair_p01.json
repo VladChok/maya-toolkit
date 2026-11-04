@@ -1,0 +1,768 @@
+{
+  "tool": "MAYA-027",
+  "base_sha": "0ab6455a935216d4af469680c2b6ada7255eb5c0",
+  "maya_api": 20260300,
+  "fixture_count": 7,
+  "case_results": {
+    "offset_bracket_dry": {
+      "status": "DRY_RUN",
+      "tools": [
+        "MAYA-027-TRS",
+        "MAYA-027-PIVOT",
+        "MAYA-027-NAME"
+      ],
+      "original_sha256": "1388671ced84587fd492837f492ed15f5b17b705d9e2585cb441a8f99ccb1acf",
+      "refusals": [],
+      "uv": []
+    },
+    "stale_approval": {
+      "status": "CONFIRMATION_REQUIRED",
+      "tools": [
+        "MAYA-027-TRS",
+        "MAYA-027-PIVOT",
+        "MAYA-027-NAME"
+      ],
+      "original_sha256": "1388671ced84587fd492837f492ed15f5b17b705d9e2585cb441a8f99ccb1acf",
+      "refusals": [],
+      "uv": []
+    },
+    "offset_bracket": {
+      "status": "TECHNICALLY_VERIFIED",
+      "tools": [
+        "MAYA-027-TRS",
+        "MAYA-027-PIVOT",
+        "MAYA-027-NAME"
+      ],
+      "original_sha256": "1388671ced84587fd492837f492ed15f5b17b705d9e2585cb441a8f99ccb1acf",
+      "refusals": [],
+      "uv": [],
+      "copy_sha256": "092ebc5780e74d59da2911b5ae78efbed61a52ce9df320ba07f291382779877e",
+      "post_scan_issues": [],
+      "max_reopened_world_component_error": 1.6841001659884114e-07,
+      "actions": [
+        {
+          "tool": "MAYA-027-TRS",
+          "issues": [
+            "NONIDENTITY_TRS"
+          ],
+          "changed_components": {
+            "transform_uuid": "36E87B58-4B5E-9CD5-AF04-97B12E4B20A4",
+            "path_before": "|pCube47",
+            "path_after": "|pCube47",
+            "renamed": false,
+            "attributes": [
+              "translate",
+              "rotate",
+              "scale",
+              "rotatePivot",
+              "scalePivot"
+            ],
+            "mesh": "|pCube47|pCube47Shape",
+            "local_vertices_changed": 8,
+            "first_vertex_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "checks": {
+            "component_postcondition": true,
+            "world_mesh_and_bounds": true,
+            "topology_uv_materials": true,
+            "dag_and_connections": true,
+            "saved_scene_readback": true
+          },
+          "before": {
+            "trs": {
+              "translate": [
+                3.0,
+                1.0,
+                -2.0
+              ],
+              "rotate": [
+                0.0,
+                29.999999999999996,
+                0.0
+              ],
+              "scale": [
+                2.0,
+                2.0,
+                2.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                3.0,
+                1.0,
+                -2.0
+              ],
+              "scale": [
+                3.0,
+                1.0,
+                -2.0
+              ]
+            },
+            "bounds": [
+              8.562177826491071,
+              4.0,
+              -7.3660254037844375,
+              11.294228634059948,
+              6.0,
+              -4.633974596215562
+            ]
+          },
+          "after": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                3.0,
+                1.0,
+                -2.0
+              ],
+              "scale": [
+                3.0,
+                1.0,
+                -2.0
+              ]
+            },
+            "bounds": [
+              8.562177658081055,
+              4.0,
+              -7.366025447845459,
+              11.294228553771973,
+              6.0,
+              -4.633974552154541
+            ]
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "verification": "VERIFIED_THIS_RUN",
+          "rollback": "Discard the repaired scene and reopen the original FBX."
+        },
+        {
+          "tool": "MAYA-027-PIVOT",
+          "issues": [
+            "EXTERNAL_PIVOT",
+            "EXTERNAL_PIVOT"
+          ],
+          "changed_components": {
+            "transform_uuid": "36E87B58-4B5E-9CD5-AF04-97B12E4B20A4",
+            "path_before": "|pCube47",
+            "path_after": "|pCube47",
+            "renamed": false,
+            "attributes": [
+              "rotatePivot",
+              "scalePivot"
+            ],
+            "mesh": "|pCube47|pCube47Shape",
+            "local_vertices_changed": 0,
+            "first_vertex_indices": []
+          },
+          "checks": {
+            "component_postcondition": true,
+            "world_mesh_and_bounds": true,
+            "topology_uv_materials": true,
+            "dag_and_connections": true,
+            "saved_scene_readback": true
+          },
+          "before": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                3.0,
+                1.0,
+                -2.0
+              ],
+              "scale": [
+                3.0,
+                1.0,
+                -2.0
+              ]
+            },
+            "bounds": [
+              8.562177658081055,
+              4.0,
+              -7.366025447845459,
+              11.294228553771973,
+              6.0,
+              -4.633974552154541
+            ]
+          },
+          "after": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                9.92820323027551,
+                5.0,
+                -6.0
+              ],
+              "scale": [
+                9.92820323027551,
+                5.0,
+                -6.0
+              ]
+            },
+            "bounds": [
+              8.562177658081055,
+              4.0,
+              -7.366025447845459,
+              11.294228553771973,
+              6.0,
+              -4.633974552154541
+            ]
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "verification": "VERIFIED_THIS_RUN",
+          "rollback": "Discard the repaired scene and reopen the original FBX."
+        },
+        {
+          "tool": "MAYA-027-NAME",
+          "issues": [
+            "DEFAULT_OBJECT_NAME"
+          ],
+          "changed_components": {
+            "transform_uuid": "36E87B58-4B5E-9CD5-AF04-97B12E4B20A4",
+            "path_before": "|pCube47",
+            "path_after": "|mesh_cube_47_02",
+            "renamed": true,
+            "attributes": [],
+            "mesh": "|mesh_cube_47_02|pCube47Shape",
+            "local_vertices_changed": 0,
+            "first_vertex_indices": []
+          },
+          "checks": {
+            "component_postcondition": true,
+            "world_mesh_and_bounds": true,
+            "topology_uv_materials": true,
+            "dag_and_connections": true,
+            "saved_scene_readback": true
+          },
+          "before": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                9.92820323027551,
+                5.0,
+                -6.0
+              ],
+              "scale": [
+                9.92820323027551,
+                5.0,
+                -6.0
+              ]
+            },
+            "bounds": [
+              8.562177658081055,
+              4.0,
+              -7.366025447845459,
+              11.294228553771973,
+              6.0,
+              -4.633974552154541
+            ]
+          },
+          "after": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                9.92820323027551,
+                5.0,
+                -6.0
+              ],
+              "scale": [
+                9.92820323027551,
+                5.0,
+                -6.0
+              ]
+            },
+            "bounds": [
+              8.562177658081055,
+              4.0,
+              -7.366025447845459,
+              11.294228553771973,
+              6.0,
+              -4.633974552154541
+            ]
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "verification": "VERIFIED_THIS_RUN",
+          "rollback": "Discard the repaired scene and reopen the original FBX."
+        }
+      ]
+    },
+    "raised_cap_dry": {
+      "status": "DRY_RUN",
+      "tools": [
+        "MAYA-027-PIVOT"
+      ],
+      "original_sha256": "97868f434fb2967b5057fa86fd9bcc9e43a6a120704b4753efec543e3f843888",
+      "refusals": [],
+      "uv": []
+    },
+    "raised_cap": {
+      "status": "TECHNICALLY_VERIFIED",
+      "tools": [
+        "MAYA-027-PIVOT"
+      ],
+      "original_sha256": "97868f434fb2967b5057fa86fd9bcc9e43a6a120704b4753efec543e3f843888",
+      "refusals": [],
+      "uv": [],
+      "copy_sha256": "ddbb1d79ee43e9ef512f572e18b6b18ae1a8b97c23eea811b94fc2536ac3d219",
+      "post_scan_issues": [],
+      "max_reopened_world_component_error": 0.0,
+      "actions": [
+        {
+          "tool": "MAYA-027-PIVOT",
+          "issues": [
+            "EXTERNAL_PIVOT",
+            "EXTERNAL_PIVOT"
+          ],
+          "changed_components": {
+            "transform_uuid": "84CCD4D1-437F-88DD-9ED0-C0914961F365",
+            "path_before": "|CapHousing",
+            "path_after": "|CapHousing",
+            "renamed": false,
+            "attributes": [
+              "rotatePivot",
+              "scalePivot"
+            ],
+            "mesh": "|CapHousing|CapHousingShape",
+            "local_vertices_changed": 0,
+            "first_vertex_indices": []
+          },
+          "checks": {
+            "component_postcondition": true,
+            "world_mesh_and_bounds": true,
+            "topology_uv_materials": true,
+            "dag_and_connections": true,
+            "saved_scene_readback": true
+          },
+          "before": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "bounds": [
+              -1.000000238418579,
+              4.0,
+              -1.0000004768371582,
+              1.0,
+              6.0,
+              1.0000001192092896
+            ]
+          },
+          "after": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                -1.1920928955078125e-07,
+                4.0,
+                -1.7881393432617188e-07
+              ],
+              "scale": [
+                -1.1920928955078125e-07,
+                4.0,
+                -1.7881393432617188e-07
+              ]
+            },
+            "bounds": [
+              -1.000000238418579,
+              4.0,
+              -1.0000004768371582,
+              1.0,
+              6.0,
+              1.0000001192092896
+            ]
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "verification": "VERIFIED_THIS_RUN",
+          "rollback": "Discard the repaired scene and reopen the original FBX."
+        }
+      ]
+    },
+    "duplicate_retainers_dry": {
+      "status": "DRY_RUN",
+      "tools": [
+        "MAYA-027-NAME"
+      ],
+      "original_sha256": "cbf55dac029bd953c941200c339dd72e837e5179e21caec98c226e2333f95f47",
+      "refusals": [],
+      "uv": []
+    },
+    "duplicate_retainers": {
+      "status": "TECHNICALLY_VERIFIED",
+      "tools": [
+        "MAYA-027-NAME"
+      ],
+      "original_sha256": "cbf55dac029bd953c941200c339dd72e837e5179e21caec98c226e2333f95f47",
+      "refusals": [],
+      "uv": [],
+      "copy_sha256": "9f8a48f2e25eb19bd9162b4cdde9ad3013af97e9f3d56671fc4033ab449b1062",
+      "post_scan_issues": [],
+      "max_reopened_world_component_error": 0.0,
+      "actions": [
+        {
+          "tool": "MAYA-027-NAME",
+          "issues": [
+            "DUPLICATE_SHORT_NAME"
+          ],
+          "changed_components": {
+            "transform_uuid": "64672DE9-4094-C5CD-16CD-0E8F2E47D0D4",
+            "path_before": "|starboardAssembly|retainer",
+            "path_after": "|starboardAssembly|retainer_02",
+            "renamed": true,
+            "attributes": [],
+            "mesh": "|starboardAssembly|retainer_02|retainerShape",
+            "local_vertices_changed": 0,
+            "first_vertex_indices": []
+          },
+          "checks": {
+            "component_postcondition": true,
+            "world_mesh_and_bounds": true,
+            "topology_uv_materials": true,
+            "dag_and_connections": true,
+            "saved_scene_readback": true
+          },
+          "before": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "bounds": [
+              -0.5,
+              -0.5,
+              -0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          "after": {
+            "trs": {
+              "translate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "pivots": {
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "bounds": [
+              -0.5,
+              -0.5,
+              -0.5,
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "verification": "VERIFIED_THIS_RUN",
+          "rollback": "Discard the repaired scene and reopen the original FBX."
+        }
+      ]
+    },
+    "animated_plate": {
+      "status": "BLOCKED",
+      "tools": [],
+      "original_sha256": "7430e17a7d076d90e7011b9994745e7eb89934352696007d058c06dd1684d0ed",
+      "refusals": [
+        {
+          "subject": "|drivenPlate",
+          "tool": "MAYA-027-TRS",
+          "issues": [
+            "NONIDENTITY_TRS"
+          ],
+          "reasons": [
+            "ANIMATION_OR_RIG_IN_SCENE",
+            "CONNECTED_TRANSFORM",
+            "static_leaf"
+          ]
+        }
+      ],
+      "uv": []
+    },
+    "skinned_plate": {
+      "status": "BLOCKED",
+      "tools": [],
+      "original_sha256": "5ec8cdfa6d30825e622eee69c7984aa6c839b97525e22a40c7af0ac756dc27a1",
+      "refusals": [
+        {
+          "subject": "|pCube68",
+          "tool": "MAYA-027-NAME",
+          "issues": [
+            "DEFAULT_OBJECT_NAME"
+          ],
+          "reasons": [
+            "ANIMATION_OR_RIG_IN_SCENE",
+            "NOT_A_SINGLE_LEAF_MESH",
+            "static_leaf"
+          ]
+        }
+      ],
+      "uv": []
+    },
+    "nonuniform_block": {
+      "status": "BLOCKED",
+      "tools": [],
+      "original_sha256": "efa6639b0c02b5342ab91d6767fe6b69d527f95aea0f7095c4976eff0473322a",
+      "refusals": [
+        {
+          "subject": "|ellipticBlock",
+          "tool": "MAYA-027-TRS",
+          "issues": [
+            "NONIDENTITY_TRS"
+          ],
+          "reasons": [
+            "simple_uniform_trs"
+          ]
+        }
+      ],
+      "uv": []
+    },
+    "uv_flat": {
+      "status": "INSPECTION_ONLY",
+      "tools": [],
+      "original_sha256": "b219f1b58f5c59fb65f7afad42c5e1bf20b282df0e934f7d01767a66a7f44a35",
+      "refusals": [],
+      "uv": [
+        {
+          "tool": "MAYA-027-UV-PLAN",
+          "subject": "|insetPanel|insetPanelShape",
+          "changed_components": [],
+          "checks": {
+            "read_only": true
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "rollback": "Discard proposal.",
+          "status": "CANDIDATE_FOR_REVIEW",
+          "executable": false,
+          "vertex": 1,
+          "before_uv": [
+            0.5,
+            0.20000000298023224
+          ],
+          "after_uv": [
+            0.4921875,
+            0.20000000298023224
+          ],
+          "triangles": [
+            0
+          ],
+          "resolution": [
+            64,
+            64
+          ],
+          "proof": "Identical RGBA across both base-level bilinear footprints per affected triangle.",
+          "maya_uv_id": 1
+        }
+      ]
+    },
+    "uv_painted": {
+      "status": "BLOCKED",
+      "tools": [],
+      "original_sha256": "b219f1b58f5c59fb65f7afad42c5e1bf20b282df0e934f7d01767a66a7f44a35",
+      "refusals": [],
+      "uv": [
+        {
+          "tool": "MAYA-027-UV-PLAN",
+          "subject": "|insetPanel|insetPanelShape",
+          "changed_components": [],
+          "checks": {
+            "read_only": true
+          },
+          "visual_qa": "NOT_VERIFIED",
+          "rollback": "Discard proposal.",
+          "status": "REFUSED",
+          "reason": "PAINT_EQUIVALENCE_UNPROVEN",
+          "executable": false
+        }
+      ]
+    }
+  },
+  "visual_qa": "NOT_VERIFIED",
+  "production": "NOT_READY",
+  "legacy_agent_regression": {
+    "asset": "Squid",
+    "dry_run": "DRY_RUN",
+    "stale_plan": "CONFIRMATION_REQUIRED",
+    "fresh_execution": "TECHNICALLY_VERIFIED",
+    "candidate_sha256": "1a4fc37752846dc85f9315831a786529de9d2277f18e54550a4947a904e92382"
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "total": 81,
+    "python": "3.12.14",
+    "failures": 0,
+    "errors": 0
+  }
+}

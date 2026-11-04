@@ -55,6 +55,11 @@ def write_summary(out, report):
         intent = report["plan"]
         lines.extend(["", "Plan: " + (" -> ".join(intent["steps"]) or intent["reason"] or "inspection only"),
                       "Plan digest: " + intent["id"]])
+        for refusal in intent.get("refusals", []):
+            lines.append(f"Refused {refusal['subject']}: {', '.join(refusal['reasons'])}.")
+        for proposal in intent.get("uv_plans", []):
+            lines.append(f"UV analysis of {proposal['subject']}: {proposal['status']}. "
+                         + proposal.get("reason", proposal.get("proof", "")))
     for label in ("issues_before", "issues_after"):
         if label in report:
             counts = Counter(i["code"] for i in report[label])
@@ -101,9 +106,10 @@ def inspect_and_run(args, out, stage, report):
         model = scan_scene(paths["model"].parent)
         report["model_scan"] = model
         findings = list(model["issues"])
+        image = None
         if texture:
             try:
-                read_png(texture)
+                image, _, _ = read_png(texture)
             except (Diagnostic, ValueError, OSError) as exc:
                 findings.append(policy.issue("INVALID_BASECOLOR", "materials_textures", "BaseColor", str(exc)))
         pair = bool(args.source and args.target and args.source != args.target)
@@ -124,6 +130,10 @@ def inspect_and_run(args, out, stage, report):
                                              "Historical evidence does not match this run."))
         report["phases"].extend(["ISSUE", "PLAN"])
         report["issues_before"] = findings + uv_issues(uv, args.target, "live")
+        if getattr(args, "general_repair", False):
+            from .general_repair import execute
+            execute(args, out, stage, report, inputs, model_copy, texture, image, findings)
+            return
         intent = policy.plan(inputs, findings, uv)
         report["plan"] = intent
         if intent["status"] != "PLANNED":

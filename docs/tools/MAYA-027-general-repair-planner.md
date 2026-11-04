@@ -1,0 +1,29 @@
+# MAYA-027 · General Repair Planner
+
+Use this mode of the MAYA-026 standalone worker to inspect an unfamiliar local FBX and plan repairs for static polygon meshes. Selection uses live findings, scene properties and the packaged [operation registry](../../scripts/maya_toolkit/agent_inspector/tool_registry.json). The general handlers have no asset names, expected triangle IDs or fixture hashes. The operator selects a pivot policy and approves a concrete plan.
+
+Put `scripts/` on Maya's `PYTHONPATH` and run each invocation in a new standalone process. Use different output directories. The first command emits an object-level plan with proposed names, numeric world-space pivots, risks, required checks and a digest.
+
+```text
+mayapy -m maya_toolkit.agent_inspector --model bracket.fbx --general-repair --pivot-strategy bounds-center --dry-run --output plan-01
+mayapy -m maya_toolkit.agent_inspector --model bracket.fbx --general-repair --pivot-strategy bounds-center --apply --approve-plan DIGEST_FROM_PLAN --output run-01
+```
+
+Add `--texture BaseColor.png` to evaluate a UV candidate against supplied paint. The existing mirror operation uses its own invocation with explicit source and target. The general mode runs in the same staged-input worker, with the existing registry selection, authorization, verification and original-file hash checks.
+
+| Operation | When selected | What the worker checks |
+|---|---|---|
+| MAYA-027-NAME | Default primitive name, nonportable ASCII name or duplicate short transform name | A deterministic globally free name, case-insensitive collision avoidance, exact intended path after rename, stable shape name, UUIDs, hierarchy and DG links. For duplicate portable names the first sorted path retains the name. |
+| MAYA-027-TRS | Local translation, rotation or scale differs from identity | Static root transform, one mesh, positive uniform scale, zero shear/rotate-axis, identity offset-parent matrix and supported constant shading. After freezing, channels and world matrix must be identity, world points, normals, original pivots and bounds must agree. |
+| MAYA-027-PIVOT | An external rotate or scale pivot and an explicit alignment policy | Both pivots are moved with compensation. The selected target is the world bounds center or the center of the bottom face on Maya's current up axis. Bounds, world geometry and matrix are checked. The default policy `keep` preserves pivots. |
+| MAYA-027-UV-PLAN | Positive-area overlap reported by the existing inspector | Test local moves of a boundary UV coordinate by 0.25, 0.5 or 1 texel along one axis. A proposal needs valid winding, a unique Maya UV ID, complete removal of the mesh's overlaps and no intersection of affected triangles with other protected meshes. |
+
+**Scope of equivalence.** The worker compares every evaluated mesh before and after each edit. It checks polygon and triangle indices, UV values and assignments, normal locks, material assignments, world vertices and face-corner normals, world bounds, transform and shape identities, parent identities and plug connections incident to each mesh and owner. It checks unedited TRS and pivots independently. The saved copy is reopened and rescanned. Cumulative world geometry error is checked against the original import, with an absolute tolerance of 0.00001 cm for positions and 0.00001 for normal components. Non-mesh DAG paths, other transform matrices, playback time, units, up axis and locatable file texture identities are checked before publication.
+
+**Limits of automation.** Eligibility is conservative. Animation, joints, skin, constraints, expressions, ambiguous dependencies, construction history, namespaces, references and locked/connected objects can prevent execution. TRS repair supports simple static root meshes with constant Lambert, Phong, Blinn or OpenPBR shading, no input shader graph, displacement or vertex colors. Nonuniform and negative scale require a separate repair decision. Names embedded in external pipelines are outside scene-link verification. A refused requested mesh operation blocks the write batch. Inputs use centimeters. Each runtime result applies only to the inspected revision and selected policy.
+
+The UV search handles at most 256 target triangles, 4,096 protected triangles and four overlaps of at most one square texel each. For every affected triangle it checks a padded rectangle covering all clamped base-level bilinear samples of both parameterizations. Constant RGBA in each rectangle is sufficient for that image. A painted gradient can produce `PAINT_EQUIVALENCE_UNPROVEN`. This is a sufficient test, so it can refuse harmless cases too. Proposals are read-only and require review of seams, UV intent, other maps, material UV placement, mipmaps and the final renderer. There is no generic UV mutation handler.
+
+**Evidence and rollback.** Open `Agent_Report.md` for the outcome and `Agent_Report.json` for original issues, exact operations, changed components, before/after measurements, verification flags, refusal reasons, visual status and rollback. A successful run exposes the reopened copy as `work_products/Repaired.mb` and records its SHA-256. Dry-run, stale approval and unsupported operations produce no verified scene. Discard the new run or reopen the original FBX to undo the operation. Visual QA and production readiness retain separate statuses.
+
+Run the existing unittest suite. The [runtime harness](../../tests/general_repair_acceptance.py) generates seven distinct FBXs, then launches independent workers through the normal interface. Invoke it with `python tests/general_repair_acceptance.py --mayapy PATH_TO_MAYAPY --output NEW_DIRECTORY`. The [validation record](../../tests/evidence/general_repair_p01.json) links each outcome to its observed case. The full per-operation readbacks stay in the local runtime reports.

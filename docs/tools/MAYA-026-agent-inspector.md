@@ -2,6 +2,8 @@
 
 Run a deterministic inspection of an FBX in a fresh Maya standalone process. It can also plan and verify a mirror bake for an explicitly designated pair of meshes. Names, pivots and other findings retain their own severities after a successful bake.
 
+For object-level repairs on unfamiliar assets, see the [general repair mode](MAYA-027-general-repair-planner.md).
+
 Put this checkout's `scripts/` on `PYTHONPATH`. Run from a shell with Maya's `mayapy`, NumPy and Pillow. Each invocation needs a new output directory.
 
 ```text
