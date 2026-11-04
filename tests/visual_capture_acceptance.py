@@ -57,6 +57,15 @@ def run(mayapy, out, squid, texture):
                               env=env,capture_output=True)
         diagnostic=json.loads((rejected/"Agent_Report.json").read_text(encoding="utf-8"))
         assert result.returncode==2 and diagnostic["status"]=="BLOCKED" and not (rejected/"Visual").exists()
+        broken=fixtures/"truncated.fbx"
+        broken.write_bytes(b"Kaydara FBX Binary  "+bytes(32))
+        empty=out/"EmptyDry"
+        result=subprocess.run(base+["--model",str(broken),"--dry-run","--output",str(empty)],
+                              env=env,capture_output=True)
+        diagnostic=json.loads((empty/"Agent_Report.json").read_text(encoding="utf-8"))
+        assert result.returncode==2 and not (empty/"Visual").exists()
+        assert diagnostic["status"] in ("BLOCKED","NOT_VERIFIED")
+        assert diagnostic.get("issues_before") or diagnostic.get("failure")
         before=capture("Control",model,fixtures/"Control.png",profile)
         after=capture("Sample",model,sample,profile)
         replay=capture("Repeat",model,sample,profile)

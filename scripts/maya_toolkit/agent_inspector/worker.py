@@ -138,7 +138,7 @@ def inspect_and_run(args, out, stage, report):
             report["planner"] = "MAYA-028"
             settings = profile(read_bound_json(paths["asset_profile"], hashes["asset_profile"])
                                if "asset_profile" in paths else {})
-            if texture and image is None:
+            if not model["meshes"] or (texture and image is None):
                 report["status"] = "BLOCKED"
             elif args.dry_run:
                 report.update(status="DRY_RUN", capture_intent="Six camera poses, five passes each and one UV layout")
@@ -188,7 +188,8 @@ def inspect_and_run(args, out, stage, report):
                                 fresh_uv_clear=True)
             elif tool_id == "MAYA-024":
                 pre_bake_regions = current["regions"]
-                preview = maya.prepare(args.source, args.target, texture, stage/".pending-preview", settings=opts)
+                preview = maya.prepare(args.source, args.target, texture, stage/".pending-preview",
+                                       settings=opts, agent_plan_id=intent["id"])
                 transfer = json.loads((preview/"Transfer_Report.json").read_text(encoding="utf-8"))
                 if transfer.get("status") != "READY_FOR_REVIEW":
                     raise ValueError("MAYA-024 diagnostic: " + str(transfer.get("issues")))

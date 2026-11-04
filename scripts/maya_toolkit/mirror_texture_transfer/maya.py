@@ -117,7 +117,7 @@ def snapshot_regions(source, target, scene_meshes, *, source_faces=None, target_
 
 
 def prepare(source,target,texture_path,preview_directory,*,source_faces=None,target_faces=None,
-            uv_set=None,settings=None,plane=None,render_views=True):
+            uv_set=None,settings=None,plane=None,render_views=True,agent_plan_id=None):
     """Build an unassigned candidate; every other scene mesh is protected.
 
     For a combined limb mesh, pass source_faces and target_faces separately.
@@ -129,7 +129,8 @@ def prepare(source,target,texture_path,preview_directory,*,source_faces=None,tar
     source_faces=None if source_faces is None else tuple(source_faces)
     target_faces=None if target_faces is None else tuple(target_faces)
     context=dict(texture_path=str(Path(texture_path).resolve()),maya_version=cmds.about(version=True),
-                 maya_api=cmds.about(apiVersion=True),python_version=__import__("sys").version)
+                 maya_api=cmds.about(apiVersion=True),python_version=__import__("sys").version,
+                 agent_plan_id=agent_plan_id)
     try:
         before_state=scene_signature()
         src, dst, protected = snapshot_regions(source, target, before_state["meshes"],
