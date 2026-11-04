@@ -1,5 +1,7 @@
 # MAYA-026 · Maya Agent Inspector P01
 
+Use the [MAYA-028 capture mode](MAYA-028-visual-inspector.md) for reproducible images and offline visual hypothesis review.
+
 Run a deterministic inspection of an FBX in a fresh Maya standalone process. It can also plan and verify a mirror bake for an explicitly designated pair of meshes. Names, pivots and other findings retain their own severities after a successful bake.
 
 For object-level repairs on unfamiliar assets, see the [general repair mode](MAYA-027-general-repair-planner.md).

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MAYA-028 matched visual hypothesis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "hypothesis",
+    "subjects",
+    "images",
+    "status",
+    "evidence"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "paint_asymmetry",
+        "missing_paint",
+        "missing_texture",
+        "missing_material",
+        "uv_artifact",
+        "shading_anomaly",
+        "other"
+      ]
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 12,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "REVIEW",
+        "TECHNICALLY_SUPPORTED"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "views",
+        "materials",
+        "mesh_metadata",
+        "inspector_findings",
+        "paired_surfaces",
+        "notes"
+      ],
+      "properties": {
+        "views": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Front",
+              "Back",
+              "Left",
+              "Right",
+              "Front_3Q",
+              "Back_3Q"
+            ]
+          }
+        },
+        "materials": {
+          "type": "object"
+        },
+        "mesh_metadata": {
+          "type": "object"
+        },
+        "inspector_findings": {
+          "type": "array"
+        },
+        "paired_surfaces": {
+          "type": "array"
+        },
+        "notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

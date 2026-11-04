@@ -10,6 +10,10 @@ P01 has independent geometry tests and scoped Maya standalone evidence; it is
 
 ## Implemented tools
 
+- [MAYA-028 · Visual Inspector](docs/tools/MAYA-028-visual-inspector.md)
+  captures six diagnostic views and a UV layout and matches visual hypotheses
+  against technical evidence from the same imported asset.
+
 - [MAYA-027 · General Repair Planner](docs/tools/MAYA-027-general-repair-planner.md)
   selects registered static mesh repairs from fresh findings, verifies a reopened
   scene copy, and reports the texture impact of local UV proposals.
