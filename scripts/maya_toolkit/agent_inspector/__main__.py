@@ -8,6 +8,8 @@ from .worker import run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, type=Path)
+    parser.add_argument("--clean-contract-sha256", help="Operator pin of the local normalized Clean handoff")
+    parser.add_argument("--qa-root", type=Path, help="Private process root with profile and workspace")
     parser.add_argument("--output", required=True, type=Path, help="New directory")
     parser.add_argument("--texture", type=Path)
     parser.add_argument("--source", help="Painted mesh")
@@ -30,9 +32,18 @@ def main():
         parser.error("--general-repair requires a separate run from a mirror pair or UV history")
     if args.pivot_strategy != "keep" and not args.general_repair:
         parser.error("--pivot-strategy requires --general-repair")
+    if bool(args.clean_contract_sha256) != bool(args.qa_root):
+        parser.error("The native handoff requires both its independent contract SHA and the QA root")
+    if args.clean_contract_sha256:
+        from ..clean_handoff import custody, qa_host
+        _, manifest = custody(args.model.absolute().parent,args.clean_contract_sha256)
+        qa_host(args.qa_root,manifest,initialized=False)
     import maya.standalone
     maya.standalone.initialize(name="python")
     try:
+        if args.clean_contract_sha256:
+            import maya.cmds as cmds
+            cmds.workspace(str(args.qa_root.resolve()/"workspace"),openWorkspace=True)
         report = run(args)
         print(json.dumps(dict(status=report["status"], plan=report.get("plan"), failure=report.get("failure"))))
         return 0 if report["status"] in {"DRY_RUN","TECHNICALLY_VERIFIED","INSPECTION_ONLY"} else 2

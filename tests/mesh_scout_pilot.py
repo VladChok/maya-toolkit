@@ -87,10 +87,16 @@ def main():
     for name in ("job","manifest","bridge","mayapy","output"):
         parser.add_argument("--"+name, type=Path, required=True)
     parser.add_argument("--phase",choices=("clean","scan","visual","plan","rollback","crash"))
+    parser.add_argument("--export-normalized", action="store_true",help="Seal a native P02 package in a new output root")
+    parser.add_argument("--manifest-sha256",help="Independent inventory pin required for native export")
     parser.add_argument("--qa-deps",type=Path,help="Trusted private copy of the mayapy-compatible PIL package")
     args = parser.parse_args()
     job, output = args.job.resolve(), args.output.resolve()
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    if args.export_normalized:
+        from maya_toolkit.mirror_texture_transfer.files import read_bound_json
+        manifest = read_bound_json(args.manifest,args.manifest_sha256)
+    else:
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     require(job.name == manifest["job_id"], "HOLD_JOB_ID")
     pins = manifest["pins"]
     # The optional host harness runs only known, owned, converter-produced bytes.
@@ -107,7 +113,13 @@ def main():
             and sha256(exe.with_name("maya.exe")) == manifest["maya_exe_sha256"], "HOLD_MAYA_BINARY")
     if args.phase is None:
         output.mkdir(parents=True,exist_ok=False)
-        for phase in ("clean","rollback","crash","scan","visual","plan"):
+        if args.export_normalized:
+            shutil.copyfile(args.manifest,output/"PILOT_INPUT_MANIFEST.json")
+            for name in pins:
+                target = output/"intake"/job.name/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(job/name,target)
+        for phase in (("clean",) if args.export_normalized else ("clean","rollback","crash","scan","visual","plan")):
             scratch = Path(tempfile.mkdtemp(prefix=phase+"-",dir=output))
             for name in ("profile","workspace","local","temp"):
                 (scratch/name).mkdir()
@@ -123,6 +135,8 @@ def main():
                 env["PYTHONPATH"] += os.pathsep + str(deps)
             command = [str(exe),str(Path(__file__).resolve()),"--job",str(job),"--manifest",str(args.manifest.resolve()),
                        "--bridge",str(args.bridge.resolve()),"--output",str(output),"--mayapy",str(exe),"--phase",phase]
+            if args.export_normalized:
+                command.extend(["--export-normalized","--manifest-sha256",args.manifest_sha256])
             with (output/(phase+".log")).open("x") as log:
                 result = subprocess.run(command,env=env,cwd=scratch/"workspace",stdout=log,stderr=log,timeout=200)
             require(result.returncode == (77 if phase == "crash" else 0), "HOLD_WORKER " + phase)
@@ -182,6 +196,8 @@ def main():
                 model = folder/ADAPTER/"import.fbx"
                 sidecar = model.with_name("material_manifest.json")
                 before = set(cmds.ls(uuid=True))
+                if args.export_normalized:
+                    before = {cmds.ls(n,uuid=True)[0] for n in cmds.ls(long=True)}
                 bridge._import_maya(folder.name,model,sidecar)
                 result = json.loads((folder/"receipt.json").read_text(encoding="utf-8"))
                 if phase == "rollback":
@@ -196,6 +212,9 @@ def main():
                     save(output/"clean-check.json",dict(**binding,readback=readback,comparison=parity,bridge=health,
                          fresh_receipt_sha256=sha256(folder/"receipt.json"),fresh_job=folder.name))
                     require(parity["status"] == "MATCH", "HOLD_FRESH_CLEAN_MISMATCH")
+                    if args.export_normalized:
+                        from maya_toolkit.clean_handoff import export_clean
+                        export_clean(output,manifest,folder/"receipt.json",readback,before,scratch)
             finally:
                 receiver.close()
         else:
