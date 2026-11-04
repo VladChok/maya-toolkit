@@ -44,7 +44,7 @@ def _facts(cmds,node,tool,value,strategy):
     return facts,risks
 
 
-def build(inputs, findings, strategy, image):
+def build(inputs, findings, strategy, image, *, asset_dir=None):
     om,cmds=maya._api()
     shapes=sorted(cmds.ls(type="mesh",long=True,noIntermediate=True) or [])
     occupied={n.rsplit("|",1)[-1].casefold() for n in cmds.ls(long=True) or []}
@@ -124,7 +124,7 @@ def build(inputs, findings, strategy, image):
                                      visual_qa="NOT_VERIFIED",rollback=inspector["rollback"],**result))
     if operations:
         try:
-            dependencies=proof.texture_files(cmds)
+            dependencies=proof.texture_files(cmds, asset_dir)
         except ValueError as exc:
             refusals.append(dict(subject="scene",reasons=[str(exc)]))
             dependencies={}
@@ -139,7 +139,7 @@ def build(inputs, findings, strategy, image):
                  refusals=refusals,contracts=contracts, dependencies=dependencies,schema=1)
     return dict(status=status,steps=steps,operations=operations,refusals=refusals,uv_plans=uv_plans,
                 reason=", ".join(blockers) or ("Unsafe requested operation" if status=="BLOCKED" else None),
-                requires_confirmation=bool(steps), id=policy.digest(binding))
+                requires_confirmation=bool(steps), dependency_digest=policy.digest(dependencies), id=policy.digest(binding))
 
 
 def _edit(cmds,op):
@@ -157,7 +157,8 @@ def _edit(cmds,op):
 def execute(args,out,stage,report,inputs,model_copy,texture,image,findings):
     _,cmds=maya._api()
     strategy=args.pivot_strategy
-    intent=build(inputs,findings,strategy,image)
+    asset_dir=args.model.resolve().parent
+    intent=build(inputs,findings,strategy,image,asset_dir=asset_dir)
     report.update(planner="MAYA-027",plan=intent,issues_before=findings)
     if intent["status"]!="PLANNED":
         report["status"]=intent["status"]
@@ -169,7 +170,9 @@ def execute(args,out,stage,report,inputs,model_copy,texture,image,findings):
         report["status"]="CONFIRMATION_REQUIRED"
         return
     report["phases"].append("FIX")
-    dependencies=proof.texture_files(cmds)
+    dependencies=proof.texture_files(cmds, asset_dir)
+    if policy.digest(dependencies)!=intent["dependency_digest"]:
+        raise ValueError("Texture dependency changed since plan approval")
     environment=proof.surroundings(cmds)
     original=proof.capture()
     for op in intent["operations"]:
@@ -213,9 +216,9 @@ def _save_verified(cmds,final,out,report,args,inputs,strategy,image,original,aft
     scan=scan_scene(args.model.resolve().parent)
     report["issues_after"]=scan["issues"]
     # Require convergence for the same policy, including operations on renamed objects.
-    if proof.texture_files(cmds)!=dependencies:
+    if proof.texture_files(cmds,args.model.resolve().parent)!=dependencies:
         raise ValueError("Texture binding or file contents changed")
-    followup=build(inputs,report["issues_after"],strategy,image)
+    followup=build(inputs,report["issues_after"],strategy,image,asset_dir=args.model.resolve().parent)
     if followup["operations"] or followup["refusals"] or any(i["severity"]=="blocker" for i in report["issues_after"]):
         raise ValueError("Reopened copy still needs requested repairs")
     for event in report["actions"]:

@@ -3,6 +3,7 @@ from collections import Counter
 from pathlib import Path
 import numpy as np
 from ..mirror_texture_transfer import maya, Settings
+from ..asset_paths import local_file_path
 from ..mirror_texture_transfer.geometry import correspondence, Diagnostic
 from ..mirror_texture_transfer.transfer import sample
 from ..mirror_texture_transfer.files import sha256
@@ -32,10 +33,9 @@ def _material(cmds, group, asset_dir):
             return data
         raw = cmds.getAttr(tex + ".fileTextureName") or ""
         data.update(file_node=tex, filename=Path(raw).name)
-        if not raw or raw.startswith(("//", chr(92)*2)) or any(c in raw for c in "<>#%$"):
+        path = local_file_path(raw, asset_dir)
+        if path is None:
             return data
-        path = Path(raw)
-        path = path if path.is_absolute() else asset_dir/path
         if not path.is_file():
             data["source"] = "missing_file"
             return data

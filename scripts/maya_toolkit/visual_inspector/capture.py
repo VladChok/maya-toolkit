@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from ..agent_inspector import policy
 from ..mirror_texture_transfer import maya
-from ..mirror_texture_transfer.files import sha256
+from ..mirror_texture_transfer.files import sha256, read_bound_json
 from .inventory import collect, pair_evidence
 from .presets import cameras, MODES, profile
 
@@ -74,12 +74,13 @@ def _review_sheet(out):
     sheet.save(out/"Contact_Sheet.png")
 
 
-def capture(out, stage, args, hashes, scan, image):
+def capture(out, stage, args, hashes, scan, image, *, settings=None):
     _, cmds = maya._api()
     contract = policy.select(policy.registry(), "inspect", ["VISUAL_CAPTURE_REQUEST"], {"disposable_scene":True})
     if contract is None or contract["id"] != "MAYA-028":
         raise ValueError("Missing visual capture contract")
-    settings = profile(json.loads(args.asset_profile.read_text(encoding="utf-8")) if args.asset_profile else {})
+    if settings is None:
+        settings = profile(read_bound_json(args.asset_profile, hashes["asset_profile"]) if args.asset_profile else {})
     cmds.currentUnit(linear="cm")
     records, mats, geometry, members = collect(args.model.resolve().parent)
     boxes = np.array([r["bounds"] for r in records.values()])

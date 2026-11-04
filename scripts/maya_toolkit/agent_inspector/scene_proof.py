@@ -1,6 +1,7 @@
 """Readback of the supported static mesh scene in Maya's world coordinate system."""
 import hashlib
-from pathlib import Path
+import os
+from ..asset_paths import local_file_path
 import numpy as np
 from ..mirror_texture_transfer import maya
 from .policy import digest
@@ -93,15 +94,17 @@ def constant_shader(cmds,node):
     return bool(groups) and not cmds.polyColorSet(shape,q=True,allColorSets=True)
 
 
-def texture_files(cmds):
+def texture_files(cmds, asset_dir=None):
     """Only local, absolute, single-image references survive relocation provably."""
     files={}
     for node in cmds.ls(type="file") or []:
         raw=cmds.getAttr(node+".fileTextureName") or ""
-        path=Path(raw)
-        if (raw.startswith(("//", chr(92)*2)) or not path.is_absolute() or not path.is_file()
+        path=local_file_path(raw, asset_dir)
+        if (path is None or not path.is_file()
                 or cmds.getAttr(node+".uvTilingMode") or cmds.getAttr(node+".useFrameExtension")):
             raise ValueError("Unverified texture dependency on "+node)
+        if not os.path.isabs(raw):
+            raise ValueError("Relative texture binding cannot be preserved on relocation")
         files[node]=(raw,sha256(path))
     return files
 

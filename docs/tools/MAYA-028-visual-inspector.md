@@ -25,13 +25,13 @@ Open `Visual/Contact_Sheet.png` to locate relevant evidence, then inspect the in
 | Pass | Source and interpretation |
 |---|---|
 | Shaded | Native Maya Software, neutral Lambert, default light. Shows surface shading independently of paint. |
-| Textured | Native Maya Software, unlit RGB. Uses the explicit atlas, a supported direct local PNG binding or the source material's constant color. Unresolved bindings are marked magenta and identified in the manifest. |
+| Textured | Native Maya Software, unlit RGB. Uses the explicit atlas, a supported direct PNG binding within the FBX directory or the source material's constant color. Unresolved bindings are marked magenta and identified in the manifest. |
 | Wireframe | X-ray orthographic projection of original polygon edges extracted through Maya API 2.0. Interior and hidden edges are included. |
 | Normal | Native Maya Software samplerInfo shading normal in camera space, mapped from [−1,1] to RGB [0,1]. Colors change with camera orientation. |
 | Material ID | Native Maya Software flat colors keyed to original surface shader identity. Shading groups remain separately identifiable in the manifest. |
 | UV layout | Native Maya UV snapshot, active UV set, 0–1 tile. One canonical layout is shared across all views. |
 
-`Visual/Package.json` binds the 31 diagnostic images by SHA-256 to the source hashes, camera parameters, Maya version, render settings, current frame, asset profile, mesh/UV inventory, material assignments and the live MAYA-026 scan. PNG generation leaves visual QA at `NOT_VERIFIED`. A failed capture returns a diagnostic through `Agent_Report.json`. Discard the output directory to cancel a capture.
+`Visual/Package.json` binds the 31 diagnostic images by SHA-256 to the source hashes, camera parameters, Maya version, render settings, current frame, asset profile, mesh/UV inventory, material assignments and the live MAYA-026 scan. PNG generation leaves visual QA at `NOT_VERIFIED`. A completed worker with a capture error records a diagnostic in `Agent_Report.json`. Discard the output directory to cancel a capture.
 
 When the profile names symmetric regions, MAYA-024 can verify mirrored topology, winding and normals. On a supplied atlas the inspector samples both UV mappings at each matched triangle centroid. The result measures RGB disagreement for those samples. It does not locate all missing paint or establish which side is correct.
 
