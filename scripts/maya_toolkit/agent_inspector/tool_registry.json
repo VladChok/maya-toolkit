@@ -88,6 +88,115 @@
         "rescan_model"
       ],
       "rollback": "Discard the preview directory."
+    },
+    {
+      "id": "MAYA-027-NAME",
+      "role": "fix",
+      "supported_issues": [
+        "DEFAULT_OBJECT_NAME",
+        "DUPLICATE_SHORT_NAME",
+        "NONPORTABLE_MESH_NAME"
+      ],
+      "preconditions": [
+        "general_mode",
+        "static_leaf",
+        "portable_name_free"
+      ],
+      "risk": "reviewed_copy_edit",
+      "inputs": [
+        "staged FBX",
+        "approved object-level plan"
+      ],
+      "outputs": [
+        "new Maya Binary scene"
+      ],
+      "verification": [
+        "component_postcondition",
+        "world_mesh_and_bounds",
+        "topology_uv_materials",
+        "dag_and_connections",
+        "saved_scene_readback"
+      ],
+      "rollback": "Discard the repaired scene and reopen the original FBX."
+    },
+    {
+      "id": "MAYA-027-TRS",
+      "role": "fix",
+      "supported_issues": [
+        "NONIDENTITY_TRS"
+      ],
+      "preconditions": [
+        "general_mode",
+        "static_leaf",
+        "simple_uniform_trs",
+        "constant_shader"
+      ],
+      "risk": "reviewed_copy_edit",
+      "inputs": [
+        "staged FBX",
+        "approved object-level plan"
+      ],
+      "outputs": [
+        "new Maya Binary scene"
+      ],
+      "verification": [
+        "component_postcondition",
+        "world_mesh_and_bounds",
+        "topology_uv_materials",
+        "dag_and_connections",
+        "saved_scene_readback"
+      ],
+      "rollback": "Discard the repaired scene and reopen the original FBX."
+    },
+    {
+      "id": "MAYA-027-PIVOT",
+      "role": "fix",
+      "supported_issues": [
+        "EXTERNAL_PIVOT"
+      ],
+      "preconditions": [
+        "general_mode",
+        "static_leaf",
+        "pivot_policy_selected"
+      ],
+      "risk": "reviewed_copy_edit",
+      "inputs": [
+        "staged FBX",
+        "approved object-level plan"
+      ],
+      "outputs": [
+        "new Maya Binary scene"
+      ],
+      "verification": [
+        "component_postcondition",
+        "world_mesh_and_bounds",
+        "topology_uv_materials",
+        "dag_and_connections",
+        "saved_scene_readback"
+      ],
+      "rollback": "Discard the repaired scene and reopen the original FBX."
+    },
+    {
+      "id": "MAYA-027-UV-PLAN",
+      "role": "inspect",
+      "supported_issues": [
+        "UV_STACK_REVIEW"
+      ],
+      "preconditions": [
+        "general_mode"
+      ],
+      "risk": "read_only",
+      "inputs": [
+        "mesh snapshots",
+        "optional BaseColor PNG"
+      ],
+      "outputs": [
+        "bounded corner displacement proposal or refusal"
+      ],
+      "verification": [
+        "read_only"
+      ],
+      "rollback": "Discard proposal."
     }
   ]
 }

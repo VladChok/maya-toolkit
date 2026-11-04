@@ -16,8 +16,14 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--apply", action="store_true", help="Execute the registered copy-only plan")
     modes.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--general-repair", action="store_true", help="Plan registered static-mesh repairs")
+    parser.add_argument("--pivot-strategy", choices=("keep","bounds-center","bounds-base"), default="keep")
     parser.add_argument("--approve-plan", help="Confirm the exact digest shown by the dry-run for a reviewed edit")
     args = parser.parse_args()
+    if args.general_repair and (args.source or args.target or args.history):
+        parser.error("--general-repair requires a separate run from a mirror pair or UV history")
+    if args.pivot_strategy != "keep" and not args.general_repair:
+        parser.error("--pivot-strategy requires --general-repair")
     import maya.standalone
     maya.standalone.initialize(name="python")
     try:
