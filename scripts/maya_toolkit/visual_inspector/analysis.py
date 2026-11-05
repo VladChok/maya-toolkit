@@ -1,5 +1,6 @@
 """Offline adapter boundary. Provider output is untrusted data and cannot execute a fix."""
 import json
+import re
 from pathlib import Path
 from typing import Protocol
 from PIL import Image
@@ -15,7 +16,7 @@ class MultimodalAdapter(Protocol):
         """Receive validated metadata and local PNG paths. Return package_id and hypotheses."""
 
 
-def open_package(folder):
+def open_package(folder, *, project_diagnostic=False):
     folder = Path(folder).resolve()
     package = json.loads((folder/"Package.json").read_text(encoding="utf-8"))
     if package.get("tool_id") != "MAYA-028" or package.get("schema_version") != 1:
@@ -23,7 +24,17 @@ def open_package(folder):
     if package.get("package_id") != digest({k:v for k,v in package.items() if k!="package_id"}):
         raise ValueError("Package digest mismatch")
     expected = {view+"_"+mode:(view,mode) for view in VIEWS for mode in MODES}
-    expected["UV_layout"] = (None,"uv_layout")
+    scope = package.get("project_profile")
+    if scope is None:
+        expected["UV_layout"] = (None,"uv_layout")
+    elif not (project_diagnostic and set(scope)=={"kind","source_sha256","unavailable"}
+              and scope["kind"]=="project-no-uv/1" and re.fullmatch("[0-9a-f]{64}",scope["source_sha256"])
+              and scope["unavailable"]=={"UV_layout":"ABSENT_IN_SOURCE_AND_MAYA"}
+              and package["meshes"] and all(s["count"]==s["assigned_corners"]==0 for r in package["meshes"].values()
+                                            for s in r["uv_sets"].values())
+              and package["checks"]["all_views"] is False and package["checks"]["project_camera_passes"] is True
+              and not (folder/"UV_layout.png").exists()):
+        raise ValueError("Unsupported or inconsistent diagnostic UV scope")
     if set(package["images"]) != set(expected) or set(package["cameras"]) != set(VIEWS):
         raise ValueError("Incomplete capture package")
     images = {}

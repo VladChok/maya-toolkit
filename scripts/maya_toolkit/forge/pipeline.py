@@ -71,6 +71,8 @@ def intake(job,state,seal,host=None):
         suffix=src.suffix.lower()
         require(suffix in ('.glb','.fbx','.gltf'),'HOLD_UNSUPPORTED_FORMAT')
         pin=sha256(src)
+        if state['profile']=='INSPECT_ONLY':
+            require(pin==state.get('requested_pin'),'HOLD_SOURCE_DIGEST')
         if 'receiver' in state:
             require(pin==state['receiver']['source_sha256'],'HOLD_RECEIVER_SOURCE')
         staged=job/'inputs'/('source'+suffix)

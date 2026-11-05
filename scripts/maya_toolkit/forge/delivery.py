@@ -32,7 +32,9 @@ def summary(job,state):
     refs=state['artifacts']
     def report(key):
         return store.read(job/refs[key]) if key in refs else None
-    visual=open_package(job/refs['visual'])[0] if 'visual' in refs else None
+    visual=None
+    if 'visual' in refs:
+        visual=open_package(job/refs['visual'],project_diagnostic=state['profile']=='INSPECT_ONLY')[0]
     projected=summarize(state,report('inspection'),report('plan'),report('execution'),visual)
     if visual:
         projected['artifacts']['contact_sheet']=refs['visual']+'/Contact_Sheet.png'

@@ -10,6 +10,9 @@ def local_file_path(raw, asset_dir=None, *, literal=False):
         return None
     windows = PureWindowsPath(raw)
     path = Path(raw)
+    if any(part == ".." or part.endswith((".", " ")) or PureWindowsPath(part).is_reserved()
+           for part in windows.parts if part != windows.anchor):
+        return None
     if (raw.replace(chr(92), "/").startswith("//") or ":" in raw[len(windows.drive):] or windows.is_reserved()
             or (windows.anchor and not path.is_absolute())):
         return None

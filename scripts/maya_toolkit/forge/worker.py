@@ -10,6 +10,9 @@ from ..shared_asset import require, write_new
 
 
 def execute(cmds,phase,a,out,qa,host):
+    if phase=='project-diagnostic':
+        from .diagnostic_maya import diagnose
+        return diagnose(cmds,a,out)
     if phase=='received':
         from mesh_scout_forge import resolve_received_glb
         path=resolve_received_glb(Path(a['root']),a['job_id'],a['receipt_pin'],a['source_pin'])
