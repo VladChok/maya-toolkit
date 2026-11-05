@@ -9,7 +9,41 @@ from ..mirror_texture_transfer.files import read_bound_json, sha256
 from ..shared_asset import artifact, require
 from ..visual_inspector.analysis import open_package
 from . import pipeline, store
+from . import project_material
 from .host import Host
+
+
+def reopen(host,job,folder,record):
+    """Only open bytes attested by the producer of this diagnostic, in a fresh QA process."""
+    seal=record['material_seal']
+    contract=read_bound_json(artifact(folder,'Contract.json'),seal)
+    original=record['source_sha256']
+    pin=record['project_material']['image_sha256']
+    require(sha256(artifact(folder,'Source.glb'))==original and sha256(artifact(folder,'BaseColor.png'))==pin,
+            'HOLD_DIAGNOSTIC_PACKAGE_SOURCE')
+    attempt=pipeline.attempt(job,'validation')
+    proof=host.run('project-reopen',dict(package=str(folder),seal=seal,source_sha256=original),attempt)
+    require(proof['status']=='VERIFIED_THIS_PROCESS' and proof['contract_sha256']==seal
+            and proof['source_sha256']==original and proof['image_sha256']==pin
+            and proof['scene_sha256']==sha256(artifact(folder,'Scene.mb'))
+            and proof['producer_pid']==contract['producer_pid'] and proof['producer_pid']!=proof['reader_pid']
+            and proof['binding']==record['project_material'], 'HOLD_DIAGNOSTIC_SCENE_READBACK')
+    return proof,attempt/'result.json'
+
+
+def verify_copy(host,key,folder):
+    job,_=store.lookup(host.jobs,key)
+    with store.writer(job):
+        _,state=store.lookup(host.jobs,key)
+        require(state['status']=='DIAGNOSTIC_VERIFIED' and state['host_config_sha256']==host.config_sha
+                and state['profile']=='INSPECT_ONLY' and 'material_scene' in state['pins'],'HOLD_DIAGNOSTIC_JOB')
+        store.check(job,state)
+        folder=store.local(folder)
+        require(store.inventory(folder)==state['pins']['material_scene'],'HOLD_CHANGED_DIAGNOSTIC_SCENE')
+        record=read_bound_json(artifact(job,state['artifacts']['diagnostic']),state['pins']['diagnostic'])
+        proof,_=reopen(host,job,folder,record)
+        require(store.inventory(folder)==state['pins']['material_scene'],'HOLD_CHANGED_DIAGNOSTIC_SCENE')
+        return proof
 
 
 def prepare(host, job, state):
@@ -27,7 +61,14 @@ def prepare(host, job, state):
     conversion=artifact(out,'convert/material_manifest.json')
     manifest=read_bound_json(conversion,record['conversion_sha256'])
     require(manifest.get('format')=='maya-fbx-bridge-v2' and manifest['source_sha256']==state['requested_pin']
-            and manifest['generated_fbx']==converted.name and manifest['images']==[], 'HOLD_DIAGNOSTIC_CONVERSION_BINDING')
+            and manifest['generated_fbx']==converted.name and len(manifest['images'])==int('texture' in record['source']),
+            'HOLD_DIAGNOSTIC_CONVERSION_BINDING')
+    texture=None
+    if 'texture' in record['source']:
+        texture,_=project_material.converted_texture(conversion.parent,manifest,record['source'])
+        require(record['project_material']==attestation.get('project_material')
+                and sha256(texture)==attestation['inputs']['project_basecolor'], 'HOLD_PROJECT_REPORT_MATERIAL')
+        project_material.check_capture(record['source'],record['project_material'],package)
     require(record['schema']=='forge-project-diagnostic/1' and record['status']=='DIAGNOSTIC_VERIFIED'
             and record['source_sha256']==state['requested_pin'] and record['actions']==[]
             and record['eligible_repairs']==[] and record['asset_acceptance']=='NOT_VERIFIED'
@@ -46,6 +87,19 @@ def prepare(host, job, state):
     for key,path in [('converted_fbx',converted),('conversion',conversion),
                      ('diagnostic',proof),('inspection',report),('visual',visual)]:
         store.pin(job,state,key,path)
+    if texture:
+        require(record['material_seal']==attestation['material_seal'], 'HOLD_DIAGNOSTIC_SEAL')
+        packaged=out/'material-scene'
+        relocated=pipeline.attempt(job,'validation')
+        pins=store.inventory(packaged)
+        require(set(pins)=={'Source.glb','BaseColor.png','Contract.json','Scene.mb'} and
+                pins['Contract.json']==record['material_seal'],'HOLD_DIAGNOSTIC_SCENE_INVENTORY')
+        pipeline.copy_tree(packaged,relocated,pins)
+        _,readback=reopen(host,job,relocated,record)
+        require(store.inventory(relocated)==pins,'HOLD_CHANGED_DIAGNOSTIC_SCENE')
+        store.pin(job,state,'material_scene',relocated)
+        store.pin(job,state,'material_readback',readback)
+        store.pin(job,state,'basecolor',texture)
     state['gates'].update(G3='PASS',G4='PASS',G5='NOT_APPLICABLE',G6='NOT_APPLICABLE')
     store.check(job,state)
     store.stage(job,state,'DIAGNOSTIC_VERIFIED')
@@ -70,7 +124,21 @@ def evidence(host, job_id, source, source_sha256):
                 and record['package_id']==report['visual_package']['package_id']==package['package_id']
                 and record['converted_fbx_sha256']==report['inputs']['model']==package['inputs']['model']
                 and record['manifest_sha256']==sha256(visual/'Package.json'),'HOLD_PROJECT_DIAGNOSTIC')
-        return dict(status=state['status'],job_id=job_id,source_sha256=source_sha256,
+        extra={}
+        if 'texture' in record['source']:
+            project_material.check_capture(record['source'],record['project_material'],package)
+            color=artifact(job,state['artifacts']['basecolor'])
+            require(sha256(color)==report['inputs']['project_basecolor']==record['project_material']['image_sha256']
+                    and report.get('project_material')==record['project_material'],'HOLD_PROJECT_REPORT_MATERIAL')
+            extra.update(basecolor=str(color), basecolor_sha256=sha256(color), project_material=record['project_material'])
+            native=artifact(job,state['artifacts']['material_readback'])
+            reader=read_bound_json(native,state['pins']['material_readback'])['data']
+            require(reader['contract_sha256']==record['material_seal']==state['pins']['material_scene']['Contract.json']
+                    and reader['source_sha256']==source_sha256 and reader['binding']==record['project_material'],
+                    'HOLD_DIAGNOSTIC_SCENE_BINDING')
+            extra.update(material_scene=str(job/state['artifacts']['material_scene']),
+                         material_seal=record['material_seal'],material_readback=str(native))
+        return dict(status=state['status'],job_id=job_id,source_sha256=source_sha256,**extra,
                     inspection=str(inspection),inspection_sha256=state['pins']['inspection'],visual=str(visual),
                     diagnostic=str(diagnostic),diagnostic_sha256=state['pins']['diagnostic'],
                     manifest_sha256=record['manifest_sha256'], package_id=package['package_id'],

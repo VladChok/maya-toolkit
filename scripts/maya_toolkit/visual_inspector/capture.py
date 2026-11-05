@@ -72,7 +72,7 @@ def _review_sheet(out):
     sheet.save(out/"Contact_Sheet.png")
 
 
-def capture(out, stage, args, hashes, scan, image, *, settings=None):
+def capture(out, stage, args, hashes, scan, image, *, settings=None, project_material=None):
     _, cmds = maya._api()
     contract = policy.select(policy.registry(), "inspect", ["VISUAL_CAPTURE_REQUEST"], {"disposable_scene":True})
     if contract is None or contract["id"] != "MAYA-028":
@@ -117,7 +117,14 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
         ids[group] = _shader(cmds,color=[c/255 for c in rgb])
         m["id_rgb"] = rgb
         p = atlas or m.get("local_path")
-        if p:
+        if project_material:
+            if (atlas or len(mats)!=1 or group!=project_material["group"] or m.get("source")!="file_png"
+                    or m.get("file_node")!=project_material["file"] or m.get("sha256")!=hashes.get("project_basecolor")):
+                raise ValueError("HOLD_CAPTURE_NATIVE_SAMPLER")
+            debug = _shader(cmds)
+            cmds.connectAttr(m["file_node"]+".outColor",debug+".outColor")
+            textured[group] = debug
+        elif p:
             key = str(p)
             if key not in paths:
                 if not atlas:
@@ -130,7 +137,7 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
             textured[group] = paths[key]
         else:
             textured[group] = _shader(cmds,color=m.get("color",(.85,.04,.7)))
-        m["capture_source"] = "explicit_atlas" if atlas else m["source"]
+        m["capture_source"] = "bound_file_sampler" if project_material else ("explicit_atlas" if atlas else m["source"])
     shaders = {"shaded":_shader(cmds,"lambert",(.65,.65,.65)),"normal":_normals(cmds),
                "material_id":ids,"textured":textured}
     # Native Maya Software can rasterize a shared set in different member orders.
@@ -202,6 +209,8 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
                               textured="unlit RGB only, optional explicit shared atlas; unresolved bindings shown in magenta"),
                    cameras=presets,images=images,inspector=scan,meshes=records,materials=mats,pair_checks=pair_checks,
                    checks=checks,analysis_status="NOT_RUN",visual_qa="NOT_VERIFIED",production="NOT_READY")
+    if project_material:
+        package["project_material"] = project_material
     if missing_uv:
         package["project_profile"] = dict(kind="project-no-uv/1", source_sha256=missing_uv,
                                           unavailable={"UV_layout":"ABSENT_IN_SOURCE_AND_MAYA"})

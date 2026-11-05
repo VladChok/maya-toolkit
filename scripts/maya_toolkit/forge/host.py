@@ -9,7 +9,7 @@ from ..shared_asset import require
 from . import store
 
 PHASES={'import-clean','import-preserve','inspect','plan','apply','open','validate','reopen-repair','squid',
-        'save-review','verify-review','pack-gltf','received','project-diagnostic'}
+        'save-review','verify-review','pack-gltf','received','project-diagnostic','project-reopen'}
 
 
 class Host:
