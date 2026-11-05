@@ -53,7 +53,8 @@ def show_job(host, job_id, failed):
             show("Digest для подтверждения владельцем", state["approval_digest"])
         if report["visual"]["images"]:
             show("Диагностических изображений", report["visual"]["images"])
-        for key, label in (("contact_sheet", "Ракурсы"), ("material_scene", "Диагностическая сцена"),
+        for key, label in (("contact_sheet", "Ракурсы"), ("vertex_color", "Ракурсы цвета вершин Maya"),
+                           ("material_scene", "Диагностическая сцена"),
                            ("material_readback", "Повторное открытие"), ("delivery", "Готовый пакет")):
             if key in report["artifacts"]:
                 show(label, job / report["artifacts"][key])
