@@ -119,6 +119,8 @@ def inspect_and_run(args, out, stage, report):
             raise ValueError("Input changed during staging")
         if native:
             report["clean_handoff"] = native_adapter(args).open_verified(paths["model"],model_copy,native,args.qa_root)
+            if report["clean_handoff"].get("policy")=="PRESERVE_VERIFIED" and (args.apply or args.general_repair):
+                raise ValueError("HOLD_PRESERVE_INSPECTION_ONLY")
         else:
             cmds.loadPlugin("fbxmaya", quiet=True)
             cmds.file(str(model_copy), i=True, type="FBX", executeScriptNodes=False, ignoreVersion=True)

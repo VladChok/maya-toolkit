@@ -201,6 +201,9 @@ def export(folder, job, before, qa, host, source_pin):
 
 def custody(folder,pin):
     record=read_bound_json(shared.artifact(folder,SEAL),pin)
+    if record.get("schema") == "mesh-scout-preserve-verified/1":
+        from . import preserve_scene
+        return preserve_scene.custody(folder,pin)
     require(record["schema"]==SCHEMA and record["state"]=="SEALED","HOLD_SEAL")
     origins=record["source_files"]
     require(set(origins)==set(SOURCES),"HOLD_INCOMPLETE_PROVENANCE")
@@ -216,6 +219,9 @@ def custody(folder,pin):
 def open_verified(model, staged, pin, qa):
     folder=model.parent
     record,host=custody(folder,pin)
+    if record.get("schema") == "mesh-scout-preserve-verified/1":
+        from . import preserve_scene
+        return preserve_scene.open_verified(model,staged,pin,qa)
     native.qa_host(qa,host)
     _,cmds=maya._api()
     require(model.name==SCENE and not cmds.file(q=True,sceneName=True) and not cmds.ls(type="mesh")

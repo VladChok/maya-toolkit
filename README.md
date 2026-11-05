@@ -59,6 +59,7 @@ See the tool card for Maya launch and disposable standalone runtime checks.
 
 ## Entry points
 - [Mesh Scout receipt to Maya Inspector (isolated P01 pilot)](docs/architecture/SHARED-ASSET-P01.md)
+- [Verified static PBR package from Mesh Scout, QA setup and replay](docs/architecture/unified-p05/P06_HANDOFF.md)
 - [Recovery plan](docs/recovery/RECOVERY-A.md)
 - [Candidate inventory](docs/recovery/INVENTORY.md)
 - [Registry](contracts/maya_knowledge_index.json)

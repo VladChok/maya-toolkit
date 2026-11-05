@@ -1,0 +1,305 @@
+{
+  "decision": "ACCEPT_WITH_LIMITS",
+  "source_hashes": {
+    "Duck": {
+      "expected": "65bf938f54d6073e619e76e007820bbf980cdc3dc0daec0d94830ffc4ae54ab5",
+      "observed": "65bf938f54d6073e619e76e007820bbf980cdc3dc0daec0d94830ffc4ae54ab5"
+    },
+    "Avocado": {
+      "expected": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "observed": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+    },
+    "Lantern": {
+      "expected": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1",
+      "observed": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1"
+    },
+    "WaterBottle": {
+      "expected": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+      "observed": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b"
+    },
+    "KayKitCrates": {
+      "expected": "43182b077ead9b033804300ef453b7402bdc979f00cfce2d7f0c91dcf6bb5d3c",
+      "observed": "43182b077ead9b033804300ef453b7402bdc979f00cfce2d7f0c91dcf6bb5d3c"
+    }
+  },
+  "host": {
+    "mayapy_sha256": "26379ed42b138fd9d82d8f0176930a8f2c28db4b8bf8b5ee5f6dd0e57750ba0c",
+    "maya_exe_sha256": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95"
+  },
+  "mesh_python": {
+    "passed": 65,
+    "log_sha256": "3a44e0a92d5ad4e767ac0c94be82af3d615fc9c3aa7b60a94314fbe9886e6c8c"
+  },
+  "toolkit_python": {
+    "passed": 126,
+    "log_sha256": "ca5ea2553509175feff036d2147a5a8fcb1c8ec667b7a38fe82680ecd94b04df"
+  },
+  "mesh_node": {
+    "passed": 26,
+    "log_sha256": "029b5deaaa16694f72e7a084351a4b3734a6f3836cd4bc5366375bfeed24cdcd"
+  },
+  "legacy": {
+    "blender": {
+      "cases": 15,
+      "sha256": "a1c91228ffc1d937b7f5e83a15f7c819cdb84ce7d09a6c11acc3d4e16e4bb91f"
+    },
+    "maya": {
+      "cases": 16,
+      "sha256": "518bc17f12f19ece2b970d3e2c8714df2e533f0928c8b5c5358ad1e20936c1c7"
+    },
+    "rollback": {
+      "cases": 28,
+      "sha256": "5ddff5e45d16824abc375a0f34cc045120b3135ff5f89a9fbc1ffed39d5b4011"
+    }
+  },
+  "safety19": {
+    "malformed_fbx_fails_closed": "PASS",
+    "BrokenPNG": "PASS",
+    "BrokenPNGdry": "PASS",
+    "post_approval_model_replacement": "PASS",
+    "ambiguous_rig_refused": "PASS",
+    "existing_destination_preserved": "PASS",
+    "abrupt_process_no_success_record": "PASS",
+    "interrupted_candidate_cannot_publish": "PASS",
+    "whole_package_substitution": "PASS",
+    "visual_schema_maxLength": "PASS",
+    "missing_visual_frame_rejected": "PASS",
+    "expanded_network_reference_not_probed": "PASS",
+    "implicit_relative_texture_contained": "PASS",
+    "bad_idat_crc": "PASS",
+    "missing_iend": "PASS",
+    "empty_import_visual_dry_run": "PASS",
+    "unchanged_detached_interrupted_preview": "PASS",
+    "dependency_after_approval": "PASS",
+    "external_absolute_path": "PASS"
+  },
+  "p02": {
+    "NEGATIVE_FILES": "PASS",
+    "NEGATIVE_LIVE": "PASS",
+    "NEGATIVE_QA_IDENTITY": "PASS"
+  },
+  "preserve_safety": {
+    "cases": {
+      "wrong_edge_PbrSurface.specularRoughness": {
+        "status": "PASS",
+        "diagnostic": "HOLD_PBR_EDGE"
+      },
+      "wrong_edge_PbrTwice.input1": {
+        "status": "PASS",
+        "diagnostic": "HOLD_PBR_EDGE"
+      },
+      "wrong_edge_PbrSurface.normalCamera": {
+        "status": "PASS",
+        "diagnostic": "HOLD_PBR_EDGE"
+      },
+      "wrong_color_space": {
+        "status": "PASS",
+        "diagnostic": "HOLD_PBR_BINDING"
+      },
+      "face_assignment": {
+        "status": "PASS",
+        "diagnostic": "HOLD_FACE_MATERIAL"
+      },
+      "world_space_move": {
+        "status": "PASS",
+        "diagnostic": "HOLD_WORLD_GEOMETRY"
+      },
+      "existing_target": {
+        "status": "PASS",
+        "diagnostic": "HOLD_EXISTING_PACKAGE"
+      },
+      "package_inside_receiver": {
+        "status": "PASS",
+        "diagnostic": "HOLD_PACKAGE_LOCATION"
+      },
+      "open_canonical_binary": {
+        "status": "PASS",
+        "diagnostic": "HOLD_READER_REQUIRES_COPY"
+      },
+      "foreign_profile": {
+        "status": "PASS",
+        "diagnostic": "HOLD_WORKING_MAYA"
+      },
+      "raw_source": {
+        "status": "PASS",
+        "diagnostic": "HOLD_SOURCE_DIGEST"
+      },
+      "changed_png": {
+        "status": "PASS",
+        "diagnostic": "HOLD_TEXTURE_DIGEST"
+      },
+      "missing_png": {
+        "status": "PASS",
+        "diagnostic": "HOLD_ARTIFACT_PATH"
+      },
+      "stale_receipt": {
+        "status": "PASS",
+        "diagnostic": "JSON input changed"
+      },
+      "changed_stage": {
+        "status": "PASS",
+        "diagnostic": "JSON input changed"
+      },
+      "changed_binary": {
+        "status": "PASS",
+        "diagnostic": "HOLD_PRESERVE_BINARY"
+      },
+      "partial_package": {
+        "status": "PASS",
+        "diagnostic": "HOLD_ARTIFACT_PATH"
+      },
+      "interrupted_publication": {
+        "status": "PASS",
+        "diagnostic": "injected before seal"
+      }
+    },
+    "original_verified": true,
+    "published_partial": false
+  },
+  "strict": {
+    "Duck": "PASS",
+    "Avocado": "CLEAN_HOLD",
+    "rollback": "PASS"
+  },
+  "acceptance": {
+    "package": {
+      "sha256": "1d7a990b12ab9b11765da897e4a0a448cb7fa05f931eedfd0589db707590528a",
+      "size": 16259698,
+      "seal": "7c720ce86987bc1cc5de724d03b717e5872977cba98746f41df8aec23e7da646",
+      "members": 10
+    },
+    "scene_sha256": "f373ed72e7d24d9bc71ed6613cf474dd63c8fafd7afee639128b2be6ca04ee1e",
+    "job": "80de4ba3-8a91-497d-936d-51683deda7c2",
+    "pids": [
+      37960,
+      43480,
+      17464
+    ],
+    "raw_import": {
+      "vertices": 406,
+      "oriented_triangles": 682,
+      "corners": 2046,
+      "world_error_cm": 1.0239248973142878e-06,
+      "uv_error": 0.0,
+      "min_normal_dot": 0.9999994289262233,
+      "active_uv": "UVMap"
+    },
+    "geometry": {
+      "vertices": 406,
+      "oriented_triangles": 682,
+      "corners": 2046,
+      "world_error_cm": 2.384185791015625e-07,
+      "uv_error": 0.0,
+      "min_normal_dot": 0.9999999482791937,
+      "active_uv": "UVMap",
+      "os_matrix": [
+        [
+          -1.0,
+          0.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ws_matrix": [
+        [
+          -1.0,
+          0.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_error_cm": 2.384185791015625e-07,
+      "frame_max_error": {
+        "GltfTangent": 0.0,
+        "GltfBitangent": 0.0,
+        "GltfNormal": 0.0
+      }
+    },
+    "faces_assigned": 682,
+    "arnold": {
+      "translation_sha256": "d2a5493815f1a9b2e29830f6899b26424e9883316cd84f93ec013e2792ff7430",
+      "renderer": "Arnold",
+      "source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "status": "VERIFIED_TRANSLATED_GRAPH",
+      "oriented_faces": 682,
+      "frame_max_error": {
+        "GltfTangent": 0.0,
+        "GltfBitangent": 0.0,
+        "GltfNormal": 0.0
+      },
+      "uv_max_error": 0.0,
+      "roles": {
+        "baseColor": {
+          "sha256": "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f",
+          "color_space": "sRGB"
+        },
+        "metallicRoughness": {
+          "sha256": "33ee80f7ccfd36825acfbd5ef0a51326bea49e33efed852dca44798798bd6901",
+          "color_space": "Raw"
+        },
+        "normal": {
+          "sha256": "25783c211761b7e32497fdd3e2490f3bac05b738e5e2bc62fc5b78a270bb4e50",
+          "color_space": "Raw"
+        }
+      }
+    },
+    "separate_rebuild": {
+      "status": "SEALED_AWAITING_INDEPENDENT_REOPEN",
+      "contract_sha256": "723a560bbd017c41d6f1748fced4f69b5d6cc1ce4e92177fab6370c630ef3c52",
+      "source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+    },
+    "visual": {
+      "frames": 31,
+      "package_id": "19b3018fdd74a6d46efc0db283f7721ee547af8c5b5062e064d5740d2928d7ab",
+      "art_qa": "NOT_VERIFIED",
+      "checks": {
+        "all_views": true,
+        "images_readable": true,
+        "inputs_unchanged": true
+      }
+    },
+    "inspector": "INSPECTION_ONLY",
+    "general_repair": "HOLD"
+  },
+  "water": {
+    "status": "HOLD",
+    "reason": "HOLD_OCCLUSION_INDIRECT_ONLY_EMISSIVE_PROFILE_MIXED_HANDEDNESS_WITHIN_FACE",
+    "published": false
+  }
+}
