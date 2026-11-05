@@ -31,7 +31,7 @@ def save(path, data):
         json.dump(data, out, indent=2, allow_nan=False)
 
 
-def submit_owned_asset(receiver, job, baseline):
+def submit_owned_asset(receiver, job, baseline, *, clean_maya=True):
     """Use the real authenticated receiver on its own ephemeral loopback port."""
     port = receiver.server.server_port
     require(port != 17556, "HOLD_SHARED_PORT")
@@ -50,7 +50,7 @@ def submit_owned_asset(receiver, job, baseline):
             connection.close()
     health = request("POST", "health", {})
     verify_bridge(health)
-    request("POST", "uploads/"+jid, dict(kind="glb",source_host="127.0.0.1",clean_maya=True,
+    request("POST", "uploads/"+jid, dict(kind="glb",source_host="127.0.0.1",clean_maya=clean_maya,
             asset_name=baseline["clean_root"].split("|")[-1].removesuffix("_GEO")))
     from mesh_scout_receiver import CHUNK
     with (job/"payload.glb").open("rb") as stream:
