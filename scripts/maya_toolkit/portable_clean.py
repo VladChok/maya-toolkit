@@ -183,7 +183,7 @@ def export(folder, job, before, qa, host, source_pin):
         require(sha256(path)==checksum,"HOLD_TEXTURE_DIGEST")
         if not (folder/relative).exists():
             copy_checked(path,folder/relative,checksum)
-            read_png(folder/relative)
+            read_png(folder/relative, allow_indexed=True)
         # Store graph edges but omit physical filenames in the sealed MB. Maya
         # cannot follow an old path on open. The pinned loader restores the slots.
         cmds.setAttr(name+".fileTextureName","",type="string")

@@ -23,7 +23,7 @@ def read_bound_json(path, expected):
     return json.loads(data.decode("utf-8"))
 
 
-def read_png(path, *, max_pixels=4_194_304):
+def read_png(path, *, max_pixels=4_194_304, allow_indexed=False):
     import numpy as np
     from PIL import Image
     path=Path(path)
@@ -45,6 +45,26 @@ def read_png(path, *, max_pixels=4_194_304):
     except (OSError, SyntaxError, ValueError, struct.error) as exc:
         raise Diagnostic("INVALID_PNG", "Invalid PNG chunk data or checksum.") from exc
     with Image.open(path) as image:
+        if allow_indexed and header[25] == 3:
+            require(image.format == "PNG" and image.mode == "P" and image.n_frames == 1,
+                    "UNSUPPORTED_IMAGE", "Expected a single indexed PNG.")
+            # Pillow can synthesize a grayscale palette for a file missing PLTE.
+            with path.open("rb") as stream:
+                stream.seek(8)
+                entries = 0
+                while True:
+                    size, kind = struct.unpack(">I4s", stream.read(8))
+                    if kind in (b"IDAT", b"IEND"):
+                        break
+                    if kind == b"PLTE":
+                        require(not entries and 0 < size <= 768 and size % 3 == 0,
+                                "INVALID_PNG", "Invalid palette size.")
+                        entries = size // 3
+                    stream.seek(size + 4, 1)
+            palette = image.getpalette("RGB")
+            require(entries and palette and len(palette) == 3 * entries and image.getextrema()[1] < entries,
+                    "INVALID_PNG", "Missing palette entry.")
+            image = image.convert("RGBA")  # Decode for verification only; never re-encode the source.
         require(image.mode in ("RGB","RGBA"), "UNSUPPORTED_IMAGE", "Expected RGB/RGBA PNG.")
         pixels=np.array(image)
         metadata={k:image.info[k] for k in ("icc_profile","dpi") if k in image.info}
