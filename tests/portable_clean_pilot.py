@@ -17,7 +17,7 @@ require = shared_asset.require
 write = shared_asset.write_new
 
 
-def produce(cmds, qa, out, bridge_dir, source, pin, label, host):
+def produce(cmds, qa, out, bridge_dir, source, pin, label, host, *, cohort=None):
     require(not cmds.file(q=True,sceneName=True) and not cmds.ls(type="mesh")
             and not cmds.file(q=True,reference=True), "HOLD_NONEMPTY_PRODUCER")
     require(sha256(source) == pin, "HOLD_SOURCE_DIGEST")
@@ -30,7 +30,7 @@ def produce(cmds, qa, out, bridge_dir, source, pin, label, host):
             "HOLD_EMBEDDED_STATIC_GLB_REQUIRED")
     bridge = qa/"bridge"
     bridge.mkdir()
-    for name, checksum in COHORT.items():
+    for name, checksum in (COHORT if cohort is None else cohort).items():
         script = (bridge_dir/name).read_bytes().replace(b"\r\n", b"\n")
         require(hashlib.sha256(script).hexdigest() == checksum, "HOLD_BRIDGE_COHORT")
         (bridge/name).write_bytes(script)

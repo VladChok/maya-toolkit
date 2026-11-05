@@ -1,0 +1,10 @@
+{
+  "jobs": "C:/QA/jobs",
+  "mayapy": "C:/QA/Autodesk/Maya2026/bin/mayapy.exe",
+  "mayapy_sha256": "REPLACE_WITH_APPROVED_SHA256",
+  "maya_exe_sha256": "REPLACE_WITH_APPROVED_SHA256",
+  "blender": "C:/QA/Blender/blender.exe",
+  "blender_sha256": "REPLACE_WITH_APPROVED_SHA256",
+  "mesh_scout": "C:/QA/RC01/mesh-scout",
+  "dependencies": "C:/QA/mayapy-deps"
+}
