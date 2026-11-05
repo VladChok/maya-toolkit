@@ -20,6 +20,7 @@ def arguments(argv):
     p=sub.add_parser('diagnose',help='Read-only static GLB inspection with an independently supplied source digest')
     p.add_argument('asset',type=Path)
     p.add_argument('--source-sha256',required=True)
+    p.add_argument('--sid-head', action='store_true', help='Inspect the pinned SID two-material COLOR_0 delivery and its adjacent provenance files')
     p=sub.add_parser('verify-diagnostic',help='Reopen a relocated BaseColor diagnostic scene against its verified local job')
     p.add_argument('job')
     p.add_argument('package',type=Path)
@@ -87,6 +88,10 @@ def main(argv=None):
                 if command=='diagnose':
                     require(source.suffix.lower()=='.glb','HOLD_DIAGNOSTIC_FORMAT')
                     state['requested_pin']=args.source_sha256
+                    if args.sid_head:
+                        from .sid_head import SOURCE_PIN
+                        require(args.source_sha256 == SOURCE_PIN, 'HOLD_SID_HEAD_DIGEST')
+                        state['sid_head'] = True
                 if command=='inspect-received':
                     probe=pipeline.attempt(job,'provenance')
                     bound=host.run('received',dict(root=str(store.local(args.root)),job_id=args.job_id,

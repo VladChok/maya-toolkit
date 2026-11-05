@@ -101,3 +101,23 @@ The [acceptance runner](../../tests/visual_capture_acceptance.py) generates a tw
 python -m unittest discover -s tests -p "test_*.py" -v
 python tests/visual_capture_acceptance.py --mayapy PATH_TO_MAYAPY --output NEW_DIRECTORY --squid Squid_1.fbx --texture tex.png
 ```
+
+### SID neutral-frame head
+
+Use the explicit profile with the artist GLB from SID PR #9. Place the original
+`Head_Receipt.json` and `part-manifest.json` beside it. The profile checks the
+three reviewed byte digests before the native run.
+
+```text
+python -m maya_toolkit.forge --config HOST.json diagnose Head.glb --source-sha256 08d1b6dc715fc65e7b6aabcecd20a8b6b0ec6eb12d7546456f0836e63491c449 --sid-head
+```
+
+Read the job's `vertex_color` directory for skin and hair appearance. Its six
+Maya Hardware 2.0 images show the neutral-frame vertex colors. `Display.json`
+records the oriented face counts, comparison against decoded linear glTF
+corners, native sRGB representation and a CPV-off control. The generic Maya
+Software textured pass shows the imported shader constants. The attachment
+manifest identifies the rig and socket; this static diagnostic cannot verify
+assembly, animation or artistic approval. It authorizes no repair or export.
+An absent sidecar, altered digest, unknown profile or unavailable native
+renderer leaves the diagnostic on HOLD.

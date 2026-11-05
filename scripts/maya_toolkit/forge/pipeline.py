@@ -81,6 +81,9 @@ def intake(job,state,seal,host=None):
         if 'receiver' in state:
             state['originals']['receipt.json']=state['receiver']['receipt_sha256']
         store.pin(job,state,'source',staged)
+    if state.get('sid_head'):
+        from .sid_head import stage_provenance
+        stage_provenance(src, job, state)
     state['gates']['G1']='PASS'
     store.stage(job,state,'STAGED')
 

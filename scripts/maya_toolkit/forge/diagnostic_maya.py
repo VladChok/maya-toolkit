@@ -142,7 +142,12 @@ def diagnose(cmds, args, out, host):
     from mesh_scout_forge import COHORT
     source = Path(args['source'])
     pin = args['source_sha256']
-    data = source_record(source, pin)
+    sid = args.get('sid_head', False)
+    if sid:
+        from . import sid_head
+        data, colors, slots = sid_head.geometry(source, pin)
+    else:
+        data = source_record(source, pin)
     require(hashlib.sha256(Path(bridge.CONVERT).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
             == COHORT['maya_convert.py'], 'HOLD_BRIDGE_COHORT')
     q = Queue()
@@ -158,6 +163,10 @@ def diagnose(cmds, args, out, host):
     opts = SimpleNamespace(model=fbx,output=out/'agent',source=None,target=None,texture=None,history=None,
                            asset_profile=None,apply=False,dry_run=False,general_repair=False,visual_capture=True,
                            project_source=source,project_missing_uv_source=None if data[0]['uv0'] else pin)
+    if sid:
+        opts.project_head = (data, colors, slots, meta, out/'Vertex_Color')
+        opts.head_receipt = source.parent/'Head_Receipt.json'
+        opts.head_attachment = source.parent/'part-manifest.json'
     if textured:
         opts.project_basecolor, _ = project_material.converted_texture(fbx.parent, meta, data[0])
         opts.project_material_source = data[0]
@@ -173,6 +182,16 @@ def diagnose(cmds, args, out, host):
             'HOLD_DIAGNOSTIC_CAPTURE_BINDING')
     native, comparison = measure(cmds,data)
     binding = {}
+    if sid:
+        require(comparison['normal_equivalence'] and comparison['vertex_index_identity']
+                and native['transform']=='|'+data[0]['node'] and not native['parent']
+                and np.allclose(native['world_matrix'], [100,0,0,0, 0,0,-100,0, 0,100,0,0, 0,0,0,1], atol=1e-4)
+                and np.allclose(native['local_matrix'], native['world_matrix'], atol=1e-5)
+                and np.allclose(native['rotate_pivot_cm'] + native['scale_pivot_cm'], 0, atol=1e-4),
+                'HOLD_SID_HEAD_TRANSFORM')
+        comparison['transform_representation'] = 'BLENDER_Z_UP_METRES_TO_MAYA_Y_UP_CM_AT_ROOT'
+        binding['sid_head'] = report['sid_head']
+
     if textured:
         project_material.check_capture(data[0], report['project_material'], package)
         require(comparison['vertex_index_identity'] and comparison['normal_equivalence'], 'HOLD_PROJECT_TEXTURED_GEOMETRY')

@@ -96,6 +96,10 @@ def inspect_and_run(args, out, stage, report):
         if not (args.visual_capture and not args.apply and not args.general_repair and not args.texture and "project_source" in paths):
             raise ValueError("HOLD_PROJECT_DIAGNOSTIC_ONLY")
         paths["project_basecolor"] = args.project_basecolor.resolve()
+    if getattr(args, "project_head", None):
+        if not (args.visual_capture and not args.apply and not args.general_repair and not args.texture and "project_source" in paths):
+            raise ValueError("HOLD_SID_HEAD_DIAGNOSTIC_ONLY")
+        paths.update(head_receipt=args.head_receipt.resolve(), head_attachment=args.head_attachment.resolve())
     if args.texture:
         paths["texture"] = args.texture.resolve()
     if args.history:
@@ -177,8 +181,11 @@ def inspect_and_run(args, out, stage, report):
             elif args.dry_run:
                 report.update(status="DRY_RUN", capture_intent="Six camera poses, five passes each and one UV layout")
             else:
+                if getattr(args, "project_head", None):
+                    from ..forge.sid_head_display import capture_vertex_colors
+                    report["sid_head"] = capture_vertex_colors(cmds, args, hashes)
                 report["visual_package"] = capture(out/"Visual", stage, args, hashes, model, image, settings=settings,
-                                                   project_material=report.get("project_material"))
+                                                   project_material=report.get("project_material"), sid_head=report.get("sid_head"))
                 report.update(status="INSPECTION_ONLY", phases=report["phases"]+["CAPTURE","VALIDATE"])
             return
         if getattr(args, "general_repair", False):
