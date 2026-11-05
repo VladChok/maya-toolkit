@@ -1,0 +1,381 @@
+{
+  "maya": "2026.3 standalone",
+  "arnold": "7.4.3.2",
+  "unit_tests": "131/131 on Worker C branch",
+  "visual_qa": "NOT_VERIFIED",
+  "avocado": {
+    "pid": 52824,
+    "source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+    "seal": "7c720ce86987bc1cc5de724d03b717e5872977cba98746f41df8aec23e7da646",
+    "arnold": {
+      "translation_sha256": "ed6eec9b0eafa560703555330005f8a5ee5affab486957fb0359a597ca306860",
+      "renderer": "Arnold",
+      "source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "status": "VERIFIED_TRANSLATED_GRAPH",
+      "oriented_faces": 682,
+      "frame_max_error": {
+        "GltfTangent": 0.0,
+        "GltfBitangent": 0.0,
+        "GltfNormal": 0.0
+      },
+      "uv_max_error": 0.0,
+      "roles": {
+        "baseColor": {
+          "sha256": "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f",
+          "color_space": "sRGB"
+        },
+        "metallicRoughness": {
+          "sha256": "33ee80f7ccfd36825acfbd5ef0a51326bea49e33efed852dca44798798bd6901",
+          "color_space": "Raw"
+        },
+        "normal": {
+          "sha256": "25783c211761b7e32497fdd3e2490f3bac05b738e5e2bc62fc5b78a270bb4e50",
+          "color_space": "Raw"
+        }
+      }
+    },
+    "geometry": {
+      "vertices": 406,
+      "oriented_triangles": 682,
+      "corners": 2046,
+      "world_error_cm": 2.384185791015625e-07,
+      "uv_error": 0.0,
+      "min_normal_dot": 0.9999999482791937,
+      "active_uv": "UVMap",
+      "os_matrix": [
+        [
+          -1.0,
+          0.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ws_matrix": [
+        [
+          -1.0,
+          0.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_error_cm": 2.384185791015625e-07,
+      "frame_max_error": {
+        "GltfTangent": 0.0,
+        "GltfBitangent": 0.0,
+        "GltfNormal": 0.0
+      }
+    },
+    "faces": 682
+  },
+  "controlled_multi_pbr": {
+    "fixture": {
+      "state": "TEST_FIXTURE_ONLY",
+      "source_sha256": "5e24df836a261c6b428b15f3fe02cfbbd116996de93f61c8b2f356daed09444c",
+      "scene_sha256": "4f67fef81cb69d2e1f434bae56f3b43d8f2aefffd81492a22ac9c8d0e4c010f9",
+      "donor_contract_sha256": "7c720ce86987bc1cc5de724d03b717e5872977cba98746f41df8aec23e7da646",
+      "producer_pid": 3908
+    },
+    "read_pid": 50900,
+    "geometry": {
+      "vertices": 406,
+      "oriented_triangles": 682,
+      "corners": 2046,
+      "world_error_cm": 2.384185791015625e-07,
+      "uv_error": 0.0,
+      "min_normal_dot": 0.9999999482791937,
+      "active_uv": "UVMap",
+      "os_matrix": [
+        [
+          -1.0,
+          0.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ws_matrix": [
+        [
+          -1.0,
+          0.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "local_error_cm": 2.384185791015625e-07,
+      "frame_max_error": {
+        "GltfTangent": 0.0,
+        "GltfBitangent": 0.0,
+        "GltfNormal": 0.0
+      }
+    },
+    "materials": [
+      {
+        "baseColor": {
+          "node": "PbrBase",
+          "color_space": "sRGB",
+          "sha256": "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f",
+          "texcoord": 0,
+          "channels": "RGB"
+        },
+        "metallicRoughness": {
+          "node": "PbrMR",
+          "color_space": "Raw",
+          "sha256": "33ee80f7ccfd36825acfbd5ef0a51326bea49e33efed852dca44798798bd6901",
+          "texcoord": 0,
+          "channels": "G=roughness,B=metallic"
+        },
+        "normal": {
+          "node": "PbrNormal",
+          "color_space": "Raw",
+          "sha256": "25783c211761b7e32497fdd3e2490f3bac05b738e5e2bc62fc5b78a270bb4e50",
+          "texcoord": 0,
+          "channels": "2*RGB-1; authored T,B,N"
+        }
+      },
+      {
+        "baseColor": {
+          "node": "Second_PbrBase",
+          "color_space": "sRGB",
+          "sha256": "a73c4f8915084a9b8127f80edf461d292556c00d0948ad157c2144a97eb5202e",
+          "texcoord": 0,
+          "channels": "RGB"
+        },
+        "metallicRoughness": {
+          "node": "Second_PbrMR",
+          "color_space": "Raw",
+          "sha256": "3dd16978fef0d3c81420f73995314509e2d9fcb0853f0f9a824beb189f7c7a1a",
+          "texcoord": 0,
+          "channels": "G=roughness,B=metallic"
+        },
+        "normal": {
+          "node": "Second_PbrNormal",
+          "color_space": "Raw",
+          "sha256": "8654793cf44e226a20efdf100202fd0b162e6110b3833b2b8d6aa49033b640dc",
+          "texcoord": 0,
+          "channels": "2*RGB-1; authored T,B,N"
+        }
+      }
+    ],
+    "face_counts": [
+      341,
+      341
+    ],
+    "arnold": {
+      "translation_sha256": "a9b6763c18c217e1c738d200e1ffcde50150fa8008ad149ffbb26b47848f1d00",
+      "matched_faces": 682,
+      "shaders": [
+        "PbrSurface",
+        "Second_PbrSurface"
+      ]
+    },
+    "negative_controls": [
+      "HOLD_FACE_MATERIAL",
+      "HOLD_PBR_EDGE Second_PbrSurface.metalness"
+    ],
+    "production_route": "HOLD_NODE_OR_PRIMITIVE"
+  },
+  "water_bottle": {
+    "source_sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+    "decision": "HOLD",
+    "reasons": [
+      "OCCLUSION_INDIRECT_ONLY",
+      "EMISSIVE_PROFILE",
+      "MIXED_HANDEDNESS_WITHIN_FACE"
+    ],
+    "mixed_faces": [
+      2990,
+      2991,
+      2992,
+      2993,
+      2994,
+      2995,
+      2996,
+      2997,
+      2998,
+      2999,
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009,
+      3010,
+      3071,
+      3072,
+      3073,
+      3074,
+      3075,
+      3076,
+      3077,
+      3078,
+      3079,
+      3080,
+      3081,
+      3082,
+      3083,
+      3084,
+      3085,
+      3086,
+      3087,
+      3088,
+      3089,
+      3090,
+      3091,
+      3092,
+      3093,
+      3094,
+      3095,
+      3096,
+      3097,
+      3098,
+      3099,
+      3100,
+      3101,
+      3102,
+      3103,
+      3104,
+      3105,
+      3106,
+      3107,
+      3108,
+      3109,
+      3110,
+      3111,
+      3112,
+      3113,
+      3114,
+      3115,
+      3116,
+      3117,
+      3118,
+      3119,
+      3120,
+      3121,
+      3122,
+      3123,
+      3124,
+      3125,
+      3126,
+      3127,
+      3128,
+      3129
+    ]
+  },
+  "review_scenes": {
+    "CLEAN_STRICT": {
+      "scene_sha256": "020b541bea89d73a3bcd08e33eb8a8f9d658e982b8f6a29efe93cf335b23f698",
+      "contract_sha256": "4d0729bfa128f9ec412166fa4a1f4e5f01f7085f40552ee8f3cd8333e516c30d",
+      "pid": 51588,
+      "status": "VERIFIED_THIS_PROCESS",
+      "save_pid": 52256
+    },
+    "PRESERVE_VERIFIED": {
+      "scene_sha256": "7db1276d8b7ff77408fd6d460fb802f9350a1e592bd2a794d379e538503d8e8a",
+      "contract_sha256": "7c720ce86987bc1cc5de724d03b717e5872977cba98746f41df8aec23e7da646",
+      "pid": 54316,
+      "status": "VERIFIED_THIS_PROCESS",
+      "save_pid": 45488
+    },
+    "REPAIRED": {
+      "scene_sha256": "217924d65d3cc8e36d8010e09c46c9b67e03d065a793f17bdc9db50dff6201f9",
+      "contract_sha256": "29a149e018d0b7644c08593fbf5b1aee5ea6bc02a26694639e488be8a0cce556",
+      "pid": 45804,
+      "status": "VERIFIED_THIS_PROCESS",
+      "save_pid": 50828
+    }
+  },
+  "legacy_repaired_readback": {
+    "status": "VERIFIED_THIS_PROCESS",
+    "contract_sha256": "29a149e018d0b7644c08593fbf5b1aee5ea6bc02a26694639e488be8a0cce556",
+    "scene": "Repaired.mb",
+    "scene_sha256": "6878457a72004a8e6617126f6433f996034e4cea0ec87a8a2bd1850e1094cec8",
+    "approved_plan": "a20b9de2c1a4875c3fc9c9dbe57c2e622bd8c1b0cf720dc23aa3bc45b943d865",
+    "meshes": 2,
+    "materials": 2,
+    "faces": 24,
+    "snapshot_sha256": "75e3f7bc868966786286c28a6dd7096f13deb6c177d144fdc9e2c0ddd958f4d8",
+    "source_check": {
+      "profile": "HISTORICAL_CLEAN",
+      "no_weld_proof": "NOT_APPLICABLE"
+    },
+    "remaining_issues": [],
+    "pid": 43960
+  },
+  "preexisting_execution": true,
+  "legacy_execution_sha256": "40ea039d74f1f840475c150b22751d8491aad294cc3c86d4dca77b7724b72ee9"
+}
