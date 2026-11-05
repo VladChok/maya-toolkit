@@ -8,7 +8,8 @@ from ..mirror_texture_transfer.files import sha256
 from ..shared_asset import require
 from . import store
 
-PHASES={'import-clean','import-preserve','inspect','plan','apply','open','validate','reopen-repair','squid'}
+PHASES={'import-clean','import-preserve','inspect','plan','apply','open','validate','reopen-repair','squid',
+        'save-review','verify-review','pack-gltf','received'}
 
 
 class Host:

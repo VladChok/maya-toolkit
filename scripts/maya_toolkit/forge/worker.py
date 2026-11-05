@@ -10,6 +10,19 @@ from ..shared_asset import require, write_new
 
 
 def execute(cmds,phase,a,out,qa,host):
+    if phase=='received':
+        from mesh_scout_forge import resolve_received_glb
+        path=resolve_received_glb(Path(a['root']),a['job_id'],a['receipt_pin'],a['source_pin'])
+        return dict(source=str(path),source_sha256=a['source_pin'],receipt_sha256=a['receipt_pin'])
+    if phase=='pack-gltf':
+        from mesh_scout_forge import pack_local_gltf
+        return pack_local_gltf(Path(a['source']),out/'source.glb')
+    if phase=='save-review':
+        from ..forge_validation import save_review
+        return save_review(Path(a['package']),a['seal'],a['kind'],qa,out/'Review.mb')
+    if phase=='verify-review':
+        from ..forge_validation import verify_review
+        return verify_review(Path(a['package']),a['seal'],a['kind'],qa,Path(a['model']),a['model_pin'])
     if phase.startswith('import-'):
         source=Path(a['source'])
         pin=a['source_sha256']
@@ -51,6 +64,9 @@ def execute(cmds,phase,a,out,qa,host):
                 from preserve_arnold_acceptance import verify
                 from ..preserve_scene import original
                 proof['arnold']=verify(cmds,qa,model.parent,original(model.parent,record['source_sha256']))
+            else:
+                from ..forge_validation import _source_check
+                proof['source_equivalence']=_source_check(cmds,model.parent,record,package.snapshot(model.parent))
             return proof
     require(phase in ('inspect','plan','apply','squid'),'HOLD_UNREGISTERED_PHASE')
     opts=SimpleNamespace(model=model,output=out/'agent',portable_contract_sha256=seal,clean_contract_sha256=None,
@@ -65,7 +81,8 @@ def execute(cmds,phase,a,out,qa,host):
     elif phase=='plan':
         require(result['status'] in ('INSPECTION_ONLY','DRY_RUN'), 'HOLD_PLAN_'+result['status'])
     else:
-        require(result['status']=='INSPECTION_ONLY','HOLD_CAPTURE_'+result['status'])
+        require(result['status']=='INSPECTION_ONLY','HOLD_CAPTURE_'+result['status']+' '+
+                result.get('failure',{}).get('message',''))
     return dict(status=result['status'],pid=os.getpid(),report_sha256=sha256(opts.output/'Agent_Report.json'))
 
 

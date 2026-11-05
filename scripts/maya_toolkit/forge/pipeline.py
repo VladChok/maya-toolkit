@@ -16,13 +16,15 @@ from . import store
 def copy_tree(src,dest,pins):
     dest.mkdir()
     for rel,dig in pins.items():
-        target=dest/rel
+        original=artifact(src,rel)
+        target=store.local(dest/rel)
+        require(target.is_relative_to(dest),'HOLD_ARTIFACT_PATH')
         target.parent.mkdir(exist_ok=True,parents=True)
-        portable_clean.copy_checked(artifact(src,rel),target,dig)
+        portable_clean.copy_checked(original,target,dig)
     require(store.inventory(dest)==pins,'HOLD_CHANGED_COPY')
 
 
-def intake(job,state,seal):
+def intake(job,state,seal,host=None):
     src=store.local(state['source'])
     require(src.is_file() and not src.is_relative_to(job.parent),'HOLD_INPUT_LOCATION')
     if src.suffix.lower()=='.mb':
@@ -49,15 +51,33 @@ def intake(job,state,seal):
         copy_tree(src.parent,folder,pins)
         state.update(source_kind='sealed_scene',originals=pins,seal=seal)
         store.pin(job,state,'package',folder)
+    elif src.suffix.lower()=='.gltf':
+        require(not seal and host is not None,'HOLD_GLTF_ROUTE')
+        out=attempt(job,'provenance')
+        derived=host.run('pack-gltf',dict(source=str(src)),out)
+        originals=derived['files']
+        require(src.name in originals,'HOLD_GLTF_SOURCE')
+        raw=job/'inputs'/'original'
+        copy_tree(src.parent,raw,originals)
+        path=job/'inputs'/'source.glb'
+        portable_clean.copy_checked(artifact(out,'source.glb'),path,derived['glb_sha256'])
+        state.update(source_kind='gltf',originals=originals,source_sha256=derived['glb_sha256'])
+        store.pin(job,state,'source',path)
+        store.pin(job,state,'original_bundle',raw)
+        store.pin(job,state,'packing',out/'result.json')
     else:
         require(not seal,'HOLD_UNEXPECTED_SEAL')
         require(0<src.stat().st_size<=64*1024*1024,'HOLD_INPUT_SIZE')
         suffix=src.suffix.lower()
         require(suffix in ('.glb','.fbx','.gltf'),'HOLD_UNSUPPORTED_FORMAT')
         pin=sha256(src)
+        if 'receiver' in state:
+            require(pin==state['receiver']['source_sha256'],'HOLD_RECEIVER_SOURCE')
         staged=job/'inputs'/('source'+suffix)
         portable_clean.copy_checked(src,staged,pin)
         state.update(source_kind=suffix[1:],originals={src.name:pin},source_sha256=pin)
+        if 'receiver' in state:
+            state['originals']['receipt.json']=state['receiver']['receipt_sha256']
         store.pin(job,state,'source',staged)
     state['gates']['G1']='PASS'
     store.stage(job,state,'STAGED')
@@ -73,8 +93,9 @@ def checkpoint(job,state):
 
 
 def options(job,state):
-    return dict(package=str(artifact(job,state['artifacts']['package']+'/'+portable_clean.SCENE).parent),
-                seal=state['seal'],strategy=state['strategy'])
+    args=dict(package=str(artifact(job,state['artifacts']['package']+'/'+portable_clean.SCENE).parent),
+              seal=state['seal'],strategy=state['strategy'])
+    return args
 
 
 def capture(host,job,state,args,phase='inspect'):
@@ -97,8 +118,6 @@ def capture(host,job,state,args,phase='inspect'):
 def prepare(host,job,state):
     store.check(job,state)
     kind=state['source_kind']
-    if kind=='gltf':
-        raise ValueError('HOLD_GLTF_DEPENDENCIES_USE_EMBEDDED_GLB_FROM_SCOUT')
     if kind=='fbx':
         from ..agent_inspector.squid_recipe import FBX
         require(state['source_sha256']==FBX and state['profile']=='CLEAN_STRICT','HOLD_UNREVIEWED_FBX_DEPENDENCIES')
@@ -138,6 +157,8 @@ def prepare(host,job,state):
         response=host.run('plan',args,out)
         report=read_bound_json(out/'agent/Agent_Report.json',response['report_sha256'])
         plan=report['plan']
+        require(plan.get('status') in ('INSPECTION_ONLY','PLANNED') and not plan.get('refusals'),
+                'HOLD_PLAN_BLOCKED')
         require(report['inputs']['portable_contract_sha256']==state['seal'] and
                 all(tool in registry() for tool in plan['steps']),'HOLD_PLAN_BINDING')
         require(all(op['tool']=='MAYA-027-PIVOT' for op in plan['operations']),'HOLD_UNSUPPORTED_INDEPENDENT_VALIDATOR')
@@ -155,7 +176,7 @@ def prepare(host,job,state):
 
 
 def repair(host,job,state,approval):
-    require(state['profile']=='CLEAN_STRICT' and state.get('approval_digest') and
+    require(state['profile']=='CLEAN_STRICT' and 'execution' not in state['artifacts'] and state.get('approval_digest') and
             state['status'] in ('AWAITING_APPROVAL','APPLYING','REVIEW_RETRY'),
             'HOLD_REPAIR_NOT_AUTHORIZED')
     store.check(job,state)
@@ -185,8 +206,11 @@ def validate(host,job,state):
     out=attempt(job,'validation')
     proof=host.run('validate',dict(args,execution=str(report.parent),report_pin=sha256(report),
                                    approve=state['approval_digest']),out)
+    from ..forge_validation import CONTRACT
+    require(proof.get('status')=='SEALED_PENDING_REOPEN' and
+            sha256(artifact(out/'package',CONTRACT))==proof['contract_sha256'],'HOLD_CANDIDATE_SEAL')
     state['repaired_seal']=proof['contract_sha256']
     store.pin(job,state,'candidate',out/'package')
     store.pin(job,state,'validation',out/'result.json')
-    checkpoint(job,state)
+    store.check(job,state)
     store.stage(job,state,'READY_TO_EXPORT')

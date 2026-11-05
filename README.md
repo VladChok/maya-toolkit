@@ -58,6 +58,7 @@ See the tool card for Maya launch and disposable standalone runtime checks.
 7. Import only work relevant to Maya; coordinate reusable cross-DCC code with the separate dcc-control-layer project.
 
 ## Entry points
+- [FORGE internal RC01 – isolated Maya setup and commands](docs/architecture/forge/RC01_INSTALL.md)
 - [Mesh Scout receipt to Maya Inspector (isolated P01 pilot)](docs/architecture/SHARED-ASSET-P01.md)
 - [Verified static PBR package from Mesh Scout, QA setup and replay](docs/architecture/unified-p05/P06_HANDOFF.md)
 - [Recovery plan](docs/recovery/RECOVERY-A.md)

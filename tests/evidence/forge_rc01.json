@@ -1,0 +1,148 @@
+{
+  "schema": "forge-rc01-evidence/1",
+  "decision": "ACCEPT_WITH_LIMITS",
+  "assets": {
+    "Avocado": {
+      "job_id": "e614308f00824b308fb69610bba6ec66",
+      "profile": "PRESERVE_VERIFIED",
+      "gates": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "NOT_APPLICABLE",
+        "G6": "NOT_APPLICABLE",
+        "G7": "PASS",
+        "G8": "PASS"
+      },
+      "source_files": {
+        "Avocado.glb": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+      },
+      "approved_digest": null,
+      "scene_contract_sha256": "afcd5ddc632750f97e28b1d143677f24b2a09b766a8cdea1eafe7a714465a747",
+      "delivery_manifest_sha256": "b67acdc9a2bdbff23782a5182f34bb25053f7a26dde80d9aa0e5b7b12f6c0a72",
+      "delivery_files_including_manifest": 49,
+      "archive_sha256": "145e5b56f0db8f344b9e4dfdcb7f4c2d83a572609f6fa48af629902a78a3b13b",
+      "review_scene_sha256": "a123b9287ed3567e053a8feedf16c5a6ce4506f9849e0b079c5cf74224e582d0",
+      "corrected_operations": 0,
+      "native_validation_pid": 44016,
+      "remaining_issues": null,
+      "visual_images": 31,
+      "artistic_review": "NOT_VERIFIED"
+    },
+    "ForgeBrackets": {
+      "job_id": "3e7b930226c24c96b07fe2c49f38a31a",
+      "profile": "CLEAN_STRICT",
+      "gates": {
+        "G1": "PASS",
+        "G2": "PASS",
+        "G3": "PASS",
+        "G4": "PASS",
+        "G5": "PASS",
+        "G6": "PASS",
+        "G7": "PASS",
+        "G8": "PASS"
+      },
+      "source_files": {
+        "ForgeBrackets.glb": "08203d53b7cc0612fa8f76dc5870a37da4182d18a4b831adfe20da5b83e9f513"
+      },
+      "approved_digest": "6e45cc678b03983e452b3cec63977017ac08fdac9f62d83c66b56a2b32749363",
+      "scene_contract_sha256": "89008f62b5f3072acdab2a82a95ea8f251f52eaefbbfd2b254837a2e212470c2",
+      "delivery_manifest_sha256": "33650317952871344e66cf6d4b7aec92fb5afd54828f0758cb1d565af36c6860",
+      "delivery_files_including_manifest": 55,
+      "archive_sha256": "ac2e8a8b975f90e0d85758f6427c760d53317b35fa5887e6c228025241a74c42",
+      "review_scene_sha256": "d6424748798a76a98cf69ce3ed43b5dc2f749c9dbde289253372301d45b89859",
+      "corrected_operations": 2,
+      "native_validation_pid": 54944,
+      "remaining_issues": [
+        {
+          "code": "UV_STACK_REVIEW",
+          "domain": "uv",
+          "severity": "review",
+          "subject": "|ForgeAsset_GRP|ForgeAsset_Panel1_GEO|ForgeAsset_Panel1_GEOShape",
+          "origin": "live",
+          "message": "Positive-area UV intersection.",
+          "evidence": {
+            "triangles": [
+              0,
+              1
+            ],
+            "area": 0.09674999485537417
+          }
+        },
+        {
+          "code": "UV_STACK_REVIEW",
+          "domain": "uv",
+          "severity": "review",
+          "subject": "|ForgeAsset_GRP|ForgeAsset_Panel2_GEO|ForgeAsset_Panel2_GEOShape",
+          "origin": "live",
+          "message": "Positive-area UV intersection.",
+          "evidence": {
+            "triangles": [
+              0,
+              1
+            ],
+            "area": 0.09674999904632564
+          }
+        }
+      ],
+      "visual_images": 31,
+      "artistic_review": "NOT_VERIFIED"
+    }
+  },
+  "receiver_job": {
+    "job_id": "744eb4f1ca1c4a919a43d685e53d4888",
+    "status": "DELIVERED",
+    "route": "existing authenticated local receipt"
+  },
+  "independent_avocado": {
+    "source_triangles": 682,
+    "target_triangles": 682,
+    "unique_matches": 682,
+    "max_cm": 2.384185791015625e-07,
+    "min_normal_dot": 0.9999999999033587,
+    "max_corner_uv_delta": 0.0,
+    "violations": {},
+    "examples": {},
+    "source_vertices_split": 0,
+    "target_vertices_joined": 0,
+    "surface_comparison": "PASS",
+    "material_check": "GEOMETRY_ONLY",
+    "topology_identity": "PASS",
+    "status": "PASS",
+    "verified_source_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+    "verified_maya_sha256": "78e3e6f647fd43be9e74470b56e0ca031b8840f993658ab906ec4285280b5827",
+    "shape": "|Avocado|AvocadoShape",
+    "assignment": "PbrSG on all 682 faces",
+    "image_sha256": [
+      "25783c211761b7e32497fdd3e2490f3bac05b738e5e2bc62fc5b78a270bb4e50",
+      "33ee80f7ccfd36825acfbd5ef0a51326bea49e33efed852dca44798798bd6901",
+      "385dce948c3b9e8bc93e1c930d796e72b02cbd474b121a160d577de95ebbb48f"
+    ],
+    "units": "cm",
+    "up": "y",
+    "pid": 34920,
+    "native_world_matrix": [
+      -1.0,
+      0.0,
+      -1.2246467991473532e-16,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.2246467991473532e-16,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "node_world_matrix_equals_gltf": true
+  },
+  "maya": "2026.3 standalone on Windows",
+  "provider": "NOT_RUN",
+  "production": "NOT_READY"
+}

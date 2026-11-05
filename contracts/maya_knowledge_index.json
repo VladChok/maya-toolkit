@@ -424,6 +424,20 @@
       }
     }
   ],
+  "orchestrators": [
+    {
+      "id": "FORGE-P06",
+      "name": "Unified 3D Agent",
+      "source_path": "scripts/maya_toolkit/forge/__main__.py",
+      "tool_card": "docs/architecture/forge/FORGE_AGENT_CORE.md",
+      "skill_path": "skills/maya-agent-inspector/SKILL.md",
+      "test_path": "tests/test_forge_core.py",
+      "validation_record": "tests/evidence/forge_rc01.json",
+      "execution_registry": "scripts/maya_toolkit/agent_inspector/tool_registry.json",
+      "visual_qa": "NOT_VERIFIED",
+      "production": "NOT_READY"
+    }
+  ],
   "audit_path": "contracts/recovery_f_audit.json",
   "final_audit_path": "docs/recovery/RECOVERY-G.md",
   "intake_protocol_path": "docs/recovery/IMPORT-H.md",
