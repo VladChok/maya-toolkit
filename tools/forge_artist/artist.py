@@ -8,6 +8,7 @@ import sys
 import unicodedata
 
 # The launcher is shipped inside the operator's fixed Toolkit tree.
+sys.dont_write_bytecode = True
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 if not (SCRIPTS / "maya_toolkit/forge/__main__.py").is_file():
     raise SystemExit("HOLD_INCOMPLETE_TOOLKIT")
