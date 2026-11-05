@@ -76,6 +76,14 @@ def write_summary(out, report):
         stream.write("\n".join(lines)+"\n")
 
 
+def native_adapter(args):
+    if getattr(args, "portable_contract_sha256", None):
+        from .. import portable_clean
+        return portable_clean
+    from .. import clean_handoff
+    return clean_handoff
+
+
 def inspect_and_run(args, out, stage, report):
     import maya.cmds as cmds
     if not cmds.about(batch=True) or cmds.file(q=True, sceneName=True) or cmds.ls(type="mesh"):
@@ -92,13 +100,13 @@ def inspect_and_run(args, out, stage, report):
     inputs = dict(hashes, source=args.source, target=args.target)
     report["inputs"] = inputs
     try:
-        native = getattr(args, "clean_contract_sha256", None)
+        portable = getattr(args, "portable_contract_sha256", None)
+        native = portable or getattr(args, "clean_contract_sha256", None)
         if native:
-            from .. import clean_handoff
             if (args.model.suffix.lower() != ".mb" or args.source or args.target or args.texture or args.history
                     or not getattr(args, "qa_root", None)):
                 raise ValueError("HOLD_UNSUPPORTED_CLEAN_REQUEST")
-            inputs["clean_contract_sha256"] = native
+            inputs["portable_contract_sha256" if portable else "clean_contract_sha256"] = native
         elif args.model.suffix.lower() != ".fbx":
             raise ValueError("A native scene requires the independently pinned Clean handoff")
         model_copy = stage/("asset.mb" if native else "asset.fbx")
@@ -110,7 +118,7 @@ def inspect_and_run(args, out, stage, report):
         if sha256(model_copy) != hashes["model"] or (texture and sha256(texture) != hashes["texture"]):
             raise ValueError("Input changed during staging")
         if native:
-            report["clean_handoff"] = clean_handoff.open_verified(paths["model"],model_copy,native,args.qa_root)
+            report["clean_handoff"] = native_adapter(args).open_verified(paths["model"],model_copy,native,args.qa_root)
         else:
             cmds.loadPlugin("fbxmaya", quiet=True)
             cmds.file(str(model_copy), i=True, type="FBX", executeScriptNodes=False, ignoreVersion=True)
@@ -234,9 +242,8 @@ def inspect_and_run(args, out, stage, report):
                 raise ValueError("Output changed after verification")
         report.update(status="TECHNICALLY_VERIFIED", technical_validation="VERIFIED_THIS_RUN", verified_outputs=outputs)
     finally:
-        if getattr(args, "clean_contract_sha256", None):
-            from ..clean_handoff import custody
-            custody(paths["model"].parent,args.clean_contract_sha256)
+        if getattr(args, "clean_contract_sha256", None) or getattr(args, "portable_contract_sha256", None):
+            native_adapter(args).custody(paths["model"].parent,native)
         report["originals_unchanged"] = all(path.is_file() and sha256(path)==hashes[k] for k,path in paths.items())
         if not report["originals_unchanged"]:
             raise ValueError("An input changed during this run")
@@ -261,7 +268,8 @@ def run(args):
     except Exception as exc:
         # Host API and malformed report errors must also end with a negative
         # verification record. Preserve the exception type for diagnosis.
-        report.update(status="NOT_VERIFIED", technical_validation="NOT_VERIFIED", verified_outputs={},
+        status = "HOLD" if getattr(args,"portable_contract_sha256",None) else "NOT_VERIFIED"
+        report.update(status=status, technical_validation="NOT_VERIFIED", verified_outputs={},
                       failure=policy.issue("EXECUTION_FAILED", "execution", "run", str(exc) or type(exc).__name__,
                                            exception=type(exc).__name__))
     write_summary(out, report)

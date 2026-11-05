@@ -1,0 +1,188 @@
+{
+  "base_pr": 12,
+  "base_sha": "51fe6f02368a3e5be2d8296dd79374b094f68600",
+  "mesh_scout_checkout": "dd90483107438974a79a078370e43f98f4b61af6",
+  "bridge": "0.6.0",
+  "maya_api": 20260300,
+  "unit_tests": 120,
+  "assets": {
+    "Lantern": {
+      "job": "1567e814-3f89-4490-8206-8aa8dea8b1f4",
+      "original_glb_sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "TOPOLOGY_WELD_HOLD",
+      "rollback": "PASS",
+      "weld_warnings": [
+        "TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES",
+        "TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES",
+        "TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES"
+      ],
+      "triangles": 5394,
+      "package": "HOLD",
+      "later_stages": "NOT_RUN"
+    },
+    "WaterBottle": {
+      "job": "147e7f2d-9b77-4a1f-87ce-1c87b359a39a",
+      "original_glb_sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "TOPOLOGY_WELD_HOLD",
+      "rollback": "PASS",
+      "weld_warnings": [
+        "TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES"
+      ],
+      "triangles": 4510,
+      "package": "HOLD",
+      "later_stages": "NOT_RUN"
+    },
+    "Avocado": {
+      "job": "349b5e51-cf80-4141-9fe0-1ed76cf40a7d",
+      "original_glb_sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "TOPOLOGY_WELD_HOLD",
+      "rollback": "PASS",
+      "weld_warnings": [
+        "TOPOLOGY_WELD_HOLD: OPEN_BOUNDARY_WITH_SEAM_CANDIDATES"
+      ],
+      "triangles": 682,
+      "package": "HOLD",
+      "later_stages": "NOT_RUN"
+    },
+    "Duck": {
+      "job": "0d98b827-85e1-46c2-9482-0b66061a28ee",
+      "original_glb_sha256": "65bf938f54d6073e619e76e007820bbf980cdc3dc0daec0d94830ffc4ae54ab5",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_ERROR",
+      "clean_reason": "CLEAN_VERIFY_HOLD",
+      "rollback": "PASS",
+      "weld_warnings": [],
+      "triangles": 4212,
+      "package": "HOLD",
+      "later_stages": "NOT_RUN"
+    },
+    "KayKitCrates": {
+      "job": "5123b209-8bdc-4fcd-a247-827adba5bd0d",
+      "original_glb_sha256": "43182b077ead9b033804300ef453b7402bdc979f00cfce2d7f0c91dcf6bb5d3c",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_HOLD",
+      "clean_reason": "TOPOLOGY_WELD_HOLD",
+      "rollback": "PASS",
+      "weld_warnings": [
+        "TOPOLOGY_WELD_HOLD: AMBIGUOUS_BOUNDARY_EDGE"
+      ],
+      "triangles": 1331,
+      "package": "HOLD",
+      "later_stages": "NOT_RUN"
+    },
+    "TwoParts": {
+      "job": "ae01d165-099f-415a-9060-c83065552aff",
+      "original_glb_sha256": "d3bdf92c1e1fa195dfcbfc550193644bbf31c79a3760f22aebd686152394bb70",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_PASS",
+      "clean_reason": "CLEAN_OK",
+      "rollback": "NOT_REQUIRED",
+      "weld_warnings": [],
+      "triangles": 24,
+      "package": "VERIFIED_AFTER_MOVE",
+      "verification_pid": 39268,
+      "producer_pid": 35916,
+      "contract_sha256": "4d0729bfa128f9ec412166fa4a1f4e5f01f7085f40552ee8f3cd8333e516c30d",
+      "scene_sha256": "a10ec16184c500c11109747211ce24f3221572fe94c69d0b0507db767f9b4a6c",
+      "meshes": 2,
+      "materials": 2,
+      "verified_basecolor_png": [
+        "7d676548230a1511b73f2c54bcd15d8bfadf7c42a42b51e3dda958fbcbad546a",
+        "b9eeadb0f25fd531cd796c967d1501acab130103ca8cbb7492f78e9e15abf6f0"
+      ],
+      "capture_images": 31,
+      "visual_package_id": "8127d64e1810361434a81d7ee7028dade322840bec5b5bab93da24ae7d526fd0",
+      "source_faces": {
+        "status": "PASS",
+        "reference": "Embedded source GLB triangles matched uniquely by 3D positions; original BaseColor SHA checked per face",
+        "faces": 24,
+        "corners": 72,
+        "max_position_delta_cm": 1.6292068977463714e-05,
+        "min_normal_dot": 1.0,
+        "uv_v_flipped": [
+          true
+        ]
+      },
+      "max_normal_component_error": 1.6195897956094996e-08,
+      "repair": {
+        "tool": "MAYA-027-PIVOT",
+        "operations": 2,
+        "plan_id": "a20b9de2c1a4875c3fc9c9dbe57c2e622bd8c1b0cf720dc23aa3bc45b943d865",
+        "output_sha256": "778d3bb46c5b36a46c4295201252c876ef1bbf39706a49b138a2ae20a1127fc3",
+        "independent_reader_pid": 37596,
+        "reopened_issues": [],
+        "current_status": "TECHNICALLY_VERIFIED"
+      }
+    },
+    "FaceMaterials": {
+      "job": "012af40b-14f0-475f-b77d-edd64e425212",
+      "original_glb_sha256": "58ed769540f5e48e7550f6e915d68e4dcb4dc023b68070d5a7552df8e8add238",
+      "source_postcheck": "PASS",
+      "clean_status": "CLEAN_PASS",
+      "clean_reason": "CLEAN_OK",
+      "rollback": "NOT_REQUIRED",
+      "weld_warnings": [],
+      "triangles": 12,
+      "package": "VERIFIED_AFTER_MOVE",
+      "verification_pid": 31708,
+      "producer_pid": 38272,
+      "contract_sha256": "ba31b5039d2fd7c0e631329b21470fa13c4bf36be0c1383a7bd2080c98249a85",
+      "scene_sha256": "474f1c27fbf2a17854b964b5decd9b4c5b8085feecc90db5354b5a64221745f2",
+      "meshes": 1,
+      "materials": 2,
+      "verified_basecolor_png": [
+        "0e8d261b5685adf0124b6667c94f0e8f4ef3908531ba28d3d240b405d62acad6",
+        "f98da5e423d2134c6aefb635f3ec27a7c951726f327c2a23f5aad88f5010dca7"
+      ],
+      "capture_images": 31,
+      "visual_package_id": "c02e5b54bd8cd7e27e018362062b808093de45484a8ebbeaf327aef682b1f472",
+      "source_faces": {
+        "status": "PASS",
+        "reference": "Embedded source GLB triangles matched uniquely by 3D positions; original BaseColor SHA checked per face",
+        "faces": 12,
+        "corners": 36,
+        "max_position_delta_cm": 1.6292068977463714e-05,
+        "min_normal_dot": 1.0,
+        "uv_v_flipped": [
+          true
+        ]
+      },
+      "max_normal_component_error": 2.1362302149441348e-08,
+      "repair": "NOT_REQUESTED"
+    }
+  },
+  "negative": {
+    "status": "PASS",
+    "checks": {
+      "PNG missing": "HOLD_ARTIFACT_PATH",
+      "PNG changed": "HOLD_TEXTURE_DIGEST",
+      "native scene changed": "HOLD_SCENE_DIGEST",
+      "stale receipt": "HOLD_PROVENANCE_DIGEST",
+      "no terminal seal": "HOLD_ARTIFACT_PATH",
+      "source changed": "HOLD_PROVENANCE_DIGEST",
+      "replaced contract": "JSON input changed after initial inspection",
+      "external texture locator with recomputed manifest SHA": "HOLD_RECEIPT_GRAPH"
+    },
+    "native_opens": 0
+  },
+  "decision": "ACCEPT_WITH_LIMITS",
+  "artistic_qa": "NOT_VERIFIED",
+  "new_export_and_new_reader": {
+    "producer": 35492,
+    "reader": 36832,
+    "status": "PASS"
+  },
+  "P02_native_regression": "VERIFIED_THIS_PROCESS",
+  "invalid_QA_startup": {
+    "status": "HOLD",
+    "phase": "before_maya_startup",
+    "reason": "HOLD_WORKING_MAYA"
+  },
+  "repeat_inspection": "VERIFIED_THIS_PROCESS"
+}

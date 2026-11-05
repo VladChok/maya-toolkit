@@ -8,7 +8,9 @@ from .worker import run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, type=Path)
-    parser.add_argument("--clean-contract-sha256", help="Operator pin of the local normalized Clean handoff")
+    contracts = parser.add_mutually_exclusive_group()
+    contracts.add_argument("--clean-contract-sha256", help="Operator pin of the local normalized Clean handoff")
+    contracts.add_argument("--portable-contract-sha256", help="Operator pin of a portable static Clean package")
     parser.add_argument("--qa-root", type=Path, help="Private process root with profile and workspace")
     parser.add_argument("--output", required=True, type=Path, help="New directory")
     parser.add_argument("--texture", type=Path)
@@ -32,16 +34,24 @@ def main():
         parser.error("--general-repair requires a separate run from a mirror pair or UV history")
     if args.pivot_strategy != "keep" and not args.general_repair:
         parser.error("--pivot-strategy requires --general-repair")
-    if bool(args.clean_contract_sha256) != bool(args.qa_root):
+    native_pin = args.clean_contract_sha256 or args.portable_contract_sha256
+    if bool(native_pin) != bool(args.qa_root):
         parser.error("The native handoff requires both its independent contract SHA and the QA root")
-    if args.clean_contract_sha256:
-        from ..clean_handoff import custody, qa_host
-        _, manifest = custody(args.model.absolute().parent,args.clean_contract_sha256)
-        qa_host(args.qa_root,manifest,initialized=False)
+    if native_pin:
+        from ..clean_handoff import qa_host
+        from .worker import native_adapter
+        try:
+            _, manifest = native_adapter(args).custody(args.model.absolute().parent,native_pin)
+            qa_host(args.qa_root,manifest,initialized=False)
+        except Exception as exc:
+            if not args.portable_contract_sha256:
+                raise
+            print(json.dumps(dict(status="HOLD",phase="before_maya_startup",reason=str(exc))))
+            return 2
     import maya.standalone
     maya.standalone.initialize(name="python")
     try:
-        if args.clean_contract_sha256:
+        if native_pin:
             import maya.cmds as cmds
             cmds.workspace(str(args.qa_root.resolve()/"workspace"),openWorkspace=True)
         report = run(args)
