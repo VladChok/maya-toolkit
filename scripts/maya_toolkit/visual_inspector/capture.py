@@ -72,7 +72,7 @@ def _review_sheet(out):
     sheet.save(out/"Contact_Sheet.png")
 
 
-def capture(out, stage, args, hashes, scan, image, *, settings=None, project_material=None):
+def capture(out, stage, args, hashes, scan, image, *, settings=None, project_material=None, sid_head=None):
     _, cmds = maya._api()
     contract = policy.select(policy.registry(), "inspect", ["VISUAL_CAPTURE_REQUEST"], {"disposable_scene":True})
     if contract is None or contract["id"] != "MAYA-028":
@@ -211,6 +211,9 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None, project_mat
                    checks=checks,analysis_status="NOT_RUN",visual_qa="NOT_VERIFIED",production="NOT_READY")
     if project_material:
         package["project_material"] = project_material
+    if sid_head:
+        package["sid_head_display"] = sid_head
+        package["scene"]["textured"] = "Imported shader constants; neutral vertex colors verified separately in Vertex_Color"
     if missing_uv:
         package["project_profile"] = dict(kind="project-no-uv/1", source_sha256=missing_uv,
                                           unavailable={"UV_layout":"ABSENT_IN_SOURCE_AND_MAYA"})

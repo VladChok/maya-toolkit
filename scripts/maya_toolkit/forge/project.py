@@ -52,7 +52,7 @@ def prepare(host, job, state):
             and state['requested_pin']==state['source_sha256'],'HOLD_DIAGNOSTIC_INPUT')
     out=pipeline.attempt(job,'inspection')
     record=host.run('project-diagnostic',dict(source=str(job/state['artifacts']['source']),
-                    source_sha256=state['source_sha256']),out)
+                    source_sha256=state['source_sha256'], sid_head=state.get('sid_head', False)),out)
     report=out/'agent'/'Agent_Report.json'
     visual=out/'agent'/'Visual'
     attestation=read_bound_json(report,record['report_sha256'])
@@ -82,6 +82,11 @@ def prepare(host, job, state):
             and package.get('project_profile',{}).get('source_sha256',state['requested_pin'])==state['requested_pin']
             and record['manifest_sha256']==sha256(visual/'Package.json'),
             'HOLD_DIAGNOSTIC_PROOF')
+    if state.get('sid_head'):
+        from .sid_head import verify_proof
+        color_dir = out/'Vertex_Color'
+        verify_proof(record, attestation, package, color_dir)
+        store.pin(job, state, 'vertex_color', color_dir)
     proof=out/'Project_Diagnostic.json'
     store.save(proof,record)
     for key,path in [('converted_fbx',converted),('conversion',conversion),
@@ -125,6 +130,11 @@ def evidence(host, job_id, source, source_sha256):
                 and record['converted_fbx_sha256']==report['inputs']['model']==package['inputs']['model']
                 and record['manifest_sha256']==sha256(visual/'Package.json'),'HOLD_PROJECT_DIAGNOSTIC')
         extra={}
+        if state.get('sid_head'):
+            from .sid_head import verify_proof
+            color_dir = store.local(job/state['artifacts']['vertex_color'])
+            verify_proof(record, report, package, color_dir)
+            extra['vertex_color'] = str(color_dir)
         if 'texture' in record['source']:
             project_material.check_capture(record['source'],record['project_material'],package)
             color=artifact(job,state['artifacts']['basecolor'])
@@ -145,14 +155,14 @@ def evidence(host, job_id, source, source_sha256):
                     images=len(images),unavailable=record['unavailable'],eligible_repairs=[],asset_acceptance='NOT_VERIFIED')
 
 
-def inspect_asset(source, source_sha256, config, *, config_sha256=None):
+def inspect_asset(source, source_sha256, config, *, config_sha256=None, sid_head=False):
     """Run the public CLI and independently validate its committed diagnostic before returning paths."""
     source=store.local(source)
     require(not store.local(config).is_relative_to(source.parent),'HOLD_HOST_IN_SOURCE')
     host=Host(config,expected_sha=config_sha256)
     require(re.fullmatch('[0-9a-f]{64}',source_sha256) and sha256(source)==source_sha256,'HOLD_SOURCE_DIGEST')
     result=subprocess.run([sys.executable,'-m','maya_toolkit.forge','--config',str(host.config_path),'--config-sha256',host.config_sha,
-                           'diagnose',str(source),'--source-sha256',source_sha256],
+                           'diagnose',str(source),'--source-sha256',source_sha256]+(['--sid-head'] if sid_head else []),
                           cwd=host.scripts,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=990)
     try:
         reply=json.loads(result.stdout or result.stderr)
