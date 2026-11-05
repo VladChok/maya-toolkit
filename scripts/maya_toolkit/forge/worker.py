@@ -1,0 +1,93 @@
+"""Trusted local dispatch in mayapy, independent QA process for every phase."""
+from pathlib import Path
+import os
+import shutil
+import sys
+from types import SimpleNamespace
+from .. import clean_handoff as native, portable_clean as package
+from ..mirror_texture_transfer.files import read_bound_json, sha256
+from ..shared_asset import require, write_new
+
+
+def execute(cmds,phase,a,out,qa,host):
+    if phase.startswith('import-'):
+        source=Path(a['source'])
+        pin=a['source_sha256']
+        if phase=='import-clean':
+            from mesh_scout_forge import build_clean
+            folder=out/'import'
+            build_clean(source,pin,folder,qa,host)
+            meta=read_bound_json(folder/'Import.json',sha256(folder/'Import.json'))
+            require(meta['contract_sha256']==sha256(folder/'package'/package.SEAL),'HOLD_IMPORT_SEAL')
+            return meta
+        from preserve_asset_pilot import build
+        from mesh_scout_forge import preflight
+        preflight(source,pin,'PRESERVE_VERIFIED')
+        folder=out/'import'
+        folder.mkdir()
+        return build(SimpleNamespace(source=source,source_sha256=pin,qa_root=qa,package=folder/'package',
+                                     blender_sha256=host['blender_sha256']),host)
+    if phase=='reopen-repair':
+        from ..forge_validation import reopen_repair
+        return reopen_repair(Path(a['package']),a['seal'],qa)
+    if phase=='validate':
+        from ..forge_validation import validate_repair
+        return validate_repair(Path(a['package']),a['seal'],Path(a['execution']),a['report_pin'],a['approve'],out,qa)
+    from ..agent_inspector.worker import run
+    if phase=='squid':
+        from ..agent_inspector.squid_recipe import FBX
+        model=Path(a['source'])
+        require(sha256(model)==FBX,'HOLD_UNREVIEWED_FBX')
+        seal=None
+    else:
+        model=Path(a['package'])/package.SCENE
+        seal=a['seal']
+        record,_=package.custody(model.parent,seal)
+        if phase=='open':
+            staged=qa/'workspace'/'read.mb'
+            package.copy_checked(model,staged,record['scene_sha256'])
+            proof=package.open_verified(model,staged,seal,qa)
+            if record['schema']=='mesh-scout-preserve-verified/1':
+                from preserve_arnold_acceptance import verify
+                from ..preserve_scene import original
+                proof['arnold']=verify(cmds,qa,model.parent,original(model.parent,record['source_sha256']))
+            return proof
+    require(phase in ('inspect','plan','apply','squid'),'HOLD_UNREGISTERED_PHASE')
+    opts=SimpleNamespace(model=model,output=out/'agent',portable_contract_sha256=seal,clean_contract_sha256=None,
+        qa_root=qa if seal else None,source=None,target=None,texture=None,history=None,asset_profile=None,
+        approve_plan=a.get('approve'),apply=phase=='apply',dry_run=phase=='plan',general_repair=phase in ('plan','apply'),
+        visual_capture=phase in ('inspect','squid'),pivot_strategy=a.get('strategy','keep'))
+    result=run(opts)
+    require(result['originals_unchanged'] and result['inputs']['model']==sha256(model),'HOLD_SOURCE_CHANGED')
+    if phase=='apply':
+        require(result['status']=='TECHNICALLY_VERIFIED' and result['plan']['id']==a['approve']
+                and result['technical_validation']=='VERIFIED_THIS_RUN','HOLD_REPAIR_EXECUTION')
+    elif phase=='plan':
+        require(result['status'] in ('INSPECTION_ONLY','DRY_RUN'), 'HOLD_PLAN_'+result['status'])
+    else:
+        require(result['status']=='INSPECTION_ONLY','HOLD_CAPTURE_'+result['status'])
+    return dict(status=result['status'],pid=os.getpid(),report_sha256=sha256(opts.output/'Agent_Report.json'))
+
+
+def main():
+    request=read_bound_json(Path(sys.argv[1]),sys.argv[2])
+    qa,out=map(Path,(request['qa'],request['out']))
+    host,phase=request['host'],request['phase']
+    native.qa_host(qa,host,initialized=False)
+    import maya.standalone
+    maya.standalone.initialize(name='python')
+    try:
+        import maya.cmds as cmds
+        cmds.workspace(str(qa/'workspace'),openWorkspace=True)
+        native.qa_host(qa,host)
+        data=execute(cmds,phase,request['args'],out,qa,host)
+        write_new(out/'result.json',dict(phase=phase,status='OK',pid=os.getpid(),data=data))
+    except Exception as exc:
+        write_new(out/'result.json',dict(phase=phase,status='HOLD',error=str(exc)))
+        raise
+    finally:
+        maya.standalone.uninitialize()
+
+
+if __name__=='__main__':
+    main()
