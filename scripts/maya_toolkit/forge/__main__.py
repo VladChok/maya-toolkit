@@ -20,6 +20,9 @@ def arguments(argv):
     p=sub.add_parser('diagnose',help='Read-only static GLB inspection with an independently supplied source digest')
     p.add_argument('asset',type=Path)
     p.add_argument('--source-sha256',required=True)
+    p=sub.add_parser('verify-diagnostic',help='Reopen a relocated BaseColor diagnostic scene against its verified local job')
+    p.add_argument('job')
+    p.add_argument('package',type=Path)
     for cmd in ('inspect','preserve'):
         p=sub.add_parser(cmd)
         p.add_argument('asset',type=Path)
@@ -48,6 +51,10 @@ def main(argv=None):
     args=arguments(argv)
     host=Host(args.config,expected_sha=args.config_sha256)
     command=args.command
+    if command=='verify-diagnostic':
+        from .project import verify_copy
+        print(json.dumps(verify_copy(host,args.job,args.package),ensure_ascii=True))
+        return 0
     if command in ('verify','open-copy'):
         from .review import open_delivery
         result=open_delivery(host,args.delivery,args.manifest_sha256,review=command=='open-copy')

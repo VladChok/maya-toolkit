@@ -92,6 +92,10 @@ def inspect_and_run(args, out, stage, report):
     paths = {"model": args.model.resolve()}
     if getattr(args, "project_source", None):
         paths["project_source"] = args.project_source.resolve()
+    if getattr(args, "project_basecolor", None):
+        if not (args.visual_capture and not args.apply and not args.general_repair and not args.texture and "project_source" in paths):
+            raise ValueError("HOLD_PROJECT_DIAGNOSTIC_ONLY")
+        paths["project_basecolor"] = args.project_basecolor.resolve()
     if args.texture:
         paths["texture"] = args.texture.resolve()
     if args.history:
@@ -126,6 +130,14 @@ def inspect_and_run(args, out, stage, report):
         else:
             cmds.loadPlugin("fbxmaya", quiet=True)
             cmds.file(str(model_copy), i=True, type="FBX", executeScriptNodes=False, ignoreVersion=True)
+            if "project_basecolor" in paths:
+                from ..forge.project_material import bind
+                report["project_material"] = bind(cmds, paths["model"].parent, args.project_conversion, args.project_material_source)
+                # Seal while the verified production face partitions and shader are still active.
+                from ..forge.material_scene import seal
+                data, folder, host = args.project_scene
+                report["material_seal"] = seal(cmds, paths["project_source"], hashes["project_source"], data,
+                                               report["project_material"], paths["project_basecolor"], folder, host)
         report["phases"].append("INSPECT")
         model = scan_scene(paths["model"].parent)
         report["model_scan"] = model
@@ -165,7 +177,8 @@ def inspect_and_run(args, out, stage, report):
             elif args.dry_run:
                 report.update(status="DRY_RUN", capture_intent="Six camera poses, five passes each and one UV layout")
             else:
-                report["visual_package"] = capture(out/"Visual", stage, args, hashes, model, image, settings=settings)
+                report["visual_package"] = capture(out/"Visual", stage, args, hashes, model, image, settings=settings,
+                                                   project_material=report.get("project_material"))
                 report.update(status="INSPECTION_ONLY", phases=report["phases"]+["CAPTURE","VALIDATE"])
             return
         if getattr(args, "general_repair", False):
