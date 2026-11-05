@@ -2,6 +2,7 @@
 The normal texture is expanded in the authored glTF basis, independent of Maya's UV tangent generator.
 """
 from pathlib import Path
+import re
 import numpy as np
 from .shared_asset import require
 
@@ -68,8 +69,15 @@ def choice(cmds,plug,label):
     return options.index(label)
 
 
-def graph(cmds, folder, source, *, create):
+def graph(cmds, folder, source, *, create, prefix=''):
+    """Build or inspect one graph. The optional prefix distinguishes QA material instances."""
+    require(isinstance(prefix, str) and (not prefix or re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,48}_', prefix)),
+            'HOLD_PBR_PREFIX')
     nodes,links,values=network()
+    nodes = {prefix + name: kind for name, kind in nodes.items()}
+    links = {prefix + dest: prefix + src for dest, src in links.items()}
+    values = {prefix + plug: value for plug, value in values.items()}
+    shader = prefix + 'PbrSurface'
     if create:
         for name,kind in nodes.items():
             require(not cmds.objExists(name),'HOLD_NODE_COLLISION')
@@ -82,11 +90,12 @@ def graph(cmds, folder, source, *, create):
                     options['isColorManaged']=True
                 node=cmds.shadingNode(kind,name=name,**options)
             require(node==name,'HOLD_NODE_COLLISION')
-        cmds.addAttr('PbrSurface',longName='gltfMaterialName',dataType='string')
-    values['PbrSurface.gltfMaterialName']=source['material'].get('name','')
+        cmds.addAttr(shader,longName='gltfMaterialName',dataType='string')
+    values[shader+'.gltfMaterialName']=source['material'].get('name','')
     require(all(cmds.objExists(n) and cmds.nodeType(n)==k for n,k in nodes.items()),'HOLD_PBR_NODE')
     for key,label in [('type','normal'),('from','object'),('to','world')]:
-        values['PbrWorld.'+key]=choice(cmds,'PbrWorld.'+key,label)
+        plug = prefix+'PbrWorld.'+key
+        values[plug]=choice(cmds,plug,label)
     if create:
         for dest,src in links.items():
             cmds.connectAttr(src,dest)
@@ -103,6 +112,7 @@ def graph(cmds, folder, source, *, create):
         else:ok=np.allclose(np.ravel(actual),np.ravel(value),atol=1e-6,rtol=0)
         require(ok,'HOLD_PBR_VALUE '+plug)
     for role,(node,space) in SLOTS.items():
+        node = prefix + node
         path=folder/'textures'/(source['roles'][role]+'.png')
         if create:
             cmds.setAttr(node+'.fileTextureName',path.as_posix(),type='string')
@@ -110,7 +120,21 @@ def graph(cmds, folder, source, *, create):
         require(Path(cmds.getAttr(node+'.fileTextureName'))==path and cmds.getAttr(node+'.colorSpace')==space,'HOLD_PBR_BINDING '+role)
         require(cmds.colorManagementPrefs(q=True,cmEnabled=True) and cmds.getAttr(node+'.colorManagementEnabled'),
                 'HOLD_TEXTURE_COLOR_MANAGEMENT '+role)
-    return dict(shader='PbrSurface',connections=links,parameters=values,
-                slots={r:dict(node=n,color_space=c,sha256=source['roles'][r],texcoord=0,
+    return dict(shader=shader,connections=links,parameters=values,
+                slots={r:dict(node=prefix+n,color_space=c,sha256=source['roles'][r],texcoord=0,
                               channels={'baseColor':'RGB','metallicRoughness':'G=roughness,B=metallic','normal':'2*RGB-1; authored T,B,N'}[r])
                        for r,(n,c) in SLOTS.items()})
+
+
+def verify_face_graphs(mesh, instance, names, source_materials, expected_groups):
+    """Check every face against independently proven source-face order and indexed SG names."""
+    groups, assignments = mesh.getConnectedShaders(instance)
+    used = set(source_materials)
+    require(len(assignments) == mesh.numPolygons == len(source_materials) > 0
+            and used == set(expected_groups) and len(set(expected_groups.values())) == len(used),
+            'HOLD_FACE_MATERIAL')
+    connected = [names(group) for group in groups]
+    require(set(connected) == set(expected_groups.values())
+            and all(0 <= slot < len(connected) and connected[slot] == expected_groups[index]
+                    for slot, index in zip(assignments, source_materials)), 'HOLD_FACE_MATERIAL')
+    return len(assignments)

@@ -89,16 +89,16 @@ def validate(folder,src):
     om,cmds=maya._api();shape='|'+src['name']+'|'+src['name']+'Shape'
     geo=geometry(shape,src,normalized=True)
     graph=pbr.graph(cmds,folder,src,create=False)
-    fn=om.MFnMesh(maya._shape(shape));sg,slots=fn.getConnectedShaders(0)
-    require(len(sg)==1 and om.MFnDependencyNode(sg[0]).name()=='PbrSG' and len(slots)==len(src['faces'])
-            and all(s==0 for s in slots),'HOLD_FACE_MATERIAL')
+    fn=om.MFnMesh(maya._shape(shape))
+    count = pbr.verify_face_graphs(fn, 0, lambda sg: om.MFnDependencyNode(sg).name(),
+                                   [0] * len(src['faces']), {0: 'PbrSG'})
     uv_links={}
     for role,(node,_) in pbr.SLOTS.items():
         targets=cmds.uvLink(query=True,texture=node) or []
         require(len(targets)==1 and cmds.ls(targets[0].split('.uvSet[')[0],long=True)==[shape]
                 and targets[0].endswith('.uvSet[0].uvSetName'),'HOLD_TEXTURE_UV '+role)
         uv_links[role]=targets
-    return dict(geometry=geo,material=graph,uv_links=uv_links,faces_assigned=len(slots))
+    return dict(geometry=geo,material=graph,uv_links=uv_links,faces_assigned=count)
 
 
 def build(folder,job,source_pin,receipt_pin,fbx_pin,manifest_pin,qa,host):

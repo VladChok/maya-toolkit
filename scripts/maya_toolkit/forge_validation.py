@@ -15,6 +15,7 @@ CONTRACT = "Repair_Contract.json"
 SCENE = "Repaired.mb"
 EXECUTION = "Execution_Report.json"
 SCHEMA = "forge-clean-pivot-delivery/1"
+PENDING_PREFIX = ".forge-repair-pending-"
 IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
 require = shared_asset.require
 artifact = shared_asset.artifact
@@ -64,10 +65,45 @@ def _open_product(cmds, path):
     require(not cmds.file(q=True, reference=True), "HOLD_REFERENCE")
 
 
-def _verify_live(folder, expected):
-    portable_clean.equivalent(expected, portable_clean.snapshot(folder))
-    issues = scan_scene(folder)["issues"]
+def _source_check(cmds, package, source, actual):
+    origins = source["source_files"]
+    weld = read_bound_json(artifact(package, "provenance/Weld.json"), origins["Weld.json"])
+    if not any("forge_weld_policy" in row for row in weld["meshes"]):
+        return {"profile": "HISTORICAL_CLEAN", "no_weld_proof": "NOT_APPLICABLE"}
+    require(all(row.get("forge_weld_policy") == "IDENTITY_ONLY" and row["merges"] == 0
+                for row in weld["meshes"]), "HOLD_CONVERTER_WELD_POLICY")
+    from mesh_scout_forge import clean_source, match_clean, verify_clean_materials
+    receipt = read_bound_json(artifact(package, "provenance/Receipt.json"), origins["Receipt.json"])
+    inputs = clean_source(artifact(package, "provenance/Source.glb"), origins["Source.glb"])
+    rows = match_clean(inputs, {"baseline": actual}, receipt)
+    verify_clean_materials(cmds, rows)
+    return {"profile": "FORGE_CLEAN_IDENTITY_ONLY", "no_weld_proof": "VERIFIED_THIS_PROCESS", "meshes": rows}
+
+
+def _verify_live(cmds, package, source, expected):
+    actual = portable_clean.snapshot(package)
+    portable_clean.equivalent(expected, actual)
+    issues = scan_scene(package)["issues"]
     require(not issues, "HOLD_REPAIRED_ISSUES")
+    return _source_check(cmds, package, source, actual)
+
+
+def _inventory(folder, source, source_pin):
+    files = {"source/" + name for name in _files(source, source_pin)}
+    files.update({CONTRACT, EXECUTION, SCENE})
+    dirs = {p.as_posix() for name in files for p in Path(name).parents if p != Path(".")}
+    pending = [folder]
+    observed = set()
+    while pending:
+        for p in pending.pop().iterdir():
+            require(local_file_path(str(p.absolute()), literal=True) is not None, "HOLD_PACKAGE_LINK")
+            key = p.relative_to(folder).as_posix()
+            observed.add(key)
+            if key in dirs and p.is_dir():
+                pending.append(p)
+            else:
+                require(key in files and p.is_file(), "HOLD_PACKAGE_INVENTORY")
+    require(observed == files | dirs, "HOLD_PACKAGE_INVENTORY")
 
 
 def validate_repair(package, seal, execution, report_pin, approved, out, qa):
@@ -81,6 +117,8 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
     package, execution, out, qa = map(Path, (package, execution, out, qa))
     require(local_file_path(str(out.absolute()), literal=True) is not None, "HOLD_OUTPUT_PATH")
     target = out / "package"
+    require(not any(target.resolve().is_relative_to(p.resolve()) for p in (package, execution, qa)),
+            "HOLD_OUTPUT_OVERLAPS_INPUT")
     require(not target.exists(), "HOLD_OUTPUT_EXISTS")
     source, host = portable_clean.custody(package, seal)
     clean_handoff.qa_host(qa, host)
@@ -90,6 +128,7 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
     staged_source = qa / "workspace" / "forge-source.mb"
     portable_clean.copy_checked(artifact(package, portable_clean.SCENE), staged_source, source["scene_sha256"])
     portable_clean.open_verified(package / portable_clean.SCENE, staged_source, seal, qa)
+    _source_check(cmds, package, source, source["baseline"])
     plan = general_repair.build(report["inputs"], scan_scene(package)["issues"], "bounds-center", None,
                                 asset_dir=package)
     require(plan == report["plan"], "HOLD_STALE_OR_CHANGED_PLAN")
@@ -102,9 +141,9 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
     require(set(cmds.ls(type="file") or []) == set(slots), "HOLD_FILE_INVENTORY")
     for name, (relative, _) in slots.items():
         require(Path(cmds.getAttr(name + ".fileTextureName")) == artifact(package, relative), "HOLD_REPAIRED_TEXTURE")
-    _verify_live(package, expected)
+    proof = _verify_live(cmds, package, source, expected)
     out.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out) as scratch:
+    with tempfile.TemporaryDirectory(prefix=PENDING_PREFIX,dir=out) as scratch:
         pending = Path(scratch) / "package"
         nested = pending / "source"
         nested.mkdir(parents=True)
@@ -127,7 +166,7 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
                                approved_plan=approved, scene_sha256=sha256(pending / SCENE)))
         pin = sha256(pending / CONTRACT)
         pending.rename(target)
-    return dict(status="SEALED_PENDING_REOPEN", contract_sha256=pin, scene=SCENE)
+    return dict(status="SEALED_PENDING_REOPEN", contract_sha256=pin, scene=SCENE, source_check=proof)
 
 
 def reopen_repair(folder, pin, qa):
@@ -135,6 +174,7 @@ def reopen_repair(folder, pin, qa):
     from maya import cmds
 
     folder, qa = Path(folder), Path(qa)
+    require(not any(part.startswith(PENDING_PREFIX) for part in folder.parts), "HOLD_PENDING_DELIVERY")
     record = read_bound_json(artifact(folder, CONTRACT), pin)
     require(record["schema"] == SCHEMA and record["state"] == "SEALED", "HOLD_DELIVERY_CONTRACT")
     source, host = portable_clean.custody(folder / "source", record["source_contract_sha256"])
@@ -143,10 +183,7 @@ def reopen_repair(folder, pin, qa):
             and not cmds.ls(type="mesh"), "HOLD_FRESH_READER")
     report = read_bound_json(artifact(folder, EXECUTION), record["execution_report_sha256"])
     expected = _expected(source, record["source_contract_sha256"], report, record["approved_plan"])
-    files = {"source/" + name for name in _files(source, record["source_contract_sha256"])}
-    files.update({CONTRACT, EXECUTION, SCENE})
-    require({p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()} == files,
-            "HOLD_PACKAGE_INVENTORY")
+    _inventory(folder, source, record["source_contract_sha256"])
     staged = qa / "workspace" / "forge-delivery.mb"
     portable_clean.copy_checked(artifact(folder, SCENE), staged, record["scene_sha256"])
     _open_product(cmds, staged)
@@ -158,7 +195,7 @@ def reopen_repair(folder, pin, qa):
         path = artifact(folder / "source", relative)
         cmds.setAttr(name + ".fileTextureName", path.as_posix(), type="string")
         cmds.setAttr(name + ".colorSpace", space, type="string")
-    _verify_live(folder, expected)
+    proof = _verify_live(cmds, folder / "source", source, expected)
     portable_clean.custody(folder / "source", record["source_contract_sha256"])
     require(sha256(artifact(folder, SCENE)) == record["scene_sha256"]
             and sha256(artifact(folder, EXECUTION)) == record["execution_report_sha256"]
@@ -167,4 +204,4 @@ def reopen_repair(folder, pin, qa):
                 scene_sha256=record["scene_sha256"], approved_plan=record["approved_plan"],
                 meshes=len(expected["meshes"]), materials=len(expected["materials"]),
                 faces=sum(len(mesh["face_groups"]) for mesh in expected["meshes"].values()),
-                snapshot_sha256=policy.digest(expected), pid=os.getpid())
+                snapshot_sha256=policy.digest(expected), source_check=proof, pid=os.getpid())
