@@ -1,5 +1,6 @@
 """Repackage a verified MAYA-027 pivot result from a portable CLEAN job."""
 from copy import deepcopy
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -80,11 +81,40 @@ def _source_check(cmds, package, source, actual):
     return {"profile": "FORGE_CLEAN_IDENTITY_ONLY", "no_weld_proof": "VERIFIED_THIS_PROCESS", "meshes": rows}
 
 
-def _verify_live(cmds, package, source, expected):
+def _same_issues(first, second):
+    """Order can differ across native processes. Every field and multiplicity must agree."""
+    def ordered(items):
+        return sorted(json.dumps(item, sort_keys=True, allow_nan=False) for item in items)
+    require(isinstance(first, list) and isinstance(second, list) and ordered(first) == ordered(second),
+            "HOLD_REINSPECTION_MISMATCH")
+
+
+def _residual_findings(report, live_before):
+    """Subtract only the original live pivot findings owned by the verified operations."""
+    _same_issues(live_before, report["issues_before"])
+    require(all(issue["severity"] != "blocker" for issue in live_before), "HOLD_BLOCKING_FINDING")
+    residual = list(live_before)
+    for op in report["plan"]["operations"]:
+        approved = op["issues"]
+        require(op["tool"] == general_repair.PIVOT and approved
+                and all(issue["code"] == "EXTERNAL_PIVOT" and issue["domain"] == "pivots_transforms"
+                        and issue["severity"] == "review" and issue["origin"] == "live"
+                        and issue["subject"] == op["subject"]
+                        and issue["evidence"].get("kind") in ("rotate", "scale") for issue in approved),
+                "HOLD_REPAIR_ISSUE_SCOPE")
+        affected = [issue for issue in residual if issue["subject"] == op["subject"] and issue["code"] == "EXTERNAL_PIVOT"]
+        _same_issues(affected, approved)
+        for issue in affected:
+            residual.remove(issue)
+    _same_issues(residual, report["issues_after"])
+    return residual
+
+
+def _verify_live(cmds, package, source, expected, residual):
     actual = portable_clean.snapshot(package)
     portable_clean.equivalent(expected, actual)
     issues = scan_scene(package)["issues"]
-    require(not issues, "HOLD_REPAIRED_ISSUES")
+    _same_issues(residual, issues)
     return _source_check(cmds, package, source, actual)
 
 
@@ -129,7 +159,9 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
     portable_clean.copy_checked(artifact(package, portable_clean.SCENE), staged_source, source["scene_sha256"])
     portable_clean.open_verified(package / portable_clean.SCENE, staged_source, seal, qa)
     _source_check(cmds, package, source, source["baseline"])
-    plan = general_repair.build(report["inputs"], scan_scene(package)["issues"], "bounds-center", None,
+    before = scan_scene(package)["issues"]
+    residual = _residual_findings(report, before)
+    plan = general_repair.build(report["inputs"], before, "bounds-center", None,
                                 asset_dir=package)
     require(plan == report["plan"], "HOLD_STALE_OR_CHANGED_PLAN")
     staged_product = qa / "workspace" / "forge-applied.mb"
@@ -141,7 +173,7 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
     require(set(cmds.ls(type="file") or []) == set(slots), "HOLD_FILE_INVENTORY")
     for name, (relative, _) in slots.items():
         require(Path(cmds.getAttr(name + ".fileTextureName")) == artifact(package, relative), "HOLD_REPAIRED_TEXTURE")
-    proof = _verify_live(cmds, package, source, expected)
+    proof = _verify_live(cmds, package, source, expected, residual)
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=PENDING_PREFIX,dir=out) as scratch:
         pending = Path(scratch) / "package"
@@ -166,7 +198,8 @@ def validate_repair(package, seal, execution, report_pin, approved, out, qa):
                                approved_plan=approved, scene_sha256=sha256(pending / SCENE)))
         pin = sha256(pending / CONTRACT)
         pending.rename(target)
-    return dict(status="SEALED_PENDING_REOPEN", contract_sha256=pin, scene=SCENE, source_check=proof)
+    return dict(status="SEALED_PENDING_REOPEN", contract_sha256=pin, scene=SCENE, source_check=proof,
+                remaining_issues=residual)
 
 
 def reopen_repair(folder, pin, qa):
@@ -184,6 +217,12 @@ def reopen_repair(folder, pin, qa):
     report = read_bound_json(artifact(folder, EXECUTION), record["execution_report_sha256"])
     expected = _expected(source, record["source_contract_sha256"], report, record["approved_plan"])
     _inventory(folder, source, record["source_contract_sha256"])
+    original = folder / "source"
+    reference = qa / "workspace" / "forge-delivery-source.mb"
+    portable_clean.copy_checked(artifact(original, portable_clean.SCENE), reference, source["scene_sha256"])
+    portable_clean.open_verified(original / portable_clean.SCENE, reference, record["source_contract_sha256"], qa)
+    _source_check(cmds, original, source, source["baseline"])
+    residual = _residual_findings(report, scan_scene(original)["issues"])
     staged = qa / "workspace" / "forge-delivery.mb"
     portable_clean.copy_checked(artifact(folder, SCENE), staged, record["scene_sha256"])
     _open_product(cmds, staged)
@@ -195,7 +234,7 @@ def reopen_repair(folder, pin, qa):
         path = artifact(folder / "source", relative)
         cmds.setAttr(name + ".fileTextureName", path.as_posix(), type="string")
         cmds.setAttr(name + ".colorSpace", space, type="string")
-    proof = _verify_live(cmds, folder / "source", source, expected)
+    proof = _verify_live(cmds, original, source, expected, residual)
     portable_clean.custody(folder / "source", record["source_contract_sha256"])
     require(sha256(artifact(folder, SCENE)) == record["scene_sha256"]
             and sha256(artifact(folder, EXECUTION)) == record["execution_report_sha256"]
@@ -204,4 +243,105 @@ def reopen_repair(folder, pin, qa):
                 scene_sha256=record["scene_sha256"], approved_plan=record["approved_plan"],
                 meshes=len(expected["meshes"]), materials=len(expected["materials"]),
                 faces=sum(len(mesh["face_groups"]) for mesh in expected["meshes"].values()),
-                snapshot_sha256=policy.digest(expected), source_check=proof, pid=os.getpid())
+                snapshot_sha256=policy.digest(expected), source_check=proof, remaining_issues=residual, pid=os.getpid())
+
+
+REVIEW = "Review.mb"
+REVIEW_KINDS = {"CLEAN": "CLEAN_STRICT", "CLEAN_STRICT": "CLEAN_STRICT",
+                "PRESERVE": "PRESERVE_VERIFIED", "PRESERVE_VERIFIED": "PRESERVE_VERIFIED",
+                "REPAIRED": "REPAIRED"}
+
+
+def _review_source(folder, pin, kind, qa):
+    """Load only trusted sealed inputs and derive the expected result from their evidence."""
+    from . import preserve_scene
+
+    require(kind in REVIEW_KINDS, "HOLD_REVIEW_PROFILE")
+    kind = REVIEW_KINDS[kind]
+    if kind == "REPAIRED":
+        repair = reopen_repair(folder, pin, qa)
+        record = read_bound_json(artifact(folder, CONTRACT), pin)
+        package = folder / "source"
+        source, _ = portable_clean.custody(package, record["source_contract_sha256"])
+        execution = read_bound_json(artifact(folder, EXECUTION), record["execution_report_sha256"])
+        expected = _expected(source, record["source_contract_sha256"], execution, record["approved_plan"])
+        return kind, package, source, expected, repair["source_check"], repair["remaining_issues"]
+    source, host = portable_clean.custody(folder, pin)
+    expected_schema = portable_clean.SCHEMA if kind == "CLEAN_STRICT" else preserve_scene.SCHEMA
+    require(source.get("schema") == expected_schema, "HOLD_REVIEW_PROFILE")
+    clean_handoff.qa_host(qa, host)
+    staged = qa / "workspace" / "forge-review-source.mb"
+    portable_clean.copy_checked(artifact(folder, portable_clean.SCENE), staged, source["scene_sha256"])
+    original = portable_clean.open_verified(folder / portable_clean.SCENE, staged, pin, qa)
+    if kind == "PRESERVE_VERIFIED":
+        src = preserve_scene.original(folder, source["source_sha256"])
+        proof = dict(profile=kind, geometry=original["readback"]["geometry"],
+                     faces_assigned=original["readback"]["faces_assigned"])
+        return kind, folder, source, src, proof, None
+    from maya import cmds
+    source_proof = _source_check(cmds, folder, source, source["baseline"])
+    return kind, folder, source, source["baseline"], source_proof, None
+
+
+def save_review(package, seal, kind, qa, dest):
+    """Create a native scene bound to the operator's current package location, without replacement."""
+    from maya import cmds
+
+    package, qa, dest = map(Path, (package, qa, dest))
+    require(dest.name == REVIEW and local_file_path(str(dest.absolute()), literal=True) is not None
+            and dest.parent.is_dir() and not dest.exists() and not dest.resolve().is_relative_to(package.resolve()),
+            "HOLD_REVIEW_OUTPUT")
+    kind, _, _, _, source_proof, residual = _review_source(package, seal, kind, qa)
+    with tempfile.TemporaryDirectory(prefix=PENDING_PREFIX, dir=dest.parent) as scratch:
+        proj = Path(scratch) / REVIEW
+        cmds.file(rename=str(proj))
+        cmds.file(save=True, type="mayaBinary")
+        pin = sha256(proj)
+        # The new name appears only after persistence. A concurrent existing name causes a safe refusal.
+        os.link(proj, dest)
+    return dict(status="SAVED_AWAITING_REOPEN", scene=REVIEW, scene_sha256=pin, kind=kind,
+                contract_sha256=seal, source_check=source_proof, remaining_issues=residual, pid=os.getpid())
+
+
+def verify_review(package, seal, kind, qa, model, model_pin):
+    """Fresh reader compares the saved artist-facing native scene with the sealed source."""
+    from maya import cmds
+    from . import preserve_scene, preserve_material
+
+    package, qa, model = map(Path, (package, qa, model))
+    require(model.name == REVIEW and local_file_path(str(model.absolute()), literal=True) is not None
+            and not model.resolve().is_relative_to(package.resolve()), "HOLD_REVIEW_INPUT")
+    kind, binding_root, source, expected, source_proof, residual = _review_source(package, seal, kind, qa)
+    staged = qa / "workspace" / "forge-local-review.mb"
+    portable_clean.copy_checked(model, staged, model_pin)
+    _open_product(cmds, staged)
+    if kind == "PRESERVE_VERIFIED":
+        slots = {n for n, _ in preserve_material.SLOTS.values()}
+        require(set(cmds.ls(type="file") or []) == slots, "HOLD_FILE_INVENTORY")
+        require(cmds.getAttr("defaultRenderGlobals.currentRenderer") == "arnold"
+                and not cmds.getAttr("defaultArnoldRenderOptions.autotx")
+                and not cmds.getAttr("defaultArnoldRenderOptions.use_existing_tiled_textures"), "HOLD_REVIEW_RENDERER")
+        live = preserve_scene.validate(binding_root, expected)
+        require(source_proof["geometry"] == live["geometry"]
+                and source_proof["faces_assigned"] == live["faces_assigned"], "HOLD_REVIEW_PRESERVE_READBACK")
+    else:
+        slots = portable_clean.bindings(expected)
+        require(set(cmds.ls(type="file") or []) == set(slots), "HOLD_FILE_INVENTORY")
+        for name, (relative, space) in slots.items():
+            require(Path(cmds.getAttr(name + ".fileTextureName")) == artifact(binding_root, relative)
+                    and cmds.getAttr(name + ".colorSpace") == space, "HOLD_REVIEW_TEXTURE")
+        actual = portable_clean.snapshot(binding_root)
+        portable_clean.equivalent(expected, actual)
+        source_proof = _source_check(cmds, binding_root, source, actual)
+        if kind == "REPAIRED":
+            _same_issues(residual, scan_scene(binding_root)["issues"])
+    if kind == "REPAIRED":
+        record = read_bound_json(artifact(package, CONTRACT), seal)
+        portable_clean.custody(binding_root, record["source_contract_sha256"])
+        require(sha256(artifact(package, EXECUTION)) == record["execution_report_sha256"]
+                and sha256(artifact(package, SCENE)) == record["scene_sha256"], "HOLD_CHANGED_DELIVERY")
+    else:
+        portable_clean.custody(package, seal)
+    require(sha256(model) == model_pin, "HOLD_CHANGED_REVIEW")
+    return dict(status="VERIFIED_THIS_PROCESS", kind=kind, scene=REVIEW, scene_sha256=model_pin,
+                contract_sha256=seal, source_check=source_proof, remaining_issues=residual, pid=os.getpid())

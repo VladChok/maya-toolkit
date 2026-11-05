@@ -63,3 +63,22 @@ class ForgeDeliveryTests(unittest.TestCase):
         self.assertEqual(pbr.verify_face_graphs(shape,0,str,[2,9,2],{2:"paint",9:"brass"}),3)
         with self.assertRaisesRegex(ValueError,"HOLD_FACE_MATERIAL"):
             pbr.verify_face_graphs(shape,0,str,[9,2,9],{2:"paint",9:"brass"})
+
+    def test_only_resolved_approved_pivots_can_disappear(self):
+        raw = {"code":"EXTERNAL_PIVOT","severity":"review","subject":"|Part","domain":"pivots_transforms",
+               "origin":"live","evidence":{"kind":"rotate"}}
+        uv = {"code":"UV_STACK_REVIEW","severity":"review","subject":"|Part|Shape","evidence":{"area":0.5}}
+        self.report.update(issues_before=[raw,uv],issues_after=[uv])
+        self.report["plan"]["operations"][0]["issues"]=[raw]
+        self.assertEqual(repair._residual_findings(self.report,[uv,raw]),[uv])
+        for observed in ([], [uv,uv], [dict(uv, evidence={"area":0.51})], [uv,raw],
+                         [uv,dict(uv, severity="blocker")]):
+            with self.subTest(observed=observed), self.assertRaisesRegex(ValueError,"REINSPECTION"):
+                repair._same_issues([uv],observed)
+        self.report["issues_after"]=[]
+        with self.assertRaisesRegex(ValueError,"REINSPECTION"):
+            repair._residual_findings(self.report,[uv,raw])
+        blocker=dict(uv,severity="blocker")
+        self.report.update(issues_before=[raw,blocker],issues_after=[blocker])
+        with self.assertRaisesRegex(ValueError,"BLOCKING"):
+            repair._residual_findings(self.report,[raw,blocker])
