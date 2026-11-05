@@ -36,6 +36,14 @@ def artifact(root, relative):
     return path
 
 
+def verify_binary_fbx(path):
+    with path.open("rb") as fbx:
+        require(fbx.read(23) == b"Kaydara FBX Binary  \x00\x1a\x00", "HOLD_FBX_HEADER")
+        require(path.stat().st_size >= 192, "HOLD_FBX_TRUNCATED")
+        fbx.seek(-16, os.SEEK_END)
+        require(fbx.read() == bytes.fromhex("f85a8c6adef5d97eece90ce3758f290b"), "HOLD_FBX_FOOTER")
+
+
 def verify_qa(executable, approved_executable, profile, qa_root, *, batch, api, autosave, workspace):
     """Arguments from the local host probe, never from browser or receipt fields."""
     root = Path(qa_root).resolve(strict=True)
@@ -102,11 +110,7 @@ def bind(job, pins):
     require(clean["normalization_mode"] == "bottom_center_static_cm_Y_up" and
             all(mesh.get(k) == v for k,v in weld["meshes"][0]["after"].items()) and
             re.fullmatch(r"[0-9a-f]{64}", mesh["face_corner_data_sha256"]), "HOLD_MESH_BINDING")
-    with artifact(job, ADAPTER + "import.fbx").open("rb") as fbx:
-        require(fbx.read(23) == b"Kaydara FBX Binary  \x00\x1a\x00", "HOLD_FBX_HEADER")
-        require(files[ADAPTER + "import.fbx"]["bytes"] >= 192, "HOLD_FBX_TRUNCATED")
-        fbx.seek(-16, os.SEEK_END)
-        require(fbx.read() == bytes.fromhex("f85a8c6adef5d97eece90ce3758f290b"), "HOLD_FBX_FOOTER")
+    verify_binary_fbx(artifact(job, ADAPTER + "import.fbx"))
     return dict(schema=FORMAT, asset_id=source, job_id=job_id, files=files, bridge_format=BRIDGE,
                 clean_root=clean["root"], geometry=mesh, material=graph, source_material=material["name"],
                 converted_material=material["fbx_name"], source_coordinates="not measured",

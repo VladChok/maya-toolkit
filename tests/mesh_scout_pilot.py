@@ -52,7 +52,12 @@ def submit_owned_asset(receiver, job, baseline):
     verify_bridge(health)
     request("POST", "uploads/"+jid, dict(kind="glb",source_host="127.0.0.1",clean_maya=True,
             asset_name=baseline["clean_root"].split("|")[-1].removesuffix("_GEO")))
-    request("PUT", "uploads/"+jid, (job/"payload.glb").read_bytes(), **{"X-Offset":"0"})
+    from mesh_scout_receiver import CHUNK
+    with (job/"payload.glb").open("rb") as stream:
+        offset = 0
+        while block := stream.read(CHUNK):
+            request("PUT", "uploads/"+jid, block, **{"X-Offset":str(offset)})
+            offset += len(block)
     request("POST", "commit/"+jid, {"sha256":baseline["asset_id"]})
     queued, source, _ = receiver.queue.get(timeout=5)
     require(queued == jid and sha256(source) == baseline["asset_id"], "HOLD_RECEIVER_RECEIPT")

@@ -1,5 +1,7 @@
 # Normalized Clean Maya scene handoff
 
+For the portable multi-mesh compatibility pilot, see [Portable Clean package](PORTABLE-CLEAN-P03.md).
+
 P01's converter FBX precedes Mesh Scout's static bottom-center normalization and construction of the native BaseColor graph. P02 transfers the result of Clean Import as Maya Binary. Its supported scope is the existing P01 owned static GLB with one mesh, one material, one UV placement and one local PNG on Windows / Maya 2026.3. The original FBX diagnostic path continues to work.
 
 The producer runs in a new, disposable mayapy process. It binds all seven P01 inputs, checks the actual receipt and verifies that the new nodes belong to that import. It copies the original image bytes into the package and repoints only the existing file node, preserving its verified color space. It checks the native scene against the in-memory baseline and writes the seal last. The package contains the original job, fresh receipt, scene, image, source manifest and baseline. Record the seal's SHA-256 through the trusted local launcher after the producer exits. This pin is the authority to open these specific native bytes. A hash supplied by a web page is not an operator pin.

@@ -52,7 +52,16 @@ def snapshot(asset_dir):
     require(len(indices) == fn.numPolygons and list(set(indices)) == [0] and len(groups) == 1,
             "HOLD_FACE_ASSIGNMENTS")
     group = om.MFnDependencyNode(groups[0]).name()
-    mat = mats[group]
+    graph = material_graph(cmds, group, mats[group])
+    require(os.path.isabs(graph["texture_path"]) and Path(graph["texture_path"]).resolve() == Path(mats[group]["local_path"]),
+            "HOLD_TEXTURE_PATH")
+    graph.update(face_sg_uuids=[proof.uuid(cmds,group)]*len(indices), shape_uuid=shape_id, active_uv=fn.currentUVSetName())
+    result = mesh_data(om, cmds, fn, state, shape_id)
+    result.update(material=graph, dag=proof.surroundings(cmds))
+    return json.loads(json.dumps(result, allow_nan=False))
+
+
+def material_graph(cmds, group, mat):
     require(mat["source"] == "file_png" and mat["shader_type"] == "standardSurface", "HOLD_MATERIAL_BINDING")
     shader, tex = mat["shader"], mat["file_node"]
     source = lambda plug: cmds.connectionInfo(plug, sourceFromDestination=True)
@@ -63,17 +72,21 @@ def snapshot(asset_dir):
             and source(group+".surfaceShader") == shader+".outColor"
             and source(shader+".baseColor") == tex+".outColor", "HOLD_SHADER_GRAPH")
     raw = cmds.getAttr(tex+".fileTextureName")
-    require(os.path.isabs(raw) and Path(raw).resolve() == Path(mat["local_path"]), "HOLD_TEXTURE_PATH")
+
     placement = {key:cmds.getAttr(place+"."+key) for key in
                  ("coverage","translateFrame","rotateFrame","mirrorU","mirrorV","stagger","wrapU",
                   "wrapV","repeatUV","offset","rotateUV","noiseUV")}
     graph = {role:{"name":name,"uuid":proof.uuid(cmds,name),"type":cmds.nodeType(name)}
              for role,name in (("sg",group),("shader",shader),("file",tex),("placement",place))}
-    graph.update(face_sg_uuids=[proof.uuid(cmds,group)]*len(indices),
-                 links=[source(group+".surfaceShader"),source(shader+".baseColor"),place_plug,source(tex+".uvFilterSize")],
-                 shape_uuid=shape_id, texture_path=raw, sha256=mat["sha256"], color_space=cmds.getAttr(tex+".colorSpace"),
-                 active_uv=fn.currentUVSetName(), placement_values=placement,
+    graph.update(links=[source(group+".surfaceShader"),source(shader+".baseColor"),place_plug,source(tex+".uvFilterSize")],
+                 texture_path=raw, sha256=mat["sha256"], color_space=cmds.getAttr(tex+".colorSpace"),
+                 placement_values=placement,
                  uv_links=sorted(cmds.uvLink(query=True,texture=tex) or []))
+    return graph
+
+
+def mesh_data(om, cmds, fn, state, shape_id):
+    shape, node = state["shape"], state["node"]
     uv = {}
     for name in fn.getUVSetNames():
         u,v = fn.getUVs(name)
@@ -89,11 +102,10 @@ def snapshot(asset_dir):
                   local_points=state["local_points"].tolist(), up=cmds.upAxis(q=True,axis=True),
                   units=cmds.currentUnit(q=True,linear=True))
     # Normalize Maya's tuples to their JSON representation before comparing processes.
-    return json.loads(json.dumps(dict(coordinates=coords, material=graph, uv=uv, normals=normals,
+    return json.loads(json.dumps(dict(coordinates=coords, uv=uv, normals=normals,
            normal_counts=list(normal_counts), normal_ids=list(normal_ids),
            normal_locks=[fn.isNormalLocked(i) for i in range(fn.numNormals)],
-           smooth_edges=[fn.isEdgeSmooth(i) for i in range(fn.numEdges)], faces=list(ids), face_counts=list(counts),
-           dag=proof.surroundings(cmds)),allow_nan=False))
+           smooth_edges=[fn.isEdgeSmooth(i) for i in range(fn.numEdges)], faces=list(ids), face_counts=list(counts)),allow_nan=False))
 
 
 def assert_equal(expected, actual):
