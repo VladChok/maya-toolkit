@@ -15,7 +15,11 @@ from ..portable_clean import copy_checked
 def arguments(argv):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',required=True,type=Path)
+    parser.add_argument('--config-sha256',help='Pin the trusted host before any job directory or subprocess is created')
     sub=parser.add_subparsers(dest='command',required=True)
+    p=sub.add_parser('diagnose',help='Read-only static GLB inspection with an independently supplied source digest')
+    p.add_argument('asset',type=Path)
+    p.add_argument('--source-sha256',required=True)
     for cmd in ('inspect','preserve'):
         p=sub.add_parser(cmd)
         p.add_argument('asset',type=Path)
@@ -42,14 +46,14 @@ def arguments(argv):
 
 def main(argv=None):
     args=arguments(argv)
-    host=Host(args.config)
+    host=Host(args.config,expected_sha=args.config_sha256)
     command=args.command
     if command in ('verify','open-copy'):
         from .review import open_delivery
         result=open_delivery(host,args.delivery,args.manifest_sha256,review=command=='open-copy')
         print(json.dumps(result,ensure_ascii=True))
         return 0
-    new_job=command in ('inspect','preserve','inspect-received')
+    new_job=command in ('inspect','preserve','inspect-received','diagnose')
     if new_job:
         if command=='inspect-received':
             require(str(UUID(args.job_id))==args.job_id,'HOLD_RECEIVER_JOB_ID')
@@ -57,7 +61,8 @@ def main(argv=None):
         else:
             source=store.local(args.asset)
         preserve=command=='preserve' or (command=='inspect-received' and args.preserve)
-        job,state=store.create(host.jobs,source,'PRESERVE_VERIFIED' if preserve else 'CLEAN_STRICT',args.pivot_strategy)
+        profile='INSPECT_ONLY' if command=='diagnose' else ('PRESERVE_VERIFIED' if preserve else 'CLEAN_STRICT')
+        job,state=store.create(host.jobs,source,profile,getattr(args,'pivot_strategy','keep'))
     else:
         job,state=store.lookup(host.jobs,args.job)
     with store.writer(job):
@@ -72,6 +77,9 @@ def main(argv=None):
             if new_job:
                 state['host_config_sha256']=host.config_sha
                 store.save(job/'state.json',state)
+                if command=='diagnose':
+                    require(source.suffix.lower()=='.glb','HOLD_DIAGNOSTIC_FORMAT')
+                    state['requested_pin']=args.source_sha256
                 if command=='inspect-received':
                     probe=pipeline.attempt(job,'provenance')
                     bound=host.run('received',dict(root=str(store.local(args.root)),job_id=args.job_id,
@@ -83,7 +91,11 @@ def main(argv=None):
                     state['receiver']=dict(job_id=args.job_id,receipt_sha256=args.receipt_sha256,
                                            source_sha256=args.source_sha256)
                 pipeline.intake(job,state,getattr(args,'contract_sha256',None),host)
-                pipeline.prepare(host,job,state)
+                if command=='diagnose':
+                    from . import project
+                    project.prepare(host,job,state)
+                else:
+                    pipeline.prepare(host,job,state)
             else:
                 if command=='rollback':
                     delivery.rollback(job,state)
@@ -95,7 +107,11 @@ def main(argv=None):
                         pipeline.repair(host,job,state,args.approve_plan)
                     if command=='resume':
                         require('originals' in state and state['gates']['G1']=='PASS','HOLD_STAGE_AGAIN')
-                        if 'execution' in state['artifacts'] and 'candidate' not in state['artifacts']:
+                        if state['profile']=='INSPECT_ONLY':
+                            if state['status']!='DIAGNOSTIC_VERIFIED':
+                                from . import project
+                                project.prepare(host,job,state)
+                        elif 'execution' in state['artifacts'] and 'candidate' not in state['artifacts']:
                             pipeline.validate(host,job,state)
                         elif state['status']=='VALIDATING' and 'candidate' in state['artifacts']:
                             store.stage(job,state,'READY_TO_EXPORT')

@@ -90,6 +90,8 @@ def inspect_and_run(args, out, stage, report):
         raise ValueError("Requires an empty disposable standalone scene")
     report["maya_api"] = cmds.about(apiVersion=True)
     paths = {"model": args.model.resolve()}
+    if getattr(args, "project_source", None):
+        paths["project_source"] = args.project_source.resolve()
     if args.texture:
         paths["texture"] = args.texture.resolve()
     if args.history:

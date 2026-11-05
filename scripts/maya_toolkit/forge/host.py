@@ -4,23 +4,26 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from ..mirror_texture_transfer.files import sha256
+from ..mirror_texture_transfer.files import read_bound_json, sha256
 from ..shared_asset import require
 from . import store
 
 PHASES={'import-clean','import-preserve','inspect','plan','apply','open','validate','reopen-repair','squid',
-        'save-review','verify-review','pack-gltf','received'}
+        'save-review','verify-review','pack-gltf','received','project-diagnostic'}
 
 
 class Host:
-    def __init__(self,path):
+    def __init__(self,path,*,expected_sha=None):
         self.config_path=store.local(path)
-        self.cfg=store.read(self.config_path)
         self.config_sha=sha256(self.config_path)
+        require(expected_sha is None or self.config_sha==expected_sha,'HOLD_CHANGED_HOST_CONFIG')
+        self.cfg=read_bound_json(self.config_path,self.config_sha)
         required={'jobs','mayapy','mayapy_sha256','maya_exe_sha256','blender','blender_sha256','mesh_scout','dependencies'}
         require(self.cfg.keys()==required,'HOLD_HOST_CONFIG')
+        for key in ('jobs','mayapy','blender','mesh_scout','dependencies'):
+            require(isinstance(self.cfg[key],str) and Path(self.cfg[key]).is_absolute(),
+                    'HOLD_ABSOLUTE_HOST_PATH '+key)
         self.jobs=store.local(self.cfg['jobs'])
-        self.jobs.mkdir(exist_ok=True,parents=True)
         self.exe=store.local(self.cfg['mayapy'])
         self.blender=store.local(self.cfg['blender'])
         self.bridge=store.local(Path(self.cfg['mesh_scout'])/'p09'/'payload'/'maya')
@@ -28,6 +31,9 @@ class Host:
         self.qa_deps=store.local(self.cfg['dependencies'])
         require(not any(p.is_relative_to(self.jobs) for p in
                         (self.config_path,self.exe,self.blender,self.bridge,self.scripts,self.qa_deps)),'HOLD_HOST_IN_JOBS')
+        require(not any(self.jobs.is_relative_to(root) for root in
+                        (self.bridge,self.scripts,self.qa_deps)),'HOLD_JOBS_IN_HOST')
+        self.jobs.mkdir(exist_ok=True,parents=True)
 
     def verify(self):
         require(sha256(self.config_path)==self.config_sha,'HOLD_CHANGED_HOST_CONFIG')

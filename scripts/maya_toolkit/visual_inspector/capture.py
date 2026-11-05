@@ -165,14 +165,19 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
                     raise ValueError("Empty or invalid frame "+stem)
             images[stem]=dict(path=dest.name,view=view,mode=mode,sha256=sha256(dest))
     uv = out/"UV_layout.png"
-    cmds.select(list(records),r=True)
-    cmds.uvSnapshot(name=str(uv),xResolution=SIZE,yResolution=SIZE,fileFormat="png",
-                    antiAliased=True,redColor=255,greenColor=255,blueColor=255,uMin=0,uMax=1,vMin=0,vMax=1)
-    with Image.open(uv) as im:
-        uv_has_lines = any(lo<hi for lo,hi in im.convert("RGB").getextrema())
-        if im.size!=(SIZE,SIZE):
-            raise ValueError("Invalid UV layout dimensions")
-    images["UV_layout"]=dict(path=uv.name,view=None,mode="uv_layout",sha256=sha256(uv),has_lines=uv_has_lines)
+    missing_uv = getattr(args, "project_missing_uv_source", None)
+    if missing_uv:
+        if any(s["count"] or s["assigned_corners"] for r in records.values() for s in r["uv_sets"].values()):
+            raise ValueError("HOLD_DIAGNOSTIC_SPURIOUS_UV")
+    else:
+        cmds.select(list(records),r=True)
+        cmds.uvSnapshot(name=str(uv),xResolution=SIZE,yResolution=SIZE,fileFormat="png",
+                        antiAliased=True,redColor=255,greenColor=255,blueColor=255,uMin=0,uMax=1,vMin=0,vMax=1)
+        with Image.open(uv) as im:
+            uv_has_lines = any(lo<hi for lo,hi in im.convert("RGB").getextrema())
+            if im.size!=(SIZE,SIZE):
+                raise ValueError("Invalid UV layout dimensions")
+        images["UV_layout"]=dict(path=uv.name,view=None,mode="uv_layout",sha256=sha256(uv),has_lines=uv_has_lines)
     _review_sheet(out)
     for material in mats.values():
         p = material.pop("local_path",None)
@@ -180,7 +185,12 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
             raise ValueError("Referenced material texture changed during capture")
     checks = dict(all_views=len(images)==len(presets)*len(MODES)+1,
                   images_readable=True,inputs_unchanged=all(sha256(getattr(args,k))==v for k,v in hashes.items()))
-    policy.verify_contract(contract,checks)
+    if missing_uv:
+        checks["project_camera_passes"] = len(images)==len(presets)*len(MODES)
+        if not all(checks[k] for k in ("project_camera_passes","images_readable","inputs_unchanged")):
+            raise ValueError("HOLD_PROJECT_CAPTURE")
+    else:
+        policy.verify_contract(contract,checks)
     package = dict(schema_version=1,tool_id="MAYA-028",inputs=hashes,asset_profile=settings,
                    scene=dict(maya_version=cmds.about(version=True),maya_api=cmds.about(apiVersion=True),
                               unit="cm",time=cmds.currentTime(q=True),time_unit=cmds.currentUnit(q=True,time=True),
@@ -192,6 +202,10 @@ def capture(out, stage, args, hashes, scan, image, *, settings=None):
                               textured="unlit RGB only, optional explicit shared atlas; unresolved bindings shown in magenta"),
                    cameras=presets,images=images,inspector=scan,meshes=records,materials=mats,pair_checks=pair_checks,
                    checks=checks,analysis_status="NOT_RUN",visual_qa="NOT_VERIFIED",production="NOT_READY")
+    if missing_uv:
+        package["project_profile"] = dict(kind="project-no-uv/1", source_sha256=missing_uv,
+                                          unavailable={"UV_layout":"ABSENT_IN_SOURCE_AND_MAYA"})
+        package["scene"]["uv_layout"] = "unavailable: zero authored and imported UV corners"
     package["package_id"]=policy.digest(package)
     (out/"Package.json").write_text(json.dumps(package,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     return dict(manifest="Visual/Package.json",package_id=package["package_id"],images=len(images),checks=checks)
