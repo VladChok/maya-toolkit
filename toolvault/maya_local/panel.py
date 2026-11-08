@@ -116,6 +116,7 @@ def show(profile_dir=None):
             pointer = omui.MQtUtil.mainWindow()
             super().__init__(wrapInstance(int(pointer), QtWidgets.QWidget) if pointer else None)
             self.setObjectName("ToolVaultLocalV1")
+            self.setAttribute(QtCore.Qt.WidgetAttribute.WA_DeleteOnClose, True)
             self.setWindowTitle("ToolVault · Local Library")
             self.resize(900, 670)
             self.setMinimumSize(440, 400)
@@ -250,6 +251,9 @@ def show(profile_dir=None):
         def reject(self):
             # Escape uses reject(), which can hide a QDialog without closeEvent.
             if self._close_owned_catalog():
+                global _panel
+                if _panel is self:
+                    _panel = None
                 super().reject()
 
         def closeEvent(self, event):

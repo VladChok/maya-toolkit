@@ -107,6 +107,7 @@ class LocalPanelQtTests(unittest.TestCase):
         # skipped PASS. This exercises real widgets but never loads real Maya.
         os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
         from PySide6 import QtCore, QtWidgets
+        from shiboken6 import isValid
         self.__class__.app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         from toolvault.maya_native.launcher import LaunchResult, LaunchStatus
         maya = types.ModuleType("maya")
@@ -172,6 +173,8 @@ class LocalPanelQtTests(unittest.TestCase):
                 self.assertFalse(widget.isVisible())
                 panel.close()
                 self.assertIsNone(panel._panel)
+                QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.Type.DeferredDelete)
+                self.assertFalse(isValid(widget))
                 widget = panel.show(base / "state")
                 widget.list.setCurrentRow(0)
                 self.assertTrue(widget.current.favorite)
