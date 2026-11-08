@@ -1,0 +1,470 @@
+{
+ "thresholds": "toolvault-c4-thresholds",
+ "design": {
+  "commit": "12f364b71aa4e9b094722460a837a8d55c6bf3fe",
+  "path": "docs/toolvault/C4-INTEGRATION-ACCEPTANCE-PLAN.md",
+  "revision": "C.4-D0.1b"
+ },
+ "statistics": {
+  "p95": "29th of 30 ascending timed samples (index 28); 3 warm-ups excluded; no outlier deletion",
+  "max": "maximum of 10 independent trials",
+  "value": "single measured value per subcase"
+ },
+ "stop_limits": {
+  "wall_time": {
+   "small_functional_scenario_s": 600,
+   "workload_scenario_s": 1800
+  },
+  "request": {
+   "ordinary_response_s": 60,
+   "browser_step_s": 10,
+   "small_barrier_or_join_s": 10,
+   "dx03_exception_s": 240
+  },
+  "memory": {
+   "per_builder_or_server_process_bytes": 1610612736,
+   "aggregate_owned_processes": "min(4 GiB, 70% of available RAM)"
+  },
+  "disk": {
+   "test_owned_temp_and_artifacts_bytes": 2147483648,
+   "per_generation_file_bytes": 268435456,
+   "evidence_sub_budget_bytes": 536870912,
+   "failure_traces_max": 3
+  },
+  "concurrency": {
+   "reader_workers": 16,
+   "connections": 64,
+   "browser_pages": 2,
+   "dx01_sockets": 256
+  },
+  "generations_events": {
+   "generations_per_schedule": 16,
+   "events_per_schedule": 64,
+   "c12_exception": {
+    "publications": 128,
+    "attempts": 129,
+    "events": 520
+   }
+  }
+ },
+ "budgets_minutes": {
+  "fast": {
+   "linux": {
+    "internal": 25,
+    "outer": 30
+   },
+   "windows": {
+    "internal": 35,
+    "outer": 40
+   }
+  },
+  "workload": {
+   "linux": {
+    "internal": 70,
+    "outer": 75
+   },
+   "windows": {
+    "internal": 85,
+    "outer": 90
+   }
+  },
+  "workload_quotas": {
+   "linux": {
+    "setup": 5,
+    "B-01/B-02": 5,
+    "B-03": 4,
+    "B-04": 18,
+    "B-05": 10,
+    "C-02F": 8,
+    "B-07": 10,
+    "A-14/B-08": 8,
+    "D-01F/D-08b": 2
+   },
+   "windows": {
+    "setup": 7,
+    "B-01/B-02": 7,
+    "B-03": 5,
+    "B-04": 22,
+    "B-05": 15,
+    "C-02F": 9,
+    "B-07": 12,
+    "A-14/B-08": 6,
+    "D-01F/D-08b": 2
+   }
+  },
+  "diagnostics": {
+   "e_batch_per_os": 20
+  }
+ },
+ "version": 2,
+ "supersedes": {
+  "file": "toolvault_c4_thresholds.v1.json",
+  "canonical_sha256": "22724b08c9d4b002094f2efe7caf42d9ea867bb689f84ae46a3070fd911fbc95",
+  "numbers": "every limit unchanged; v2 adds stop values, applies_to, value types and approval metadata"
+ },
+ "approval": {
+  "status": "APPROVED",
+  "approved_by": "FRIDAY",
+  "authority": "C.4-I0",
+  "approval_date": "2026-10-12",
+  "reference": "Friday task 'TOOLVAULT C.4-I0 - ACCEPTANCE FOUNDATION' (STATUS: AUTHORIZED; Task 2: 'Approval: FRIDAY / C.4-I0'), relayed by the repository owner on 2026-10-12 (Asia/Krasnoyarsk); carried forward unchanged by 'TOOLVAULT C.4-I0.1'",
+  "evidence_form": "relayed task text; no separate signed approval document exists",
+  "version": 2,
+  "nature": "prospective targets, not measured results and not a claim that the product meets them",
+  "change_rule": "numbers may not change after any measurement; a new version needs a new approval"
+ },
+ "runner_class": {
+  "linux": {
+   "id": "github-hosted-standard-private-ubuntu-24.04",
+   "declared": "GitHub-hosted ubuntu-24.04, standard private-repository runner (2 vCPU, 8 GB RAM, 14 GB SSD per GitHub documentation)"
+  },
+  "windows": {
+   "id": "github-hosted-standard-private-windows-2022",
+   "declared": "GitHub-hosted windows-2022, standard private-repository runner (2 vCPU, 8 GB RAM, 14 GB SSD per GitHub documentation)"
+  },
+  "binding": "approval binds to the recorded runner class; drift never widens a limit"
+ },
+ "runner_environment_required": {
+  "strings": [
+   "runner_class",
+   "cpu_model",
+   "image",
+   "image_version",
+   "python",
+   "sqlite",
+   "node",
+   "playwright",
+   "chromium",
+   "filesystem"
+  ],
+  "positive_integers": [
+   "vcpu",
+   "ram_bytes",
+   "disk_bytes",
+   "concurrency"
+  ],
+  "rule": "workload records must supply every field from the actual runner; runner_class must equal the threshold runner_class id for that OS, otherwise the run is incompatible (never widened)"
+ },
+ "metrics": {
+  "T1": {
+   "definition": "build_registry() wall time only, each of the two B-01/B-02 builds",
+   "unit": "s",
+   "limit": {
+    "linux": 120,
+    "windows": 180
+   },
+   "applies_to": [
+    "B02-BUILD-1",
+    "B02-BUILD-2"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 1800,
+    "source": "stop_limits.wall_time.workload_scenario_s"
+   }
+  },
+  "T2": {
+   "definition": "generation file bytes (page_count x page_size), each build",
+   "unit": "bytes",
+   "limit": {
+    "linux": 100663296,
+    "windows": 100663296
+   },
+   "applies_to": [
+    "B02-BUILD-1",
+    "B02-BUILD-2"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "integer",
+   "stop": {
+    "value": 268435456,
+    "source": "stop_limits.disk.per_generation_file_bytes"
+   }
+  },
+  "T3-F": {
+   "definition": "H-SWITCH acquisition (verified InventoryRegistry open), FULL-A",
+   "unit": "ms",
+   "limit": {
+    "linux": 1500,
+    "windows": 2500
+   },
+   "applies_to": [
+    "B03-F"
+   ],
+   "kind": "performance_target",
+   "statistic": "p95",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 60000,
+    "source": "stop_limits.request.ordinary_response_s (60 s = 60000 ms, per sample)"
+   }
+  },
+  "T3-R": {
+   "definition": "H-REAL pin() acquisition (control, batch, double hash, Registry), W-OBS-25K",
+   "unit": "ms",
+   "limit": {
+    "linux": 3000,
+    "windows": 4500
+   },
+   "applies_to": [
+    "B03-R"
+   ],
+   "kind": "performance_target",
+   "statistic": "p95",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 60000,
+    "source": "stop_limits.request.ordinary_response_s (60 s = 60000 ms, per sample)"
+   }
+  },
+  "T4": {
+   "definition": "client send to full body read and validated; cells H1, C1, C2, G1",
+   "unit": "ms",
+   "limit": {
+    "linux": 2000,
+    "windows": 3000
+   },
+   "applies_to": [
+    "B04-C1",
+    "B04-C2",
+    "B04-G1",
+    "B04-H1"
+   ],
+   "kind": "performance_target",
+   "statistic": "p95",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 60000,
+    "source": "stop_limits.request.ordinary_response_s (60 s = 60000 ms, per sample)"
+   }
+  },
+  "T5": {
+   "definition": "same interval; cells C3..C10",
+   "unit": "ms",
+   "limit": {
+    "linux": 2500,
+    "windows": 3500
+   },
+   "applies_to": [
+    "B04-C10",
+    "B04-C3",
+    "B04-C4",
+    "B04-C5",
+    "B04-C6",
+    "B04-C7",
+    "B04-C8",
+    "B04-C9"
+   ],
+   "kind": "performance_target",
+   "statistic": "p95",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 60000,
+    "source": "stop_limits.request.ordinary_response_s (60 s = 60000 ms, per sample)"
+   }
+  },
+  "T6": {
+   "definition": "same interval; cells D1, D2, E1, E2 (successful data only)",
+   "unit": "ms",
+   "limit": {
+    "linux": 2000,
+    "windows": 3000
+   },
+   "applies_to": [
+    "B04-D1",
+    "B04-D2",
+    "B04-E1",
+    "B04-E2"
+   ],
+   "kind": "performance_target",
+   "statistic": "p95",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 60000,
+    "source": "stop_limits.request.ordinary_response_s (60 s = 60000 ms, per sample)"
+   }
+  },
+  "T7": {
+   "definition": "complete ordered 250 x 100 walk: first request sent to last body validated",
+   "unit": "s",
+   "limit": {
+    "linux": 600,
+    "windows": 900
+   },
+   "applies_to": [
+    "B05-WALK"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 1800,
+    "source": "stop_limits.wall_time.workload_scenario_s"
+   }
+  },
+  "T8": {
+   "definition": "server-process resident high-water (Linux VmHWM, Windows PeakWorkingSetSize) per fresh scope",
+   "unit": "bytes",
+   "limit": {
+    "linux": 536870912,
+    "windows": 536870912
+   },
+   "applies_to": [
+    "B04-MEM-S1",
+    "B05-MEM-S2",
+    "B06-MEM-S3"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "integer",
+   "stop": {
+    "value": 1610612736,
+    "source": "stop_limits.memory.per_builder_or_server_process_bytes"
+   }
+  },
+  "T9": {
+   "definition": "existing product limit MAX_RESPONSE: every JSON body",
+   "unit": "bytes",
+   "limit": {
+    "linux": 262144,
+    "windows": 262144
+   },
+   "applies_to": [
+    "B04-C1",
+    "B04-C10",
+    "B04-C2",
+    "B04-C3",
+    "B04-C4",
+    "B04-C5",
+    "B04-C6",
+    "B04-C7",
+    "B04-C8",
+    "B04-C9",
+    "B04-D1",
+    "B04-D2",
+    "B04-E1",
+    "B04-E2",
+    "B04-G1",
+    "B04-H1",
+    "B05-WALK",
+    "B06-SCHEDULE"
+   ],
+   "kind": "product_bound",
+   "statistic": "max_json_body_bytes",
+   "comparison": "<=",
+   "value_type": "integer",
+   "stop": {
+    "value": 262144,
+    "source": "existing product limit MAX_RESPONSE"
+   }
+  },
+  "T10": {
+   "definition": "H-REAL ingest wall time, per ingest (validation, control writes, build, seal, publish)",
+   "unit": "s",
+   "limit": {
+    "linux": 180,
+    "windows": 240
+   },
+   "applies_to": [
+    "B07-INGEST-A",
+    "B07-INGEST-B"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 1800,
+    "source": "stop_limits.wall_time.workload_scenario_s"
+   }
+  },
+  "T10-RB": {
+   "definition": "H-REAL rollback to A2 wall time",
+   "unit": "s",
+   "limit": {
+    "linux": 180,
+    "windows": 240
+   },
+   "applies_to": [
+    "B07-ROLLBACK-A2"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 1800,
+    "source": "stop_limits.wall_time.workload_scenario_s"
+   }
+  },
+  "T11": {
+   "definition": "control.sqlite bytes after A, B and A2 are closed",
+   "unit": "bytes",
+   "limit": {
+    "linux": 67108864,
+    "windows": 67108864
+   },
+   "applies_to": [
+    "B07-CONTROL-SIZE"
+   ],
+   "kind": "performance_target",
+   "statistic": "value",
+   "comparison": "<=",
+   "value_type": "integer",
+   "stop": {
+    "value": 2147483648,
+    "source": "stop_limits.disk.test_owned_temp_and_artifacts_bytes"
+   }
+  },
+  "T12a": {
+   "definition": "Chromium: navigation to 30 exact cards rendered",
+   "unit": "ms",
+   "limit": {
+    "linux": 5000,
+    "windows": 7000
+   },
+   "applies_to": [
+    "B08-FIRST"
+   ],
+   "kind": "performance_target",
+   "statistic": "max",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 10000,
+    "source": "stop_limits.request.browser_step_s (10 s = 10000 ms, per trial)"
+   }
+  },
+  "T12b": {
+   "definition": "Chromium: Load next click at 600 rows to 630 exact cards rendered",
+   "unit": "ms",
+   "limit": {
+    "linux": 3000,
+    "windows": 5000
+   },
+   "applies_to": [
+    "B08-LOADMORE-600"
+   ],
+   "kind": "performance_target",
+   "statistic": "max",
+   "comparison": "<=",
+   "value_type": "number",
+   "stop": {
+    "value": 10000,
+    "source": "stop_limits.request.browser_step_s (10 s = 10000 ms, per trial)"
+   }
+  }
+ }
+}
