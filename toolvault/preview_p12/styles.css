@@ -164,3 +164,10 @@ input::placeholder { color: #b2b395; }
   .tool-grid[data-layout="list"] .card-caption { max-width: 78px; top: auto; }
   .tool-grid[data-layout="list"] .card-version { margin-top: 5px; }
 }
+/* Real catalog titles wrap: identity/labels follow text instead of fixed offsets. */
+.card-select { align-content: start; }
+.card-id { position: static; display: block; margin-top: 4px; max-width: 100%; }
+.card-caption { position: static; display: block; max-width: none; margin-top: 4px; background: none; }
+.card-version { margin-top: 55px; }
+.tool-grid[data-layout="list"] .card-caption { position: static; max-width: none; }
+@media (max-width:480px) { .card-version { margin-top: 85px; } }
