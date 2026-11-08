@@ -1,0 +1,10 @@
+{
+  "schema": "toolvault-p14-final-units/1",
+  "verdict": "PASS",
+  "tests": 18,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "seconds": 5.951,
+  "runtime": "Ordinary CPython and real Qt; fake Maya lifecycle only; actual Maya NOT_RUN"
+}

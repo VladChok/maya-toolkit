@@ -1,0 +1,12 @@
+[
+  {
+    "path": "offline-native-overview.png",
+    "sha256": "1744e532ecfe544c4b3d8b5c043c761c5e1387729690422e06e9ea3e09d525cf",
+    "scope": "Actual ordinary-Python Qt widgets; OFFLINE, not Maya"
+  },
+  {
+    "path": "offline-native-source.png",
+    "sha256": "8682b6c930b6cd72516972110947ca07768e05ea24ad9566f431be27a0b5e89f",
+    "scope": "Actual ordinary-Python Qt widgets; OFFLINE, not Maya"
+  }
+]

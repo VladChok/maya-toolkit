@@ -1,0 +1,575 @@
+{
+  "verdict": "PASS",
+  "checks": [
+    {
+      "check": "Native read worker reaches idle",
+      "status": "PASS"
+    },
+    {
+      "check": "Read-only projection is AVAILABLE",
+      "status": "PASS"
+    },
+    {
+      "check": "Only five registered actions from four packages are shown",
+      "status": "PASS"
+    },
+    {
+      "check": "Unregistered support modules are not tool buttons",
+      "status": "PASS"
+    },
+    {
+      "check": "Review/allow/run stay disabled behind REAL_MAYA_HOLD",
+      "status": "PASS"
+    },
+    {
+      "check": "Screenshot context explicitly says OFFLINE, not Maya runtime",
+      "status": "PASS"
+    },
+    {
+      "check": "Search filters actual registered metadata",
+      "status": "PASS"
+    },
+    {
+      "check": "P1.3 favorite is read without changing it",
+      "status": "PASS"
+    },
+    {
+      "check": "Source package category filters its two registered actions",
+      "status": "PASS"
+    },
+    {
+      "check": "Selected source inspection finishes asynchronously",
+      "status": "PASS"
+    },
+    {
+      "check": "Exact source is displayed as plain text without executing it",
+      "status": "PASS"
+    },
+    {
+      "check": "Full closure/action binding is displayed",
+      "status": "PASS"
+    },
+    {
+      "check": "Browsing/search/source/inspection preserve every library byte and mtime",
+      "status": "PASS"
+    },
+    {
+      "check": "A writer lock returns promptly without waiting on the GUI",
+      "status": "PASS"
+    },
+    {
+      "check": "LOCKED state admits no stale action cards",
+      "status": "PASS"
+    },
+    {
+      "check": "Refresh recovers after writer lock is released",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned native panel accepts close",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned read thread has stopped",
+      "status": "PASS"
+    },
+    {
+      "check": "Native read worker reaches idle",
+      "status": "PASS"
+    },
+    {
+      "check": "Close/reopen reads the same registered library",
+      "status": "PASS"
+    },
+    {
+      "check": "Close/reopen performs no recovery, settings write or library mutation",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned native panel accepts close",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned read thread has stopped",
+      "status": "PASS"
+    },
+    {
+      "check": "No actual or fake Maya module was imported by this native widget scenario",
+      "status": "PASS"
+    },
+    {
+      "check": "Original fixture ZIPs remain unchanged",
+      "status": "PASS"
+    }
+  ],
+  "fixture_archives": {
+    "readonly-mel.zip": "f8b4a1e24bf572f3f50c9ed1c6613083e2e41f0c5fc1babd4a85636305b3cb58",
+    "readonly-print.zip": "9361448ea8f40ac5d589816196cd6f0b0c37613f95100963fd4c228f56c0d59f",
+    "unsupported-functions.zip": "1dfec16f6bc76e96a6f91419e90c96fcba8aa5f94b04a0d97f27a9ab8805adca",
+    "unsupported-package.zip": "509ceee0abb4243b26372519ae3a81c673a0b63cfb3047cc42642bdb42ab6d50"
+  },
+  "library_before": {
+    ".": {
+      "mtime_ns": 1794163621790230000,
+      "size": null,
+      "sha256": null
+    },
+    ".toolvault-managed.json": {
+      "mtime_ns": 1794163621257236600,
+      "size": 162,
+      "sha256": "62c20046351f6da481d86468d79824922a02a12bd7fb33a19186fe0295b7966d"
+    },
+    ".write.lock": {
+      "mtime_ns": 1794163621250237800,
+      "size": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "icons": {
+      "mtime_ns": 1794163621250237800,
+      "size": null,
+      "sha256": null
+    },
+    "objects": {
+      "mtime_ns": 1794163621639057500,
+      "size": null,
+      "sha256": null
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2": {
+      "mtime_ns": 1794163621398510500,
+      "size": null,
+      "sha256": null
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/manifest.json": {
+      "mtime_ns": 1794163621398510500,
+      "size": 465,
+      "sha256": "f3f5061a51a000d6e996977fea89410362e7a257dddc55eb2e96bcb5a4105302"
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/payload": {
+      "mtime_ns": 1794163621391065400,
+      "size": null,
+      "sha256": null
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/payload/print_fixture.mel": {
+      "mtime_ns": 1794163621383500700,
+      "size": 42,
+      "sha256": "f57fd3cb3b096f6c26e3552a11a832b7b138c1a78552715be02bb83af1fc99f3"
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/payload/print_fixture.mel.toolvault.json": {
+      "mtime_ns": 1794163621391065400,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d": {
+      "mtime_ns": 1794163621321248800,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/manifest.json": {
+      "mtime_ns": 1794163621322247800,
+      "size": 612,
+      "sha256": "edee62a6b1f2be27cb8a01ca61373f7c85e3eb99b1197ff5c986b2beb1dea124"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload": {
+      "mtime_ns": 1794163621314238000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload/print_fixture.py": {
+      "mtime_ns": 1794163621300236700,
+      "size": 38,
+      "sha256": "8be2b13d1e3d60803d61006f4c55d518b17ceb8c67a03fad13d262b4840ae04b"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload/print_fixture.py.toolvault.json": {
+      "mtime_ns": 1794163621307236600,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload/README.md": {
+      "mtime_ns": 1794163621314238000,
+      "size": 72,
+      "sha256": "e1e8c313fdffcb456ca621819672fad6f25bef5d0a70d135f5c63e4ae605fcf4"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc": {
+      "mtime_ns": 1794163621635544000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/manifest.json": {
+      "mtime_ns": 1794163621636543600,
+      "size": 925,
+      "sha256": "6d32becfabc9f408edd4fcc290df90a827b279535c1f6e23a2b6e99f8b44607d"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload": {
+      "mtime_ns": 1794163621628544000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/helpers": {
+      "mtime_ns": 1794163621621544000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/helpers/__init__.py": {
+      "mtime_ns": 1794163621614543500,
+      "size": 22,
+      "sha256": "139384bef01d597ed15a60cccabdc6d20d3277bc0f329208044728f20169cfc2"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/helpers/support.py": {
+      "mtime_ns": 1794163621621544000,
+      "size": 26,
+      "sha256": "965aa8fe43ec48dd1e640b0a2c95087025ae8344c994a98c74e7161d1e96e1a7"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/main.py": {
+      "mtime_ns": 1794163621601548200,
+      "size": 76,
+      "sha256": "b89a541b02e7ff67f7b7d5f260e97a905ced9a2a478ee1e4260f7836a95d9777"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/main.py.toolvault.json": {
+      "mtime_ns": 1794163621607543900,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/second.py": {
+      "mtime_ns": 1794163621628544000,
+      "size": 59,
+      "sha256": "936ec42a0b0bb98a80792d3b9e42447dad8335897655077f04ecd1f50f38b35b"
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104": {
+      "mtime_ns": 1794163621501097100,
+      "size": null,
+      "sha256": null
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/manifest.json": {
+      "mtime_ns": 1794163621501097100,
+      "size": 466,
+      "sha256": "5b0917ffd83f3911431ebca7e453bc0ac1751dd5032cddf6d1ec42d93bc7bb66"
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/payload": {
+      "mtime_ns": 1794163621493097100,
+      "size": null,
+      "sha256": null
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/payload/function_only.py": {
+      "mtime_ns": 1794163621482097600,
+      "size": 56,
+      "sha256": "a3e97a5e87d9d56007b124c355fca6173dac63b2f86cffe316cf55f6a0c11980"
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/payload/function_only.py.toolvault.json": {
+      "mtime_ns": 1794163621493097100,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "quarantine": {
+      "mtime_ns": 1794163621791230400,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-40b2519d075c484bbd0ee7c7d9e140f2": {
+      "mtime_ns": 1794163621419079500,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-40b2519d075c484bbd0ee7c7d9e140f2/.owner.json": {
+      "mtime_ns": 1794163621377055300,
+      "size": 98,
+      "sha256": "fabe651e7f50a5693f8ed431677da45e90bf2f9502bf23dc217939727f6c8d31"
+    },
+    "quarantine/stage-4933ebd0ff3348b6b2e7adb6f6d82c27": {
+      "mtime_ns": 1794163621790230000,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-4933ebd0ff3348b6b2e7adb6f6d82c27/.owner.json": {
+      "mtime_ns": 1794163621764229600,
+      "size": 98,
+      "sha256": "4fba350d153e7c9e41357f54d8d0123877e4a4cc4d6684a4021ff061b04b4a84"
+    },
+    "quarantine/stage-83f8a50a081a4a21b92af22d1ce9cc0d": {
+      "mtime_ns": 1794163621661057000,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-83f8a50a081a4a21b92af22d1ce9cc0d/.owner.json": {
+      "mtime_ns": 1794163621595544200,
+      "size": 98,
+      "sha256": "4e191adfa6735607fdefe005d0792c89d68936733efc92345e1c9def851c94bb"
+    },
+    "quarantine/stage-95f8974583144cb6a58def9c65a1e38a": {
+      "mtime_ns": 1794163621341486500,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-95f8974583144cb6a58def9c65a1e38a/.owner.json": {
+      "mtime_ns": 1794163621293237000,
+      "size": 98,
+      "sha256": "2edcb23f0d0e7d5b1a528105f7316f5e85c55f47304f7dedcaf9dd1bb46ae1a7"
+    },
+    "quarantine/stage-e39365a164d34a968a3251bfdcd67cd3": {
+      "mtime_ns": 1794163621522543200,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-e39365a164d34a968a3251bfdcd67cd3/.owner.json": {
+      "mtime_ns": 1794163621474087400,
+      "size": 98,
+      "sha256": "d0bd704aa85b56ded9a12118e6d570b42fdb3aa1c9be137d929de385f24dae93"
+    },
+    "staging": {
+      "mtime_ns": 1794163621791230400,
+      "size": null,
+      "sha256": null
+    },
+    "state.json": {
+      "mtime_ns": 1794163621778232000,
+      "size": 5296,
+      "sha256": "3372ddd8e923a5b051493a50dec3ce240db8cc3f7ca56f8e70cae2b7915bfc93"
+    }
+  },
+  "library_after": {
+    ".": {
+      "mtime_ns": 1794163621790230000,
+      "size": null,
+      "sha256": null
+    },
+    ".toolvault-managed.json": {
+      "mtime_ns": 1794163621257236600,
+      "size": 162,
+      "sha256": "62c20046351f6da481d86468d79824922a02a12bd7fb33a19186fe0295b7966d"
+    },
+    ".write.lock": {
+      "mtime_ns": 1794163621250237800,
+      "size": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    "icons": {
+      "mtime_ns": 1794163621250237800,
+      "size": null,
+      "sha256": null
+    },
+    "objects": {
+      "mtime_ns": 1794163621639057500,
+      "size": null,
+      "sha256": null
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2": {
+      "mtime_ns": 1794163621398510500,
+      "size": null,
+      "sha256": null
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/manifest.json": {
+      "mtime_ns": 1794163621398510500,
+      "size": 465,
+      "sha256": "f3f5061a51a000d6e996977fea89410362e7a257dddc55eb2e96bcb5a4105302"
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/payload": {
+      "mtime_ns": 1794163621391065400,
+      "size": null,
+      "sha256": null
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/payload/print_fixture.mel": {
+      "mtime_ns": 1794163621383500700,
+      "size": 42,
+      "sha256": "f57fd3cb3b096f6c26e3552a11a832b7b138c1a78552715be02bb83af1fc99f3"
+    },
+    "objects/4914660bf9d94a16bec239c2c90bc10494a0b298ea4f79ce0dabfb7d4fd2b5c2/payload/print_fixture.mel.toolvault.json": {
+      "mtime_ns": 1794163621391065400,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d": {
+      "mtime_ns": 1794163621321248800,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/manifest.json": {
+      "mtime_ns": 1794163621322247800,
+      "size": 612,
+      "sha256": "edee62a6b1f2be27cb8a01ca61373f7c85e3eb99b1197ff5c986b2beb1dea124"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload": {
+      "mtime_ns": 1794163621314238000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload/print_fixture.py": {
+      "mtime_ns": 1794163621300236700,
+      "size": 38,
+      "sha256": "8be2b13d1e3d60803d61006f4c55d518b17ceb8c67a03fad13d262b4840ae04b"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload/print_fixture.py.toolvault.json": {
+      "mtime_ns": 1794163621307236600,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "objects/ab5e6515139570de14671f17bbcd78cc096715fb5f43e7f3ecfadece8928f19d/payload/README.md": {
+      "mtime_ns": 1794163621314238000,
+      "size": 72,
+      "sha256": "e1e8c313fdffcb456ca621819672fad6f25bef5d0a70d135f5c63e4ae605fcf4"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc": {
+      "mtime_ns": 1794163621635544000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/manifest.json": {
+      "mtime_ns": 1794163621636543600,
+      "size": 925,
+      "sha256": "6d32becfabc9f408edd4fcc290df90a827b279535c1f6e23a2b6e99f8b44607d"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload": {
+      "mtime_ns": 1794163621628544000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/helpers": {
+      "mtime_ns": 1794163621621544000,
+      "size": null,
+      "sha256": null
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/helpers/__init__.py": {
+      "mtime_ns": 1794163621614543500,
+      "size": 22,
+      "sha256": "139384bef01d597ed15a60cccabdc6d20d3277bc0f329208044728f20169cfc2"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/helpers/support.py": {
+      "mtime_ns": 1794163621621544000,
+      "size": 26,
+      "sha256": "965aa8fe43ec48dd1e640b0a2c95087025ae8344c994a98c74e7161d1e96e1a7"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/main.py": {
+      "mtime_ns": 1794163621601548200,
+      "size": 76,
+      "sha256": "b89a541b02e7ff67f7b7d5f260e97a905ced9a2a478ee1e4260f7836a95d9777"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/main.py.toolvault.json": {
+      "mtime_ns": 1794163621607543900,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "objects/ad8080ab44ed1161e559c04b59b770aa9e5ecf63f2afce44501677905b5e9cfc/payload/second.py": {
+      "mtime_ns": 1794163621628544000,
+      "size": 59,
+      "sha256": "936ec42a0b0bb98a80792d3b9e42447dad8335897655077f04ecd1f50f38b35b"
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104": {
+      "mtime_ns": 1794163621501097100,
+      "size": null,
+      "sha256": null
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/manifest.json": {
+      "mtime_ns": 1794163621501097100,
+      "size": 466,
+      "sha256": "5b0917ffd83f3911431ebca7e453bc0ac1751dd5032cddf6d1ec42d93bc7bb66"
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/payload": {
+      "mtime_ns": 1794163621493097100,
+      "size": null,
+      "sha256": null
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/payload/function_only.py": {
+      "mtime_ns": 1794163621482097600,
+      "size": 56,
+      "sha256": "a3e97a5e87d9d56007b124c355fca6173dac63b2f86cffe316cf55f6a0c11980"
+    },
+    "objects/b979523388e0ed9f571036ccdd24786d6594b734d90cc01c767266b32897f104/payload/function_only.py.toolvault.json": {
+      "mtime_ns": 1794163621493097100,
+      "size": 206,
+      "sha256": "b46e18ea6e92a95c348ed1517f1b332ddf9717f4549622fa122f9106973892a8"
+    },
+    "quarantine": {
+      "mtime_ns": 1794163621791230400,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-40b2519d075c484bbd0ee7c7d9e140f2": {
+      "mtime_ns": 1794163621419079500,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-40b2519d075c484bbd0ee7c7d9e140f2/.owner.json": {
+      "mtime_ns": 1794163621377055300,
+      "size": 98,
+      "sha256": "fabe651e7f50a5693f8ed431677da45e90bf2f9502bf23dc217939727f6c8d31"
+    },
+    "quarantine/stage-4933ebd0ff3348b6b2e7adb6f6d82c27": {
+      "mtime_ns": 1794163621790230000,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-4933ebd0ff3348b6b2e7adb6f6d82c27/.owner.json": {
+      "mtime_ns": 1794163621764229600,
+      "size": 98,
+      "sha256": "4fba350d153e7c9e41357f54d8d0123877e4a4cc4d6684a4021ff061b04b4a84"
+    },
+    "quarantine/stage-83f8a50a081a4a21b92af22d1ce9cc0d": {
+      "mtime_ns": 1794163621661057000,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-83f8a50a081a4a21b92af22d1ce9cc0d/.owner.json": {
+      "mtime_ns": 1794163621595544200,
+      "size": 98,
+      "sha256": "4e191adfa6735607fdefe005d0792c89d68936733efc92345e1c9def851c94bb"
+    },
+    "quarantine/stage-95f8974583144cb6a58def9c65a1e38a": {
+      "mtime_ns": 1794163621341486500,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-95f8974583144cb6a58def9c65a1e38a/.owner.json": {
+      "mtime_ns": 1794163621293237000,
+      "size": 98,
+      "sha256": "2edcb23f0d0e7d5b1a528105f7316f5e85c55f47304f7dedcaf9dd1bb46ae1a7"
+    },
+    "quarantine/stage-e39365a164d34a968a3251bfdcd67cd3": {
+      "mtime_ns": 1794163621522543200,
+      "size": null,
+      "sha256": null
+    },
+    "quarantine/stage-e39365a164d34a968a3251bfdcd67cd3/.owner.json": {
+      "mtime_ns": 1794163621474087400,
+      "size": 98,
+      "sha256": "d0bd704aa85b56ded9a12118e6d570b42fdb3aa1c9be137d929de385f24dae93"
+    },
+    "staging": {
+      "mtime_ns": 1794163621791230400,
+      "size": null,
+      "sha256": null
+    },
+    "state.json": {
+      "mtime_ns": 1794163621778232000,
+      "size": 5296,
+      "sha256": "3372ddd8e923a5b051493a50dec3ce240db8cc3f7ca56f8e70cae2b7915bfc93"
+    }
+  },
+  "runtime": "Actual ordinary-CPython PySide6 widgets; OFFLINE, no Maya process",
+  "bridge_library_mutations": 0,
+  "source_execution": "NOT_RUN",
+  "seconds": 2.64,
+  "check_count": 25,
+  "source_hashes_before": {
+    "toolvault/bridge_p14/binding.py": "31bccdb4235d1214f499a3a5294c5ee7d71745c0c479034726060ab4c048e987",
+    "toolvault/bridge_p14/offline_preview.py": "9a99c9ba5350f4647a999b52df2f82f9979cb0ebc50490a0e44eac8a537137a6",
+    "toolvault/bridge_p14/panel.py": "5c0ed261fbc9f96cde3709aca6547b4fb95a10a3d87b0a551382345d79d2012e",
+    "toolvault/bridge_p14/projection.py": "b3f99f342217e34914de7a09cd9a59387f75ede389eb998832ff7981de011b76",
+    "toolvault/bridge_p14/README.md": "e878a3eda045af654b7830b78b760f438361ffea9c3c7434168e9d86b2ca7c23",
+    "toolvault/bridge_p14/__init__.py": "dfea23d2d1e438ec56882c4d5d73cd0d8788daa76eb1e48f7cc3ffb1a28396a8",
+    "toolvault/bridge_p14/vendor/.gitattributes": "340c82610ffcf69ea8281ab2f470205e5ddb488608e6da8436dbe700a931a5a3",
+    "toolvault/bridge_p14/vendor/local_library_v1.py": "eea444221e046d6e4b93f6a088621ef5d47e78019e81de320071d448267a1d78",
+    "toolvault/bridge_p14/vendor/__init__.py": "df227e8e0ccc650f20563f25bd71637d562ea03922d7f5289004222ec5fc6ba2",
+    "toolvault/managed_p13/library.py": "751b15430637b8a458de8bfab4a49487476f144dd017716bba6cd5c97ec0d88f"
+  },
+  "source_hashes_after": {
+    "toolvault/bridge_p14/binding.py": "31bccdb4235d1214f499a3a5294c5ee7d71745c0c479034726060ab4c048e987",
+    "toolvault/bridge_p14/offline_preview.py": "9a99c9ba5350f4647a999b52df2f82f9979cb0ebc50490a0e44eac8a537137a6",
+    "toolvault/bridge_p14/panel.py": "5c0ed261fbc9f96cde3709aca6547b4fb95a10a3d87b0a551382345d79d2012e",
+    "toolvault/bridge_p14/projection.py": "b3f99f342217e34914de7a09cd9a59387f75ede389eb998832ff7981de011b76",
+    "toolvault/bridge_p14/README.md": "e878a3eda045af654b7830b78b760f438361ffea9c3c7434168e9d86b2ca7c23",
+    "toolvault/bridge_p14/__init__.py": "dfea23d2d1e438ec56882c4d5d73cd0d8788daa76eb1e48f7cc3ffb1a28396a8",
+    "toolvault/bridge_p14/vendor/.gitattributes": "340c82610ffcf69ea8281ab2f470205e5ddb488608e6da8436dbe700a931a5a3",
+    "toolvault/bridge_p14/vendor/local_library_v1.py": "eea444221e046d6e4b93f6a088621ef5d47e78019e81de320071d448267a1d78",
+    "toolvault/bridge_p14/vendor/__init__.py": "df227e8e0ccc650f20563f25bd71637d562ea03922d7f5289004222ec5fc6ba2",
+    "toolvault/managed_p13/library.py": "751b15430637b8a458de8bfab4a49487476f144dd017716bba6cd5c97ec0d88f"
+  },
+  "sources_unchanged": true
+}

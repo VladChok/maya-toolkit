@@ -1,0 +1,114 @@
+{
+  "scope": "INDEPENDENT_OFFLINE_SYNTHETIC_READONLY_NO_MAYA_NO_PAYLOAD_EXECUTION",
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "passing_subtests": 12,
+  "duration_seconds": 9.941,
+  "python": "3.13.15",
+  "source_hashes_before": {
+    "toolvault/bridge_p14/projection.py": "b3f99f342217e34914de7a09cd9a59387f75ede389eb998832ff7981de011b76",
+    "toolvault/bridge_p14/binding.py": "31bccdb4235d1214f499a3a5294c5ee7d71745c0c479034726060ab4c048e987",
+    "toolvault/bridge_p14/panel.py": "5c0ed261fbc9f96cde3709aca6547b4fb95a10a3d87b0a551382345d79d2012e",
+    "toolvault/bridge_p14/vendor/local_library_v1.py": "eea444221e046d6e4b93f6a088621ef5d47e78019e81de320071d448267a1d78",
+    "toolvault/managed_p13/library.py": "751b15430637b8a458de8bfab4a49487476f144dd017716bba6cd5c97ec0d88f",
+    "tools/qa/test_p14_independent.py": "498c4c4637cd314ef29b5786a711ea146610c9a979c14d32c9cba251803dcce8"
+  },
+  "source_hashes_after": {
+    "toolvault/bridge_p14/projection.py": "b3f99f342217e34914de7a09cd9a59387f75ede389eb998832ff7981de011b76",
+    "toolvault/bridge_p14/binding.py": "31bccdb4235d1214f499a3a5294c5ee7d71745c0c479034726060ab4c048e987",
+    "toolvault/bridge_p14/panel.py": "5c0ed261fbc9f96cde3709aca6547b4fb95a10a3d87b0a551382345d79d2012e",
+    "toolvault/bridge_p14/vendor/local_library_v1.py": "eea444221e046d6e4b93f6a088621ef5d47e78019e81de320071d448267a1d78",
+    "toolvault/managed_p13/library.py": "751b15430637b8a458de8bfab4a49487476f144dd017716bba6cd5c97ec0d88f",
+    "tools/qa/test_p14_independent.py": "498c4c4637cd314ef29b5786a711ea146610c9a979c14d32c9cba251803dcce8"
+  },
+  "source_hashes_unchanged": true,
+  "maya_modules_loaded": [],
+  "qt_modules_loaded": [],
+  "checks": [
+    {
+      "test": "test_binding_keeps_package_version_source_closure_sidecar_and_v1_separate",
+      "status": "PASS"
+    },
+    {
+      "test": "test_bounded_deep_sidecar_json_has_controlled_hold",
+      "status": "PASS"
+    },
+    {
+      "test": "test_bounded_deep_state_json_is_controlled_corrupt",
+      "status": "PASS"
+    },
+    {
+      "test": "test_complex_python_analysis_fails_closed_without_raw_recursion_error",
+      "status": "PASS"
+    },
+    {
+      "test": "test_corrupt_source_sidecar_and_extra_object_fail_closed_no_cleanup",
+      "status": "PASS"
+    },
+    {
+      "test": "test_exact_vendored_v1_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_existing_writer_lock_returns_locked_without_any_write",
+      "status": "PASS"
+    },
+    {
+      "test": "test_function_only_and_import_contracts_are_held",
+      "status": "PASS"
+    },
+    {
+      "test": "test_literal_print_contract_excludes_nested_calls_keywords_and_other_code",
+      "status": "PASS"
+    },
+    {
+      "test": "test_malformed_sidecar_is_literal_and_permission_is_denied",
+      "status": "PASS"
+    },
+    {
+      "test": "test_missing_root_is_not_created",
+      "status": "PASS"
+    },
+    {
+      "test": "test_offline_allow_is_revoked_on_same_hash_rollback_and_owner_metadata",
+      "status": "PASS"
+    },
+    {
+      "test": "test_offline_session_rejects_arbitrary_executor_and_wrong_thread",
+      "status": "PASS"
+    },
+    {
+      "test": "test_offline_wrong_version_function_and_relative_import_cannot_be_allowed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_owned_pending_stage_is_not_recovered_or_quarantined",
+      "status": "PASS"
+    },
+    {
+      "test": "test_repeated_snapshot_inspection_source_and_icon_are_exactly_readonly",
+      "status": "PASS"
+    },
+    {
+      "test": "test_review_allow_record_are_separate_memory_only_and_never_execution",
+      "status": "PASS"
+    },
+    {
+      "test": "test_same_hash_rollback_changes_binding_via_generation_and_trust_revision",
+      "status": "PASS"
+    },
+    {
+      "test": "test_support_file_is_not_a_registered_action_and_corruption_denies_all",
+      "status": "PASS"
+    },
+    {
+      "test": "test_update_disable_remove_revoke_current_projection_binding",
+      "status": "PASS"
+    },
+    {
+      "test": "test_wrong_maya_version_has_explicit_hold_not_tested_claim",
+      "status": "PASS"
+    }
+  ]
+}

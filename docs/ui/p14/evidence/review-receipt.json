@@ -1,0 +1,82 @@
+{
+  "reviewed_head": "aef0547d9da9effb3c239f35b00631e7dc263c04",
+  "status": "P1.4_OFFLINE_BRIDGE_READY_FOR_REVIEW",
+  "runtime": "REAL_MAYA_HOLD",
+  "hash_scope": "Exact Windows working bytes; canonical Git bytes separately identified where committed at reviewed HEAD",
+  "files": [
+    {
+      "path": "toolvault/bridge_p14/README.md",
+      "working_sha256": "e878a3eda045af654b7830b78b760f438361ffea9c3c7434168e9d86b2ca7c23",
+      "git_canonical_sha256": "e878a3eda045af654b7830b78b760f438361ffea9c3c7434168e9d86b2ca7c23"
+    },
+    {
+      "path": "toolvault/bridge_p14/__init__.py",
+      "working_sha256": "dfea23d2d1e438ec56882c4d5d73cd0d8788daa76eb1e48f7cc3ffb1a28396a8",
+      "git_canonical_sha256": "dfea23d2d1e438ec56882c4d5d73cd0d8788daa76eb1e48f7cc3ffb1a28396a8"
+    },
+    {
+      "path": "toolvault/bridge_p14/binding.py",
+      "working_sha256": "31bccdb4235d1214f499a3a5294c5ee7d71745c0c479034726060ab4c048e987",
+      "git_canonical_sha256": "31bccdb4235d1214f499a3a5294c5ee7d71745c0c479034726060ab4c048e987"
+    },
+    {
+      "path": "toolvault/bridge_p14/offline_preview.py",
+      "working_sha256": "9a99c9ba5350f4647a999b52df2f82f9979cb0ebc50490a0e44eac8a537137a6",
+      "git_canonical_sha256": "9a99c9ba5350f4647a999b52df2f82f9979cb0ebc50490a0e44eac8a537137a6"
+    },
+    {
+      "path": "toolvault/bridge_p14/panel.py",
+      "working_sha256": "5c0ed261fbc9f96cde3709aca6547b4fb95a10a3d87b0a551382345d79d2012e",
+      "git_canonical_sha256": "5c0ed261fbc9f96cde3709aca6547b4fb95a10a3d87b0a551382345d79d2012e"
+    },
+    {
+      "path": "toolvault/bridge_p14/projection.py",
+      "working_sha256": "b3f99f342217e34914de7a09cd9a59387f75ede389eb998832ff7981de011b76",
+      "git_canonical_sha256": "b3f99f342217e34914de7a09cd9a59387f75ede389eb998832ff7981de011b76"
+    },
+    {
+      "path": "toolvault/bridge_p14/vendor/.gitattributes",
+      "working_sha256": "340c82610ffcf69ea8281ab2f470205e5ddb488608e6da8436dbe700a931a5a3",
+      "git_canonical_sha256": "340c82610ffcf69ea8281ab2f470205e5ddb488608e6da8436dbe700a931a5a3"
+    },
+    {
+      "path": "toolvault/bridge_p14/vendor/__init__.py",
+      "working_sha256": "df227e8e0ccc650f20563f25bd71637d562ea03922d7f5289004222ec5fc6ba2",
+      "git_canonical_sha256": "df227e8e0ccc650f20563f25bd71637d562ea03922d7f5289004222ec5fc6ba2"
+    },
+    {
+      "path": "toolvault/bridge_p14/vendor/local_library_v1.py",
+      "working_sha256": "eea444221e046d6e4b93f6a088621ef5d47e78019e81de320071d448267a1d78",
+      "git_canonical_sha256": "eea444221e046d6e4b93f6a088621ef5d47e78019e81de320071d448267a1d78"
+    },
+    {
+      "path": "toolvault/managed_p13/library.py",
+      "working_sha256": "751b15430637b8a458de8bfab4a49487476f144dd017716bba6cd5c97ec0d88f",
+      "git_canonical_sha256": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff"
+    },
+    {
+      "path": "docs/ui/p14/REUSE-AND-GATES.md",
+      "working_sha256": "7a5fc3e52e8bef45dfa4629f930c810aa3d7a819a69d53463edcb24b2f71f48d",
+      "git_canonical_sha256": "7a5fc3e52e8bef45dfa4629f930c810aa3d7a819a69d53463edcb24b2f71f48d"
+    },
+    {
+      "path": "docs/ui/p14/ISOLATED-MAYA-GATE.md",
+      "working_sha256": "274aacc21ee879d4cac51f7a21d1b1daa65735a40e0256640e52784f1f2c81b7",
+      "git_canonical_sha256": "274aacc21ee879d4cac51f7a21d1b1daa65735a40e0256640e52784f1f2c81b7"
+    },
+    {
+      "path": "tools/qa/test_p14_independent.py",
+      "working_sha256": "498c4c4637cd314ef29b5786a711ea146610c9a979c14d32c9cba251803dcce8",
+      "git_canonical_sha256": null
+    }
+  ],
+  "independent_tests": 21,
+  "independent_passing_subtests": 12,
+  "orchestrator_native_checks_reviewed": 25,
+  "orchestrator_combined_units_reviewed": 18,
+  "evidence_hashes": {
+    "independent-core-qa.json": "125b167bdc7aea625e25d8a95047908ccc36343df3e229ea82b61194ca637c7b",
+    "native-e2e-final/native-e2e.json": "5dbf4274719091da9f0af113c792ba63a5adbf2ee80f652984bfb959de67d4c0",
+    "final-units/unittest.json": "5f71ccd2243de3f81c62980e8ea34df2159b57938eea5a2767fc39b3fc376dce"
+  }
+}
