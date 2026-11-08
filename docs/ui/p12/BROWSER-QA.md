@@ -1,8 +1,8 @@
 # P1.2 browser and privacy QA
 
-**PASS: 14 tests, 0 failures, errors or skips**, 13.375 seconds, exit 0. Tested on 2026-11-08 using ordinary Windows CPython 3.13.15, Playwright 1.62.0 and actual headless Chromium 151.0.7922.34. No Maya, mayapy, catalog tool, donor build or installer was run.
+**PASS: 15 tests, 0 failures, errors or skips**, 14.656 seconds, exit 0. Tested on 2026-11-08 using ordinary Windows CPython 3.13.15, Playwright 1.62.0 and actual headless Chromium 151.0.7922.34. No Maya, mayapy, catalog tool, donor build or installer was run.
 
-The tested implementation is `0320339bae4e5a5234148e58867a0ecf891130f3`. The later `a7eb2659c75de0c3fcdd37ffdea0a01835091ca6` changes only the owner-review README. The full preview file SHA-256 map was identical before and after the final test run, and remained identical during publication of the screenshots. See the [sanitized machine record](evidence/browser-qa.json) and [screenshot manifest](screenshots/manifest.json).
+The tested implementation is `c68ea0dcfffabc800a0f0d5b42bf21db65123985`, including the reviewed correction that places real long titles and IDs in document flow. The full preview file SHA-256 map was identical before and after the final test run, and remained identical during publication of the screenshots. See the [sanitized machine record](evidence/browser-qa.json) and [screenshot manifest](screenshots/manifest.json).
 
 ## Coverage
 
@@ -16,6 +16,7 @@ The tested implementation is `0320339bae4e5a5234148e58867a0ecf891130f3`. The lat
 | Keyboard navigation | PASS: Ctrl+F, card arrows/Home/End, Enter selection, Tab out of the card region, Inspector tab arrows/Home/End and tab selection. |
 | Narrow Inspector navigation | PASS after correction: selection focuses its title, Escape returns to search, and Ctrl+F reveals and focuses search instead of targeting a hidden input. |
 | Resize, scrolling and motion | PASS at 1500×900, 1180×820, 900×900 and 390×844; no document/control horizontal overflow; reduced-motion removes transitions. |
+| Actual long titles and identity labels | PASS after correction: all 83 family and 16 ancillary titles/IDs checked in grid and compact layouts at all four widths, totaling 792 card-layout samples. No title/ID intersection, clipped text box or title/ID extension outside its button was found. |
 | Missing or changed data | PASS: missing catalog and wrong byte hash display a closed error state, zero cards and disabled controls. |
 | Malformed, private or upgraded metadata | PASS: malformed JSON, private-path fixture, execution-approval upgrade, runtime promotion, unresolved reference and count mismatch are rejected. Some cases deliberately substitute matching test-only pins to reach semantic validation; product pins/files are unchanged. |
 | Literal rendering | PASS: HTML/event-handler markup in an explicitly test-pinned title remains literal text; no injected element, event effect or external request. |

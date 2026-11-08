@@ -402,6 +402,36 @@ class BrowserQA(unittest.TestCase):
                          "method": "Popen.terminate on the owned fixture only; kill fallback bounded",
                          "graceful_real_console_ctrl_c": "NOT_RUN"})
 
+    def test_15_all_actual_titles_and_ids_remain_separate_and_unclipped(self):
+        self.load()
+        checked = 0
+        for width, height in ((1500, 900), (1180, 820), (900, 900), (390, 844)):
+            self.page.set_viewport_size({"width": width, "height": height})
+            for collection in ("all", "ancillary"):
+                self.page.locator("#collection-filter").select_option(collection)
+                for mode in ("grid", "list"):
+                    self.page.locator("#" + mode + "-view").click()
+                    violations = self.page.locator(".tool-card").evaluate_all("""cards => cards.flatMap(card => {
+                      const title = card.querySelector('.card-title');
+                      const id = card.querySelector('.card-id');
+                      const button = card.querySelector('.card-select');
+                      const t = title.getBoundingClientRect(), i = id.getBoundingClientRect(), b = button.getBoundingClientRect();
+                      const issues = [];
+                      if (t.bottom > i.top + 1) issues.push('title overlaps ID');
+                      for (const [name,node] of [['title',title],['ID',id]]) {
+                        const r=node.getBoundingClientRect();
+                        if (node.scrollHeight > node.clientHeight+1 || node.scrollWidth > node.clientWidth+1)
+                          issues.push(name+' text box clips content');
+                        if (r.left < b.left-1 || r.right > b.right+1 || r.top < b.top-1 || r.bottom > b.bottom+1)
+                          issues.push(name+' extends outside card button');
+                      }
+                      return issues.length ? [{id:card.dataset.toolId,issues,titleBottom:t.bottom,idTop:i.top}] : [];
+                    })""")
+                    self.assertEqual(violations, [], (width, height, collection, mode, violations[:10]))
+                    checked += self.page.locator(".tool-card").count()
+        EVIDENCE.append({"test": "all_actual_title_identity_geometry", "card_layout_samples": checked,
+                         "families": 83, "ancillary": 16, "viewport_count": 4, "layouts": ["grid", "list"]})
+
 
 class RecordingResult(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
