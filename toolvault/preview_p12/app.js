@@ -101,11 +101,15 @@ function renderCatalog() {
     const favorite = el("button", "favorite-button", state.favorites.includes(entry.tool_id) ? "★" : "☆");
     favorite.type = "button"; favorite.setAttribute("aria-label", `Session favorite: ${entry.title}`);
     favorite.setAttribute("aria-pressed", String(state.favorites.includes(entry.tool_id)));
-    favorite.addEventListener("click", () => { state = toggleFavorite(model, state, entry.tool_id); renderCatalog(); announce("Session favorite updated; execution permission is unchanged."); });
+    favorite.addEventListener("click", () => { state = toggleFavorite(model, state, entry.tool_id); renderCatalog(); renderInspector(); announce("Session favorite updated; execution permission is unchanged."); });
     card.append(choose, favorite); return card;
   });
   $("tool-grid").replaceChildren(...cards);
-  if (focusedId) $("tool-grid").querySelector(`[data-tool-id="${focusedId}"] ${focusedFavorite ? ".favorite-button" : ".card-select"}`)?.focus({ preventScroll: true });
+  if (focusedId) {
+    const retained = $("tool-grid").querySelector(`[data-tool-id="${focusedId}"] ${focusedFavorite ? ".favorite-button" : ".card-select"}`);
+    const fallback = state.favoritesOnly ? $("favorites-filter") : $("tool-grid").querySelector(".card-select") || $("search");
+    (retained || fallback).focus({ preventScroll: true });
+  }
 }
 function renderOverview(info) {
   const { entry: e, priority } = info;
