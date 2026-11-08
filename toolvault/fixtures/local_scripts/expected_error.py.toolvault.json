@@ -1,0 +1,8 @@
+{
+  "name": "Expected error probe",
+  "category": "Test fixtures",
+  "description": "Deliberately raise TOOLVAULT_EXPECTED_ERROR to verify error display. No Maya imports, scene edits, or preference writes. Execution in Maya remains NOT_RUN.",
+  "dependencies": [],
+  "maya_min": "2026.3",
+  "maya_max": "2026.3"
+}

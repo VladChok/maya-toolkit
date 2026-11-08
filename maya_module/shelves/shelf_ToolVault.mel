@@ -1,0 +1,6 @@
+global proc shelf_ToolVault()
+{
+    shelfButton -label "ToolVault" -annotation "Open read-only ToolVault Registry"
+        -image "commandButton.png" -sourceType "python"
+        -command "import toolvault.maya_native.maya_shelf as s; s.open_catalog()";
+}

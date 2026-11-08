@@ -1,0 +1,3 @@
++ MAYAVERSION:2026 PLATFORM:win64 ToolVaultNative 0.1 .
+PYTHONPATH +:= ..
+MAYA_SHELF_PATH +:= shelves
