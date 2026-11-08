@@ -151,3 +151,16 @@ input::placeholder { color: #b2b395; }
 .card-caption { background: #11221de0; }
 .tool-grid[data-layout="list"] .card-caption { top: auto; }
 @media (max-width:700px) { .card-caption { top: 86px; max-width: 65px; } }
+@media (max-width:480px) {
+  .tool-grid { grid-template-columns: 1fr; }
+  .tool-card,.card-select { min-height: 230px; }
+  .card-title { font-size: 16px; min-height: 34px; }
+  .tool-illustration { width: 140px; height: 140px; top: 28px; left: calc(50% - 70px); }
+  .card-id { top: 47px; font-size: 10px; }
+  .card-caption { top: 80px; max-width: 78px; }
+  .card-version { margin-top: 100px; }
+  .tool-grid[data-layout="list"] .card-select { padding-left: 100px; }
+  .tool-grid[data-layout="list"] .tool-illustration { width: 80px; height: 80px; top: 10px; left: 8px; }
+  .tool-grid[data-layout="list"] .card-caption { max-width: 78px; top: auto; }
+  .tool-grid[data-layout="list"] .card-version { margin-top: 5px; }
+}
