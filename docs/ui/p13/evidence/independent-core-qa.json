@@ -1,0 +1,126 @@
+{
+  "scope": "INDEPENDENT_OFFLINE_SYNTHETIC_ONLY_NO_MAYA_NO_PAYLOAD_EXECUTION",
+  "tests_run": 28,
+  "failures": 0,
+  "errors": 0,
+  "passing_subtests": 69,
+  "duration_seconds": 3.279,
+  "python": "3.13.15",
+  "core_working_sha256_before": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff",
+  "core_working_sha256_after": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff",
+  "harness_working_sha256": "28a5bd7a49e690e440d11d04a8b6570d145fe733d72b06f632163b7c5a4df0bb",
+  "checks": [
+    {
+      "test": "test_actual_hardlinked_source_and_payload_are_refused",
+      "status": "PASS"
+    },
+    {
+      "test": "test_archive_link_and_device_metadata",
+      "status": "PASS"
+    },
+    {
+      "test": "test_bounded_depth_ratio_member_count_and_size",
+      "status": "PASS"
+    },
+    {
+      "test": "test_category_edit_at_capacity_does_not_commit_unreadable_state",
+      "status": "PASS"
+    },
+    {
+      "test": "test_corrupt_deflate_normalizes_error",
+      "status": "PASS"
+    },
+    {
+      "test": "test_cross_process_writer_lock_and_owned_child_completion",
+      "status": "PASS"
+    },
+    {
+      "test": "test_duplicate_case_and_file_directory_collisions",
+      "status": "PASS"
+    },
+    {
+      "test": "test_failure_before_state_commit_preserves_visible_state_and_restart",
+      "status": "PASS"
+    },
+    {
+      "test": "test_install_needs_confirmation_and_exact_preview_source",
+      "status": "PASS"
+    },
+    {
+      "test": "test_local_header_mismatch_unknown_extra_and_compression",
+      "status": "PASS"
+    },
+    {
+      "test": "test_lock_contention_is_fail_closed_and_releases",
+      "status": "PASS"
+    },
+    {
+      "test": "test_malformed_crc_and_encrypted_flags",
+      "status": "PASS"
+    },
+    {
+      "test": "test_module_distribution_is_hold_not_installed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_nested_native_hooks_and_unsupported_content",
+      "status": "PASS"
+    },
+    {
+      "test": "test_nul_original_filename_not_truncated_silently",
+      "status": "PASS"
+    },
+    {
+      "test": "test_package_source_and_metadata_cannot_grant_execution",
+      "status": "PASS"
+    },
+    {
+      "test": "test_payload_corruption_refuses_metadata_mutation",
+      "status": "PASS"
+    },
+    {
+      "test": "test_persistent_owner_metadata_dedupe_and_original_integrity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_postcommit_receipt_failure_does_not_report_install_failed",
+      "status": "PASS"
+    },
+    {
+      "test": "test_registered_version_source_view_has_no_arbitrary_path",
+      "status": "PASS"
+    },
+    {
+      "test": "test_reserved_all_category_rejected_in_every_mutation_path",
+      "status": "PASS"
+    },
+    {
+      "test": "test_root_marker_clone_cannot_authorize_another_directory",
+      "status": "PASS"
+    },
+    {
+      "test": "test_same_content_reimport_after_remove_preserves_owner_identity",
+      "status": "PASS"
+    },
+    {
+      "test": "test_serialized_state_limit_refuses_before_commit",
+      "status": "PASS"
+    },
+    {
+      "test": "test_staged_payload_write_and_atomic_state_replace_failure",
+      "status": "PASS"
+    },
+    {
+      "test": "test_static_analysis_budgets_preserve_literal_source",
+      "status": "PASS"
+    },
+    {
+      "test": "test_version_rollback_disable_remove_and_denied_trust",
+      "status": "PASS"
+    },
+    {
+      "test": "test_windows_hostile_names",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "verdict": "PASS",
+  "checks": [
+    {
+      "check": "Actual desktop page loads its fixed local assets: {\"loading\": [{\"status\": \"LoadStatus.LoadStartedStatus\", \"error\": \"\", \"code\": 0}, {\"status\": \"LoadStatus.LoadSucceededStatus\", \"error\": \"\", \"code\": 200}], \"denied\": []}",
+      "status": "PASS"
+    },
+    {
+      "check": "Qt browser profile is off the record",
+      "status": "PASS"
+    },
+    {
+      "check": "Native preview exposes exact requested PY/MEL candidates",
+      "status": "PASS"
+    },
+    {
+      "check": "Entrypoints require explicit choice",
+      "status": "PASS"
+    },
+    {
+      "check": "Native ZIP confirmation completes without executing contents",
+      "status": "PASS"
+    },
+    {
+      "check": "Initial category is saved",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge addCategory",
+      "status": "PASS"
+    },
+    {
+      "check": "Native confirmation treats owner metadata as plain text",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge editPackage",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge chooseIcon",
+      "status": "PASS"
+    },
+    {
+      "check": "Native icon chooser stores a verified image in the library",
+      "status": "PASS"
+    },
+    {
+      "check": "Visible card shows saved title and custom icon",
+      "status": "PASS"
+    },
+    {
+      "check": "Opaque custom icons stay inside preview and do not cover package identity",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned HTTP thread stopped on desktop close",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned static port is closed",
+      "status": "PASS"
+    },
+    {
+      "check": "A fresh ordinary Python process reloads the persisted library and preferences",
+      "status": "PASS"
+    },
+    {
+      "check": "Actual desktop page loads its fixed local assets: {\"loading\": [{\"status\": \"LoadStatus.LoadStartedStatus\", \"error\": \"\", \"code\": 0}, {\"status\": \"LoadStatus.LoadSucceededStatus\", \"error\": \"\", \"code\": 200}], \"denied\": []}",
+      "status": "PASS"
+    },
+    {
+      "check": "Qt browser profile is off the record",
+      "status": "PASS"
+    },
+    {
+      "check": "Title/custom category/favorite survive real desktop restart",
+      "status": "PASS"
+    },
+    {
+      "check": "Search setting survives desktop restart",
+      "status": "PASS"
+    },
+    {
+      "check": "Custom icon survives desktop restart",
+      "status": "PASS"
+    },
+    {
+      "check": "Rendered HUD restores title, search and favorite after reopening",
+      "status": "PASS"
+    },
+    {
+      "check": "Native preview exposes exact requested PY/MEL candidates",
+      "status": "PASS"
+    },
+    {
+      "check": "Entrypoints require explicit choice",
+      "status": "PASS"
+    },
+    {
+      "check": "Native ZIP confirmation completes without executing contents",
+      "status": "PASS"
+    },
+    {
+      "check": "Second identical ZIP does not create a second card",
+      "status": "PASS"
+    },
+    {
+      "check": "Native preview exposes exact requested PY/MEL candidates",
+      "status": "PASS"
+    },
+    {
+      "check": "Entrypoints require explicit choice",
+      "status": "PASS"
+    },
+    {
+      "check": "Native ZIP confirmation completes without executing contents",
+      "status": "PASS"
+    },
+    {
+      "check": "Explicit update records distinct content versions",
+      "status": "PASS"
+    },
+    {
+      "check": "Owner metadata survives update",
+      "status": "PASS"
+    },
+    {
+      "check": "Owner icon survives update",
+      "status": "PASS"
+    },
+    {
+      "check": "Native confirmation treats owner metadata as plain text",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge rollback",
+      "status": "PASS"
+    },
+    {
+      "check": "Rollback restores original version",
+      "status": "PASS"
+    },
+    {
+      "check": "Native confirmation treats owner metadata as plain text",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge setEnabled",
+      "status": "PASS"
+    },
+    {
+      "check": "Disable persists",
+      "status": "PASS"
+    },
+    {
+      "check": "Native confirmation treats owner metadata as plain text",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge setEnabled",
+      "status": "PASS"
+    },
+    {
+      "check": "Native preview exposes exact requested PY/MEL candidates",
+      "status": "PASS"
+    },
+    {
+      "check": "Entrypoints require explicit choice",
+      "status": "PASS"
+    },
+    {
+      "check": "Native ZIP confirmation completes without executing contents",
+      "status": "PASS"
+    },
+    {
+      "check": "Multi-action Python/MEL ZIP becomes one durable package",
+      "status": "PASS"
+    },
+    {
+      "check": "Explicit package actions exclude support modules",
+      "status": "PASS"
+    },
+    {
+      "check": "Native confirmation treats owner metadata as plain text",
+      "status": "PASS"
+    },
+    {
+      "check": "Native bridge uninstall",
+      "status": "PASS"
+    },
+    {
+      "check": "Uninstall removes package from active library while retaining history",
+      "status": "PASS"
+    },
+    {
+      "check": "No Maya module was imported",
+      "status": "PASS"
+    },
+    {
+      "check": "Original fixture ZIP bytes are unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "Normal UI made no forbidden resource request",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned HTTP thread stopped on desktop close",
+      "status": "PASS"
+    },
+    {
+      "check": "Owned static port is closed",
+      "status": "PASS"
+    }
+  ],
+  "schema": "toolvault-p13-desktop-e2e/1",
+  "seconds": 13.759,
+  "check_count": 53,
+  "runtime": "Actual PySide6 QtWebEngine and native widgets; no Maya",
+  "qa_rendering": "Windows offscreen, installed system fonts, software rendering; no sandbox/web-security disable",
+  "source_hashes_before": {
+    "toolvault/managed_p13/desktop.py": "13486c8a28de4c8a9c51e1e6fbbe7036bd7fa3a1bd00a0d2a6bcaa70f24576d8",
+    "toolvault/managed_p13/library.py": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff",
+    "toolvault/managed_p13/README.md": "ee5e33dfe4d1cbf5048c367cd9ad70dc7ec9c54af05956082d5b930fc8cb4254",
+    "toolvault/managed_p13/RUN_DESKTOP.ps1": "6d4228f062f748f30d7a4e1b465f0925c9a183949b57351f7cb95cc1b2f6003b",
+    "toolvault/managed_p13/THIRD_PARTY_NOTICES.md": "b72764ac0bc81565ccc7d301ae2c7b282025ec6c088133d9a736b7b0c39bea15",
+    "toolvault/managed_p13/__init__.py": "bc4848fa440dd629f6ccd6ba627a4c973adba6e3bd87cf9e56f5932f1dc7b9c8",
+    "toolvault/managed_p13/ui/app.js": "ac330bf683209ac3b9388f0ee475e4db745ab9da569009510b881fccc90d90de",
+    "toolvault/managed_p13/ui/index.html": "ed406ba3cf95cbec61e394e8d221cd409cd0025c32c5288b025e62d0982d902a",
+    "toolvault/managed_p13/ui/styles.css": "b1179abbd7667fcba078693b1c3b4def8275ddd227d204dc24da25045c8cf6a3"
+  },
+  "source_hashes_after": {
+    "toolvault/managed_p13/desktop.py": "13486c8a28de4c8a9c51e1e6fbbe7036bd7fa3a1bd00a0d2a6bcaa70f24576d8",
+    "toolvault/managed_p13/library.py": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff",
+    "toolvault/managed_p13/README.md": "ee5e33dfe4d1cbf5048c367cd9ad70dc7ec9c54af05956082d5b930fc8cb4254",
+    "toolvault/managed_p13/RUN_DESKTOP.ps1": "6d4228f062f748f30d7a4e1b465f0925c9a183949b57351f7cb95cc1b2f6003b",
+    "toolvault/managed_p13/THIRD_PARTY_NOTICES.md": "b72764ac0bc81565ccc7d301ae2c7b282025ec6c088133d9a736b7b0c39bea15",
+    "toolvault/managed_p13/__init__.py": "bc4848fa440dd629f6ccd6ba627a4c973adba6e3bd87cf9e56f5932f1dc7b9c8",
+    "toolvault/managed_p13/ui/app.js": "ac330bf683209ac3b9388f0ee475e4db745ab9da569009510b881fccc90d90de",
+    "toolvault/managed_p13/ui/index.html": "ed406ba3cf95cbec61e394e8d221cd409cd0025c32c5288b025e62d0982d902a",
+    "toolvault/managed_p13/ui/styles.css": "b1179abbd7667fcba078693b1c3b4def8275ddd227d204dc24da25045c8cf6a3"
+  },
+  "source_hashes_unchanged": true,
+  "fixtures_unchanged": {
+    "BenignMEL_fixture.zip": "e9bb5dd4e8771df9f741f6cfea1fc7dbf6b988cb87908affb35d12ee98d19bb5",
+    "CenterPivot_fixture_v1.zip": "dbab04c33deb7964bde0ccea38832f85e601f0070d3a680de4aab58987349d06",
+    "CenterPivot_fixture_v2.zip": "8bec6705134684cb8392efb2d5868bf4f45285870916c3057901cc24490d21ee",
+    "MyUVTools_fixture.zip": "ad57083eb26f0c2ed355875e7ab6665862a588c9c5e732a7a545774f59eea6e5"
+  }
+}

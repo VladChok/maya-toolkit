@@ -1,0 +1,69 @@
+{
+  "scope": "Independent offline source and synthetic core review; orchestrator-run actual Qt evidence separately inspected",
+  "reviewed_head": "075565771b41a922ddc358b46415e276230cd370",
+  "file_hash_scope": "Exact Windows working bytes; Git canonical bytes listed separately where committed at reviewed HEAD",
+  "files": [
+    {
+      "path": "toolvault/managed_p13/README.md",
+      "working_sha256": "ee5e33dfe4d1cbf5048c367cd9ad70dc7ec9c54af05956082d5b930fc8cb4254",
+      "git_canonical_sha256": "ee5e33dfe4d1cbf5048c367cd9ad70dc7ec9c54af05956082d5b930fc8cb4254"
+    },
+    {
+      "path": "toolvault/managed_p13/RUN_DESKTOP.ps1",
+      "working_sha256": "6d4228f062f748f30d7a4e1b465f0925c9a183949b57351f7cb95cc1b2f6003b",
+      "git_canonical_sha256": "6d4228f062f748f30d7a4e1b465f0925c9a183949b57351f7cb95cc1b2f6003b"
+    },
+    {
+      "path": "toolvault/managed_p13/THIRD_PARTY_NOTICES.md",
+      "working_sha256": "b72764ac0bc81565ccc7d301ae2c7b282025ec6c088133d9a736b7b0c39bea15",
+      "git_canonical_sha256": "0ce97c60cb0214a57e57a2809ac1147f0f66c801143519cdefb6b90ce0ccdd7c"
+    },
+    {
+      "path": "toolvault/managed_p13/__init__.py",
+      "working_sha256": "bc4848fa440dd629f6ccd6ba627a4c973adba6e3bd87cf9e56f5932f1dc7b9c8",
+      "git_canonical_sha256": "bc4848fa440dd629f6ccd6ba627a4c973adba6e3bd87cf9e56f5932f1dc7b9c8"
+    },
+    {
+      "path": "toolvault/managed_p13/desktop.py",
+      "working_sha256": "13486c8a28de4c8a9c51e1e6fbbe7036bd7fa3a1bd00a0d2a6bcaa70f24576d8",
+      "git_canonical_sha256": "13486c8a28de4c8a9c51e1e6fbbe7036bd7fa3a1bd00a0d2a6bcaa70f24576d8"
+    },
+    {
+      "path": "toolvault/managed_p13/library.py",
+      "working_sha256": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff",
+      "git_canonical_sha256": "a45dc6a5d276a8aa7002c06dcbfea1d9c9a2d0445c5467f60dd386143d1839ff"
+    },
+    {
+      "path": "toolvault/managed_p13/ui/app.js",
+      "working_sha256": "ac330bf683209ac3b9388f0ee475e4db745ab9da569009510b881fccc90d90de",
+      "git_canonical_sha256": "ac330bf683209ac3b9388f0ee475e4db745ab9da569009510b881fccc90d90de"
+    },
+    {
+      "path": "toolvault/managed_p13/ui/index.html",
+      "working_sha256": "ed406ba3cf95cbec61e394e8d221cd409cd0025c32c5288b025e62d0982d902a",
+      "git_canonical_sha256": "ed406ba3cf95cbec61e394e8d221cd409cd0025c32c5288b025e62d0982d902a"
+    },
+    {
+      "path": "toolvault/managed_p13/ui/styles.css",
+      "working_sha256": "b1179abbd7667fcba078693b1c3b4def8275ddd227d204dc24da25045c8cf6a3",
+      "git_canonical_sha256": "b1179abbd7667fcba078693b1c3b4def8275ddd227d204dc24da25045c8cf6a3"
+    },
+    {
+      "path": "docs/ui/p13/P1.3-DONOR-REUSE-MATRIX.md",
+      "working_sha256": "f2ae63a6ea9c4e324ff66dc6b1d4ef17e3a5dc47b5d9d3e6f5ad6363e98c7a1c",
+      "git_canonical_sha256": "f2ae63a6ea9c4e324ff66dc6b1d4ef17e3a5dc47b5d9d3e6f5ad6363e98c7a1c"
+    },
+    {
+      "path": "tools/qa/test_p13_independent.py",
+      "working_sha256": "28a5bd7a49e690e440d11d04a8b6570d145fe733d72b06f632163b7c5a4df0bb",
+      "git_canonical_sha256": null
+    }
+  ],
+  "native_checks_reviewed": 53,
+  "core_checks_run": 28,
+  "core_passing_subtests": 69,
+  "evidence": {
+    "core-qa.json": "f21dae05051fe3989d117a9f49b7833dd4925fc9331d14ca17480a31125dd51c",
+    "desktop-e2e-accepted/desktop-e2e.json": "4c885f6b9722314325f96867280f7b00da1dcc2a75df741887efb5ae1ab2a478"
+  }
+}

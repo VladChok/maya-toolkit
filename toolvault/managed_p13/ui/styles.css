@@ -1,0 +1,40 @@
+/* Existing P1.2 HUD is reused unchanged; only managed-library controls extend it. */
+@import url("/p12/styles.css");
+.managed-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:3px 2px;}
+.managed-actions button,.package-actions button,.metadata-form button,.version-row button,.dialog-actions button {min-height:34px;padding:6px 11px;border:1px solid #a49b70;border-radius:5px;background:linear-gradient(#354b3d,#182c22);box-shadow:inset 1px 1px #d2cda966,inset -1px -1px #050a07;color:var(--tv-text);}
+#import-zip {font-weight:700;color:#fff0c0;border-color:var(--tv-gold);}
+.managed-actions button:disabled {opacity:.55;}
+#library-label {margin-left:auto;font-size:11px;color:var(--tv-muted);overflow-wrap:anywhere;}
+.checkbox {display:flex;align-items:center;gap:7px;white-space:nowrap;}
+.checkbox input {width:16px;height:16px;min-height:16px;padding:0;}
+.empty-state {padding:35px 25px;max-width:560px;color:var(--tv-muted);}
+.empty-state h2 {font-size:22px;color:var(--tv-text);margin-bottom:12px;}
+.empty-state p {margin:9px 0;}
+.custom-icon {object-fit:contain;background:none;}
+.package-actions {display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;}
+.package-actions .danger {border-color:#b47b61;}
+.metadata-form {display:grid;gap:10px;}
+.metadata-form label {display:grid;gap:4px;font-size:12px;color:var(--tv-muted);}
+.metadata-form textarea {width:100%;min-height:90px;resize:vertical;padding:8px;border:1px solid #777958;border-radius:5px;background:#16221d;color:var(--tv-text);font:inherit;}
+.version-row {padding:10px 0;border-bottom:1px solid #70775366;overflow-wrap:anywhere;}
+.version-row h3 {font-size:13px;margin-bottom:7px;}
+.file-list {padding-left:17px;font:11px/1.6 var(--tv-mono);overflow-wrap:anywhere;}
+.source-text {white-space:pre-wrap;font:11px/1.5 var(--tv-mono);overflow-wrap:anywhere;}
+.state-chip {font-size:11px;color:var(--tv-gold);}
+[hidden] {display:none!important;}
+dialog {color:var(--tv-text);background:#14291e;border:2px solid var(--tv-gold);border-radius:8px;max-width:440px;padding:24px;box-shadow:0 12px 60px #000b;}
+dialog::backdrop {background:#0009;}
+dialog p {margin:12px 0;color:var(--tv-muted);}
+dialog label {display:grid;gap:6px;}
+.dialog-actions {display:flex;justify-content:flex-end;gap:8px;margin-top:18px;}
+.inspector-preview img {max-width:75%;max-height:80%;z-index:1;}
+.tool-card[data-enabled="false"] {opacity:.68;}
+/* Opaque user icons have a real image slot; they never cover identity text. */
+img.tool-illustration.custom-icon {position:static;display:block;width:112px;height:112px;max-width:100%;margin:8px auto;}
+.tool-card:has(img.custom-icon) .card-version {margin-top:7px;}
+.tool-grid[data-layout="list"] img.tool-illustration.custom-icon {position:absolute;left:10px;top:10px;width:90px;height:90px;margin:0;}
+.inspector-preview {overflow:hidden;}
+.inspector-preview .managed-icon-holder {position:absolute;inset:12px 14px 42px;display:flex;align-items:center;justify-content:center;width:auto;height:auto;max-height:none;overflow:hidden;}
+.inspector-preview .managed-icon-holder img {display:block;position:static;width:calc(100% - 28px);height:100%;max-width:calc(100% - 28px);max-height:100%;object-fit:contain;}
+@media(max-width:480px){.tool-grid[data-layout="list"] img.tool-illustration.custom-icon{left:8px;width:80px;height:80px;}}
+@media(max-width:700px){.managed-actions button{flex:1;}#library-label{flex-basis:100%;margin-left:0;}.checkbox{flex:1;}.snapshot-status small{max-width:140px;}}
