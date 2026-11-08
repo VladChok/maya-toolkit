@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:toolvault:p11:candidate-catalog:1",
+  "title": "Read-only ToolVault P1.1 candidate catalog",
+  "type": "object",
+  "required": [
+    "schema",
+    "issue",
+    "decision",
+    "last_checked",
+    "scope",
+    "count_policy",
+    "version_policy",
+    "summary",
+    "entries"
+  ],
+  "properties": {
+    "schema": {
+      "const": "toolvault-p11-candidate-catalog@1"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "tool_id",
+        "title",
+        "entry_kind",
+        "count_as_unique_tool",
+        "origin",
+        "applicability",
+        "source_refs",
+        "versions",
+        "entrypoint",
+        "dependencies",
+        "license",
+        "compatibility",
+        "discovery",
+        "installation",
+        "tests",
+        "approval",
+        "executable_policy",
+        "related_entries",
+        "last_checked"
+      ],
+      "properties": {
+        "tool_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "OWN",
+            "THIRD_PARTY",
+            "STOCK",
+            "UNKNOWN"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "MAYA_NATIVE",
+            "CROSS_DCC",
+            "EXTERNAL_REFERENCE"
+          ]
+        },
+        "entry_kind": {
+          "enum": [
+            "TOOL_FAMILY",
+            "INTEGRATION_COMPONENT",
+            "CONFIGURATION_RECORD",
+            "WORKFLOW_INFRASTRUCTURE",
+            "UNRESOLVED_CANDIDATE_GROUP"
+          ]
+        },
+        "count_as_unique_tool": {
+          "type": "boolean"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "executable_policy": {
+          "const": "DENY_READ_ONLY_INVENTORY"
+        },
+        "approval": {
+          "type": "object",
+          "required": [
+            "status",
+            "toolvault_approved"
+          ],
+          "properties": {
+            "status": {
+              "const": "NOT_GRANTED"
+            },
+            "toolvault_approved": {
+              "const": false
+            }
+          }
+        },
+        "tests": {
+          "type": "object",
+          "required": [
+            "status",
+            "current_runtime"
+          ],
+          "properties": {
+            "status": {
+              "const": "NOT_RUN"
+            },
+            "current_runtime": {
+              "const": "NOT_RUN"
+            }
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "local_paths_private"
+        ]
+      }
+    }
+  }
+}

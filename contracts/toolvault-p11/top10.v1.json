@@ -1,0 +1,201 @@
+{
+  "schema": "toolvault-p11-top10@1",
+  "decision": "FRIDAY_PRIORITIZATION_REQUIRED",
+  "tools": [
+    {
+      "rank": 1,
+      "tool_id": "MAYA-001",
+      "title": "UV Shell Picker",
+      "rationale": "UV shell selection is a frequent editing action; compare preserved v19-v27 before selection.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "ARCH-SRC-011",
+        "ARCH-SRC-040",
+        "ARCH-SRC-042",
+        "ARCH-SRC-044"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 2,
+      "tool_id": "MAYA-019",
+      "title": "Center Pivot",
+      "rationale": "Small direct modeling action; inspect selection/undo and preserve scene transforms.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "INST-0002",
+        "ARCH-SRC-003",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 3,
+      "tool_id": "MAYA-022",
+      "title": "Clipping Checker",
+      "rationale": "Viewport clipping diagnosis for daily navigation; verify camera/pref write boundaries.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "ARCH-SRC-019",
+        "INST-0003",
+        "INST-0014",
+        "ARCH-SRC-003",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 4,
+      "tool_id": "MAYA-023",
+      "title": "Cylinder Measure Tool",
+      "rationale": "Reusable model measurement; review created nodes/watchers and cleanup.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "INST-0001",
+        "INST-0041",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 5,
+      "tool_id": "MAYA-002",
+      "title": "UV Padding Visualizer",
+      "rationale": "UV padding visibility; review three related variants and PySide6/texture assumptions.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "ARCH-SRC-012",
+        "INST-0021",
+        "INST-0019",
+        "INST-0020",
+        "ARCH-SRC-003",
+        "INST-0227",
+        "INST-0103"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 6,
+      "tool_id": "MAYA-010",
+      "title": "Project Checklist",
+      "rationale": "Project checks with preserved source; pin exactly which checks and write boundaries are allowed.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "ARCH-SRC-017",
+        "INST-0045",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 7,
+      "tool_id": "MAYA-006",
+      "title": "Viewport Gradient Preview",
+      "rationale": "Existing viewport preview; global display settings need explicit restore behavior.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "INST-0046",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 8,
+      "tool_id": "MAYA-009",
+      "title": "Modeling Pie Menu",
+      "rationale": "Existing modeling pie navigation; each delegated command needs its own reviewed identity/permission.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "INST-0044",
+        "ARCH-SRC-003",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 9,
+      "tool_id": "MAYA-021",
+      "title": "Live Thickness",
+      "rationale": "Existing live thickness workflow; review callbacks, undo and generated-node lifetime.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "INST-0016",
+        "ARCH-SRC-003",
+        "INST-0227"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    },
+    {
+      "rank": 10,
+      "tool_id": "MAYA-014",
+      "title": "ID Map Picker with UV Shell Picker",
+      "rationale": "Preserved ID-map/UV picker source; keep separate from GPL third-party IDTools.",
+      "readiness": "SOURCE_REVIEW_NEXT_NOT_EXECUTION_READY",
+      "source_refs": [
+        "ARCH-SRC-001",
+        "ARCH-SRC-018",
+        "ARCH-SRC-038"
+      ],
+      "required_next": [
+        "Exact entrypoint and complete dependency review",
+        "Rights/license clarification",
+        "Hash-bound sidecar and explicit owner permission",
+        "Separately accepted real Maya compatibility/runtime gate"
+      ]
+    }
+  ]
+}

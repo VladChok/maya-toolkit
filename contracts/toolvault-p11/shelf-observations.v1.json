@@ -1,0 +1,890 @@
+{
+  "schema": "toolvault-p11-shelf-observations@1",
+  "shelves": [
+    {
+      "source_ref": "INST-0292",
+      "name": "shelf_Animation.mel",
+      "literal_bindings": 17,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0293",
+      "name": "shelf_Animation_User.mel",
+      "literal_bindings": 4,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0294",
+      "name": "shelf_AP_RIG.mel",
+      "literal_bindings": 13,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0295",
+      "name": "shelf_Arnold.mel",
+      "literal_bindings": 17,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0296",
+      "name": "shelf_Arnold_User.mel",
+      "literal_bindings": 1,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0297",
+      "name": "shelf_Bifrost.mel",
+      "literal_bindings": 14,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0298",
+      "name": "shelf_CurvesSurfaces.mel",
+      "literal_bindings": 38,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0299",
+      "name": "shelf_FX.mel",
+      "literal_bindings": 29,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0300",
+      "name": "shelf_FXCaching.mel",
+      "literal_bindings": 10,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0301",
+      "name": "shelf_MASH.mel",
+      "literal_bindings": 16,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0302",
+      "name": "shelf_MeshScout_FORGE.mel",
+      "literal_bindings": 2,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0303",
+      "name": "shelf_MotionGraphics.mel",
+      "literal_bindings": 19,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0304",
+      "name": "shelf_ngSkinTools2.mel",
+      "literal_bindings": 1,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0305",
+      "name": "shelf_PhoenixFD.mel",
+      "literal_bindings": 45,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0306",
+      "name": "shelf_Polygons.mel",
+      "literal_bindings": 43,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0307",
+      "name": "shelf_Polygons_User.mel",
+      "literal_bindings": 1,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0308",
+      "name": "shelf_Rendering.mel",
+      "literal_bindings": 25,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0309",
+      "name": "shelf_rigAnim.mel",
+      "literal_bindings": 5,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0310",
+      "name": "shelf_Rigging.mel",
+      "literal_bindings": 18,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0311",
+      "name": "shelf_Sculpting.mel",
+      "literal_bindings": 26,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0312",
+      "name": "shelf_TURTLE.mel",
+      "literal_bindings": 22,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0313",
+      "name": "shelf_TURTLE_User.mel",
+      "literal_bindings": 22,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0314",
+      "name": "shelf_VLAD_CHOK.mel",
+      "literal_bindings": 45,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0315",
+      "name": "shelf_VRay.mel",
+      "literal_bindings": 34,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0316",
+      "name": "shelf_XGen.mel",
+      "literal_bindings": 31,
+      "evaluated": false
+    },
+    {
+      "source_ref": "INST-0317",
+      "name": "uvShelf_Custom.mel",
+      "literal_bindings": 0,
+      "evaluated": false
+    }
+  ],
+  "custom_bindings": [
+    {
+      "binding_id": "INST-0294-B001",
+      "source_ref": "INST-0294",
+      "label": "Quick_rename_tool ()",
+      "command_type": "mel",
+      "command_sha256": "7bd39c472a2ff4c72229ff11c9b774a6007ad8424dcdc277f16cec675fd66214",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B002",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B002",
+      "command_type": "mel",
+      "command_sha256": "3f1787e3d6b43d33a5cd5c0db04c4a3748c7e2941d31a9edca5088efc0fdf457",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B003",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B003",
+      "command_type": "python",
+      "command_sha256": "3af0c76bea5be81d883c6107155a216e7dab57071526a45073c6770466d8efe7",
+      "static_import_hints": [
+        "mz_ctrlCreator"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B004",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B004",
+      "command_type": "python",
+      "command_sha256": "3badc51220b2f7bb6e7bf349aebbc18d4da844709337970514a343d82789ccc5",
+      "static_import_hints": [
+        "colorizer"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B005",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B005",
+      "command_type": "mel",
+      "command_sha256": "6bc4d2c46fde578ccaca8f1d1c0f1bcdbe37957c14cb2d9177ed70929bef62c6",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B006",
+      "source_ref": "INST-0294",
+      "label": "add object to lattice",
+      "command_type": "python",
+      "command_sha256": "36f6b4e5cd3cd70ee43e485de4bbf804856a3ca5a158b180fdedabfbd4940fb0",
+      "static_import_hints": [
+        "maya.cmds"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B007",
+      "source_ref": "INST-0294",
+      "label": "rsEdit Attributes",
+      "command_type": "mel",
+      "command_sha256": "241159ca098dac4676f5bb6eafd782361f8787b94f517bcdf8c102e53b3bd24f",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B008",
+      "source_ref": "INST-0294",
+      "label": "Quick Connect Attr",
+      "command_type": "mel",
+      "command_sha256": "eb0f25673ee079374d581b20c539b915aab8dd1561c69a108e33004a7b32e7c2",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B009",
+      "source_ref": "INST-0294",
+      "label": "wp_freezeWithGroup_doIt()",
+      "command_type": "mel",
+      "command_sha256": "0c55f4d48175a6e3819f512791be3063e5349f25387067be7186c9e605152be0",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B010",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B010",
+      "command_type": "mel",
+      "command_sha256": "017d24b7b285d8b61524572b574ff3efb9e0eca725b30740cd1c974a5d733b26",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B011",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B011",
+      "command_type": "python",
+      "command_sha256": "a19f12b4f1d0e0eb66cc7244d842c75f77b315ee75ed6144fe6d3618363856da",
+      "static_import_hints": [
+        "maya.cmds"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B012",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B012",
+      "command_type": "mel",
+      "command_sha256": "74ebd069877fc132d833ab68f1d37063cb91a0531014733cbcc4faf99e459acc",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0294-B013",
+      "source_ref": "INST-0294",
+      "label": "Unlabeled custom binding INST-0294-B013",
+      "command_type": "mel",
+      "command_sha256": "bde8c31d7bf69d81cd5302e01963983071b8af47002c6fe1f5f04dc201870f60",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0302-B001",
+      "source_ref": "INST-0302",
+      "label": "FORGE",
+      "command_type": "python",
+      "command_sha256": "b81c36bd95873c26181bc486a67b387824194107b9c94001e50de0efc08c51c6",
+      "static_import_hints": [
+        "Path",
+        "pathlib"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0302-B002",
+      "source_ref": "INST-0302",
+      "label": "Disconnect",
+      "command_type": "python",
+      "command_sha256": "2627ad7175dd61e6ed1175d0541f9655390fd9ef4d86fc4ceddd86119a032a55",
+      "static_import_hints": [
+        "Path",
+        "pathlib"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B001",
+      "source_ref": "INST-0314",
+      "label": "Graph Editor",
+      "command_type": "mel",
+      "command_sha256": "9e4aa9e62f216f9dc6e32f6addce1f1a266bcb52b47eeb8834457ccd65f6123e",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B002",
+      "source_ref": "INST-0314",
+      "label": "CAMERA",
+      "command_type": "mel",
+      "command_sha256": "9e4aa9e62f216f9dc6e32f6addce1f1a266bcb52b47eeb8834457ccd65f6123e",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B003",
+      "source_ref": "INST-0314",
+      "label": "Non-Deformer History",
+      "command_type": "mel",
+      "command_sha256": "af09a11fab71829235354a97218c19da8694ff2bde69bc15b03dc7291d3120cc",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B004",
+      "source_ref": "INST-0314",
+      "label": "Hotkey Editor",
+      "command_type": "mel",
+      "command_sha256": "36f08b008a982d08ec7b45315804615a6a64990f89e9fa0666cf749ff7a7a2dc",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B005",
+      "source_ref": "INST-0314",
+      "label": "Freeze Transformations",
+      "command_type": "mel",
+      "command_sha256": "1413722f8df92a50791d1fd8418ff516167382a2636cd88aea7960d99adf02cb",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B006",
+      "source_ref": "INST-0314",
+      "label": "Cleanup...",
+      "command_type": "mel",
+      "command_sha256": "1de16e751a3c131ac95f9e2f062b7ec9bb734ade5706fa544599133ff33b8e50",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B007",
+      "source_ref": "INST-0314",
+      "label": "RizomBridge",
+      "command_type": "python",
+      "command_sha256": "be4278e348b548aeda70fa68e5af518b3a9ea5f2406369dbb4044e90ffe853a3",
+      "static_import_hints": [
+        "RizomBridge",
+        "RizomUVBridge"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B008",
+      "source_ref": "INST-0314",
+      "label": "Mirror",
+      "command_type": "mel",
+      "command_sha256": "827ddfa50f41e713ddbbfbf97562c73a0a6203e7d05e2295da98d7f3149276c1",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B009",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B009",
+      "command_type": "python",
+      "command_sha256": "e7da88bdd6f056bd1176f943086c2a875fe038c628ec629ad6a7f6a89a9d76d0",
+      "static_import_hints": [
+        "maya.cmds",
+        "re"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B010",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B010",
+      "command_type": "mel",
+      "command_sha256": "0e21f5ac94aa9fc537e80b5c9fa846096fadad67f12ae995c7ad7ccbbe67dfe9",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B011",
+      "source_ref": "INST-0314",
+      "label": "Apply Color",
+      "command_type": "mel",
+      "command_sha256": "78dce5d06f8e7c49b54ad7bea870cdea0ea57f46a089feafae56785658c1a5af",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B012",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B012",
+      "command_type": "python",
+      "command_sha256": "b9cd7156d634255877cda6a7c4865ee8521a05e2417fdfe54f2e1f4aa001bbec",
+      "static_import_hints": [
+        "maya.cmds"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B013",
+      "source_ref": "INST-0314",
+      "label": "Quick_rename_tool ()",
+      "command_type": "mel",
+      "command_sha256": "7bd39c472a2ff4c72229ff11c9b774a6007ad8424dcdc277f16cec675fd66214",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B014",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B014",
+      "command_type": "mel",
+      "command_sha256": "017d24b7b285d8b61524572b574ff3efb9e0eca725b30740cd1c974a5d733b26",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B015",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B015",
+      "command_type": "python",
+      "command_sha256": "7ebfeb27e00bc945ed57ade0e62e924411c62a1e4732af20ec0a11c17f951474",
+      "static_import_hints": [
+        "center_pivot_fast"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B016",
+      "source_ref": "INST-0314",
+      "label": "Freeze Group",
+      "command_type": "mel",
+      "command_sha256": "0c55f4d48175a6e3819f512791be3063e5349f25387067be7186c9e605152be0",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B017",
+      "source_ref": "INST-0314",
+      "label": "Curve Tools",
+      "command_type": "mel",
+      "command_sha256": "3f1787e3d6b43d33a5cd5c0db04c4a3748c7e2941d31a9edca5088efc0fdf457",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B018",
+      "source_ref": "INST-0314",
+      "label": "rsEdit Attributes",
+      "command_type": "mel",
+      "command_sha256": "241159ca098dac4676f5bb6eafd782361f8787b94f517bcdf8c102e53b3bd24f",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B019",
+      "source_ref": "INST-0314",
+      "label": "pMATCH",
+      "command_type": "python",
+      "command_sha256": "b34a6d5f0bb816cbb572068992e41526de80bdb8311b0fa6124b4a0ea9483d2b",
+      "static_import_hints": [
+        "maya.cmds"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B020",
+      "source_ref": "INST-0314",
+      "label": "Quick Connect Attr",
+      "command_type": "mel",
+      "command_sha256": "eb0f25673ee079374d581b20c539b915aab8dd1561c69a108e33004a7b32e7c2",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B021",
+      "source_ref": "INST-0314",
+      "label": "ngst",
+      "command_type": "python",
+      "command_sha256": "6a6cfd4b6cc673e82825a1a56aee210d804571bf00366a472ed2f503457b59c6",
+      "static_import_hints": [
+        "ngSkinTools2"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B022",
+      "source_ref": "INST-0314",
+      "label": "UnlockSoftHardDelete",
+      "command_type": "mel",
+      "command_sha256": "a1c224f5e3a53219d0c9905dec62cd882f4c0cbbf288982c1681ba4d09106e04",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B023",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B023",
+      "command_type": "python",
+      "command_sha256": "421c31690f02611952471dd96824185f1320ebdae08ca488d1e08e8ca4c4d55e",
+      "static_import_hints": [
+        "maya.cmds"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B024",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B024",
+      "command_type": "python",
+      "command_sha256": "deedae602a0e43006d453fc1cd950bf02fa970fc9d887fedeb13d9c23e40f310",
+      "static_import_hints": [
+        "maya.cmds"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B025",
+      "source_ref": "INST-0314",
+      "label": "context connector",
+      "command_type": "python",
+      "command_sha256": "3108de275d9562c498eb63f6bd140de0c4c96c6358677831089b38be38a7702a",
+      "static_import_hints": [
+        "sys"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B026",
+      "source_ref": "INST-0314",
+      "label": "Local Rotation Axes",
+      "command_type": "mel",
+      "command_sha256": "46f22003306489927ff9864b98a424a2a3325983fe66565a8475d2cab1df4052",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B027",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B027",
+      "command_type": "python",
+      "command_sha256": "3b747d0e2c3bd070b62075a5713744178c4534c25191e5aa2802a6e4996be366",
+      "static_import_hints": [
+        "cmds",
+        "maya"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B028",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B028",
+      "command_type": "python",
+      "command_sha256": "ef447e46258a4080fe812cc27b0b0261cba72d229a3d1b8edd5658fa85af40b1",
+      "static_import_hints": [
+        "curveCreator",
+        "curveUI"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B029",
+      "source_ref": "INST-0314",
+      "label": "DETACH",
+      "command_type": "mel",
+      "command_sha256": "8bed38b355abdbf31fdba54fee06bb115507a3e9785f43b3e999ab5951c05928",
+      "static_import_hints": [
+        "first"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B030",
+      "source_ref": "INST-0314",
+      "label": "Unlock Normals",
+      "command_type": "mel",
+      "command_sha256": "43b299720dca416fd0f4a8df3365ba25cffaa3f527e4abfc9f34b052e80967cf",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B031",
+      "source_ref": "INST-0314",
+      "label": "DELETE CREASES",
+      "command_type": "mel",
+      "command_sha256": "9f3e936bdba30bedf264f2762d64715b35242787f754c8f168d01d1cb85f2dea",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B032",
+      "source_ref": "INST-0314",
+      "label": "COPY_NEW",
+      "command_type": "mel",
+      "command_sha256": "7a9e8acf44574f796d4121b6f32bef85c5395f70215dd20a574a31769336a24f",
+      "static_import_hints": [
+        "first"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B033",
+      "source_ref": "INST-0314",
+      "label": "Rig Checker",
+      "command_type": "python",
+      "command_sha256": "2753dd628558988db7ace902e4b10c52651ad28d5e452f16584da5da36cced61",
+      "static_import_hints": [
+        "sys"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B034",
+      "source_ref": "INST-0314",
+      "label": "List Checker",
+      "command_type": "python",
+      "command_sha256": "d93d29f24b43f8bf15e626e102476496b97449897c010d785587f753cc4cb2f6",
+      "static_import_hints": [
+        "sys"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B035",
+      "source_ref": "INST-0314",
+      "label": "Heads Checker",
+      "command_type": "python",
+      "command_sha256": "be8bd923378e6cd8c84e9db2fb9eaf8e0086a8c7075921a0889deaebd7b25d46",
+      "static_import_hints": [
+        "sys"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B036",
+      "source_ref": "INST-0314",
+      "label": "512 checker",
+      "command_type": "python",
+      "command_sha256": "79c4cad5925bcec883e886a1856d3c7ec0a6a5dcd9a764a575f6b656b99ee75e",
+      "static_import_hints": [
+        "maya_uv_padding_texture_checker"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B037",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B037",
+      "command_type": "python",
+      "command_sha256": "453e6d7cb3a3378ee2296d3920d0249ca14f517eb2c752f4e728136aed895535",
+      "static_import_hints": [
+        "QtCore",
+        "datetime",
+        "os"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B038",
+      "source_ref": "INST-0314",
+      "label": "Uber_shader",
+      "command_type": "python",
+      "command_sha256": "51b0ffd6b6b99e91fb858e6345132be40efa16c9eb934b639aa1aedf88246bd9",
+      "static_import_hints": [
+        "final_uber_shader_tool"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B039",
+      "source_ref": "INST-0314",
+      "label": "all hards",
+      "command_type": "mel",
+      "command_sha256": "d765f226641260d3a5d519855371cad668cda2c2c6b4f4ab8ff7858fe859148e",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B040",
+      "source_ref": "INST-0314",
+      "label": "1 hard",
+      "command_type": "python",
+      "command_sha256": "cd191d3ae9fd57c060c5292cc45a911f9d7c5c558c24ab52cab95733a8dad255",
+      "static_import_hints": [
+        "single_hard_edges"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B041",
+      "source_ref": "INST-0314",
+      "label": "2 hard",
+      "command_type": "python",
+      "command_sha256": "9746a6985379beec53d2a42039be250865bccbd519c79bf35e4592cb64e6c1b4",
+      "static_import_hints": [
+        "double_hard_edges"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B042",
+      "source_ref": "INST-0314",
+      "label": "bone cleaner",
+      "command_type": "mel",
+      "command_sha256": "eb383f0d0bd7efba16a122bf3d679a36ead6632a3af8a0dc328c41dcef65b6bf",
+      "static_import_hints": [
+        "duplicated"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B043",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B043",
+      "command_type": "mel",
+      "command_sha256": "9752d5f88e470d22bac2d22940d2229121b762f6c2587e99803f9b140af90b55",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B044",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B044",
+      "command_type": "mel",
+      "command_sha256": "737ee8d41e0f4ec081d8e245e6ff89826769c28e0c2882b2a30fc722fa427893",
+      "static_import_hints": [],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    },
+    {
+      "binding_id": "INST-0314-B045",
+      "source_ref": "INST-0314",
+      "label": "Unlabeled custom binding INST-0314-B045",
+      "command_type": "python",
+      "command_sha256": "5269fbb663f8eee9fd81f5772998ddfa1a2c754f8f09e6331fb678da1d58a629",
+      "static_import_hints": [
+        "live_thickness_tool"
+      ],
+      "status": "STATIC_LITERAL_NOT_EXECUTED",
+      "execution_policy": "DENY",
+      "not_counted_as_new_tool": true
+    }
+  ],
+  "notes": "Literal command source and exact private paths are excluded; unresolved/dynamic dispatch is not promoted."
+}

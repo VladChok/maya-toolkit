@@ -1,0 +1,441 @@
+{
+  "schema": "toolvault-p11-duplicates@1",
+  "groups": [
+    {
+      "kind": "BYTE_IDENTICAL_SUPPORT_FILES",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_refs": [
+        "INST-0057",
+        "INST-0061",
+        "INST-0067",
+        "INST-0071",
+        "INST-0085",
+        "INST-0097",
+        "INST-0101",
+        "INST-0107",
+        "INST-0109",
+        "INST-0111",
+        "INST-0119"
+      ],
+      "automatic_delete": false
+    },
+    {
+      "kind": "BYTE_IDENTICAL_FILE_COPIES",
+      "sha256": "09c1450f8da18565c298a61590528c19be0fe11bc132a173ab93c77c0da2bdb4",
+      "source_refs": [
+        "INST-0161",
+        "INST-0163"
+      ],
+      "automatic_delete": false
+    },
+    {
+      "kind": "BYTE_IDENTICAL_FILE_COPIES",
+      "sha256": "7f6fd3897621211a8e8aa0df10a1d6711b833d3754496831d39c8b3a710cfc37",
+      "source_refs": [
+        "INST-0177",
+        "INST-0200"
+      ],
+      "automatic_delete": false
+    },
+    {
+      "kind": "BYTE_IDENTICAL_FILE_COPIES",
+      "sha256": "daca7cf8ca46d3b92e0a7b1b118b409b7b024380ece409fd1d6890ff56fff6b2",
+      "source_refs": [
+        "INST-0179",
+        "INST-0201"
+      ],
+      "automatic_delete": false
+    },
+    {
+      "kind": "HISTORICAL_VARIANT_LINEAGE",
+      "details": {
+        "exact_sha256_groups": [],
+        "historical_variant_lineage": [
+          {
+            "from": "uv_shell_picker_v19_overlay_fill.py",
+            "to": "uv_shell_picker_v21_stable_overlay.py",
+            "line_sequence_similarity": 0.959,
+            "exact_duplicate": false
+          },
+          {
+            "from": "uv_shell_picker_v21_stable_overlay.py",
+            "to": "uv_shell_picker_v23_good_lines.py",
+            "line_sequence_similarity": 0.863,
+            "exact_duplicate": false
+          },
+          {
+            "from": "uv_shell_picker_v23_good_lines.py",
+            "to": "uv_shell_picker_v27_lines_truth_no_pulse.py",
+            "line_sequence_similarity": 0.964,
+            "exact_duplicate": false
+          },
+          {
+            "from": "id_map_picker_with_uv_shell_picker.py",
+            "to": "id_map_picker_with_uv_shell_picker_padding.py",
+            "line_sequence_similarity": 0.947,
+            "exact_duplicate": false
+          },
+          {
+            "from": "GN_Import.py",
+            "to": "GN_Import_clean.py",
+            "line_sequence_similarity": 0.725,
+            "exact_duplicate": false
+          }
+        ],
+        "policy": "Do not delete package __init__markers solely because emptyfile hashes match; do not merge UV picker/IDmap variants by similarity",
+        "raw_vs_normalized_warning": "Historical attachments differ from Git bytes; historical prefix16 is not fullhash and no full attachment hash is invented",
+        "normalized_equivalence_copies": [
+          {
+            "local_source_id": "ARCH-SRC-035",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/GN_Import.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-036",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/GN_Import_clean.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-037",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/id_map_picker_with_uv_shell_picker.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-039",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/id_map_picker_with_uv_shell_picker_padding.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-041",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/uv_shell_picker_v19_overlay_fill.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-043",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/uv_shell_picker_v21_stable_overlay.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-045",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/uv_shell_picker_v23_good_lines.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-046",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/uv_shell_picker_v27_lines_truth_no_pulse.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          },
+          {
+            "local_source_id": "ARCH-SRC-047",
+            "repository_source_ref": "https://github.com/VladChok/maya-toolkit/blob/ef08c952affb1ed90a236ccdf4fe995775ed54b1/recovery/originals/vlad_project_checklist.py",
+            "raw_byte_equal": false,
+            "normalized_text_equal": true
+          }
+        ],
+        "live_vs_archive_comparisons": [
+          {
+            "tool_id": "MAYA-002",
+            "relative_path": "scripts/maya_uv_padding_viewer.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0021",
+            "same_sha256": true,
+            "historical_sha256": "0ebf2030bfbfa057973fb9bd56f93bd7bd04928e3e75c85e0fe7e2586ab1b93d",
+            "current_sha256": "0ebf2030bfbfa057973fb9bd56f93bd7bd04928e3e75c85e0fe7e2586ab1b93d",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-002",
+            "relative_path": "scripts/maya_uv_padding_fullscreen.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0019",
+            "same_sha256": true,
+            "historical_sha256": "cdf0e55932cee79c25fd4279a00dc9d4562a3e824042f6609cc19f455ae541fa",
+            "current_sha256": "cdf0e55932cee79c25fd4279a00dc9d4562a3e824042f6609cc19f455ae541fa",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-002",
+            "relative_path": "scripts/maya_uv_padding_texture_checker.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0020",
+            "same_sha256": true,
+            "historical_sha256": "63e3033d1a0c8583324d9350786e7d34337ae7c1fb73695c1f3334370c07ae00",
+            "current_sha256": "63e3033d1a0c8583324d9350786e7d34337ae7c1fb73695c1f3334370c07ae00",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_scripts/GN_Export.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0058",
+            "same_sha256": true,
+            "historical_sha256": "12f4e4b9007a498cea2b846bf7317d630a1739e7f95bed514bd91fe0e6d156be",
+            "current_sha256": "12f4e4b9007a498cea2b846bf7317d630a1739e7f95bed514bd91fe0e6d156be",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/GN_GetSelection.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0064",
+            "same_sha256": true,
+            "historical_sha256": "d731596ba05c4139937233459ade655fdd20ec3002240acbdb247a22be79764f",
+            "current_sha256": "d731596ba05c4139937233459ade655fdd20ec3002240acbdb247a22be79764f",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_ImportExport.mel",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0056",
+            "same_sha256": true,
+            "historical_sha256": "18cb9faceb8ed178917f4a64850a1944d9de28f6b347d182159414b556f1f746",
+            "current_sha256": "18cb9faceb8ed178917f4a64850a1944d9de28f6b347d182159414b556f1f746",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/__init__.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0057",
+            "same_sha256": true,
+            "historical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_scripts/GN_Import.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0059",
+            "same_sha256": true,
+            "historical_sha256": "5ca2748044abae4ab308193dbcc37a516dbcc0e7ff00a0b7522c970bfc603e1d",
+            "current_sha256": "5ca2748044abae4ab308193dbcc37a516dbcc0e7ff00a0b7522c970bfc603e1d",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_scripts/GN_ImportExportCleanup.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0060",
+            "same_sha256": true,
+            "historical_sha256": "80f1e8229e5f682d72d71da793c954dc7af833a8bc7a425bd0c1518c125877fb",
+            "current_sha256": "80f1e8229e5f682d72d71da793c954dc7af833a8bc7a425bd0c1518c125877fb",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_scripts/__init__.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0061",
+            "same_sha256": true,
+            "historical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/GN_CheckMeshIntegrity.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0062",
+            "same_sha256": true,
+            "historical_sha256": "4453917b9492e51974805fd9f7ff63d4e3b644f669ef92c136336f8bd67d2eb1",
+            "current_sha256": "4453917b9492e51974805fd9f7ff63d4e3b644f669ef92c136336f8bd67d2eb1",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/GN_FixMeshIntegrity.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0063",
+            "same_sha256": true,
+            "historical_sha256": "32716a3ea1cec231e2e57db7015ff2b789de58e76725e956f28ca955b9e84075",
+            "current_sha256": "32716a3ea1cec231e2e57db7015ff2b789de58e76725e956f28ca955b9e84075",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/GN_Name.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0065",
+            "same_sha256": true,
+            "historical_sha256": "011f51c232049547c866164d911ce819c4acd7105543b53c0e27a3b2d941f90e",
+            "current_sha256": "011f51c232049547c866164d911ce819c4acd7105543b53c0e27a3b2d941f90e",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/GN_Print.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0066",
+            "same_sha256": true,
+            "historical_sha256": "f742a71e1712cd5e8c251b4fb5aedf6bae7aec0f564b85f493123ae4056c2316",
+            "current_sha256": "f742a71e1712cd5e8c251b4fb5aedf6bae7aec0f564b85f493123ae4056c2316",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/__init__.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0067",
+            "same_sha256": true,
+            "historical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/fbx_utils/data_types.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0068",
+            "same_sha256": true,
+            "historical_sha256": "24328144f5b60338b1b47cc47ff76e8aee5c97c89ca4a419482978bb961f18fa",
+            "current_sha256": "24328144f5b60338b1b47cc47ff76e8aee5c97c89ca4a419482978bb961f18fa",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/fbx_utils/get_element.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0069",
+            "same_sha256": true,
+            "historical_sha256": "17432eb686c810e2c9f4a9a75816eebd0b335fdfcbfdf17d046a7f2c7368d5ed",
+            "current_sha256": "17432eb686c810e2c9f4a9a75816eebd0b335fdfcbfdf17d046a7f2c7368d5ed",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/fbx_utils/parse_fbx.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0070",
+            "same_sha256": true,
+            "historical_sha256": "88bc4c4a58f0b574a194b32dc722d4a786f464c1b2cc85a27401393351289ff6",
+            "current_sha256": "88bc4c4a58f0b574a194b32dc722d4a786f464c1b2cc85a27401393351289ff6",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-005",
+            "relative_path": "scripts/GN_ImportExport/GN_source/fbx_utils/__init__.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0071",
+            "same_sha256": true,
+            "historical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-006",
+            "relative_path": "scripts/vlad_value_gradient_preview.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0046",
+            "same_sha256": true,
+            "historical_sha256": "1d7f1e8dd2f736d491e460cb869cb5693463b8b177a81346553e3fc9564fccfc",
+            "current_sha256": "1d7f1e8dd2f736d491e460cb869cb5693463b8b177a81346553e3fc9564fccfc",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-009",
+            "relative_path": "scripts/vlad_modeling_pie.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0044",
+            "same_sha256": true,
+            "historical_sha256": "2aa2751c63bf2beaf95e55329226deb6823c8b6c7fc9e324e13c2613ac07796d",
+            "current_sha256": "2aa2751c63bf2beaf95e55329226deb6823c8b6c7fc9e324e13c2613ac07796d",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-010",
+            "relative_path": "scripts/vlad_project_checklist.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0045",
+            "same_sha256": true,
+            "historical_sha256": "05e1c0fea34d74fc40f5b7c13c7c139bf165a8c4ec277aaed1432c837b812347",
+            "current_sha256": "05e1c0fea34d74fc40f5b7c13c7c139bf165a8c4ec277aaed1432c837b812347",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-015",
+            "relative_path": "scripts/RizomBridge/RizomUVBridge.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0092",
+            "same_sha256": true,
+            "historical_sha256": "005ec389f15030afab4285be8c3da90d62a1219261d99a7f89d5585cc2503a16",
+            "current_sha256": "005ec389f15030afab4285be8c3da90d62a1219261d99a7f89d5585cc2503a16",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-019",
+            "relative_path": "scripts/center_pivot_fast.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0002",
+            "same_sha256": true,
+            "historical_sha256": "5dd093240de83882f3cd22dcec11ff48b4ca880f1e8db4cbcaa48a764288d7f7",
+            "current_sha256": "5dd093240de83882f3cd22dcec11ff48b4ca880f1e8db4cbcaa48a764288d7f7",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-021",
+            "relative_path": "scripts/live_thickness_tool.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0016",
+            "same_sha256": true,
+            "historical_sha256": "8d3bceecc305a4720324191a132e4012eeb2c84a5b1b493234be570a68a62898",
+            "current_sha256": "8d3bceecc305a4720324191a132e4012eeb2c84a5b1b493234be570a68a62898",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-022",
+            "relative_path": "scripts/clipping_checker.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0003",
+            "same_sha256": true,
+            "historical_sha256": "8fb1912cf9395abdbcdf41c6cd0af47be88e0c055a4f381f9d7a74d010746ee5",
+            "current_sha256": "8fb1912cf9395abdbcdf41c6cd0af47be88e0c055a4f381f9d7a74d010746ee5",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-022",
+            "relative_path": "scripts/launch_clipping_checker.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0014",
+            "same_sha256": true,
+            "historical_sha256": "0b9a332146e2c22b6460ca1b179229c70d5d1f907e7afb6af3cdf3b8d95e3886",
+            "current_sha256": "0b9a332146e2c22b6460ca1b179229c70d5d1f907e7afb6af3cdf3b8d95e3886",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-023",
+            "relative_path": "scripts/by_vlad_chok_measure_cylinder_tool.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0001",
+            "same_sha256": true,
+            "historical_sha256": "62949d747cf4da62b5d27db0e413f4660f3e89733339fe8f6369fe646cb13d76",
+            "current_sha256": "62949d747cf4da62b5d27db0e413f4660f3e89733339fe8f6369fe646cb13d76",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          },
+          {
+            "tool_id": "MAYA-023",
+            "relative_path": "scripts/test_by_vlad_chok_measure_cylinder_tool.py",
+            "historical_manifest_ref": "INST-0227",
+            "current_source_ref": "INST-0041",
+            "same_sha256": true,
+            "historical_sha256": "880a44c5af2b4ee68c67496047b0f10cf2c033c3542addd789a5aa27b85dd7fd",
+            "current_sha256": "880a44c5af2b4ee68c67496047b0f10cf2c033c3542addd789a5aa27b85dd7fd",
+            "meaning": "Exact-currenthashcomparedtorecordedhistoricalhash;notruntimeproof"
+          }
+        ]
+      },
+      "automatic_delete": false,
+      "note": "Raw byte equality and CRLF-normalized equality are different claims."
+    }
+  ],
+  "no_source_deleted": true
+}

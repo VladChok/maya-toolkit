@@ -1,0 +1,124 @@
+{
+  "schema": "toolvault-p11-independent-review@1",
+  "reviewer": "/root/p11_reviewer",
+  "review_date": "2026-11-08",
+  "issue": "https://github.com/VladChok/maya-toolkit/issues/27",
+  "decision": "READ_ONLY_INVENTORY_READY",
+  "scope": "Independent inventory/data/privacy/source review only; not Maya QA, execution approval or V1 acceptance",
+  "author_independence": "Reviewer did not author, normalize or fix the catalog, evidence ledger, shortlist, documentation or repository validator. Findings were corrected by the author and independently reread.",
+  "reviewed_base_sha": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+  "reviewed_state": "Staged data/documentation candidate before commit; exact reviewed file bytes pinned below",
+  "counts": {
+    "catalog_records": 99,
+    "counted_logical_candidate_families": 83,
+    "excluded_components_config_infrastructure_unresolved_groups": 16,
+    "source_records": 418,
+    "private_source_refs_resolved": 334,
+    "top10": 10,
+    "maya_ids_covered": 28,
+    "new_runtime_tests": 0,
+    "toolvault_execution_approvals": 0
+  },
+  "checks": [
+    {
+      "check": "Independent semantic and decoded-string privacy checker",
+      "status": "PASS",
+      "result": "99 unique record IDs, 418 unique source IDs, all checked source/relationship refs resolve; summary counts recomputed; all current runtime states NOT_RUN and execution DENY"
+    },
+    {
+      "check": "Independent origin/applicability/installation count recomputation",
+      "status": "PASS",
+      "result": "83 counted families: OWN27, THIRD_PARTY27, STOCK9, UNKNOWN20; FILES_PRESENT49, REPORTED_INSTALLED10, UNKNOWN24. Excluded Coordinator alone has static manifest/launcher install proof."
+    },
+    {
+      "check": "Top 10 source/ownership/scope and promotion policy",
+      "status": "PASS",
+      "result": "10 unique first-party-attributed Maya-native families with source evidence; missing-source003 and uncertain004 excluded; readiness is source review next, not execution ready"
+    },
+    {
+      "check": "Private locator separation",
+      "status": "PASS",
+      "result": "334 public opaque private-evidence references resolve to 334 owner-only metadata rows; no absolute host/guest paths, UNC locators, email addresses or raw Shelf command labels found in the reviewed public artifacts"
+    },
+    {
+      "check": "Source SHA-256 independent spot checks",
+      "status": "PASS",
+      "result": "6/6 exact matches: INST-0001, INST-0002, INST-0003 ordinary source files; ARCH-SRC-011 canonical Git blob; MAYA-024 and MAYA-025 primary Git blobs at97c1770a46f659db17b545872b1072d490d6a5e1"
+    },
+    {
+      "check": "Duplicates/lineage semantics",
+      "status": "PASS",
+      "result": "Empty init/support markers remain a support group; 3 non-empty copy groups are not tool totals. Raw bytes and normalized text equivalence remain distinct. No deletion or canonical winner invented."
+    },
+    {
+      "check": "Uncertain/third-party/source boundaries",
+      "status": "PASS",
+      "result": "Own ID Map Picker distinct from GPL IDTools; hard-edge candidates remain possibly related and uncounted; package and module/product version conflicts retained. Phoenix INST-0291 is STAT_ONLY with sha256 null."
+    },
+    {
+      "check": "Historical reports and current evidence",
+      "status": "PASS",
+      "result": "Current tests.status/current_runtime NOT_RUN throughout; historical scoped reports retained without becoming fresh TESTED/INSTALLED/APPROVED. Mesh/MAL selected lanes and legacy limits retained; P4 loaded testimony is not a fresh live observation."
+    },
+    {
+      "check": "Author data validator independent rerun",
+      "status": "PASS",
+      "result": "Exit0,99records/83families/418sources,0problems. This is data validation, not tests of inventoried tools."
+    },
+    {
+      "check": "PR26 local checkout identity and read-only boundary",
+      "status": "PASS",
+      "result": "Original local candidate remains3351cfb7abebbfbcc6c212c0b1b471a4bb89afb2 and clean. No CI/G4 work, source/profile edits, Maya/plugin/installer execution or live SQLite access by reviewer."
+    },
+    {
+      "check": "Actual Maya runtime/plugin/owner acceptance",
+      "status": "NOT_RUN",
+      "result": "Explicitly outside P1.1 read-only scope"
+    }
+  ],
+  "addressed_findings": [
+    {
+      "id": "P11-R1",
+      "finding": "A generic historical report marker could be mistaken for a positive test, including NOT_RUN-only or knowledge-review statements.",
+      "resolution": "Current tests.status is NOT_RUN for every record; historical_reports_available and exact scoped claims remain separate.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "P11-R2",
+      "finding": "Shelf label fallbacks exposed command fragments despite the stated exclusion of literal command bodies.",
+      "resolution": "Command-like or multiline labels were replaced with neutral binding identifiers; command hashes/import hints retained and complete commands stay private.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "P11-R3",
+      "finding": "Some human integration links cited an old UI report or a license instead of evidence for the current row claim.",
+      "resolution": "Human tables now distinguish current code, scoped report/evidence and private source references; MAL52f and MeshScout39 evidence are cited appropriately.",
+      "status": "CLOSED"
+    }
+  ],
+  "blocking_findings_remaining": [],
+  "limitations": [
+    "Candidate-family count includes known registry-only leads. It is not a count of executable, installed, working or approved tools.",
+    "OWN is project/source attribution and may remain provisional; it is not rights/license clearance.",
+    "Only six source hashes were independently recomputed by this reviewer. The full418-row evidence set was reviewed structurally and through source/read-report sampling, not rehashed in its entirety.",
+    "Local file receipts can become stale. Source hashes do not prove entrypoint/dependency closure, Maya compatibility or safety.",
+    "No newly witnessed runtime, plugin load, complete current Maya installation, future sidecar, production Registry import or execution authority is accepted here.",
+    "FRIDAY retains classification/prioritization and all later promotion/acceptance decisions. PR26 CI/G4 and V1 release remain separate."
+  ],
+  "reviewed_file_sha256": {
+    "contracts/toolvault-p11/catalog.schema.json": "690ea2b7a02b0f5cdffed759bcb779d8db7c57f926ceb24d9285b43cd4267272",
+    "contracts/toolvault-p11/catalog.v1.json": "7a2db16d861203c33bb11844bc1ee95a06abcd03532b8d01bb740fbad940f108",
+    "contracts/toolvault-p11/duplicates.v1.json": "9e0071a642e6da050c01fd1357033a1de50838bed6a0fda4dfc52fa0a91452b8",
+    "contracts/toolvault-p11/shelf-observations.v1.json": "1d61758f5d22c7a5597a08547535f9b9ccb5f021a0a672b7c4567e006e217343",
+    "contracts/toolvault-p11/sources.v1.json": "1fe144950d15cb6016ce776e02bdc4aae8f05a08536a354e244d8504ae4def50",
+    "contracts/toolvault-p11/top10.v1.json": "f639df3f9aa272b7bb02aabddae6e5bac834c58c4a3da2629493d84ec6593d18",
+    "docs/inventory/p11/CATALOG.md": "1fc7f820351e2838e7b0fc4906735f5a89bfa5e88f5fbb451bbd2613b0aadad6",
+    "docs/inventory/p11/INTEGRATION-MAP.md": "68a1d6c05e8027e73011394168fb5b2cc24a26ae5431e8943767fe3c2681a1e4",
+    "docs/inventory/p11/LINEAGE-AND-GAPS.md": "5eba386d2434fbdb16d36defcbea4e5c74f05f04a932089088fd2895dc106e8a",
+    "docs/inventory/p11/README.md": "2753e586164efcaea114d0e154ac71c488e5b3f73fdaf5a883f7678337c6b81a",
+    "docs/inventory/p11/SCHEMA-AND-POLICY.md": "f4f3491f142030ff73e3ac41ce63185e239b81446f022ad51417ed5abd82b62c",
+    "docs/inventory/p11/TOP10.md": "a72fadfcdb3e10c97cdefccc962f6a7112d2e2f87d0d024c04896e402ea0d1bf",
+    "docs/inventory/p11/VALIDATION.json": "786a13beecc4f4b0b18111cbb21ddc5e9e3f9f53d8ba7b9208f539423d1fcbdc",
+    "tools/inventory/validate_toolvault_p11.py": "cb8021f83bf6746991745c6e026751a219b50d3ab242596bbb7e675b6f8c1d93"
+  }
+}
