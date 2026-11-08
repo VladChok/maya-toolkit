@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>ToolVault · Managed Library</title>
+  <link rel="stylesheet" href="/p13/styles.css">
+  <script src="qrc:///qtwebchannel/qwebchannel.js" defer></script>
+  <script type="module" src="/p13/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#search">Skip to tool search</a>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><p class="brand-kicker">PERSONAL MANAGED TOOL LIBRARY</p><h1>TOOLVAULT</h1></div>
+      <div class="snapshot-status"><strong id="connection-label">DESKTOP REQUIRED</strong><small id="library-counts">Local managed copies · execution DENY</small></div>
+    </header>
+    <div class="workspace">
+      <section class="browser-pane" aria-label="Managed tool library">
+        <nav id="category-rack" class="category-rack" aria-label="Tool categories"></nav>
+        <div class="managed-actions"><button id="import-zip" type="button" disabled>＋ Add ZIP…</button><button id="choose-root" type="button" disabled>Library folder…</button><button id="manage-categories" type="button" disabled>Categories…</button><span id="library-label"></span></div>
+        <div class="toolbar">
+          <label class="search-box"><span class="visually-hidden">Search managed tools</span><input id="search" type="search" placeholder="Find an imported tool, tag or entrypoint…" maxlength="256"></label>
+          <label class="collection-label"><span class="visually-hidden">Category</span><select id="category-filter" aria-label="Category"><option value="all">All categories</option></select></label>
+          <div class="view-toggle" role="group" aria-label="Card layout"><button id="grid-view" type="button" aria-pressed="true">Grid</button><button id="list-view" type="button" aria-pressed="false">Compact</button></div>
+        </div>
+        <div class="filter-strip"><button id="favorites-filter" type="button" aria-pressed="false">Favorites</button><label class="checkbox"><input id="show-disabled" type="checkbox">Show disabled</label><button id="reset-filters" type="button">Reset</button><span id="result-count" class="result-count">0 tools</span></div>
+        <p id="status" class="catalog-status" role="status" aria-live="polite">Open this page through the desktop launcher to choose ZIPs and manage a library.</p>
+        <div class="card-scroller"><div id="tool-grid" class="tool-grid" data-layout="grid" aria-label="Managed tool cards"></div><div id="empty-state" class="empty-state"><h2>Your managed tools, in one place</h2><p>Add a ZIP to review its files, README, license and Python/MEL entrypoints before copying it into this library.</p><p>No scripts or installers are run. Your original ZIP is retained unchanged.</p></div></div>
+        <footer class="browser-footer">Managed copies only. Imported is not reviewed or approved to execute. No Maya connection.</footer>
+      </section>
+      <aside id="inspector" class="inspector-pane" aria-label="Selected tool details">
+        <header class="inspector-heading"><button id="back-to-catalog" class="back-to-catalog" type="button">Back to tools</button><p class="inspector-kicker">MANAGED PACKAGE</p><h2 id="inspector-title">Choose a tool</h2><p id="inspector-id" class="mono"></p></header>
+        <div class="inspector-preview"><div id="inspector-art" class="inspector-art art-sprite" data-art="system" aria-hidden="true"></div><small id="art-caption">Category illustration · not tool output</small></div>
+        <div id="inspector-tabbar" class="inspector-tabbar" role="tablist" aria-label="Tool detail sections"></div>
+        <section id="inspector-content" class="inspector-content" role="tabpanel" tabindex="0"><p>Select an imported package to inspect metadata, source hashes and version history.</p></section>
+        <div class="inspector-actionbox"><button id="run-unavailable" type="button" disabled>Run unavailable — not reviewed/approved</button><p>Execution policy: DENY · Maya runtime: NOT_RUN</p></div>
+        <footer class="inspector-footer">User metadata and versions persist in the selected managed library.</footer>
+      </aside>
+    </div>
+    <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  </main>
+  <dialog id="category-dialog"><form id="category-form"><h2>Custom category</h2><p>Categories organize metadata. They do not grant execution permission.</p><label>New category<input id="new-category" maxlength="64" required autocomplete="off"></label><div class="dialog-actions"><button id="cancel-category" type="button">Cancel</button><button type="submit">Add category</button></div></form></dialog>
+</body>
+</html>
