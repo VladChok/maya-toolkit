@@ -1,0 +1,42 @@
+{
+  "schema": "toolvault-p12-assets/1",
+  "reference": "Owner-supplied composition reference; private and not redistributed",
+  "assets": [
+    {
+      "path": "assets/engraved-frame.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "1d94217feef7c4a286d170bfff2b619a8c6f09823bc5ed676c47f2a452e6842c",
+      "origin": "OpenAI built-in imagegen; original asset for this preview"
+    },
+    {
+      "path": "assets/category-illustrations.png",
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "3b0f8803ecb3503a42864d22c0d76c0dfaae9395bef6d48bd7048d3209076af4",
+      "origin": "OpenAI built-in imagegen; original asset for this preview"
+    },
+    {
+      "path": "assets/painted-metal.svg",
+      "size": [
+        320,
+        320
+      ],
+      "sha256": "8722d820a504b326de2605a8d1055e36b48e94087c38927255142041e7c329a8",
+      "origin": "original procedural SVG"
+    }
+  ],
+  "generation": {
+    "tool": "built-in image_gen.imagegen",
+    "frame_mode": "new generation, transparent background",
+    "frame_brief": "Single square weathered industrial fantasy HUD frame, bone-grey scratched steel, brass engraved bevels, copper pipes and small red cloth corners, uniform thick perimeter, empty transparent center and exterior. No letters, text, logos, controls or UI content. Suitable for CSS nine-slice.",
+    "atlas_mode": "new generation followed by imagegen background-removal edit",
+    "atlas_brief": "Transparent 4 by 2 equal-cell atlas of eight isolated industrial fantasy category objects: amber/teal mechanical orb, rust rocky pyramid, ochre skull, teal UV lattice cube, bronze three-joint rig, ivory triangular mechanism, weathered shipping crate, brass/teal gear. No words, frames or shadows crossing cells.",
+    "alpha_review": "First atlas had unwanted pale backdrop and was rejected. imagegen edit removed background; final alpha 0..255 inspected. Frame alpha 0..255 inspected. No programmatic raster editing.",
+    "usage": "Category symbols are labeled illustrations, not previews of tool execution."
+  }
+}
