@@ -1,0 +1,1164 @@
+{
+  "schema": "toolvault-p12-browser-qa/1",
+  "url": "http://127.0.0.1:<preview-port>/",
+  "runtime": "Ordinary CPython + real Chromium; no Maya",
+  "test_count": 15,
+  "seconds": 14.661,
+  "browser_engine": "Chromium",
+  "browser_version": "151.0.7922.34",
+  "viewports": [
+    [
+      1500,
+      900
+    ],
+    [
+      1180,
+      820
+    ],
+    [
+      900,
+      900
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "verdict": "PASS",
+  "pass_count": 15,
+  "failure_count": 0,
+  "error_count": 0,
+  "skip_count": 0,
+  "results": [
+    {
+      "id": "__main__.BrowserQA.test_01_pinned_counts_and_permission_axes",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_02_search_priority_tools_and_empty_state",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_03_collections_origin_scope_and_categories",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_04_session_favorites_do_not_change_permission_or_persist",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_05_last_favorite_removal_keeps_keyboard_focus",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_06_keyboard_cards_tabs_and_escape",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_07_mobile_back_escape_and_search_shortcut",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_08_viewports_scroll_reduced_motion_and_privacy",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_09_stale_or_missing_data_fails_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_10_independent_policy_and_private_path_rejection",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_11_literal_rendering_with_explicit_test_only_pin",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_12_malformed_private_and_approval_upgrade_never_render",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_13_fixed_server_host_origin_allowlist_and_methods",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_14_only_owned_fixture_server_is_stopped",
+      "status": "PASS"
+    },
+    {
+      "id": "__main__.BrowserQA.test_15_all_actual_titles_and_ids_remain_separate_and_unclipped",
+      "status": "PASS"
+    }
+  ],
+  "source_hashes_before": {
+    ".gitattributes": "07c849adb57835175e6d8766f5e03d895de25e763a2120260cbfa9b46f0cb473",
+    "app.js": "c98bcaa2a316530628db3072a06b902550fc6ff12834d25870f9c4b10691146b",
+    "index.html": "4aa54326cf578675f32fe98b7555b908f994e9d4b8c8b6606ebca88c5237e0b5",
+    "model.js": "91396c53ab31fd6fe5b0d0ca2caa423fcf15da2143fbf5141368d26e34765e16",
+    "README.md": "738c8ff4118d818104f70d20dabc7bd5de319662f8d7addfc66c765818f50246",
+    "RUN_PREVIEW.ps1": "055bebc17785981f56316902be5faf8b0aa93e4b7bacb847981eddb55968f1c9",
+    "serve.py": "a01624edd714f9e07378b009763ab3fd438e8f3a577d1590ab67a53122833a0b",
+    "styles.css": "81fe780202f05f012f0022fee4239ce55dfa90e88aa6221cfeedc7828e5ed586",
+    "theme-contract.json": "ac2a10c271ac74ecea223d389c7b9669b2a2197514c2332a0365e99d112ccc71",
+    "THIRD_PARTY_NOTICES.md": "1c84ef9e608d11df092456cd1fc7f58742fa531a16821b22fba0ca68ab63dd6e",
+    "tokens.css": "501159b87acbc497c57a1c37bf9857fde4bcfbade4d541f6194f386cab22ea53",
+    "assets/category-illustrations.png": "3b0f8803ecb3503a42864d22c0d76c0dfaae9395bef6d48bd7048d3209076af4",
+    "assets/engraved-frame.png": "1d94217feef7c4a286d170bfff2b619a8c6f09823bc5ed676c47f2a452e6842c",
+    "assets/manifest.json": "aca581d83edbcb2913773899c9d0702f97fec0d4ca7f2f7ba5b78dc87bdc77e9",
+    "assets/painted-metal.svg": "8722d820a504b326de2605a8d1055e36b48e94087c38927255142041e7c329a8",
+    "data/catalog.v1.json": "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
+    "data/sources.v1.json": "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
+    "data/top10.v1.json": "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b"
+  },
+  "source_hashes_after": {
+    ".gitattributes": "07c849adb57835175e6d8766f5e03d895de25e763a2120260cbfa9b46f0cb473",
+    "app.js": "c98bcaa2a316530628db3072a06b902550fc6ff12834d25870f9c4b10691146b",
+    "index.html": "4aa54326cf578675f32fe98b7555b908f994e9d4b8c8b6606ebca88c5237e0b5",
+    "model.js": "91396c53ab31fd6fe5b0d0ca2caa423fcf15da2143fbf5141368d26e34765e16",
+    "README.md": "738c8ff4118d818104f70d20dabc7bd5de319662f8d7addfc66c765818f50246",
+    "RUN_PREVIEW.ps1": "055bebc17785981f56316902be5faf8b0aa93e4b7bacb847981eddb55968f1c9",
+    "serve.py": "a01624edd714f9e07378b009763ab3fd438e8f3a577d1590ab67a53122833a0b",
+    "styles.css": "81fe780202f05f012f0022fee4239ce55dfa90e88aa6221cfeedc7828e5ed586",
+    "theme-contract.json": "ac2a10c271ac74ecea223d389c7b9669b2a2197514c2332a0365e99d112ccc71",
+    "THIRD_PARTY_NOTICES.md": "1c84ef9e608d11df092456cd1fc7f58742fa531a16821b22fba0ca68ab63dd6e",
+    "tokens.css": "501159b87acbc497c57a1c37bf9857fde4bcfbade4d541f6194f386cab22ea53",
+    "assets/category-illustrations.png": "3b0f8803ecb3503a42864d22c0d76c0dfaae9395bef6d48bd7048d3209076af4",
+    "assets/engraved-frame.png": "1d94217feef7c4a286d170bfff2b619a8c6f09823bc5ed676c47f2a452e6842c",
+    "assets/manifest.json": "aca581d83edbcb2913773899c9d0702f97fec0d4ca7f2f7ba5b78dc87bdc77e9",
+    "assets/painted-metal.svg": "8722d820a504b326de2605a8d1055e36b48e94087c38927255142041e7c329a8",
+    "data/catalog.v1.json": "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
+    "data/sources.v1.json": "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
+    "data/top10.v1.json": "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b"
+  },
+  "source_hashes_unchanged": true,
+  "evidence": [
+    {
+      "test": "test_01_pinned_counts_and_permission_axes",
+      "seconds": 0.649,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_02_search_priority_tools_and_empty_state",
+      "seconds": 1.043,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_03_collections_origin_scope_and_categories",
+      "seconds": 0.863,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_04_session_favorites_do_not_change_permission_or_persist",
+      "seconds": 1.271,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_05_last_favorite_removal_keeps_keyboard_focus",
+      "seconds": 0.657,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_06_keyboard_cards_tabs_and_escape",
+      "seconds": 0.628,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_07_mobile_back_escape_and_search_shortcut",
+      "seconds": 0.697,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_08_viewports_scroll_reduced_motion_and_privacy",
+      "seconds": 1.737,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_09_stale_or_missing_data_fails_closed",
+      "seconds": 1.19,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_10_independent_policy_and_private_path_rejection",
+      "seconds": 0.714,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_11_literal_rendering_with_explicit_test_only_pin",
+      "seconds": 0.595,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "test_12_malformed_private_and_approval_upgrade_never_render",
+      "seconds": 1.693,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "explicit_static_server_boundary_probes",
+      "checks": [
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 200,
+          "observed": 200
+        },
+        {
+          "method": "HEAD",
+          "path": "/model.js",
+          "expected": 200,
+          "observed": 200
+        },
+        {
+          "method": "GET",
+          "path": "/not-a-preview-file",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "method": "GET",
+          "path": "/serve.py",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "method": "GET",
+          "path": "/data/../../private.json",
+          "expected": 404,
+          "observed": 404
+        },
+        {
+          "method": "GET",
+          "path": "/%69ndex.html",
+          "expected": 400,
+          "observed": 400
+        },
+        {
+          "method": "GET",
+          "path": "/?run=anything",
+          "expected": 400,
+          "observed": 400
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 403,
+          "observed": 403
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 403,
+          "observed": 403
+        },
+        {
+          "method": "POST",
+          "path": "/",
+          "expected": 405,
+          "observed": 405
+        },
+        {
+          "method": "PUT",
+          "path": "/",
+          "expected": 405,
+          "observed": 405
+        },
+        {
+          "method": "PATCH",
+          "path": "/",
+          "expected": 405,
+          "observed": 405
+        },
+        {
+          "method": "DELETE",
+          "path": "/",
+          "expected": 405,
+          "observed": 405
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/",
+          "expected": 405,
+          "observed": 405
+        }
+      ],
+      "scope": "Deliberate empty-body negative probes; UI still must issue GET-only local allowlisted requests"
+    },
+    {
+      "test": "test_13_fixed_server_host_origin_allowlist_and_methods",
+      "seconds": 0.05,
+      "network_requests": [],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "owned_fixture_server_lifecycle",
+      "owned_child_exited": true,
+      "reader_stopped": true,
+      "root_preview_remained_available": true,
+      "method": "Popen.terminate on the owned fixture only; kill fallback bounded",
+      "graceful_real_console_ctrl_c": "NOT_RUN"
+    },
+    {
+      "test": "test_14_only_owned_fixture_server_is_stopped",
+      "seconds": 0.664,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    },
+    {
+      "test": "all_actual_title_identity_geometry",
+      "card_layout_samples": 792,
+      "families": 83,
+      "ancillary": 16,
+      "viewport_count": 4,
+      "layouts": [
+        "grid",
+        "list"
+      ]
+    },
+    {
+      "test": "test_15_all_actual_titles_and_ids_remain_separate_and_unclipped",
+      "seconds": 1.242,
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:<preview-port>/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/styles.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/app.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/tokens.css",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/model.js",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/painted-metal.svg",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/engraved-frame.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/assets/category-illustrations.png",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/catalog.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/sources.v1.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:<preview-port>/data/top10.v1.json",
+          "method": "GET"
+        }
+      ],
+      "forbidden_requests": [],
+      "page_errors": []
+    }
+  ],
+  "limits": [
+    "Screenshot composition/art review is separate",
+    "Fail-closed/XSS route overrides are test-local only",
+    "Root-owned static server was not stopped"
+  ],
+  "source_git_commit": "c68ea0dcfffabc800a0f0d5b42bf21db65123985",
+  "public_evidence_note": "Ephemeral local port redacted; no private mapping/source files or owner paths included"
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "toolvault-hud-theme/1",
+  "status": "DESIGN_CONTRACT_ONLY_NOT_MAYA_TESTED",
+  "css_namespace": "--tv-",
+  "tokens": {
+    "bg": "#101a19",
+    "panel": "#1b2825",
+    "raised": "#2c3830",
+    "text": "#f1e6c7",
+    "muted": "#b8b99d",
+    "shadow": "#080e0c",
+    "brass": "#9e8c60",
+    "edge-light": "#d6c49b",
+    "edge-dark": "#4c4835",
+    "gold": "#ffbd50",
+    "teal": "#8dcbbb",
+    "danger": "#e5ab86",
+    "focus": "#ffd27b",
+    "space-1": "4px",
+    "space-2": "8px",
+    "space-3": "12px",
+    "space-4": "16px",
+    "motion-fast": "130ms",
+    "motion-select": "220ms",
+    "ease": "cubic-bezier(.2,.7,.2,1)",
+    "font": "\"Segoe UI\", Tahoma, Arial, sans-serif",
+    "display": "\"Bahnschrift\", \"Arial Narrow\", \"Segoe UI\", sans-serif",
+    "mono": "Consolas, \"Courier New\", monospace",
+    "frame": "url(\"./assets/engraved-frame.png\")",
+    "illustrations": "url(\"./assets/category-illustrations.png\")",
+    "frame-slice": "205"
+  },
+  "nine_slice": {
+    "asset": "assets/engraved-frame.png",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_insets_px": [
+      205,
+      205,
+      205,
+      205
+    ],
+    "browser_border_width_px": {
+      "shell": 38,
+      "inspector": 17,
+      "card": 11
+    },
+    "qt_mapping": "QPainter drawImage nine source rectangles; transparent center; never scale source inset numbers as logical UI units"
+  },
+  "atlas": {
+    "asset": "assets/category-illustrations.png",
+    "grid": [
+      4,
+      2
+    ],
+    "order": [
+      "all",
+      "model",
+      "sculpt",
+      "uv",
+      "rig",
+      "anim",
+      "export",
+      "system"
+    ],
+    "meaning": "illustrative category symbols, never tool results"
+  },
+  "component_roles": [
+    "CategoryTile",
+    "ToolCard",
+    "FavoriteToggle",
+    "SearchField",
+    "FilterSelect",
+    "InspectorTabs",
+    "EvidenceList",
+    "UnavailableAction"
+  ],
+  "pyside6_mapping": {
+    "colors": "QPalette semantic roles / QSS object properties",
+    "spacing": "logical pixels with devicePixelRatio-aware raster rendering",
+    "selection": "dynamic property selected plus accessible selected state",
+    "motion": "QPropertyAnimation; disable when reduced motion requested",
+    "focus": "visible keyboard focus; preserve selected tool_id",
+    "data": "same sanitized snapshot; no execution adapter in P1.2"
+  },
+  "reduced_motion": {
+    "motion-fast": "0ms",
+    "motion-select": "0ms"
+  }
+}

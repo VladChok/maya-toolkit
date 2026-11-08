@@ -1,0 +1,34 @@
+/* Original ToolVault HUD tokens. ReelGen spacing/motion and semantic-role ideas
+   adapted conceptually; no unlicensed donor font, icon or runtime imported. */
+:root {
+  color-scheme: dark;
+  --tv-bg: #101a19;
+  --tv-panel: #1b2825;
+  --tv-raised: #2c3830;
+  --tv-text: #f1e6c7;
+  --tv-muted: #b8b99d;
+  --tv-shadow: #080e0c;
+  --tv-brass: #9e8c60;
+  --tv-edge-light: #d6c49b;
+  --tv-edge-dark: #4c4835;
+  --tv-gold: #ffbd50;
+  --tv-teal: #8dcbbb;
+  --tv-danger: #e5ab86;
+  --tv-focus: #ffd27b;
+  --tv-space-1: 4px;
+  --tv-space-2: 8px;
+  --tv-space-3: 12px;
+  --tv-space-4: 16px;
+  --tv-motion-fast: 130ms;
+  --tv-motion-select: 220ms;
+  --tv-ease: cubic-bezier(.2,.7,.2,1);
+  --tv-font: "Segoe UI", Tahoma, Arial, sans-serif;
+  --tv-display: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif;
+  --tv-mono: Consolas, "Courier New", monospace;
+  --tv-frame: url("./assets/engraved-frame.png");
+  --tv-illustrations: url("./assets/category-illustrations.png");
+  --tv-frame-slice: 205;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --tv-motion-fast: 0ms; --tv-motion-select: 0ms; }
+}

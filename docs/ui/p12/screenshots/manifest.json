@@ -1,0 +1,50 @@
+[
+  {
+    "path": "inspector-390x844.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 381875,
+    "sha256": "c64b47435b3ea82f334931ff8b01721664349dc981311902b07b4a11451197b6",
+    "origin": "Actual Chromium browser screenshot of metadata-only P1.2 preview; not Maya"
+  },
+  {
+    "path": "inspector-sources-1500x900.png",
+    "width": 1500,
+    "height": 900,
+    "bytes": 1447944,
+    "sha256": "b0234068c08596339b2cf0e7089dd8a764cdf3ebf5f82438a1d8aa14806d24a6",
+    "origin": "Actual Chromium browser screenshot of metadata-only P1.2 preview; not Maya"
+  },
+  {
+    "path": "preview-1180x820.png",
+    "width": 1180,
+    "height": 820,
+    "bytes": 1065449,
+    "sha256": "a2acdd284a11b1d8169da31cabb7477461ac8b4750df11b0dc4fd4227299a9f1",
+    "origin": "Actual Chromium browser screenshot of metadata-only P1.2 preview; not Maya"
+  },
+  {
+    "path": "preview-1500x900.png",
+    "width": 1500,
+    "height": 900,
+    "bytes": 1458476,
+    "sha256": "03139ddec75c3a2903bc123af57f941335da398f3e64062e4067bc5b05971787",
+    "origin": "Actual Chromium browser screenshot of metadata-only P1.2 preview; not Maya"
+  },
+  {
+    "path": "preview-390x844.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 340142,
+    "sha256": "51f93d983ba093051ada721429102440de830960101ccfda82f62767768be56b",
+    "origin": "Actual Chromium browser screenshot of metadata-only P1.2 preview; not Maya"
+  },
+  {
+    "path": "preview-900x900.png",
+    "width": 900,
+    "height": 900,
+    "bytes": 946026,
+    "sha256": "0246c6c900d0ff8cd5cf0742e621af6bbfcf88a627c282e31d328231077f865b",
+    "origin": "Actual Chromium browser screenshot of metadata-only P1.2 preview; not Maya"
+  }
+]

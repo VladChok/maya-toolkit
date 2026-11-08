@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ToolVault · P1.2 catalog preview</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#search">Skip to tool search</a>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><p class="brand-kicker">PERSONAL MAYA TOOL LIBRARY</p><h1>TOOLVAULT</h1></div>
+      <div class="snapshot-status"><strong>LOCAL PREVIEW</strong><small id="snapshot-counts">Checking pinned metadata…</small></div>
+    </header>
+    <div class="workspace">
+      <section class="browser-pane" aria-label="Tool catalog">
+        <nav id="category-rack" class="category-rack" aria-label="Tool categories"></nav>
+        <div class="toolbar">
+          <label class="search-box"><span class="visually-hidden">Search tools</span><input id="search" type="search" placeholder="Find a tool by name, ID or dependency…" autocomplete="off" maxlength="256"></label>
+          <label class="collection-label"><span class="visually-hidden">Collection</span><select id="collection-filter" aria-label="Collection"></select></label>
+          <div class="view-toggle" role="group" aria-label="Card layout"><button id="grid-view" type="button" aria-pressed="true">Grid</button><button id="list-view" type="button" aria-pressed="false">Compact</button></div>
+        </div>
+        <div class="filter-strip">
+          <label><span class="visually-hidden">Origin</span><select id="origin-filter" aria-label="Origin"><option value="all">All origins</option><option value="OWN">Our tools</option><option value="THIRD_PARTY">Third party</option><option value="STOCK">Maya stock</option><option value="UNKNOWN">Unclassified</option></select></label>
+          <label><span class="visually-hidden">Applicability</span><select id="scope-filter" aria-label="Applicability"><option value="all">All scopes</option><option value="MAYA_NATIVE">Maya native</option><option value="CROSS_DCC">Cross-DCC</option><option value="EXTERNAL_REFERENCE">External reference</option></select></label>
+          <button id="favorites-filter" type="button" aria-pressed="false">Session favorites</button>
+          <button id="reset-filters" type="button">Reset</button><span id="result-count" class="result-count"></span>
+        </div>
+        <p id="catalog-status" class="catalog-status" role="status" aria-live="polite">Loading the immutable P1.1 snapshot…</p>
+        <div class="card-scroller"><div id="tool-grid" class="tool-grid" data-layout="grid" aria-label="Tool metadata cards"></div></div>
+        <footer class="browser-footer">Metadata only. File presence, historical reports and execution permission are separate facts.</footer>
+      </section>
+      <aside id="inspector" class="inspector-pane" aria-label="Selected tool details">
+        <header class="inspector-heading"><button id="back-to-catalog" class="back-to-catalog" type="button">Back to tools</button><p class="inspector-kicker">SELECTED RECORD</p><h2 id="inspector-title">Choose a tool</h2><p id="inspector-id" class="mono"></p></header>
+        <div class="inspector-preview"><div id="inspector-art" class="inspector-art art-sprite" data-art="model" aria-hidden="true"></div><small>Illustrative category symbol · not tool output</small></div>
+        <div id="inspector-tabbar" class="inspector-tabbar" role="tablist" aria-label="Tool detail sections"></div>
+        <section id="inspector-content" class="inspector-content" role="tabpanel" tabindex="0"></section>
+        <div class="inspector-actionbox"><button id="run-unavailable" type="button" disabled>Unavailable — not reviewed/approved</button><p>ToolVault permission: NOT_GRANTED<br>Execution policy: DENY</p></div>
+        <footer class="inspector-footer"><span id="inspector-footer-text">Pinned P1.1 metadata · no Maya connection</span></footer>
+      </aside>
+    </div>
+    <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
