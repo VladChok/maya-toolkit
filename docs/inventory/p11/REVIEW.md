@@ -2,7 +2,7 @@
 
 Decision: **READ_ONLY_INVENTORY_READY**. Review date: 2026-11-08. This is an inventory/data review, not Maya QA, execution approval or V1 release acceptance.
 
-The reviewer did not author or fix the catalog, source ledger, shortlist, public documentation or repository validator. Author corrections were independently reread. Exact reviewed bytes are pinned in `review.json`; review occurred against the staged candidate based on main `ef08c952affb1ed90a236ccdf4fe995775ed54b1` before commit.
+The reviewer did not author or fix the catalog, source ledger, shortlist, public documentation or repository validator. Author corrections were independently reread. Exact Windows working-tree bytes are pinned in `review.json`; review occurred against the staged candidate based on main `ef08c952affb1ed90a236ccdf4fe995775ed54b1` before commit. These raw working hashes are not mislabeled as Git blob bytes; canonical identity and line-ending normalization were independently checked after commit as described below.
 
 ## Verified result
 
@@ -22,3 +22,11 @@ The reviewer did not author or fix the catalog, source ledger, shortlist, public
 3. Human integration links now distinguish actual source code, current scoped evidence and opaque private sources, instead of using an old UI report or a license as proof of a newer claim.
 
 No blocking finding remains in the reviewed artifacts. Candidate-family and OWN counts remain classifications with evidence limits, not claims of83 working tools or cleared licenses. Full runtime/dependency/safety testing was not performed. FRIDAY reviews classification and prioritization before any promotion; PR26 CI/G4 and V1 acceptance are unaffected.
+
+## Working bytes and canonical Git identity
+
+The 14 existing `reviewed_file_sha256` pins describe exact raw Windows working-tree artifact bytes, including newline bytes. They were rechecked unchanged after commit `dcdab442178d1acacdd1d613e89cd5224d924337`. Separate `reviewed_git_blob_sha256` values describe SHA-256 of exact bytes returned by `git show` for that commit and relative path; they are not Git SHA-1 object IDs.
+
+Independent comparison: **14/14 normalized matches**, consisting of **13 CRLF-to-LF-only text differences and 1 raw-byte-identical validator file**. There are **zero non-EOL differences**. The only allowed transformation was replacing CRLF with LF; no trailing-line trimming, whitespace, encoding or other normalization was used. Data/source files were not rewritten for this clarification.
+
+Git archives may contain canonical LF bytes while the owner-only review package may retain reviewed Windows bytes. Each receipt carries its hash scope and the per-file comparison; use the corresponding manifest rather than equating the two raw-byte identities.
