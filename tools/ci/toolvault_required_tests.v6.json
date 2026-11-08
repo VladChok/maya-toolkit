@@ -8,19 +8,19 @@
   "required_sha256": "8c645145a02d1b8fa914b396d87aba384aa1bd486e7a92455be5decdf00af336"
  },
  "derived_from": {
-  "base_commit": "18a49c5c0b0b90f82b101ea75a1c6814da92cb31",
+  "base_commit": "5388a617e571192a149df91472ab865dc00407da",
   "method": "unittest discovery of tests/ (start dir 'tests') on codex/toolvault-v1-completion; every v5 ID retained; Native/Linux unsupported assertions do not constitute Windows Job Object proof",
   "composition": {
    "v5": 341,
    "test_toolvault_local_library": 14,
-   "test_toolvault_local_panel": 7,
+   "test_toolvault_local_panel": 8,
    "test_toolvault_maya_native_launcher": 34
   }
  },
  "id_format": "unittest id without a leading 'tests.' package prefix: <module>.<Class>.<test>",
  "update_policy": "Versioned inventory for explicit V1 workflow selection (--inventory); legacy gate DEFAULT_INVENTORY remains v5 for historical policy tests. Edit only through a reviewed new versioned file, retain all earlier IDs, update counts/hash, and preserve earlier files. The gate never rewrites this file. required_sha256 checks internal consistency, not owner approval.",
- "required_count": 396,
- "required_sha256": "ffdc88a694bde600073389080749ebb5d4a7b1b45cf5832c54806e35b756b8d9",
+ "required_count": 397,
+ "required_sha256": "acfa4831407cd9078b3fc15225d7919aa3cbc22df24382af6ed262e9b83b8eb1",
  "windows_only": {
   "handle_walker": [
    "test_toolvault_windows_handle_walk.DirectoryBufferParserTests.test_bad_utf16_nul_and_short_name_length",
@@ -272,6 +272,7 @@
   "test_toolvault_local_panel.LocalPanelBoundaryTests.test_invoke_rejects_non_ids_before_show",
   "test_toolvault_local_panel.LocalPanelBoundaryTests.test_numeric_runtime_version_preserves_update_and_patch",
   "test_toolvault_local_panel.LocalPanelBoundaryTests.test_profile_protection_precedes_state_creation",
+  "test_toolvault_local_panel.LocalPanelBoundaryTests.test_profile_validation_preserves_original_path_for_link_checks",
   "test_toolvault_local_panel.LocalPanelQtTests.test_real_offscreen_qt_lifecycle_with_fake_maya",
   "test_toolvault_maya_native_launcher.NativeLauncherTests.test_c1_cleanup_registered_before_mid_test_failure",
   "test_toolvault_maya_native_launcher.NativeLauncherTests.test_fingerprint_mismatch_fail_closed",
