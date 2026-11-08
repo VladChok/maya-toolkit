@@ -26,7 +26,7 @@ from toolvault.maya_local import panel
 panel.show(profile_dir=r"C:\ToolVault-QA\state-v1")
 ```
 
-No module, shelf, userSetup, plug-in, hotkey or workspace is installed by this command. Repeating `show()` focuses the existing valid panel. `panel.close()` closes it. The local panel itself has no child process. The optional **Graphite Registry** button invokes the existing separately configured Native catalog adapter, whose owned read-only server and quit hook have their own runtime matrix. Missing Registry configuration produces a message; it does not grant a local execution path.
+No module, shelf, userSetup, plug-in, hotkey or workspace is installed by this command. Repeating `show()` focuses the existing valid panel. `panel.close()` closes and deletes it. The local panel itself has no execution child process. The optional **Graphite Registry** button invokes the separately configured Native catalog adapter, whose read-only server and quit hook have their own runtime matrix. The panel records the identity of a server instance it creates, including a fresh instance whose browser opening fails, and closes only that instance when the panel closes. An already open or subsequently replaced catalog remains owned by its original caller. Missing Registry configuration produces a message; it does not grant a local execution path.
 
 ## Discovery, review and execution
 
@@ -69,6 +69,6 @@ The authored fixtures are in [`toolvault/fixtures/local_scripts`](../../toolvaul
 
 ## Rollback
 
-Close the panel with its window close control or `panel.close()`. If the separately configured Graphite Registry adapter was used, call `toolvault.maya_native.maya_shelf.close_catalog()` in the same authorized isolated Maya session and verify the owned child/listener is gone; perform normal Maya quit and confirm cleanup through the independent observer. Never terminate unrelated browser or Maya processes.
+Close the panel with its window close control or `panel.close()` and verify any catalog instance created by that panel has exited. A cleanup failure leaves the panel open with an error for review. If the separately configured Graphite Registry adapter was opened by another authorized caller in this isolated session, close it through that caller or `toolvault.maya_native.maya_shelf.close_catalog()` only when it is the known owned instance. Perform normal Maya quit and confirm cleanup through the independent observer. Never terminate unrelated browser or Maya processes.
 
 After quiescence and final external receipts, retain evidence and the ToolVault state file for FRIDAY. Remove only the exact disposable checkout/state/profile paths accepted by the run contract after verifying their resolved absolute paths. Because this procedure installs no module, userSetup, shelf, hotkey or plug-in, no working-profile uninstall is required. Do not delete, restore or overwrite the owner's Maya preferences as part of rollback. A future production installation needs its own owner-approved installation and rollback plan.
