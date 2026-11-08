@@ -395,28 +395,70 @@ s.close()
         self.assertFalse(worker.is_alive())
         self.assertEqual(results[0].status, L.CLOSED)
         self.assertFalse(self.opened)
+        replacement = self.adapter()
+        replacement._state = State.STARTING
+        replacement._instance_id = "replacement-instance"
+        real_lock = replacement._lock
+        lock = mock.Mock()
+        def acquire(**kwargs):
+            self.assertFalse(replacement._cancel.is_set(), "stale targeted close cancelled before lock")
+            return True
+        lock.acquire.side_effect = acquire
+        replacement._lock = lock
+        try:
+            self.assertEqual(replacement.close_catalog(expected_instance_id="old-instance").status, L.NOT_OWNED)
+            self.assertEqual(replacement.state, State.STARTING)
+            self.assertFalse(replacement._cancel.is_set())
+            self.assertEqual(replacement._instance_id, "replacement-instance")
+            lock.release.assert_called_once()
+        finally:
+            replacement._lock = real_lock
+            replacement._state = State.IDLE
+            replacement._instance_id = None
 
     def test_n5_browser_failure_keeps_verified_server(self):
         for opener in (lambda _: False, mock.Mock(side_effect=RuntimeError("private path"))):
             adapter = self.adapter(opener=opener)
             result = adapter.open_catalog()
             self.assertEqual(result.status, L.BROWSER_FAILED)
+            self.assertTrue(result.created)
+            self.assertRegex(result.instance_id, r"^[0-9a-f]{32}$")
             self.assertTrue(result.url.startswith("http://127.0.0.1:"))
             self.assertEqual(adapter.state, State.READY)
             self.assertIsNone(adapter._child.poll())
+            focus_failure = adapter.focus_catalog()
+            self.assertEqual(focus_failure.status, L.BROWSER_FAILED)
+            self.assertFalse(focus_failure.created)
+            self.assertEqual(focus_failure.instance_id, result.instance_id)
             adapter.opener = lambda _: True
-            self.assertEqual(adapter.focus_catalog().status, L.FOCUSED)
+            focus_success = adapter.focus_catalog()
+            self.assertEqual(focus_success.status, L.FOCUSED)
+            self.assertFalse(focus_success.created)
             self.check_cleanup(adapter)
 
     def test_n6_close_idempotent_restart_and_dead_child_focus(self):
         adapter = self.adapter()
         self.assertEqual(adapter.close_catalog().status, L.CLOSED)
-        self.assertEqual(adapter.open_catalog().status, L.READY)
+        first = adapter.open_catalog()
+        self.assertEqual(first.status, L.READY)
         child = adapter._child
         child.kill(); child.wait(3)
         self.assertEqual(adapter.focus_catalog().status, L.START_FAILED)
         self.assertEqual(adapter.state, State.FAILED)
-        self.assertEqual(adapter.open_catalog().status, L.READY)
+        replacement = adapter.open_catalog()
+        self.assertEqual(replacement.status, L.READY)
+        self.assertNotEqual(first.instance_id, replacement.instance_id)
+        current_child = adapter._child
+        self.assertFalse(adapter._cancel.is_set())
+        self.assertEqual(adapter.close_catalog(expected_instance_id=first.instance_id).status, L.NOT_OWNED)
+        self.assertIs(adapter._child, current_child)
+        self.assertFalse(adapter._cancel.is_set())
+        self.assertIsNone(current_child.poll())
+        # Token identity also refuses stale ownership when the PID is unchanged.
+        self.assertEqual(adapter.close_catalog(expected_instance_id="stale-same-pid").status, L.NOT_OWNED)
+        self.assertEqual(adapter._child.pid, current_child.pid)
+        self.assertEqual(adapter.close_catalog(expected_instance_id=replacement.instance_id).status, L.CLOSED)
+        self.assertIsNone(adapter._instance_id)
         self.check_cleanup(adapter)
         self.assertEqual(adapter.close_catalog().status, L.CLOSED)
 
@@ -668,6 +710,14 @@ spawn_owned([sys.executable,'-I','-B','-c','raise SystemExit(91)'],cwd=sys.argv[
                 shelf.open_catalog()
             self.assertEqual(len(jobs), 1)
             self.assertEqual(len(self.opened), 1)
+            instance_id = adapter._instance_id
+            self.assertEqual(shelf.close_owned_catalog("stale-instance").status, L.NOT_OWNED)
+            self.assertEqual(len(jobs), 1)
+            self.assertIsNone(adapter._child.poll())
+            self.assertEqual(shelf.close_owned_catalog(instance_id).status, L.CLOSED)
+            self.assertFalse(jobs)
+            shelf.open_catalog()
+            self.assertEqual(len(jobs), 1)
             self.assertEqual(shelf.close_catalog().status, L.CLOSED)
             self.assertFalse(jobs)
 

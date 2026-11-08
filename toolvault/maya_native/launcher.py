@@ -1,6 +1,6 @@
 """Maya-agnostic stdlib launcher. Browser dependencies are injected in tests."""
 from __future__ import annotations
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import Enum
 import hashlib
 import os
@@ -32,6 +32,7 @@ class LaunchStatus(Enum):
     REGISTRY_UNAVAILABLE = "registry_unavailable"
     UNHEALTHY = "unhealthy"
     BROWSER_FAILED = "browser_failed"
+    NOT_OWNED = "not_owned"
 
 
 class State(Enum):
@@ -48,6 +49,8 @@ class LaunchResult:
     url: str | None
     message: str
     pid: int | None
+    created: bool = False
+    instance_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -124,6 +127,7 @@ MESSAGES = {
     LaunchStatus.REGISTRY_UNAVAILABLE: "ToolVault: Registry недоступен",
     LaunchStatus.UNHEALTHY: "ToolVault: Registry недоступен",
     LaunchStatus.BROWSER_FAILED: "ToolVault: не удалось открыть браузер",
+    LaunchStatus.NOT_OWNED: "ToolVault: выбранный экземпляр уже закрыт или заменён",
 }
 
 
@@ -139,6 +143,7 @@ class NativeLauncherAdapter:
         self.ready_timeout = ready_timeout
         self._state = State.IDLE
         self._child = self._guard = None
+        self._instance_id = None
         self._port = self._fingerprint = None
         self._last_open = float("-inf")
         self._lock = threading.Lock()
@@ -152,7 +157,8 @@ class NativeLauncherAdapter:
 
     def _result(self, status, *, verified=False):
         return LaunchResult(status, f"http://127.0.0.1:{self._port}/" if verified else None,
-                            MESSAGES[status], self._child.pid if verified and self._child else None)
+                            MESSAGES[status], self._child.pid if verified and self._child else None,
+                            instance_id=self._instance_id if verified else None)
 
     def open_catalog(self):
         if not self._lock.acquire(blocking=False):
@@ -167,6 +173,7 @@ class NativeLauncherAdapter:
                 self._guard = JobGuard()  # owned cleanup exists before spawn
                 argv = [str(executable), "-I", "-B", "-X", "utf8", str(root / "toolvault/maya_native/server_entry.py"),
                         "--store-root", str(store), "--store-id", self.config.store_id]
+                self._instance_id = secrets.token_hex(16)
                 self._child = self.spawn(argv, cwd=str(root), env=minimal_environment(), guard=self._guard)
                 nonce = secrets.token_hex(16)
                 self._child.stdin.write(nonce.encode("ascii") + b"\n")
@@ -177,7 +184,7 @@ class NativeLauncherAdapter:
                 if self._cancel.is_set():
                     raise _LaunchError(LaunchStatus.CLOSED)
                 self._state = State.READY
-                return self._open_browser(LaunchStatus.READY)
+                return replace(self._open_browser(LaunchStatus.READY), created=True)
             except _LaunchError as exc:
                 status = exc.status
             except identity.IdentityError as exc:
@@ -313,13 +320,18 @@ class NativeLauncherAdapter:
             child.close_handle()
         self._threads.clear()
         self._child = self._guard = self._port = None
+        self._instance_id = None
         self._last_open = float("-inf")
 
-    def close_catalog(self):
-        self._cancel.set()
+    def close_catalog(self, expected_instance_id=None):
+        if expected_instance_id is None:
+            self._cancel.set()
         if not self._lock.acquire(timeout=10):
             return self._result(LaunchStatus.BUSY)
         try:
+            if expected_instance_id is not None and expected_instance_id != self._instance_id:
+                return self._result(LaunchStatus.NOT_OWNED)
+            self._cancel.set()
             self._state = State.STOPPING
             try:
                 self._cleanup()

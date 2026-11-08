@@ -125,8 +125,9 @@ class LocalPanelQtTests(unittest.TestCase):
         cmds.pluginInfo = lambda *args, **kw: False
         maya.cmds, maya.OpenMayaUI = cmds, omui
         shelf = types.ModuleType("toolvault.maya_native.maya_shelf")
-        shelf.open_catalog = Mock(return_value=LaunchResult(LaunchStatus.READY, None, "offline fixture", None))
+        shelf.open_catalog = Mock(return_value=LaunchResult(LaunchStatus.READY, None, "offline fixture", None, created=True, instance_id="a" * 32))
         shelf.close_catalog = Mock(return_value=LaunchResult(LaunchStatus.CLOSED, None, "offline closed", None))
+        shelf.close_owned_catalog = shelf.close_catalog
         modules = {"maya": maya, "maya.cmds": cmds, "maya.OpenMayaUI": omui,
                    "toolvault.maya_native.maya_shelf": shelf}
         with tempfile.TemporaryDirectory() as directory, patch.dict(sys.modules, modules):
@@ -192,6 +193,25 @@ class LocalPanelQtTests(unittest.TestCase):
                     panel.invoke(tool_id)
                 with self.assertRaises(ValueError):
                     panel.invoke("0" * 64)
+                shelf.open_catalog.return_value = LaunchResult(LaunchStatus.BROWSER_FAILED, None, "new child/browser failed", None, created=True, instance_id="b" * 32)
+                widget.open_registry()
+                self.assertTrue(widget._owns_catalog)
+                before = shelf.close_catalog.call_count
+                panel.close()
+                self.assertEqual(shelf.close_catalog.call_count, before + 1)
+                shelf.close_owned_catalog.assert_called_with("b" * 32)
+                widget = panel.show(base / "state")
+                widget.open_registry()
+                self.assertEqual(widget._catalog_instance, "b" * 32)
+                shelf.close_catalog.return_value = LaunchResult(LaunchStatus.NOT_OWNED, None, "old child replaced", None)
+                panel.close()
+                self.assertIsNone(panel._panel)
+                self.assertFalse(widget._owns_catalog)
+                shelf.close_owned_catalog.assert_called_with("b" * 32)
+                widget = panel.show(base / "state")
+                shelf.open_catalog.return_value = LaunchResult(LaunchStatus.BROWSER_FAILED, None, "preexisting/browser failed", None)
+                widget.open_registry()
+                self.assertFalse(widget._owns_catalog)
                 shelf.open_catalog.return_value = LaunchResult(LaunchStatus.FOCUSED, None, "preexisting", None)
                 widget.open_registry()
                 self.assertFalse(widget._owns_catalog)

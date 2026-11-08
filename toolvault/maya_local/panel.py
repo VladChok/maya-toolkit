@@ -133,6 +133,7 @@ def show(profile_dir=None):
             self.tools = []
             self.current = None
             self._owns_catalog = False
+            self._catalog_instance = None
             self.version = version
             self.setStyleSheet("""
                 QDialog {background:#14171b;color:#edf1f5;}
@@ -235,9 +236,11 @@ def show(profile_dir=None):
             try:
                 from toolvault.maya_native.maya_shelf import open_catalog
                 result = open_catalog()
-                from toolvault.maya_native.launcher import LaunchStatus
-                if result.status == LaunchStatus.READY:
+                if result.created:
+                    if not result.instance_id:
+                        raise RuntimeError("ToolVault created catalog without an ownership identity")
                     self._owns_catalog = True
+                    self._catalog_instance = result.instance_id
                 self.result.setPlainText(result.message)
             except Exception as error:
                 self.fail(error)
@@ -245,12 +248,13 @@ def show(profile_dir=None):
         def _close_owned_catalog(self):
             if self._owns_catalog:
                 try:
-                    from toolvault.maya_native.maya_shelf import close_catalog
+                    from toolvault.maya_native.maya_shelf import close_owned_catalog
                     from toolvault.maya_native.launcher import LaunchStatus
-                    result = close_catalog()
-                    if result.status != LaunchStatus.CLOSED:
+                    result = close_owned_catalog(self._catalog_instance)
+                    if result.status not in {LaunchStatus.CLOSED, LaunchStatus.NOT_OWNED}:
                         raise RuntimeError("ToolVault owned catalog cleanup failed: " + result.message)
                     self._owns_catalog = False
+                    self._catalog_instance = None
                 except Exception as error:
                     self.fail(error)
                     print("ToolVault: owned catalog cleanup failed; panel remains open")
