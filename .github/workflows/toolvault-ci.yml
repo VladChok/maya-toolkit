@@ -1,5 +1,6 @@
-# ToolVault W3 minimal CI: synthetic-only regression gate. Read-only permissions, pinned actions and
-# dependencies, no secrets, no deployment, no live intake. Results are evidence for review, not a release.
+# ToolVault V1 offline regression gate: disposable test roots and isolated state only.
+# Read-only permissions, pinned actions/dependencies; no Maya runtime, profile install or deployment.
+# Native Linux PASS includes explicit unsupported-Windows assertions, not Windows Job Object proof.
 name: toolvault-ci
 
 on:
@@ -11,6 +12,7 @@ on:
       - "codex/toolvault-c4-i0-foundation"
       - "codex/toolvault-c4-i0-1-hardening"
       - "codex/toolvault-c4-i0-2-contract-closure"
+      - "codex/toolvault-v1-completion"
   workflow_dispatch:
 
 permissions:
@@ -24,6 +26,8 @@ env:
   PYTHONDONTWRITEBYTECODE: "1"
   PYTHONIOENCODING: "utf-8"
   PLAYWRIGHT_VERSION: "1.56.0"
+  PYSIDE6_VERSION: "6.11.2"
+  QT_QPA_PLATFORM: "offscreen"
 
 jobs:
   linux:
@@ -40,16 +44,16 @@ jobs:
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af  # v4.1.0
         with:
           node-version: "22"
-      - name: Install pinned Playwright and Chromium
+      - name: Install pinned Playwright, Qt and Chromium
         run: |
-          python -m pip install "playwright==${PLAYWRIGHT_VERSION}"
+          python -m pip install "playwright==${PLAYWRIGHT_VERSION}" "PySide6==${PYSIDE6_VERSION}"
           python -m playwright install --with-deps chromium
       - name: Gate - fixture byte integrity and preview HTTP 200
         run: python -B tools/ci/toolvault_ci_gate.py fixtures --out gate-linux-fixtures.json
       - name: Gate - static routes, aliases, empty query, read-only, 503
         run: python -B tools/ci/toolvault_ci_gate.py http --out gate-linux-http.json
-      - name: Gate - full Python suite (versioned required-test inventory; only the 32 Windows-only tests may skip)
-        run: python -B tools/ci/toolvault_ci_gate.py suite --platform linux --out gate-linux-suite.json
+      - name: Gate - full offline V1 suite (v6 inventory; only the original 32 Windows-only tests may skip)
+        run: python -B tools/ci/toolvault_ci_gate.py suite --platform linux --inventory tools/ci/toolvault_required_tests.v6.json --out gate-linux-suite.json
       - name: P12 JavaScript tests
         run: node --test tests/js/registry-ui-adapter/request-controller.test.mjs tests/js/registry-ui-adapter/view-models.test.mjs
       - name: Upload gate records
@@ -77,9 +81,9 @@ jobs:
       - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af  # v4.1.0
         with:
           node-version: "22"
-      - name: Install pinned Playwright and Chromium
+      - name: Install pinned Playwright, Qt and Chromium
         run: |
-          python -m pip install "playwright==$env:PLAYWRIGHT_VERSION"
+          python -m pip install "playwright==$env:PLAYWRIGHT_VERSION" "PySide6==$env:PYSIDE6_VERSION"
           python -m playwright install chromium
       - name: Gate - fixture bytes preserved with core.autocrlf=true, preview HTTP 200
         run: python -B tools/ci/toolvault_ci_gate.py fixtures --require-autocrlf --out gate-windows-fixtures.json
@@ -87,8 +91,8 @@ jobs:
         run: python -B tools/ci/toolvault_ci_gate.py windows-only --out gate-windows-only.json
       - name: Gate - static routes, aliases, empty query, read-only, 503
         run: python -B tools/ci/toolvault_ci_gate.py http --out gate-windows-http.json
-      - name: Gate - full Python suite (versioned required-test inventory; no skips allowed)
-        run: python -B tools/ci/toolvault_ci_gate.py suite --platform windows --out gate-windows-suite.json
+      - name: Gate - full offline V1 suite (v6 inventory; no skips allowed)
+        run: python -B tools/ci/toolvault_ci_gate.py suite --platform windows --inventory tools/ci/toolvault_required_tests.v6.json --out gate-windows-suite.json
       - name: P12 JavaScript tests
         run: node --test tests/js/registry-ui-adapter/request-controller.test.mjs tests/js/registry-ui-adapter/view-models.test.mjs
       - name: Upload gate records
