@@ -1,0 +1,8 @@
+{
+  "name": "MEL version probe",
+  "category": "Test fixtures",
+  "description": "Read Maya version and print TOOLVAULT_MEL_PROBE_OK. No scene or preference writes. MEL requires manual source review; authored for the isolated runtime gate, execution NOT_RUN.",
+  "dependencies": [],
+  "maya_min": "2026.3",
+  "maya_max": "2026.3"
+}

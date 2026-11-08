@@ -1,0 +1,8 @@
+{
+  "name": "Python version probe",
+  "category": "Test fixtures",
+  "description": "Read Maya version and print TOOLVAULT_PYTHON_PROBE_OK. No scene or preference writes. Authored for the isolated runtime gate; Maya execution remains NOT_RUN.",
+  "dependencies": ["python:maya"],
+  "maya_min": "2026.3",
+  "maya_max": "2026.3"
+}
