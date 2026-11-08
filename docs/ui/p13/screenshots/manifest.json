@@ -1,0 +1,25 @@
+{
+  "origin": "actual local Qt/native widget captures over synthetic inert fixtures",
+  "images": [
+    {
+      "file": "managed-library-desktop.png",
+      "sha256": "c4bfd113876369ca60b2ff25b96371e0035192d118b2f0a4549f44ab50e6856f"
+    },
+    {
+      "file": "managed-library-final.png",
+      "sha256": "52014e180093eed384cb196ee1ab7af0138a450bd0665cb1969fcc4b314b3d21"
+    },
+    {
+      "file": "managed-version-history.png",
+      "sha256": "0f861006f113245dd136dfc59484c87f5c77f3fd9158a40c31a51779d781bf06"
+    },
+    {
+      "file": "native-package-preview.png",
+      "sha256": "a51474ef18d5a2ce98fa063813fb7de450fba3a6af6a144c500746d75108f3a7"
+    },
+    {
+      "file": "native-update-compare.png",
+      "sha256": "bc666d80c48464465304dfcfaa8be904b6e4010d0b9c76e9fe2aea5c1a678d41"
+    }
+  ]
+}
