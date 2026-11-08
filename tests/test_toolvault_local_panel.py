@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
 import types
 import unittest
 from unittest.mock import Mock, patch
@@ -73,26 +74,20 @@ class LocalPanelBoundaryTests(unittest.TestCase):
             self.assertFalse(marker.exists())
 
     def test_executor_refuses_non_main_thread_before_source(self):
-        maya = types.ModuleType("maya")
-        utils = types.ModuleType("maya.utils")
-        utils.isMainThread = lambda: False
-        maya.utils = utils
-        with patch.dict(sys.modules, {"maya": maya, "maya.utils": utils}):
+        with patch.object(panel, "is_gui_thread", return_value=False):
             with self.assertRaisesRegex(RuntimeError, "main thread"):
                 panel.execute_source("python", "raise AssertionError('must not execute')", "test.py")
 
     def test_executor_uses_captured_python_and_mel_text(self):
         maya = types.ModuleType("maya")
-        utils = types.ModuleType("maya.utils")
-        utils.isMainThread = lambda: True
         mel = types.ModuleType("maya.mel")
         mel.eval = Mock(return_value=None)
-        maya.utils, maya.mel = utils, mel
+        maya.mel = mel
         with tempfile.TemporaryDirectory() as directory:
             marker = Path(directory) / "marker"
             filename = str(Path(directory) / "approved.py")
             source = "from pathlib import Path\nPath(" + repr(str(marker)) + ").write_text(__file__)"
-            with patch.dict(sys.modules, {"maya": maya, "maya.utils": utils, "maya.mel": mel}):
+            with patch.dict(sys.modules, {"maya": maya, "maya.mel": mel}), patch.object(panel, "is_gui_thread", return_value=True):
                 panel.execute_source("python", source, filename)
                 self.assertEqual(marker.read_text(), filename)
                 panel.execute_source("mel", "print(\"captured\");", "approved.mel")
@@ -109,18 +104,30 @@ class LocalPanelQtTests(unittest.TestCase):
         from PySide6 import QtCore, QtWidgets
         from shiboken6 import isValid
         self.__class__.app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        self.assertTrue(panel.is_gui_thread())
+        worker_observations = []
+        def worker():
+            worker_observations.append(panel.is_gui_thread())
+            try:
+                panel.show()
+            except RuntimeError as error:
+                worker_observations.append(str(error))
+        thread = threading.Thread(target=worker)
+        thread.start()
+        thread.join(5)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(worker_observations, [False, "Open ToolVault on Maya's GUI main thread"])
         from toolvault.maya_native.launcher import LaunchResult, LaunchStatus
         maya = types.ModuleType("maya")
-        cmds, utils, omui = (types.ModuleType("maya." + name) for name in ("cmds", "utils", "OpenMayaUI"))
-        utils.isMainThread = lambda: True
+        cmds, omui = (types.ModuleType("maya." + name) for name in ("cmds", "OpenMayaUI"))
         omui.MQtUtil = types.SimpleNamespace(mainWindow=lambda: None)
         cmds.about = lambda **kw: {"majorVersion": "2026", "minorVersion": "3", "patchVersion": "0"}[next(iter(kw))]
         cmds.pluginInfo = lambda *args, **kw: False
-        maya.cmds, maya.utils, maya.OpenMayaUI = cmds, utils, omui
+        maya.cmds, maya.OpenMayaUI = cmds, omui
         shelf = types.ModuleType("toolvault.maya_native.maya_shelf")
         shelf.open_catalog = Mock(return_value=LaunchResult(LaunchStatus.READY, None, "offline fixture", None))
         shelf.close_catalog = Mock(return_value=LaunchResult(LaunchStatus.CLOSED, None, "offline closed", None))
-        modules = {"maya": maya, "maya.cmds": cmds, "maya.utils": utils, "maya.OpenMayaUI": omui,
+        modules = {"maya": maya, "maya.cmds": cmds, "maya.OpenMayaUI": omui,
                    "toolvault.maya_native.maya_shelf": shelf}
         with tempfile.TemporaryDirectory() as directory, patch.dict(sys.modules, modules):
             base = Path(directory)

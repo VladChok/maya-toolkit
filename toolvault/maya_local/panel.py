@@ -63,8 +63,7 @@ def available_dependencies(dependencies, cmds):
 
 def execute_source(language, source, filename):
     """Called only after LocalLibrary validates the selected approval snapshot."""
-    import maya.utils
-    if not maya.utils.isMainThread():
+    if not is_gui_thread():
         raise RuntimeError("ToolVault execution requires Maya's main thread")
     if language == "python":
         scope = {"__name__": "__main__", "__file__": filename}
@@ -76,6 +75,14 @@ def execute_source(language, source, filename):
             print(result)
     else:
         raise ValueError("Unsupported tool language")
+
+
+def is_gui_thread():
+    """Use the documented Qt application/thread boundary; no Maya utility hook."""
+    from PySide6 import QtCore, QtWidgets
+    app = QtCore.QCoreApplication.instance()
+    return (isinstance(app, QtWidgets.QApplication) and
+            app.thread() == QtCore.QThread.currentThread())
 
 
 def close():
@@ -95,6 +102,8 @@ def show(profile_dir=None):
     global _panel
     from PySide6 import QtCore, QtGui, QtWidgets
     from shiboken6 import wrapInstance, isValid
+    if not is_gui_thread():
+        raise RuntimeError("Open ToolVault on Maya's GUI main thread")
     import maya.cmds as cmds
     import maya.OpenMayaUI as omui
     from toolvault.core.local_library import LocalLibrary
