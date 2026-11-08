@@ -8,6 +8,8 @@ Use the exact reviewed commit of `codex/toolvault-v1-completion`. It combines Na
 
 The panel uses Maya's bundled Python 3, `maya.cmds`, `maya.mel`, `maya.OpenMayaUI`, PySide6 and shiboken6. Do not pip-install alternate Qt packages into Maya. Ordinary CPython unit tests, offscreen Qt tests and browser tests are not Maya compatibility evidence.
 
+The candidate also corrects the dormant Native `.mod` condition to `MAYAVERSION:2026`, matching [Autodesk's module description syntax](https://help.autodesk.com/cloudhelp/2026/CHS/Maya-DEVHELP/files/Distributing-Maya-Plug-ins/DistributingUsingModules/Maya_DEVHELP_Distributing_Maya_Plug_ins_DistributingUsingModules_ModuleDescriptionFiles_html.html). The file is not installed by this work; actual module loading remains a separate runtime check.
+
 PR [#2](https://github.com/VladChok/maya-toolkit/pull/2) was inspected as a source reference only. At this audit it is open Draft, base `main` `ef08c952affb1ed90a236ccdf4fe995775ed54b1`, head `codex/toolvault-v1-i1-2-inspector` `2d12d361726f7fb79c6255a7372b59eff2c59f01`, 30 commits and 564 changed files. Its description explicitly separates synthetic Inspector acceptance from the cumulative full-stack gate. It was not merged as a unit.
 
 ## Manual isolated setup after authorization
