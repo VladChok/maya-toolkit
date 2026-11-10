@@ -3,3 +3,4 @@ scripts/**/*.py text eol=lf
 tests/**/*.py text eol=lf
 tests/evidence/*.json text eol=lf
 skills/**/SKILL.md text eol=lf
+tools/code_mode_vendor/process_tree.py -text
