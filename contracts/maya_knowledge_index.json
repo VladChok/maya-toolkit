@@ -422,6 +422,22 @@
         "visual_qa": "NOT_VERIFIED",
         "production": "NOT_READY"
       }
+    },
+    {
+      "id": "MAYA-029",
+      "name": "FORGE Code Mode P01",
+      "status": "EXPERIMENTAL_PRODUCTION_HOLD",
+      "verified": 0,
+      "maya_verified": false,
+      "source_path": "scripts/maya_toolkit/code_mode",
+      "card_path": "docs/tools/MAYA-029-code-mode-p01.md",
+      "tests": [
+        "tests/test_code_mode.py",
+        "tests/test_code_mode_containment.py"
+      ],
+      "skill_path": "skills/maya-agent-inspector/SKILL.md",
+      "validation_evidence": "docs/architecture/forge/code-mode-p01/BENCHMARK.md",
+      "notes": "Local mock/native-copy QA evidence only; independent FRIDAY acceptance pending; production Bridge unchanged."
     }
   ],
   "orchestrators": [
