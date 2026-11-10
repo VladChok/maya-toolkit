@@ -1,0 +1,2 @@
+# Optional ordinary-CPython benchmark dependency. NEVER install into Maya.
+tiktoken==0.12.0

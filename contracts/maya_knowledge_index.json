@@ -437,7 +437,24 @@
       ],
       "skill_path": "skills/maya-agent-inspector/SKILL.md",
       "validation_evidence": "docs/architecture/forge/code-mode-p01/BENCHMARK.md",
-      "notes": "Local mock/native-copy QA evidence only; independent FRIDAY acceptance pending; production Bridge unchanged."
+      "notes": "Local mock/native-copy QA evidence only; independent FRIDAY acceptance pending; production Bridge unchanged.",
+      "p02": {
+        "status": "EXPERIMENTAL_PRODUCTION_HOLD",
+        "verified": 0,
+        "source_path": "scripts/maya_toolkit/code_mode/p02",
+        "tests": [
+          "tests/test_code_mode_p02.py",
+          "tools/code_mode_p02_rpc_qa.py",
+          "tools/code_mode_p02_qa.py"
+        ],
+        "architecture": "docs/architecture/forge/code-mode-p02/ARCHITECTURE.md",
+        "benchmark": "docs/architecture/forge/code-mode-p02/BENCHMARK.md",
+        "limitations": [
+          "installed geometry RPC unavailable",
+          "actual Codex context NOT_MEASURED",
+          "FRIDAY review pending"
+        ]
+      }
     }
   ],
   "orchestrators": [

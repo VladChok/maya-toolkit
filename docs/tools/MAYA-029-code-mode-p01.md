@@ -11,3 +11,7 @@ Scene Inspector объединяет paths/types и polygon counts. UV Inspector
 Maya адаптер вызывается только в основном потоке. CLI QA создаёт собственный mayapy и файловую копию; нельзя запускать fixture runner в рабочей Maya. Mock/recorded stdio не являются live Maya. `complete=true` относится к P01 контракту, а не полной технической или художественной приёмке.
 
 Codex guidance: существующий `skills/maya-agent-inspector/SKILL.md` направляет к этому card; отдельный installer/skill runtime не добавлен. Независимая приёмка FRIDAY остаётся обязательной.
+
+## P02 experimental continuation
+
+P01 получил FRIDAY ACCEPT_WITH_LIMITS. Для bounded reducers/dependencies, compact summaries, session-bound selective details и нового benchmark см. [P02 architecture](../architecture/forge/code-mode-p02/ARCHITECTURE.md), [запуск/rollback](../architecture/forge/code-mode-p02/CONNECT-ROLLBACK.md) и [измерения](../architecture/forge/code-mode-p02/BENCHMARK.md). Implementation: `code_mode/p02`; tests: `tests/test_code_mode_p02.py`. P02 остаётся PRODUCTION HOLD и не активирует installed Bridge.
