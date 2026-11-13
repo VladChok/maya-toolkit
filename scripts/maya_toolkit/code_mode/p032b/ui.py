@@ -29,11 +29,14 @@ def attestation(cfg):
         loaded_plugins=sorted(cmds.pluginInfo(query=True, listPlugins=True) or []),
         modules=sorted(cmds.moduleInfo(listModules=True) or []),
         default_port_option=cmds.optionVar(query="commandportOpenByDefault"),
+        startup_scripts_enabled=cmds.optionVar(query="SafeModeExecUserSetupScript"),
+        startup_hash_check=cmds.optionVar(query="SafeModeUserSetupHashOption"),
         production_bridge_imported="mesh_scout_maya" in sys.modules)
     (out / "runtime.json").write_text(json.dumps(facts, indent=2))
     if (facts["api"] != 20260300 or not facts["site_guard"] or not facts["profile_owned"]
         or not facts["command_port_module"] or facts["ports"] or facts["production_bridge_imported"]
-        or facts["default_port_option"] != 0 or cmds.about(batch=True)):
+        or facts["default_port_option"] != 0 or facts["startup_scripts_enabled"] != 0
+        or facts["startup_hash_check"] != 1 or cmds.about(batch=True)):
         raise RuntimeError("DISPOSABLE_ENVIRONMENT_UNCONFIRMED")
 
 

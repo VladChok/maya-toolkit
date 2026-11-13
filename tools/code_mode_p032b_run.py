@@ -43,7 +43,8 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     for name in ("profile/2026/prefs", "temp", "workspace", "bridge-copy"):
         (out / name).mkdir(parents=True)
     (out / "profile/2026/prefs/userPrefs.mel").write_text(
-        'optionVar -version 3;\noptionVar -cat "Applications" -iv "commandportOpenByDefault" 0;\n')
+        'optionVar -version 3;\noptionVar -cat "Applications" -iv "commandportOpenByDefault" 0;\n'
+        'optionVar -cat "Security" -iv "SafeModeExecUserSetupScript" 0;\n')
     for name, pin in BRIDGE_PINS.items():
         if sha(bridge_source / name) != pin:
             raise RuntimeError("BRIDGE_PIN_CHANGED")

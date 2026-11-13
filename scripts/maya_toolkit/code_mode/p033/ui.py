@@ -198,6 +198,11 @@ class WireHost(StableHost):
         # A real A -> untitled -> A sequence, outside both preservation intervals.
         cmds.file(new=True, force=True)
         cmds.file(str(self.scene_file), open=True, force=True, executeScriptNodes=False, prompt=False)
+        if self.plugin_node and not cmds.objExists(self.plugin_node+".payload"):
+            # Autodesk's solver is non-storable. Rebuild only that test fixture,
+            # between the two read-only intervals, and record the discontinuity.
+            self.setup_plugin(cmds)
+            self.log("fixture_plugin_recreated_between_intervals")
         self.initial = self.oracle()
         self.save("reopen-before.json", self.initial)
         self.baseline()
