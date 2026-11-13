@@ -1,0 +1,87 @@
+"""Observe the existing original dispatcher and record full fixture-oracle changes."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+from ..p031.reconciliation import digest
+from ..p032.ui_qa import HostQA
+from .changes import first_changes
+
+_owner = None
+
+
+def attestation(cfg):
+    import maya.cmds as cmds
+    import maya.app.general.CommandPort as port
+    import sitecustomize
+    out, stage = Path(cfg["output"]).resolve(), Path(cfg["stage"]).resolve()
+    facts = dict(
+        pid=os.getpid(), api=cmds.about(apiVersion=True), profile_owned=
+        Path(cmds.internalVar(userAppDir=True)).resolve() == out / "profile",
+        command_port_module=Path(port.__file__).resolve() == stage /
+        "Python/Lib/site-packages/maya/app/general/CommandPort.py",
+        site_guard=sitecustomize.FORGE_BIND_GUARD and Path(sitecustomize.__file__).resolve()
+        == stage / "Python/Lib/sitecustomize.py",
+        ports=cmds.commandPort(listPorts=True) or [],
+        loaded_plugins=sorted(cmds.pluginInfo(query=True, listPlugins=True) or []),
+        modules=sorted(cmds.moduleInfo(listModules=True) or []),
+        default_port_option=cmds.optionVar(query="commandportOpenByDefault"),
+        production_bridge_imported="mesh_scout_maya" in sys.modules)
+    (out / "runtime.json").write_text(json.dumps(facts, indent=2))
+    if (facts["api"] != 20260300 or not facts["site_guard"] or not facts["profile_owned"]
+        or not facts["command_port_module"] or facts["ports"] or facts["production_bridge_imported"]
+        or facts["default_port_option"] != 0 or cmds.about(batch=True)):
+        raise RuntimeError("DISPOSABLE_ENVIRONMENT_UNCONFIRMED")
+
+
+class StableHost(HostQA):
+    def __init__(self, request):
+        self.previous_oracle = None
+        self.reported_changes = 0
+        self.settle_samples = 0
+        super().__init__(request)
+
+    def setup(self):
+        attestation(self.cfg)
+        super().setup()
+        # Parent setup can be longer than actual QA, especially with a cold UI.
+        # The launcher enforces a separate wall-clock deadline from process birth.
+        self.started = time.monotonic()
+        self.deadline = self.started + 45
+
+    def oracle(self):
+        value = super().oracle()
+        if self.previous_oracle is not None and value != self.previous_oracle:
+            self.reported_changes += 1
+            if self.reported_changes <= 12:
+                self.log("oracle_difference", phase=self.phase,
+                         before=digest(self.previous_oracle), after=digest(value),
+                         paths=first_changes(self.previous_oracle, value))
+        self.previous_oracle = value
+        return value
+
+    def start_requests(self):
+        # Observe separate original timer ticks. Only start the protected interval
+        # after three equal complete snapshots. No new baseline during a run.
+        ticks = self.bridge._STATE["ticks"]
+        if ticks == getattr(self, "sampled_tick", None):
+            return
+        self.sampled_tick = ticks
+        value = self.oracle()
+        key = digest(value)
+        self.settle_samples = self.settle_samples + 1 if key == getattr(self, "sample_hash", None) else 1
+        self.sample_hash = key
+        self.log("settle_sample", ticks=ticks, equal_samples=self.settle_samples, fingerprint=key)
+        if self.settle_samples >= 3:
+            super().start_requests()
+
+
+def start(request):
+    from PySide6 import QtCore
+    def begin():
+        global _owner
+        _owner = StableHost(request)
+    QtCore.QTimer.singleShot(1500, begin)

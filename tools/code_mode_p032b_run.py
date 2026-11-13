@@ -1,0 +1,127 @@
+"""Launch only the pinned, privately staged Maya UI in a pre-established job."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import time
+
+from code_mode_p032a_launch import Tree, maya_pids, listeners
+from code_mode_p032b_stage import probe, private_environment, sha
+
+ROOT = Path(__file__).resolve().parents[1]
+BRIDGE_PINS = {
+    "mesh_scout_maya.py": "e151c3a76b83e3fc14a85deded3e0912148639b0e1646d72dc2a9bf0b3ff240c",
+    "mesh_scout_receiver.py": "9af1b72303ab24109cd1cf789b897e766aaca4eafe83ec4124fabee8a967e479",
+    "mesh_scout_recovery.py": "14623a725cca01ecced315fd15b2cf2875f10b8a11c20a101457db1a904e61ca",
+}
+
+
+def save(path, value):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(path)
+
+
+def owned_worker(stage, out):
+    if sys.stdin.buffer.readline(32) != b"CONTAINED_GO\n":
+        raise RuntimeError("JOB_REQUIRED")
+    process = subprocess.Popen([str(stage / "bin/maya.exe"), "-noAutoloadPlugins",
+                                "-proj", str(out / "workspace"), "-log", str(out / "maya.log"),
+                                "-script", str(out / "bootstrap.mel")], cwd=out / "workspace",
+                               env=private_environment(stage, out), creationflags=subprocess.CREATE_NO_WINDOW)
+    save(out / "GO.json", dict(child_pid=process.pid))
+    return process.wait()
+
+
+def run(stage, out, bridge_source, mode):
+    out.mkdir(parents=True, exist_ok=False)
+    proof = probe(stage, out / "pre-gui")
+    save(out / "pre-gui.json", proof)
+    for name in ("profile/2026/prefs", "temp", "workspace", "bridge-copy"):
+        (out / name).mkdir(parents=True)
+    (out / "profile/2026/prefs/userPrefs.mel").write_text(
+        'optionVar -version 3;\noptionVar -cat "Applications" -iv "commandportOpenByDefault" 0;\n')
+    for name, pin in BRIDGE_PINS.items():
+        if sha(bridge_source / name) != pin:
+            raise RuntimeError("BRIDGE_PIN_CHANGED")
+        shutil.copyfile(bridge_source / name, out / "bridge-copy" / name)
+    cfg = dict(output=str(out), stage=str(stage), bridge_copy=str(out / "bridge-copy"))
+    save(out / "request.json", cfg)
+    module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui"}[mode]
+    code = ("import sys; sys.path.insert(0," + repr(str(ROOT / "scripts")) +
+            "); from maya_toolkit.code_mode." + module + " import start; start(" +
+            repr(str(out / "request.json")) + ")")
+    (out / "bootstrap.mel").write_text("python(" + json.dumps(code) + ");\n")
+    peers = maya_pids()
+    peer_listeners = listeners(peers)
+    pid = tree = process = None
+    samples, reason = [], None
+    try:
+        with (out / "process.log").open("xb") as log:
+            process = subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
+                                        "--stage", str(stage), "--output", str(out), "--owned-worker"],
+                                       stdin=subprocess.PIPE, stdout=log, stderr=log,
+                                       creationflags=subprocess.CREATE_NO_WINDOW)
+            tree = Tree(process, memory_limit=8 * 1024**3, process_limit=8)
+            process.stdin.write(b"CONTAINED_GO\n")
+            process.stdin.close()
+            end = time.monotonic() + 300
+            while process.poll() is None:
+                if time.monotonic() > end:
+                    reason = "GUI_DEADLINE"
+                    break
+                if not pid and (out / "GO.json").exists():
+                    pid = json.loads((out / "GO.json").read_text())["child_pid"]
+                if pid:
+                    observed = listeners([pid])
+                    samples.append(dict(t=time.monotonic(), listeners=observed))
+                    allowed = None
+                    if mode != "queue" and (out / "p04-port.json").is_file():
+                        allowed = json.loads((out / "p04-port.json").read_text())["port"]
+                    if any(line.split()[1] != f"127.0.0.1:{allowed}" for line in observed):
+                        reason = "UNEXPECTED_OWNED_LISTENER"
+                        break
+                time.sleep(.12)
+    finally:
+        try:
+            if tree:
+                tree.close()
+        finally:
+            if process and process.poll() is None:
+                process.kill()
+                process.wait(timeout=10)
+        deadline = time.monotonic() + 6
+        while pid and pid in maya_pids() and time.monotonic() < deadline:
+            time.sleep(.1)
+        result_path = out / "ui-result.json"
+        child = json.loads(result_path.read_text()) if result_path.is_file() else {}
+        after = maya_pids()
+        receipt = dict(mode=mode, child_status=child.get("status"), returncode=process.returncode if process else None,
+                       reason=reason or child.get("error"), owned_pid=pid, child_gone=bool(pid and pid not in after),
+                       peers_preserved=set(peers).issubset(after), peer_listeners_preserved=listeners(peers) == peer_listeners,
+                       pins_preserved=all(sha(bridge_source / n) == pin for n,pin in BRIDGE_PINS.items()),
+                       job_processes=8, job_gib=8, samples=len(samples), production="HOLD")
+        receipt["status"] = "PASS" if (not receipt["reason"] and child.get("status") == "PASS"
+            and receipt["returncode"] == 0 and all(receipt[k] for k in ("child_gone", "peers_preserved",
+            "peer_listeners_preserved", "pins_preserved")) and samples) else "HOLD"
+        save(out / "launch.json", receipt)
+        save(out / "listeners.json", samples)
+    print(json.dumps(receipt))
+    return 0 if receipt["status"] == "PASS" else 2
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stage", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--bridge-source", type=Path)
+    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench"), default="queue")
+    parser.add_argument("--owned-worker", action="store_true")
+    args = parser.parse_args()
+    private, output = args.stage.resolve(), args.output.resolve()
+    if args.owned_worker:
+        sys.exit(owned_worker(private, output))
+    sys.exit(run(private, output, args.bridge_source.resolve(), args.mode))
