@@ -68,6 +68,21 @@ class WireHost(StableHost):
             return dict(api=20260300, fixture_only=True, overlap="NOT_CHECKED")
         return {name:self.reader_bridge(name, {}) for name in tools[operation]}
 
+    def open_journal(self):
+        return Journal(self.out / "request-audit.jsonl")
+
+    def configure_host(self, before_bind, bound_port):
+        self.hook = ReadQueueHook(self.original_tick, self.engine)
+        self.bridge._tick = self.hook
+        route_class = BeforeAck if type(self) is WireHost else ReadRoutes
+        routes = route_class(self.engine, self.cached_context, before_bind=before_bind, bound=bound_port)
+        self.owned_routes = routes
+        self.service, origin, token = start_owned(self.out / "p04-copy", routes)
+        self.clients = []
+        for _ in range(2):
+            ticket, principal = routes.issue_client()
+            self.clients.append(OwnedClient(self.service, origin, token, ticket, principal))
+
     def start_requests(self):
         if not self.settled():
             return
@@ -75,12 +90,10 @@ class WireHost(StableHost):
         self.initial = self.oracle()
         self.save("preservation-before.json", self.initial)
         self.reader_bridge = MayaBridge(self.out)
-        self.journal = Journal(self.out / "request-audit.jsonl")
+        self.journal = self.open_journal()
         from ..p031.registry import OPERATIONS
         handlers = {op:(lambda op=op:self.native(op)) for op in OPERATIONS}
         self.engine = Executor(self.journal, self.baseline, handlers, isolated=True)
-        self.hook = ReadQueueHook(self.original_tick, self.engine)
-        self.bridge._tick = self.hook
         import sitecustomize
         def before_bind(server):
             if server.server_address != ("127.0.0.1", 0):
@@ -94,14 +107,7 @@ class WireHost(StableHost):
             port_file = self.out / "p04-port.tmp"
             port_file.write_text(json.dumps(dict(pid=os.getpid(), port=port)))
             port_file.replace(self.out / "p04-port.json")
-        route_class = BeforeAck if type(self) is WireHost else ReadRoutes
-        routes = route_class(self.engine, self.cached_context, before_bind=before_bind, bound=bound_port)
-        self.owned_routes = routes
-        self.service, origin, token = start_owned(self.out / "p04-copy", routes)
-        self.clients = []
-        for _ in range(2):
-            ticket, principal = routes.issue_client()
-            self.clients.append(OwnedClient(self.service, origin, token, ticket, principal))
+        self.configure_host(before_bind, bound_port)
         self.checks = {}
         self.scene_test_requested = threading.Event()
         self.scene_test_done = threading.Event()

@@ -94,7 +94,7 @@ class ReadRoutes:
             reason=row["reason"], checks=row["checks"], preservation=row["preservation"], result=row["result"])
 
 
-def start_owned(directory, routes):
+def start_owned(directory, routes, *, registered=False, bind_observer=None):
     # The disposable test process owns one Service. The original transport's
     # auth, size/JSON checks, concurrency and existing route dispatch stay intact.
     for name in ("adapter", "server"):
@@ -114,7 +114,10 @@ def start_owned(directory, routes):
     def denied_runner(*args):
         raise RuntimeError("HOLD_NO_LOCAL_LEDGER")
     companion = adapter.Companion(EmptyLedger(), denied_runner)
-    companion.read = routes
     token = secrets.token_urlsafe(36)
     origin = "chrome-extension://" + "a" * 32
+    if registered:
+        return server.Service(origin, token, companion, port=0, read_api=routes,
+                              bind_observer=bind_observer), origin, token
+    companion.read = routes
     return server.Service(origin, token, companion, port=0), origin, token

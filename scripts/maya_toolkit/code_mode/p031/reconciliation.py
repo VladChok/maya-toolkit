@@ -131,9 +131,11 @@ class Journal:
 
 
 class Executor:
-    def __init__(self, journal, baseline, handlers, *, isolated=False, clock=time.monotonic):
+    def __init__(self, journal, baseline, handlers, *, isolated=False, clock=time.monotonic,
+                 authorize_dispatch=None):
         self.registry = Registry(isolated=isolated)
         self.journal, self.baseline, self.handlers, self.clock = journal, baseline, dict(handlers), clock
+        self.authorize_dispatch = authorize_dispatch
         self.lock = threading.RLock()
         self.rows, self.queue, self.active, self.held = copy.deepcopy(journal.records), [], None, False
         # Reopening a journal NEVER reconstructs dispatchable queue items.
@@ -243,6 +245,8 @@ class Executor:
                 raise Denied('BASELINE_UNAVAILABLE') from None
             if any(row['request'][k] != v for k, v in before.items()):
                 return self._change(row, 'FAILED', reason='BASELINE_CHANGED_BEFORE_DISPATCH', checks='NOT_RUN')
+            if self.authorize_dispatch is not None and not self.authorize_dispatch(row['request']):
+                return self._change(row, 'FAILED', reason='GRANT_NO_LONGER_VALID', checks='NOT_RUN')
             row = self._change(row, 'RUNNING')  # durable BEFORE invocation
             self.active = request_id
         result, error = None, None

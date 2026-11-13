@@ -10,6 +10,7 @@ from .service import PREFIX, RESERVED, ROUTES
 
 
 class OwnedClient:
+    schema = "forge-native-read/0.1"
     def __init__(self, service, origin, token, ticket, principal):
         self.service, self.origin, self.token, self.ticket = service, origin, token, ticket
         self.principal = principal
@@ -38,7 +39,7 @@ class OwnedClient:
             data = json.loads(raw)
             if response.status != 200:
                 raise Fault(data.get("reason", "RPC_REJECTED"))
-            if data.get("schema") != "forge-native-read/0.1":
+            if data.get("schema") != self.schema:
                 raise Fault("RPC_SCHEMA")
             return data
         except (OSError, http.client.HTTPException, ValueError) as exc:

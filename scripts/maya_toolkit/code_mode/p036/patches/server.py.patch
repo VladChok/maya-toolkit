@@ -1,0 +1,63 @@
+--- a/server.py
++++ b/server.py
+@@ -10,11 +10,17 @@
+ 
+ 
+ class Service:
+-    def __init__(self, origin, token, companion, *, port=17557):
++    def __init__(self, origin, token, companion, *, port=17557, read_api=None, bind_observer=None):
+         require(isinstance(origin, str) and re.fullmatch('chrome-extension://[a-p]{32}', origin), 'HOLD_ORIGIN')
+         require(isinstance(token, str) and re.fullmatch('[A-Za-z0-9_-]{32,128}', token), 'HOLD_AUTH')
+         owner = self
+         self.companion, self.restore = companion, None
++        # Register exactly this ABI once, before the existing listener starts.
++        legacy = ('/v1/forge/status', '/v1/forge/inspect', '/v1/forge/cancel')
++        reads = {}
++        if read_api is not None:
++            require(read_api.api_version == 'forge-read/1', 'HOLD_VERSION')
++            reads = {'/v1/forge/read/' + name: name for name in ('context', 'submit', 'status', 'cancel')}
+ 
+         class Handler(BaseHTTPRequestHandler):
+             def log_message(self, *_):
+@@ -25,7 +31,7 @@
+                 self.connection.settimeout(3)
+ 
+             def reply(self, code, value):
+-                raw = json.dumps(value, ensure_ascii=True).encode()
++                raw = json.dumps(value, ensure_ascii=True, separators=(',', ':')).encode()
+                 self.send_response(code)
+                 if self.headers.get('Origin') == origin:
+                     self.send_header('Access-Control-Allow-Origin', origin)
+@@ -53,7 +59,7 @@
+                             and self.headers.get_all('Origin') == [origin]
+                             and len(self.headers.get_all('Authorization', [])) == 1
+                             and hmac.compare_digest(self.headers['Authorization'], 'Bearer ' + token), 'HOLD_AUTH')
+-                    require(self.path in ('/v1/forge/status', '/v1/forge/inspect', '/v1/forge/cancel'), 'HOLD_OPERATION')
++                    require(self.path in legacy or self.path in reads, 'HOLD_OPERATION')
+                     require(not self.headers.get('Transfer-Encoding') and len(self.headers.get_all('Content-Length', [])) == 1
+                             and self.headers.get_all('Content-Type') == ['application/json'], 'HOLD_BODY')
+                     size = int(self.headers['Content-Length'])
+@@ -61,7 +67,10 @@
+                     raw = self.rfile.read(size)
+                     require(len(raw) == size, 'HOLD_BODY')
+                     request = strict_json(raw)
+-                    reply = companion.handle(self.path.rsplit('/', 1)[1], request)
++                    if self.path in reads:
++                        reply = read_api.handle(reads[self.path], request)
++                    else:
++                        reply = companion.handle(self.path.rsplit('/', 1)[1], request)
+                     self.reply(200, reply)
+                 except Exception as exc:
+                     code = str(exc)
+@@ -77,7 +86,11 @@
+             def server_bind(self):
+                 if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
+                     self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
++                if bind_observer is not None:
++                    bind_observer.before_bind(self)
+                 super().server_bind()
++                if bind_observer is not None:
++                    bind_observer.bound(self)
+ 
+             def process_request(self, request, address):
+                 if not self.slots.acquire(blocking=False):
