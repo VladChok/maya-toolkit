@@ -2,7 +2,6 @@
 import ast
 import importlib.util
 import json
-import socket
 from pathlib import Path
 import sys
 

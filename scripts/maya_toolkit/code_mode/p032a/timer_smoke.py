@@ -57,7 +57,8 @@ class Smoke:
         import maya.api.OpenMaya as om
         if c.about(batch=True) or os.getpid()!=self.cfg['child_pid']: raise RuntimeError('OWNED_UI_REQUIRED')
         if Path(c.internalVar(userAppDir=True)).resolve()!=(self.out/'profile').resolve(): raise RuntimeError('PROFILE_REQUIRED')
-        if c.commandPort(listPorts=True): raise RuntimeError('COMMAND_PORT_PRESENT')
+        from maya.app.general.CommandPort import listCommandPorts
+        if listCommandPorts(): raise RuntimeError('COMMAND_PORT_PRESENT')
         c.file(new=True,force=True); self.mesh=c.polyCube(name='P032a_fixture')[0]
         self.shape=c.listRelatives(self.mesh,shapes=True,fullPath=True)[0]
         c.select(self.mesh); c.currentTime(7)

@@ -1,5 +1,4 @@
 """Installed only as sitecustomize in the disposable copy. No Maya imports."""
-import os
 import sys
 
 

@@ -25,7 +25,7 @@ def attestation(cfg):
         "Python/Lib/site-packages/maya/app/general/CommandPort.py",
         site_guard=sitecustomize.FORGE_BIND_GUARD and Path(sitecustomize.__file__).resolve()
         == stage / "Python/Lib/sitecustomize.py",
-        ports=cmds.commandPort(listPorts=True) or [],
+        ports=port.listCommandPorts(),
         loaded_plugins=sorted(cmds.pluginInfo(query=True, listPlugins=True) or []),
         modules=sorted(cmds.moduleInfo(listModules=True) or []),
         default_port_option=cmds.optionVar(query="commandportOpenByDefault"),
