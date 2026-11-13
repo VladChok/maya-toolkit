@@ -36,6 +36,8 @@ A further three-repetition standard-stdio replay used the same captured points a
 
 ## Source and verification
 
+FRIDAY accepted the exact P03.2b and P03.3 candidates with limits for the isolated UI and HTTP path. Its F05 finding requested a real connection failure between durable submission and delivery of the ACK. A separate follow-up on source `3cd7ff4` now exercises this window. The test waits until P04 has persisted QUEUED, closes the actual owned TCP socket with abortive linger before the handler can send the response, then releases the handler. The caller reads zero admission responses, observes UNKNOWN locally and obtains the original terminal receipt by status alone. The unique journal history is ACCEPTED → QUEUED → RUNNING → COMPLETED, with one submission and one native execution. Six total reads in that GUI run, two preservation intervals, a single P04 listener and ordinary exit 0 passed the independent verifier. This follow-up is submitted separately for FRIDAY to assess. [FRIDAY review of P03.2b and P03.3](https://github.com/VladChok/maya-toolkit/pull/36#issuecomment-6850534315)
+
 | Native run | Source revision |
 |---|---|
 | ui-rich-1, ui-rich-2, ui-rich-3 | d560b98, 5dc0ec6, d20cf31 (queue-mode runtime) |
