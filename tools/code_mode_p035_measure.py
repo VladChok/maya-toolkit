@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import statistics
+import sys
 
 
 def measure(folder):
@@ -11,12 +11,28 @@ def measure(folder):
     if tiktoken.__version__ != "0.12.0":
         raise RuntimeError("PINNED_TOKENIZER_REQUIRED")
     tokenizer = tiktoken.get_encoding("o200k_base")
-    values=json.loads((folder/"wire-checks.json").read_text())["samples"]
+    document=json.loads((folder/"wire-checks.json").read_text())
+    values=document["samples"]
     rows=[]
     for v in values:
         texts=v.pop("visible_text")
         raw=[s.encode("utf8") for s in texts]
-        rows.append(dict(v, output_bytes=sum(map(len,raw)),
+        calls=v.pop("visible_calls",None)
+        context_tokens=None
+        if calls is not None:
+            sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+            from maya_toolkit.code_mode.p035.stdio_runner import graph
+            from maya_toolkit.code_mode.core import encoded
+            mode=v["mode"]
+            definitions=([dict(operation="geometry.inspect",arguments={})] if mode=="A" else [
+                d for d in document["definitions"] if (d["name"]=="p02_qa_step")==(mode=="B")])
+            transcript=[dict(role="system",content="Inspect the bound fixture and preserve all source findings."),
+                        dict(role="user",content=encoded(graph(v["steps"])).decode()),
+                        dict(role="tool_definitions",content=encoded(definitions).decode())]
+            for call,text in zip(calls,texts):
+                transcript.extend([dict(role="assistant",tool_call=call),dict(role="tool",content=text)])
+            context_tokens=len(tokenizer.encode(encoded(transcript).decode(),disallowed_special=()))
+        rows.append(dict(v, output_bytes=sum(map(len,raw)),visible_transcript_tokens=context_tokens,
                          tool_output_tokens=sum(len(tokenizer.encode(s,disallowed_special=())) for s in texts),
                          output_sha256=[hashlib.sha256(r).hexdigest() for r in raw]))
     totals={}
@@ -27,8 +43,9 @@ def measure(folder):
         totals[count]={mode:dict(tokens=r["tool_output_tokens"],ms=r["latency_ms"],
                                  bytes=r["output_bytes"],tool_outputs=r["tool_outputs"])
                        for mode,r in results.items()}
-    return dict(scope="Owned Maya P04 native read for all modes, A raw read plus local reducers, "
-                "B granular MCP content replay in-process, C actual P02 Gateway handler in-process",
+    stdio = "definitions" in document
+    return dict(scope=("Owned native Maya P04 for every arm, B and C actual standard MCP stdio processes"
+                       if stdio else "Owned native P04, B granular content replay and C P02 handler in-process"),
                 tokenizer="tiktoken/0.12.0 o200k_base", context="HIDDEN_MODEL_CONTEXT_NOT_MEASURED",
                 samples_per_mode_per_size=1, model_api_calls=0, rows=rows, totals=totals)
 

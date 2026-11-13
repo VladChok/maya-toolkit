@@ -57,7 +57,8 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         from maya_toolkit.code_mode.p033.service import stage_service
         stage_service(p04_source, out / "p04-copy")
     save(out / "request.json", cfg)
-    module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui"}[mode]
+    module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui",
+              "stdio": "p035.stdio_ui"}[mode]
     code = ("import sys; sys.path.insert(0," + repr(str(ROOT / "scripts")) +
             "); from maya_toolkit.code_mode." + module + " import start; start(" +
             repr(str(out / "request.json")) + ")")
@@ -135,7 +136,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--bridge-source", type=Path)
     parser.add_argument("--p04-source", type=Path)
-    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench"), default="queue")
+    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench", "stdio"), default="queue")
     parser.add_argument("--owned-worker", action="store_true")
     args = parser.parse_args()
     private, output = args.stage.resolve(), args.output.resolve()

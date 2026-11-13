@@ -17,8 +17,11 @@ class OwnedClient:
         if self.port in RESERVED or service.server.server_address != ("127.0.0.1", self.port):
             raise Fault("OWNED_EPHEMERAL_P04_REQUIRED")
 
+    def available(self):
+        return self.service.thread.is_alive()
+
     def wire(self, route, body):
-        if route not in ROUTES or not self.service.thread.is_alive():
+        if route not in ROUTES or not self.available():
             raise Fault("OWNED_P04_UNAVAILABLE")
         encoded = canonical(dict(ticket=self.ticket, body=body))
         if len(encoded) > 1024:
