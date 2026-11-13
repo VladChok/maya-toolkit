@@ -83,8 +83,18 @@ class HostQA:
         # Every queued request is independently revalidated on native main thread.
         if threading.current_thread() is not threading.main_thread():
             return self.cached_baseline
+        snapshot=self.oracle()
+        previous=getattr(self,'last_baseline_snapshot',None)
+        if previous is not None and previous!=snapshot:
+            index=getattr(self,'oracle_changes',0)+1
+            self.oracle_changes=index
+            if index<=8:
+                self.save('oracle-change-%02d-before.json'%index,previous)
+                self.save('oracle-change-%02d-after.json'%index,snapshot)
+            self.log('oracle_baseline_changed',index=index,phase=self.phase)
+        self.last_baseline_snapshot=snapshot
         value = Baseline(self.session, self.scene, self.revision,
-                         str(uuid.uuid5(uuid.UUID(self.session), str(self.bridge._STATE['generation']))), digest(self.oracle()))
+                         str(uuid.uuid5(uuid.UUID(self.session), str(self.bridge._STATE['generation']))), digest(snapshot))
         self.cached_baseline = value
         return value
 
@@ -180,6 +190,13 @@ class HostQA:
         return {'fingerprint':digest(value),'checks':'FIXTURE_ORACLE'}
 
     def start_requests(self):
+        # UI startup may settle during the original idle phase. Start the read
+        # preservation interval after that explicit warmup, retaining both snapshots.
+        settled=self.oracle()
+        self.save('fixture-before-ui-idle.json',self.initial)
+        self.result['startup_stabilized']=settled!=self.initial
+        self.initial=settled
+        self.save('preservation-before.json',self.initial)
         self.journal=Journal(self.out/'request-audit.jsonl')
         self.engine=Executor(self.journal,self.baseline,{op:(lambda op=op:self.reader(op)) for op in OPERATIONS},isolated=True)
         self.slow_next=False; self.in_reader=threading.Event()
@@ -251,11 +268,12 @@ class HostQA:
             if self.phase=='ORIGINAL_IDLE':
                 if self.bridge._STATE['ticks']<3: return
                 self.idle_ticks=self.bridge._STATE['ticks']
+                self.result['autonomous_timer']=True
                 self.log('original_idle_verified',ticks=self.idle_ticks)
                 self.start_requests(); return
             if self.phase=='READS':
                 if self.engine.queue or self.engine.active: return
-                if len(self.native_calls)!=5: raise RuntimeError('DUPLICATE_DISPATCH')
+                if len(self.native_calls)!=5: raise RuntimeError('NATIVE_READ_COUNT_MISMATCH')
                 for req in self.requests:
                     if self.engine.submit(req,self.principal)['state']!='COMPLETED': raise RuntimeError('READ_NOT_COMPLETED')
                 self.result['lost_ack_duplicate']='PASS'
@@ -304,7 +322,7 @@ class HostQA:
                 self.result['generation_invalidation']='PASS'
                 self.finish()
         except Exception as exc:
-            self.result.update(status='HOLD',error=str(exc),phase=self.phase,autonomous_timer=False)
+            self.result.update(status='HOLD',error=str(exc),phase=self.phase)
             self.save('ui-result.json',self.result); self.log('qa_hold',error=str(exc),phase=self.phase)
             self.monitor.stop()
             import maya.cmds as c

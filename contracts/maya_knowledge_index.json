@@ -385,6 +385,19 @@
         "native_qa": "docs/architecture/forge/code-mode-p032/NATIVE-DISPATCHER-QA.md",
         "rollback": "docs/architecture/forge/code-mode-p032/ROLLBACK.md",
         "admission": "DENIED"
+      },
+      "p032a": {
+        "status": "EXPERIMENTAL_PRODUCTION_HOLD_QUEUE_PENDING",
+        "verified": 0,
+        "maya_verified": false,
+        "source_path": "scripts/maya_toolkit/code_mode/p032a",
+        "tests": [
+          "tests/test_code_mode_p032a.py"
+        ],
+        "report": "docs/architecture/forge/code-mode-p032a/P03.2a-LAUNCH-RECOVERY.md",
+        "timer_qa": "docs/architecture/forge/code-mode-p032a/P03.2a-UI-TIMER-QA.md",
+        "rollback": "docs/architecture/forge/code-mode-p032a/P03.2a-QA-AND-ROLLBACK.md",
+        "installed_capability_admission": "DENIED"
       }
     }
   ],

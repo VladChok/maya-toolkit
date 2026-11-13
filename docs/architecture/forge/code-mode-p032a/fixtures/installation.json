@@ -1,0 +1,50 @@
+{
+  "schema": "forge-p032a-installation/1",
+  "maya_bin": "E:/apps/Maya_2026/Maya2026/bin",
+  "files": {
+    "maya.exe": {
+      "present": true,
+      "bytes": 3868504,
+      "version": "26.3.0.3310",
+      "sha256": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95"
+    },
+    "mayapy.exe": {
+      "present": true,
+      "bytes": 34648,
+      "version": "26.3.0.3310",
+      "sha256": "26379ed42b138fd9d82d8f0176930a8f2c28db4b8bf8b5ee5f6dd0e57750ba0c"
+    },
+    "adlmint.dll": {
+      "present": true,
+      "bytes": 2173216,
+      "version": "28.0.10.0",
+      "sha256": "304b2d133c8645d93d968441de18a0faa7f06ee556e9eeee90d09999c5498231"
+    },
+    "AdskLicensingService.exe": {
+      "present": true,
+      "bytes": 17267544,
+      "version": "12.10.0.839",
+      "sha256": "ca62bb9237edcf6c87b8f5991904effad25734ddfc160ae4e9324494c0714bc0"
+    },
+    "AdskLicensingInstHelper.exe": {
+      "present": true,
+      "bytes": 12253528,
+      "version": "2.15.0.617",
+      "sha256": "87f6bfa434a6f16ff4fb1c69b022e5c30fbe96c4df47ca824fd781289a7880bc"
+    },
+    "AdskLicensingAgent.exe": {
+      "present": true,
+      "bytes": 2812760,
+      "version": "6.33.1.911",
+      "sha256": "e44c7ae578a9f426c9e54c1021fd7425258cd51d6c37d5f0c7d0c93d6a499fd5"
+    }
+  },
+  "service_running": true,
+  "licensing_package": "16.3.1.15415",
+  "previous_native_maya_matches": true,
+  "previous_native_mayapy_matches": true,
+  "previous_on_disk_bin_matches": true,
+  "credentials_read": false,
+  "license_config_changes": false,
+  "production": "HOLD"
+}
