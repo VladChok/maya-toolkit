@@ -26,11 +26,12 @@ class Grant:
 
 class Authority:
     """Installed policy is empty by default. The local operator supplies the allowlist."""
+    capabilities = OPERATIONS
     def __init__(self, engine, context, allowed=(), *, clock=time.monotonic, directory=None):
         self.engine, self.context, self.clock = engine, context, clock
         self.directory = directory
         self.allowed = frozenset(allowed)
-        if not self.allowed.issubset(OPERATIONS):
+        if not self.allowed.issubset(self.capabilities):
             raise Denied('HOLD_CAPABILITY')
         self.grants = {}
         self.digests = {}

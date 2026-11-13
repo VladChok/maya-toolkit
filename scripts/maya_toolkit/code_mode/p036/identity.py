@@ -50,3 +50,7 @@ class ClientDirectory:
     def close(self):
         with self.lock:
             self.db.close()
+
+    def revoke_all(self):
+        with self.lock,self.db:
+            self.db.execute('UPDATE clients SET revoked=1 WHERE revoked=0')
