@@ -398,6 +398,18 @@
         "timer_qa": "docs/architecture/forge/code-mode-p032a/P03.2a-UI-TIMER-QA.md",
         "rollback": "docs/architecture/forge/code-mode-p032a/P03.2a-QA-AND-ROLLBACK.md",
         "installed_capability_admission": "DENIED"
+      },
+      "p035": {
+        "status": "READY_FOR_PRODUCTION_REVIEW",
+        "production": "HOLD",
+        "installed_capability_admission": "DENIED",
+        "verified": 0,
+        "maya_verified": false,
+        "fixture_scope": "Licensed disposable Maya 2026.3 UI with private P04 service and original Bridge timer",
+        "native_read_contract": "docs/architecture/forge/code-mode-p033/RPC.md",
+        "native_qa_and_benchmark": "docs/architecture/forge/code-mode-p035/QA-AND-BENCHMARK.md",
+        "evidence": "docs/architecture/forge/code-mode-p035/evidence",
+        "rollback": "docs/architecture/forge/code-mode-p033/ROLLBACK.md"
       }
     }
   ],
