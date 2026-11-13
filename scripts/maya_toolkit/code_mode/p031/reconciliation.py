@@ -107,8 +107,9 @@ class Journal:
                     self.last, self.sequence = checksum, item['sequence']
                 if len(self.records) > 256:
                     raise Denied('RECORD_LIMIT')
+            self._finish_open()
         except BaseException:
-            self.close()
+            self._abort_open()
             raise
 
     def _claim(self):
@@ -117,6 +118,12 @@ class Journal:
     def _validate_loaded(self, row):
         if row['payload_sha256'] != digest(row['request']):
             raise Denied('JOURNAL_PAYLOAD')
+
+    def _finish_open(self):
+        pass
+
+    def _abort_open(self):
+        self.close()
 
     def append(self, row):
         if self.fd is None:

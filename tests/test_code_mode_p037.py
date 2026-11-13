@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -36,3 +37,40 @@ class CrashTests(unittest.TestCase):
             path.write_bytes(path.read_bytes()+b'{')
             with self.assertRaisesRegex(Denied,'JOURNAL_INCOMPLETE'):
                 RecoverableJournal(path)
+
+    def test_invalid_recovery_preserves_both_dirty_owner_and_original_journal_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            case = proof(root)['RUNNING']
+            path = root/'RUNNING'/'receipts'
+            lease = path.with_suffix('.lease')
+            inode = lease.stat().st_ino
+            dirty = json.dumps(dict(owner=case['original_owner'],open=True),separators=(',',':')).encode()
+            # Restore the exact previously open ownership metadata on this same
+            # fixture inode. Repeated recovery must never replace it or the bytes.
+            lease.write_bytes(dirty)
+            valid = path.read_bytes()
+            def pin():
+                h = hashlib.sha256()
+                with path.open('rb') as fp:
+                    for part in iter(lambda:fp.read(65536),b''):
+                        h.update(part)
+                return h.hexdigest()
+            for failure in ('torn','hash','oversize'):
+                with self.subTest(failure=failure):
+                    path.write_bytes(valid)
+                    if failure=='oversize':
+                        with path.open('ab') as fp:
+                            fp.truncate(64*1024**2+1)
+                    elif failure=='torn':
+                        with path.open('ab') as fp:
+                            fp.write(b'{')
+                    else:
+                        path.write_bytes(valid.replace(b'"previous":"0',b'"previous":"1',1))
+                    old = pin()
+                    for _ in range(2):
+                        with self.assertRaises(Denied):
+                            RecoverableJournal(path)
+                    self.assertEqual(pin(),old)
+                    self.assertEqual(lease.read_bytes(),dirty)
+                    self.assertEqual(lease.stat().st_ino,inode)

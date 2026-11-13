@@ -13,6 +13,8 @@ class RecoverableJournal(Journal):
         if self.guard.exists():
             raise Denied('LEGACY_OWNER_REQUIRES_REVIEW')
         lease = self.path.with_suffix(self.path.suffix + '.lease')
+        if self.path.exists() and not lease.is_file():
+            raise Denied('OWNER_LINEAGE_MISSING')
         self.fd = os.open(lease, os.O_RDWR | os.O_CREAT, 0o600)
         self.owner_id = str(uuid.uuid4())
         self.recovered_owner = None
@@ -41,11 +43,19 @@ class RecoverableJournal(Journal):
                     self.recovered_owner = old['owner']
             elif self.path.exists():
                 raise Denied('OWNER_LINEAGE_MISSING')
-            self._owner_state(True)
         except BaseException:
+            self._abort_open()
+            raise
+
+    def _finish_open(self):
+        # Only record the successor after every original journal byte and
+        # transition validated with the kernel lease held.
+        self._owner_state(True)
+
+    def _abort_open(self):
+        if self.fd is not None:
             os.close(self.fd)
             self.fd = None
-            raise
 
     def _owner_state(self, occupied):
         raw = canonical(dict(owner=self.owner_id, open=occupied))
