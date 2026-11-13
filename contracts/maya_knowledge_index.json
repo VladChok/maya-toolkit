@@ -370,6 +370,21 @@
         "rollback": "docs/architecture/forge/code-mode-p031/ROLLBACK.md",
         "installed_capability_admission": "DENIED",
         "production": "HOLD"
+      },
+      "p032": {
+        "status": "EXPERIMENTAL_PRODUCTION_HOLD_UI_GATE_BLOCKED",
+        "verified": 0,
+        "maya_verified": false,
+        "source_path": "scripts/maya_toolkit/code_mode/p032",
+        "tests": [
+          "tests/test_code_mode_p032.py"
+        ],
+        "architecture": "docs/architecture/forge/code-mode-p032/P03.2-ARCHITECTURE.md",
+        "ui_timer": "docs/architecture/forge/code-mode-p032/UI-TIMER-QA-REPORT.md",
+        "contract": "docs/architecture/forge/code-mode-p032/CONTRACT-PROPOSAL.md",
+        "native_qa": "docs/architecture/forge/code-mode-p032/NATIVE-DISPATCHER-QA.md",
+        "rollback": "docs/architecture/forge/code-mode-p032/ROLLBACK.md",
+        "admission": "DENIED"
       }
     }
   ],
