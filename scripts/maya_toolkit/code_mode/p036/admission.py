@@ -4,7 +4,6 @@ import hashlib
 import re
 import secrets
 import time
-import uuid
 
 from ..core import Fault
 from ..p031.reconciliation import Baseline, Principal, identifier
@@ -27,30 +26,35 @@ class Grant:
 
 class Authority:
     """Installed policy is empty by default. The local operator supplies the allowlist."""
-    def __init__(self, engine, context, allowed=(), *, clock=time.monotonic):
+    def __init__(self, engine, context, allowed=(), *, clock=time.monotonic, directory=None):
         self.engine, self.context, self.clock = engine, context, clock
+        self.directory = directory
         self.allowed = frozenset(allowed)
         if not self.allowed.issubset(OPERATIONS):
             raise Denied('HOLD_CAPABILITY')
         self.grants = {}
         self.digests = {}
-        self.issued = set()
+        self.epochs = {}
 
-    def issue(self, client_id, operations, *, ttl=120):
+    def issue(self, client_id, operations, *, ttl=120, credential=None):
         identifier(client_id)
         ops = frozenset(operations)
         if not ops or not ops <= self.allowed or type(ttl) is not int or not 1 <= ttl <= 900:
             raise Denied('HOLD_GRANT_SCOPE')
         with self.engine.lock:
-            if client_id in self.issued or len(self.issued) >= 128:
-                raise Denied('HOLD_GRANT_IDENTITY')
             ctx = self.context()
+            if self.directory is not None:
+                self.directory.authenticate(client_id,credential)
+            epoch = (ctx.session_id, ctx.scene_id, ctx.bridge_generation)
+            if self.epochs.get(client_id) == epoch or (client_id not in self.epochs and len(self.epochs) >= 128):
+                raise Denied('HOLD_GRANT_IDENTITY')
+            self.revoke(client_id)
             secret = secrets.token_urlsafe(32)
             key = hashlib.sha256(secret.encode('ascii')).digest()
             owner = Principal(ctx.session_id, client_id)
             self.grants[client_id] = Grant(owner, ctx.scene_id, ctx.bridge_generation, ops, self.clock()+ttl, key)
             self.digests[key] = client_id
-            self.issued.add(client_id)
+            self.epochs[client_id] = epoch
             return secret, owner
 
     def revoke(self, client_id):
@@ -59,9 +63,16 @@ class Authority:
             if grant:
                 del self.digests[grant.proof]
 
+    def revoke_client(self, client_id):
+        with self.engine.lock:
+            if self.directory is not None:
+                self.directory.revoke(client_id)
+            self.revoke(client_id)
+
     def active(self, grant, ctx):
         return bool(grant and self.clock() < grant.expires and grant.principal.session_id == ctx.session_id
-                    and grant.scene == ctx.scene_id and grant.generation == ctx.bridge_generation)
+                    and grant.scene == ctx.scene_id and grant.generation == ctx.bridge_generation
+                    and (self.directory is None or self.directory.enabled(grant.principal.client_id)))
 
     def dispatch_allowed(self, request):
         # Caller holds the executor lock through the durable RUNNING transition.
@@ -94,10 +105,16 @@ class HostReadAPI:
                             client_id=grant.principal.client_id, operations=sorted(grant.operations))
             try:
                 if name == 'submit' and type(body.get('operation')) is str and body['operation'] in grant.operations:
+                    if any(body.get(k) != v for k,v in ctx.wire().items()):
+                        raise Denied('STALE_SCENE_SESSION_OR_GENERATION')
                     row = auth.engine.submit(body, grant.principal)
                 elif name in ('cancel', 'status') and set(body) == {'request_id'}:
-                    method = auth.engine.status if name == 'status' else auth.engine.cancel
-                    row = method(body['request_id'], grant.principal)
+                    row = auth.engine.status(body['request_id'], grant.principal)
+                    source = row['request']
+                    if source['operation'] not in grant.operations or any(source[k] != v for k,v in ctx.wire().items()):
+                        raise Denied('RECEIPT_SCOPE')
+                    if name == 'cancel':
+                        row = auth.engine.cancel(body['request_id'], grant.principal)
                 else:
                     raise Denied('CAPABILITY')
             except Denied as exc:

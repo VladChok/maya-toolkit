@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from maya_toolkit.code_mode.p031.reconciliation import Baseline, Executor, Journal, request_for
 from maya_toolkit.code_mode.p031.registry import Denied
 from maya_toolkit.code_mode.p036.admission import Authority, HostReadAPI
+from maya_toolkit.code_mode.p036.identity import ClientDirectory
 
 
 class HostAdmission(unittest.TestCase):
@@ -53,6 +54,31 @@ class HostAdmission(unittest.TestCase):
         with self.assertRaisesRegex(Denied, 'AUTH'):
             self.send('context', {})
 
+    def test_durable_identity_and_revocation_after_restart(self):
+        with tempfile.TemporaryDirectory() as private:
+            first = ClientDirectory(private)
+            try:
+                client, proof = first.enroll()
+            finally:
+                first.close()
+            directory = ClientDirectory(private)
+            try:
+                host = Authority(self.engine,lambda:self.ctx,['geometry.inspect'],directory=directory)
+                with self.assertRaisesRegex(Denied,'CLIENT_AUTH'):
+                    host.issue(client,['geometry.inspect'],credential='x'*43)
+                token,owner = host.issue(client,['geometry.inspect'],credential=proof)
+                self.assertEqual(HostReadAPI(host).handle('context',{'ticket':token,'body':{}})['client_id'],client)
+                host.revoke_client(owner.client_id)
+            finally:
+                directory.close()
+            reopened = ClientDirectory(private)
+            try:
+                with self.assertRaisesRegex(Denied,'CLIENT_AUTH'):
+                    reopened.authenticate(client,proof)
+                self.assertNotIn(proof.encode(), (Path(private)/'client-authority.sqlite').read_bytes())
+            finally:
+                reopened.close()
+
     def test_binding_includes_scene_generation_principal_and_scope(self):
         req = request_for(self.ctx, self.owner, 'geometry.inspect')
         self.send('submit', req)
@@ -63,3 +89,13 @@ class HostAdmission(unittest.TestCase):
         self.ctx = Baseline(self.ctx.session_id, self.ctx.scene_id, 1, str(uuid4()), 'a'*64)
         with self.assertRaisesRegex(Denied, 'GRANT_EPOCH'):
             self.send('context', {})
+        old_secret = self.token
+        self.token, same_owner = self.auth.issue(self.owner.client_id, ['geometry.inspect'])
+        self.assertEqual(self.owner, same_owner)
+        self.assertEqual(self.send('context', {})['client_id'], self.owner.client_id)
+        with self.assertRaisesRegex(Denied, 'RECEIPT_SCOPE'):
+            self.send('status', {'request_id':req['request_id']})
+        with self.assertRaisesRegex(Denied, 'STALE_SCENE'):
+            self.send('submit', req)
+        with self.assertRaisesRegex(Denied, 'AUTH'):
+            self.api.handle('context', {'ticket':old_secret,'body':{}})

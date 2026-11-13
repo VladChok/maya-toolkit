@@ -1,6 +1,5 @@
 """Admission and revocation in the owned licensed Maya UI."""
 import time
-import uuid
 from types import SimpleNamespace
 
 from ..core import Fault
@@ -9,6 +8,7 @@ from ..p033.service import start_owned
 from ..p033.ui import WireHost, schedule
 from ..p033.wire_fault import lose_submit_response
 from .admission import API, Authority, HostClient, HostReadAPI
+from .identity import ClientDirectory
 
 
 class FaultWindow:
@@ -38,7 +38,8 @@ class RegisteredHost(WireHost):
         return RecoverableJournal(self.out / 'request-audit.jsonl')
 
     def configure_host(self, before_bind, bound_port):
-        self.authority = Authority(self.engine, self.cached_context, OPERATIONS)
+        self.directory = ClientDirectory(self.out)
+        self.authority = Authority(self.engine, self.cached_context, OPERATIONS, directory=self.directory)
         self.engine.authorize_dispatch = self.authority.dispatch_allowed
         self.bridge.register_read_queue(API, self.engine)
         self.owned_routes = FaultWindow(HostReadAPI(self.authority))
@@ -46,7 +47,8 @@ class RegisteredHost(WireHost):
             bind_observer=SimpleNamespace(before_bind=before_bind, bound=bound_port))
         self.clients = []
         for scopes in (OPERATIONS, ('diagnostics.snapshot',)):
-            secret, principal = self.authority.issue(str(uuid.uuid4()), scopes)
+            key, proof = self.directory.enroll()
+            secret, principal = self.authority.issue(key, scopes, credential=proof)
             self.clients.append(HostClient(self.service, origin, token, secret, principal))
         self.log('host_read_registered', version=API, source=self.cfg['source_pins'])
 
@@ -75,7 +77,7 @@ class RegisteredHost(WireHost):
         self.checks['limited_read'] = limited.read('diagnostics.snapshot')
         pending = full.request('diagnostics.snapshot')
         self.checks['pending_cancel'] = self.cancel_in_window(full, pending)
-        self.authority.revoke(limited.principal.client_id)
+        self.authority.revoke_client(limited.principal.client_id)
         self.checks['revoked'] = denied(limited.context, 'HOLD_AUTH')
         self.checks['unknown_op'] = denied(lambda:full.read('geometry.edit'), 'HOLD_CAPABILITY')
 
@@ -102,6 +104,8 @@ class RegisteredHost(WireHost):
                 self.authority.revoke(client.principal.client_id)
             self.bridge.unregister_read_queue(self.engine)
         super().on_exit(*args)
+        if hasattr(self,'directory'):
+            self.directory.close()
 
 
 def start(request):

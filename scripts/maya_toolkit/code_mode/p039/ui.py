@@ -18,8 +18,8 @@ class CodexHost(RegisteredHost,BenchHost):
         # Extend only the benchmark fixture grant's lifetime using a fresh
         # host-issued principal, scoped to the one required native read.
         self.authority.revoke(client.principal.client_id)
-        import uuid
-        secret, owner = self.authority.issue(str(uuid.uuid4()),['geometry.inspect'],ttl=300)
+        key, proof = self.directory.enroll()
+        secret, owner = self.authority.issue(key,['geometry.inspect'],ttl=300,credential=proof)
         client = type(client)(self.service,client.origin,client.token,secret,owner)
         self.clients[0] = client
         cfg = dict(port=client.port,origin=client.origin,token=client.token,ticket=secret,
