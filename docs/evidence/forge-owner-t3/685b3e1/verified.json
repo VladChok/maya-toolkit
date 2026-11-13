@@ -1,0 +1,311 @@
+{
+  "base": "b44a13ac5ddd3cbc76957c32d4ed05612385c357",
+  "candidate": "685b3e1a0d729bb143e2f4a021144859eced0667",
+  "runs": {
+    "owner": {
+      "snapshot_sha256": "7ae5e853719c5690dafc5268f24d62c09301cef1b8b5406767df1a2feb62bd93",
+      "maya_api": 20260300,
+      "launch": "PASS",
+      "peers_preserved": true,
+      "installed_pins_preserved": true,
+      "native_invocations": 21,
+      "native_meshes": [
+        "Forge_OwnerCube",
+        "Forge_OwnerPlane"
+      ]
+    },
+    "crash": {
+      "mode": "v1-crash",
+      "dispatches": 2,
+      "receipts": 2,
+      "receipt_states": {
+        "COMPLETED": 1,
+        "UNKNOWN": 1
+      },
+      "maya_api": 20260300,
+      "same_listener": true,
+      "source_verified": true,
+      "installer": "UPGRADE_ROLLBACK_REINSTALL",
+      "lease_manifest": "54020f7ee2456cc88a3906c9be24e03caf83465797aef847ad83256f3a70b4c4",
+      "crash_state": "UNKNOWN",
+      "recovery_dispatches": 0
+    },
+    "owner-t3-final": {
+      "native": {
+        "snapshot_sha256": "704d7ec493e5f60f75b0caff808a4710d4e2895f96b087404e828c9a11651030",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 8,
+        "native_meshes": [
+          "Forge_T3Cube"
+        ]
+      },
+      "model": {
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:86005d83-097a-457b-a8a0-299c182fe623",
+        "reply": "Куб успешно создан, перемещен на 2 единицы вправо, назначен тестовый материал и проверен. Результат проверки: все параметры в норме, нет никаких проблем.",
+        "plan": [
+          "create_cube",
+          "move",
+          "assign_material",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_health",
+          "maya_inspect",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_preview_material",
+          "maya_apply",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 3,
+          "model.apply": 3,
+          "object.validate": 1
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_T3Cube",
+          "object": "7e94165b-4489-4a49-bf60-5dbec444c64e",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 83502,
+        "wall_ms": 88814,
+        "model_requests": 9,
+        "usage_samples": 9,
+        "prompt_tokens": 68572,
+        "completion_tokens": 352,
+        "peak_prompt_tokens": 8236
+      },
+      "denied_model_calls": []
+    },
+    "t3-confirm": {
+      "native": {
+        "snapshot_sha256": "a85b8ba75ea1f6b042c2b49ef5663402ff88f515dccc9f3d12fc53ad775e6f1d",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 8,
+        "native_meshes": [
+          "Forge_T3Cube"
+        ]
+      },
+      "model": {
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:f698e7ad-ba48-40bd-9e5f-36db451a0098",
+        "reply": "Куб успешно создан, перемещен на 2 единицы вправо, назначен тестовый материал и проверен. Результат проверки: все параметры объекта в норме, нет никаких проблем.",
+        "plan": [
+          "create_cube",
+          "move",
+          "assign_material",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_health",
+          "maya_inspect",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_preview_material",
+          "maya_apply",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 3,
+          "model.apply": 3,
+          "object.validate": 1
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_T3Cube",
+          "object": "4ad2a8a6-41ba-bead-b523-ffa1d2e2dec3",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 39431,
+        "wall_ms": 44705,
+        "model_requests": 9,
+        "usage_samples": 9,
+        "prompt_tokens": 68498,
+        "completion_tokens": 347,
+        "peak_prompt_tokens": 8220
+      },
+      "denied_model_calls": []
+    },
+    "owner-phrase": {
+      "native": {
+        "snapshot_sha256": "2aee2795fb68db5af0168132b3cd0148b10505b554257d36a7c1aa290bdc85eb",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 8,
+        "native_meshes": [
+          "Forge_T3Cube"
+        ]
+      },
+      "model": {
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:1bbb5971-a20a-468c-af36-7eaad091d593",
+        "reply": "Куб успешно создан, перемещен на 2 единицы вправо, назначен тестовый материал и проверен. Вот результаты проверки:\n\n- Имя объекта: Forge_T3Cube\n- Координаты: [2.0, 0.0, 0.0]\n- Группы: [P032_SG]\n- Количество граней: 6\n- Количество вершин: 8\n- Все грани назначены\n- UV наборы: [map1]\n- Количество оболочек: 1\n- Непроверенные аспекты: перекрытие UV, самопересечение\n\nЕсли у вас есть дополнительные запросы или изменения, пожалуйста, дайте знать.",
+        "plan": [
+          "create_cube",
+          "move",
+          "assign_material",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_health",
+          "maya_inspect",
+          "maya_preview_create",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_preview_material",
+          "maya_apply",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 3,
+          "model.apply": 3,
+          "object.validate": 1
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_T3Cube",
+          "object": "cf8bdc64-4cdc-6a3c-d965-3eb8c1d95298",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 153742,
+        "wall_ms": 159853,
+        "model_requests": 11,
+        "usage_samples": 11,
+        "prompt_tokens": 83484,
+        "completion_tokens": 498,
+        "peak_prompt_tokens": 8291
+      },
+      "denied_model_calls": [
+        "maya_preview_create"
+      ]
+    }
+  },
+  "files": {
+    "source.zip": "2fb37fa24e6a001111acd44308722db3a19e635ea03a636c76a4d5986c4b1d3e",
+    "evidence.zip": "d3e3f5936995e6e548785f03e11848fefbd5a9af87351a70576b98290d012043"
+  }
+}
