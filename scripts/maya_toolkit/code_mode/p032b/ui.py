@@ -46,6 +46,18 @@ class StableHost(HostQA):
 
     def setup(self):
         attestation(self.cfg)
+        from PySide6 import QtCore, QtWidgets
+        owner = self
+        class WindowObserver(QtCore.QObject):
+            def eventFilter(self, watched, event):
+                if (event.type() == QtCore.QEvent.Show and isinstance(watched, QtWidgets.QDialog)
+                        and watched.isWindow()):
+                    # Read-only visibility telemetry. Do not interact with prompts.
+                    owner.log("owned_dialog_shown", dialog_type=watched.metaObject().className(),
+                              title=watched.windowTitle()[:120])
+                return False
+        self.window_observer = WindowObserver()
+        QtWidgets.QApplication.instance().installEventFilter(self.window_observer)
         self.log("fixture_setup_started")
         super().setup()
         # Parent setup can be longer than actual QA, especially with a cold UI.
@@ -111,6 +123,10 @@ class StableHost(HostQA):
         # Return from the monitor's Qt callback before the original Maya quit
         # sequence runs on idle. This does not drive the native read dispatcher.
         self.log("owned_quit_requested", exit_code=exit_code)
+        from PySide6 import QtWidgets
+        self.log("visible_dialogs_at_quit", dialogs=[
+            [w.metaObject().className(), w.windowTitle()[:120]] for w in QtWidgets.QApplication.topLevelWidgets()
+            if w.isVisible() and isinstance(w, QtWidgets.QDialog)])
         self.shutdown_trace = (self.out / "shutdown-stack.log").open("w", encoding="utf8")
         faulthandler.dump_traceback_later(15, file=self.shutdown_trace)
         maya.utils.executeDeferred(lambda: cmds.quit(force=True, exitCode=exit_code))
