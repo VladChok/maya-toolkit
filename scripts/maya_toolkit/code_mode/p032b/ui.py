@@ -1,5 +1,6 @@
 """Observe the existing original dispatcher and record full fixture-oracle changes."""
 import json
+import faulthandler
 import os
 from pathlib import Path
 import sys
@@ -110,6 +111,8 @@ class StableHost(HostQA):
         # Return from the monitor's Qt callback before the original Maya quit
         # sequence runs on idle. This does not drive the native read dispatcher.
         self.log("owned_quit_requested", exit_code=exit_code)
+        self.shutdown_trace = (self.out / "shutdown-stack.log").open("w", encoding="utf8")
+        faulthandler.dump_traceback_later(15, file=self.shutdown_trace)
         maya.utils.executeDeferred(lambda: cmds.quit(force=True, exitCode=exit_code))
 
 
