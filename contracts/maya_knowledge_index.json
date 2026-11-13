@@ -354,7 +354,23 @@
         ]
       },
       "integration_status": "INTEGRATION_APPROVED_PRODUCTION_HOLD",
-      "integration_evidence": "docs/architecture/forge/code-mode-integration/INTEGRATION.md"
+      "integration_evidence": "docs/architecture/forge/code-mode-integration/INTEGRATION.md",
+      "p031": {
+        "status": "EXPERIMENTAL_PRODUCTION_HOLD",
+        "verified": 0,
+        "maya_verified": false,
+        "source_path": "scripts/maya_toolkit/code_mode/p031",
+        "tests": [
+          "tests/test_code_mode_p031.py",
+          "tools/code_mode_p031_native_qa.py"
+        ],
+        "native_contract": "docs/architecture/forge/code-mode-p031/P03.1-NATIVE-CONTRACT.md",
+        "architecture": "docs/architecture/forge/code-mode-p031/P03.1-ARCHITECTURE.md",
+        "qa": "docs/architecture/forge/code-mode-p031/P03.1-QA-REPORT.md",
+        "rollback": "docs/architecture/forge/code-mode-p031/ROLLBACK.md",
+        "installed_capability_admission": "DENIED",
+        "production": "HOLD"
+      }
     }
   ],
   "audit_path": "contracts/recovery_f_audit.json",
