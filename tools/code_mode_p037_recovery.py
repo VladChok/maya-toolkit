@@ -1,5 +1,6 @@
 """Terminate only a child fixture worker. Recover the SAME journal under a new OS lease."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,7 +9,7 @@ import sys
 import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from maya_toolkit.code_mode.p031.reconciliation import Baseline, Principal, Executor, request_for
+from maya_toolkit.code_mode.p031.reconciliation import Baseline, Principal, Executor, request_for, digest
 from maya_toolkit.code_mode.p031.registry import Denied
 from maya_toolkit.code_mode.p037.journal import RecoverableJournal
 
@@ -103,6 +104,46 @@ def proof(folder):
         finally:
             again.close()
     return results
+
+
+def recover_native(folder):
+    marker = json.loads((folder/'dispatch-crash.json').read_bytes())
+    request = json.loads((folder/'client-intent.json').read_bytes())
+    baseline = Baseline(**{k:request[k] for k in Baseline.__dataclass_fields__})
+    principal = Principal(request['session_id'],request['client_id'])
+    path = folder/'request-audit.jsonl'
+    journal = RecoverableJournal(path)
+    try:
+        rid = request['request_id']
+        if (journal.recovered_owner != marker['owner_id'] or marker['request_id'] != rid
+                or journal.records[rid]['state'] != 'RUNNING'):
+            raise RuntimeError('NATIVE_CRASH_LINEAGE')
+        callbacks = []
+        engine = Executor(journal,lambda:baseline,{'geometry.inspect':lambda:callbacks.append(1)},isolated=True)
+        status = engine.status(rid,principal)
+        try:
+            engine.submit(request,principal)
+        except Denied as exc:
+            if str(exc)!='EXECUTOR_HELD':
+                raise
+        else:
+            raise RuntimeError('REPLAY_AFTER_MAYA_DEATH')
+        before = json.loads((folder/'preservation-before.json').read_bytes())
+        predeath = json.loads((folder/'before-process-death.json').read_bytes())
+        file_pins = {name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in marker['file_pins']}
+        events = [json.loads(l) for l in (folder/'ui-events.jsonl').read_bytes().splitlines()]
+        native = [e for e in events if e['event']=='wire_native_read']
+        states = [json.loads(l)['record']['state'] for l in path.read_bytes().splitlines()]
+        if (file_pins!=marker['file_pins'] or before!=predeath or digest(before)!=marker['baseline']
+                or status['state']!='UNKNOWN' or status['result'] is not None or callbacks or engine.queue
+                or states!=['ACCEPTED','QUEUED','RUNNING','UNKNOWN'] or len(native)!=1
+                or not native[0]['main_thread'] or native[0]['pid']!=marker['pid']):
+            raise RuntimeError('NATIVE_CRASH_EVIDENCE')
+        return dict(request_id=rid,states=states,original_native_reads=1,successor_native_reads=0,
+                    recovered_same_journal=True,orphan_detected=True,pins_after_death=file_pins,
+                    predeath_snapshots_equal=True,postdeath_in_memory_oracle='UNAVAILABLE')
+    finally:
+        journal.close()
 
 
 if __name__ == '__main__':

@@ -54,7 +54,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         if p04_source is None:
             raise RuntimeError("PINNED_P04_SOURCE_REQUIRED")
         sys.path.insert(0, str(ROOT / "scripts"))
-        if mode in ("admit", "complex", "codex"):
+        if mode in ("admit", "complex", "codex", "crash"):
             from maya_toolkit.code_mode.p036.stage import prepare
             cfg["source_pins"] = prepare(p04_source, out)
         else:
@@ -63,7 +63,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     save(out / "request.json", cfg)
     module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui",
               "stdio": "p035.stdio_ui", "admit": "p036.ui", "complex": "p038.ui",
-              "codex": "p039.ui"}[mode]
+              "codex": "p039.ui", "crash": "p037.crash_ui"}[mode]
     code = ("import sys; sys.path.insert(0," + repr(str(ROOT / "scripts")) +
             "); from maya_toolkit.code_mode." + module + " import start; start(" +
             repr(str(out / "request.json")) + ")")
@@ -75,6 +75,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     # The real Codex app-server owns additional helpers and one stdio MCP
     # process. Bound the whole tree while allowing the measured topology.
     process_limit = 14 if mode == "codex" else 8
+    crash_fault = False
     result_seen = None
     try:
         with (out / "process.log").open("xb") as log:
@@ -109,6 +110,14 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                     if any(line.split()[1] != f"127.0.0.1:{allowed}" for line in observed):
                         reason = "UNEXPECTED_OWNED_LISTENER"
                         break
+                    if mode == "crash" and (out / "dispatch-crash.json").is_file():
+                        marker = json.loads((out / "dispatch-crash.json").read_text())
+                        if marker["pid"] != pid or marker["state"] != "RUNNING":
+                            raise RuntimeError("OWNED_CRASH_BARRIER_UNCONFIRMED")
+                        crash_fault = True
+                        # The containment job was established before launching
+                        # this specific child. Never select a process by name.
+                        break
                 time.sleep(.12)
     finally:
         try:
@@ -116,8 +125,11 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                 tree.close()
         finally:
             if process and process.poll() is None:
-                process.kill()
-                process.wait(timeout=10)
+                try:
+                    process.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=10)
         deadline = time.monotonic() + 6
         while pid and pid in maya_pids() and time.monotonic() < deadline:
             time.sleep(.1)
@@ -132,10 +144,17 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         receipt["status"] = "PASS" if (not receipt["reason"] and child.get("status") == "PASS"
             and receipt["returncode"] == 0 and all(receipt[k] for k in ("child_gone", "peers_preserved",
             "peer_listeners_preserved", "pins_preserved")) and samples) else "HOLD"
+        if crash_fault:
+            if not all(receipt[k] for k in ("child_gone","peers_preserved","peer_listeners_preserved","pins_preserved")):
+                receipt["reason"] = "OWNED_CRASH_CLEANUP_UNCONFIRMED"
+            else:
+                from code_mode_p037_recovery import recover_native
+                receipt["crash_recovery"] = recover_native(out)
+                receipt["status"] = "PASS_FAULT_RECOVERED"
         save(out / "launch.json", receipt)
         save(out / "listeners.json", samples)
     print(json.dumps(receipt))
-    return 0 if receipt["status"] == "PASS" else 2
+    return 0 if receipt["status"] in ("PASS","PASS_FAULT_RECOVERED") else 2
 
 
 if __name__ == "__main__":
@@ -144,7 +163,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--bridge-source", type=Path)
     parser.add_argument("--p04-source", type=Path)
-    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench", "stdio", "admit", "complex", "codex"), default="queue")
+    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench", "stdio", "admit", "complex", "codex", "crash"), default="queue")
     parser.add_argument("--owned-worker", action="store_true")
     args = parser.parse_args()
     private, output = args.stage.resolve(), args.output.resolve()

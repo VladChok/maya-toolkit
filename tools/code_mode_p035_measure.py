@@ -44,10 +44,17 @@ def measure(folder):
                                  bytes=r["output_bytes"],tool_outputs=r["tool_outputs"])
                        for mode,r in results.items()}
     stdio = "definitions" in document
-    return dict(scope=("Owned native Maya P04 for every arm, B and C actual standard MCP stdio processes"
+    result = dict(scope=("Owned native Maya P04 for every arm, B and C actual standard MCP stdio processes"
                        if stdio else "Owned native P04, B granular content replay and C P02 handler in-process"),
                 tokenizer="tiktoken/0.12.0 o200k_base", context="HIDDEN_MODEL_CONTEXT_NOT_MEASURED",
                 samples_per_mode_per_size=1, model_api_calls=0, rows=rows, totals=totals)
+    if "codex_version" in document:
+        result.update(scope="Owned native Maya P04 for A/B/C; B and C via the installed Codex app-server MCP client",
+                      codex_version=document["codex_version"], codex_sha256=document["codex_sha256"],
+                      app_server_requests=document["app_server_requests"], model_turns=0,
+                      remaining_model_context=document["remaining_model_context"],
+                      visible_context_method="Reconstructed declared prompt, selected tool definitions, calls and actual replies")
+    return result
 
 
 if __name__=="__main__":

@@ -5,4 +5,3 @@ tests/evidence/*.json text eol=lf
 skills/**/SKILL.md text eol=lf
 tools/code_mode_vendor/process_tree.py -text
 tools/code_mode_p02_*.py text eol=lf
-scripts/**/*.patch text eol=lf
