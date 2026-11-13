@@ -33,6 +33,10 @@ class FaultWindow:
 
 
 class RegisteredHost(WireHost):
+    def open_journal(self):
+        from ..p037.journal import RecoverableJournal
+        return RecoverableJournal(self.out / 'request-audit.jsonl')
+
     def configure_host(self, before_bind, bound_port):
         self.authority = Authority(self.engine, self.cached_context, OPERATIONS)
         self.engine.authorize_dispatch = self.authority.dispatch_allowed
@@ -69,9 +73,22 @@ class RegisteredHost(WireHost):
         self.checks['foreign_receipt'] = denied(lambda:limited.wire('status', {'request_id':req['request_id']}),
                                                'HOLD_REQUEST_OWNER_MISMATCH')
         self.checks['limited_read'] = limited.read('diagnostics.snapshot')
+        pending = full.request('diagnostics.snapshot')
+        self.checks['pending_cancel'] = self.cancel_in_window(full, pending)
         self.authority.revoke(limited.principal.client_id)
         self.checks['revoked'] = denied(limited.context, 'HOLD_AUTH')
         self.checks['unknown_op'] = denied(lambda:full.read('geometry.edit'), 'HOLD_CAPABILITY')
+
+    def cancel_in_window(self, client, pending):
+        # The main thread may already have dispatched a read between two HTTP
+        # calls. Confirm the queue state under a local host transaction instead.
+        with self.engine.lock:
+            req = self.engine.submit(pending, client.principal)
+            final = self.engine.cancel(pending['request_id'], client.principal)
+        observed = client.receipt('status', pending)['state']
+        if (req['state'], final['state'], observed) != ('QUEUED','CANCELLED','CANCELLED'):
+            raise RuntimeError('CANCEL_BEFORE_DISPATCH_UNCONFIRMED')
+        return dict(request_id=pending['request_id'], state=observed, scope='HOST_ATOMIC_QUEUE_AND_HTTP_STATUS')
 
     def verify_work(self):
         actual = {r['path']:r['polygons'] for r in self.checks['geometry']['scene.topology']}

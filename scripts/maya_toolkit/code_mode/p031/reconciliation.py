@@ -84,7 +84,7 @@ class Journal:
     def __init__(self, path):
         self.path = Path(path)
         self.guard = Path(str(self.path) + '.owner')
-        self.fd = os.open(str(self.guard), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        self._claim()
         self.last, self.sequence, self.records = '0' * 64, 0, {}
         try:
             if self.path.exists():
@@ -102,6 +102,7 @@ class Journal:
                     row = item['record']
                     if row['state'] not in STATES:
                         raise Denied('JOURNAL_STATE')
+                    self._validate_loaded(row)
                     self.records[row['request']['request_id']] = row
                     self.last, self.sequence = checksum, item['sequence']
                 if len(self.records) > 256:
@@ -110,7 +111,16 @@ class Journal:
             self.close()
             raise
 
+    def _claim(self):
+        self.fd = os.open(str(self.guard), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+
+    def _validate_loaded(self, row):
+        if row['payload_sha256'] != digest(row['request']):
+            raise Denied('JOURNAL_PAYLOAD')
+
     def append(self, row):
+        if self.fd is None:
+            raise Denied('JOURNAL_CLOSED')
         item = dict(previous=self.last, sequence=self.sequence + 1, record=copy.deepcopy(row))
         checksum = digest(item)
         raw = canonical(dict(item, sha256=checksum)) + b'\n'
