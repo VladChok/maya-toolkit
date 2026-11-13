@@ -22,11 +22,17 @@ def checksum(raw):
 
 def pack(out, runs, regression):
     out.mkdir(parents=True,exist_ok=False)
-    git = ['git','-c','safe.directory='+ROOT.as_posix(),'-C',str(ROOT)]
+    git = ['git','-c','safe.directory='+ROOT.as_posix(),'-c','core.autocrlf=false','-C',str(ROOT)]
     sha = subprocess.check_output([*git,'rev-parse','HEAD']).decode().strip()
     tree = subprocess.check_output([*git,'rev-parse','HEAD^{tree}']).decode().strip()
     subprocess.run([*git,'archive','--format=zip','--output',str(out/'source.zip'),sha],check=True)
     manifest, proofs = {}, {}
+    with zipfile.ZipFile(out/'source.zip') as source:
+        for run in runs:
+            installed = json.loads((run/'profile/forge-v1/releases/1.0.0/manifest.json').read_bytes())
+            for name,pin in installed['files'].items():
+                if name.startswith('scripts/') and checksum(source.read(name)) != pin:
+                    raise RuntimeError('SOURCE_ARCHIVE_PAYLOAD_MISMATCH '+name)
     with zipfile.ZipFile(out/'evidence.zip','x',zipfile.ZIP_DEFLATED) as archive:
         def include(path, name, aliases):
             raw = path.read_bytes()
