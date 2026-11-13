@@ -22,6 +22,7 @@ class CodexClient:
         self.home = folder/'codex-profile'
         self.home.mkdir()
         settings = ('model = "forge-offline"\nmodel_provider = "forge_offline"\n'
+                    '[projects.'+json.dumps(str(folder))+']\ntrust_level = "trusted"\n'
                     '[model_providers.forge_offline]\nname = "offline"\nbase_url = "http://127.0.0.1:1/v1"\n'
                     'wire_api = "responses"\n[analytics]\nenabled = false\n[feedback]\nenabled = false\n'
                     '[mcp_servers.forge_qa]\ncommand = '+json.dumps(sys.executable)+'\nargs = '+
@@ -81,12 +82,17 @@ class CodexClient:
         result = self.rpc('thread/start',dict(cwd=str(folder),ephemeral=True,approvalPolicy='never',sandbox='read-only',
             model='forge-offline',modelProvider='forge_offline'))
         self.thread = result['thread']['id']
-        inventory = self.rpc('mcpServerStatus/list',dict(threadId=self.thread,serverName='forge_qa',detail='full'))
-        servers = [v for v in inventory['data'] if v['name']=='forge_qa']
-        tools = servers[0]['tools'] if servers else {}
-        if 'forge_p02_execute' not in tools or 'p02_qa_step' not in tools:
-            raise RuntimeError('CODEX_TOOL_DISCOVERY_'+','.join(tools)[:140])
-        return list(tools.values())
+        deadline = time.monotonic()+32
+        while True:
+            inventory = self.rpc('mcpServerStatus/list',dict(threadId=self.thread,serverName='forge_qa',detail='full'))
+            servers = [v for v in inventory['data'] if v['name']=='forge_qa']
+            tools = servers[0]['tools'] if servers else {}
+            if 'forge_p02_execute' in tools and 'p02_qa_step' in tools:
+                return list(tools.values())
+            if time.monotonic() >= deadline:
+                info = [(s['name'],s.get('runtimeStatus'),s.get('toolsError')) for s in servers]
+                raise RuntimeError('CODEX_TOOL_DISCOVERY_'+str(info)[:330])
+            time.sleep(.25)
 
     def call(self, args):
         reply = self.rpc('mcpServer/tool/call', dict(threadId=self.thread,server='forge_qa',tool=args['name'],

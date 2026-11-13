@@ -95,7 +95,24 @@ def check(folder):
             runs["material"]["result"]["coverage"]["findings"]["STATUS_MISSING"]==
             sum(not t["exists"] for t in oracle["textures"].values()) and
             all(v["detail"]["rows"] for v in runs.values()))
-    if ui.get("status")=="PASS" and launch["mode"]=="stdio":
+    if ui.get("status")=="PASS" and launch["mode"]=="admit":
+        wire = load(folder,"wire-checks.json")
+        loss = wire["lost_ack"]
+        checks["host_admission"] = (wire["scope"]=="HOLD_CAPABILITY" and wire["revoked"]=="HOLD_AUTH"
+            and wire["foreign_receipt"]=="HOLD_REQUEST_OWNER_MISMATCH" and wire["unknown_op"]=="HOLD_CAPABILITY"
+            and loss["admission_http_replies_read"]==0 and loss["resolved"]=="COMPLETED"
+            and seen.get(loss["request_id"])==["ACCEPTED","QUEUED","RUNNING","COMPLETED"]
+            and len(reads)==3 and any(e["event"]=="host_read_registered" and e["version"]=="forge-read/1"
+                                      for e in events))
+        if "pending_cancel" in wire:
+            checks["queued_cancel"] = seen.get(wire["pending_cancel"]["request_id"])==["ACCEPTED","QUEUED","CANCELLED"]
+    if ui.get("status")=="PASS" and launch["mode"]=="complex":
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+        from maya_toolkit.code_mode.p038.verify import verify_fixture
+        state = verify_fixture(load(folder,before),load(folder,"wire-checks.json"))
+        checks["complex_scene"] = state==ui["fixture_counts"] and len(reads)==5
+    if ui.get("status")=="PASS" and launch["mode"] in ("stdio","codex"):
         oracle=load(folder,"preservation-before.json")["meshes"]
         native=load(folder,"geometry-operations.json")["mesh.geometry"]
         valid=len(native)==len(oracle)
@@ -115,6 +132,12 @@ def check(folder):
                       (result["sum"],result["count"],result["min"],result["max"])==
                       (sum(faces),len(faces),min(faces,default=None),max(faces,default=None)))
         checks["independent_native_points_uv_and_results"]=bool(valid)
+        if launch["mode"]=="codex":
+            sample_set = load(folder,"stdio-samples.json")
+            checks["codex_offline_client"] = (sample_set["codex_version"].startswith("codex-cli ")
+                and sample_set["app_server_requests"] >= 75 and len(reads)==6
+                and sample_set["model_usage"]=="NO_MODEL_TURN" and sample_set["remaining_model_context"] is None
+                and not (folder/"codex-grant.private").exists())
     changes = [dict(phase=e["phase"],paths=e["paths"]) for e in events if e["event"]=="oracle_difference"]
     return dict(status="PASS" if all(checks.values()) else "HOLD", checks=checks,
                 native_calls=len(reads),original_ticks=original_ticks[:1],journal_rows=len(journals),
