@@ -72,6 +72,9 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     peer_listeners = listeners(peers)
     pid = tree = process = None
     samples, reason = [], None
+    # The real Codex app-server owns additional helpers and one stdio MCP
+    # process. Bound the whole tree while allowing the measured topology.
+    process_limit = 14 if mode == "codex" else 8
     result_seen = None
     try:
         with (out / "process.log").open("xb") as log:
@@ -79,7 +82,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                                         "--stage", str(stage), "--output", str(out), "--owned-worker"],
                                        stdin=subprocess.PIPE, stdout=log, stderr=log,
                                        creationflags=subprocess.CREATE_NO_WINDOW)
-            tree = Tree(process, memory_limit=8 * 1024**3, process_limit=8)
+            tree = Tree(process, memory_limit=8 * 1024**3, process_limit=process_limit)
             process.stdin.write(b"CONTAINED_GO\n")
             process.stdin.close()
             end = time.monotonic() + 300
@@ -125,7 +128,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                        reason=reason or child.get("error"), owned_pid=pid, child_gone=bool(pid and pid not in after),
                        peers_preserved=set(peers).issubset(after), peer_listeners_preserved=listeners(peers) == peer_listeners,
                        pins_preserved=all(sha(bridge_source / n) == pin for n,pin in BRIDGE_PINS.items()),
-                       job_processes=8, job_gib=8, samples=len(samples), production="HOLD")
+                       job_processes=process_limit, job_gib=8, samples=len(samples), production="HOLD")
         receipt["status"] = "PASS" if (not receipt["reason"] and child.get("status") == "PASS"
             and receipt["returncode"] == 0 and all(receipt[k] for k in ("child_gone", "peers_preserved",
             "peer_listeners_preserved", "pins_preserved")) and samples) else "HOLD"
