@@ -1,0 +1,1047 @@
+{
+  "source": "ee06cf4f8ef3eb16e95ccae4cefc65bc097c2bb8",
+  "baseline": "685b3e1a0d729bb143e2f4a021144859eced0667",
+  "runs": {
+    "A": {
+      "model": {
+        "case": "A",
+        "objects": [
+          {
+            "assigned_faces": 6,
+            "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+            "edges": 12,
+            "faces": 6,
+            "findings": [
+              "FIXTURE_MATERIAL_REQUIRED"
+            ],
+            "groups": [
+              "initialShadingGroup"
+            ],
+            "name": "Forge_ABox",
+            "object": "03ca5ad9-4ec6-2889-8b25-d2935b29cbba",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+            "uv_bounds": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "uv_count": 14,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 8,
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "successful_tool_calls": 8,
+        "model_errors": [
+          {
+            "tool": "maya_plan",
+            "error": {
+              "type": "tool.execution",
+              "message": "{\"error\":\"INSPECT_SCENE_BEFORE_PLAN\",\"instruction\":\"Call maya_health, then maya_inspect before recording your plan.\"}"
+            },
+            "call": "call_5m8zum9e"
+          },
+          {
+            "tool": "maya_preview_create",
+            "error": {
+              "type": "tool.execution",
+              "message": "{\"error\":\"RECORD_PLAN_FIRST\",\"instruction\":\"Call maya_plan with the steps required by the user before previewing.\"}"
+            },
+            "call": "call_w6fjh84a"
+          }
+        ],
+        "upstream_failures": [],
+        "repeated_model_call_args": 2,
+        "repeated_receipt_reads": 0,
+        "writes": 2,
+        "mcp_output_text_bytes": [
+          117,
+          398,
+          495,
+          115,
+          62,
+          301,
+          512,
+          263,
+          512,
+          410
+        ],
+        "mcp_output_total_bytes": 3185,
+        "mcp_output_peak_bytes": 512,
+        "journal_projection_bytes": [
+          1036,
+          720,
+          1346,
+          1270,
+          1346,
+          1113
+        ],
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:9c0629d6-a8cc-4f29-99a9-99be362b4e9b",
+        "reply": "Куб Forge_ABox создан, перемещен в [2,0,0] и проверен. Материал остался исходным.",
+        "plan": [
+          "create_cube",
+          "move",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_plan",
+          "maya_health",
+          "maya_inspect",
+          "maya_preview_create",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 2,
+          "model.apply": 2,
+          "object.validate": 1
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [
+            "FIXTURE_MATERIAL_REQUIRED"
+          ],
+          "groups": [
+            "initialShadingGroup"
+          ],
+          "name": "Forge_ABox",
+          "object": "03ca5ad9-4ec6-2889-8b25-d2935b29cbba",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 60661,
+        "wall_ms": 64160,
+        "model_requests": 11,
+        "usage_samples": 11,
+        "prompt_tokens": 19945,
+        "completion_tokens": 329,
+        "peak_prompt_tokens": 2677
+      },
+      "native": {
+        "snapshot_sha256": "f7fd9a29e953f9fd1e16d0cb0c601fdf13cbde36afcd5da76bc719ffb8e7eba1",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 6,
+        "native_meshes": [
+          "Forge_ABox"
+        ],
+        "original_files": {
+          "fixture-main.ma": "35d3323805c864574c593790f85f8d40569751fb3b80dd55e1f8c11a93f2ead9",
+          "fixture-reference.ma": "017ab39418c458aef3c491b2e35ae8def6551c30361a660e71417819984f7a3a",
+          "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+        },
+        "protected_nodes": 85
+      }
+    },
+    "B": {
+      "model": {
+        "case": "B",
+        "objects": [
+          {
+            "assigned_faces": 6,
+            "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+            "edges": 12,
+            "faces": 6,
+            "findings": [
+              "FIXTURE_MATERIAL_REQUIRED"
+            ],
+            "groups": [
+              "initialShadingGroup"
+            ],
+            "name": "Forge_BBlock",
+            "object": "919b5720-4143-2f7b-abbd-51ba93f4af4d",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+            "uv_bounds": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "uv_count": 14,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 8,
+            "xyz": [
+              3.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "assigned_faces": 1,
+            "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "edges": 4,
+            "faces": 1,
+            "findings": [
+              "FIXTURE_MATERIAL_REQUIRED"
+            ],
+            "groups": [
+              "initialShadingGroup"
+            ],
+            "name": "Forge_BFloor",
+            "object": "93c3c26a-42bb-dd10-9245-fbab8cd8d281",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "uv_bounds": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "uv_count": 4,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 4,
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          }
+        ],
+        "successful_tool_calls": 17,
+        "model_errors": [],
+        "upstream_failures": [],
+        "repeated_model_call_args": 0,
+        "repeated_receipt_reads": 0,
+        "writes": 6,
+        "mcp_output_text_bytes": [
+          398,
+          495,
+          86,
+          303,
+          514,
+          305,
+          515,
+          263,
+          514,
+          263,
+          514,
+          263,
+          514,
+          263,
+          515,
+          412,
+          412
+        ],
+        "mcp_output_total_bytes": 6549,
+        "mcp_output_peak_bytes": 515,
+        "journal_projection_bytes": [
+          1036,
+          724,
+          1348,
+          728,
+          1347,
+          1288,
+          1348,
+          1287,
+          1346,
+          1272,
+          1348,
+          1272,
+          1347,
+          1115,
+          1114
+        ],
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:52ae2426-fe43-4280-97f1-b8e718a064c7",
+        "reply": "Объекты созданы и проверены:\n\n- **Forge_BBlock**:\n  - Позиция: [3.0, 0.0, 0.0]\n  - Группы: [initialShadingGroup]\n  - Количество граней: 6\n  - Количество вершин: 8\n  - Примененные грани: 6\n  - Наборы UV: [map1]\n  - Оболочки: 1\n  - Непроверенные аспекты: [uv_overlap, self_intersection]\n  - Объект: object_218894e7b31d5ade\n  - UV границы: [[0.0, 1.0], [0.0, 1.0]]\n  - Количество UV: 14\n\n- **Forge_BFloor**:\n  - Позиция: [-2.0, 0.0, 1.0]\n  - Группы: [initialShadingGroup]\n  - Количество граней: 1\n  - Количество вершин: 4\n  - Примененные грани: 1\n  - Наборы UV: [map1]\n  - Оболочки: 1\n  - Непроверенные аспекты: [uv_overlap, self_intersection]\n  - Объект: object_a17c77051da5f966\n  - UV границы: [[0.0, 1.0], [0.0, 1.0]]\n  - Количество UV: 4\n\nОба объекта имеют материалы, требующие фиксации (FIXTURE_MATERIAL_REQUIRED).",
+        "plan": [
+          "create_cube",
+          "create_plane",
+          "rename",
+          "move",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_health",
+          "maya_inspect",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_rename",
+          "maya_apply",
+          "maya_preview_rename",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_validate",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 6,
+          "model.apply": 6,
+          "object.validate": 2
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [
+            "FIXTURE_MATERIAL_REQUIRED"
+          ],
+          "groups": [
+            "initialShadingGroup"
+          ],
+          "name": "Forge_BBlock",
+          "object": "919b5720-4143-2f7b-abbd-51ba93f4af4d",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            3.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 179083,
+        "wall_ms": 188003,
+        "model_requests": 17,
+        "usage_samples": 17,
+        "prompt_tokens": 43379,
+        "completion_tokens": 961,
+        "peak_prompt_tokens": 4262
+      },
+      "native": {
+        "snapshot_sha256": "50c67230b2aaf7c91d38f5b17b85086857bbb36dea44c6c798e08e9f342ba4d8",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 15,
+        "native_meshes": [
+          "Forge_BBlock",
+          "Forge_BFloor"
+        ],
+        "original_files": {
+          "fixture-main.ma": "35ce4ccb78571395fdcba53dcc2c5793855376e4217b694a0478ba38e4457a8f",
+          "fixture-reference.ma": "175380c969ab0593e2dc069c996b757b3d81b69bba7d8b556ef20bcf489a5af2",
+          "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+        },
+        "protected_nodes": 85
+      }
+    },
+    "C": {
+      "model": {
+        "case": "C",
+        "objects": [
+          {
+            "assigned_faces": 6,
+            "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+            "edges": 12,
+            "faces": 6,
+            "findings": [],
+            "groups": [
+              "P032_SG"
+            ],
+            "name": "Forge_CBox",
+            "object": "78bd2b68-4194-3e1e-7d0a-b7a77eb21b64",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+            "uv_bounds": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "uv_count": 14,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 8,
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "successful_tool_calls": 8,
+        "model_errors": [],
+        "upstream_failures": [],
+        "repeated_model_call_args": 0,
+        "repeated_receipt_reads": 0,
+        "writes": 2,
+        "mcp_output_text_bytes": [
+          398,
+          495,
+          73,
+          301,
+          512,
+          265,
+          500,
+          371
+        ],
+        "mcp_output_total_bytes": 2915,
+        "mcp_output_peak_bytes": 512,
+        "journal_projection_bytes": [
+          1036,
+          720,
+          1346,
+          1282,
+          1307,
+          1074
+        ],
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:62839007-50c6-49c8-ba5a-54ff55a290db",
+        "reply": "Куб Forge_CBox создан, тестовый материал назначен всем шести граням.",
+        "plan": [
+          "create_cube",
+          "assign_material",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_health",
+          "maya_inspect",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_material",
+          "maya_apply",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 2,
+          "model.apply": 2,
+          "object.validate": 1
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_CBox",
+          "object": "78bd2b68-4194-3e1e-7d0a-b7a77eb21b64",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 46822,
+        "wall_ms": 51023,
+        "model_requests": 9,
+        "usage_samples": 9,
+        "prompt_tokens": 15942,
+        "completion_tokens": 257,
+        "peak_prompt_tokens": 2502
+      },
+      "native": {
+        "snapshot_sha256": "3396a3f798dd36298219db165b7df593f3a86577314921a7257eb8133d3141cb",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 6,
+        "native_meshes": [
+          "Forge_CBox"
+        ],
+        "original_files": {
+          "fixture-main.ma": "e09221a6306927b9ae52b4bdc746844103f7bec5dfc1d37d4757a1cc45fb10a8",
+          "fixture-reference.ma": "303410a971a1e51648e56221aca845e1794016eeb146b5c23d1a595fa4a7ec5d",
+          "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+        },
+        "protected_nodes": 85
+      }
+    },
+    "D": {
+      "model": {
+        "case": "D",
+        "objects": [
+          {
+            "assigned_faces": 1,
+            "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "edges": 4,
+            "faces": 1,
+            "findings": [
+              "FIXTURE_MATERIAL_REQUIRED"
+            ],
+            "groups": [
+              "initialShadingGroup"
+            ],
+            "name": "Forge_DPlane",
+            "object": "0bd77e48-46a0-e692-5231-73ad09b2ca4d",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "uv_bounds": [
+              [
+                0.25,
+                1.25
+              ],
+              [
+                -0.125,
+                0.875
+              ]
+            ],
+            "uv_count": 4,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 4,
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "successful_tool_calls": 8,
+        "model_errors": [
+          {
+            "tool": "maya_plan",
+            "error": {
+              "type": "tool.execution",
+              "message": "{\"error\":\"INSPECT_SCENE_BEFORE_PLAN\",\"instruction\":\"Call maya_health, then maya_inspect before recording your plan.\"}"
+            },
+            "call": "call_qlx0tgi7"
+          },
+          {
+            "tool": "maya_preview_create",
+            "error": {
+              "type": "tool.execution",
+              "message": "{\"error\":\"RECORD_PLAN_FIRST\",\"instruction\":\"Call maya_plan with the steps required by the user before previewing.\"}"
+            },
+            "call": "call_bp2qbkgv"
+          }
+        ],
+        "upstream_failures": [],
+        "repeated_model_call_args": 2,
+        "repeated_receipt_reads": 0,
+        "writes": 2,
+        "mcp_output_text_bytes": [
+          117,
+          398,
+          495,
+          115,
+          71,
+          304,
+          514,
+          262,
+          521,
+          418
+        ],
+        "mcp_output_total_bytes": 3215,
+        "mcp_output_peak_bytes": 521,
+        "journal_projection_bytes": [
+          1036,
+          726,
+          1346,
+          1280,
+          1353,
+          1120
+        ],
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:495cb254-83b2-4d94-b31a-b26b46a1ada0",
+        "reply": "Плоскость Forge_DPlane создана, UV набор map1 сдвинут на [0.25,-0.125]. Материал остался исходным.",
+        "plan": [
+          "create_plane",
+          "translate_uv",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_plan",
+          "maya_health",
+          "maya_inspect",
+          "maya_preview_create",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_uv",
+          "maya_apply",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 2,
+          "model.apply": 2,
+          "object.validate": 1
+        },
+        "observed": {
+          "assigned_faces": 1,
+          "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+          "edges": 4,
+          "faces": 1,
+          "findings": [
+            "FIXTURE_MATERIAL_REQUIRED"
+          ],
+          "groups": [
+            "initialShadingGroup"
+          ],
+          "name": "Forge_DPlane",
+          "object": "0bd77e48-46a0-e692-5231-73ad09b2ca4d",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+          "uv_bounds": [
+            [
+              0.25,
+              1.25
+            ],
+            [
+              -0.125,
+              0.875
+            ]
+          ],
+          "uv_count": 4,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 4,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "elapsed_model_ms": 65279,
+        "wall_ms": 69556,
+        "model_requests": 11,
+        "usage_samples": 11,
+        "prompt_tokens": 20191,
+        "completion_tokens": 349,
+        "peak_prompt_tokens": 2719
+      },
+      "native": {
+        "snapshot_sha256": "e9b8822ed0f98f4c689a9e154db1f9e2c2602473466bc415bcc9673973fe3725",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 6,
+        "native_meshes": [
+          "Forge_DPlane"
+        ],
+        "original_files": {
+          "fixture-main.ma": "65028e1a13db3cd5b6e9ececb065ec0d63caefa51d340626f6a3f7d7dd6d669b",
+          "fixture-reference.ma": "5daf624adc6b8d7ecdbd8a9be77e8641ac0a56c7fd4ddd897a2f327c2ad28ec0",
+          "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+        },
+        "protected_nodes": 81
+      }
+    },
+    "E": {
+      "model": {
+        "case": "E",
+        "objects": [
+          {
+            "assigned_faces": 6,
+            "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+            "edges": 12,
+            "faces": 6,
+            "findings": [],
+            "groups": [
+              "P032_SG"
+            ],
+            "name": "Forge_EBox",
+            "object": "57149a9c-44ba-c0d2-e927-e7a75a0df844",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+            "uv_bounds": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ],
+            "uv_count": 14,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 8,
+            "xyz": [
+              1.0,
+              0.0,
+              2.0
+            ]
+          },
+          {
+            "assigned_faces": 1,
+            "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "edges": 4,
+            "faces": 1,
+            "findings": [
+              "FIXTURE_MATERIAL_REQUIRED"
+            ],
+            "groups": [
+              "initialShadingGroup"
+            ],
+            "name": "Forge_EPlane",
+            "object": "0eef93c2-4e18-2eb0-fcef-90b97d375e20",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "uv_bounds": [
+              [
+                -0.125,
+                0.875
+              ],
+              [
+                0.25,
+                1.25
+              ]
+            ],
+            "uv_count": 4,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 4,
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "successful_tool_calls": 15,
+        "model_errors": [],
+        "upstream_failures": [],
+        "repeated_model_call_args": 0,
+        "repeated_receipt_reads": 0,
+        "writes": 5,
+        "mcp_output_text_bytes": [
+          398,
+          495,
+          110,
+          301,
+          512,
+          304,
+          514,
+          263,
+          512,
+          265,
+          500,
+          262,
+          521,
+          371,
+          418
+        ],
+        "mcp_output_total_bytes": 5746,
+        "mcp_output_peak_bytes": 521,
+        "journal_projection_bytes": [
+          1036,
+          720,
+          1346,
+          726,
+          1346,
+          1270,
+          1346,
+          1282,
+          1307,
+          1280,
+          1353,
+          1074,
+          1120
+        ],
+        "status": "PASS",
+        "model": "devstral:24b",
+        "model_sha256": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+        "thread": "mcp:011f2557-4bef-4e7c-a8a1-07e0af35e22b",
+        "reply": "Куб Forge_EBox создан и перемещен в [1,0,2]. Назначен тестовый материал. Плоскость Forge_EPlane создана и её UV сдвинуты на [-0.125,0.25]. Оба объекта проверены. Оператор выполнит Undo.",
+        "plan": [
+          "create_cube",
+          "create_plane",
+          "move",
+          "assign_material",
+          "translate_uv",
+          "validate"
+        ],
+        "model_calls": [
+          "maya_health",
+          "maya_inspect",
+          "maya_plan",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_create",
+          "maya_apply",
+          "maya_preview_move",
+          "maya_apply",
+          "maya_preview_material",
+          "maya_apply",
+          "maya_preview_uv",
+          "maya_apply",
+          "maya_validate",
+          "maya_validate"
+        ],
+        "native_receipts": {
+          "scene.inspect": 1,
+          "model.preview": 5,
+          "model.apply": 5,
+          "object.validate": 2
+        },
+        "observed": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_EBox",
+          "object": "57149a9c-44ba-c0d2-e927-e7a75a0df844",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            1.0,
+            0.0,
+            2.0
+          ]
+        },
+        "elapsed_model_ms": 114647,
+        "wall_ms": 122627,
+        "model_requests": 15,
+        "usage_samples": 15,
+        "prompt_tokens": 36103,
+        "completion_tokens": 594,
+        "peak_prompt_tokens": 3953
+      },
+      "native": {
+        "snapshot_sha256": "bd7bbb2b923e6d14381f6e4277ac5f51800d1f74de3850266307daaac65a303b",
+        "maya_api": 20260300,
+        "launch": "PASS",
+        "peers_preserved": true,
+        "installed_pins_preserved": true,
+        "native_invocations": 13,
+        "native_meshes": [
+          "Forge_EBox",
+          "Forge_EPlane"
+        ],
+        "original_files": {
+          "fixture-main.ma": "3ee14cf90c1d43b57578f26858b9b32b9f3037fac0c2c3633d58049681e7c288",
+          "fixture-reference.ma": "d39aa2e042a2b8cb44ecf5363638065375542d7efd73053e9e0dfafe9210c4d9",
+          "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+        },
+        "protected_nodes": 85
+      }
+    },
+    "tcp-controls": {
+      "mode": "v1",
+      "dispatches": 35,
+      "receipts": 36,
+      "receipt_states": {
+        "COMPLETED": 33,
+        "FAILED": 2,
+        "CANCELLED": 1
+      },
+      "maya_api": 20260300,
+      "same_listener": true,
+      "source_verified": true,
+      "installer": "UPGRADE_ROLLBACK_REINSTALL",
+      "lease_manifest": "54020f7ee2456cc88a3906c9be24e03caf83465797aef847ad83256f3a70b4c4",
+      "steps": 33,
+      "writes": 7,
+      "model_turns": 0,
+      "compact_max_bytes": 882,
+      "undo_snapshot": "43526ee18194698c93eba41e716cd6ee9b86cd9c0bf25badb81c4465ebc4d139",
+      "rollback_after_command": "PASS",
+      "repair": "FIXTURE_MATERIAL_REQUIRED",
+      "codex": "codex-cli 0.167.0-alpha.4.1",
+      "codex_sha256": "83f5c2dd2ac2902e0d96ba5d8ccdd27d513f57df4a9ab73e06a5a518028e9a2f"
+    },
+    "crash-controls": {
+      "mode": "v1-crash",
+      "dispatches": 2,
+      "receipts": 2,
+      "receipt_states": {
+        "COMPLETED": 1,
+        "UNKNOWN": 1
+      },
+      "maya_api": 20260300,
+      "same_listener": true,
+      "source_verified": true,
+      "installer": "UPGRADE_ROLLBACK_REINSTALL",
+      "lease_manifest": "54020f7ee2456cc88a3906c9be24e03caf83465797aef847ad83256f3a70b4c4",
+      "crash_state": "UNKNOWN",
+      "recovery_dispatches": 0
+    },
+    "connection-controls": {
+      "collision": "HOLD_DUPLICATE_ID_DIFFERENT_PAYLOAD",
+      "disconnected": "HOLD_AUTH",
+      "duplicate": "COMPLETED",
+      "foreign_owner": "HOLD_REQUEST_OWNER_MISMATCH",
+      "native_dispatches": 1,
+      "original": "COMPLETED",
+      "reconnect": true,
+      "request_id": "8b94d39c-a979-4f72-986a-e48789717a28",
+      "revoked": "HOLD_AUTH",
+      "undo": "6c9854649e0cfa054cd859aff74de0e9246ca8de47cd6d3498e5f3f7476cac03",
+      "unsupported": "HOLD_CAPABILITY"
+    }
+  },
+  "files": {
+    "source.zip": "9c31ec876cf70705d534c59269762da014f83ac9255903cc8bc4351ad0b0ee16",
+    "evidence.zip": "a4d37acf4e654a94b63b387af4cfe4fcebff7773a2b5713bfd45e39faffa3555"
+  }
+}

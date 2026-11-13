@@ -1,0 +1,4 @@
+*.zip binary
+*.json -text whitespace=cr-at-eol
+ci/*.log -text whitespace=cr-at-eol
+*.md text eol=lf
