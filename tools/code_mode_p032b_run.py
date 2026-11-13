@@ -36,7 +36,7 @@ def owned_worker(stage, out):
     return process.wait()
 
 
-def run(stage, out, bridge_source, mode):
+def run(stage, out, bridge_source, mode, p04_source=None):
     out.mkdir(parents=True, exist_ok=False)
     proof = probe(stage, out / "pre-gui")
     save(out / "pre-gui.json", proof)
@@ -49,6 +49,12 @@ def run(stage, out, bridge_source, mode):
             raise RuntimeError("BRIDGE_PIN_CHANGED")
         shutil.copyfile(bridge_source / name, out / "bridge-copy" / name)
     cfg = dict(output=str(out), stage=str(stage), bridge_copy=str(out / "bridge-copy"))
+    if mode != "queue":
+        if p04_source is None:
+            raise RuntimeError("PINNED_P04_SOURCE_REQUIRED")
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from maya_toolkit.code_mode.p033.service import stage_service
+        stage_service(p04_source, out / "p04-copy")
     save(out / "request.json", cfg)
     module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui"}[mode]
     code = ("import sys; sys.path.insert(0," + repr(str(ROOT / "scripts")) +
@@ -59,6 +65,7 @@ def run(stage, out, bridge_source, mode):
     peer_listeners = listeners(peers)
     pid = tree = process = None
     samples, reason = [], None
+    result_seen = None
     try:
         with (out / "process.log").open("xb") as log:
             process = subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
@@ -73,6 +80,12 @@ def run(stage, out, bridge_source, mode):
                 if time.monotonic() > end:
                     reason = "GUI_DEADLINE"
                     break
+                if (out / "ui-result.json").is_file():
+                    if result_seen is None:
+                        result_seen = time.monotonic()
+                    if time.monotonic() - result_seen > 35:
+                        reason = "NATIVE_EXIT_UNCONFIRMED"
+                        break
                 if not pid and (out / "GO.json").exists():
                     pid = json.loads((out / "GO.json").read_text())["child_pid"]
                 if pid:
@@ -80,7 +93,9 @@ def run(stage, out, bridge_source, mode):
                     samples.append(dict(t=time.monotonic(), listeners=observed))
                     allowed = None
                     if mode != "queue" and (out / "p04-port.json").is_file():
-                        allowed = json.loads((out / "p04-port.json").read_text())["port"]
+                        allocation = json.loads((out / "p04-port.json").read_text())
+                        if allocation["pid"] == pid and allocation["port"] not in (17556, 17557, 45000, 50007):
+                            allowed = allocation["port"]
                     if any(line.split()[1] != f"127.0.0.1:{allowed}" for line in observed):
                         reason = "UNEXPECTED_OWNED_LISTENER"
                         break
@@ -118,10 +133,11 @@ if __name__ == "__main__":
     parser.add_argument("--stage", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--bridge-source", type=Path)
+    parser.add_argument("--p04-source", type=Path)
     parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench"), default="queue")
     parser.add_argument("--owned-worker", action="store_true")
     args = parser.parse_args()
     private, output = args.stage.resolve(), args.output.resolve()
     if args.owned_worker:
         sys.exit(owned_worker(private, output))
-    sys.exit(run(private, output, args.bridge_source.resolve(), args.mode))
+    sys.exit(run(private, output, args.bridge_source.resolve(), args.mode, args.p04_source))
