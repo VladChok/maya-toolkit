@@ -136,9 +136,12 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         result_path = out / "ui-result.json"
         child = json.loads(result_path.read_text()) if result_path.is_file() else {}
         after = maya_pids()
+        after_listeners = listeners(peers)
+        save(out / "peer-observations.json", dict(before=peer_listeners, after=after_listeners,
+             initial_pids=peers, initial_pids_still_present=sorted(set(peers).intersection(after))))
         receipt = dict(mode=mode, child_status=child.get("status"), returncode=process.returncode if process else None,
                        reason=reason or child.get("error"), owned_pid=pid, child_gone=bool(pid and pid not in after),
-                       peers_preserved=set(peers).issubset(after), peer_listeners_preserved=listeners(peers) == peer_listeners,
+                       peers_preserved=set(peers).issubset(after), peer_listeners_preserved=after_listeners == peer_listeners,
                        pins_preserved=all(sha(bridge_source / n) == pin for n,pin in BRIDGE_PINS.items()),
                        job_processes=process_limit, job_gib=8, samples=len(samples), production="HOLD")
         receipt["status"] = "PASS" if (not receipt["reason"] and child.get("status") == "PASS"
