@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-13",
+  "python": "3.13.15",
+  "platform": "win32",
+  "source_candidate": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+  "base": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+  "archive_payload_match": true,
+  "source_regression": {
+    "passed": 214,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "original approved source checkout"
+  },
+  "integration_regression": {
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "full current integration suite"
+  },
+  "copied_files": 44,
+  "preserved_base_files": 42,
+  "original_registry_entries": 23,
+  "conflicts": [],
+  "production": "HOLD",
+  "merge": false,
+  "native_tests_this_integration": "NOT_RUN",
+  "revit_code_copied": false
+}

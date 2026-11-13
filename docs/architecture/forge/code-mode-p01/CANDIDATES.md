@@ -1,0 +1,27 @@
+# Open-source кандидаты и переиспользование
+
+Исследование 2026-11-10. Sources прочитаны через GitHub connector; shell `git clone` с GitHub недоступен из network sandbox. Код кандидатов в Maya не устанавливался и не исполнялся. Ни один upstream файл не включён в production implementation.
+
+| Кандидат и зафиксированный SHA | Лицензия / тесты и CI | Windows / решение |
+|---|---|---|
+| [redhat-et/codemode-lite](https://github.com/redhat-et/codemode-lite/tree/9a559ba292495869162caa895f6aa3190c9e02be) `9a559ba…` | На полном tree нет LICENSE, tests/ и workflow files. Есть successful Scheduled Actions, что не доказывает прохождение тестов. | Python engine, Podman и Node/Pyodide backend; native Windows test evidence не найден. Без переноса кода. |
+| [dcc-mcp/dcc-mcp-maya](https://github.com/dcc-mcp/dcc-mcp-maya/tree/50d22c8fdc491c91f17be7e716cd9460995a4ec7) `50d22c8…` | [MIT](https://github.com/dcc-mcp/dcc-mcp-maya/blob/50d22c8fdc491c91f17be7e716cd9460995a4ec7/LICENSE). Большой pytest suite, отдельные dispatcher/cancel/transport tests. [CI success на том же SHA](https://github.com/dcc-mcp/dcc-mcp-maya/actions/runs/41330670490). | CI matrix Ubuntu/Windows/macOS, Python 3.8–3.12; отдельный mayapy2022 Linux job. Полезен для сравнения dispatcher, но transport/core не импортируем. |
+| [science-animated/maya-mcp](https://github.com/science-animated/maya-mcp/tree/6a3372047928a5c0526cc4f7194f6852dbaeea2b) `6a33720…` | [MIT](https://github.com/science-animated/maya-mcp/blob/6a3372047928a5c0526cc4f7194f6852dbaeea2b/LICENSE); handler/server unit tests и optional live integration. [Tests success на этом SHA](https://github.com/science-animated/maya-mcp/actions/runs/39128693620). | [Workflow](https://github.com/science-animated/maya-mcp/blob/6a3372047928a5c0526cc4f7194f6852dbaeea2b/.github/workflows/tests.yml) включает Windows, Python3.10/3.13. Live Maya tests исключены по умолчанию. Не устанавливаем его commandPort handler. |
+| Запрошенный `cloudflare/codemode` | GitHub web/API возвращают 404. Это не доказательство существования доступного отдельного репозитория. | Исследован фактический пакет ниже. |
+| [cloudflare/agents/packages/codemode](https://github.com/cloudflare/agents/tree/cff5dd1cfdd1f404bff09200f5132087750c1883/packages/codemode) `cff5dd1…`, package0.5.6 | [MIT](https://github.com/cloudflare/agents/blob/cff5dd1cfdd1f404bff09200f5132087750c1883/LICENSE). Unit/browser/runtime/e2e test sources. [PR workflow](https://github.com/cloudflare/agents/blob/cff5dd1cfdd1f404bff09200f5132087750c1883/.github/workflows/pullrequest.yml) запускает build/check и Nx affected tests. Свежий successful test run на exact SHA не подтверждён. | Изученный CI Ubuntu24.04; DynamicWorkerExecutor использует `cloudflare:workers` и WorkerLoader. Windows-local Maya не является его runtime. Берём разделение executor/provider/discovery как идею; не добавляем cloud execution. |
+
+## Проверенные source-level детали
+
+CodeMode-lite `codemode/engine.py` разделяет proxy, discovery/schema/search и backend. Python AST blacklist imports сам по себе не sandbox. Backend Pyodide запускает Node subprocess с JSON tool request/result; timeout bootstrap имеет отдельный минимум60s. Podman требует самостоятельного runtime. Автоматически доверять заявленной изоляции без adversarial tests нельзя. Отсутствие явной license grant блокирует копирование исходников в P01.
+
+DCC-MCP `_transport.py` делегирует регистрацию TransportManager и discovery existing services. `dispatcher/pump.py` показывает явную очередь и тайминг host callback. `ci.yml` отделяет CPython matrix от Maya standalone/e2e. Поэтому green CPython CI не приравнивается к совместимости со всеми installed Maya plugins. Без необходимости заменять текущий transport заимствование всей системы не оправдано.
+
+Science-animated `src/maya_mcp/server.py` использует IPv4 socket к commandPort9877 и новый socket на команду. `maya_mcp_handlers.py` содержит `exec`/`eval` для Python handler и операции импорта/экспорта. Этот набор шире read-only P01; запуск вместе с FORGE создаёт лишнюю поверхность доступа. Типизированные inspector results полезны как reference, но handler не переиспользуется.
+
+Cloudflare `packages/codemode/src/executor.ts` отделяет провайдеры, RPC dispatch, code normalization и Worker runtime. Полезно сохранение промежуточных данных внутри executor и return одного результата. P01 реализует только конечную декларативную программу; native JS sandbox на Windows не заявлен.
+
+## Что реально переиспользовано
+
+Непосредственные source dependencies P01 — существующие FORGE/P04 Windows Job Object и `maya_toolkit.asset_paths.local_file_path`. Новый dataflow interpreter и MCP gateway написаны локально. Вендорный `process_tree.py` оставлен побайтово идентичным P04; SHA-256 `a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4`. `adapter.py` реализует только вызываемый им `require`. Лицензии upstream candidates не распространяются на эти независимо написанные файлы.
+
+Research receipts, pinned SHA, run metadata и хеши прочитанных файлов находятся в поставляемом `research-evidence.json`; source downloads сохранены в локальном исследовательском `work/research` и доступны по pinned GitHub links выше. Они не входят в implementation ZIP. Последний observed run и фактический test suite различаются; числа passed tests upstream не выдуманы. Dependency license closure DCC native wheels, Cloudflare runtime и Podman не выполнялась, поскольку они не включены в прототип.

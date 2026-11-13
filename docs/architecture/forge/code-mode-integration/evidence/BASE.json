@@ -1,0 +1,178 @@
+{
+  "commit": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+  "protected_files": {
+    "contracts/P8-EVIDENCE-LEDGER-v0.1.json": {
+      "content_sha256": "b75423a119f59ee61a9072f17db86d91a45a308e3a2fc98a5710a591f7e486de",
+      "normalize_lf": true
+    },
+    "contracts/REGISTRY-maya-toolvault-library-v0.1.json": {
+      "content_sha256": "9ec8e956bd6a26a8410e5fe8950709e4045fd7600d0c7c65e6388016447aecab",
+      "normalize_lf": true
+    },
+    "contracts/REGISTRY-maya-toolvault-ui-donors-v0.1.json": {
+      "content_sha256": "4b0c9ab4b60c2c559ba047be6969cce7d2b4b4ad36820d403e722a3791968f90",
+      "normalize_lf": true
+    },
+    "contracts/import_h_manifest.json": {
+      "content_sha256": "8ca6ecb121475e8b9a9a79b21bc6d4c5b01f98f1f0ce6941f1579a366eddffab",
+      "normalize_lf": true
+    },
+    "contracts/recovery_f_audit.json": {
+      "content_sha256": "a64a92e1fb181bafd8d40ed53a620739299fbe15a0ae7b33e551ab568b4af264",
+      "normalize_lf": true
+    },
+    "docs/maya-api/viewport_selection_patterns.md": {
+      "content_sha256": "e73a471e1fcec2e7be9641c2f829a46436901835c65a7d7d36febb08bae162a8",
+      "normalize_lf": true
+    },
+    "docs/recovery/IMPORT-H-REPORT.md": {
+      "content_sha256": "961b8cfd9caa5e9f3c3946f2d01897a30475a561e426970642c6c35ee2cc8ecb",
+      "normalize_lf": true
+    },
+    "docs/recovery/IMPORT-H.md": {
+      "content_sha256": "6457d1d35c3a7a8aaf64f921e6cbd2c455313826b95df6bb68cce5ccc767ef28",
+      "normalize_lf": true
+    },
+    "docs/recovery/IMPORT-H2-REPORT.md": {
+      "content_sha256": "78a9981b5d4fe769a1de41dc09a71b8943df697b3c38e73c4a8f472a53bec0c8",
+      "normalize_lf": true
+    },
+    "docs/recovery/IMPORT-H2-TOOL-CARDS.md": {
+      "content_sha256": "bb1ade47de7b708a87aac3156edfc37a35be463a4d6dccb66976c38872310fbf",
+      "normalize_lf": true
+    },
+    "docs/recovery/INVENTORY.md": {
+      "content_sha256": "82274dcd64802d60281ad0176d72966a38f69c7e78095d85777cafc75f003480",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-A.md": {
+      "content_sha256": "4b75c161844194265b0c5e8bdd355e919df45744bc4e36362d91e2e5491dba5b",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-B.md": {
+      "content_sha256": "8670d6114faac6a3046fc2149efa8f24ad3cc11685f66cbe6f4d6fb115cb3898",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-C.md": {
+      "content_sha256": "5448547164ae2dfd73e13e8a3af20ad66f7716bf7a0fc04df9b19af0e4c9447f",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-D.md": {
+      "content_sha256": "7dbab8d6bbbeffe34cddcc31e5037bf755283cb689bbf7552de3cae7c30737c2",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-E.md": {
+      "content_sha256": "28ab5296f85c85ed33e23d54140b129864f32ac2900a08d6f6e80da0e4fc90ba",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-F.md": {
+      "content_sha256": "e4c2aa0e8d1a4873163b61f447d71d14b46c2870acb5338c5acfb72bd257f4f1",
+      "normalize_lf": true
+    },
+    "docs/recovery/RECOVERY-G.md": {
+      "content_sha256": "cf5c780ef7379011fc103e0b65c0f898abf971d3c628504d2da50d343bba8728",
+      "normalize_lf": true
+    },
+    "docs/recovery/SOURCE-RECOVERY-I-COMPLETE.md": {
+      "content_sha256": "6ff67df537a568bc4befeb4c6a188d8410bc1b50584716a44e7348cc90fd7dce",
+      "normalize_lf": true
+    },
+    "docs/recovery/SOURCE-RECOVERY-I-FIRST-PASS.md": {
+      "content_sha256": "23e899ab2b736b04fcf08d2c7af22e1be6fed43fe47c7e1cc469b4b9b626b75c",
+      "normalize_lf": true
+    },
+    "docs/research/GAPS-maya-toolvault-p9.md": {
+      "content_sha256": "ad6802069896dbbeae01b2c572d15c3f510e649858f1ea9f5af54ea883d673ff",
+      "normalize_lf": true
+    },
+    "docs/research/HANDOFF-maya-toolvault-p9-to-friday.md": {
+      "content_sha256": "5b56548440f9015b08d88633a09da2d949d2c56f00723e17f19755a0f4c9363a",
+      "normalize_lf": true
+    },
+    "docs/research/INVENTORY-maya-toolvault-p9-donors.md": {
+      "content_sha256": "f026d97ed049900a98d50ea1ff37771ae23c759fcf914902906379c165618017",
+      "normalize_lf": true
+    },
+    "docs/research/MATRIX-maya-toolvault-p9-capabilities.md": {
+      "content_sha256": "e608c2e75a9ad78f68fb3ccb51f82e4ee47e43f5d3aeafd0d5fd114f3047807c",
+      "normalize_lf": true
+    },
+    "docs/research/REPORT-maya-toolvault-p10-ui-1-architecture.md": {
+      "content_sha256": "a84ee3f8814098475219ab5c9871940de7ad7f2314232e0f1ad504b9043a3e0d",
+      "normalize_lf": true
+    },
+    "docs/research/REPORT-maya-toolvault-p9-4-evidence-linkage.md": {
+      "content_sha256": "bb451d247a79f35c65f6d55196df7e56e731d5100455d1ec8970d80c4e17f28c",
+      "normalize_lf": true
+    },
+    "docs/research/REVIEW-maya-toolvault-p9-3-p8-source-admission.md": {
+      "content_sha256": "efc4ac1d7e996d29bd8917f61a0cddbdac556206a481bd34177425ff696a61a9",
+      "normalize_lf": true
+    },
+    "docs/tools/MAYA-022-clipping-checker.md": {
+      "content_sha256": "5a89f63427d0ad5081cdc155c6527a6742c2ec3b8623105cbf1ae4ea76255a5d",
+      "normalize_lf": true
+    },
+    "recovery/knowledge/vlad_chok_maya_uv_padding_visualizer_knowledge.json": {
+      "content_sha256": "46c77758a6c596ccc02c34aab93b940a834c8cec0a0a477db81d333cbdaf8c20",
+      "normalize_lf": true
+    },
+    "recovery/knowledge/vlad_chok_maya_uv_quick_tools_knowledge.json": {
+      "content_sha256": "a5af018b925c6db87c190912c7302dbadf02f605de044788fefab4e9dbe98897",
+      "normalize_lf": true
+    },
+    "recovery/knowledge/vlad_chok_smart_hard_edge_tool_knowledge.json": {
+      "content_sha256": "7108666cd1f5c23c2835f5932816b7ddbd1d21df53d00d4b5599d7af5199869f",
+      "normalize_lf": true
+    },
+    "recovery/originals/GN_Import.py": {
+      "content_sha256": "1649938bf19c382afaeb71568ce78988c204286ec2366ba3c022f610fd983988",
+      "normalize_lf": true
+    },
+    "recovery/originals/GN_Import_clean.py": {
+      "content_sha256": "f20769402bcd1fdd5a5e8577b08531ed9290ae7ae27fbbafe3d48da501c7c398",
+      "normalize_lf": true
+    },
+    "recovery/originals/id_map_picker_with_uv_shell_picker.py": {
+      "content_sha256": "6870594ba7634d74b735094bf8a7e942f7bdcd96356df57bc01b7626a395869d",
+      "normalize_lf": true
+    },
+    "recovery/originals/id_map_picker_with_uv_shell_picker_padding.py": {
+      "content_sha256": "eab3cfb911cea5cebfa35c27fb78536ee506fe3ed7d710d9d71f243270a89a87",
+      "normalize_lf": true
+    },
+    "recovery/originals/uv_shell_picker_v19_overlay_fill.py": {
+      "content_sha256": "eee9ff365b7aaaf6032261d020381f6e95f55011e0020551e6875080082409c5",
+      "normalize_lf": true
+    },
+    "recovery/originals/uv_shell_picker_v21_stable_overlay.py": {
+      "content_sha256": "f042826987f255279baa009a1a253311a4bf38e56da91bfd0f00a9dd03da18e1",
+      "normalize_lf": true
+    },
+    "recovery/originals/uv_shell_picker_v23_good_lines.py": {
+      "content_sha256": "c3aee2962dbe3a2979b9e16f5a54902119295542c9873f6eb2218c92e2aa90f7",
+      "normalize_lf": true
+    },
+    "recovery/originals/uv_shell_picker_v27_lines_truth_no_pulse.py": {
+      "content_sha256": "2107d84fed11b56257152ffdd7913ed781c4791abc5baae83807cf289b42c5fe",
+      "normalize_lf": true
+    },
+    "recovery/originals/vlad_project_checklist.py": {
+      "content_sha256": "2953b48d0bf6db6d918cda61ce950aa0579d5d60d2322e4870809d494fb5d984",
+      "normalize_lf": true
+    },
+    "research/vray_hdri_rotation_workflow.md": {
+      "content_sha256": "a0e3b8b37dedda25a2673eebf8edae45f8a107609d38b20b51ce21f453009e72",
+      "normalize_lf": true
+    },
+    "tools/recovery/collect_maya_sources.ps1": {
+      "content_sha256": "89984c6f8823db92426234648a3d5e7e08c5919231563d2c8dbfc71b90350502",
+      "normalize_lf": true
+    }
+  },
+  "registry_entry_count": 23,
+  "registry_entries_sha256": "55e4def8f15c7bc5845378c4da815b5c7988baa9444193d0bb55f2a15c7759e3",
+  "registry_metadata_sha256": "76df52a502c2d60de805271b520c5a542da0f0cd53b0bf4ed5774a31b5167ed3",
+  "readme_prefix_bytes": 1755,
+  "readme_prefix_sha256": "46de528e741f7a34957f194c88efa407227890abc2f3b80f1b7ba7c4a9fec075"
+}

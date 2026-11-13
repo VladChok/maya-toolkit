@@ -29,3 +29,7 @@ Private knowledge base and recovery workspace for Autodesk Maya tooling, scripti
 - [Registry](contracts/maya_knowledge_index.json)
 
 This initial catalogue consists of **leads from project conversation context**. No implementation source files have yet been confirmed or imported.
+
+## Experimental FORGE Code Mode
+
+The reviewed P02 source is proposed for integration under **PRODUCTION HOLD**. See [integration scope and evidence](docs/architecture/forge/code-mode-integration/INTEGRATION.md), [P02 contract](docs/architecture/forge/code-mode-p02/ARCHITECTURE.md), and the separate [P03 plan](docs/architecture/forge/code-mode-p03/PLAN.md). This adds a bounded read-only runtime; the historical recovery catalog and original sources remain intact. No installed Maya Bridge is changed.
