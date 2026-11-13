@@ -78,19 +78,30 @@ class StableHost(HostQA):
         self.previous_oracle = value
         return value
 
-    def start_requests(self):
-        # Observe separate original timer ticks. Only start the protected interval
-        # after three equal complete snapshots. No new baseline during a run.
+    def settled(self):
+        # The rich fixture's observed Maya IK scheduler has a distinct late idle
+        # transition. Require its ready state AND a stable full-oracle interval.
         ticks = self.bridge._STATE["ticks"]
         if ticks == getattr(self, "sampled_tick", None):
-            return
+            return False
         self.sampled_tick = ticks
         value = self.oracle()
         key = digest(value)
-        self.settle_samples = self.settle_samples + 1 if key == getattr(self, "sample_hash", None) else 1
+        now = time.monotonic()
+        if key != getattr(self, "sample_hash", None):
+            self.stable_since = now
+            self.settle_samples = 0
+        self.settle_samples += 1
         self.sample_hash = key
-        self.log("settle_sample", ticks=ticks, equal_samples=self.settle_samples, fingerprint=key)
-        if self.settle_samples >= 3:
+        ik = value["attributes"].get("ikSystem", {})
+        ready = (ik.get("handleGroupsListDirtyFlag", [None])[0] is False
+                 and ik.get("handleGroupsListSortedFlag", [None])[0] is True)
+        self.log("settle_sample", ticks=ticks, equal_samples=self.settle_samples, fingerprint=key,
+                 ik_ready=ready, stable_seconds=now-self.stable_since)
+        return ready and self.settle_samples >= 3 and now-self.stable_since >= 3
+
+    def start_requests(self):
+        if self.settled():
             super().start_requests()
 
 
