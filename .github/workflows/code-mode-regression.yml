@@ -1,0 +1,36 @@
+name: Code Mode regression
+
+"on":
+  pull_request:
+  push:
+    branches: [experiment/forge-code-mode-p02]
+
+permissions:
+  contents: read
+
+jobs:
+  windows-regression:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Verify approved import and base preservation
+        run: python -B tools/qa/verify_code_mode_import.py
+      - name: Run full integration regression without Maya
+        shell: pwsh
+        run: |
+          python -B -m unittest discover -s tests -p "test_*.py" -v *> integration-tests.log
+          $testExit = $LASTEXITCODE
+          Get-Content integration-tests.log
+          exit $testExit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: code-mode-regression
+          path: integration-tests.log
+          if-no-files-found: ignore

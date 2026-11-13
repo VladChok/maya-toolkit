@@ -1,0 +1,49 @@
+test_audit_fail_closed (test_code_mode.CodeModeTests.test_audit_fail_closed) ... ok
+test_bad_late_step_rejected_before_any_dispatch (test_code_mode.CodeModeTests.test_bad_late_step_rejected_before_any_dispatch) ... ok
+test_benchmark_full_equality (test_code_mode.CodeModeTests.test_benchmark_full_equality) ... ok
+test_bridge_fault_no_partial_success_and_recovery (test_code_mode.CodeModeTests.test_bridge_fault_no_partial_success_and_recovery) ... ok
+test_cancel_before_and_after_dispatch (test_code_mode.CodeModeTests.test_cancel_before_and_after_dispatch) ... ok
+test_face_ranges_lossless (test_code_mode.CodeModeTests.test_face_ranges_lossless) ... ok
+test_no_source_paths_or_dynamic_import (test_code_mode.CodeModeTests.test_no_source_paths_or_dynamic_import) ... ok
+test_program_combines_three_scenarios (test_code_mode.CodeModeTests.test_program_combines_three_scenarios) ... ok
+test_refs_duplicate_and_unused_are_rejected (test_code_mode.CodeModeTests.test_refs_duplicate_and_unused_are_rejected) ... ok
+test_response_and_intermediate_limits_never_truncate (test_code_mode.CodeModeTests.test_response_and_intermediate_limits_never_truncate) ... ok
+test_search_schema_and_unknown_tool (test_code_mode.CodeModeTests.test_search_schema_and_unknown_tool) ... ok
+test_stdio_initialize_discover_execute (test_code_mode.CodeModeTests.test_stdio_initialize_discover_execute) ... ok
+test_thread_guard_before_maya_import (test_code_mode.CodeModeTests.test_thread_guard_before_maya_import) ... ok
+test_three_inspectors_preserve_all_fields (test_code_mode.CodeModeTests.test_three_inspectors_preserve_all_fields) ... ok
+test_timeout_and_fresh_request_recovery (test_code_mode.CodeModeTests.test_timeout_and_fresh_request_recovery) ... ok
+test_deadline_kills_owned_child_before_late_write (test_code_mode_containment.ContainmentTests.test_deadline_kills_owned_child_before_late_write) ... ok
+test_extra_process_is_denied (test_code_mode_containment.ContainmentTests.test_extra_process_is_denied) ... ok
+test_memory_enforced_and_next_child_recovers (test_code_mode_containment.ContainmentTests.test_memory_enforced_and_next_child_recovers) ... ok
+test_20_and_50_dependent_operations_match_independent_oracle (test_code_mode_p02.P02Tests.test_20_and_50_dependent_operations_match_independent_oracle) ... ok
+test_audit_commit_failure_publishes_no_handles (test_code_mode_p02.P02Tests.test_audit_commit_failure_publishes_no_handles) ... ok
+test_busy_queue_does_not_dispatch_or_fetch_concurrently (test_code_mode_p02.P02Tests.test_busy_queue_does_not_dispatch_or_fetch_concurrently) ... ok
+test_cancel_timeout_and_new_request_recovery (test_code_mode_p02.P02Tests.test_cancel_timeout_and_new_request_recovery) ... ok
+test_close_revokes_handles_and_execution (test_code_mode_p02.P02Tests.test_close_revokes_handles_and_execution) ... ok
+test_compare_and_ambiguous_identity (test_code_mode_p02.P02Tests.test_compare_and_ambiguous_identity) ... ok
+test_content_audit_reconstructs_full_intermediates_without_duplication (test_code_mode_p02.P02Tests.test_content_audit_reconstructs_full_intermediates_without_duplication) ... ok
+test_details_exact_paged_projected_and_session_bound (test_code_mode_p02.P02Tests.test_details_exact_paged_projected_and_session_bound) ... ok
+test_duplicate_source_identity_cannot_hide_errors (test_code_mode_p02.P02Tests.test_duplicate_source_identity_cannot_hide_errors) ... ok
+test_empty_selection_remains_explicit_and_source_errors_sticky (test_code_mode_p02.P02Tests.test_empty_selection_remains_explicit_and_source_errors_sticky) ... ok
+test_exact_integer_aggregate_above_float_precision (test_code_mode_p02.P02Tests.test_exact_integer_aggregate_above_float_precision) ... ok
+test_failed_output_and_memory_budget_publish_no_handles (test_code_mode_p02.P02Tests.test_failed_output_and_memory_budget_publish_no_handles) ... ok
+test_filtered_away_error_and_incomplete_checks_survive (test_code_mode_p02.P02Tests.test_filtered_away_error_and_incomplete_checks_survive) ... ok
+test_late_unknown_or_bad_dependency_never_dispatches (test_code_mode_p02.P02Tests.test_late_unknown_or_bad_dependency_never_dispatches) ... ok
+test_no_code_or_paths_in_program_and_invalid_page (test_code_mode_p02.P02Tests.test_no_code_or_paths_in_program_and_invalid_page) ... ok
+test_overflowing_findings_fail_closed (test_code_mode_p02.P02Tests.test_overflowing_findings_fail_closed) ... ok
+test_oversized_details_refuse_then_narrow_projection_recovers (test_code_mode_p02.P02Tests.test_oversized_details_refuse_then_narrow_projection_recovers) ... ok
+test_p02_stdio_returns_summary_then_selected_details (test_code_mode_p02.P02Tests.test_p02_stdio_returns_summary_then_selected_details) ... ok
+test_program_limits_unused_steps_and_foreign_capability (test_code_mode_p02.P02Tests.test_program_limits_unused_steps_and_foreign_capability) ... ok
+test_rpc_binding_missing_ack_never_redispatches (test_code_mode_p02.P02Tests.test_rpc_binding_missing_ack_never_redispatches) ... ok
+test_rpc_late_reply_is_not_a_success_or_redispatch_authority (test_code_mode_p02.P02Tests.test_rpc_late_reply_is_not_a_success_or_redispatch_authority) ... ok
+test_rpc_production_dispatch_and_geometry_fallback_denied (test_code_mode_p02.P02Tests.test_rpc_production_dispatch_and_geometry_fallback_denied) ... ok
+test_scene_generation_change_revokes_all_handles (test_code_mode_p02.P02Tests.test_scene_generation_change_revokes_all_handles) ... ok
+test_source_row_bound_fails_instead_of_truncating (test_code_mode_p02.P02Tests.test_source_row_bound_fails_instead_of_truncating) ... ok
+test_ttl_expiry (test_code_mode_p02.P02Tests.test_ttl_expiry) ... ok
+test_type_safe_filters_no_bool_integer_alias (test_code_mode_p02.P02Tests.test_type_safe_filters_no_bool_integer_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 1.799s
+
+OK

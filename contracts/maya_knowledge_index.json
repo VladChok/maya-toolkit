@@ -320,6 +320,41 @@
       ],
       "local_archive_status": "PRESENT_IN_UPLOADED_ZIP_NOT_COMMITTED_TO_REPO",
       "source_path": null
+    },
+    {
+      "id": "MAYA-029",
+      "name": "FORGE Code Mode P01",
+      "status": "EXPERIMENTAL_PRODUCTION_HOLD",
+      "verified": 0,
+      "maya_verified": false,
+      "source_path": "scripts/maya_toolkit/code_mode",
+      "card_path": "docs/tools/MAYA-029-code-mode-p01.md",
+      "tests": [
+        "tests/test_code_mode.py",
+        "tests/test_code_mode_containment.py"
+      ],
+      "skill_path": "skills/forge-code-mode/SKILL.md",
+      "validation_evidence": "docs/architecture/forge/code-mode-p01/BENCHMARK.md",
+      "notes": "Local mock/native-copy QA evidence only; independent FRIDAY acceptance pending; production Bridge unchanged.",
+      "p02": {
+        "status": "EXPERIMENTAL_PRODUCTION_HOLD",
+        "verified": 0,
+        "source_path": "scripts/maya_toolkit/code_mode/p02",
+        "tests": [
+          "tests/test_code_mode_p02.py",
+          "tools/code_mode_p02_rpc_qa.py",
+          "tools/code_mode_p02_qa.py"
+        ],
+        "architecture": "docs/architecture/forge/code-mode-p02/ARCHITECTURE.md",
+        "benchmark": "docs/architecture/forge/code-mode-p02/BENCHMARK.md",
+        "limitations": [
+          "installed geometry RPC unavailable",
+          "actual Codex context NOT_MEASURED",
+          "FRIDAY review pending"
+        ]
+      },
+      "integration_status": "INTEGRATION_APPROVED_PRODUCTION_HOLD",
+      "integration_evidence": "docs/architecture/forge/code-mode-integration/INTEGRATION.md"
     }
   ],
   "audit_path": "contracts/recovery_f_audit.json",

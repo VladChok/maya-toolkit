@@ -1,0 +1,302 @@
+{
+  "source_candidate": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+  "source_zip_sha256": "87813b05620275b8924d03b67c4b1dace7cb89859ec3921daacb5eec0addd6eb",
+  "source_archive_comment": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+  "whole_archive_payload_match": true,
+  "source_test_count": 214,
+  "base": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+  "direct_source_delta": [
+    ".gitattributes",
+    "contracts/maya_knowledge_index.json",
+    "docs/architecture/forge/code-mode-p02/ARCHITECTURE.md",
+    "docs/architecture/forge/code-mode-p02/BENCHMARK.md",
+    "docs/architecture/forge/code-mode-p02/CONNECT-ROLLBACK.md",
+    "docs/architecture/forge/code-mode-p02/TESTS.md",
+    "docs/tools/MAYA-029-code-mode-p01.md",
+    "scripts/maya_toolkit/code_mode/p02/__init__.py",
+    "scripts/maya_toolkit/code_mode/p02/audit.py",
+    "scripts/maya_toolkit/code_mode/p02/bench_worker.py",
+    "scripts/maya_toolkit/code_mode/p02/bridge_rpc.py",
+    "scripts/maya_toolkit/code_mode/p02/context_benchmark.py",
+    "scripts/maya_toolkit/code_mode/p02/engine.py",
+    "scripts/maya_toolkit/code_mode/p02/gateway.py",
+    "scripts/maya_toolkit/code_mode/p02/maya_qa.py",
+    "scripts/maya_toolkit/code_mode/p02/reducers.py",
+    "scripts/maya_toolkit/code_mode/p02/schema.py",
+    "scripts/maya_toolkit/code_mode/p02/workloads.py",
+    "tests/test_code_mode_p02.py",
+    "tools/code_mode_p02_qa.py",
+    "tools/code_mode_p02_rpc_qa.py",
+    "tools/requirements-code-mode-p02-benchmark.txt"
+  ],
+  "imported": {
+    ".gitattributes": {
+      "sha256": "abe2f3c024dc0b68722bc32e0aa2284de35aeb260b0245ef9a0cac6583b4db60",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "30e1c04b14145198c07f06c61d416dbc0b7d59b69db9775f7f3449c696e66c86",
+      "normalize_lf": true
+    },
+    ".gitignore": {
+      "sha256": "afdcea38f536e9d03e0c3782b5cb15cc28a0c37381a9afa1929585d04088821f",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "40e7a8d6e1a70bf6e12d8d5e3934342e5e56c7b7c57e6b62d681a9465ccbb522",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p01/ADR-001.md": {
+      "sha256": "96bde4d65db2daf3635b60d8292f55ddea3491215f37bbd9538d76eec9d2776b",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "41bb9bf16a720e9b5912647d3391a9ce3018c4d0a4c19c0d033c7b3164038bb5",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p01/BENCHMARK.md": {
+      "sha256": "96efac12e4caeec646bb3fb2d5f58af24d47345a013c12d76253ca95d011bea3",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "2b5b38c8af9f53be22176ad2026249d895e4cb47817aac1f42812e963d3f718c",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p01/CANDIDATES.md": {
+      "sha256": "d63339ec1dee802619903685320bdc541012b18a726bea8c5ae699003a226626",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "f8e9dbf2f18f3e1ea2af44cbffef8a5deda393d43bf12a62ad3c813c0dedf978",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p01/CONNECT-CODEX.md": {
+      "sha256": "cc9d563f01dcc3351983723220bbab50d74d9d3d86f7a1d3d16e99ac8e6b267f",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "c6be1e6cc30b46ab85fa267ff5f7e89037d9a292119fa53be411bd3cfa98ba18",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p01/ROLLBACK-LIMITS.md": {
+      "sha256": "8f1c44b63b01d10718e7b9ad4416627d6087d8963beed48b64f6c00b7aab3ffd",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "157a82c1a9fff764215be0ab83bea34b27202b1b6a8b13bed3a4b625c9edcdbe",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p02/ARCHITECTURE.md": {
+      "sha256": "8959cb1b703d3ed01c8f2e52bf71b54a0414ead9d7bb32462b868bde48a592d1",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "c19af018b136eb56cc055d73c415c3aa32374c5d9d2bd9632c349ce4dd58d937",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p02/BENCHMARK.md": {
+      "sha256": "6387534cdd634d83df562887669d76833fbeb5b6c39dc759ed2ec84b8567f32e",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "2c74e2df551bd07122f634809013f2c6115cc9ef1c05e84528645432da69f67c",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p02/CONNECT-ROLLBACK.md": {
+      "sha256": "b65d2fe5336fad3d5981a557e6dbda42fdd13adac8c3bf9fad4cd76662aff7fb",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "bba11ba9bba99f8301298fd43a8a71b5b5171737fdac5cf994150357d104a6c4",
+      "normalize_lf": true
+    },
+    "docs/architecture/forge/code-mode-p02/TESTS.md": {
+      "sha256": "bc4e5fea9c461829ff87be1609d15e64d1e376ecb46fe07a691175e552e7144f",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "d76b74de5ab13a630f6434a2aae784de65c1df60a6a14131da42bd22369b45cd",
+      "normalize_lf": true
+    },
+    "docs/tools/MAYA-029-code-mode-p01.md": {
+      "sha256": "20d4eb4b8ab908332c005fe0ea84abecb6d3682df5697a4b38e5e2fc38ab7146",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "7572780b4eb2ae60fce1ab33db77ff4a695b953e0f3ff740c272976a2ae7420d",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/__init__.py": {
+      "sha256": "a39b9b1eba8e5d84fda995b55477c17efa50e2fff410e2fa6fd1efdb4eb1d249",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "a39b9b1eba8e5d84fda995b55477c17efa50e2fff410e2fa6fd1efdb4eb1d249",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/asset_paths.py": {
+      "sha256": "b72d7683633e32e4f6c3e2a06d4f614ce84034cdcb3e28daea0bc72148c4748e",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "b72d7683633e32e4f6c3e2a06d4f614ce84034cdcb3e28daea0bc72148c4748e",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/__init__.py": {
+      "sha256": "23919bcaea479bce8dabfa222b7f3c8f2249a5fd2da49535b218f779ac4763d9",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "23919bcaea479bce8dabfa222b7f3c8f2249a5fd2da49535b218f779ac4763d9",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/benchmark.py": {
+      "sha256": "dcd54144b212cc0b046abdc5aa27883e1c6ff8d309621bab1d01c50f537b1e8a",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "dcd54144b212cc0b046abdc5aa27883e1c6ff8d309621bab1d01c50f537b1e8a",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/core.py": {
+      "sha256": "ad29d1ef25cb62c7768cef252dc1c92aa5fd896a2fed4db358cb4d115f5c65c3",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "ad29d1ef25cb62c7768cef252dc1c92aa5fd896a2fed4db358cb4d115f5c65c3",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/fixture_qa.py": {
+      "sha256": "b9e7ac7504d297b425144effdda630f316a537169f67626ee64bf826cd6b1723",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "b9e7ac7504d297b425144effdda630f316a537169f67626ee64bf826cd6b1723",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/maya_adapter.py": {
+      "sha256": "4cc197462118ffd1a98186a3c9018967777e5fa48214c186a8233e3879aad548",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "4cc197462118ffd1a98186a3c9018967777e5fa48214c186a8233e3879aad548",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/maya_worker.py": {
+      "sha256": "a5a7c17f04175910c73eedd86e1e6cc72aa43851073a022709b6b75d289b0c6d",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "a5a7c17f04175910c73eedd86e1e6cc72aa43851073a022709b6b75d289b0c6d",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/mcp_server.py": {
+      "sha256": "8fc9b16aff31fab076d5befc6ed1e922dc6121bf836cab3c013727e665f1dbd2",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "8fc9b16aff31fab076d5befc6ed1e922dc6121bf836cab3c013727e665f1dbd2",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/mock.py": {
+      "sha256": "4bc9710168f4e829b8cc94cb1c4315b0070a70a6d538ef6825c94316b35e15a0",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "4bc9710168f4e829b8cc94cb1c4315b0070a70a6d538ef6825c94316b35e15a0",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/__init__.py": {
+      "sha256": "1cea6ab9ca7e2351e29c545eca33f7f92b72588c8987785cc7a5c7cfc619e699",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "1cea6ab9ca7e2351e29c545eca33f7f92b72588c8987785cc7a5c7cfc619e699",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/audit.py": {
+      "sha256": "7207c6e11f74771c53d597609f890472a3c5242cf0b04a2c1bba036680a9b120",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "7207c6e11f74771c53d597609f890472a3c5242cf0b04a2c1bba036680a9b120",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/bench_worker.py": {
+      "sha256": "9c031c9f974cd56c66df678155e672c6b1f8c0723e7df9ab74299d4d39f43a3e",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "9c031c9f974cd56c66df678155e672c6b1f8c0723e7df9ab74299d4d39f43a3e",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/bridge_rpc.py": {
+      "sha256": "6676ea2d35cbddd53297ff3dc85138f87a174b4d78eedc44e84044780a37f51b",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "6676ea2d35cbddd53297ff3dc85138f87a174b4d78eedc44e84044780a37f51b",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/context_benchmark.py": {
+      "sha256": "d5eea7478605c0afc4a938d9f4a1ed74b42a2406d62ef50c1e753e7b27272051",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "d5eea7478605c0afc4a938d9f4a1ed74b42a2406d62ef50c1e753e7b27272051",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/engine.py": {
+      "sha256": "a15274ee83a36d68e74ca07ac0a89787f1426a6defe596f64792503c68e98996",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "a15274ee83a36d68e74ca07ac0a89787f1426a6defe596f64792503c68e98996",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/gateway.py": {
+      "sha256": "013661f58b71c50edb011ddcffcd3a647e53601ed4d420d075e42ad00b8878f8",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "013661f58b71c50edb011ddcffcd3a647e53601ed4d420d075e42ad00b8878f8",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/maya_qa.py": {
+      "sha256": "8f7c9510ef012da8b1988424a2fda66d9fecd563051a4c475b15be699252a845",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "8f7c9510ef012da8b1988424a2fda66d9fecd563051a4c475b15be699252a845",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/reducers.py": {
+      "sha256": "9ceccc6fe98f21f1af0e3268599596341f32044cb327692fcf8d095716ba3b29",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "9ceccc6fe98f21f1af0e3268599596341f32044cb327692fcf8d095716ba3b29",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/schema.py": {
+      "sha256": "a239e9b9f715e8447d3060be5e07eb36d5977b6fa9924d6dd57422b39fa13a8e",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "a239e9b9f715e8447d3060be5e07eb36d5977b6fa9924d6dd57422b39fa13a8e",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/p02/workloads.py": {
+      "sha256": "d354a4edd991efd612cfc26d022fb0c98997e70a441ccbc2ee8a4bcf4667d42e",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "d354a4edd991efd612cfc26d022fb0c98997e70a441ccbc2ee8a4bcf4667d42e",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/single.py": {
+      "sha256": "32bcdd905d8b66d27cb311bac6117f77e8e8cc1ab696af47b85723b7585baf39",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "32bcdd905d8b66d27cb311bac6117f77e8e8cc1ab696af47b85723b7585baf39",
+      "normalize_lf": true
+    },
+    "scripts/maya_toolkit/code_mode/wire_benchmark.py": {
+      "sha256": "5e59fefae6246e278468669e280f3ae1fbecdf1a1942c4273e2f12f6fd32f8ee",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "5e59fefae6246e278468669e280f3ae1fbecdf1a1942c4273e2f12f6fd32f8ee",
+      "normalize_lf": true
+    },
+    "tests/test_code_mode.py": {
+      "sha256": "de524cc3d71ff3240ad881399513d77d06bf80380e12fc31c4dd5b33d7185f28",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "de524cc3d71ff3240ad881399513d77d06bf80380e12fc31c4dd5b33d7185f28",
+      "normalize_lf": true
+    },
+    "tests/test_code_mode_containment.py": {
+      "sha256": "82f2f9968dbf1c8d7c3e681f32218092f4899287c3069ac9d1e1805ac3f44cb7",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "82f2f9968dbf1c8d7c3e681f32218092f4899287c3069ac9d1e1805ac3f44cb7",
+      "normalize_lf": true
+    },
+    "tests/test_code_mode_p02.py": {
+      "sha256": "514dd06dc82723a9c4481c90691ef2b9eedb46ef3d23faee3b9edc4196ececb5",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "514dd06dc82723a9c4481c90691ef2b9eedb46ef3d23faee3b9edc4196ececb5",
+      "normalize_lf": true
+    },
+    "tools/code_mode_p02_qa.py": {
+      "sha256": "4608b4979a67fe160539621ce3149dc9518a41d40a253207b557b7528b29f863",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "4608b4979a67fe160539621ce3149dc9518a41d40a253207b557b7528b29f863",
+      "normalize_lf": true
+    },
+    "tools/code_mode_p02_rpc_qa.py": {
+      "sha256": "b30beef26cb399e8351df6769de57b99c027d109c4c4dbc7be63a87ec5143b57",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "b30beef26cb399e8351df6769de57b99c027d109c4c4dbc7be63a87ec5143b57",
+      "normalize_lf": true
+    },
+    "tools/code_mode_qa.py": {
+      "sha256": "34c4b86f024b042d83ebe2e43f61cbb929ea2cd5cc5cec86d022f2b72081407c",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "cbd01df837d9fcd9f8bd40c078584ff2744403aa7e9cc1b561b4b9abe978fe5e",
+      "normalize_lf": true
+    },
+    "tools/code_mode_vendor/adapter.py": {
+      "sha256": "3c1c5a02e7aa8bcb19c38d9cdb94168d8505796ed48200cc269bf84cfe433bf6",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "6f442d22d5e3d9aa5f496f8a5c177d2a297f618227f5b9e1154d9c0a6928c201",
+      "normalize_lf": true
+    },
+    "tools/code_mode_vendor/process_tree.py": {
+      "sha256": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+      "category": "P01_REQUIRED_SUPPORT_FROM_APPROVED_ZIP",
+      "content_sha256": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+      "normalize_lf": false
+    },
+    "tools/requirements-code-mode-p02-benchmark.txt": {
+      "sha256": "cbe5a362bf9d63fe65a5bd1940a5a7d9a31a3fd644f173ec372cbe4ccc8f6899",
+      "category": "P02_APPROVED_DELTA",
+      "content_sha256": "8a01dbb3bd5beb9cea9f0a38fec3e26bab248bfc3776aa59db2fcda2da5c6e6d",
+      "normalize_lf": true
+    }
+  },
+  "registry_merge": "append MAYA-029 only; preserve all main entries/metadata; scoped skill path plus integration status",
+  "forbidden_bulk_import": "203-file whole candidate delta NOT imported",
+  "production": "HOLD",
+  "conflicts": []
+}
