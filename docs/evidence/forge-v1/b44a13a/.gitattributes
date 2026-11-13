@@ -1,0 +1,4 @@
+*.zip binary
+*.json -text
+windows-ci/*.log -text
+FRIDAY-HANDOFF.md text eol=lf

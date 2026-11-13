@@ -1,0 +1,66 @@
+{
+  "source": "b44a13ac5ddd3cbc76957c32d4ed05612385c357",
+  "tree": "254729b6ddae140e936408a063c807e9f88d7672",
+  "runs": {
+    "workflow-final": {
+      "mode": "v1",
+      "dispatches": 35,
+      "receipts": 36,
+      "receipt_states": {
+        "COMPLETED": 33,
+        "FAILED": 2,
+        "CANCELLED": 1
+      },
+      "maya_api": 20260300,
+      "same_listener": true,
+      "source_verified": true,
+      "installer": "UPGRADE_ROLLBACK_REINSTALL",
+      "lease_manifest": "54020f7ee2456cc88a3906c9be24e03caf83465797aef847ad83256f3a70b4c4",
+      "steps": 33,
+      "writes": 7,
+      "model_turns": 0,
+      "compact_max_bytes": 882,
+      "undo_snapshot": "f57b6bcde028a8d91539a854d627cfe86b22a03e1749d783b3b5a131f02ddd96",
+      "rollback_after_command": "PASS",
+      "repair": "FIXTURE_MATERIAL_REQUIRED",
+      "codex": "codex-cli 0.167.0-alpha.4.1",
+      "codex_sha256": "83f5c2dd2ac2902e0d96ba5d8ccdd27d513f57df4a9ab73e06a5a518028e9a2f"
+    },
+    "crash-final": {
+      "mode": "v1-crash",
+      "dispatches": 2,
+      "receipts": 2,
+      "receipt_states": {
+        "COMPLETED": 1,
+        "UNKNOWN": 1
+      },
+      "maya_api": 20260300,
+      "same_listener": true,
+      "source_verified": true,
+      "installer": "UPGRADE_ROLLBACK_REINSTALL",
+      "lease_manifest": "54020f7ee2456cc88a3906c9be24e03caf83465797aef847ad83256f3a70b4c4",
+      "crash_state": "UNKNOWN",
+      "recovery_dispatches": 0
+    },
+    "manual-final": {
+      "mode": "v1-session",
+      "dispatches": 1,
+      "receipts": 1,
+      "receipt_states": {
+        "COMPLETED": 1
+      },
+      "maya_api": 20260300,
+      "same_listener": true,
+      "source_verified": true,
+      "installer": "UPGRADE_ROLLBACK_REINSTALL",
+      "lease_manifest": "54020f7ee2456cc88a3906c9be24e03caf83465797aef847ad83256f3a70b4c4",
+      "operator_session": "PASS",
+      "reconnect": "SAME_BINDING",
+      "undo_snapshot": "c86f3f9522c327c57656dede88883220712905f3a6544a856e31e499758b5492"
+    }
+  },
+  "files": {
+    "source.zip": "1557d431d814d07488305df55ee7bcc3bc586a8855130dc1b5f87fbdb4179cc4",
+    "evidence.zip": "053f96e5312b81783d593ec5a16cf84c513564fb7c6c692c43b028cd21b42c7f"
+  }
+}
