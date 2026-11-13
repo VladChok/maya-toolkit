@@ -16,6 +16,7 @@ from ..p032.hook import ReadQueueHook
 from ..p032b.ui import StableHost
 from .client import OwnedClient
 from .service import RESERVED, ReadRoutes, start_owned
+from .wire_fault import BeforeAck, lose_submit_response
 
 _owner = None
 
@@ -93,7 +94,9 @@ class WireHost(StableHost):
             port_file = self.out / "p04-port.tmp"
             port_file.write_text(json.dumps(dict(pid=os.getpid(), port=port)))
             port_file.replace(self.out / "p04-port.json")
-        routes = ReadRoutes(self.engine, self.cached_context, before_bind=before_bind, bound=bound_port)
+        route_class = BeforeAck if type(self) is WireHost else ReadRoutes
+        routes = route_class(self.engine, self.cached_context, before_bind=before_bind, bound=bound_port)
+        self.owned_routes = routes
         self.service, origin, token = start_owned(self.out / "p04-copy", routes)
         self.clients = []
         for _ in range(2):
@@ -119,7 +122,8 @@ class WireHost(StableHost):
         self.checks["materials"] = a.read("material.inspect")
         self.checks["nodes"] = a.read("scene.inspect")
         req = a.request("diagnostics.snapshot")
-        a.receipt("submit", req)  # drop ACK, reconcile only original ID
+        self.checks["wire_loss"] = lose_submit_response(a, req, self.owned_routes)
+        self.log("connection_reset_before_ack", request_id=req["request_id"], submit_count=1)
         try:
             b.wire("status", {"request_id":req["request_id"]})
         except Fault as exc:
@@ -132,8 +136,8 @@ class WireHost(StableHost):
             if time.monotonic() > end:
                 raise RuntimeError("ORIGINAL_COMPLETION_MISSING")
             time.sleep(.05)
-        if a.receipt("submit", req)["state"] != "COMPLETED":
-            raise RuntimeError("DUPLICATE_UNRESOLVED")
+        self.checks["wire_loss"]["reconciled_by"] = "status"
+        self.checks["wire_loss"]["terminal_state"] = "COMPLETED"
         self.checks.update(two_independent_tickets=True, cross_owner="DENIED", lost_ack="STATUS_RESOLVED")
         self.scene_test_requested.set()
         if not self.scene_test_done.wait(42):

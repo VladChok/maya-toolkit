@@ -78,6 +78,12 @@ def check(folder):
             wire.get("two_independent_tickets") is True and wire.get("cross_owner")=="DENIED" and
             wire.get("old_receipt_after_reopen")=="COMPLETED" and ui.get("preservation_intervals")==2 and
             load(folder,"before-reopen.json")==load(folder,"preservation-before.json"))
+        if "wire_loss" in wire:
+            loss=wire["wire_loss"]
+            checks["wire_reset_no_replay"]=(loss["durable_before_reset"] and loss["admission_http_replies_read"]==0
+                and loss["submit_count"]==1 and loss["reconciled_by"]=="status" and
+                seen.get(loss["request_id"])==["ACCEPTED","QUEUED","RUNNING","COMPLETED"] and
+                any(e["event"]=="connection_reset_before_ack" and e["request_id"]==loss["request_id"] for e in events))
     if ui.get("status")=="PASS" and launch["mode"]=="code":
         runs=load(folder,"wire-checks.json")["runs"]
         oracle=load(folder,"preservation-before.json")
