@@ -19,7 +19,7 @@ from maya_toolkit.code_mode.p035.ui import workload
 
 class PipeClient(OwnedClient):
     """Only created by this operator's inherited stdin. No endpoint in MCP inputs."""
-    def __init__(self, cfg):
+    def __init__(self, cfg, folder):
         # Host established this capability before creating the pipe worker. Both
         # independent credentials and the expected server baseline are required.
         self.origin,self.token,self.ticket = cfg["origin"],cfg["token"],cfg["ticket"]
@@ -27,13 +27,16 @@ class PipeClient(OwnedClient):
         self.port = cfg["port"]
         if type(self.port) is not int or self.port in (17556,17557,45000,50007) or not 1024<=self.port<=65535:
             raise Fault("OWNED_ENDPOINT_REQUIRED")
-        self.service = None
+        self.folder = folder
+        self.pid = json.loads((folder/"GO.json").read_text())["child_pid"]
+        if not self.available():
+            raise Fault("P04_OWNERSHIP_RECEIPT_REQUIRED")
         self.expected = Baseline(**cfg["baseline"])
         if self.context()!=self.expected:
             raise Fault("BOOTSTRAP_CONTEXT_MISMATCH")
 
     def available(self):
-        return True  # Bound connection still authenticates and validates every receipt.
+        return json.loads((self.folder/"p04-port.json").read_text()) == {"pid":self.pid,"port":self.port}
 
 
 def graph(count):
@@ -43,7 +46,7 @@ def graph(count):
 
 
 def server(cfg,out):
-    client=PipeClient(cfg)
+    client=PipeClient(cfg,out)
     audit=AuditStore(out/"stdio-audit")
     def read(tool,args):
         if tool!="mesh.geometry" or args:
@@ -93,7 +96,7 @@ def server(cfg,out):
 
 
 def drive(cfg,out):
-    client=PipeClient(cfg)
+    client=PipeClient(cfg,out)
     proc=subprocess.Popen([sys.executable,"-I","-B",__file__,str(out),"server"],
         stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW)

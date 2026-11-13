@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import zipfile
@@ -52,6 +51,21 @@ def package(label, candidate, output, runs):
                 archive.writestr(entry,clean)
                 pins[entry]=dict(original_sha256=fingerprint(original),shared_sha256=fingerprint(clean),
                                  redacted=original!=clean)
+            for source in (run/"process.log",run/"maya.log",run/"pre-gui/probe.log",
+                           run/"geometry-operations.json"):
+                if source.is_file():
+                    shared=sanitize(source.read_text(encoding="utf8",errors="replace"),
+                        [(str(run.resolve()),"<RUN>"),(str(ROOT.resolve()),"<SOURCE>"),
+                         (str(Path.home()),"<USERPROFILE>")])
+                    computer = os.environ.get("COMPUTERNAME")
+                    if computer:
+                        shared=shared.replace(computer,"<HOST>")
+                    entry=run.name+"/"+source.relative_to(run).as_posix()
+                    clean=shared.encode("utf8")
+                    archive.writestr(entry,clean)
+                    original=source.read_bytes()
+                    pins[entry]=dict(original_sha256=fingerprint(original),shared_sha256=fingerprint(clean),
+                                     redacted=original!=clean)
         archive.writestr("manifest.json",json.dumps(pins,indent=2))
         archive.writestr("independent-results.json",json.dumps(receipt,indent=2))
     with zipfile.ZipFile(output/"evidence.zip") as archive:
