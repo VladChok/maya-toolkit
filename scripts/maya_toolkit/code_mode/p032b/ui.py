@@ -1,5 +1,4 @@
 """Observe the existing original dispatcher and record full fixture-oracle changes."""
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -46,11 +45,27 @@ class StableHost(HostQA):
 
     def setup(self):
         attestation(self.cfg)
+        self.log("fixture_setup_started")
         super().setup()
         # Parent setup can be longer than actual QA, especially with a cold UI.
         # The launcher enforces a separate wall-clock deadline from process birth.
         self.started = time.monotonic()
         self.deadline = self.started + 45
+
+    def setup_plugin(self, cmds):
+        # Exercise an already loaded vendor node with fixture string-array data.
+        # No plug-in load or security prompt is required during this UI run.
+        self.log("fixture_plugin_start")
+        name = "ik2Bsolver"
+        if name in (cmds.pluginInfo(query=True, listPlugins=True) or []) and name in (
+                cmds.pluginInfo(name, query=True, dependNode=True) or []):
+            self.plugin_node = cmds.createNode(name, name="P032_plugin")
+            cmds.addAttr(self.plugin_node, longName="payload", dataType="stringArray")
+            cmds.setAttr(self.plugin_node+".payload", 2, "alpha", "beta", type="stringArray")
+            self.result["plugin_data"] = "LOADED_IK2BSOLVER_DYNAMIC_STRING_ARRAY"
+        else:
+            self.result["plugin_data"] = "UNAVAILABLE"
+        self.log("fixture_plugin_end", coverage=self.result["plugin_data"])
 
     def oracle(self):
         value = super().oracle()

@@ -132,14 +132,7 @@ class HostQA:
         c.setKeyframe(cube,attribute='translateX',time=12,value=20)
         c.currentTime(5); c.select(cube)
         self.plugin_node = None
-        try:
-            c.loadPlugin(str(Path(__file__).with_name('fixture_plugin.py')), quiet=True)
-            self.plugin_node = c.createNode('forgeP032FixtureData',name='P032_plugin')
-            c.setAttr(self.plugin_node+'.payload',2,'alpha','beta',type='stringArray')
-            self.result['plugin_data'] = 'FIXTURE_MPxNode_STRING_ARRAY'
-        except Exception as exc:
-            self.result['plugin_data'] = 'UNAVAILABLE'
-            self.log('plugin_unavailable', error=type(exc).__name__)
+        self.setup_plugin(c)
         self.scene_file = self.out/'fixture-main.ma'
         c.file(rename=str(self.scene_file)); c.file(save=True,type='mayaAscii')
         self.file_pins = {str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in
@@ -170,6 +163,16 @@ class HostQA:
         self.phase='ORIGINAL_IDLE'; self.deadline=time.monotonic()+12
         self.log('original_timer_registered',timer=int(bridge._STATE['timer']),generation=self.start_generation)
         self.exit_callback = om.MSceneMessage.addCallback(om.MSceneMessage.kMayaExiting,self.on_exit)
+
+    def setup_plugin(self, c):
+        try:
+            c.loadPlugin(str(Path(__file__).with_name('fixture_plugin.py')), quiet=True)
+            self.plugin_node = c.createNode('forgeP032FixtureData',name='P032_plugin')
+            c.setAttr(self.plugin_node+'.payload',2,'alpha','beta',type='stringArray')
+            self.result['plugin_data'] = 'FIXTURE_MPxNode_STRING_ARRAY'
+        except Exception as exc:
+            self.result['plugin_data'] = 'UNAVAILABLE'
+            self.log('plugin_unavailable', error=type(exc).__name__)
 
     def reader(self, operation):
         import maya.api.OpenMaya as om
