@@ -258,7 +258,11 @@ class HostQA:
         except Exception as exc: self.log('screenshot_unavailable',error=type(exc).__name__)
         self.log('qa_completed', result='PASS')
         self.monitor.stop()
-        c.quit(force=True,exitCode=0)
+        self.quit_host(0)
+
+    def quit_host(self, exit_code):
+        import maya.cmds as c
+        c.quit(force=True, exitCode=exit_code)
 
     def poll(self):
         try:
@@ -328,8 +332,7 @@ class HostQA:
             self.result.update(status='HOLD',error=str(exc),phase=self.phase)
             self.save('ui-result.json',self.result); self.log('qa_hold',error=str(exc),phase=self.phase)
             self.monitor.stop()
-            import maya.cmds as c
-            c.quit(force=True,exitCode=2)
+            self.quit_host(2)
 
 
 def start(request):

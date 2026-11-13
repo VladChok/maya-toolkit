@@ -104,6 +104,14 @@ class StableHost(HostQA):
         if self.settled():
             super().start_requests()
 
+    def quit_host(self, exit_code):
+        import maya.cmds as cmds
+        import maya.utils
+        # Return from the monitor's Qt callback before the original Maya quit
+        # sequence runs on idle. This does not drive the native read dispatcher.
+        self.log("owned_quit_requested", exit_code=exit_code)
+        maya.utils.executeDeferred(lambda: cmds.quit(force=True, exitCode=exit_code))
+
 
 def start(request):
     from PySide6 import QtCore
