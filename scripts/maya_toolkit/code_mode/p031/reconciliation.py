@@ -242,6 +242,20 @@ class Executor:
                 row = self._save(dict(row, cancel_requested=True, reason='CANCEL_NOT_CONFIRMED'))
             return copy.deepcopy(row)
 
+    def _invoke(self, request):
+        handler = self.handlers.get(request['operation'])
+        if handler is None:
+            raise Denied('NO_ISOLATED_HANDLER')
+        return handler()
+
+    def _finish(self, current, before, after, result, error):
+        if after != before:
+            return self._change(current, 'FAILED', reason='PRESERVATION_OR_BASELINE_CHANGED',
+                                checks='INCOMPLETE', preservation='FAILED', result=None)
+        return self._change(current, 'FAILED' if error else 'COMPLETED',
+                            reason=error, result=None if error else result,
+                            checks='INCOMPLETE' if error else 'COMPLETE', preservation='PASS')
+
     def run_next(self):
         """Trusted fixed main-thread callback only. Never callable via a new RPC."""
         if threading.current_thread() is not threading.main_thread():
@@ -268,10 +282,7 @@ class Executor:
             self.active = request_id
         result, error = None, None
         try:
-            handler = self.handlers.get(row['request']['operation'])
-            if handler is None:
-                raise Denied('NO_ISOLATED_HANDLER')
-            result = handler()
+            result = self._invoke(row['request'])
             if len(canonical(result)) > 131072:
                 raise Denied('RESULT_LIMIT')
         except Exception as exc:
@@ -285,12 +296,7 @@ class Executor:
                 except Exception:
                     self.held = True
                     return self._change(current, 'UNKNOWN', reason='BASELINE_UNAVAILABLE', checks='INCOMPLETE')
-                if after != before:
-                    return self._change(current, 'FAILED', reason='PRESERVATION_OR_BASELINE_CHANGED',
-                                        checks='INCOMPLETE', preservation='FAILED', result=None)
-                return self._change(current, 'FAILED' if error else 'COMPLETED',
-                                    reason=error, result=None if error else result,
-                                    checks='INCOMPLETE' if error else 'COMPLETE', preservation='PASS')
+                return self._finish(current, before, after, result, error)
         finally:
             with self.lock:
                 self.active = None

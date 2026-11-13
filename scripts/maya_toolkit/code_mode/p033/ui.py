@@ -93,7 +93,7 @@ class WireHost(StableHost):
         self.journal = self.open_journal()
         from ..p031.registry import OPERATIONS
         handlers = {op:(lambda op=op:self.native(op)) for op in OPERATIONS}
-        self.engine = Executor(self.journal, self.baseline, handlers, isolated=True)
+        self.engine = self.make_engine(handlers)
         import sitecustomize
         def before_bind(server):
             if server.server_address != ("127.0.0.1", 0):
@@ -117,6 +117,9 @@ class WireHost(StableHost):
         self.phase = "WIRE"
         self.deadline = time.monotonic() + 80
         self.worker.start()
+
+    def make_engine(self, handlers):
+        return Executor(self.journal, self.baseline, handlers, isolated=True)
 
     def client_work(self):
         a,b = self.clients

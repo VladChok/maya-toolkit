@@ -6,7 +6,7 @@ import struct
 import threading
 
 from ..p031.reconciliation import canonical
-from .service import PREFIX, ReadRoutes
+from .service import ReadRoutes
 
 
 class BeforeAck(ReadRoutes):
@@ -35,7 +35,7 @@ def lose_submit_response(client, request, gate):
     gate.request_id = request["request_id"]
     connection = http.client.HTTPConnection("127.0.0.1", client.port, timeout=2)
     try:
-        connection.request("POST", PREFIX+"submit", body=canonical(dict(ticket=client.ticket,body=request)),
+        connection.request("POST", client.prefix+"submit", body=canonical(dict(ticket=client.ticket,body=request)),
             headers={"Host":f"127.0.0.1:{client.port}","Origin":client.origin,
                      "Authorization":"Bearer "+client.token,"Content-Type":"application/json"})
         if not gate.durable.wait(2):

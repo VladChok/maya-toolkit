@@ -11,6 +11,8 @@ from .service import PREFIX, RESERVED, ROUTES
 
 class OwnedClient:
     schema = "forge-native-read/0.1"
+    prefix = PREFIX
+    routes = ROUTES
     def __init__(self, service, origin, token, ticket, principal):
         self.service, self.origin, self.token, self.ticket = service, origin, token, ticket
         self.principal = principal
@@ -22,14 +24,14 @@ class OwnedClient:
         return self.service.thread.is_alive()
 
     def wire(self, route, body):
-        if route not in ROUTES or not self.available():
+        if route not in self.routes or not self.available():
             raise Fault("OWNED_P04_UNAVAILABLE")
         encoded = canonical(dict(ticket=self.ticket, body=body))
         if len(encoded) > 1024:
             raise Fault("REQUEST_LIMIT")
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=2)
         try:
-            conn.request("POST", PREFIX + route, body=encoded, headers={
+            conn.request("POST", self.prefix + route, body=encoded, headers={
                 "Origin": self.origin, "Authorization": "Bearer " + self.token,
                 "Content-Type": "application/json", "Host": f"127.0.0.1:{self.port}"})
             response = conn.getresponse()

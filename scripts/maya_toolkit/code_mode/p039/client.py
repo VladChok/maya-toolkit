@@ -76,7 +76,7 @@ class CodexClient:
                 raise RuntimeError('CODEX_'+method+': '+str(reason)[:420])
             return msg['result']
 
-    def connect(self, folder):
+    def connect(self, folder, required_tools=('forge_p02_execute', 'p02_qa_step')):
         self.rpc('initialize', dict(clientInfo=dict(name='forge_qa',version='1'),capabilities=dict(experimentalApi=True)))
         self.write(dict(method='initialized'))
         result = self.rpc('thread/start',dict(cwd=str(folder),ephemeral=True,approvalPolicy='never',sandbox='read-only',
@@ -87,7 +87,7 @@ class CodexClient:
             inventory = self.rpc('mcpServerStatus/list',dict(threadId=self.thread,serverName='forge_qa',detail='full'))
             servers = [v for v in inventory['data'] if v['name']=='forge_qa']
             tools = servers[0]['tools'] if servers else {}
-            if 'forge_p02_execute' in tools and 'p02_qa_step' in tools:
+            if set(required_tools).issubset(tools):
                 return list(tools.values())
             if time.monotonic() >= deadline:
                 info = [(s['name'],s.get('runtimeStatus'),s.get('toolsError')) for s in servers]

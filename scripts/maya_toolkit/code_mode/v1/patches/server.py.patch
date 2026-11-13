@@ -1,0 +1,45 @@
+--- a/server.py
++++ b/server.py
+@@ -10,7 +10,7 @@
+ 
+ 
+ class Service:
+-    def __init__(self, origin, token, companion, *, port=17557, read_api=None, bind_observer=None):
++    def __init__(self, origin, token, companion, *, port=17557, read_api=None, bind_observer=None, control_api=None):
+         require(isinstance(origin, str) and re.fullmatch('chrome-extension://[a-p]{32}', origin), 'HOLD_ORIGIN')
+         require(isinstance(token, str) and re.fullmatch('[A-Za-z0-9_-]{32,128}', token), 'HOLD_AUTH')
+         owner = self
+@@ -21,6 +21,10 @@
+         if read_api is not None:
+             require(read_api.api_version == 'forge-read/1', 'HOLD_VERSION')
+             reads = {'/v1/forge/read/' + name: name for name in ('context', 'submit', 'status', 'cancel')}
++        controls = {}
++        if control_api is not None:
++            require(control_api.api_version == 'forge-control/1', 'HOLD_VERSION')
++            controls = {'/v1/forge/fixture/' + k: k for k in ('context', 'submit', 'status', 'cancel', 'disconnect')}
+ 
+         class Handler(BaseHTTPRequestHandler):
+             def log_message(self, *_):
+@@ -63,7 +67,7 @@
+                             and self.headers.get_all('Origin') == [origin]
+                             and len(self.headers.get_all('Authorization', [])) == 1
+                             and hmac.compare_digest(self.headers['Authorization'], 'Bearer ' + token), 'HOLD_AUTH')
+-                    require(self.path in legacy or self.path in reads, 'HOLD_OPERATION')
++                    require(self.path in legacy or self.path in reads or self.path in controls, 'HOLD_OPERATION')
+                     require(not self.headers.get('Transfer-Encoding') and len(self.headers.get_all('Content-Length', [])) == 1
+                             and self.headers.get_all('Content-Type') == ['application/json'], 'HOLD_BODY')
+                     size = int(self.headers['Content-Length'])
+@@ -70,10 +74,12 @@
+                     require(len(raw) == size, 'HOLD_BODY')
+                     request = strict_json(raw)
+                     if self.path in reads:
+                         reply = read_api.handle(reads[self.path], request)
++                    elif self.path in controls:
++                        reply = control_api.handle(controls[self.path], request)
+                     else:
+                         reply = companion.handle(self.path.rsplit('/', 1)[1], request)
+-                    self.reply(200, reply, compact=self.path in reads)
++                    self.reply(200, reply, compact=self.path in reads or self.path in controls)
+                 except Exception as exc:
+                     code = str(exc)
+                     code = code if re.fullmatch('HOLD_[A-Z_]+', code) else 'HOLD_REQUEST'

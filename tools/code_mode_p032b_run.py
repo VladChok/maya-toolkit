@@ -40,6 +40,24 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     out.mkdir(parents=True, exist_ok=False)
     proof = probe(stage, out / "pre-gui")
     save(out / "pre-gui.json", proof)
+    v1 = mode.startswith("v1")
+    runtime = ROOT / "scripts"
+    if v1:
+        sys.path.insert(0,str(runtime))
+        from maya_toolkit.code_mode.v1.install import initialize, install, rollback, READ_VERSION, VERSION
+        if p04_source is None:
+            raise RuntimeError("PINNED_P04_SOURCE_REQUIRED")
+        profile = out / "profile"
+        root = initialize(profile)
+        legacy = install(profile,bridge_source,p04_source,READ_VERSION)
+        candidate = install(profile,bridge_source,p04_source)
+        restored = rollback(profile,candidate["history"])
+        activated = install(profile,bridge_source,p04_source)
+        if restored["active"] != legacy["active"] or activated["active"] != candidate["active"]:
+            raise RuntimeError("INSTALLER_ROUND_TRIP")
+        save(out/"installer.json",dict(legacy=legacy,upgrade=candidate,rollback=restored,reactivated=activated))
+        release = root / "releases" / VERSION
+        runtime = release / "scripts"
     for name in ("profile/2026/prefs", "temp", "workspace", "bridge-copy"):
         (out / name).mkdir(parents=True)
     (out / "profile/2026/prefs/userPrefs.mel").write_text(
@@ -50,7 +68,9 @@ def run(stage, out, bridge_source, mode, p04_source=None):
             raise RuntimeError("BRIDGE_PIN_CHANGED")
         shutil.copyfile(bridge_source / name, out / "bridge-copy" / name)
     cfg = dict(output=str(out), stage=str(stage), bridge_copy=str(out / "bridge-copy"))
-    if mode != "queue":
+    if v1:
+        cfg.update(bridge_copy=str(release/"bridge-copy"),release=str(release),v1_mode=mode)
+    elif mode != "queue":
         if p04_source is None:
             raise RuntimeError("PINNED_P04_SOURCE_REQUIRED")
         sys.path.insert(0, str(ROOT / "scripts"))
@@ -63,8 +83,9 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     save(out / "request.json", cfg)
     module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui",
               "stdio": "p035.stdio_ui", "admit": "p036.ui", "complex": "p038.ui",
-              "codex": "p039.ui", "crash": "p037.crash_ui"}[mode]
-    code = ("import sys; sys.path.insert(0," + repr(str(ROOT / "scripts")) +
+              "codex": "p039.ui", "crash": "p037.crash_ui", "v1": "v1.ui", "v1-crash":"v1.ui",
+              "v1-session":"v1.ui"}[mode]
+    code = ("import sys; sys.dont_write_bytecode=True; sys.path.insert(0," + repr(str(runtime)) +
             "); from maya_toolkit.code_mode." + module + " import start; start(" +
             repr(str(out / "request.json")) + ")")
     (out / "bootstrap.mel").write_text("python(" + json.dumps(code) + ");\n")
@@ -74,7 +95,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     samples, reason = [], None
     # The real Codex app-server owns additional helpers and one stdio MCP
     # process. Bound the whole tree while allowing the measured topology.
-    process_limit = 14 if mode == "codex" else 8
+    process_limit = 14 if mode == "codex" or v1 else 8
     crash_fault = False
     result_seen = None
     try:
@@ -88,7 +109,8 @@ def run(stage, out, bridge_source, mode, p04_source=None):
             process.stdin.close()
             end = time.monotonic() + 300
             while process.poll() is None:
-                if time.monotonic() > end:
+                # A manual host stays available across grants. Startup and clean exit remain bounded.
+                if time.monotonic() > end and not (mode == "v1-session" and (out/"p04-port.json").is_file()):
                     reason = "GUI_DEADLINE"
                     break
                 if (out / "ui-result.json").is_file():
@@ -110,7 +132,7 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                     if any(line.split()[1] != f"127.0.0.1:{allowed}" for line in observed):
                         reason = "UNEXPECTED_OWNED_LISTENER"
                         break
-                    if mode == "crash" and (out / "dispatch-crash.json").is_file():
+                    if mode in ("crash","v1-crash") and (out / "dispatch-crash.json").is_file():
                         marker = json.loads((out / "dispatch-crash.json").read_text())
                         if marker["pid"] != pid or marker["state"] != "RUNNING":
                             raise RuntimeError("OWNED_CRASH_BARRIER_UNCONFIRMED")
@@ -151,8 +173,12 @@ def run(stage, out, bridge_source, mode, p04_source=None):
             if not all(receipt[k] for k in ("child_gone","peers_preserved","peer_listeners_preserved","pins_preserved")):
                 receipt["reason"] = "OWNED_CRASH_CLEANUP_UNCONFIRMED"
             else:
-                from code_mode_p037_recovery import recover_native
-                receipt["crash_recovery"] = recover_native(out)
+                if mode == "v1-crash":
+                    from maya_toolkit.code_mode.v1.recovery import recover
+                    receipt["crash_recovery"] = recover(out)
+                else:
+                    from code_mode_p037_recovery import recover_native
+                    receipt["crash_recovery"] = recover_native(out)
                 receipt["status"] = "PASS_FAULT_RECOVERED"
         save(out / "launch.json", receipt)
         save(out / "listeners.json", samples)
@@ -166,7 +192,8 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--bridge-source", type=Path)
     parser.add_argument("--p04-source", type=Path)
-    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench", "stdio", "admit", "complex", "codex", "crash"), default="queue")
+    parser.add_argument("--mode", choices=("queue", "rpc", "code", "bench", "stdio", "admit", "complex", "codex", "crash",
+                                          "v1", "v1-session", "v1-crash"), default="queue")
     parser.add_argument("--owned-worker", action="store_true")
     args = parser.parse_args()
     private, output = args.stage.resolve(), args.output.resolve()
