@@ -52,6 +52,13 @@ def default_off(raw):
     return raw.replace(enabled, b'-iv "commandportOpenByDefault" 0')
 
 
+def private_defaults(raw):
+    enabled = b'-iv "SafeModeExecUserSetupScript" 1'
+    if raw.count(enabled) != 1 or raw.count(b'-iv "SafeModeUserSetupHashOption" 1') != 1:
+        raise RuntimeError("VENDOR_STARTUP_SECURITY_SHAPE_CHANGED")
+    return default_off(raw).replace(enabled, b'-iv "SafeModeExecUserSetupScript" 0')
+
+
 def validate(stage):
     for label, expected in PINS.items():
         if sha(MAYA / label) != expected:
@@ -60,7 +67,7 @@ def validate(stage):
         target = stage / relative
         if target.resolve() != target or target.samefile(MAYA / label):
             raise RuntimeError("PRIVATE_COPY_REQUIRED")
-        transform = {MODULE: port_module, PREFS: default_off}.get(relative)
+        transform = {MODULE: port_module, PREFS: private_defaults}.get(relative)
         content = hashlib.sha256(transform((MAYA / label).read_bytes())).hexdigest() if transform else expected
         if sha(target) != content:
             raise RuntimeError("STAGE_INTEGRITY: " + label)
@@ -110,7 +117,7 @@ def prepare(stage):
     for name in RUNTIME_DIRS:
         shutil.copytree(MAYA / name, stage / name,
                         ignore=shutil.ignore_patterns("__pycache__"))
-    for relative, transform in ((MODULE, port_module), (PREFS, default_off)):
+    for relative, transform in ((MODULE, port_module), (PREFS, private_defaults)):
         target = stage / relative
         if target.is_symlink() or target.samefile(MAYA / relative) or sha(target) != PINS[relative.as_posix()]:
             raise RuntimeError("PRIVATE_SOURCE_PIN")
