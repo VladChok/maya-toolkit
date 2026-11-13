@@ -45,8 +45,8 @@ def graph(count):
     return plan
 
 
-def server(cfg,out):
-    client=PipeClient(cfg,out)
+def server(cfg,out, *, client_cls=PipeClient):
+    client=client_cls(cfg,out)
     audit=AuditStore(out/"stdio-audit")
     def read(tool,args):
         if tool!="mesh.geometry" or args:
