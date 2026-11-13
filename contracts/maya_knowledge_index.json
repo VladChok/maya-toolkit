@@ -410,6 +410,18 @@
         "native_qa_and_benchmark": "docs/architecture/forge/code-mode-p035/QA-AND-BENCHMARK.md",
         "evidence": "docs/architecture/forge/code-mode-p035/evidence",
         "rollback": "docs/architecture/forge/code-mode-p033/ROLLBACK.md"
+      },
+      "p039_trial": {
+        "status": "READY_FOR_PRODUCTION_TRIAL_REVIEW",
+        "production": "HOLD",
+        "installed_capability_admission": "DENIED",
+        "verified": 0,
+        "maya_verified": false,
+        "scope": "Owned licensed Maya fixture and disposable P04 host candidate",
+        "report": "docs/architecture/forge/code-mode-trial/README.md",
+        "evidence": "docs/architecture/forge/code-mode-trial/evidence",
+        "rollback": "docs/architecture/forge/code-mode-trial/ROLLBACK.md",
+        "modeling": "DESIGN_ONLY"
       }
     }
   ],

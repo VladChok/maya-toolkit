@@ -1,0 +1,68 @@
+{
+  "stage": "P03.9",
+  "candidate": "5162807ddaf662d658ebad49ebb0033c660381c4",
+  "tree": "387b88ef549e637acb7fec827414849fe0df5a6a",
+  "production": "HOLD",
+  "runs": {
+    "gui-codex-3": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true,
+        "independent_native_points_uv_and_results": true,
+        "codex_offline_client": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:51692"
+      ],
+      "production": "HOLD"
+    },
+    "gui-codex-4": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true,
+        "independent_native_points_uv_and_results": true,
+        "codex_offline_client": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:52878"
+      ],
+      "production": "HOLD"
+    }
+  },
+  "source.zip": "68f01b357629f599c97aac90b82fb06003cf4af26f86acf5f6cfbe1f41c7f1be",
+  "evidence.zip": "0a7919f5f8ad7f22682c1cc8bebd2ec800690643efcb26f96bcf44356a2a39ec"
+}

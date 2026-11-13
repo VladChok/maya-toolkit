@@ -66,6 +66,22 @@ def check(folder):
     before = "reopen-before.json" if (folder/"reopen-before.json").is_file() else "preservation-before.json"
     checks["preservation"] = (folder/"preservation-after.json").is_file() and (
         load(folder,before)==load(folder,"preservation-after.json"))
+    if launch["mode"]=="crash":
+        fix = launch.get("crash_recovery",{})
+        marker = load(folder,"dispatch-crash.json")
+        observed_states = seen.get(marker["request_id"])
+        checks.pop("outer_exit")
+        checks.pop("exit_hook")
+        checks.pop("child_result")
+        checks["no_fallback"] = not any(e["event"]=="manual_callback" for e in events) and len(reads)==1
+        checks["preservation"] = (load(folder,"preservation-before.json")==load(folder,"before-process-death.json")
+            and fix.get("postdeath_in_memory_oracle")=="UNAVAILABLE" and all(
+                hashlib.sha256((folder/name).read_bytes()).hexdigest()==pin for name,pin in marker["file_pins"].items()))
+        checks["real_owned_process_death"] = (launch["status"]=="PASS_FAULT_RECOVERED" and launch["child_gone"]
+            and launch["returncode"] not in (0,None) and not any(e["event"]=="maya_exiting" for e in events)
+            and fix.get("original_native_reads")==1 and fix.get("successor_native_reads")==0
+            and fix.get("orphan_detected") and fix.get("recovered_same_journal") and marker["pid"]==pid
+            and observed_states==["ACCEPTED","QUEUED","RUNNING","UNKNOWN"])
     if ui.get("status")=="PASS" and launch["mode"]=="queue":
         checks["queue_cases"] = (ui.get("queued_cancel")=="CANCELLED" and ui.get("owner_conflict")=="DENIED"
             and ui.get("unsupported")=="DENIED" and ui.get("generation_invalidation")=="PASS"

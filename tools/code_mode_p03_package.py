@@ -30,7 +30,8 @@ def package(label, candidate, output, runs):
     reads = ("launch.json","runtime.json","pre-gui.json","listeners.json","ui-events.jsonl","ui-result.json",
              "request-audit.jsonl","wire-checks.json","request-receipts.json","p04-port.json",
              "preservation-before.json","preservation-after.json","fixture-before-ui-idle.json",
-             "before-reopen.json","reopen-before.json","benchmark.json","shutdown-stack.log")
+             "before-reopen.json","reopen-before.json","benchmark.json","shutdown-stack.log",
+             "dispatch-crash.json","client-intent.json","before-process-death.json","precrash-file-pins.json")
     with zipfile.ZipFile(output/"evidence.zip","w",zipfile.ZIP_DEFLATED) as archive:
         for run in runs:
             verified = check(run)
