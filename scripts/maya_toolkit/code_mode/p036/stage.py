@@ -6,7 +6,7 @@ import subprocess
 
 from ..p033.service import P04_PINS
 
-PINS = {'server.py': (P04_PINS['server.py'], '770978ff9bf40fada43053a89b0986e7dfd5b2b3239190e2979389ff1268acf1'),
+PINS = {'server.py': (P04_PINS['server.py'], 'd77126da71332f1a0599c8e9ccaaff67b680d38473f18979f3924f85f657e97a'),
         'mesh_scout_maya.py': ('e151c3a76b83e3fc14a85deded3e0912148639b0e1646d72dc2a9bf0b3ff240c',
                                'f6d7cfe6cd7c0e8345c3d33d864694e555bd5755a1061db72cababa0e7c9d815')}
 
