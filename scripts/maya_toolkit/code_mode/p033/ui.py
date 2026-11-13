@@ -135,7 +135,7 @@ class WireHost(StableHost):
             raise RuntimeError("DUPLICATE_UNRESOLVED")
         self.checks.update(two_independent_tickets=True, cross_owner="DENIED", lost_ack="STATUS_RESOLVED")
         self.scene_test_requested.set()
-        if not self.scene_test_done.wait(18):
+        if not self.scene_test_done.wait(42):
             raise RuntimeError("SCENE_EPOCH_TEST_DEADLINE")
         current = a.context()
         if current.scene_id == original.scene_id or current.revision <= original.revision:
@@ -165,7 +165,13 @@ class WireHost(StableHost):
         try:
             if self.worker.is_alive():
                 if self.scene_test_requested.is_set() and not self.scene_test_done.is_set():
-                    self.reopen_fixture()
+                    if not getattr(self,"reopened",False):
+                        self.reopen_fixture()
+                    elif self.settled():
+                        self.initial = self.oracle()
+                        self.save("reopen-before.json", self.initial)
+                        self.baseline()
+                        self.scene_test_done.set()
                 if time.monotonic() > self.deadline:
                     raise RuntimeError("WIRE_QA_DEADLINE")
                 return
@@ -203,10 +209,8 @@ class WireHost(StableHost):
             # between the two read-only intervals, and record the discontinuity.
             self.setup_plugin(cmds)
             self.log("fixture_plugin_recreated_between_intervals")
-        self.initial = self.oracle()
-        self.save("reopen-before.json", self.initial)
-        self.baseline()
-        self.scene_test_done.set()
+        self.sample_hash = self.sampled_tick = None
+        self.reopened = True
 
     def verify_work(self):
         if len(self.native_calls) != 6 or self.checks["old_receipt_after_reopen"] != "COMPLETED":
