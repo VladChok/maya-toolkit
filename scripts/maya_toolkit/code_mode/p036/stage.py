@@ -29,7 +29,7 @@ def prepare(source, out):
         if file_sha(target) != before:
             raise RuntimeError('HOST_SOURCE_CHANGED')
         patch = Path(__file__).with_name('patches')/(name+'.patch')
-        subprocess.run(['git', 'apply', '--whitespace=nowarn', str(patch.resolve())],
+        subprocess.run(['git', '-c', 'core.autocrlf=false', 'apply', '--whitespace=nowarn', str(patch.resolve())],
                        cwd=directory, check=True, capture_output=True)
         if file_sha(target) != after:
             raise RuntimeError('REVIEWED_HOST_BYTES_REQUIRED')
