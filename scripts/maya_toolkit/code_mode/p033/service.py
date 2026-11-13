@@ -41,6 +41,8 @@ def stage_service(source, destination):
         code = replace_once(code, old, "op = self.path.rsplit('/', 1)[1]\n                    "
                             "reply = (companion.read.handle(op, request) if self.path.startswith("
                             + repr(PREFIX) + ") else companion.handle(op, request))")
+        code = replace_once(code,"json.dumps(value, ensure_ascii=True).encode()",
+                            "json.dumps(value, ensure_ascii=True, separators=(',', ':')).encode()")
         code = replace_once(code, "super().server_bind()", "companion.read.before_bind(self)\n"
                             "                super().server_bind()\n                companion.read.bound(self)")
         (destination / name).write_text(code, encoding="utf8")

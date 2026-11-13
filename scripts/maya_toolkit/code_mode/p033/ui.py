@@ -103,6 +103,7 @@ class WireHost(StableHost):
         self.scene_test_requested = threading.Event()
         self.scene_test_done = threading.Event()
         self.worker_error = None
+        self.last_context_refresh = time.monotonic()
         self.worker = threading.Thread(target=self.run_client, daemon=True)
         self.phase = "WIRE"
         self.deadline = time.monotonic() + 80
@@ -163,6 +164,10 @@ class WireHost(StableHost):
         if self.phase == "WIRE_DONE":
             return
         try:
+            now = time.monotonic()
+            if now - self.last_context_refresh >= .45 and not self.scene_test_requested.is_set():
+                self.baseline()
+                self.last_context_refresh = now
             if self.worker.is_alive():
                 if self.scene_test_requested.is_set() and not self.scene_test_done.is_set():
                     if not getattr(self,"reopened",False):
