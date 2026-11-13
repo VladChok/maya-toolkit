@@ -28,13 +28,17 @@ def check(folder):
         journals = [json.loads(line) for line in (folder / "request-audit.jsonl").read_bytes().splitlines()]
     previous, seen = "0"*64, {}
     valid_journal = bool(journals)
+    transitions = {"ACCEPTED":{"QUEUED","UNKNOWN"},"QUEUED":{"RUNNING","UNKNOWN","CANCELLED","FAILED"},
+                   "RUNNING":{"UNKNOWN","COMPLETED","FAILED"},"UNKNOWN":{"COMPLETED","FAILED"}}
     for index, entry in enumerate(journals, start=1):
         checksum = entry.pop("sha256")
         valid_journal &= entry["previous"] == previous and entry["sequence"] == index and digest(entry) == checksum
         row = entry["record"]
         req = row["request"]
         valid_journal &= row["payload_sha256"] == digest(req)
-        seen.setdefault(req["request_id"],[]).append(row["state"])
+        history=seen.setdefault(req["request_id"],[])
+        valid_journal &= (row["state"] in transitions.get(history[-1],set()) if history else row["state"]=="ACCEPTED")
+        history.append(row["state"])
         previous = checksum
     if launch["mode"] == "queue":
         allowed = set()
@@ -62,6 +66,49 @@ def check(folder):
     before = "reopen-before.json" if (folder/"reopen-before.json").is_file() else "preservation-before.json"
     checks["preservation"] = (folder/"preservation-after.json").is_file() and (
         load(folder,before)==load(folder,"preservation-after.json"))
+    if ui.get("status")=="PASS" and launch["mode"]=="queue":
+        checks["queue_cases"] = (ui.get("queued_cancel")=="CANCELLED" and ui.get("owner_conflict")=="DENIED"
+            and ui.get("unsupported")=="DENIED" and ui.get("generation_invalidation")=="PASS"
+            and ui.get("scene_revision_invalidation")=="PASS" and ui.get("restart_autonomous_ticks",0)>=2
+            and any(states[-2:]==["UNKNOWN","COMPLETED"] for states in seen.values()))
+    if ui.get("status")=="PASS" and launch["mode"]=="rpc":
+        wire=load(folder,"wire-checks.json")
+        epochs=wire.get("host_epochs",[])
+        checks["wire_cases"]=(len(epochs)==2 and epochs[0]!=epochs[1] and
+            wire.get("two_independent_tickets") is True and wire.get("cross_owner")=="DENIED" and
+            wire.get("old_receipt_after_reopen")=="COMPLETED" and ui.get("preservation_intervals")==2 and
+            load(folder,"before-reopen.json")==load(folder,"preservation-before.json"))
+    if ui.get("status")=="PASS" and launch["mode"]=="code":
+        runs=load(folder,"wire-checks.json")["runs"]
+        oracle=load(folder,"preservation-before.json")
+        checks["code_results"]=(runs["scene"]["result"]["results"]["summary"]["sum"]==
+            sum(len(m["topology"][0]) for m in oracle["meshes"].values()) and
+            runs["uv"]["result"]["results"]["summary"]["sum"]==
+            sum(uv["shells"][0] for m in oracle["meshes"].values() for uv in m["uv"].values()) and
+            runs["uv"]["result"]["status"]=="PARTIAL" and
+            runs["material"]["result"]["coverage"]["findings"]["STATUS_MISSING"]==
+            sum(not t["exists"] for t in oracle["textures"].values()) and
+            all(v["detail"]["rows"] for v in runs.values()))
+    if ui.get("status")=="PASS" and launch["mode"]=="stdio":
+        oracle=load(folder,"preservation-before.json")["meshes"]
+        native=load(folder,"geometry-operations.json")["mesh.geometry"]
+        valid=len(native)==len(oracle)
+        for row in native:
+            mesh=oracle[row["path"]]
+            corners=mesh["topology"][0]
+            unmapped=sum(sum(a!=b for a,b in zip(corners,uv["assigned"][0])) for uv in mesh["uv"].values())
+            valid &= (row["points"]==[p[:3] for p in mesh["points"]] and row["polygons"]==len(corners)
+                      and row["unmapped_faces"]==unmapped)
+        samples=load(folder,"stdio-samples.json")["samples"]
+        valid &= {(r["steps"],r["mode"]) for r in samples}=={(n,m) for n in (20,50) for m in ("A","B","C")}
+        for row in samples:
+            faces=[len(mesh["topology"][0]) for mesh in oracle.values()]
+            faces=[n for n in faces if n >= (row["steps"]-3)*5]
+            result=row["result"]
+            valid &= (row["unmapped_faces"]==sum(s["unmapped_faces"] for s in native) and
+                      (result["sum"],result["count"],result["min"],result["max"])==
+                      (sum(faces),len(faces),min(faces,default=None),max(faces,default=None)))
+        checks["independent_native_points_uv_and_results"]=bool(valid)
     changes = [dict(phase=e["phase"],paths=e["paths"]) for e in events if e["event"]=="oracle_difference"]
     return dict(status="PASS" if all(checks.values()) else "HOLD", checks=checks,
                 native_calls=len(reads),original_ticks=original_ticks[:1],journal_rows=len(journals),
