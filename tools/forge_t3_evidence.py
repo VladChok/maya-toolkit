@@ -24,7 +24,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def verify_fixture(folder, added):
+def verify_fixture(folder, added, *, groups=None):
     proof=check_closure(folder)
     before=load(folder/'preservation-before.json')
     edited=load(folder/'modeling-after.json')
@@ -38,7 +38,8 @@ def verify_fixture(folder, added):
         mesh=meshes['|'+name+'|'+name+'Shape']
         coordinates=[edited['attributes']['|'+name]['translate'+k][0] for k in 'XYZ']
         check(coordinates==xyz and len(mesh['points'])==verts and len(mesh['topology'][0])==faces,'NATIVE_GEOMETRY')
-        check(name+'Shape' in edited['set_members']['P032_SG'],'NATIVE_ASSIGNMENT')
+        group=groups[name] if groups else 'P032_SG'
+        check(name+'Shape' in edited['set_members'][group],'NATIVE_ASSIGNMENT')
     events=[json.loads(l) for l in (folder/'ui-events.jsonl').read_bytes().splitlines()]
     inv=Counter(e['request_id'] for e in events if e['event']=='v1_dispatch')
     check(inv and all(v==1 for v in inv.values()),'NATIVE_REPLAY')

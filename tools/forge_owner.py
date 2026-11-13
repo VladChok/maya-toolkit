@@ -18,6 +18,7 @@ from maya_toolkit.code_mode.v1.install import exclusive, plain, root_for, save_n
 from maya_toolkit.code_mode.v1.operator import submit
 from forge_owner_acceptance import accept,check_closure,wait_file
 from forge_t3 import PROMPT, run as t3_test
+from forge_t3_cases import PROMPTS
 from maya_toolkit.code_mode.p039.client import CODEX, CODEX_SHA
 
 BASE='b44a13ac5ddd3cbc76957c32d4ed05612385c357'
@@ -108,7 +109,10 @@ def main():
     p.add_argument('--session',type=Path,help='Specific session, or destination for a new start')
     p.add_argument('--root',type=Path,default=WORK)
     p.add_argument('--stage',type=Path)
+    p.add_argument('--scenario',choices=tuple(PROMPTS),help='Run one expanded local T3 acceptance case, A through E.')
     args=p.parse_args()
+    if args.scenario and args.action not in ('t3-test','t3'):
+        p.error('--scenario applies to t3 or t3-test')
     work=plain(args.root)
     work.mkdir(parents=True,exist_ok=True)
     pointer=work/'latest.json'
@@ -118,7 +122,7 @@ def main():
         companion=Path(os.environ['LOCALAPPDATA'])/'MeshScout/forge-p04/p04'
         stage=find_stage(work,args.stage)
         pins=check_install(stage,bridge,companion)
-        folder=plain(args.session or work/('session-'+time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:8]))
+        folder=plain(args.session or work/('session-'+time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:8])).resolve()
         if folder.exists():
             raise SystemExit('Use an unused session directory.')
         pending=work/('latest-'+uuid.uuid4().hex+'.tmp')
@@ -140,17 +144,23 @@ def main():
         accept(folder)
         return 0
     if args.action in ('t3','t3-test'):
-        prompt=PROMPT
+        prompt=PROMPTS[args.scenario] if args.scenario else PROMPT
         if args.action=='t3':
-            print(PROMPT)
-            prompt=input('T3 > ').strip() or PROMPT
+            print(prompt)
+            prompt=input('T3 > ').strip() or prompt
         try:
-            t3_test(folder,prompt)
+            t3_test(folder,prompt,case=args.scenario)
         finally:
             end=submit(folder,'stop')
             if end['state']!='DONE':
                 raise RuntimeError('STOP_UNCONFIRMED')
-        print(json.dumps(check_closure(folder)))
+        if args.scenario:
+            from forge_t3_stability import check_snapshots
+            proof=check_snapshots(folder,args.scenario)
+            save_new(folder/'stability-native.json',proof)
+        else:
+            proof=check_closure(folder)
+        print(json.dumps(proof))
         return 0
     if args.action=='recover':
         print(json.dumps(recover_owner_session(folder)))

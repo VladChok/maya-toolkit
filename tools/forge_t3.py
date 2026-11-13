@@ -16,7 +16,8 @@ import time
 import uuid
 
 from forge_owner_acceptance import check, load, wait_file
-from forge_t3_mcp import CATALOG
+from forge_t3_mcp import CATALOG, EXTENDED
+from forge_t3_cases import PROMPTS
 from maya_toolkit.code_mode.v1.install import save_new
 from maya_toolkit.code_mode.v1.operator import submit
 
@@ -24,6 +25,23 @@ PROMPT = 'Создай куб, перемести его на 2 единицы �
 MODEL = 'devstral:24b'
 MODEL_SHA = '9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9'
 TOOL_NAMES = {'maya_'+name for name in CATALOG}
+
+
+def component_pins():
+    installed=Path(os.environ['LOCALAPPDATA'])/'Programs'
+    npm=Path(os.environ['APPDATA'])/'npm/node_modules/@opencode/cli'
+    binaries={
+        't3':(installed/'t3code/T3 Code (Beta).exe','08c88508634ae5b1d77e9a9c2f65793ad9fba2d844b4b5a4382b4d14382e8cfc'),
+        't3_server':(installed/'t3code/resources/server.asar','020e467c9be0cadd297a7295ef0deeeb02690d6a1d3cc1f6dbb45d6076a39051'),
+        'opencode':(npm/'bin/opencode.exe','e06a04f8ec2cbaab32262e9af1474975228a5e8d9ae516da67ac4d1cf0bade8a'),
+        'ollama':(installed/'Ollama/ollama.exe','4ccefcbfecc50fb6526471adabbc20869dd614e29e351120b15083cb174b0b8a'),
+    }
+    pins={}
+    for name,(path,expected) in binaries.items():
+        with path.open('rb') as stream:
+            pins[name]=hashlib.file_digest(stream,'sha256').hexdigest()
+        check(pins[name]==expected,'INSTALLED_COMPONENT_CHANGED_'+name)
+    return pins
 
 
 def body(data):
@@ -83,11 +101,33 @@ def decode_calls(raw):
     return list(calls.values()),usage,''.join(text)
 
 
+def pending_validation(session,folder):
+    """Read the durable journal. Only request a follow-up read when every write has a terminal outcome."""
+    from forge_v1_verify import receipts
+    if not (session/'request-audit.jsonl').exists():
+        return []
+    principal=load(folder/'binding.json')['client_id']
+    pending=set()
+    for row in receipts(session/'request-audit.jsonl').values():
+        if row['request']['client_id']!=principal:
+            continue
+        if row['state']!='COMPLETED':
+            return []
+        if row['request']['operation']=='model.apply':
+            pending.add(row['result']['object'])
+        elif row['request']['operation']=='object.validate':
+            pending.discard(row['result']['object'])
+    return sorted(pending)
+
+
 class LocalModelEndpoint:
     """Temporary T3 provider endpoint. Audit before releasing a response to OpenCode."""
-    def __init__(self, folder, model=MODEL):
+    def __init__(self, folder, model=MODEL, *, catalog=CATALOG):
         self.folder=folder
+        self.tools={'maya_'+name for name in catalog}
+        self.progressive=catalog is EXTENDED
         self.model=model
+        self.request_timeout=300 if catalog is EXTENDED else 165
         self.turns=0
         self.lock=threading.Lock()
         endpoint=self
@@ -95,12 +135,15 @@ class LocalModelEndpoint:
             def log_message(self,*args):
                 pass
             def answer(self,status,raw,ctype='application/json'):
-                self.send_response(status)
-                self.send_header('Content-Type',ctype)
-                self.send_header('Content-Length',str(len(raw)))
-                self.send_header('Connection','close')
-                self.end_headers()
-                self.wfile.write(raw)
+                try:
+                    self.send_response(status)
+                    self.send_header('Content-Type',ctype)
+                    self.send_header('Content-Length',str(len(raw)))
+                    self.send_header('Connection','close')
+                    self.end_headers()
+                    self.wfile.write(raw)
+                except (ConnectionResetError,ConnectionAbortedError,BrokenPipeError):
+                    endpoint.error('CLIENT_DISCONNECTED_DURING_MODEL_REPLY')
             def do_POST(self):
                 try:
                     check(self.path=='/v1/chat/completions' and
@@ -124,14 +167,22 @@ class LocalModelEndpoint:
     def forward(self,req):
         check(type(req) is dict and req.get('model')==self.model and isinstance(req.get('messages'),list), 'MODEL_OR_MESSAGES')
         offered=req.get('tools') or []
-        selected=[t for t in offered if t.get('type')=='function' and t['function']['name'] in TOOL_NAMES]
+        selected=[t for t in offered if t.get('type')=='function' and t['function']['name'] in self.tools]
         # Never expose T3's ambient terminal, files, agent helpers or unrelated MCP servers to this model.
         if offered:
-            if {t['function']['name'] for t in selected} != TOOL_NAMES:
+            if {t['function']['name'] for t in selected} != self.tools:
                 names=sorted(t.get('function',{}).get('name','') for t in offered)
                 self.error('catalog '+','.join(names)[:640])
                 raise RuntimeError('FORGE_TOOLS_MISSING')
+            if self.progressive and (self.folder/'verify-only.json').is_file():
+                selected=[t for t in selected if t['function']['name'] in ('maya_validate','maya_status')]
             req['tools']=selected
+        if self.progressive:
+            # The launcher creates both system profiles. Preserve user/tool messages verbatim while
+            # leaving out the private provider's general coding preamble for this modeling task.
+            check(req['messages'] and req['messages'][0].get('role')=='system','MISSING_PRIVATE_PROJECT_SYSTEM')
+            req['messages']=[dict(role='system',content=STABILITY_INSTRUCTIONS),
+                             *(m for m in req['messages'] if m.get('role')!='system')]
         if req.get('stream'):
             req['stream_options']={'include_usage':True}
         req['temperature']=0
@@ -140,13 +191,32 @@ class LocalModelEndpoint:
             seq=self.turns
             check(seq<=40,'TURN_LIMIT')
         start=time.monotonic()
-        conn=http.client.HTTPConnection('127.0.0.1',11434,timeout=165)
+        conn=http.client.HTTPConnection('127.0.0.1',11434,timeout=self.request_timeout)
+        sent=req
+        path='/v1/chat/completions'
+        native_audit={}
+        if self.progressive:
+            from forge_ollama_native import native_request,openai_response
+            sent=native_request(req)
+            path='/api/chat'
         try:
-            conn.request('POST','/v1/chat/completions',body=body(req),headers={'Content-Type':'application/json'})
+            conn.request('POST',path,body=body(sent),headers={'Content-Type':'application/json'})
             reply=conn.getresponse()
             raw=reply.read(2*1024*1024+1)
             check(reply.status==200 and len(raw)<=2*1024*1024,'OLLAMA_CHAT_FAILURE_'+str(reply.status))
             ctype=reply.getheader('Content-Type','application/json')
+            if self.progressive:
+                original=json.loads(raw)
+                native_audit=dict(backend=path,options=sent['options'],upstream_request_sha256=hashlib.sha256(body(sent)).hexdigest(),
+                                  upstream_response_sha256=hashlib.sha256(raw).hexdigest(),upstream_message=original['message'],
+                                  timings_ns={k:original[k] for k in ('total_duration','load_duration','prompt_eval_duration',
+                                                                      'eval_duration') if k in original},
+                                  counts={k:original.get(k) for k in ('prompt_eval_count','eval_count')})
+                raw,ctype=openai_response(req,original)
+        except (OSError,http.client.HTTPException) as exc:
+            save_new(self.folder/f'upstream-failure-{seq:03}.json',dict(seq=seq,reason=type(exc).__name__,
+                     wall_ms=round(1000*(time.monotonic()-start)),response_delivered=False,usage=None))
+            raise
         finally:
             conn.close()
         calls,usage,assistant=decode_calls(raw)
@@ -156,6 +226,10 @@ class LocalModelEndpoint:
                     advertised_to_client=len(offered),model_tools=schemas,request_bytes=len(body(req)),usage=usage,
                     message_roles=[m.get('role') for m in req['messages']],calls=calls,assistant=assistant,
                     request_sha256=hashlib.sha256(body(req)).hexdigest(),response_sha256=hashlib.sha256(raw).hexdigest())
+        if self.progressive:
+            record['system_profile']='disposable_modeling_only'
+            record['system_sha256']=hashlib.sha256(STABILITY_INSTRUCTIONS.encode()).hexdigest()
+            record['native_ollama']=native_audit
         save_new(self.folder/f'model-{seq:03}.json',record)
         return raw,ctype
     def __enter__(self):
@@ -181,18 +255,42 @@ If an operation fails, never repeat an uncertain edit or invent a receipt. No fi
 """
 
 
-def setup_project(folder, endpoint, session):
+STABILITY_INSTRUCTIONS = """You are an active Maya modeling operator with real, connected FORGE function tools.
+Use the provided function tools to act in this real test scene. Never give a tutorial in place of executing.
+Your first response must be a structured maya_health call with {}. Wait for its result,
+then call maya_inspect with {}. These reads establish access to the disposable scene.
+The granted tools can create cubes and planes, rename, move, assign the test material and translate map1 UVs.
+Choose tools and arguments based on the user's request. Use maya_preview_create with shape='plane' for a plane;
+map1 coordinates can be shifted by maya_preview_uv. All editing stays inside this disposable scene.
+Derive the distinct action categories from the user request.
+Record them with maya_plan, ending in validate. Plan names and allowed parameters are in the tools.
+Use exactly one tool call in each assistant reply. Never emit a list of two previews or two applies.
+Every edit requires a preview followed immediately by maya_apply with that preview handle. Finish one object first.
+Use the exact object handle returned by apply for future edits or validation. Keep track of each object
+by its observed name; rename keeps its handle. Do only the edits the user requested.
+Validate every requested object after its last edit. Report observed values, material findings and unchecked
+checks in Russian. For the original material FIXTURE_MATERIAL_REQUIRED is expected: report it, do not repair.
+An apply acknowledgement leaves validation pending. Before your final answer obtain a separate maya_validate
+tool response for the final state of every object. Only this response carries the independent validation.
+The test operator performs Undo after your turn. On UNKNOWN stop editing and reconcile the original receipt.
+"""
+
+
+def setup_project(folder, endpoint, session, extended=False):
     # A new subordinate project contains only its FORGE config and instructions. The host owns all credentials.
     project=folder/'t3-project'
     project.mkdir()
     entry=Path(__file__).with_name('forge_t3_mcp.py')
     engine={'type':'local','command':[sys.executable,'-I','-B',str(entry),str(session)],'codemode':False}
+    catalog=EXTENDED if extended else CATALOG
+    if extended:
+        engine['command'].append('--stability')
     cfg={'providers':{'ollama':{'settings':{'baseURL':f'http://127.0.0.1:{endpoint}/v1'}}},
          'mcp':{'servers':{'maya':engine}},'agents':{'build':{'permissions':[
              {'action':'*','resource':'*','effect':'deny'},
-             *[{'action':name,'resource':'*','effect':'allow'} for name in sorted(TOOL_NAMES)]]}}}
+             *[{'action':'maya_'+name,'resource':'*','effect':'allow'} for name in sorted(catalog)]]}}}
     (project/'opencode.jsonc').write_bytes(body(cfg))
-    (project/'AGENTS.md').write_text(INSTRUCTIONS,encoding='utf8')
+    (project/'AGENTS.md').write_text(STABILITY_INSTRUCTIONS if extended else INSTRUCTIONS,encoding='utf8')
     return project
 
 
@@ -227,18 +325,24 @@ def private_env(folder):
     return env
 
 
-def run(session, prompt=PROMPT):
+def run(session, prompt=PROMPT, *, case=None):
     wait_file(session/'p04-port.json')
-    if prompt.strip().rstrip('.').casefold()!=PROMPT.casefold():
-        raise ValueError('This owner test handles the documented cube/translation/material request.')
+    expected=PROMPT if case is None else PROMPTS[case]
+    if prompt.strip().rstrip('.').casefold()!=expected.strip().rstrip('.').casefold():
+        raise ValueError('Use the request for the selected owner test.')
     folder=session/'t3-runs'/str(uuid.uuid4())
     folder.mkdir(parents=True)
     print('T3 fixture evidence '+str(folder),flush=True)
     facts=capabilities()
     save_new(folder/'local-model.json',facts)
     env=private_env(folder)
-    with LocalModelEndpoint(folder) as endpoint:
-        project=setup_project(folder,endpoint.server.server_port,session)
+    if case:
+        save_new(folder/'stability-case.json',dict(case=case,prompt=prompt))
+        save_new(folder/'component-pins.json',component_pins())
+        save_new(session/'fixture-file-pins.json',{n:hashlib.sha256((session/n).read_bytes()).hexdigest()
+                 for n in ('fixture-main.ma','fixture-reference.ma','texture.ppm')})
+    with LocalModelEndpoint(folder,catalog=EXTENDED if case else CATALOG) as endpoint:
+        project=setup_project(folder,endpoint.server.server_port,session,bool(case))
         # This private profile has no global providers. Register only the previously discovered local provider.
         cfg={'provider':{'ollama':{'npm':'@ai-sdk/openai-compatible','name':'Ollama',
              'options':{'baseURL':f'http://127.0.0.1:{endpoint.server.server_port}/v1'},
@@ -248,25 +352,28 @@ def run(session, prompt=PROMPT):
         loaded=next((m for m in ollama('/api/ps')['models'] if m['digest']==MODEL_SHA),None)
         if loaded:
             save_new(folder/'loaded-model.json',dict(model=loaded['name'],digest=loaded['digest'],
-                                                     context_length=loaded.get('context_length')))
+                                                     context_length=loaded.get('context_length'),
+                                                     bytes=loaded.get('size'),vram_bytes=loaded.get('size_vram')))
         proof=verify_model_run(folder,session)
         save_new(folder/'t3-verified.json',proof)
-        observed=proof['observed']
         print('T3: '+proof['reply'])
-        print('Maya: {name}, XYZ {xyz}, {faces} faces, {vertices} vertices, material {groups}.'.format(**observed))
-        print('Outside validation: '+', '.join(observed['unchecked']))
+        for observed in proof.get('objects',[]) or [proof['observed']]:
+            print('Maya: {name}, XYZ {xyz}, {faces} faces, {vertices} vertices, material {groups}.'.format(**observed))
+            print('Outside validation: '+', '.join(observed['unchecked']))
         return proof
 
 
 def verify_model_run(folder,session):
     import collections
     t3=load(folder/'t3-cli-result.json')
+    case=load(folder/'stability-case.json')['case'] if (folder/'stability-case.json').is_file() else None
+    prompt=PROMPTS[case] if case else PROMPT
     check(t3.get('status')=='completed' and t3.get('reply'),'T3_INCOMPLETE')
     dbpath=folder/'t3-private/data/opencode/opencode.db'
     with contextlib.closing(sqlite3.connect(dbpath.resolve().as_uri()+'?mode=ro',uri=True)) as db:
         messages=[(kind,json.loads(raw)) for kind,raw in db.execute(
             'SELECT type,data FROM session_message ORDER BY time_created,seq')]
-    check(any(kind=='user' and obj.get('text','').strip().rstrip('.').casefold()==PROMPT.casefold()
+    check(any(kind=='user' and obj.get('text','').strip().rstrip('.').casefold()==prompt.rstrip('.').casefold()
               for kind,obj in messages),'T3_PROMPT')
     parts=[x for k,m in messages if k=='assistant' for x in m.get('content',[]) if x.get('type')=='tool']
     windows=[load(p) for p in sorted(folder.glob('model-*.json'))]
@@ -274,9 +381,13 @@ def verify_model_run(folder,session):
     wanted=['maya_health','maya_inspect','maya_plan','maya_preview_create','maya_apply','maya_preview_move',
             'maya_apply','maya_preview_material','maya_apply','maya_validate']
     successful=[p for p in parts if p.get('state',{}).get('status')=='completed']
-    check([p['name'] for p in successful]==wanted,'T3_MISSING_OR_DUPLICATE_EXECUTION')
-    plan=next(p['state']['input']['steps'] for p in successful if p['name']=='maya_plan')
-    check(plan==['create_cube','move','assign_material','validate'],'MODEL_PLAN')
+    if not case:
+        check([p['name'] for p in successful]==wanted,'T3_MISSING_OR_DUPLICATE_EXECUTION')
+    plans=[p['state']['input']['steps'] for p in successful if p['name']=='maya_plan']
+    check(plans,'MODEL_PLAN_MISSING')
+    plan=plans[0]
+    if not case:
+        check(plan==['create_cube','move','assign_material','validate'],'MODEL_PLAN')
     wire={c['id']:c for c in actual}
     check(len(wire)==len(actual) and len(actual)==len(parts),'PROVIDER_CALL_CARDINALITY')
     for p in parts:
@@ -293,21 +404,56 @@ def verify_model_run(folder,session):
     check(thread['modelSelection']==dict(instanceId='opencode',model='ollama/'+MODEL),'T3_MODEL')
     if not (folder/'t3-selection.json').exists():
         save_new(folder/'t3-selection.json',dict(model=thread['modelSelection'],mode=thread.get('runtimeMode'),
-                                                 thread=t3['threadId'],prompt=PROMPT))
+                                                 thread=t3['threadId'],prompt=prompt))
     from forge_v1_verify import receipts
     principal=load(folder/'binding.json')['client_id']
     rows={rid:r for rid,r in receipts(session/'request-audit.jsonl').items()
           if r['request']['client_id']==principal}
     by_op=collections.Counter(r['request']['operation'] for r in rows.values())
-    check(by_op=={'scene.inspect':1,'model.preview':3,'model.apply':3,'object.validate':1}
-          and all(r['state']=='COMPLETED' for r in rows.values()),'FORGE_RECEIPTS')
-    final=next(r['result'] for r in rows.values() if r['request']['operation']=='object.validate')
-    check(final['name']=='Forge_T3Cube' and final['xyz']==[2,0,0] and final['groups']==['P032_SG']
-          and final['faces']==6 and final['assigned_faces']==6 and not final['findings'],'NATIVE_READBACK')
+    if case:
+        from forge_t3_stability import check_case
+        extra=check_case(case,folder,parts,rows)
+        final=extra['objects'][0]
+    else:
+        extra={}
+        check(by_op=={'scene.inspect':1,'model.preview':3,'model.apply':3,'object.validate':1}
+              and all(r['state']=='COMPLETED' for r in rows.values()),'FORGE_RECEIPTS')
+        final=next(r['result'] for r in rows.values() if r['request']['operation']=='object.validate')
+        check(final['name']=='Forge_T3Cube' and final['xyz']==[2,0,0] and final['groups']==['P032_SG']
+              and final['faces']==6 and final['assigned_faces']==6 and not final['findings'],'NATIVE_READBACK')
     elapsed=sum(w['elapsed_ms'] for w in windows)
     usages=[w['usage'] for w in windows if w['usage']]
-    check(all(set(w['model_tools'])<=TOOL_NAMES for w in windows),'TOOL_SCOPE')
-    return dict(status='PASS',model=MODEL,model_sha256=MODEL_SHA,thread=t3['threadId'],reply=t3['reply'],plan=plan,
+    allowed={'maya_'+n for n in (EXTENDED if case else CATALOG)}
+    if case and any('maya_preview_plane' in w['model_tools'] for w in windows):
+        # The earlier bounded catalog exposed plane creation under its own function name.
+        allowed.add('maya_preview_plane')
+    check(all(set(w['model_tools'])<=allowed for w in windows),'TOOL_SCOPE')
+    if case:
+        for window in windows:
+            if 'native_ollama' not in window:
+                continue
+            native=window['native_ollama']
+            native_calls=native['upstream_message'].get('tool_calls',[])
+            observed=[(c['function']['name'],c['function']['arguments']) for c in native_calls]
+            check(observed==[(c['name'],json.loads(c['arguments'])) for c in window['calls']]
+                  and all(not c.get('id') or c['id']==wire['id'] for c,wire in zip(native_calls,window['calls']))
+                  and native['counts']['prompt_eval_count']==window['usage']['prompt_tokens']
+                  and native['counts']['eval_count']==window['usage']['completion_tokens'],'NATIVE_MODEL_PROVENANCE')
+        check(len(usages)==len(windows) and any(set(w['model_tools'])==allowed for w in windows),'USAGE_OR_CATALOG')
+        check(load(folder/'loaded-model.json')['context_length']==16384,'MODEL_CONTEXT_DRIFT')
+        measured=load(folder/'t3-shutdown.json')
+        check(measured['tree_closed'] and measured['maya_health_after_t3'],'T3_SHUTDOWN')
+        if (folder/'followup.json').is_file():
+            follow=load(folder/'followup.json')
+            check(follow['thread']==t3['threadId'] and any(kind=='user' and obj.get('text')==follow['message']
+                  for kind,obj in messages),'FOLLOWUP_PROVENANCE')
+            extra['read_only_followups']=1
+        if (folder/'discovery-followup.json').is_file():
+            correction=load(folder/'discovery-followup.json')
+            check(correction['thread']==t3['threadId'] and any(kind=='user' and obj.get('text')==correction['message']
+                  for kind,obj in messages),'DISCOVERY_FOLLOWUP_PROVENANCE')
+            extra['discovery_followups']=1
+    return dict(**extra,status='PASS',model=MODEL,model_sha256=MODEL_SHA,thread=t3['threadId'],reply=t3['reply'],plan=plan,
                 model_calls=[c['name'] for c in actual],native_receipts=dict(by_op),observed=final,
                 elapsed_model_ms=elapsed,wall_ms=load(folder/'wall.json')['ms'],model_requests=len(windows),
                 usage_samples=len(usages),prompt_tokens=sum(u['prompt_tokens'] for u in usages),
@@ -341,17 +487,17 @@ def drive(folder,project,env,session,prompt):
     with socket.socket() as allocation:
         allocation.bind(('127.0.0.1',0))
         port=allocation.getsockname()[1]
-    exe=Path(os.environ['LOCALAPPDATA'])/'Programs/t3code/T3 Code (Beta).exe'
-    entry=exe.parent/'resources/server.asar/apps/server/dist/bin.mjs'
-    cmd=[str(exe),str(entry),'serve','--base-dir',env['T3CODE_HOME'],'--host','127.0.0.1','--port',str(port),
-         '--no-browser',str(project)]
+    cmd=[sys.executable,'-I','-B',str(Path(__file__).with_name('forge_t3_worker.py')),str(folder),str(port)]
     with grant_lifetime(session) as health, (folder/'t3-server.private.log').open('xb') as log:
         save_new(folder/'binding.json',dict(client_id=health['client_id'],context=health['context'],scope=health['scope']))
-        server=subprocess.Popen(cmd,cwd=project,env=env,stdout=log,stderr=log,creationflags=subprocess.CREATE_NO_WINDOW)
+        server=subprocess.Popen(cmd,cwd=project,env=env,stdin=subprocess.PIPE,stdout=log,stderr=log,
+                                creationflags=subprocess.CREATE_NO_WINDOW)
         tree=None
         try:
             from code_mode_p032a_launch import Tree
             tree=Tree(server,memory_limit=4*1024**3,process_limit=24)
+            server.stdin.write(b'FORGE_T3_JOB_READY\n')
+            server.stdin.close()
             end=time.monotonic()+32
             runtime=Path(env['T3CODE_HOME'])/'userdata/server-runtime.json'
             while not runtime.exists() and server.poll() is None and time.monotonic()<end:
@@ -363,20 +509,50 @@ def drive(folder,project,env,session,prompt):
             t=time.monotonic()
             args=['thread','start','--base-dir',env['T3CODE_HOME'],'--provider','opencode','--model','ollama/'+MODEL,
                   '--title','FORGE isolated Maya modeling','--json','--wait']
-            response=cli([*args,str(project),'-'],env=env,cwd=project,message=prompt,timeout=565,expect=False)
-            (folder/'t3-cli-result.json').write_bytes(response.stdout)
-            (folder/'t3-cli-error.log').write_bytes(response.stderr)
-            save_new(folder/'wall.json',dict(ms=round((time.monotonic()-t)*1000)))
+            try:
+                response=cli([*args,str(project),'-'],env=env,cwd=project,message=prompt,timeout=565,expect=False)
+                first=json.loads(response.stdout) if response.returncode==0 else {}
+                if ((folder/'stability-case.json').is_file() and first.get('status')=='completed'
+                    and not (session/'request-audit.jsonl').exists()
+                    and not any(load(p)['calls'] for p in folder.glob('model-*.json'))):
+                    # This is a new user-facing correction in the same private thread. No previous tool
+                    # call or native intent may exist. An uncertain write never enters this path.
+                    save_new(folder/'discovery-first-turn.json',first)
+                    message=('FORGE MCP подключён к отдельной Maya. Выполни запрос настоящими вызовами '
+                             'предоставленных инструментов. Сначала запроси maya_health({}), затем прочитай '
+                             'сцену. Справочная инструкция не является выполнением задания.')
+                    save_new(folder/'discovery-followup.json',dict(message=message,thread=first['threadId']))
+                    response=cli(['thread','send','--base-dir',env['T3CODE_HOME'],'--wait','--json',
+                                  first['threadId'],'-'],env=env,cwd=project,message=message,timeout=400,expect=False)
+                    first=json.loads(response.stdout) if response.returncode==0 else {}
+                if ((folder/'stability-case.json').is_file() and first.get('status')=='completed'
+                        and pending_validation(session,folder)):
+                    save_new(folder/'first-turn.json',first)
+                    # Only the model can issue the missing reads. Restrict the follow-up at both endpoints.
+                    save_new(folder/'verify-only.json',dict(reason='MISSING_FINAL_READBACK',read_only=True))
+                    lock=session/'client-intents'/health['client_id']/'t3-handles'/'verify-only'
+                    save_new(lock,dict(read_only=True))
+                    message=('В журнале не хватает итогового независимого чтения. Проверь созданные объекты '
+                             'через maya_validate, используя их прежние object handles. Только чтение. '
+                             'Сообщи наблюдаемые значения и ограничения.')
+                    save_new(folder/'followup.json',dict(message=message,thread=first['threadId']))
+                    response=cli(['thread','send','--base-dir',env['T3CODE_HOME'],'--wait','--json',
+                                  first['threadId'],'-'],env=env,cwd=project,message=message,timeout=120,expect=False)
+                (folder/'t3-cli-result.json').write_bytes(response.stdout)
+                (folder/'t3-cli-error.log').write_bytes(response.stderr)
+            finally:
+                save_new(folder/'wall.json',dict(ms=round((time.monotonic()-t)*1000)))
             check(response.returncode==0,'T3_THREAD_EXIT_'+str(response.returncode))
             print(json.dumps({'t3_thread_exit':0,'elapsed_s':round(time.monotonic()-t,2)}))
         finally:
-            try:
-                if server.poll() is None:
-                    server.terminate()
-                    server.wait(timeout=12)
-            finally:
-                if tree:
-                    tree.close()
+            if not server.stdin.closed:
+                server.stdin.close()
+            if tree:
+                tree.close()  # Terminate this owned job and confirm its active-process count reaches zero.
+            server.wait(timeout=12)
+            from maya_toolkit.code_mode.v1.client import SessionClient
+            save_new(folder/'t3-shutdown.json',dict(tree_closed=bool(tree),worker_exit=server.returncode,
+                                                    maya_health_after_t3=SessionClient(session).health()['scope']=='DISPOSABLE_SCENE'))
 
 
 if __name__=='__main__':

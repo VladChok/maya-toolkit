@@ -26,6 +26,8 @@ def check(ok, reason):
 def wait_file(path, seconds=90):
     end = time.monotonic()+seconds
     while not path.is_file():
+        if path.name=='p04-port.json' and (path.parent/'launch.json').is_file():
+            raise RuntimeError('HOST_CLOSED_BEFORE_READY')
         if time.monotonic()>=end:
             raise RuntimeError('FILE_DEADLINE_'+path.name)
         time.sleep(.2)
