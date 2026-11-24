@@ -1,0 +1,21 @@
+{
+  "version": "v1.2.0",
+  "tag": "rizom-bridge-v1.2.0",
+  "files": {
+    "__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "link_controller.py": "49701633437fd4cf8748430ae89f76b433ddbcfb5c75f024a2daf39491860699",
+    "link_worker.py": "cc1d6d404a493ec0330fa9f01f88b133d33889e3205a171aa1f35758a32ee0c8",
+    "lua_scripts/blank.lua": "e80b91bf82b32fbc17f8ac5823dab475a6be64835b9043c420e613168b8f79df",
+    "lua_scripts/box_algorithm.lua": "a85c4882c30e054d611930b6a8588c276e9fd4756ebb86c80f18b7e96b0c379e",
+    "lua_scripts/mosaic_algorithm.lua": "5bc51a7537032e90d852d2d218d046604855192224581f7539c166ffe28e1925",
+    "lua_scripts/sharp_edge_algorithm.lua": "e3b8697299158ebdb332fbfd968302ce61fd73c051e4b6e0ba4a928396c7fccf",
+    "rizom_icon.png": "e81486a5625c9da1f20ae834b81fffdccbe13cb5826c5855025db708b1202370",
+    "RizomUVBridge.py": "20e8c183d764890284102a2358523e9ed5e8f5e06770af3195d2259cb7c70993",
+    "scriptlist.py": "ad57a7686a4e4dfaa57b258859878a42388cc5ce295bb7013bead8dc9a70f09c",
+    "session_store.py": "af56410c196f8dcad47e2375e1c4c4fa7040f1bd26612228fd284310d8308ef1"
+  },
+  "rollback_p02_1": {
+    "RizomUVBridge.py": "2f6c2c66d9d0d91a71c8a8a7da0848cd981aa993a12ed0f57b0be52ec9611628",
+    "link_worker.py": "7fbac021703a853de56b1526d0e853fdc9ce71ebd1ebb892e9ea1c0cc949cb02"
+  }
+}

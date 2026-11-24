@@ -1,0 +1,11 @@
+{
+  "tool_id": "MAYA-015",
+  "catalog": "toolvault/preview_p12/data/catalog.v1.json",
+  "catalog_branch": "codex/toolvault-p1-4-native-readonly-bridge",
+  "operation": "Update existing entry",
+  "version": "v1.2.0",
+  "tag": "rizom-bridge-v1.2.0",
+  "clear_group": "UV",
+  "entrypoint": "RizomBridge.RizomUVBridge.run",
+  "approval": "NOT_GRANTED"
+}

@@ -1,0 +1,24 @@
+{
+  "version": "v1.2.0",
+  "source": "P02.2",
+  "date": "2026-11-24",
+  "environment": {
+    "os": "Windows",
+    "maya": "2026.3",
+    "mayapy": "3.11",
+    "rizomuv": "2025.0.117.g4c8bab02",
+    "fbx_maya": "2020.3.9",
+    "transport": "CRizomUVLink"
+  },
+  "checks": [
+    {"case": "Native Maya GUI and CLEAR registry dispatch", "result": "PASS", "observed": "Select Errors selected lamina components, Export showed EXPORT ERROR, geometry stayed unchanged; valid duplicate-leaf namespace exchange reached IMPORT SUCCESS after recovery."},
+    {"case": "Topology classification", "result": "PASS", "observed": "Synthetic non-manifold edge, non-manifold vertex and lamina face inputs produced precise Maya components."},
+    {"case": "Vendor ERROR P1", "result": "PASS", "observed": "Real ZomLoad rejection preserved ERROR P1; SDK Save invocation count was zero."},
+    {"case": "Export and Pack", "result": "PASS", "observed": "A valid 6-face synthetic FBX passed readback, then Pack and Save changed its SHA-256."},
+    {"case": "Round trip regression", "result": "PASS", "observed": "Single mesh, namespace/name collisions, group and component selection, repeated exchanges, session recovery, target rename by UUID, UV-only transfer, explicit FBX, Undo and Redo."},
+    {"case": "Mesh Scout and Smart Mirror", "result": "PASS", "observed": "Two Mesh Scout FBX imports and one Smart Mirror command output exchanged together through the vendor SDK."},
+    {"case": "Production activation", "result": "PASS", "observed": "P02.1 verified loading the repaired 26-mesh batch. P02.2 restored those 26 bindings in the open Maya. The P02.2 full round trip ran on an isolated test scene."},
+    {"case": "Rollback rehearsal", "result": "PASS", "observed": "The staged P02.2 files reverted to the P02.1 SHA-256 values in a disposable directory."}
+  ],
+  "privacy_scope": "Summarized observations only. No user scene, asset, screenshot, session manifest or machine path."
+}
