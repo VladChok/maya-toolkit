@@ -8602,6 +8602,11 @@
             "source_ref": "ARCH-SRC-003",
             "source_claim": "historical partial runtime verification claim",
             "current_maya_verified": false
+          },
+          {
+            "release": "P02",
+            "basis": "Maya 2026.3 GUI and CLEAR isolated profiles at Maya interface scales 1.0 and 2.0",
+            "evidence": "https://github.com/VladChok/maya-toolkit/blob/c2830d9c0e8551298ee67c6928eb2790d3809636/tools/uv_quick_tools/qa/evidence.json"
           }
         ],
         "historical_reports_available": true
@@ -8623,6 +8628,17 @@
         "INSTALLED": null,
         "TESTED": null,
         "APPROVED": false
+      },
+      "production_release": {
+        "version": "P02",
+        "status": "UV_QUICK_TOOLS_STABLE_ACCEPTED",
+        "source": "P02.5",
+        "repository": "VladChok/maya-toolkit",
+        "source_commit": "c2830d9c0e8551298ee67c6928eb2790d3809636",
+        "entrypoint": "uv_quick_tools.UVQuickToolsWindow through existing CLEAR workspace control",
+        "clear_group": "UV",
+        "evidence": "https://github.com/VladChok/maya-toolkit/blob/c2830d9c0e8551298ee67c6928eb2790d3809636/tools/uv_quick_tools/qa/evidence.json",
+        "installed_sha256": "78d9539c721e6d34a92fd9d1494b22a9374a2766e4243adebad69a87ba27db19"
       }
     },
     {
