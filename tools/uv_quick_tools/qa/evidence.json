@@ -1,0 +1,22 @@
+{
+  "status": "UV_QUICK_TOOLS_STABLE_ACCEPTED",
+  "maya": "Autodesk Maya 2026.3 (26.3.0.3310)",
+  "installed_sha256": "78d9539c721e6d34a92fd9d1494b22a9374a2766e4243adebad69a87ba27db19",
+  "backup_sha256": "d2b5f9cc2977651e56a8c391bcd13a63e8b464f1682de9fe6792bff27ad375d2",
+  "pass": [
+    "Linear Align, Orient Shells and Stack and Orient match native UV Toolkit sample results",
+    "Identical, mirrored and incompatible shells across objects match native stacking",
+    "Undo/Redo, vertex positions, normals, material connections and non-current UV set values and assignments",
+    "Six axis alignments, Orient to Edges, texel density, Back-Facing and Diagnostics",
+    "UV Snapshot options window, PNG export in all three background modes, color and cancel",
+    "Settings round-trip, one instance after reopen, and UI review at Maya interface scales 1.0 and 2.0",
+    "Unmodified CLEAR adapter loaded the installed file in two fresh isolated GUI sessions",
+    "Hash-guarded install and rollback round-trip on an isolated file"
+  ],
+  "fail": [],
+  "not_run": [
+    "Windows per-monitor DPI switching",
+    "Interactive file and color picker navigation",
+    "Restart of the user's already open Maya session"
+  ]
+}
