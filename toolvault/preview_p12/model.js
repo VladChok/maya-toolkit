@@ -3,7 +3,7 @@
 // 705020b2f090e4579eaa608542538298a654b1e5; P1.1 has its own distinct schema.
 export const PINNED_SNAPSHOT = Object.freeze({
   commit: "aeac13c46a00188eb645f8f8ae7ff9aba079fc4c", date: "2026-11-08",
-  catalog: "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
+  catalog: "56cd90a04ad6f797d967bbebe56d7a8f02e682906dd196519854ba0e9b6e8be2",
   sources: "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
   top10: "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b",
 });

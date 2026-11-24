@@ -10598,6 +10598,16 @@
               "top_level_symbols": []
             }
           ]
+        },
+        {
+          "lane": "VERIFIED_PRODUCTION_RELEASE",
+          "value": "v1.2.0",
+          "source_commit": "rizom-bridge-v1.2.0",
+          "primary_git_blob_sha": null,
+          "sha256": null,
+          "hash_scope": "Per-file SHA-256 in tools/rizom_bridge/manifest.json",
+          "source_refs": [],
+          "variants": []
         }
       ],
       "entrypoint": {
@@ -10664,7 +10674,14 @@
       "tests": {
         "status": "NOT_RUN",
         "current_runtime": "NOT_RUN",
-        "historical_reports": [],
+        "historical_reports": [
+          {
+            "release": "v1.2.0",
+            "basis": "Recorded native Maya 2026.3 / RizomUV 2025 regression QA",
+            "launch": "CLEAR → UV",
+            "evidence": "docs/tools/rizom-bridge/qa-evidence.json"
+          }
+        ],
         "historical_reports_available": false
       },
       "approval": {
@@ -10684,6 +10701,16 @@
         "INSTALLED": null,
         "TESTED": null,
         "APPROVED": false
+      },
+      "production_release": {
+        "version": "v1.2.0",
+        "status": "STABLE_ACCEPTED",
+        "source": "P02.2",
+        "tag": "rizom-bridge-v1.2.0",
+        "repository": "VladChok/maya-toolkit",
+        "entrypoint": "RizomBridge.RizomUVBridge.run",
+        "clear_group": "UV",
+        "evidence": "docs/tools/rizom-bridge/qa-evidence.json"
       }
     },
     {
