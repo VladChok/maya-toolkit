@@ -1,0 +1,109 @@
+{
+  "maya": "Autodesk MAYA 2026.3",
+  "cases": {
+    "original_cube_exact_and_repeat": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 12,
+      "edges": 20,
+      "faces": 10,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "sphere": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 382,
+      "edges": 780,
+      "faces": 400,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "cylinder_ngon_caps": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 60,
+      "edges": 100,
+      "faces": 42,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "closed_low_poly": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 12,
+      "edges": 20,
+      "faces": 10,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "irregular_displaced_rows": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 20,
+      "edges": 36,
+      "faces": 18,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "triangles": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 12,
+      "edges": 30,
+      "faces": 20,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "shifted_seam_and_ngon_caps": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 60,
+      "edges": 100,
+      "faces": 42,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "negative_scale": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 12,
+      "edges": 20,
+      "faces": 10,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "nonuniform_scale": {
+      "laminaFaces": 0,
+      "nonManifoldEdges": 0,
+      "nonManifoldVertices": 0,
+      "vertices": 12,
+      "edges": 20,
+      "faces": 10,
+      "boundary": 0,
+      "duplicate_faces": 0,
+      "degenerate_faces": 0
+    },
+    "true_inversion": "Alignment would invert face 0.",
+    "true_collapse": "Alignment would collapse or thin face 0.",
+    "local_ngon_fold": "Alignment would invert a triangle on face 0."
+  },
+  "cube_axis_checks": 3000,
+  "status": "PASS"
+}

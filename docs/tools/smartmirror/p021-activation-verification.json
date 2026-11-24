@@ -1,0 +1,15 @@
+{
+  "active_release": "E:\\CLEAR\\releases\\clear-smart-mirror-p021-6175198c410c",
+  "verified_protected_files": 395,
+  "changed_release_files": [
+    "SmartMirror/engine.py",
+    "SmartMirror/ui.py",
+    "SmartMirror/seam.py"
+  ],
+  "prior_release_intact": true,
+  "startup_config_verified": true,
+  "rollback_dry_run_verified": true,
+  "cube_axis_checks": 3000,
+  "gui": "PASS",
+  "activation_smoke": "PASS"
+}

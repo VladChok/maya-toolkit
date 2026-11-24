@@ -1,0 +1,412 @@
+{
+  "cases": {
+    "A": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "B": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "repeat": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        0,
+        1,
+        4,
+        6
+      ]
+    },
+    "C": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "D_manual": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 16,
+        "edges": 28,
+        "faces": 14,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "auto_detection": "ambiguous"
+    },
+    "E": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "F": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 8,
+        "edges": 12,
+        "faces": 5,
+        "boundary": 4,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "G": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Custom": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Y": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Z": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "H": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "J_fallback": {
+      "before": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 8,
+        "edges": 12,
+        "faces": 6,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "after": {
+        "laminaFaces": 0,
+        "nonManifoldEdges": 0,
+        "nonManifoldVertices": 0,
+        "vertices": 12,
+        "edges": 20,
+        "faces": 10,
+        "boundary": 0,
+        "duplicate_faces": 0,
+        "degenerate_faces": 0
+      },
+      "selected": []
+    },
+    "I": {
+      "detection": "ambiguous"
+    }
+  },
+  "pid": 12832,
+  "stage": "finished",
+  "maya": "Autodesk MAYA 2026.3",
+  "pyside": "6.5.3",
+  "renderer": "vp2Renderer",
+  "ordinary_cut_B": {
+    "laminaFaces": 0,
+    "nonManifoldEdges": 0,
+    "nonManifoldVertices": 0,
+    "vertices": 20,
+    "edges": 36,
+    "faces": 18,
+    "boundary": 0,
+    "duplicate_faces": 0,
+    "degenerate_faces": 0
+  },
+  "weld_off_preserved": true,
+  "ui": "PASS",
+  "status": "PASS"
+}
