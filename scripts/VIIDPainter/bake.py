@@ -13,7 +13,8 @@ import zlib
 
 import numpy as np
 
-from .protocol import Conflict, MANIFEST_NAME, PADDINGS, PNG_NAME, RESOLUTIONS
+from . import surface
+from .protocol import Conflict, MANIFEST_NAME, PADDINGS, PNG_NAME, RESOLUTIONS, SURFACE_NAME
 from .protocol import label, make_manifest, write_json
 
 
@@ -40,11 +41,11 @@ def prepare(triangle):
     uv = triangle.uv
     if any(not math.isfinite(value) or value < -UV_EPS or value > 1 + UV_EPS
            for point in uv for value in point):
-        raise Conflict(f"{triangle.face}: the bake requires UVs inside tile 1001 (0 to 1).")
+        raise Conflict(f"{triangle.face}: the bake requires UVs inside tile 1001 (0 to 1).", [triangle.face])
     uv = tuple(tuple(min(max(value, 0.0), 1.0) for value in point) for point in uv)
     area = cross(*uv)
     if abs(area) < AREA_EPS:
-        raise Conflict(f"{triangle.face}: a triangle has zero UV area.")
+        raise Conflict(f"{triangle.face}: a triangle has zero UV area.", [triangle.face])
     if area < 0:
         uv = uv[::-1]
     u, v = zip(*uv)
@@ -71,16 +72,22 @@ def overlaps(first, second):
 def check_overlaps(triangles, names):
     # The analytical check also catches intersections smaller than a texel.
     active = []
+    conflicts = set()
+    example = ""
     for u0, u1, v0, v1, uv, triangle in sorted(triangles, key=lambda item: item[0]):
         active = [item for item in active if item[1] > u0]
         for _, _, other_v0, other_v1, other_uv, other in active:
             if (other.color_id != triangle.color_id and other_v0 < v1 and v0 < other_v1
+                    and (triangle.face not in conflicts or other.face not in conflicts)
                     and overlaps(uv, other_uv)):
-                raise Conflict(
-                    f"UV overlap between {triangle.face} ({names[triangle.color_id]}) "
-                    f"and {other.face} ({names[other.color_id]})."
-                )
+                conflicts.update((triangle.face, other.face))
+                if not example:
+                    example = (f"{triangle.face} ({names[triangle.color_id]}) and "
+                               f"{other.face} ({names[other.color_id]})")
         active.append((u0, u1, v0, v1, uv, triangle))
+    if conflicts:
+        raise Conflict(f"UV overlap affects {len(conflicts):,} faces with different IDs. Example: {example}.",
+                       sorted(conflicts))
 
 
 def rasterize(triangles, labels, size):
@@ -175,30 +182,42 @@ def background_rgb(colors):
     return next(point for point in product(range(256), repeat=3) if point not in used)
 
 
-def export(triangles, colors, *, scene_id, material, texture_set, uv_set, resolution, padding, output):
+def export(triangles, colors, *, faces, scene_id, material, texture_set, uv_set, resolution, padding, output):
     if resolution not in RESOLUTIONS or padding not in PADDINGS:
         raise ValueError("Invalid resolution or padding")
     label(texture_set)
-    triangles = [prepare(triangle) for triangle in triangles]
-    if not triangles:
+    prepared, invalid = [], {}
+    for triangle in triangles:
+        try:
+            prepared.append(prepare(triangle))
+        except Conflict as error:
+            invalid.setdefault(triangle.face, str(error))
+    if invalid:
+        examples = " ".join(list(invalid.values())[:2])
+        raise Conflict(f"{len(invalid):,} faces have invalid UVs. {examples}", invalid)
+    if not prepared:
         raise Conflict("No polygon UVs to bake.")
-    face_ids = {triangle.face: triangle.color_id for *_, triangle in triangles}
+    face_ids = {triangle.face: triangle.color_id for *_, triangle in prepared}
+    if len(faces) != len(face_ids) or {face.component for face in faces} != face_ids.keys():
+        raise Conflict("The ID map and geometry snapshot cover different Maya faces.")
     counts = Counter(face_ids.values())
     colors = tuple(sorted((color for color in colors if color.id in counts), key=lambda color: color.id))
     names = {color.id: color.name for color in colors}
     if set(counts) != names.keys():
         raise Conflict("Some polygons use RGB values outside the scene palette.")
-    check_overlaps(triangles, names)
+    check_overlaps(prepared, names)
     labels = {color.id: index for index, color in enumerate(colors, 1)}
-    grid, covered = rasterize(triangles, labels, resolution)
+    grid, covered = rasterize(prepared, labels, resolution)
     histogram = np.bincount(grid.ravel(), minlength=len(colors) + 1)
-    invisible = [color.name for color in colors if not histogram[labels[color.id]]]
+    invisible = {color.id: color.name for color in colors if not histogram[labels[color.id]]}
     if invisible:
-        raise Conflict(f"IDs without texel coverage at {resolution}: {', '.join(invisible)}.")
+        raise Conflict(f"IDs without texel coverage at {resolution}: {', '.join(invisible.values())}.",
+                       sorted(face for face, color_id in face_ids.items() if color_id in invisible))
     coverage = int(grid.size - histogram[0])
     padded = pad_labels(grid, padding)
+    subpixel = sorted(face_ids.keys() - covered)
     statistics = {
-        "faces": len(face_ids), "triangles": len(triangles), "subpixel_faces": len(face_ids.keys() - covered),
+        "faces": len(face_ids), "triangles": len(prepared), "subpixel_faces": len(subpixel),
         "covered_texels": coverage, "padding_texels": int(np.count_nonzero(padded)) - coverage,
     }
     background = background_rgb(colors)
@@ -211,9 +230,11 @@ def export(triangles, colors, *, scene_id, material, texture_set, uv_set, resolu
     staging.mkdir()
     try:
         image = staging / PNG_NAME
+        snapshot = staging / SURFACE_NAME
         write_png(image, padded, palette)
+        surface.write(snapshot, faces)
         manifest = make_manifest(scene_id, material, texture_set, uv_set, resolution, padding,
-                                 colors, counts, background, image, statistics)
+                                 colors, counts, background, image, snapshot, statistics, subpixel)
         write_json(staging / MANIFEST_NAME, manifest)
         staging.rename(destination)
         return destination, manifest

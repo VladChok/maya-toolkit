@@ -29,11 +29,37 @@ def row(*widgets):
     return layout
 
 
+class NativeSelection:
+    def __init__(self):
+        self.previous = None
+        self.active = None
+
+    @staticmethod
+    def state():
+        flags = ("polymeshFace", "polymeshEdge", "polymeshUV")
+        return om.MGlobal.selectionMode(), tuple(cmds.selectType(query=True, **{flag: True}) for flag in flags)
+
+    def change(self, callback):
+        current = self.state()
+        if current != self.active:
+            self.previous = current[0], om.MGlobal.componentSelectionMask()
+        callback()
+        self.active = self.state()
+
+    def restore(self):
+        if self.previous is not None and self.active == self.state():
+            mode, mask = self.previous
+            om.MGlobal.setComponentSelectionMask(mask)
+            om.MGlobal.setSelectionMode(mode)
+        self.previous = self.active = None
+
+
 class Panel(QW.QWidget):
     def __init__(self, controller):
         super().__init__()
         self.controller = controller
         self.preview = Preview()
+        self.native_selection = NativeSelection()
         self.preferred_material = ""
         self.texture_overrides = {}
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="VI-ID-Bake")
@@ -41,6 +67,10 @@ class Panel(QW.QWidget):
         self.sending = None
         self.last_bake = None
         self.last_bake_input = None
+        self.error_faces = ()
+        self.add_error_selection = False
+        self.subpixel_faces = ()
+        self.project_poll_at = 0
         self.refresh_timer = QC.QTimer(self, singleShot=True, interval=100)
         self.refresh_timer.timeout.connect(self.refresh)
         self.progress_timer = QC.QTimer(self, interval=250)
@@ -52,7 +82,9 @@ class Panel(QW.QWidget):
         if cmds.selectMode(query=True, object=True):
             self.mode.setCurrentText("Object")
         self.mode.setToolTip("UV Shell uses map1. Face Loop starts from a selected edge.")
-        self.mode.currentTextChanged.connect(lambda mode: self.perform(lambda: scene.set_mode(mode)))
+        self.mode.currentTextChanged.connect(
+            lambda mode: self.perform(lambda: self.native_selection.change(lambda: scene.set_mode(mode)))
+        )
         self.preview_button = tool("Preview ID", self.toggle_preview)
         self.preview_button.setCheckable(True)
         self.coverage = QW.QLabel()
@@ -82,7 +114,7 @@ class Panel(QW.QWidget):
 
         self.material = QW.QComboBox()
         self.material.setSizeAdjustPolicy(QW.QComboBox.SizeAdjustPolicy.AdjustToContents)
-        self.material.setToolTip("Bake all polygons using this material on the selected meshes.")
+        self.material.setToolTip("Bake requires every mesh in the scene using this material to be selected.")
         self.material.currentTextChanged.connect(self.material_changed)
         self.texture_set = QW.QLineEdit()
         self.texture_set.setPlaceholderText("Same as Maya material")
@@ -90,6 +122,9 @@ class Panel(QW.QWidget):
         self.texture_set.textEdited.connect(
             lambda text: self.texture_overrides.update({self.material.currentText(): text})
         )
+        self.project = QW.QLabel()
+        self.project.setTextFormat(QC.Qt.TextFormat.PlainText)
+        self.project.setWordWrap(True)
         self.resolution = QW.QComboBox()
         self.resolution.addItems([str(n) for n in protocol.RESOLUTIONS])
         self.resolution.setCurrentText("2048")
@@ -107,8 +142,16 @@ class Panel(QW.QWidget):
         self.send_button.setMinimumHeight(30)
         self.send_button.setMinimumWidth(140)
         self.status = QW.QLabel()
+        self.status.setTextFormat(QC.Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
         self.status.setTextInteractionFlags(QC.Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.subpixel_notice = QW.QLabel()
+        self.subpixel_notice.setWordWrap(True)
+        self.subpixel_notice.setStyleSheet("color: #ffcb6b;")
+        self.subpixel_notice.hide()
+        self.errors_button = tool("Select Errors", lambda: self.perform(self.select_errors),
+                                  "Select affected polygons from the latest Bake or Send.")
+        self.errors_button.setEnabled(False)
 
         layout = QW.QVBoxLayout(self)
         layout.setContentsMargins(9, 9, 9, 9)
@@ -127,10 +170,13 @@ class Panel(QW.QWidget):
         form.setFieldGrowthPolicy(QW.QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
         form.addRow("Maya material", self.material)
         form.addRow("Texture Set", self.texture_set)
+        form.addRow("Painter project", self.project)
         form.addRow("Resolution", row(self.resolution, QW.QLabel("Padding"), self.padding))
         form.addRow("Output", row(self.output, tool("Browse", self.browse)))
         layout.addLayout(form)
         layout.addLayout(row(self.bake_button, self.send_button))
+        layout.addWidget(self.subpixel_notice)
+        layout.addWidget(self.errors_button, alignment=QC.Qt.AlignmentFlag.AlignLeft)
         layout.addWidget(self.status)
         layout.addStretch()
 
@@ -149,17 +195,21 @@ class Panel(QW.QWidget):
             )
         ]
         preview, callbacks, executor = self.preview, self.callbacks, self.executor
+        native_selection = self.native_selection
 
         def cleanup(*_):
             om.MMessage.removeCallbacks(callbacks)
             executor.shutdown(wait=False, cancel_futures=True)
             preview.restore()
+            native_selection.restore()
 
         self.destroyed.connect(cleanup)
+        self.update_project()
         self.refresh()
 
     def hideEvent(self, event):
         self.reset_preview()
+        self.native_selection.restore()
         super().hideEvent(event)
 
     def schedule_refresh(self, *_):
@@ -173,8 +223,36 @@ class Panel(QW.QWidget):
         try:
             action()
         except (ValueError, RuntimeError, OSError, KeyError) as error:
-            self.say(str(error), error=True)
+            self.report_error(error)
         self.refresh()
+
+    def report_error(self, error):
+        self.error_faces = getattr(error, "faces", ())
+        self.add_error_selection = getattr(error, "add_to_selection", False)
+        self.errors_button.setEnabled(bool(self.error_faces or self.subpixel_faces))
+        self.say(str(error), error=True)
+
+    def show_subpixel(self, manifest=None):
+        self.subpixel_faces = manifest["subpixel_components"] if manifest else ()
+        self.subpixel_notice.setText(protocol.subpixel_warning(manifest) if manifest else "")
+        self.subpixel_notice.setVisible(bool(self.subpixel_faces))
+        self.errors_button.setEnabled(bool(self.error_faces or self.subpixel_faces))
+
+    def select_errors(self):
+        components = self.error_faces or self.subpixel_faces
+        self.native_selection.change(lambda: scene.select_components(components, self.add_error_selection))
+        with QC.QSignalBlocker(self.mode):
+            self.mode.setCurrentText("Face")
+
+    def update_project(self):
+        try:
+            target = protocol.connection(protocol.bridge_root())
+        except protocol.Conflict:
+            self.project.setText("Connect in Painter")
+            self.project.setToolTip("Open the target .spp and choose Edit > Connect VI ID Painter.")
+        else:
+            self.project.setText(target["project_name"])
+            self.project.setToolTip(target["project_path"] or f"Unsaved Painter project {target['project_id']}")
 
     def material_changed(self, material):
         self.preferred_material = material
@@ -246,9 +324,12 @@ class Panel(QW.QWidget):
 
     def reset_scene(self, *_):
         self.reset_preview()
+        self.native_selection.restore()
         self.preferred_material = ""
         self.texture_overrides.clear()
         self.last_bake = self.last_bake_input = None
+        self.error_faces = ()
+        self.show_subpixel()
         self.say("")
 
     def current_color(self):
@@ -282,7 +363,7 @@ class Panel(QW.QWidget):
     def select_by_id(self):
         item = self.current_color()
         if item:
-            scene.select_by_id(item.id)
+            self.native_selection.change(lambda: scene.select_by_id(item.id))
             with QC.QSignalBlocker(self.mode):
                 self.mode.setCurrentText("Face")
 
@@ -355,10 +436,10 @@ class Panel(QW.QWidget):
     def start_bake(self, send):
         if self.baking or (send and self.sending):
             return
+        self.error_faces = ()
+        self.show_subpixel()
         material = self.material.currentText()
-        targets = scene.material_targets(scene.selected_shapes())
-        if material not in targets:
-            raise protocol.Conflict("Select the Maya meshes and material to bake.")
+        targets = scene.complete_material_targets(material)
         texture = self.texture_set.text().strip() or material
         connection = protocol.connection(protocol.bridge_root()) if send else None
         if send and texture not in connection["texture_sets"]:
@@ -367,19 +448,21 @@ class Panel(QW.QWidget):
             self.browse()
         if not self.output.text().strip():
             return
-        scene_id, colors, triangles = scene.bake_input(targets[material])
+        scene_id, colors, triangles, faces = scene.bake_input(targets)
         args = dict(scene_id=scene_id, material=material, texture_set=texture, uv_set=scene.UV_SET,
                     resolution=int(self.resolution.currentText()), padding=int(self.padding.currentText().split()[0]),
                     output=self.output.text().strip())
-        inputs = (triangles, colors, args)
+        inputs = (triangles, colors, faces, args)
         if self.last_bake_input == inputs and self.last_bake and self.last_bake.is_dir():
+            manifest, _ = protocol.load_bundle(self.last_bake)
+            self.show_subpixel(manifest)
             if send:
                 self.queue(self.last_bake, connection)
             else:
                 self.say(f"ID map and manifest already baked in {self.last_bake.name}.")
             return
         self.say(f"Baking {texture} at {args['resolution']}…")
-        self.baking = self.executor.submit(bake.export, triangles, colors, **args), inputs, connection
+        self.baking = self.executor.submit(bake.export, triangles, colors, faces=faces, **args), inputs, connection
 
     def queue(self, path, connection):
         request = protocol.submit(protocol.bridge_root(), path, connection)
@@ -387,20 +470,22 @@ class Panel(QW.QWidget):
         self.say(f"Sent to {connection['project_name']}. Waiting for Painter…")
 
     def poll(self):
+        if time.monotonic() > self.project_poll_at:
+            self.update_project()
+            self.project_poll_at = time.monotonic() + 1
         if self.baking and self.baking[0].done():
             future, inputs, connection = self.baking
             self.baking = None
             try:
                 path, manifest = future.result()
                 self.last_bake, self.last_bake_input = path, inputs
+                self.show_subpixel(manifest)
                 if connection:
                     self.queue(path, connection)
                 else:
-                    missed = manifest["statistics"]["subpixel_faces"]
-                    detail = f" {missed:,} polygons fell between texel centers." if missed else ""
-                    self.say(f"Baked ID map and manifest in {path.name}.{detail}")
+                    self.say(f"Baked ID map and manifest in {path.name}.")
             except Exception as error:
-                self.say(str(error), error=True)
+                self.report_error(error)
             self.refresh()
         if self.sending:
             request, sent, warned = self.sending
@@ -410,10 +495,11 @@ class Panel(QW.QWidget):
                 try:
                     reply = protocol.read_json(reply_path)
                     if reply["status"] == "applied":
-                        detail = " ".join(reply["warnings"])
+                        detail = " ".join(warning for warning in reply["warnings"]
+                                          if warning != self.subpixel_notice.text())
                         self.say(f"Painter synchronized {reply['texture_set']}. {detail}".strip())
                     else:
-                        self.say(reply["message"], error=True)
+                        self.report_error(protocol.Conflict(reply["message"], reply.get("faces", ())))
                 except (OSError, ValueError, KeyError) as error:
                     self.say(f"Painter reply could not be read: {error}", error=True)
                 self.refresh()

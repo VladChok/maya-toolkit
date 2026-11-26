@@ -59,6 +59,8 @@ def open_scene(name, nodes):
 
 
 def show():
+    QA.maya = protocol.read_json(ROOT / "maya_qa.json")
+    assert all(QA.maya["cases"].get(case, {}).get("pass") is True for case in ("synthetic", "clown"))
     cmds.file(new=True, force=True)
     window = clear_panels.main_window()
     window.show()
@@ -97,12 +99,21 @@ def use_panel():
     assert scene.pick(scene.selected_faces("Face")).name == "Fabric"
     QA.report["swatch_click"] = True
     panel.mode.setCurrentText("Object")
+    panel.output.setText(str(ROOT / "Gui_Bakes"))
+    panel.resolution.setCurrentText("512")
+    cmds.select("Demo_A", replace=True)
+    panel.refresh()
+    panel.bake_button.click()
+    assert panel.baking is None and "Incomplete material" in panel.status.text(), panel.status.text()
+    assert panel.errors_button.isEnabled()
+    panel.errors_button.click()
+    assert {path.rsplit("|", 1)[-1] for path in scene.selected_shapes()} == {"Demo_AShape", "Demo_BShape"}
+    QA.report["gui_partial_guard_select_errors"] = True
+    panel.mode.setCurrentText("Object")
     cmds.select("Demo_A", "Demo_B", replace=True)
     panel.refresh()
     panel.preview_button.click()
     assert panel.preview_button.isChecked()
-    panel.output.setText(str(ROOT / "Gui_Bakes"))
-    panel.resolution.setCurrentText("512")
     panel.bake_button.click()
     wait_for(lambda: panel.last_bake is not None, baked)
 
@@ -125,38 +136,71 @@ def baked():
     QA.report["bake_click"] = QA.panel.status.text()
     screenshot("synthetic")
 
-    def painter_ready():
-        try:
-            return "synthetic" in protocol.connection(protocol.bridge_root())["project_name"].casefold()
-        except protocol.Conflict:
-            return False
-
-    wait_for(painter_ready, send)
+    wait_for(lambda: painter_ready("synthetic"), lambda: send(acknowledged))
 
 
-def send():
+def painter_ready(case):
+    try:
+        target = protocol.connection(protocol.bridge_root())
+        return Path(target["project_path"]).stem.casefold() == f"painter_{case}"
+    except protocol.Conflict:
+        return False
+
+
+def send(callback):
     QA.panel.send_button.click()
-    assert QA.panel.sending is not None
-    wait_for(lambda: QA.panel.sending is None, acknowledged)
+    assert QA.panel.sending is not None, QA.panel.status.text()
+    wait_for(lambda: QA.panel.sending is None, callback)
 
 
 def acknowledged():
     assert QA.panel.status.text().startswith("Painter synchronized VI_Synthetic."), QA.panel.status.text()
     QA.report["send_click_and_acknowledgement"] = QA.panel.status.text()
-    report = protocol.read_json(ROOT / "maya_qa.json")
-    if report["cases"].get("clown", {}).get("pass"):
-        open_scene("Clown_Updated.ma", ["head", "body", "leg", "key", "arm"])
-        QA.panel.preview_button.click()
-        QA.panel.resolution.setCurrentText("2048")
-        QA.report["clown_panel"] = QA.panel.coverage.text()
-        later(finish, delay=1800)
-    else:
-        later(finish)
+    QA.clown_nodes = ["head", "body", "leg", "key", "arm"]
+    open_scene("Clown_Updated.ma", QA.clown_nodes)
+    QA.before_clown_mode = QA.panel.native_selection.state()
+    QA.panel.mode.setCurrentText("Object")
+    QA.panel.preview_button.click()
+    QA.panel.resolution.setCurrentText("2048")
+    QA.report["clown_panel"] = QA.panel.coverage.text()
+    protocol.write_json(ROOT / "gui_request_clown.json", {"requested": True})
+    QA.panel.bake_button.click()
+    wait_for(lambda: QA.panel.last_bake is not None, clown_baked)
+
+
+def clown_baked():
+    panel = QA.panel
+    manifest, _ = protocol.load_bundle(panel.last_bake)
+    notice = protocol.subpixel_warning(manifest)
+    assert len(manifest["subpixel_components"]) == 2
+    assert panel.subpixel_notice.isVisible() and panel.subpixel_notice.text() == notice
+    assert panel.errors_button.isEnabled()
+    panel.errors_button.click()
+    chosen = {f"{mesh}.f[{face}]" for mesh, faces in scene.selected_faces("Face").items() for face in faces}
+    assert chosen == set(manifest["subpixel_components"]), chosen
+    QA.report["clown_bake_warning"] = notice
+    QA.report["clown_subpixel_selected"] = sorted(chosen)
+    panel.mode.setCurrentText("Object")
+    cmds.select(QA.clown_nodes, replace=True)
+    panel.refresh()
+    wait_for(lambda: painter_ready("clown"), lambda: send(clown_acknowledged))
+
+
+def clown_acknowledged():
+    panel = QA.panel
+    assert panel.status.text().startswith("Painter synchronized VI_Clown."), panel.status.text()
+    assert panel.subpixel_notice.isVisible() and panel.subpixel_notice.text() == QA.report["clown_bake_warning"]
+    assert Path(panel.project.toolTip()).name == "Painter_clown.spp"
+    QA.report["clown_send_warning"] = panel.subpixel_notice.text()
+    QA.report["clown_send_acknowledged"] = True
+    later(finish, delay=1500)
 
 
 def finish():
-    if "clown_panel" in QA.report:
-        screenshot("clown")
+    screenshot("clown")
+    cmds.selectMode(object=True)
+    QA.panel.mode.setCurrentText("Face Loop")
+    assert QA.panel.native_selection.state() != QA.before_clown_mode
     preview_was_on = QA.panel.preview_button.isChecked()
     integration.uninstall_clear()
     assert integration.PANEL_ID not in QA.clear.document["ui"]["favorites"]
@@ -164,6 +208,11 @@ def finish():
     if preview_was_on:
         assert all(not cmds.getAttr(shape + ".displayColors") for shape in scene.selected_shapes())
     QA.report["clear_rollback"] = True
+    actual_flags = tuple(cmds.selectType(query=True, **{flag: True})
+                         for flag in ("polymeshFace", "polymeshEdge", "polymeshUV"))
+    actual_mode = (om.MGlobal.selectionMode(), actual_flags)
+    assert actual_mode == QA.before_clown_mode, (actual_mode, QA.before_clown_mode)
+    QA.report["selection_mode_restored"] = True
     QA.report["pass"] = True
     protocol.write_json(ROOT / "maya_gui_qa.json", QA.report)
 

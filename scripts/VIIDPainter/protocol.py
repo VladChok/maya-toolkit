@@ -11,16 +11,22 @@ import time
 import uuid
 
 
-SCHEMA = 1
+SCHEMA = 2
 RESOLUTIONS = (512, 1024, 2048, 4096)
 PADDINGS = (4, 8, 16)
 PNG_NAME = "VI_ColorID.png"
 MANIFEST_NAME = "VI_ColorID.json"
+SURFACE_NAME = "VI_Surface.jsonl.gz"
 HEARTBEAT_SECONDS = 15
 
 
 class Conflict(ValueError):
     """The source or target needs the artist's attention."""
+
+    def __init__(self, message, faces=(), *, add_to_selection=False):
+        super().__init__(message)
+        self.faces = tuple(faces)
+        self.add_to_selection = add_to_selection
 
 
 def is_id(value):
@@ -99,18 +105,20 @@ def digest(path):
 
 
 def make_manifest(scene_id, material, texture_set, uv_set, resolution, padding,
-                  colors, counts, background, image, stats):
+                  colors, counts, background, image, surface, stats, subpixel):
     return {
         "schema": SCHEMA,
         "source": {"scene_id": scene_id, "material": material, "uv_set": uv_set},
         "texture_set": texture_set,
         "image": PNG_NAME,
         "sha256": digest(image),
+        "surface": {"file": SURFACE_NAME, "sha256": digest(surface), "faces": stats["faces"]},
         "resolution": resolution,
         "padding": padding,
         "background": background,
         "colors": [dict(asdict(color), faces=counts[color.id]) for color in colors],
         "statistics": stats,
+        "subpixel_components": subpixel,
     }
 
 
@@ -118,7 +126,7 @@ def load_bundle(directory):
     directory = Path(directory)
     manifest = read_json(directory / MANIFEST_NAME)
     if manifest.get("schema") != SCHEMA or manifest.get("image") != PNG_NAME:
-        raise ValueError("Unsupported VI ID bake manifest")
+        raise Conflict("Rebake in Maya with P04.1 to include a surface snapshot.")
     source = manifest["source"]
     if not is_id(source["scene_id"]):
         raise ValueError("Invalid source scene identifier")
@@ -142,7 +150,21 @@ def load_bundle(directory):
         raise ValueError("Expected a non-interlaced RGB8 PNG at the declared resolution")
     if manifest["sha256"] != digest(image):
         raise Conflict("The ID map differs from the exported manifest. Bake again.")
+    surface = manifest.get("surface", {})
+    stats = manifest["statistics"]
+    face_count = sum(row["faces"] for row in manifest["colors"])
+    if (surface.get("file") != SURFACE_NAME or surface.get("faces") != face_count
+            or stats["faces"] != face_count or not 0 <= stats["subpixel_faces"] <= face_count
+            or len(manifest["subpixel_components"]) != stats["subpixel_faces"]):
+        raise Conflict("The manifest surface or subpixel count is inconsistent. Bake again.")
+    if surface["sha256"] != digest(directory / SURFACE_NAME):
+        raise Conflict("The surface snapshot differs from the exported manifest. Bake again.")
     return manifest, colors
+
+
+def subpixel_warning(manifest):
+    count = manifest["statistics"]["subpixel_faces"]
+    return f"Subpixel faces at {manifest['resolution']} px ({count:,} without a covered texel center)." if count else ""
 
 
 def bridge_root():
@@ -177,7 +199,7 @@ def submit(root, bundle, target):
     staging = session / f".{request_id}"
     staging.mkdir()
     try:
-        for name in (PNG_NAME, MANIFEST_NAME):
+        for name in (PNG_NAME, MANIFEST_NAME, SURFACE_NAME):
             shutil.copyfile(Path(bundle) / name, staging / name)
         load_bundle(staging)
         write_json(staging / "request.json", {

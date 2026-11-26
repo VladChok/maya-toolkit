@@ -2,10 +2,12 @@
 
 from copy import deepcopy
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import substance_painter as sp
 
-from .protocol import Conflict, PNG_NAME, load_bundle
+from . import surface
+from .protocol import Conflict, PNG_NAME, SURFACE_NAME, load_bundle, subpixel_warning
 
 
 ROOT_NAME = "VI MATERIALS"
@@ -78,6 +80,25 @@ def create_id(root, item):
     return group, effect, fill
 
 
+def verify_surface(directory, manifest, texture, textures):
+    name = str(texture.name)
+    # BaseMesh exports the original material name, even after a Texture Set rename.
+    original = str(texture.original_name)
+    if sum(str(item.original_name) == original for item in textures) != 1:
+        raise Conflict(f"The Painter BaseMesh material for {name!r} is ambiguous.")
+    expected = surface.read(Path(directory) / SURFACE_NAME, manifest["surface"]["faces"])
+    with TemporaryDirectory(prefix="VI-ID-BaseMesh-") as temporary:
+        mesh = Path(temporary) / "base.obj"
+        try:
+            result = sp.export.export_mesh(str(mesh), sp.export.MeshExportOption.BaseMesh)
+            if result.status != sp.export.ExportStatus.Success or not mesh.is_file():
+                raise ValueError(result.message or str(result.status))
+            actual = surface.read_obj(mesh, original)
+        except (AttributeError, OSError, RuntimeError, ValueError) as error:
+            raise Conflict(f"Painter could not verify geometry and UVs for {name!r}: {error}") from error
+    surface.require_match(expected, actual, name)
+
+
 def apply_bundle(directory):
     """Apply one manifest to the exactly named, non-layered Texture Set."""
     manifest, colors = load_bundle(directory)
@@ -86,7 +107,8 @@ def apply_bundle(directory):
     ls = sp.layerstack
     ts = sp.textureset
     name = manifest["texture_set"]
-    matches = [texture for texture in ts.all_texture_sets() if texture.name() == name]
+    textures = ts.all_texture_sets()
+    matches = [texture for texture in textures if texture.name() == name]
     if len(matches) != 1:
         raise Conflict(f"Expected exactly one Painter Texture Set named {name!r}.")
     texture = matches[0]
@@ -95,6 +117,7 @@ def apply_bundle(directory):
     stack = texture.get_stack()
     if not stack.has_channel(ls.ChannelType.BaseColor):
         raise Conflict(f"Texture Set {name!r} has no Base Color channel.")
+    verify_surface(directory, manifest, texture, textures)
     metadata = sp.project.Metadata(METADATA_CONTEXT)
     key = "texture_" + str(texture.material_id)
     stored = metadata.get(key)
@@ -102,7 +125,8 @@ def apply_bundle(directory):
     previous_map = texture.get_mesh_map_resource(ts.MeshMapUsage.ID)
     source = manifest["source"]
     ids = {item.id: item for item in colors}
-    warnings = []
+    notice = subpixel_warning(manifest)
+    warnings = [notice] if notice else []
     root = None
     existing = {}
     by_name = {}

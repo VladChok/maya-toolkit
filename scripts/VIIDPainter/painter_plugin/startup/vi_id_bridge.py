@@ -56,6 +56,7 @@ class Receiver:
         protocol.write_json(self.root / "connection.json", {
             "schema": protocol.SCHEMA, "token": self.token, "heartbeat": time.time(),
             "project_id": self.project[0], "project_name": sp.project.name() or "Untitled",
+            "project_path": self.project[1] or "",
             "painter": sp.application.version(), "pid": os.getpid(),
             "texture_sets": [texture.name() for texture in sp.textureset.all_texture_sets()],
         })
@@ -116,6 +117,10 @@ class Receiver:
                 sp.logging.warning(warning)
         except Exception as error:
             reply = {"status": "error", "message": str(error)}
+            if isinstance(error, protocol.Conflict) and error.faces:
+                reply["faces"] = error.faces[:1000]
+                if len(error.faces) > 1000:
+                    reply["message"] += " Select Errors lists the first 1,000 faces."
             sp.logging.error(f"VI ID Painter: {error}")
         protocol.write_json(request / "reply.json", reply)
 

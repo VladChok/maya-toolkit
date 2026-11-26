@@ -1,4 +1,4 @@
-"""Run isolated Maya executable tests. Arguments are an output folder and optional Clown OBJ."""
+"""Run the required Maya synthetic and Clown-copy regression cases."""
 
 import argparse
 import json
@@ -65,11 +65,33 @@ def fbx(nodes, path):
     mel.eval(f'FBXExport -f "{path.as_posix()}" -s')
 
 
-def bake_selected(root, name, resolution=512, padding=8):
-    targets = scene.material_targets(scene.selected_shapes())
-    source, colors, triangles = scene.bake_input(targets[name])
-    return bake.export(triangles, colors, scene_id=source, material=name, texture_set=name,
+def bake_selected(root, name, resolution=512, padding=8, targets=None):
+    if targets is None:
+        targets = scene.complete_material_targets(name)
+    source, colors, triangles, faces = scene.bake_input(targets)
+    return bake.export(triangles, colors, faces=faces, scene_id=source, material=name, texture_set=name,
                        uv_set=scene.UV_SET, resolution=resolution, padding=padding, output=root)
+
+
+def interior_reference(root, name, manifest):
+    """Write the 3-texel eroded interior from unpadded Maya coverage for Painter QA."""
+    _, _, triangles, _ = scene.bake_input(scene.complete_material_targets(manifest["source"]["material"]))
+    colors = protocol.read_colors(manifest["colors"])
+    labels = {color.id: index for index, color in enumerate(colors, 1)}
+    size = manifest["resolution"]
+    grid, _ = bake.rasterize([bake.prepare(triangle) for triangle in triangles], labels, size)
+    radius = 3
+    core = grid[radius:-radius, radius:-radius]
+    inside = core != 0
+    for row in range(2 * radius + 1):
+        for column in range(2 * radius + 1):
+            inside &= core == grid[row:row + size - 2 * radius, column:column + size - 2 * radius]
+    eroded = np.zeros_like(grid)
+    eroded[radius:-radius, radius:-radius] = np.where(inside, core, 0)
+    palette = np.array([manifest["background"], *(color.rgb for color in colors)], dtype=np.uint8)
+    path = root / f"{name}_Interior.png"
+    bake.write_png(path, eroded, palette)
+    return str(path)
 
 
 def png_pixels(path):
@@ -98,16 +120,46 @@ def exact_rgb(path, manifest):
     return len(color_keys)
 
 
-def expect_conflict(callback, text):
+def expect_conflict(callback, text, faces=None):
     try:
         callback()
     except protocol.Conflict as error:
         assert text in str(error), error
+        if faces is not None:
+            assert set(error.faces) == set(faces), error.faces
+            scene.select_components(error.faces, error.add_to_selection)
         return str(error)
     raise AssertionError(f"Expected a conflict containing {text!r}.")
 
 
+def face_loop_cases():
+    """Test exact native face rings, including boundaries, a closed loop and caps."""
+    plane = shape(cmds.polyPlane(name="LoopGrid", sx=4, sy=3, ch=False)[0])
+    cylinder = shape(cmds.polyCylinder(name="LoopCylinder", sx=8, sy=1, sz=1, ch=False)[0])
+    checks = [
+        (plane, 1, {0, 1, 2, 3}),
+        (plane, 9, {0, 4, 8}),
+        (plane, 26, {8, 9, 10, 11}),
+        (cylinder, 16, set(range(8))),
+        (cylinder, 23, set(range(8))),
+        (cylinder, 0, {0}),
+        (cylinder, 24, {8, 15}),
+    ]
+    for mesh, edge, expected in checks:
+        cmds.select(f"{mesh}.e[{edge}]", replace=True)
+        before = cmds.ls(selection=True, long=True)
+        assert scene.selected_faces("Face Loop") == {mesh: expected}, (mesh, edge)
+        assert cmds.ls(selection=True, long=True) == before
+    cmds.select(f"{plane}.e[0]", f"{plane}.e[3]", f"{cylinder}.e[16]", replace=True)
+    assert scene.selected_faces("Face Loop") == {
+        plane: {0, 1, 2, 3, 4, 8}, cylinder: set(range(8)),
+    }
+    return len(checks) + 1
+
+
 def synthetic(root):
+    cmds.file(new=True, force=True)
+    loop_cases = face_loop_cases()
     cmds.file(new=True, force=True)
     a = cmds.polyPlane(name="Demo_A", width=3.4, height=2.6, sx=2, sy=1, ch=True)[0]
     b = cmds.polyPlane(name="Demo_B", width=2.1, height=2.6, sx=1, sy=1, ch=False)[0]
@@ -129,8 +181,6 @@ def synthetic(root):
     assert len(scene.selected_faces("Face")[shape(a)]) == 1
     assert len(scene.selected_faces("UV Shell")[shape(a)]) == 2
     assert len(scene.selected_faces("Mesh Shell")[shape(a)]) == 2
-    cmds.select(f"{a}.e[0]")
-    assert len(scene.selected_faces("Face Loop")[shape(a)]) >= 1
 
     select_meshes([a, b])
     assert scene.paint(scene.selected_faces("Object"), SKIN.id) == 3
@@ -143,7 +193,7 @@ def synthetic(root):
     select_meshes([a, b])
     targets = scene.material_targets(scene.selected_shapes())["VI_Synthetic"]
     assert scene.coverage(targets) == (2, 1, 0)
-    unpainted = expect_conflict(lambda: scene.bake_input(targets), "1 unpainted")
+    unpainted = expect_conflict(lambda: scene.bake_input(targets), "1 unpainted", [f"{shape(b)}.f[0]"])
     # Native selection also uses Maya's undo queue. Prepare a stable undo checkpoint.
     cmds.select(b, replace=True)
     scene.paint(scene.selected_faces("Object"), METAL.id)
@@ -166,6 +216,15 @@ def synthetic(root):
     assert om.MFnMesh(scene.dag_path(shape(a))).currentColorSetName() == original_set
     assert snapshot(nodes) == old
 
+    select_meshes(a)
+    incomplete = expect_conflict(lambda: scene.complete_material_targets("VI_Synthetic"),
+                                 "Incomplete material", [f"{shape(b)}.f[0]"])
+    assert set(scene.selected_shapes()) == {shape(a), shape(b)}
+    # Deliberately serialize a partial snapshot to exercise Painter's independent guard.
+    select_meshes(a)
+    partial, _ = bake_selected(root, "VI_Synthetic",
+                               targets=scene.material_targets(scene.selected_shapes())["VI_Synthetic"])
+
     select_meshes([a, b])
     timings = []
     for size, pad in ((512, 4), (1024, 8), (2048, 16), (4096, 16)):
@@ -177,6 +236,17 @@ def synthetic(root):
                         "seconds": round(elapsed, 3), **manifest["statistics"]})
         if size == 512:
             initial = output
+            interior = interior_reference(root, "Synthetic", manifest)
+
+    # Produce a second FBX with the same Texture Set name and topology but changed positions.
+    cmds.setAttr(f"{a}.translateX", -1.25)
+    fbx(nodes, root / "Synthetic_Wrong_Geometry.fbx")
+    cmds.setAttr(f"{a}.translateX", -1.5)
+    select_meshes([a, b])
+    cmds.polyEditUV(f"{a}.map[*]", relative=True, uValue=0.012)
+    wrong_uv, _ = bake_selected(root, "VI_Synthetic")
+    cmds.undo()
+    assert snapshot(nodes) == old
     # Check writer and bridge independently from mesh export color sets.
     fbx(nodes, root / "Synthetic.fbx")
     select_meshes([a, b])
@@ -207,8 +277,11 @@ def synthetic(root):
     select_meshes([a, b])
     _, reopened = bake_selected(root, "VI_Synthetic")
     assert reopened["sha256"] == manifest["sha256"]
+    assert reopened["surface"]["sha256"] == manifest["surface"]["sha256"]
     return {"initial": str(initial), "updated": str(updated), "resolutions": timings,
-            "unpainted_conflict": unpainted, "checks": [
+            "partial": str(partial), "wrong_uv": str(wrong_uv), "interior_reference": interior,
+            "unpainted_conflict": unpainted, "incomplete_selection_conflict": incomplete,
+            "exact_face_loop_cases": loop_cases, "checks": [
                 "selection in all five modes", "multiple meshes", "edit and pick", "preview restoration",
                 "undo and redo", "geometry, UVs, material bindings and existing color sets",
                 "legacy copy", "exact PNG bytes", "Maya save/reopen",
@@ -237,6 +310,7 @@ def clown(root, obj):
     fbx(nodes, root / "Clown_Copy.fbx")
     initial, first = bake_selected(root, "VI_Clown", 2048, 8)
     exact_rgb(initial, first)
+    interior = interior_reference(root, "Clown", first)
     cmds.file(rename=str(root / "Clown_Initial.ma"))
     cmds.file(save=True, type="mayaAscii")
     accent = protocol.ColorID.new("Accent", (216, 171, 50))
@@ -253,7 +327,9 @@ def clown(root, obj):
     select_meshes(nodes)
     _, reopened = bake_selected(root, "VI_Clown", 2048, 8)
     assert reopened["sha256"] == second["sha256"]
+    assert reopened["surface"]["sha256"] == second["surface"]["sha256"]
     return {"initial": str(initial), "updated": str(updated), "input_sha256": original_hash,
+            "interior_reference": interior,
             "initial_manifest": first, "updated_manifest": second, "checks": [
                 "preserved topology, UVs, material bindings and input OBJ", "Maya save/reopen", "exact PNG bytes",
             ]}
@@ -262,22 +338,28 @@ def clown(root, obj):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--clown", type=Path)
+    parser.add_argument("--clown", type=Path, help="Required Roblox Clown QA OBJ copy")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     report = {"maya": cmds.about(installedVersion=True), "python": sys.version,
               "numpy": np.__version__, "cases": {}}
+    if not args.clown or not args.clown.is_file():
+        report["pass"] = False
+        report["status"] = "QA_HOLD"
+        report["cases"]["clown"] = {"pass": False, "error": "Mandatory Clown OBJ copy is missing."}
+        protocol.write_json(output / "maya_qa.json", report)
+        print(json.dumps(report, indent=2))
+        return 2
     for name, test in (("synthetic", lambda: synthetic(output)), ("clown", lambda: clown(output, args.clown))):
-        if name == "clown" and args.clown is None:
-            continue
         try:
             report["cases"][name] = {"pass": True, **test()}
         except Exception:
             report["cases"][name] = {"pass": False, "error": traceback.format_exc()}
+    report["pass"] = all(report["cases"].get(name, {}).get("pass") is True for name in ("synthetic", "clown"))
     protocol.write_json(output / "maya_qa.json", report)
     print(json.dumps(report, indent=2))
-    return 0 if all(row["pass"] for row in report["cases"].values()) else 1
+    return 0 if report["pass"] else 1
 
 
 if __name__ == "__main__":

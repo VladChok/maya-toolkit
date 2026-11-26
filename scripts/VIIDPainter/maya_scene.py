@@ -9,7 +9,7 @@ import uuid
 from maya import cmds
 from maya.api import OpenMaya as om
 
-from . import bake
+from . import bake, surface
 from .protocol import ColorID, Conflict, is_id, read_colors
 
 
@@ -399,6 +399,41 @@ def material_targets(shapes):
     return dict(result)
 
 
+def complete_material_targets(material):
+    selected = set(selected_shapes())
+    meshes = cmds.ls(dag=True, allPaths=True, type="mesh", long=True, noIntermediate=True) or []
+    targets = material_targets(meshes).get(material, {})
+    if not selected.intersection(targets):
+        raise Conflict("Select the Maya meshes and material to bake.")
+    missing = targets.keys() - selected
+    if missing:
+        components = [f"{shape}.f[{face}]" for shape in sorted(missing) for face in targets[shape]]
+        names = ", ".join(shape.rsplit("|", 1)[-1] for shape in sorted(missing)[:3])
+        raise Conflict(f"Incomplete material {material!r}. Missing meshes ({len(missing):,}) include "
+                       f"{names}. Select Errors adds their faces to the selection.", components, add_to_selection=True)
+    return targets
+
+
+def select_components(components, keep_selection=False):
+    grouped = defaultdict(set)
+    for component in components:
+        shape, marker, index = component.rpartition(".f[")
+        if marker and index.endswith("]") and index[:-1].isdecimal():
+            grouped[shape].add(int(index[:-1]))
+    selection = []
+    for shape, faces in grouped.items():
+        if cmds.objExists(shape) and cmds.nodeType(shape) == "mesh":
+            mesh = om.MFnMesh(dag_path(shape))
+            selection.extend(ranges(shape, (face for face in faces if face < mesh.numPolygons)))
+    if not selection:
+        raise Conflict("Those polygons are no longer present. Bake again to refresh diagnostics.")
+    set_mode("Face")
+    if keep_selection:
+        cmds.select(selection, add=True)
+    else:
+        cmds.select(selection, replace=True)
+
+
 def coverage(targets):
     _, colors = palette()
     valid = {color.rgb for color in colors}
@@ -416,13 +451,15 @@ def coverage(targets):
 def bake_input(targets):
     scene_id, colors = palette()
     if not scene_id:
-        raise Conflict("Paint at least one polygon before baking.")
+        raise Conflict("Paint the unpainted polygons before baking.",
+                       (f"{shape}.f[{face}]" for shape, faces in targets.items() for face in faces))
     palette_by_rgb = {color.rgb: color.id for color in colors}
-    triangles = []
+    triangles, surface_faces = [], []
     issues = defaultdict(list)
     for shape, faces in targets.items():
         path = dag_path(shape)
         mesh = om.MFnMesh(path)
+        points = mesh.getPoints(om.MSpace.kWorld)
         polygon = om.MItMeshPolygon(path)
         rgb_values = read_mesh_colors(mesh)
         uv_counts, _ = mesh.getAssignedUVs(UV_SET) if UV_SET in mesh.getUVSetNames() else ((), ())
@@ -441,11 +478,16 @@ def bake_input(targets):
             _, indices = polygon.getTriangles(om.MSpace.kObject)
             if not indices:
                 issues["cannot triangulate"].append(name)
+                continue
+            surface_faces.append(surface.Face(name, tuple(
+                (points[index].x, points[index].y, points[index].z, *uv[index]) for index in vertices
+            )))
             for start in range(0, len(indices), 3):
                 triangles.append(bake.Triangle(name, tuple(uv[index] for index in indices[start:start + 3]),
                                                palette_by_rgb[rgb]))
     if issues:
         details = ["{} {} ({})".format(len(faces), issue, ", ".join(faces[:3]))
                    for issue, faces in issues.items()]
-        raise Conflict("Bake blocked: " + " | ".join(details))
-    return scene_id, colors, triangles
+        raise Conflict("Bake blocked: " + " | ".join(details),
+                       (face for faces in issues.values() for face in faces))
+    return scene_id, colors, triangles, surface_faces

@@ -18,3 +18,4 @@
 - Запуск Python-плагина через дополнительный путь. [Adobe Load external Python plugins](https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/tutorials/load-external-python-plugins)
 - Версия, указанная в целевой конфигурации. [Adobe Substance Painter 12.1 Release Notes](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/version-12-1)
 - Поддерживаемые штатные направления обмена. [Adobe Painter Send to](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/features/send-to)
+- P04.1 проверяет поверхность по нативному `export_mesh(..., MeshExportOption.BaseMesh)` без тесселяции. Проба на 11.1.1 показала, что OBJ сохраняет исходное имя материала при переименовании Texture Set. [Adobe Painter Python export](https://experienceleague.adobe.com/en/docs/substance-3d-dev/painter-python/api/substancepainter-package/export)
