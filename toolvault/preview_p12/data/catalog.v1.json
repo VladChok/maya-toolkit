@@ -10378,7 +10378,9 @@
     {
       "tool_id": "MAYA-014",
       "title": "ID Map Picker with UV Shell Picker",
-      "aliases": [],
+      "aliases": [
+        "VI ID Painter"
+      ],
       "entry_kind": "TOOL_FAMILY",
       "count_as_unique_tool": true,
       "origin": "OWN",
@@ -10446,6 +10448,18 @@
               "trust_status": "NOT_REVIEWED_FOR_EXECUTION"
             }
           ]
+        },
+        {
+          "lane": "VERIFIED_PRODUCTION_RELEASE",
+          "value": "v1.0.0",
+          "source_commit": "e14c2aa984ea63353ee55f6e7e0d96b1764ac7f1",
+          "primary_git_blob_sha": null,
+          "sha256": [
+            "f30d7f2102c6cef1d629da5bc2db0b51164d5580a17491e97e3ad083650aa878"
+          ],
+          "hash_scope": "VI ID Painter V1.0.0 install ZIP",
+          "source_refs": [],
+          "variants": []
         }
       ],
       "entrypoint": {
@@ -10488,7 +10502,14 @@
       "tests": {
         "status": "NOT_RUN",
         "current_runtime": "NOT_RUN",
-        "historical_reports": [],
+        "historical_reports": [
+          {
+            "release": "v1.0.0",
+            "basis": "FRIDAY acceptance after Maya 2026.3 and Painter 11.1.1 P04.2 QA",
+            "launch": "CLEAR -> Favorites -> VI ID Painter",
+            "evidence": "https://drive.google.com/drive/folders/125CgRHYgA4UPkLo2SGpNHsGj1laPtZkF"
+          }
+        ],
         "historical_reports_available": false
       },
       "approval": {
@@ -10508,6 +10529,25 @@
         "INSTALLED": null,
         "TESTED": null,
         "APPROVED": false
+      },
+      "production_release": {
+        "version": "v1.0.0",
+        "title": "VI ID Painter",
+        "status": "V1.0_ACCEPTED_WITH_LIMITS",
+        "source": "P04.2 Final QA",
+        "source_commit": "e14c2aa984ea63353ee55f6e7e0d96b1764ac7f1",
+        "repository": "VladChok/maya-toolkit",
+        "entrypoint": "VIIDPainter.integration.show",
+        "clear_group": "Favorites / Search",
+        "supported": {
+          "maya": "2026.3",
+          "painter": "11.1.1",
+          "painter_python_api": "0.3.5"
+        },
+        "archive_sha256": "f30d7f2102c6cef1d629da5bc2db0b51164d5580a17491e97e3ad083650aa878",
+        "known_limitation": "Painter 11.1.1 may change the first Base Color export after Reopen.",
+        "install": "https://github.com/VladChok/maya-toolkit/blob/203d521776c697a0eb6d028eed02f6574197f0c5/docs/tools/vi-id-painter/README.md",
+        "evidence": "https://drive.google.com/drive/folders/125CgRHYgA4UPkLo2SGpNHsGj1laPtZkF"
       }
     },
     {
