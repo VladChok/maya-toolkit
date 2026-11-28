@@ -10547,7 +10547,11 @@
         "archive_sha256": "f30d7f2102c6cef1d629da5bc2db0b51164d5580a17491e97e3ad083650aa878",
         "known_limitation": "Painter 11.1.1 may change the first Base Color export after Reopen.",
         "install": "https://github.com/VladChok/maya-toolkit/blob/203d521776c697a0eb6d028eed02f6574197f0c5/docs/tools/vi-id-painter/README.md",
-        "evidence": "https://drive.google.com/drive/folders/125CgRHYgA4UPkLo2SGpNHsGj1laPtZkF"
+        "evidence": "https://drive.google.com/drive/folders/125CgRHYgA4UPkLo2SGpNHsGj1laPtZkF",
+        "tag": "vi-id-painter-v1.0.0",
+        "release_url": "https://github.com/VladChok/maya-toolkit/releases/tag/vi-id-painter-v1.0.0",
+        "agent_usage": "https://github.com/VladChok/maya-toolkit/blob/7c790d53a744dde17c027bee9675cd3bbc948681/docs/tools/vi-id-painter/AGENT_USAGE.md",
+        "capability_manifest": "https://github.com/VladChok/maya-toolkit/blob/7c790d53a744dde17c027bee9675cd3bbc948681/docs/tools/vi-id-painter/capability.json"
       }
     },
     {
