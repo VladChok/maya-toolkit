@@ -1,0 +1,285 @@
+{
+  "schema": "toolvault-p11-independent-review@1",
+  "reviewer": "/root/p11_reviewer",
+  "review_date": "2026-11-08",
+  "issue": "https://github.com/VladChok/maya-toolkit/issues/27",
+  "decision": "READ_ONLY_INVENTORY_READY",
+  "scope": "Independent inventory/data/privacy/source review only; not Maya QA, execution approval or V1 acceptance",
+  "author_independence": "Reviewer did not author, normalize or fix the catalog, evidence ledger, shortlist, documentation or repository validator. Findings were corrected by the author and independently reread.",
+  "reviewed_base_sha": "ef08c952affb1ed90a236ccdf4fe995775ed54b1",
+  "reviewed_state": "Exact Windows working-tree bytes are pinned by reviewed_file_sha256; these are not automatically Git blob bytes. Canonical Git byte identity and CRLF-to-LF-only normalization were independently checked separately at commit dcdab442178d1acacdd1d613e89cd5224d924337.",
+  "counts": {
+    "catalog_records": 99,
+    "counted_logical_candidate_families": 83,
+    "excluded_components_config_infrastructure_unresolved_groups": 16,
+    "source_records": 418,
+    "private_source_refs_resolved": 334,
+    "top10": 10,
+    "maya_ids_covered": 28,
+    "new_runtime_tests": 0,
+    "toolvault_execution_approvals": 0
+  },
+  "checks": [
+    {
+      "check": "Independent semantic and decoded-string privacy checker",
+      "status": "PASS",
+      "result": "99 unique record IDs, 418 unique source IDs, all checked source/relationship refs resolve; summary counts recomputed; all current runtime states NOT_RUN and execution DENY"
+    },
+    {
+      "check": "Independent origin/applicability/installation count recomputation",
+      "status": "PASS",
+      "result": "83 counted families: OWN27, THIRD_PARTY27, STOCK9, UNKNOWN20; FILES_PRESENT49, REPORTED_INSTALLED10, UNKNOWN24. Excluded Coordinator alone has static manifest/launcher install proof."
+    },
+    {
+      "check": "Top 10 source/ownership/scope and promotion policy",
+      "status": "PASS",
+      "result": "10 unique first-party-attributed Maya-native families with source evidence; missing-source003 and uncertain004 excluded; readiness is source review next, not execution ready"
+    },
+    {
+      "check": "Private locator separation",
+      "status": "PASS",
+      "result": "334 public opaque private-evidence references resolve to 334 owner-only metadata rows; no absolute host/guest paths, UNC locators, email addresses or raw Shelf command labels found in the reviewed public artifacts"
+    },
+    {
+      "check": "Source SHA-256 independent spot checks",
+      "status": "PASS",
+      "result": "6/6 exact matches: INST-0001, INST-0002, INST-0003 ordinary source files; ARCH-SRC-011 canonical Git blob; MAYA-024 and MAYA-025 primary Git blobs at97c1770a46f659db17b545872b1072d490d6a5e1"
+    },
+    {
+      "check": "Duplicates/lineage semantics",
+      "status": "PASS",
+      "result": "Empty init/support markers remain a support group; 3 non-empty copy groups are not tool totals. Raw bytes and normalized text equivalence remain distinct. No deletion or canonical winner invented."
+    },
+    {
+      "check": "Uncertain/third-party/source boundaries",
+      "status": "PASS",
+      "result": "Own ID Map Picker distinct from GPL IDTools; hard-edge candidates remain possibly related and uncounted; package and module/product version conflicts retained. Phoenix INST-0291 is STAT_ONLY with sha256 null."
+    },
+    {
+      "check": "Historical reports and current evidence",
+      "status": "PASS",
+      "result": "Current tests.status/current_runtime NOT_RUN throughout; historical scoped reports retained without becoming fresh TESTED/INSTALLED/APPROVED. Mesh/MAL selected lanes and legacy limits retained; P4 loaded testimony is not a fresh live observation."
+    },
+    {
+      "check": "Author data validator independent rerun",
+      "status": "PASS",
+      "result": "Exit0,99records/83families/418sources,0problems. This is data validation, not tests of inventoried tools."
+    },
+    {
+      "check": "PR26 local checkout identity and read-only boundary",
+      "status": "PASS",
+      "result": "Original local candidate remains3351cfb7abebbfbcc6c212c0b1b471a4bb89afb2 and clean. No CI/G4 work, source/profile edits, Maya/plugin/installer execution or live SQLite access by reviewer."
+    },
+    {
+      "check": "Actual Maya runtime/plugin/owner acceptance",
+      "status": "NOT_RUN",
+      "result": "Explicitly outside P1.1 read-only scope"
+    },
+    {
+      "check": "Independent working-tree versus canonical Git identity",
+      "status": "PASS",
+      "result": "14/14 raw working hashes still match review. At dcdab442178d1acacdd1d613e89cd5224d924337, 13 text files differ by CRLF-to-LF only and 1 validator file is raw-byte identical; zero non-EOL differences."
+    }
+  ],
+  "addressed_findings": [
+    {
+      "id": "P11-R1",
+      "finding": "A generic historical report marker could be mistaken for a positive test, including NOT_RUN-only or knowledge-review statements.",
+      "resolution": "Current tests.status is NOT_RUN for every record; historical_reports_available and exact scoped claims remain separate.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "P11-R2",
+      "finding": "Shelf label fallbacks exposed command fragments despite the stated exclusion of literal command bodies.",
+      "resolution": "Command-like or multiline labels were replaced with neutral binding identifiers; command hashes/import hints retained and complete commands stay private.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "P11-R3",
+      "finding": "Some human integration links cited an old UI report or a license instead of evidence for the current row claim.",
+      "resolution": "Human tables now distinguish current code, scoped report/evidence and private source references; MAL52f and MeshScout39 evidence are cited appropriately.",
+      "status": "CLOSED"
+    }
+  ],
+  "blocking_findings_remaining": [],
+  "limitations": [
+    "Candidate-family count includes known registry-only leads. It is not a count of executable, installed, working or approved tools.",
+    "OWN is project/source attribution and may remain provisional; it is not rights/license clearance.",
+    "Only six source hashes were independently recomputed by this reviewer. The full418-row evidence set was reviewed structurally and through source/read-report sampling, not rehashed in its entirety.",
+    "Local file receipts can become stale. Source hashes do not prove entrypoint/dependency closure, Maya compatibility or safety.",
+    "No newly witnessed runtime, plugin load, complete current Maya installation, future sidecar, production Registry import or execution authority is accepted here.",
+    "FRIDAY retains classification/prioritization and all later promotion/acceptance decisions. PR26 CI/G4 and V1 release remain separate.",
+    "Raw Windows working-tree SHA-256 pins and Git canonical LF SHA-256 pins are deliberately separate. A Git archive may contain canonical LF bytes; an owner delivery may contain reviewed CRLF bytes. Compare the corresponding manifest scope."
+  ],
+  "reviewed_file_sha256": {
+    "contracts/toolvault-p11/catalog.schema.json": "690ea2b7a02b0f5cdffed759bcb779d8db7c57f926ceb24d9285b43cd4267272",
+    "contracts/toolvault-p11/catalog.v1.json": "7a2db16d861203c33bb11844bc1ee95a06abcd03532b8d01bb740fbad940f108",
+    "contracts/toolvault-p11/duplicates.v1.json": "9e0071a642e6da050c01fd1357033a1de50838bed6a0fda4dfc52fa0a91452b8",
+    "contracts/toolvault-p11/shelf-observations.v1.json": "1d61758f5d22c7a5597a08547535f9b9ccb5f021a0a672b7c4567e006e217343",
+    "contracts/toolvault-p11/sources.v1.json": "1fe144950d15cb6016ce776e02bdc4aae8f05a08536a354e244d8504ae4def50",
+    "contracts/toolvault-p11/top10.v1.json": "f639df3f9aa272b7bb02aabddae6e5bac834c58c4a3da2629493d84ec6593d18",
+    "docs/inventory/p11/CATALOG.md": "1fc7f820351e2838e7b0fc4906735f5a89bfa5e88f5fbb451bbd2613b0aadad6",
+    "docs/inventory/p11/INTEGRATION-MAP.md": "68a1d6c05e8027e73011394168fb5b2cc24a26ae5431e8943767fe3c2681a1e4",
+    "docs/inventory/p11/LINEAGE-AND-GAPS.md": "5eba386d2434fbdb16d36defcbea4e5c74f05f04a932089088fd2895dc106e8a",
+    "docs/inventory/p11/README.md": "2753e586164efcaea114d0e154ac71c488e5b3f73fdaf5a883f7678337c6b81a",
+    "docs/inventory/p11/SCHEMA-AND-POLICY.md": "f4f3491f142030ff73e3ac41ce63185e239b81446f022ad51417ed5abd82b62c",
+    "docs/inventory/p11/TOP10.md": "a72fadfcdb3e10c97cdefccc962f6a7112d2e2f87d0d024c04896e402ea0d1bf",
+    "docs/inventory/p11/VALIDATION.json": "786a13beecc4f4b0b18111cbb21ddc5e9e3f9f53d8ba7b9208f539423d1fcbdc",
+    "tools/inventory/validate_toolvault_p11.py": "cb8021f83bf6746991745c6e026751a219b50d3ab242596bbb7e675b6f8c1d93"
+  },
+  "reviewed_file_sha256_scope": "Exact raw Windows working-tree artifact bytes as independently reviewed, including their original newline bytes",
+  "reviewed_git_canonical_commit": "dcdab442178d1acacdd1d613e89cd5224d924337",
+  "reviewed_git_blob_sha256": {
+    "contracts/toolvault-p11/catalog.schema.json": "794286136924d4b4f2182c7583545cdf75e387d3297dc4d9ea647859679b4014",
+    "contracts/toolvault-p11/catalog.v1.json": "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
+    "contracts/toolvault-p11/duplicates.v1.json": "0443ea023d76dbe8c41149251e66d15b86d24f1c04c0a648effc4dd4edcb720c",
+    "contracts/toolvault-p11/shelf-observations.v1.json": "f0965a0d18ea2ba32a9767b35de3ac435dc627b8bbdcc8835a822537bb64c607",
+    "contracts/toolvault-p11/sources.v1.json": "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
+    "contracts/toolvault-p11/top10.v1.json": "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b",
+    "docs/inventory/p11/CATALOG.md": "420acbec4223741d8255efb044de5634c31d794bb77e73331d2466ba2d9881ef",
+    "docs/inventory/p11/INTEGRATION-MAP.md": "674ee551e7ec743d50864e4c1d89db632830fa6ff1ca7fe0461bc9741d1411d4",
+    "docs/inventory/p11/LINEAGE-AND-GAPS.md": "dd3746ca7e9b38bfc9b024d7a186dee329ca799b8c351474e004f65cd2a07d81",
+    "docs/inventory/p11/README.md": "b0b824ea3bdeb1c5779978e0066c1f56a5794f41a961f407814ce27504e9508f",
+    "docs/inventory/p11/SCHEMA-AND-POLICY.md": "712820f7b091baf34c43f28e12e96be71169b40dda5375ff29238285d70628b2",
+    "docs/inventory/p11/TOP10.md": "f1d726b34935c899a63ca94869bb7ef05ecbd616c27f79b5a2ba88ad94a0ab2c",
+    "docs/inventory/p11/VALIDATION.json": "201f6e85310969b60621d8a85327485ff26b1cb91e80a535e2967bed52afb24c",
+    "tools/inventory/validate_toolvault_p11.py": "cb8021f83bf6746991745c6e026751a219b50d3ab242596bbb7e675b6f8c1d93"
+  },
+  "git_canonical_hash_scope": "SHA-256 of exact bytes returned by git show <reviewed_git_canonical_commit>:<repository-relative-path>; not Git SHA-1 object IDs",
+  "line_ending_comparison": {
+    "status": "PASS",
+    "files_checked": 14,
+    "raw_byte_identical": 1,
+    "crlf_to_lf_only": 13,
+    "non_eol_differences": 0,
+    "allowed_transformation": "Working bytes CRLF -> LF only; no trimming, whitespace, encoding or content normalization",
+    "rows": [
+      {
+        "path": "contracts/toolvault-p11/catalog.schema.json",
+        "working_sha256": "690ea2b7a02b0f5cdffed759bcb779d8db7c57f926ceb24d9285b43cd4267272",
+        "git_canonical_sha256": "794286136924d4b4f2182c7583545cdf75e387d3297dc4d9ea647859679b4014",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 137,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "contracts/toolvault-p11/catalog.v1.json",
+        "working_sha256": "7a2db16d861203c33bb11844bc1ee95a06abcd03532b8d01bb740fbad940f108",
+        "git_canonical_sha256": "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 15075,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "contracts/toolvault-p11/duplicates.v1.json",
+        "working_sha256": "9e0071a642e6da050c01fd1357033a1de50838bed6a0fda4dfc52fa0a91452b8",
+        "git_canonical_sha256": "0443ea023d76dbe8c41149251e66d15b86d24f1c04c0a648effc4dd4edcb720c",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 441,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "contracts/toolvault-p11/shelf-observations.v1.json",
+        "working_sha256": "1d61758f5d22c7a5597a08547535f9b9ccb5f021a0a672b7c4567e006e217343",
+        "git_canonical_sha256": "f0965a0d18ea2ba32a9767b35de3ac435dc627b8bbdcc8835a822537bb64c607",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 890,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "contracts/toolvault-p11/sources.v1.json",
+        "working_sha256": "1fe144950d15cb6016ce776e02bdc4aae8f05a08536a354e244d8504ae4def50",
+        "git_canonical_sha256": "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 4854,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "contracts/toolvault-p11/top10.v1.json",
+        "working_sha256": "f639df3f9aa272b7bb02aabddae6e5bac834c58c4a3da2629493d84ec6593d18",
+        "git_canonical_sha256": "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 201,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/CATALOG.md",
+        "working_sha256": "1fc7f820351e2838e7b0fc4906735f5a89bfa5e88f5fbb451bbd2613b0aadad6",
+        "git_canonical_sha256": "420acbec4223741d8255efb044de5634c31d794bb77e73331d2466ba2d9881ef",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 133,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/INTEGRATION-MAP.md",
+        "working_sha256": "68a1d6c05e8027e73011394168fb5b2cc24a26ae5431e8943767fe3c2681a1e4",
+        "git_canonical_sha256": "674ee551e7ec743d50864e4c1d89db632830fa6ff1ca7fe0461bc9741d1411d4",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 30,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/LINEAGE-AND-GAPS.md",
+        "working_sha256": "5eba386d2434fbdb16d36defcbea4e5c74f05f04a932089088fd2895dc106e8a",
+        "git_canonical_sha256": "dd3746ca7e9b38bfc9b024d7a186dee329ca799b8c351474e004f65cd2a07d81",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 40,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/README.md",
+        "working_sha256": "2753e586164efcaea114d0e154ac71c488e5b3f73fdaf5a883f7678337c6b81a",
+        "git_canonical_sha256": "b0b824ea3bdeb1c5779978e0066c1f56a5794f41a961f407814ce27504e9508f",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 55,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/SCHEMA-AND-POLICY.md",
+        "working_sha256": "f4f3491f142030ff73e3ac41ce63185e239b81446f022ad51417ed5abd82b62c",
+        "git_canonical_sha256": "712820f7b091baf34c43f28e12e96be71169b40dda5375ff29238285d70628b2",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 24,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/TOP10.md",
+        "working_sha256": "a72fadfcdb3e10c97cdefccc962f6a7112d2e2f87d0d024c04896e402ea0d1bf",
+        "git_canonical_sha256": "f1d726b34935c899a63ca94869bb7ef05ecbd616c27f79b5a2ba88ad94a0ab2c",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 22,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "docs/inventory/p11/VALIDATION.json",
+        "working_sha256": "786a13beecc4f4b0b18111cbb21ddc5e9e3f9f53d8ba7b9208f539423d1fcbdc",
+        "git_canonical_sha256": "201f6e85310969b60621d8a85327485ff26b1cb91e80a535e2967bed52afb24c",
+        "relationship": "CRLF_TO_LF_ONLY",
+        "working_crlf_count": 16,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      },
+      {
+        "path": "tools/inventory/validate_toolvault_p11.py",
+        "working_sha256": "cb8021f83bf6746991745c6e026751a219b50d3ab242596bbb7e675b6f8c1d93",
+        "git_canonical_sha256": "cb8021f83bf6746991745c6e026751a219b50d3ab242596bbb7e675b6f8c1d93",
+        "relationship": "RAW_BYTE_IDENTICAL",
+        "working_crlf_count": 0,
+        "git_crlf_count": 0,
+        "non_eol_difference": false
+      }
+    ]
+  }
+}
