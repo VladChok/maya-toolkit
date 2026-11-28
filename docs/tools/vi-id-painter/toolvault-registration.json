@@ -1,0 +1,13 @@
+{
+  "tool_id": "MAYA-014",
+  "catalog": "toolvault/preview_p12/data/catalog.v1.json",
+  "catalog_branch": "codex/toolvault-p1-4-native-readonly-bridge",
+  "operation": "Update existing entry",
+  "version": "v1.0.0",
+  "release_status": "V1.0_ACCEPTED_WITH_LIMITS",
+  "source_commit": "e14c2aa984ea63353ee55f6e7e0d96b1764ac7f1",
+  "entrypoint": "VIIDPainter.integration.show",
+  "clear_group": "Favorites / Search",
+  "evidence": "https://drive.google.com/drive/folders/125CgRHYgA4UPkLo2SGpNHsGj1laPtZkF",
+  "approval": "NOT_GRANTED"
+}

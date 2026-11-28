@@ -1,0 +1,502 @@
+{
+  "scope": "P04.1 and P04.2",
+  "qa_date": "2026-11-26",
+  "release_status": "QA_HOLD",
+  "target_painter": "12.1.2",
+  "observed_painter_installations": [
+    "11.1.1",
+    "9.1.2"
+  ],
+  "target_qa_pass": false,
+  "open_target_requirements": [
+    "Run the complete matrix in Substance 3D Painter 12.1.2 and record its embedded Python API version.",
+    "Verify persistent visible native material and mask strokes in both mandatory cases across Update and Reopen."
+  ],
+  "unit_tests": {
+    "runtime": "Maya 2026.3 mayapy",
+    "passed": 10,
+    "failed": 0
+  },
+  "maya": {
+    "version": "Autodesk MAYA 2026.3",
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "pass": true,
+    "cases": {
+      "synthetic": {
+        "pass": true,
+        "checks": [
+          "selection in all five modes",
+          "multiple meshes",
+          "edit and pick",
+          "preview restoration",
+          "undo and redo",
+          "geometry, UVs, material bindings and existing color sets",
+          "legacy copy",
+          "exact PNG bytes",
+          "Maya save/reopen"
+        ],
+        "resolutions": [
+          {
+            "size": 512,
+            "padding": 4,
+            "rgb_count": 4,
+            "seconds": 0.015,
+            "faces": 3,
+            "triangles": 6,
+            "subpixel_faces": 0,
+            "covered_texels": 135942,
+            "padding_texels": 8584
+          },
+          {
+            "size": 1024,
+            "padding": 8,
+            "rgb_count": 4,
+            "seconds": 0.056,
+            "faces": 3,
+            "triangles": 6,
+            "subpixel_faces": 0,
+            "covered_texels": 543216,
+            "padding_texels": 34376
+          },
+          {
+            "size": 2048,
+            "padding": 16,
+            "rgb_count": 4,
+            "seconds": 0.31,
+            "faces": 3,
+            "triangles": 6,
+            "subpixel_faces": 0,
+            "covered_texels": 2176180,
+            "padding_texels": 137752
+          },
+          {
+            "size": 4096,
+            "padding": 16,
+            "rgb_count": 4,
+            "seconds": 1.429,
+            "faces": 3,
+            "triangles": 6,
+            "subpixel_faces": 0,
+            "covered_texels": 8709800,
+            "padding_texels": 274136
+          }
+        ],
+        "exact_face_loop_cases": 8,
+        "incomplete_selection_conflict": "Incomplete material 'VI_Synthetic'. Select the 1 missing meshes (Demo_BShape) together with the rest of the Texture Set.",
+        "unpainted_conflict": "Bake blocked: 1 unpainted (|Demo_B|Demo_BShape.f[0])",
+        "initial": {
+          "schema": 2,
+          "texture_set": "VI_Synthetic",
+          "sha256": "8aa7c852c626e30a059131491afc5174a0e7a607312a9ffb7141eb56bffc4376",
+          "surface": {
+            "file": "VI_Surface.jsonl.gz",
+            "sha256": "5b7e3004bc96258ec590c15c1963421233aa8641ad5be39390e74c987dc644e2",
+            "faces": 3
+          },
+          "resolution": 512,
+          "padding": 4,
+          "colors": [
+            {
+              "id": "01010101010101010101010101010101",
+              "name": "Skin",
+              "rgb": [
+                222,
+                153,
+                121
+              ],
+              "faces": 1
+            },
+            {
+              "id": "02020202020202020202020202020202",
+              "name": "Metal",
+              "rgb": [
+                45,
+                174,
+                187
+              ],
+              "faces": 1
+            },
+            {
+              "id": "03030303030303030303030303030303",
+              "name": "Fabric",
+              "rgb": [
+                119,
+                80,
+                200
+              ],
+              "faces": 1
+            }
+          ],
+          "statistics": {
+            "faces": 3,
+            "triangles": 6,
+            "subpixel_faces": 0,
+            "covered_texels": 135942,
+            "padding_texels": 8584
+          },
+          "subpixel_components": []
+        },
+        "updated": {
+          "schema": 2,
+          "texture_set": "VI_Synthetic",
+          "sha256": "7ba8bd6a7b3ee2ca1f54eec1270b642641efd70f38e5115341f00df0ea7211cb",
+          "surface": {
+            "file": "VI_Surface.jsonl.gz",
+            "sha256": "5b7e3004bc96258ec590c15c1963421233aa8641ad5be39390e74c987dc644e2",
+            "faces": 3
+          },
+          "resolution": 512,
+          "padding": 8,
+          "colors": [
+            {
+              "id": "01010101010101010101010101010101",
+              "name": "Skin Warm",
+              "rgb": [
+                229,
+                145,
+                98
+              ],
+              "faces": 1
+            },
+            {
+              "id": "03030303030303030303030303030303",
+              "name": "Fabric",
+              "rgb": [
+                96,
+                71,
+                174
+              ],
+              "faces": 1
+            },
+            {
+              "id": "da0d481876524f658554bc4e640b5a55",
+              "name": "Rubber",
+              "rgb": [
+                58,
+                98,
+                191
+              ],
+              "faces": 1
+            }
+          ],
+          "statistics": {
+            "faces": 3,
+            "triangles": 6,
+            "subpixel_faces": 0,
+            "covered_texels": 135942,
+            "padding_texels": 17368
+          },
+          "subpixel_components": []
+        }
+      },
+      "clown": {
+        "pass": true,
+        "checks": [
+          "preserved topology, UVs, material bindings and input OBJ",
+          "Maya save/reopen",
+          "exact PNG bytes"
+        ],
+        "input_sha256": "ba5f74d866c365ae7cbd4f55c0bc009c038454a181810b841c805885c554fb11",
+        "initial": {
+          "schema": 2,
+          "texture_set": "VI_Clown",
+          "sha256": "9226b56dd1219b0ec3f0250726627038b77213fdaf4901cf729c5916fea1380f",
+          "surface": {
+            "file": "VI_Surface.jsonl.gz",
+            "sha256": "c5b70c485c593158efb69d2038c69e34fb175a829631ab39753efb62553e4394",
+            "faces": 6867
+          },
+          "resolution": 2048,
+          "padding": 8,
+          "colors": [
+            {
+              "id": "01010101010101010101010101010101",
+              "name": "Skin",
+              "rgb": [
+                222,
+                153,
+                121
+              ],
+              "faces": 3525
+            },
+            {
+              "id": "02020202020202020202020202020202",
+              "name": "Metal",
+              "rgb": [
+                45,
+                174,
+                187
+              ],
+              "faces": 770
+            },
+            {
+              "id": "03030303030303030303030303030303",
+              "name": "Fabric",
+              "rgb": [
+                119,
+                80,
+                200
+              ],
+              "faces": 2572
+            }
+          ],
+          "statistics": {
+            "faces": 6867,
+            "triangles": 6867,
+            "subpixel_faces": 2,
+            "covered_texels": 2738669,
+            "padding_texels": 481341
+          },
+          "subpixel_components": [
+            "|arm|armShape.f[455]",
+            "|arm|armShape.f[71]"
+          ]
+        },
+        "updated": {
+          "schema": 2,
+          "texture_set": "VI_Clown",
+          "sha256": "213b6ae5cb0fa4574147b229a948c4030133e19d0529e1e45579817b1367615d",
+          "surface": {
+            "file": "VI_Surface.jsonl.gz",
+            "sha256": "c5b70c485c593158efb69d2038c69e34fb175a829631ab39753efb62553e4394",
+            "faces": 6867
+          },
+          "resolution": 2048,
+          "padding": 8,
+          "colors": [
+            {
+              "id": "01010101010101010101010101010101",
+              "name": "Skin",
+              "rgb": [
+                222,
+                153,
+                121
+              ],
+              "faces": 3525
+            },
+            {
+              "id": "03030303030303030303030303030303",
+              "name": "Fabric",
+              "rgb": [
+                119,
+                80,
+                200
+              ],
+              "faces": 2572
+            },
+            {
+              "id": "4be888da51b044b680185293e945e86a",
+              "name": "Accent",
+              "rgb": [
+                216,
+                171,
+                50
+              ],
+              "faces": 770
+            }
+          ],
+          "statistics": {
+            "faces": 6867,
+            "triangles": 6867,
+            "subpixel_faces": 2,
+            "covered_texels": 2738669,
+            "padding_texels": 481341
+          },
+          "subpixel_components": [
+            "|arm|armShape.f[455]",
+            "|arm|armShape.f[71]"
+          ]
+        }
+      }
+    }
+  },
+  "clear": {
+    "version": "clear-smart-mirror-p021-6175198c410c",
+    "gui": {
+      "clear_native_dock": "CLEAR_P03_vi_id_painter",
+      "swatch_click": true,
+      "gui_partial_guard_select_errors": true,
+      "bake_click": "Baked ID map and manifest in VI_ID_VI_Synthetic_3ea5f1cff946.",
+      "send_click_and_acknowledgement": "Painter synchronized VI_Synthetic.",
+      "clown_panel": "6,867 painted  ·  0 unpainted",
+      "clown_bake_warning": "Subpixel faces at 2048 px (2 without a covered texel center).",
+      "clown_subpixel_selected": [
+        "|arm|armShape.f[455]",
+        "|arm|armShape.f[71]"
+      ],
+      "clown_send_warning": "Subpixel faces at 2048 px (2 without a covered texel center).",
+      "clown_send_acknowledged": true,
+      "clear_rollback": true,
+      "selection_mode_restored": true,
+      "pass": true
+    }
+  },
+  "painter": {
+    "painter": "11.1.1",
+    "api": "0.3.5",
+    "target": "12.1.2",
+    "status": "TARGET_VERSION_UNVERIFIED",
+    "regression_pass": true,
+    "target_qa_pass": false,
+    "cases": {
+      "synthetic": {
+        "wrong_project_same_texture_set_rejection": {
+          "status": "error",
+          "message": "Surface mismatch for 'VI_Synthetic'. 2 Maya faces with unmatched geometry. Reload the matching mesh in Painter before sending.",
+          "faces": [
+            "|Demo_A|Demo_AShape.f[0]",
+            "|Demo_A|Demo_AShape.f[1]"
+          ]
+        },
+        "texture_sets": [
+          "VI_Independent",
+          "VI_Synthetic"
+        ],
+        "foreign_group_conflict": "A layer named VI MATERIALS already exists without VI ID Painter ownership.",
+        "first_sync": {
+          "status": "applied",
+          "texture_set": "VI_Synthetic",
+          "created": 3,
+          "updated_masks": 0,
+          "unchanged": false,
+          "warnings": []
+        },
+        "other_texture_set_untouched": true,
+        "interior_texels": [
+          {
+            "name": "Skin",
+            "tested": 44000,
+            "mismatch": 0
+          },
+          {
+            "name": "Metal",
+            "tested": 39864,
+            "mismatch": 0
+          },
+          {
+            "name": "Fabric",
+            "tested": 43648,
+            "mismatch": 0
+          }
+        ],
+        "partial_after_first_send_rejection": {
+          "status": "error",
+          "message": "Surface mismatch for 'VI_Synthetic'. face count 2 in Maya vs 3 in Painter. Reload the matching mesh in Painter before sending."
+        },
+        "uv_mismatch_rejection": {
+          "status": "error",
+          "message": "Surface mismatch for 'VI_Synthetic'. 2 Maya faces with unmatched UVs. Reload the matching mesh in Painter before sending.",
+          "faces": [
+            "|Demo_A|Demo_AShape.f[0]",
+            "|Demo_A|Demo_AShape.f[1]"
+          ]
+        },
+        "rollback": {
+          "map_was_replaced": true,
+          "layers_were_modified": true,
+          "original_map": true,
+          "original_metadata": true,
+          "original_layers": true
+        },
+        "update": {
+          "status": "applied",
+          "texture_set": "VI_Synthetic",
+          "created": 1,
+          "updated_masks": 3,
+          "unchanged": false,
+          "warnings": [
+            "Skin: preserved the customized Base Color fill.",
+            "Kept folders and cleared Color Selection for unused IDs: Metal"
+          ]
+        },
+        "save_reopen": true,
+        "repeat_sync_after_reopen": {
+          "status": "applied",
+          "texture_set": "VI_Synthetic",
+          "created": 0,
+          "updated_masks": 0,
+          "unchanged": true,
+          "warnings": []
+        },
+        "pass": true
+      },
+      "clown": {
+        "texture_sets": [
+          "VI_Clown"
+        ],
+        "first_sync": {
+          "status": "applied",
+          "texture_set": "VI_Clown",
+          "created": 3,
+          "updated_masks": 0,
+          "unchanged": false,
+          "warnings": [
+            "Subpixel faces at 2048 px (2 without a covered texel center)."
+          ]
+        },
+        "interior_texels": [
+          {
+            "name": "Skin",
+            "tested": 1027815,
+            "mismatch": 0
+          },
+          {
+            "name": "Metal",
+            "tested": 158446,
+            "mismatch": 0
+          },
+          {
+            "name": "Fabric",
+            "tested": 1354454,
+            "mismatch": 0
+          }
+        ],
+        "rollback": {
+          "map_was_replaced": true,
+          "layers_were_modified": true,
+          "original_map": true,
+          "original_metadata": true,
+          "original_layers": true
+        },
+        "update": {
+          "status": "applied",
+          "texture_set": "VI_Clown",
+          "created": 1,
+          "updated_masks": 3,
+          "unchanged": false,
+          "warnings": [
+            "Subpixel faces at 2048 px (2 without a covered texel center).",
+            "Kept folders and cleared Color Selection for unused IDs: Metal"
+          ]
+        },
+        "save_reopen": true,
+        "repeat_sync_after_reopen": {
+          "status": "applied",
+          "texture_set": "VI_Clown",
+          "created": 0,
+          "updated_masks": 0,
+          "unchanged": true,
+          "warnings": [
+            "Subpixel faces at 2048 px (2 without a covered texel center)."
+          ]
+        },
+        "pass": true
+      }
+    }
+  },
+  "missing_required_clown": {
+    "maya": {
+      "status": "QA_HOLD",
+      "pass": false,
+      "exit_code": 2,
+      "reason": "Mandatory Clown OBJ copy is missing."
+    },
+    "painter": {
+      "status": "QA_HOLD",
+      "regression_pass": false,
+      "target_qa_pass": false,
+      "reason": "RuntimeError: Required Maya QA case 'clown' is missing or failed."
+    }
+  }
+}
