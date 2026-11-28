@@ -20,7 +20,7 @@ MOD = sp.layerstack
 BASE = MOD.ChannelType.BaseColor
 BLACK = MOD.MaskBackground.Black
 NAMES = (("synthetic", "VI_Synthetic", "Synthetic.fbx"), ("clown", "VI_Clown", "Clown_Copy.fbx"))
-TARGET_VERSION = "12.1.2"
+TARGET_VERSION = "11.1.1"
 
 
 def guarded(callback, *args):
