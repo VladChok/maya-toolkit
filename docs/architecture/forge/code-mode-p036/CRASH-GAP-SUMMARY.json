@@ -1,0 +1,76 @@
+{
+  "schema": "p036-crash-gap-proof/0.1",
+  "status": "EXISTING_CRASH_GAP_REPRODUCED",
+  "runtime_source_sha": "648de2d4cae297ae4ebd549b4619a28c8c1c1ab2",
+  "runtime_sha256_git_lf": {
+    "scripts/maya_toolkit/code_mode/p031/reconciliation.py": "8730f9b1d972e0e1f1496d224b3c50ed0664b14252dc06db3b3bcc8cb94e5cb3",
+    "scripts/maya_toolkit/code_mode/p031/registry.py": "e4f69a23ffe8b4c8872759c726bdf5928c64fe2cd3a0dcd1048604a933517d7c"
+  },
+  "production_admission": "DENIED",
+  "native_maya_test": "NOT_RUN",
+  "new_lock_recovery_implementation": "NOT_IMPLEMENTED",
+  "cases": [
+    {
+      "barrier": "QUEUED",
+      "chain_valid": true,
+      "records": 2,
+      "synthetic_invocations_before_crash": 0,
+      "post_crash_replay": 0,
+      "orphan_owner_present": true,
+      "existing_reopen_refused": true,
+      "second_live_owner_denied": true,
+      "forensic_copy_state": "UNKNOWN",
+      "forensic_copy_native_replay": 0,
+      "damaged_copies_fail_closed_without_truncation": [
+        "incomplete",
+        "corrupt"
+      ],
+      "original_journal_bytes_preserved": true,
+      "journal_sha256": "22b2163731939c47395771041d4f0d9ddad0a711962a221d5bfa2007b7fa444b"
+    },
+    {
+      "barrier": "RUNNING",
+      "chain_valid": true,
+      "records": 3,
+      "synthetic_invocations_before_crash": 1,
+      "post_crash_replay": 0,
+      "orphan_owner_present": true,
+      "existing_reopen_refused": true,
+      "second_live_owner_denied": true,
+      "forensic_copy_state": "UNKNOWN",
+      "forensic_copy_native_replay": 0,
+      "damaged_copies_fail_closed_without_truncation": [
+        "incomplete",
+        "corrupt"
+      ],
+      "original_journal_bytes_preserved": true,
+      "journal_sha256": "394a47e73cb909c4a4a31babe685be9328ddffb43ac72e9eb8a19145d37746a5"
+    },
+    {
+      "barrier": "COMPLETED",
+      "chain_valid": true,
+      "records": 4,
+      "synthetic_invocations_before_crash": 1,
+      "post_crash_replay": 0,
+      "orphan_owner_present": true,
+      "existing_reopen_refused": true,
+      "second_live_owner_denied": true,
+      "forensic_copy_state": "COMPLETED",
+      "forensic_copy_native_replay": 0,
+      "damaged_copies_fail_closed_without_truncation": [
+        "incomplete",
+        "corrupt"
+      ],
+      "original_journal_bytes_preserved": true,
+      "journal_sha256": "068ecab31e0069d120fbbbf850f2ead2a11a131c4506e33a7e5535ab74044e8a"
+    }
+  ],
+  "windows_lock_primitive": {
+    "status": "WINDOWS_CRT_BYTE_LOCK_PRIMITIVE_PASS",
+    "live_contender_denied": true,
+    "acquired_after_owned_child_hard_kill": true,
+    "same_lock_file_object": true,
+    "lock_file_unlinked": false,
+    "production_fencing_or_maya_recovery": "NOT_IMPLEMENTED"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "forge-production-admission-design/0.1",
+  "source_baseline": "648de2d4cae297ae4ebd549b4619a28c8c1c1ab2",
+  "handoff": "https://github.com/VladChok/maya-toolkit/pull/36#issuecomment-6853532124",
+  "design_status": "APPROVED_WITH_LIMITS_DESIGN_ONLY",
+  "production_admission": "DENIED",
+  "working_maya_install": "HOLD",
+  "pr36_merge": "HOLD",
+  "user_scene_access": "NOT_AUTHORIZED",
+  "paid_model_calls": 0,
+  "gates": [
+    {"id":"G1","name":"Official host source and route registration","status":"NOT_IMPLEMENTED","evidence_required":"exact original source pins, disabled-default registration, original transport regressions"},
+    {"id":"G2","name":"Client enrollment verification revocation","status":"NOT_IMPLEMENTED","evidence_required":"owner consent, dispatch/disclosure fences, expiry/revoke/restart negative cases"},
+    {"id":"G3","name":"Maya and Bridge hard-crash reconciliation","status":"NOT_RUN","evidence_required":"isolated licensed GUI crash matrix, kernel lock/fence, no replay and independent invocation log"},
+    {"id":"G4","name":"Complex scene preservation","status":"NOT_RUN","evidence_required":"S0-S6 animation/reference/plugin profiles, independent raw oracles, explicit unsupported domains"},
+    {"id":"G5","name":"Installation rollback rehearsal","status":"NOT_RUN","evidence_required":"approved exact file cohort, private backup and fresh restore, copy-only forward/rollback and loaded attestation"}
+  ]
+}
