@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "maya.vi_id_painter",
+  "version": "1.0.0",
+  "toolvault_id": "MAYA-014",
+  "runtime": {"os": "Windows", "maya": "2026.3", "painter": "11.1.1", "painter_python_api": "0.3.5"},
+  "production_source_commit": "e14c2aa984ea63353ee55f6e7e0d96b1764ac7f1",
+  "usage": "AGENT_USAGE.md",
+  "operations": [
+    {"id": "select_faces", "entrypoint": "VIIDPainter.maya_scene.selected_faces", "host": "maya", "verified": true, "inputs": {"mode": ["Face", "UV Shell", "Mesh Shell", "Face Loop", "Object"]}, "result": "mesh shape path -> face indices", "effects": []},
+    {"id": "save_color", "entrypoint": "VIIDPainter.maya_scene.save_color", "host": "maya", "verified": true, "inputs": {"color": "VIIDPainter.protocol.ColorID"}, "result": null, "effects": ["updates scene palette", "repaints faces mapped to the previous color when RGB changes"]},
+    {"id": "paint", "entrypoint": "VIIDPainter.maya_scene.paint", "host": "maya", "verified": true, "inputs": {"targets": "mesh shape path -> face indices", "color_id": "palette ID, or null to clear"}, "result": "face count", "effects": ["writes undoable VI_ColorID"]},
+    {"id": "bake", "entrypoints": ["VIIDPainter.maya_scene.complete_material_targets", "VIIDPainter.maya_scene.bake_input", "VIIDPainter.bake.export"], "host": "maya", "verified": true, "inputs": {"material": "Maya material name", "texture_set": "Painter Texture Set name", "resolution_px": [512, 1024, 2048, 4096], "padding_px": [4, 8, 16], "output": "writable directory"}, "result": {"files": ["VI_ColorID.png", "VI_ColorID.json", "VI_Surface.jsonl.gz"], "manifest_schema": 2}, "effects": ["writes bake bundle"]},
+    {"id": "send", "entrypoints": ["VIIDPainter.protocol.connection", "VIIDPainter.protocol.submit", "VIIDPainter.protocol.read_json"], "host": "python_with_connected_painter", "verified": true, "inputs": {"root": "VI_ID_PAINTER_BRIDGE or bridge_root()", "bundle": "verified bake directory", "target": "current connection record"}, "result": {"file": "reply.json", "status": ["applied", "error"]}, "effects": ["queues request", "applies ID Map and managed layers in open Painter project"]},
+    {"id": "apply_bundle", "entrypoint": "VIIDPainter.painter_sync.apply_bundle", "host": "painter_python", "verified": true, "inputs": {"directory": "verified bake directory"}, "result": "sync result object; raises on error", "effects": ["updates open Painter project"]}
+  ],
+  "limitations": {"uv_set": "map1", "uv_tile": 1001, "materials_per_request": 1, "supports_udim": false, "first_bit_exact_base_color_export_after_reopen": "FAIL", "painter_12_1_2": "NOT_TESTED"},
+  "recovery": {"selection_or_uv": "Use Conflict.faces, correct the source, and rebake", "connection": "Verify the project, reconnect and get a fresh target record", "timeout": "Check the existing reply and current session before retrying", "sync_error": "Inspect the project after rollback and retry after correcting the conflict"},
+  "unverified_entrypoints": ["CLI", "MCP", "Forge cap.exec", "headless Painter"]
+}
