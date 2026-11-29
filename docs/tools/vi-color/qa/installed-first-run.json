@@ -1,0 +1,49 @@
+{
+  "version": "11.1.1",
+  "sha256": "6221932291515d53cda66ccdb66bef4166e8e3c732a6cd3bb819f6f23e1d2baa",
+  "checks": [
+    {
+      "check": "normal installed module loaded",
+      "result": "PASS"
+    },
+    {
+      "check": "Edit action opens single panel",
+      "result": "PASS"
+    },
+    {
+      "check": "16 saved slots and recall",
+      "result": "PASS",
+      "color": "#84A68D"
+    },
+    {
+      "check": "second Edit action hides",
+      "result": "PASS"
+    },
+    {
+      "check": "palette persisted on reopen",
+      "result": "PASS"
+    },
+    {
+      "check": "screen pick matches display sample",
+      "result": "PASS",
+      "actual": "#515051",
+      "expected": "#515051"
+    },
+    {
+      "check": "unlit texture-set Base Color map opens",
+      "result": "PASS",
+      "message": "Screen sample · display RGB, not raw Base Color"
+    },
+    {
+      "check": "map pick matches exported texel",
+      "result": "PASS",
+      "actual": "#BBBBBB",
+      "expected": "#BBBBBB"
+    },
+    {
+      "check": "close button",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}
