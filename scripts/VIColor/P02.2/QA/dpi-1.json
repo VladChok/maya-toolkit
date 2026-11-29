@@ -1,0 +1,38 @@
+{
+  "host": "11.1.1",
+  "scale": 1.0,
+  "result": "PASS",
+  "device_pixel_ratio": 1.0,
+  "sizes": {
+    "Artist Square": [
+      329,
+      392
+    ],
+    "Artist Ring": [
+      368,
+      384
+    ],
+    "Compact Square": [
+      262,
+      410
+    ],
+    "Compact Ring": [
+      300,
+      450
+    ],
+    "Quick Square": [
+      246,
+      448
+    ],
+    "Quick Ring": [
+      246,
+      448
+    ]
+  },
+  "stable_switch": true,
+  "shared_slot_verified": true,
+  "initial_seed": true,
+  "persisted_across_launch": false,
+  "entrypoint": "\\startup\\vi_color_trial.py",
+  "project_isolated": true
+}

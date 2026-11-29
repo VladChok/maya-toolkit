@@ -1,0 +1,284 @@
+{
+  "3D known texel \u00b7 hold J": {
+    "result": "PASS",
+    "armed": true,
+    "base": "#195EB4",
+    "brush": "195EB4",
+    "screen": "#225eaf",
+    "before": "2b29a9930628ea8064b64675936ee0c08a65b482ff1a71cf9a74cce5f39e09e2",
+    "after": "2b29a9930628ea8064b64675936ee0c08a65b482ff1a71cf9a74cce5f39e09e2",
+    "status": "",
+    "view": "Viewer3D",
+    "cursor": [
+      -1113,
+      511
+    ],
+    "rough": [
+      [
+        "Alg::CustomLineEdit",
+        "value",
+        "0.6471"
+      ]
+    ]
+  },
+  "2D known texel \u00b7 hold J": {
+    "result": "PASS",
+    "armed": true,
+    "base": "#195EB4",
+    "brush": "195EB4",
+    "screen": "#12284e",
+    "before": "2b29a9930628ea8064b64675936ee0c08a65b482ff1a71cf9a74cce5f39e09e2",
+    "after": "2b29a9930628ea8064b64675936ee0c08a65b482ff1a71cf9a74cce5f39e09e2",
+    "status": "",
+    "view": "TextureViewer",
+    "cursor": [
+      -1051,
+      547
+    ],
+    "rough": [
+      [
+        "Alg::CustomLineEdit",
+        "value",
+        "0.6471"
+      ]
+    ]
+  },
+  "Clown texture \u00b7 original UV": {
+    "result": "PASS",
+    "channel_view": "#78564c",
+    "base": "#77574C",
+    "lit": "#332521",
+    "delta": 1,
+    "brush": "77574C",
+    "channel_unchanged": true,
+    "status": ""
+  },
+  "Physical Intuos Pro M PTH-660": {
+    "result": "PASS",
+    "owner": "\u0413\u043e\u0442\u043e\u0432\u043e, \u0432\u0441\u0451 \u0441\u0440\u0430\u0431\u043e\u0442\u0430\u043b\u043e",
+    "owner_checks": [
+      "Hover palette to viewport",
+      "Tap",
+      "Drag between swatches",
+      "J hold/release",
+      "both side buttons"
+    ],
+    "device_events": {
+      "Stylus TabletMove": 199,
+      "Stylus TabletPress": 44,
+      "Stylus MouseButtonPress": 42,
+      "Stylus TabletRelease": 45,
+      "Stylus MouseButtonRelease": 43,
+      "Mouse MouseButtonPress": 2,
+      "Mouse MouseButtonRelease": 2
+    },
+    "hover_visible": true,
+    "native_channel_unchanged": false,
+    "stylus_targets": [
+      "HSV",
+      "slot-0",
+      "slot-12",
+      "slot-13",
+      "slot-14",
+      "slot-4",
+      "slot-5",
+      "slot-6",
+      "slot-8",
+      "slot-9",
+      "viewport"
+    ],
+    "reported_buttons": [
+      "MouseButton.LeftButton",
+      "MouseButton.MiddleButton",
+      "MouseButton.NoButton",
+      "MouseButton.RightButton"
+    ]
+  },
+  "100 open and close cycles": {
+    "result": "PASS",
+    "warmup": 12,
+    "cycles": 100,
+    "median_ms": 4.83,
+    "p95_ms": 5.55,
+    "max_ms": 10.6,
+    "before": {
+      "widgets": 14562,
+      "windows": 1180,
+      "handles": 2438,
+      "GDI": 110,
+      "USER": 153,
+      "private_MiB": 4944
+    },
+    "after_each_25": [
+      {
+        "widgets": 14562,
+        "windows": 1180,
+        "handles": 2438,
+        "GDI": 110,
+        "USER": 153,
+        "private_MiB": 4944
+      },
+      {
+        "widgets": 14562,
+        "windows": 1180,
+        "handles": 2438,
+        "GDI": 110,
+        "USER": 153,
+        "private_MiB": 4944
+      },
+      {
+        "widgets": 14562,
+        "windows": 1180,
+        "handles": 2438,
+        "GDI": 110,
+        "USER": 153,
+        "private_MiB": 4944
+      },
+      {
+        "widgets": 14562,
+        "windows": 1180,
+        "handles": 2438,
+        "GDI": 110,
+        "USER": 153,
+        "private_MiB": 4944
+      }
+    ]
+  },
+  "Layouts \u00b7 drag \u00b7 undo \u00b7 palette eyedropper": {
+    "result": "PASS",
+    "drag": true,
+    "undo_reorder": true,
+    "undo_overwrite": true,
+    "palette_to_brush": true,
+    "layouts": [
+      "Artist",
+      "Compact",
+      "Quick"
+    ]
+  },
+  "Screen \u00b7 viewport read and brush": {
+    "result": "PASS",
+    "display": "#b17960",
+    "live_before": "#b17960",
+    "result_color": "#B17960",
+    "channel_unchanged": true
+  },
+  "Two physical monitors \u00b7 Screen": {
+    "result": "PASS",
+    "samples": [
+      [
+        "24G11E",
+        1.0,
+        "#173e76",
+        "#173e76",
+        [
+          959,
+          519
+        ]
+      ],
+      [
+        "MSI MP242",
+        1.0,
+        "#bda08e",
+        "#bda08e",
+        [
+          -960,
+          519
+        ]
+      ]
+    ]
+  },
+  "Release J while pointer down": {
+    "result": "PASS",
+    "native_contact_window": "BaseShield",
+    "before": "5434a65d652692a1413796a014780c4e6387d5949b7975256103c4ae01bafa88",
+    "after": "5434a65d652692a1413796a014780c4e6387d5949b7975256103c4ae01bafa88",
+    "brush": true,
+    "sample": "#352123",
+    "status": ""
+  },
+  "Focus loss while armed": {
+    "result": "PASS",
+    "visible": true
+  },
+  "Intended paint stroke after choosing": {
+    "result": "PASS",
+    "brush": "17CB84",
+    "focus_restored": true,
+    "before": "53bad64189646fd10c52996b12efd025af94438dc4127ab4e1668c4a26c451ba",
+    "after": "af0b1d524cdb0dc9dae0e981ec686cc3c41f1db6706c74d371db67cbc1fe555c"
+  },
+  "3D channel map \u00b7 costume": {
+    "result": "PASS",
+    "original": "#29327f",
+    "decoded_center": [
+      126,
+      604
+    ],
+    "nearest_texel": [
+      126,
+      604
+    ],
+    "reference": "#29327f",
+    "delta": 0,
+    "coarse": "#1f976e",
+    "fine": "#f8706e",
+    "note": "Exported original map with two UV calibration passes on the copy; neighborhood \u00b11 texel."
+  },
+  "3D channel map \u00b7 face": {
+    "result": "PASS",
+    "original": "#915f4b",
+    "decoded_center": [
+      361,
+      697
+    ],
+    "nearest_texel": [
+      361,
+      697
+    ],
+    "reference": "#915f4b",
+    "delta": 0,
+    "coarse": "#5aae6e",
+    "fine": "#a4e46e",
+    "note": "Exported original map with two UV calibration passes on the copy; neighborhood \u00b11 texel."
+  },
+  "3D channel map \u00b7 body": {
+    "result": "PASS",
+    "original": "#c0a496",
+    "decoded_center": [
+      506,
+      652
+    ],
+    "nearest_texel": [
+      506,
+      652
+    ],
+    "reference": "#c0a496",
+    "delta": 0,
+    "coarse": "#7ea36e",
+    "fine": "#e8306e",
+    "note": "Exported original map with two UV calibration passes on the copy; neighborhood \u00b11 texel."
+  },
+  "Physical J + stylus contact": {
+    "result": "PENDING",
+    "summary": "\u041f\u0440\u0435\u0434\u044b\u0434\u0443\u0449\u0430\u044f \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u043f\u0440\u043e\u0431\u0430 \u0438\u0437\u043c\u0435\u043d\u0438\u043b\u0430 \u043a\u0430\u0440\u0442\u0443. \u041f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0435\u0445\u043e\u0434\u0430 \u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e\u0435 \u043d\u0430\u0442\u0438\u0432\u043d\u043e\u0435 \u043e\u043a\u043d\u043e \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044c\u043d\u044b\u0439 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u043d\u044b\u0439 \u0436\u0435\u0441\u0442 \u043f\u0440\u043e\u0448\u0451\u043b; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043f\u043e\u0432\u0442\u043e\u0440 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0431\u043e\u0440\u043a\u0435 \u043e\u0436\u0438\u0434\u0430\u0435\u0442\u0441\u044f.",
+    "previous_result": "FAIL",
+    "previous_before": "94d4148c60dc13d60ee08049eebbd0c3dc7a2e192cd5d0a54379d360dbe17c69",
+    "previous_after": "5434a65d652692a1413796a014780c4e6387d5949b7975256103c4ae01bafa88",
+    "final_build_physical": "PENDING"
+  },
+  "Painter shortcut inventory": {
+    "result": "PASS",
+    "bindings": [
+      [
+        "VI Color \u00b7 Artist RC",
+        "Alt+Shift+V"
+      ],
+      [
+        "VI Color",
+        "Ctrl+Alt+Shift+C"
+      ]
+    ],
+    "scoped_J": true
+  }
+}
