@@ -32,4 +32,6 @@ This initial catalogue consists of **leads from project conversation context**. 
 
 ## Experimental FORGE Code Mode
 
+Start the next FORGE cycle with the [permanent handoff](docs/architecture/forge/FORGE-HANDOFF.md). It records the accepted V1 fixture baseline, installed Bridge, current client version differences, archive hashes and integration gates. The P02 record below is historical.
+
 The reviewed P02 source is proposed for integration under **PRODUCTION HOLD**. See [integration scope and evidence](docs/architecture/forge/code-mode-integration/INTEGRATION.md), [P02 contract](docs/architecture/forge/code-mode-p02/ARCHITECTURE.md), and the separate [P03 plan](docs/architecture/forge/code-mode-p03/PLAN.md). This adds a bounded read-only runtime; the historical recovery catalog and original sources remain intact. No installed Maya Bridge is changed.
