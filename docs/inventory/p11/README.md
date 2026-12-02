@@ -1,5 +1,9 @@
 # ToolVault P1.1 — read-only full tool inventory
 
+## External controls
+CLEAR Clean Groups (`clear.clean_groups`) is a native CLEAR header control, accepted by FRIDAY for Maya 2026.3. The catalog counts and executable entries stay as inventoried. [maya-toolkit integration record](https://github.com/VladChok/maya-toolkit/blob/main/docs/integrations/clear-clean-groups.md) · [Canonical P04 release](https://github.com/VladChok/clear-maya-ui/releases/tag/clear-clean-groups-p04-7d7865fbe40c).
+
+
 Issue [#27](https://github.com/VladChok/maya-toolkit/issues/27). Checked 2026-11-08.
 Decision sought: **READ_ONLY_INVENTORY_READY**, not V1 release acceptance.
 
