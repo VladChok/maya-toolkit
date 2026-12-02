@@ -1,5 +1,9 @@
 # Maya Toolkit
 
+## External Maya integrations
+[Accepted CLEAR Clean Groups P04 and ToolVault ownership](docs/integrations/clear-clean-groups.md).
+
+
 Private knowledge base and recovery workspace for Autodesk Maya tooling, scripting, Viewport 2.0 and V-Ray workflows.
 
 ## Current phase
