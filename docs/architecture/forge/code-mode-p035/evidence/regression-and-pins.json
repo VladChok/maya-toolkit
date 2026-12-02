@@ -1,0 +1,95 @@
+{
+  "regressions": {
+    "P03.2b-queue": {
+      "sha": "6e4768434fa261822d517592d5add306d6ec215b",
+      "suite": "Ran 101 tests in 2.288s",
+      "integrity": {
+        "status": "PASS",
+        "imported_files": 44,
+        "protected_base_files": 42,
+        "original_registry_entries": 23,
+        "added_registry_entries": 1,
+        "source": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+        "production": "HOLD"
+      },
+      "source_sha256": "e30268284b5b006ab74bcc2073fe7da55b3402697484f6b5c4c738c7a9127b4c"
+    },
+    "P03.2b-final": {
+      "sha": "849cfe400bc6c0a109cb8a2536db84346c7cdc2b",
+      "suite": "Ran 109 tests in 2.437s",
+      "integrity": {
+        "status": "PASS",
+        "imported_files": 44,
+        "protected_base_files": 42,
+        "original_registry_entries": 23,
+        "added_registry_entries": 1,
+        "source": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+        "production": "HOLD"
+      },
+      "source_sha256": "f532bfce3a6a2cf5008a14587d5517cc01661f146f12621140da8dadf711b359"
+    },
+    "P03.3": {
+      "sha": "806a4fb0e3204d2854b2b2acb5d0ac360d19914b",
+      "suite": "Ran 109 tests in 2.375s",
+      "integrity": {
+        "status": "PASS",
+        "imported_files": 44,
+        "protected_base_files": 42,
+        "original_registry_entries": 23,
+        "added_registry_entries": 1,
+        "source": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+        "production": "HOLD"
+      },
+      "source_sha256": "c5ecc73a053bec07240bd069443b9b63f891e0948a88d5160a696dc333aca6a2"
+    },
+    "P03.4": {
+      "sha": "245ebe26328989cc8ecf1b5f40912a25e6c02dcd",
+      "suite": "Ran 112 tests in 2.344s",
+      "integrity": {
+        "status": "PASS",
+        "imported_files": 44,
+        "protected_base_files": 42,
+        "original_registry_entries": 23,
+        "added_registry_entries": 1,
+        "source": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+        "production": "HOLD"
+      },
+      "source_sha256": "46c97550502143e435ea3424c11acb0abe2b25b8fdbb03c6fba4abfbc6e3483d"
+    },
+    "P03.5": {
+      "sha": "add296ac6b0094cb1bfdd7303b878a61ac8d70c6",
+      "suite": "Ran 115 tests in 2.513s",
+      "integrity": {
+        "status": "PASS",
+        "imported_files": 44,
+        "protected_base_files": 42,
+        "original_registry_entries": 23,
+        "added_registry_entries": 1,
+        "source": "e444771d8fd52b9fd466a0de4765c69954f957a9",
+        "production": "HOLD"
+      },
+      "source_sha256": "105da9d799f59a3ccfd71f33da0301a4da02f6a0b4f8ec1f445ed7fdc6295fe9"
+    }
+  },
+  "installed_pin_matches": {
+    "p04/adapter.py": true,
+    "p04/server.py": true,
+    "p04/runner.py": true,
+    "p04/worker.py": true,
+    "p04/summary.py": true,
+    "p04/pins.py": true,
+    "p04/process_tree.py": true,
+    "p04/operator_host/config.py": true,
+    "p04/operator_host/bootstrap.py": true,
+    "maya/mesh_scout_maya.py": true,
+    "maya/mesh_scout_receiver.py": true,
+    "maya/mesh_scout_recovery.py": true,
+    "maya/mesh_scout_forge_p04.py": true,
+    "maya/userSetup.py": true,
+    "extension/manifest.json": true,
+    "rc02/Source_Revisions.json": true,
+    "rc02/host.py": true
+  },
+  "paid_calls": 0,
+  "production": "HOLD"
+}

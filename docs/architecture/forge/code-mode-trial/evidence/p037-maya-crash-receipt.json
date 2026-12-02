@@ -1,0 +1,35 @@
+{
+  "stage": "P03.7-NATIVE-DEATH",
+  "candidate": "321188e6b38275f77231cf131ff07b3477c580db",
+  "tree": "c1b4301f0ed9857e67cd3196cead299e7c89748a",
+  "production": "HOLD",
+  "runs": {
+    "gui-crash-1": {
+      "status": "PASS",
+      "checks": {
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "preservation": true,
+        "real_owned_process_death": true
+      },
+      "native_calls": 1,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 4,
+      "requests": 1,
+      "observed_listeners": [
+        "127.0.0.1:54002"
+      ],
+      "production": "HOLD"
+    }
+  },
+  "source.zip": "2baf0edf481bcf05505ce2f910faea98ae9d29dafa1c0f36a983b8ffe487acfb",
+  "evidence.zip": "43aef1529ccfd1b6f1fc41421416b38f7dfb2e99722e4cf36654874f92fac342"
+}

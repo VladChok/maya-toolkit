@@ -1,0 +1,43 @@
+{
+  "schema": "forge-p032-attempt-history/1",
+  "status": "HOLD",
+  "initial_prelaunch_failure": "tasklist access denied; replaced with read-only Windows Toolhelp snapshot",
+  "attempts": [
+    {
+      "directory": "ui-qa-r2",
+      "child_pid": 6056,
+      "returncode": 251,
+      "bootstrap": "NOT_REACHED",
+      "autonomous_timer": "NOT_VERIFIED",
+      "blocker": "EARLY_EXIT_NO_UI_RESULT",
+      "license_context": "ISOLATED_LOCALAPPDATA",
+      "bridge_sources_unchanged": true,
+      "production_listeners_unchanged": true
+    },
+    {
+      "directory": "ui-qa-r3",
+      "child_pid": 44688,
+      "returncode": 253,
+      "bootstrap": "NOT_REACHED",
+      "autonomous_timer": "NOT_VERIFIED",
+      "blocker": "ADLSDK_STATUS_LICENSE_CHECKOUT_ERROR",
+      "license_context": "ISOLATED_LOCALAPPDATA",
+      "bridge_sources_unchanged": true,
+      "production_listeners_unchanged": true
+    },
+    {
+      "directory": "ui-qa-r4",
+      "child_pid": 16124,
+      "returncode": 253,
+      "bootstrap": "NOT_REACHED",
+      "autonomous_timer": "NOT_VERIFIED",
+      "blocker": "ADLSDK_STATUS_LICENSE_CHECKOUT_ERROR",
+      "license_context": "EXISTING_OS_USER",
+      "bridge_sources_unchanged": true,
+      "production_listeners_unchanged": true
+    }
+  ],
+  "manual_fallback": false,
+  "working_bridge_calls": 0,
+  "final_harness_ui_execution": "NOT_RUN_AFTER_FREEZE; unit tests only; UI attempts never reached Python bootstrap"
+}

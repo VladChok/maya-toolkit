@@ -1,0 +1,277 @@
+{
+  "status": "PASS",
+  "checks": {
+    "outer_exit": true,
+    "peer_integrity": true,
+    "gui_attested": true,
+    "observed_listeners": true,
+    "original_timer": true,
+    "native_main_thread": true,
+    "journal": true,
+    "dispatch_matches_journal": true,
+    "no_fallback": true,
+    "exit_hook": true,
+    "child_result": true,
+    "preservation": true,
+    "host_admission": true,
+    "queued_cancel": true
+  },
+  "native_calls": 3,
+  "original_ticks": [
+    3
+  ],
+  "journal_rows": 15,
+  "requests": 4,
+  "observed_listeners": [
+    "127.0.0.1:62190"
+  ],
+  "changes": [
+    {
+      "phase": "ORIGINAL_IDLE",
+      "paths": [
+        {
+          "path": [
+            "attributes",
+            "hikSolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "ikRPsolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "ikSCsolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "ikSplineSolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "connections",
+            "hikSolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "connections",
+            "ikRPsolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "connections",
+            "ikSCsolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "connections",
+            "ikSplineSolver"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "connections",
+            "ikSystem"
+          ],
+          "before": {
+            "type": "list",
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "after": {
+            "type": "list",
+            "sha256": "29ab0284f785d435d8beb15185f9c40d3bbd3130fe4dc51246fd711e67a14c56"
+          }
+        },
+        {
+          "path": [
+            "nodes"
+          ],
+          "before": {
+            "type": "list",
+            "sha256": "8f2d0768e44f1d4cdff7fbcd146b39f60eb24598c1f081ec5eb16c1b4808552b"
+          },
+          "after": {
+            "type": "list",
+            "sha256": "d9bddcdf4457ec38042ddabfd0e4275d3f2329691682378df7caa2141b5216d1"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "ORIGINAL_IDLE",
+      "paths": [
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiOverride"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiSurfaceShaderB"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiSurfaceShaderG"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiSurfaceShaderR"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiVolumeShaderB"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiVolumeShaderG"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_SG",
+            "aiVolumeShaderR"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_missing",
+            "aiAutoTx"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_missing",
+            "aiFilter"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_missing",
+            "aiMipBias"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_missing",
+            "aiUseDefaultColor"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_texture",
+            "aiAutoTx"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_texture",
+            "aiFilter"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_texture",
+            "aiMipBias"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "P032_texture",
+            "aiUseDefaultColor"
+          ],
+          "kind": "added"
+        },
+        {
+          "path": [
+            "attributes",
+            "defaultLightSet",
+            "aiOverride"
+          ],
+          "kind": "added"
+        }
+      ]
+    },
+    {
+      "phase": "ORIGINAL_IDLE",
+      "paths": [
+        {
+          "path": [
+            "attributes",
+            "ikSystem",
+            "handleGroupsListDirtyFlag",
+            0
+          ],
+          "before": true,
+          "after": false
+        },
+        {
+          "path": [
+            "attributes",
+            "ikSystem",
+            "handleGroupsListSortedFlag",
+            0
+          ],
+          "before": false,
+          "after": true
+        }
+      ]
+    }
+  ],
+  "production": "HOLD"
+}

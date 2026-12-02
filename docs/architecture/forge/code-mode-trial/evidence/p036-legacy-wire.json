@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "source": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+  "candidate": "d77126da71332f1a0599c8e9ccaaff67b680d38473f18979f3924f85f657e97a",
+  "registered_reads": false,
+  "listener_instances": "SEQUENTIAL",
+  "cases": [
+    {
+      "route": "/v1/forge/inspect",
+      "paired": true,
+      "status": 200,
+      "sha256": "297f91ece0033c0f8aafe0dc89392dc32c1731bd4fc5f4073e3280474eaca205",
+      "bytes": 52,
+      "value": {
+        "operation": "inspect",
+        "ok": true,
+        "received": {}
+      }
+    },
+    {
+      "route": "/v1/forge/status",
+      "paired": true,
+      "status": 200,
+      "sha256": "d92cf7c8931ff66c4283fb9a142f4b1f77c17010b047429bb3834faa1be53f04",
+      "bytes": 51,
+      "value": {
+        "operation": "status",
+        "ok": true,
+        "received": {}
+      }
+    },
+    {
+      "route": "/v1/forge/cancel",
+      "paired": true,
+      "status": 200,
+      "sha256": "d392039f0d026028bd032b5f0805d60f358d9f1d9431d8882a77577047125ac0",
+      "bytes": 51,
+      "value": {
+        "operation": "cancel",
+        "ok": true,
+        "received": {}
+      }
+    },
+    {
+      "route": "/v1/forge/read/context",
+      "paired": true,
+      "status": 409,
+      "sha256": "cef4244ce68c1f5274820d92290c19f70586bb9644954960fa3f7a277e7f4ecc",
+      "bytes": 46,
+      "value": {
+        "status": "HOLD",
+        "reason": "HOLD_OPERATION"
+      }
+    },
+    {
+      "route": "/v1/forge/status",
+      "paired": false,
+      "status": 403,
+      "sha256": "5bbf377b0299aa9e91648d9e91668a8869a21f285f2915328461d0eea931b769",
+      "bytes": 41,
+      "value": {
+        "status": "HOLD",
+        "reason": "HOLD_AUTH"
+      }
+    }
+  ]
+}
