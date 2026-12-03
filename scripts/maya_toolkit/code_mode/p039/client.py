@@ -16,7 +16,7 @@ class CodexClient:
     """Private Codex profile and stdio only. A finite list of app-server commands."""
     methods = ('initialize','thread/start','mcpServerStatus/list','mcpServer/tool/call')
 
-    def __init__(self, folder, entry, *, build=(CODEX, CODEX_SHA)):
+    def __init__(self, folder, entry, *, build=(CODEX, CODEX_SHA), stdio_args=None):
         executable, self.binary_sha256 = build
         with executable.open('rb') as stream:
             actual = hashlib.file_digest(stream, 'sha256').hexdigest()
@@ -29,7 +29,7 @@ class CodexClient:
                     '[model_providers.forge_offline]\nname = "offline"\nbase_url = "http://127.0.0.1:1/v1"\n'
                     'wire_api = "responses"\n[analytics]\nenabled = false\n[feedback]\nenabled = false\n'
                     '[mcp_servers.forge_qa]\ncommand = '+json.dumps(sys.executable)+'\nargs = '+
-                    json.dumps(['-I','-B',str(entry),str(folder),'serve'])+
+                    json.dumps(stdio_args if stdio_args is not None else ['-I','-B',str(entry),str(folder),'serve'])+
                     '\nstartup_timeout_sec = 30\ntool_timeout_sec = 30\n')
         (self.home/'config.toml').write_text(settings, encoding='utf8')
         env = {k:v for k,v in os.environ.items() if k.upper() in

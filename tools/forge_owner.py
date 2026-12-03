@@ -23,7 +23,7 @@ from forge_client_builds import BASELINE, PROFILES, OLLAMA_VERSIONS, builds, ins
 from forge_t3_cases import PROMPTS
 
 BASE='054721b6c4a20f3663315f78d25ec3d9f25cea3a'
-BASE_RUNTIME_SHA='0565281721d8acd583a385896015c7a37d92a4e47e4756342de6ab29ead66785'
+BASE_RUNTIME_SHA='32f6d6dedab0de827d7711e926544f6a47b7f7338e6bc4ec641d1524f7a4a177'
 WORK=Path(os.environ.get('USERPROFILE',''))/'Documents/Codex/forge-v1-owner'
 
 

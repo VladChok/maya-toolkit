@@ -90,5 +90,28 @@ os._exit(23)
             finally:
                 proc.close()
 
+    def test_ambiguous_job_publishes_hold_and_drops_only_its_handle(self):
+        from forge_p02_supervision import Supervision,SupervisedJob
+        from forge_process_witness import Witness
+        with subprocess.Popen([sys.executable,'-c','import sys; sys.stdin.read(1)'],stdin=subprocess.PIPE,
+                              creationflags=subprocess.DETACHED_PROCESS) as child:
+            tree=SupervisedJob(child,memory_limit=256*1024**2,process_limit=4)
+            witness=Witness(self.path,[])
+            try:
+                witness.begin(tree)
+                policy=Supervision(self.path,{},[])
+                with patch.object(witness,'verify_members',side_effect=RuntimeError('ACTIVE_JOB_IDENTITY_UNKNOWN')):
+                    with self.assertRaisesRegex(RuntimeError,'IDENTITY_UNKNOWN'):
+                        witness.cleanup(tree,on_hold=policy.hold)
+                self.assertIsNone(tree.handle)
+                self.assertIsNone(child.poll())
+                self.assertEqual(install.read(self.path/'launcher-hold.json')['state'],'HOLD')
+                child.stdin.close()
+                self.assertEqual(child.wait(timeout=5),0)
+            finally:
+                if tree.handle: tree.release_handle()
+                if not child.stdin.closed: child.stdin.close()
+                witness.close()
+
 
 if __name__=='__main__': unittest.main()

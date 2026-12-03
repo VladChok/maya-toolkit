@@ -67,10 +67,11 @@ def view(folder):
     if not (native/'host-identity.json').is_file() or not (native/'p04-port.json').is_file():
         return dict(state='STARTING')
     host=read(native/'host-identity.json')
+    if (native/'ui-result.json').exists():
+        ui=read(native/'ui-result.json')
+        return dict(state='STOPPING' if ui['status']=='PASS' else 'HOLD',host=host,reason=ui.get('error'))
     check(live(host) and read(native/'GO.json')=={'child_pid':host['pid']} and
           read(native/'p04-port.json')['pid']==host['pid'],'HOST_IDENTITY_UNCONFIRMED')
-    if (native/'ui-result.json').exists():
-        return dict(state='STOPPING',host=host)
     grant=plain(native/'codex-grant.private')
     if grant.is_file():
         principal=read(grant)['principal']['client_id']
@@ -153,6 +154,14 @@ def client_config(root,folder,client,grant):
     return dict(format='stdio-mcp-json',config={'mcpServers':{'forge':spec}})
 
 
+def seal_recovery(folder,report):
+    write(folder/'recovery.json',report)
+    previous=read(folder/'result.json') if (folder/'result.json').exists() else None
+    if report['state']=='RECOVERED' and (previous or {}).get('state')!='RECOVERED':
+        write(folder/'result.json',dict(state='RECOVERED',previous=previous))
+    return report
+
+
 def operate(root,target,args):
     action=args.action
     if action=='preflight': return preflight(args.client)
@@ -171,12 +180,19 @@ def operate(root,target,args):
             meta=read(folder/'session.json')
             native=folder/'native'
             check(not live(meta['controller']),'CONTROLLER_STILL_LIVE')
+            if (folder/'recovery.json').is_file():
+                return seal_recovery(folder,read(folder/'recovery.json'))
+            if not (native/'GO.json').exists() and not (native/'host-identity.json').exists():
+                witness=native/'process-witness.jsonl'
+                if witness.exists():
+                    check(not any(json.loads(line)['event']=='before_worker_go' for line in witness.read_bytes().splitlines()),
+                          'HOST_START_UNCONFIRMED')
+                return seal_recovery(folder,dict(state='RECOVERED',reason='NO_WORKER_GO',replay_count=0))
             check((native/'host-identity.json').is_file() and not live(read(native/'host-identity.json')),'HOST_EXIT_UNCONFIRMED')
             result=recover_owner_session(native)
             known=(native/'launch.json').exists() and read(native/'launch.json')['status']=='PASS'
             state='RECOVERED' if known and not result.get('unknown') and not result.get('held') else 'HOLD'
-            write(folder/'recovery.json',dict(state=state,proof=result,replay_count=0))
-            return read(folder/'recovery.json')
+            return seal_recovery(folder,dict(state=state,proof=result,replay_count=0))
     check(args.client in CLIENTS,'CLIENT_REQUIRED')
     conn=bound_client(folder,args.client,args.grant)
     if action=='config':
@@ -201,6 +217,7 @@ def controller(root,sid):
     from code_mode_p032b_run import run
     from forge_p02_supervision import Supervision
     folder=session_dir(root,sid)
+    acknowledged=False
     try:
         me=proc_id(os.getpid())
         deadline=time.monotonic()+10
@@ -209,6 +226,7 @@ def controller(root,sid):
             if meta['controller']==me: break
             check(time.monotonic()<deadline,'START_NOT_ACKNOWLEDGED')
             time.sleep(.05)
+        acknowledged=True
         check(meta['id']==sid and identity(root)['id']==meta['layout'] and
               edition(root,meta['edition'])==HERE.parent,'CONTROLLER_BINDING')
         native=folder/'native'
@@ -222,6 +240,8 @@ def controller(root,sid):
         record=dict(state='CLOSED' if rc==0 else 'HOLD',launch=read(native/'launch.json'))
     except Exception as exc:
         record=dict(state='HOLD',reason=str(exc))
+    if not acknowledged:
+        return 2
     write(folder/'result.json',record)
     return 0 if record['state']=='CLOSED' else 2
 
