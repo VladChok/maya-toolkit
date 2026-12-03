@@ -49,6 +49,8 @@ class StableHost(HostQA):
 
     def setup(self):
         attestation(self.cfg)
+        from .viewport import install
+        install(self)
         from PySide6 import QtCore, QtWidgets
         owner = self
         observed_events={getattr(QtCore.QEvent.Type,name):name for name in

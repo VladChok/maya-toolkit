@@ -141,6 +141,21 @@ class HostContract(unittest.TestCase):
         host.quit_host.assert_called_once_with(2)
         self.assertEqual(json.loads((host.out/'ui-result.json').read_bytes())['status'],'HOLD')
 
+    def test_opt_in_guard_consumes_only_a_wheel_on_the_maya_gl_widget(self):
+        from maya_toolkit.code_mode.p032b import viewport
+        viewport.install(Mock(cfg={}))
+        event,widget=Mock(),Mock()
+        event.type.return_value='Wheel'
+        widget.inherits.return_value=True
+        self.assertTrue(viewport.consume(widget,event,'Wheel'))
+        widget.inherits.assert_called_once_with('QmayaGLWidget')
+        event.type.return_value='Resize'
+        self.assertFalse(viewport.consume(widget,event,'Wheel'))
+        event.type.return_value='Wheel'
+        widget.inherits.return_value=False
+        self.assertFalse(viewport.consume(widget,event,'Wheel'))
+        event.accept.assert_called_once_with()
+
     def test_preview_once_replay_returns_original_effect(self):
         preview = self.preview()
         req = self.req('model.apply',dict(preview=preview))

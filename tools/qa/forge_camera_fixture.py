@@ -1,5 +1,6 @@
 """P01.1 measurements, exclusively inside a witnessed disposable Maya GUI."""
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -32,6 +33,14 @@ def prepare_fixture(host):
     from maya_toolkit.code_mode.v1.install import plain
     confirm(os.getpid() == host.cfg['child_pid'], 'OWNED_HOST_REQUIRED')
     attestation(host.cfg)
+    if host.cfg.get('qualification_viewport'):
+        # The common QA guard also wraps the comparator's original installed
+        # runtime without altering that release's files.
+        path=Path(__file__).resolve().parents[2]/'scripts/maya_toolkit/code_mode/p032b/viewport.py'
+        spec=importlib.util.spec_from_file_location('forge_study_viewport',path)
+        guard=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
+        guard.install(host)
     study = host.cfg['camera_study']
     root = plain(study['fixture'])
     confirm(all(file_sha(plain(root / name)) == pin for name, pin in PINS.items()), 'INPUT_PIN_DRIFT')
@@ -83,6 +92,25 @@ def observe_view(host):
             return False
     host.view_observer = Observer()
     QtWidgets.QApplication.instance().installEventFilter(host.view_observer)
+
+
+def send_fixture_wheel(host):
+    from PySide6 import QtCore, QtGui, QtWidgets
+    import maya.cmds as cmds
+    from maya.OpenMayaUI import M3dView
+    from shiboken6 import wrapInstance
+    panels=[p for p in cmds.getPanel(visiblePanels=True) if cmds.getPanel(typeOf=p)=='modelPanel'
+            and cmds.modelPanel(p,q=True,camera=True) in ('persp','perspShape','|persp','|persp|perspShape')]
+    confirm(len(panels)==1,'SINGLE_VISIBLE_PERSPECTIVE_REQUIRED')
+    view=M3dView()
+    M3dView.getM3dViewFromModelPanel(panels[0],view)
+    widget=wrapInstance(int(view.widget()),QtWidgets.QWidget)
+    confirm(widget.inherits('QmayaGLWidget') and widget.isVisible(),'OWNED_VISIBLE_GL_WIDGET_REQUIRED')
+    pos=widget.rect().center()
+    event=QtGui.QWheelEvent(QtCore.QPointF(pos),QtCore.QPointF(widget.mapToGlobal(pos)),QtCore.QPoint(),
+                            QtCore.QPoint(0,120),QtCore.Qt.NoButton,QtCore.Qt.NoModifier,QtCore.Qt.NoScrollPhase,False)
+    QtWidgets.QApplication.sendEvent(widget,event)
+    host.log('test_wheel_sent',arm=host.cfg['camera_study']['arm'],angle_y=120,utc_ns=time.time_ns())
 
 
 class PlainCamera(StableHost):
@@ -137,9 +165,20 @@ class PlainCamera(StableHost):
                 save_sample(self,'preservation-before.json',data)
                 self.t0=time.monotonic()
                 self.additional=0
+                self.wheel_steps=0
                 self.phase='WINDOW'
                 return
             elapsed=now-self.t0
+            arm=self.cfg['camera_study']['arm']
+            if arm.startswith('wheel-') and self.wheel_steps<4 and elapsed >= (1,1.5,2,2.5)[self.wheel_steps]:
+                if self.wheel_steps%2==0:
+                    send_fixture_wheel(self)
+                else:
+                    data=self.oracle()
+                    save_sample(self,f'window-wheel-{self.wheel_steps//2+1}.json',data)
+                    if arm=='wheel-guarded':
+                        confirm(data==self.initial,'PRESERVATION_FAILED')
+                self.wheel_steps+=1
             if elapsed >= WINDOW_SECONDS:
                 final=self.oracle()
                 save_sample(self,'preservation-after.json',final)
@@ -163,7 +202,7 @@ def start(request):
     def begin():
         global _host
         arm=json.loads(Path(request).read_bytes())['camera_study']['arm']
-        if arm in ('idle','snapshot'):
+        if arm in ('idle','snapshot','wheel-open','wheel-guarded'):
             _host=PlainCamera(request)
         else:
             from forge_camera_connected import ConnectedCamera

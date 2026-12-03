@@ -56,7 +56,7 @@ def spawn_worker(stage, out, log):
                             creationflags=subprocess.DETACHED_PROCESS)
 
 
-def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None):
+def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None, qualification_viewport=False):
     from forge_process_witness import Witness, process_table
     out.mkdir(parents=True, exist_ok=False)
     peers=sorted(pid for pid,(_,name) in process_table().items() if name.casefold()=='maya.exe')
@@ -65,12 +65,12 @@ def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None):
         if any(Path(p.image).name.casefold()!='maya.exe' for p in witness.peers):
             raise RuntimeError('PEER_IDENTITY_CHANGED_BEFORE_PREFLIGHT')
         peer_listeners=listeners(peers)
-        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study)
+        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study,qualification_viewport)
     finally:
         witness.close()
 
 
-def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study=None):
+def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study=None,qualification_viewport=False):
     proof = probe(stage, out / "pre-gui")
     save(out / "pre-gui.json", proof)
     v1 = mode.startswith("v1")
@@ -115,6 +115,8 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
             stage_service(p04_source, out / "p04-copy")
     if camera_study is not None:
         cfg["camera_study"] = camera_study
+    if qualification_viewport:
+        cfg["qualification_viewport"] = True
     save(out / "request.json", cfg)
     module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui",
               "stdio": "p035.stdio_ui", "admit": "p036.ui", "complex": "p038.ui",

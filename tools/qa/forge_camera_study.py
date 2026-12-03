@@ -12,7 +12,7 @@ ROOT=TOOLS.parent
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('arm',choices=('idle','snapshot','connected','read','reconnect'))
+    parser.add_argument('arm',choices=('idle','snapshot','connected','read','reconnect','wheel-open','wheel-guarded'))
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--fixture',type=Path,required=True)
     parser.add_argument('--stage',type=Path,required=True)
@@ -45,8 +45,9 @@ def main():
     check_install(stage,bridge,service)
     settings=dict(arm=args.arm,fixture=str(fixture),launcher_pin=check_runtime(ROOT),
                   edition='054721b' if args.baseline_receipt else 'instrumented')
-    mode='queue' if args.arm in ('idle','snapshot') else 'v1-session'
-    return run(stage,plain(args.output),bridge,mode,service,camera_study=settings)
+    mode='queue' if args.arm in ('idle','snapshot','wheel-open','wheel-guarded') else 'v1-session'
+    return run(stage,plain(args.output),bridge,mode,service,camera_study=settings,
+               qualification_viewport=args.arm!='wheel-open')
 
 
 BASE_MANIFEST = 'e9f9a1772e56b23d86fed2e02046a2cc980b6650960af80e28bae932c6e915ad'

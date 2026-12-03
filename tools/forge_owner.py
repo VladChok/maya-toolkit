@@ -23,7 +23,7 @@ from forge_client_builds import BASELINE, PROFILES, OLLAMA_VERSIONS, builds, ins
 from forge_t3_cases import PROMPTS
 
 BASE='054721b6c4a20f3663315f78d25ec3d9f25cea3a'
-BASE_RUNTIME_SHA='98097dbfb530ef0ba7e19d58ef2fb68124e099288cfe4693c702e55ccc0ba916'
+BASE_RUNTIME_SHA='d8c3a4e06c47a9c5419f772e5bdac4263de37c4b08c9a6b7366aedc4db0724ed'
 WORK=Path(os.environ.get('USERPROFILE',''))/'Documents/Codex/forge-v1-owner'
 
 
@@ -111,6 +111,7 @@ def main():
     p.add_argument('--session',type=Path,help='Specific session, or destination for a new start')
     p.add_argument('--root',type=Path,default=WORK)
     p.add_argument('--stage',type=Path)
+    p.add_argument('--qa-viewport',action='store_true',help='Consume wheel events in the disposable automated QA viewport.')
     p.add_argument('--client-profile', choices=PROFILES, default=BASELINE,
                    help='Installed binary pins for preflight, accept, t3, t3-test or grant-model.')
     p.add_argument('--scenario',choices=tuple(PROMPTS),help='Run one expanded local T3 acceptance case, A through E.')
@@ -148,7 +149,7 @@ def main():
         os.replace(pending,pointer)
         print('Disposable Maya session: '+str(folder),flush=True)
         print('In another terminal run Start-FORGE-V1.cmd accept, t3 or t3-test on this fresh host. For manual Codex use grant-model.',flush=True)
-        result=run(stage,folder,bridge,'v1-session',companion)
+        result=run(stage,folder,bridge,'v1-session',companion,qualification_viewport=args.qa_viewport)
         save_new(folder/'owner-pins.json',dict(base=BASE,runtime_sha256=runtime_pin,installed=pins))
         return result
     folder=plain(args.session or Path(json.loads(pointer.read_bytes())['session'])).resolve()
