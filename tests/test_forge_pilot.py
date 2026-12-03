@@ -1,10 +1,12 @@
 """Pilot layout policy, reviewed-kit integrity and reversible removal."""
 import json
 import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -50,3 +52,18 @@ class PilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'BOOTSTRAP_CHANGED'):base.identity(self.root)
         receipt=self.folder/'invalid.json';receipt.write_text('{}')
         with self.assertRaisesRegex(ValueError,'RESTORE_TARGET_OR_PIN'):setup.restore(self.root,receipt,'f'*64,False)
+
+    def test_extracted_kit_and_isolated_python_rollback(self):
+        from forge_p02_pack import build
+        secured=self.folder/'private'
+        setup.private_directory(secured)
+        root=secured/'FORGE-PILOT-STAGE/apps/FORGE'
+        root.parent.mkdir(parents=True)
+        kit=self.folder/'pilot.zip'
+        result=build('HEAD','2.1.0-rc.91',kit,pilot=True)
+        bootstrap=self.folder/'bootstrap'
+        with zipfile.ZipFile(kit) as z:z.extractall(bootstrap)
+        subprocess.check_output([sys.executable,'-I','-B',str(bootstrap/'forge_pilot_setup.py'),'install','--root',str(root),
+                                 '--kit',str(kit),'--sha256',result['sha256']])
+        output=subprocess.check_output([sys.executable,'-I','-B',str(root/'forge_installation.py'),'--root',str(root),'rollback'])
+        self.assertIsNone(json.loads(output)['active'])
