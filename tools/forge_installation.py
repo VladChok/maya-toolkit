@@ -114,6 +114,10 @@ def lifecycle(root):
     from contextlib import nullcontext
     guard=nullcontext()
     if pilot_root(root):
+        identity(root)
+        # -I omits the script directory. Resolve the lock from the verified
+        # bootstrap even when rollback runs before an edition is imported.
+        sys.path.insert(0,str(root))
         from forge_pilot_setup import site_lock
         guard=site_lock(root)
     with guard:
