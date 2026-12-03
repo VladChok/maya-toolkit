@@ -50,10 +50,10 @@ def primary_runner(root, bridge, service, profile, policy):
 
 def trial_document(directory, name=None):
     """Return the exact eligible spelling, or no document on ambiguous input."""
-    import maya.cmds as cmds
+    from maya.OpenMaya import MFileIO
     try:
         if name is None:
-            name=cmds.file(query=True,sceneName=True)
+            name=MFileIO.currentFile()
         if name and Path(name).is_absolute():
             path=base.plain(name)
             if path.is_relative_to(directory) and path.suffix.lower() in (".ma",".mb") and path.is_file():
@@ -193,9 +193,14 @@ class RegisteredAuthority(LiveRead):
 
 
 class Extension:
+    @staticmethod
+    def callback_api():
+        from maya.api import OpenMaya
+        return OpenMaya
+
     def __init__(self, root, *, show=True):
         import adapter
-        import maya.api.OpenMaya as om
+        om=self.callback_api()
         import mesh_scout_maya as bridge
         require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
         self.root, self.bridge = base.plain(root), bridge
@@ -356,7 +361,7 @@ class Extension:
             self.host.tick(self.read_count)
             self.host.publish_on_main_thread(self.validate_document)
         self.release_closed()
-        if self.window:self.render()
+        if self.window and not self.saving and not self.open_depth:self.render()
 
     def show(self):
         import maya.cmds as cmds
@@ -390,7 +395,7 @@ class Extension:
             self.last_display=display
 
     def remove(self):
-        import maya.api.OpenMaya as om
+        om=self.callback_api()
         import maya.cmds as cmds
         require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
         with self.host.lock:

@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 import secrets
 import statistics
 import subprocess
@@ -15,13 +16,17 @@ from uuid import uuid4
 
 def gui_worker():
     import maya.cmds as cmds
+    import faulthandler
     import traceback
     room=Path(os.environ["FORGE_PRIVATE_DOCUMENT_TRIAL"])
     assert room.name.startswith("FORGE-P042-compat-") and Path(cmds.internalVar(userAppDir=True))==room/"profile"
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from p042_bridge import worker,write
     try:
-        worker(room,document_trial=True)
+        with (room/"python-fault.log").open("w") as diag:
+            faulthandler.enable(diag)
+            try:worker(room,document_trial=True)
+            finally:faulthandler.disable()
     except BaseException as exc:
         (room/"trial-error.txt").write_text(traceback.format_exc(),encoding="utf-8")
         write(room/"result.json",dict(status="HOLD",reason=str(exc)[:180]))
@@ -32,7 +37,6 @@ def gui_worker():
 def exercise(arena,install,stock,bridge,service,fresh_import):
     import maya.cmds as cmds
     from maya.api import OpenMaya as om
-    from maya import utils
     from PySide6 import QtCore
     import mesh_scout_recovery
     from forge_installation import read
@@ -44,19 +48,22 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
     assert Path(cmds.internalVar(userAppDir=True))==arena/"profile" and not cmds.about(batch=True)
     def safe():
         if (arena/"abort").exists():raise RuntimeError("PROTECTED_ENVIRONMENT_HOLD")
+    def mark(name):
+        with (arena/"trial-progress.txt").open("a",encoding="utf8") as f:f.write(name+"\n")
     def pump(seconds):
         end=time.monotonic()+seconds
         while time.monotonic()<end:
             safe()
             QtCore.QCoreApplication.processEvents()
-            utils.processIdleEvents()
             time.sleep(.008)
     def saved(path):
         safe()
+        mark("rename "+path.name)
         cmds.file(rename=str(path))
+        mark("save "+path.name)
         cmds.file(save=True,type="mayaAscii",force=True)
     scene=arena/"workspace/approved.ma"
-    saved(scene)
+    cmds.file(new=True,force=True)
     item=cmds.polyCube(name="FORGE_P045_fixture")[0]
     cmds.select(item)
     saved(scene)
@@ -117,7 +124,8 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
     timer_api.addTimerCallback=track_timer
     message_api=Mock(wraps=om.MMessage)
     message_api.removeCallback=track_removal
-    with patch.object(om,"MTimerMessage",timer_api),patch.object(om,"MMessage",message_api):
+    native_api=SimpleNamespace(MTimerMessage=timer_api,MMessage=message_api,MSceneMessage=om.MSceneMessage,MEventMessage=om.MEventMessage)
+    with patch.object(extension.Extension,"callback_api",return_value=native_api):
         # Partial registration after real timer/scene callbacks have been installed.
         with patch.object(extension.Extension,"show",side_effect=RuntimeError("fixture initialization interruption")):
             try:extension.enable(install)
@@ -154,7 +162,8 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
             cases.extend(["same_path_save","bounded_publication_once","owner_revoke"])
             for name,phase in (("rename_without_save","QUEUED"),("same_folder_save_as","READY"),
                                ("outside_save_as","READY"),("same_path_reopen","QUEUED"),("new_unsaved","QUEUED")):
-                if name!="rename_without_save":cmds.file(str(scene),open=True,force=True)
+                mark(name)
+                if Path(cmds.file(q=True,sceneName=True))!=scene:cmds.file(str(scene),open=True,force=True,executeScriptNodes=False)
                 ctx=grant(ext)
                 rid=str(uuid4())
                 assert command(ctx,"submit",rid)["state"]=="QUEUED"
@@ -171,7 +180,7 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
                     cmds.file(rename=str(scene))
                 elif name=="same_folder_save_as":saved(arena/"workspace/saved-as.ma")
                 elif name=="outside_save_as":saved(arena/"imports/outside.ma")
-                elif name=="same_path_reopen":cmds.file(str(scene),open=True,force=True)
+                elif name=="same_path_reopen":cmds.file(str(scene),open=True,force=True,executeScriptNodes=False)
                 else:cmds.file(new=True,force=True)
                 closure(ext,ctx,"DOCUMENT_REPLACED")
                 if name=="same_folder_save_as":
@@ -179,7 +188,8 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
                     except Refused:pass
                     else:raise AssertionError("unpublished take survived Save As")
                 cases.append(name)
-        cmds.file(str(scene),open=True,force=True)
+        mark("UI dismissal with pending read")
+        cmds.file(str(scene),open=True,force=True,executeScriptNodes=False)
         ctx=grant(ext)
         nreads=[]
         with patch.object(ext,"read_count",side_effect=lambda:nreads.append(True)):
