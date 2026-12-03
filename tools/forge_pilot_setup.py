@@ -124,6 +124,8 @@ SYSTEM_OWNERS={'S-1-5-18','S-1-5-32-544',
 
 def classify_acl(path,row,me,role):
     trusted=SYSTEM_OWNERS|{me}
+    owner_trusted=row['owner'] in trusted
+    if owner_trusted:trusted.add('S-1-3-4')  # OWNER RIGHTS means this object's actual owner
     # A right to create a sibling alone cannot rename an existing ancestor.
     # DELETE, WRITE_DAC, WRITE_OWNER, DELETE_CHILD and attribute writes can
     # compromise the path. For the install parent, also reject child creation.
@@ -135,8 +137,8 @@ def classify_acl(path,row,me,role):
     writers=[dict(sid=v['sid'],mask=v['rights']&mask) for v in outsiders if v['rights']&mask]
     private=role in ('root','bootstrap')
     known=all(v['type'] in ('AccessAllowed','AccessDenied') for v in row['rules'])
-    unsafe=(not known or row['null_dacl'] or row['owner'] not in trusted or bool(writers) or (private and bool(outsiders)))
-    return dict(path=str(path),role=role,owner=row['owner'],owner_trusted=row['owner'] in trusted,
+    unsafe=(not known or row['null_dacl'] or not owner_trusted or bool(writers) or (private and bool(outsiders)))
+    return dict(path=str(path),role=role,owner=row['owner'],owner_trusted=owner_trusted,
                 null_dacl=row['null_dacl'],untrusted_write_grants=writers,untrusted_allow_count=len(outsiders),
                 safe=not unsafe)
 

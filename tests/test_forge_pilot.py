@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
-import zipfile
+import uuid
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -19,8 +19,16 @@ import forge_pilot_setup as setup
 
 @unittest.skipUnless(os.name=='nt','Windows pilot')
 class PilotTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        parent=base.local_pilot().parent
+        cls.private=base.plain(parent/('forge-p031-qa-'+uuid.uuid4().hex))
+        assert cls.private.parent==parent and not cls.private.exists()
+        setup.private_directory(cls.private)
+        cls.addClassCleanup(shutil.rmtree,cls.private)
+
     def setUp(self):
-        tmp=tempfile.TemporaryDirectory(dir=Path.home())
+        tmp=tempfile.TemporaryDirectory(dir=self.private)
         self.addCleanup(tmp.cleanup)
         self.folder=Path(tmp.name)
         self.root=self.folder/'FORGE-PILOT-STAGE/apps/FORGE'
@@ -62,6 +70,9 @@ class PilotTests(unittest.TestCase):
         self.assertTrue(setup.classify_acl(self.root.parent,{**row,'rules':[]},'me','parent')['safe'])
         self.assertFalse(setup.classify_acl(self.folder,{**row,'owner':'foreign','rules':[]},'me','ancestor')['safe'])
         self.assertFalse(setup.classify_acl(self.folder,{**row,'null_dacl':True,'rules':[]},'me','ancestor')['safe'])
+        owner_rule=[dict(type='AccessAllowed',sid='S-1-3-4',rights=0x40)]
+        for owner,safe in [('me',True),('foreign',False)]:
+            self.assertEqual(setup.classify_acl(self.folder,{**row,'owner':owner,'rules':owner_rule},'me','parent')['safe'],safe)
         marker=type('Metadata',(),{'st_file_attributes':stat.FILE_ATTRIBUTE_REPARSE_POINT})()
         with patch.object(Path,'lstat',return_value=marker),patch.object(Path,'is_symlink',return_value=False):
             with self.assertRaisesRegex(ValueError,'LINK_DENIED'):base.plain(self.root)
