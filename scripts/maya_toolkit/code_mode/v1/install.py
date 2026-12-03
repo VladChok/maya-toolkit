@@ -140,7 +140,7 @@ def install(profile, bridge_source, p04_source, version=VERSION):
             if version == VERSION:
                 for name, folder in (('mesh_scout_maya.py',bridge), ('server.py',candidate/'p04-copy')):
                     patch = Path(__file__).with_name('patches')/(name+'.patch')
-                    subprocess.run(['git','-c','core.autocrlf=false','apply','--recount','--whitespace=nowarn',
+                    subprocess.run(['git','-c','core.longpaths=true','-c','core.autocrlf=false','apply','--recount','--whitespace=nowarn',
                                     str(patch.resolve())], cwd=folder, check=True, capture_output=True)
                     require(file_sha(folder/name) == PINS[name], 'HOST_INCOMPATIBLE')
                     pins[name]['v1'] = PINS[name]
