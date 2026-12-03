@@ -161,7 +161,7 @@ def main():
     root_for(folder/'profile')
     if args.action=='claude-check':
         from forge_claude_check import run as claude_check
-        claude_check(folder)
+        claude_check(folder,profile=args.client_profile)
         return 0
     if args.action=='accept':
         accept(folder,build=builds(args.client_profile)['codex'])
