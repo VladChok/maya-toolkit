@@ -48,9 +48,13 @@ class LiveRead:
         self.document = str(uuid4())
         self.revision = 0
         self.recent_pairs = deque(maxlen=128)
+        self.closed = deque(maxlen=32)
         self._clear()
 
-    def _clear(self):
+    def _clear(self, reason=None):
+        if reason and self.pair:
+            # Private host diagnostics only. The wire schema never exposes this journal.
+            self.closed.append((self.clock(), reason))
         self.pair = None
         self.grant = None
         self.rows = {}
@@ -59,8 +63,13 @@ class LiveRead:
 
     def _sweep(self):
         now = self.clock()
-        if self.pair and (now >= self.loss or now >= self.hard or not self.bridge_current()):
-            self._clear()
+        if self.pair:
+            if now >= self.hard:
+                self._clear('ABSOLUTE_EXPIRY' if self.grant else 'CONFIRMATION_EXPIRED')
+            elif now >= self.loss:
+                self._clear('HEARTBEAT_LOST')
+            elif not self.bridge_current():
+                self._clear('BRIDGE_CHANGED')
         if self.pending:
             row = self.rows[self.pending]
             if now >= row['deadline']:
@@ -91,7 +100,7 @@ class LiveRead:
                 if action == 'heartbeat':
                     self.loss = self.clock() + LOSS
                 elif action == 'detach':
-                    self._clear()
+                    self._clear('PANEL_DETACH')
                 else:
                     raise Refused('ACTION')
             return self._metadata()
@@ -115,11 +124,11 @@ class LiveRead:
 
     def revoke_in_maya(self):
         with self.lock:
-            self._clear()
+            self._clear('MAYA_REVOKE')
 
     def replace_document(self, ready):
         with self.lock:
-            self._clear()
+            self._clear('DOCUMENT_REPLACED')
             self.document = str(uuid4()) if ready else None
             self.revision = 0
 

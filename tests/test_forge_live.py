@@ -4,6 +4,8 @@ import threading
 import unittest
 import io
 import json
+import tempfile
+from unittest.mock import patch
 from email.message import Message
 from types import SimpleNamespace
 from uuid import uuid4
@@ -177,3 +179,62 @@ class LiveContract(unittest.TestCase):
         other.confirm_in_maya(pair)
         self.arm(); self.panel('detach')
         self.assertEqual(other.metadata()['state'],'READ_ONLY')
+
+    def test_close_journal_has_fixed_reasons_and_no_credentials(self):
+        for _ in range(40):
+            self.pair=str(uuid4())
+            self.arm()
+            self.host.revoke_in_maya()
+        self.assertEqual(list(self.host.closed),[(0,'MAYA_REVOKE')]*32)
+        self.pair=str(uuid4())
+        self.arm()
+        self.now=LOSS
+        self.assertEqual(self.host.metadata(),dict(state='DISCONNECTED',pair=None,grant=None))
+        self.assertEqual(self.host.closed[-1],(LOSS,'HEARTBEAT_LOST'))
+
+    def test_transport_reply_after_take_and_owner_revoke(self):
+        self.arm()
+        self.request('submit')
+        self.host.tick(lambda:3)
+        body=json.dumps(dict(action='take',id=self.rid,pair=self.pair,grant=self.grant,target=self.target)).encode()
+        headers=Message()
+        for key,value in [('Host','127.0.0.1:32001'),('Content-Type','application/json'),
+                          ('Content-Length',str(len(body))),('Authorization','FORGE-Live '+self.client_key)]:
+            headers[key]=value
+        observed=[]
+        def reply(status,result):
+            self.host.revoke_in_maya()
+            with self.assertRaisesRegex(Refused,'CLIENT_AUTH'):
+                self.request('take')
+            observed.append((status,result))
+        h=SimpleNamespace(command='POST',path=PREFIX+'client',rfile=io.BytesIO(body),headers=headers,reply=reply)
+        dispatch(h,self.host,32001,json.loads)
+        self.assertEqual(observed,[(200,dict(state='DELIVERED',id=self.rid,summary={'selection_count':3}))])
+
+    def test_private_credential_cleanup_needs_definitive_refusal_on_same_peer(self):
+        from forge_live import panel
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def config(peer,key):
+                pair=str(uuid4())
+                folder=root/('connection-'+pair)
+                folder.mkdir()
+                path=folder/'reader.private.json'
+                path.write_text(json.dumps(dict(pair=pair,grant=str(uuid4()),secret=key,peer=peer)))
+                return path
+            target={'target':self.target,'port':23456}
+            live=config(target,'1'*64)
+            stale=config(target,'2'*64)
+            foreign=config({'target':{},'port':23455},'3'*64)
+            uncertain=config(target,'4'*64)
+            def status(peer,role,key,request):
+                self.assertEqual((target,'client','status'),(peer,role,request['action']))
+                if key=='2'*64:raise Refused('CLIENT_AUTH')
+                if key=='4'*64:raise TimeoutError()
+                self.assertEqual(key,'1'*64)
+                return {'state':'UNKNOWN'}
+            with patch.object(panel,'send',side_effect=status):
+                self.assertEqual(panel.reconcile(root,target),1)
+                self.assertEqual(panel.reconcile(root,target),0)
+            self.assertFalse(stale.exists())
+            self.assertTrue(all(f.exists() for f in (live,foreign,uncertain)))

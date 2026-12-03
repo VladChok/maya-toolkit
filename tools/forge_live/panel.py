@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from itertools import islice
 import secrets
 import sys
 import time
@@ -9,7 +10,7 @@ from uuid import uuid4
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
-from forge_live.authority import ABI, HEARTBEAT, digest, require
+from forge_live.authority import ABI, HEARTBEAT, Refused, digest, require, uuid_text
 from forge_live.client import send
 from forge_live.windows import image_id, owns_socket
 from forge_installation import local_pilot, plain, site_record
@@ -29,8 +30,38 @@ def select(room,pid):
     return peer
 
 
+def reconcile(room,peer):
+    """Collect only immutable credentials explicitly rejected on this same instance."""
+    removed=0
+    for path in islice(room.glob('connection-*/reader.private.json'),128):
+        try:
+            plain(path)
+            if not path.is_file() or path.stat().st_size>4096:
+                continue
+            raw=path.read_bytes()
+            cfg=json.loads(raw)
+            if (type(cfg) is not dict or cfg.get('peer')!=peer or not uuid_text(cfg.get('pair')) or not uuid_text(cfg.get('grant'))
+                    or path.parent.name!='connection-'+cfg['pair']):
+                continue
+            digest(cfg['secret'])
+            send(peer,'client',cfg['secret'],dict(action='status',pair=cfg['pair'],grant=cfg['grant'],id=str(uuid4())))
+        except Refused as exc:
+            if str(exc)=='CLIENT_AUTH':
+                try:
+                    if path.read_bytes()==raw:
+                        path.unlink()
+                        removed+=1
+                except FileNotFoundError:
+                    pass  # A simultaneous clean disconnect already removed this file.
+        except (OSError,ValueError,KeyError,TypeError):
+            continue
+    return removed
+
+
 def run(room,pid):
     peer=select(room,pid)
+    cleaned=reconcile(room,peer)
+    started=time.monotonic_ns()
     pair=str(uuid4())
     secret=secrets.token_hex(32)
     panel_key=(room/'panel.private').read_text(encoding='ascii')
@@ -56,11 +87,15 @@ def run(room,pid):
         reply=command('detach')
         require(reply['state']=='DISCONNECTED','DETACH_ACK')
         final='DETACHED'
-    except (OSError,ValueError):
+    except (OSError,ValueError) as exc:
         final='UNKNOWN_OR_REVOKED'
+        reason=str(exc) if isinstance(exc,Refused) and str(exc) in ('STALE_PAIR','TARGET','PEER_IDENTITY','LISTENER_IDENTITY') else 'UNCONFIRMED'
     finally:
         (run_dir/'reader.private.json').unlink(missing_ok=True)
-        (run_dir/'closed.json').write_text(json.dumps(dict(state=locals().get('final','UNKNOWN'))))
+        (run_dir/'closed.json').write_text(json.dumps(dict(state=locals().get('final','UNKNOWN'),
+               reason=locals().get('reason',locals().get('final','UNKNOWN')),started_ns=started,
+               ended_ns=time.monotonic_ns(),prior_credentials_removed=cleaned,
+               reader_removed=not (run_dir/'reader.private.json').exists())))
         print(locals().get('final','UNKNOWN'),flush=True)
 
 

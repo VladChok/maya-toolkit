@@ -38,13 +38,15 @@ def legacy_job(peer, origin, key):
     return 'RECEIVING_TO_CANCELLED'
 
 
-def codex_read(directory,config):
+def codex_read(directory,config,request_id=None):
     process=CodexClient(directory,REPO/'tools/forge_live/mcp_entry.py',build=builds(STABILITY)['codex'],
                         stdio_args=['-I','-B',str(REPO/'tools/forge_live/mcp_entry.py'),str(config)])
     try:
         tools=process.connect(directory,required_tools=('forge_inspect',))
         assert {t['name'] for t in tools}=={'forge_inspect'}
-        result=json.loads(process.call(dict(name='forge_inspect',arguments={**ARGS,'request_id':str(uuid4())})))
+        rid=request_id or str(uuid4())
+        result=json.loads(process.call(dict(name='forge_inspect',arguments={**ARGS,'request_id':rid})))
+        assert result['id']==rid
         return dict(version=process.version,tool='forge_inspect',state=result['state'],
                     summary_fields=list(result['summary']),selection_count=result['summary']['selection_count'])
     finally:process.close()
