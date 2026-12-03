@@ -11,7 +11,6 @@ def start(room):
     from maya import OpenMayaUI
     from PySide6 import QtCore,QtWidgets
     from shiboken6 import wrapInstance
-    from PIL import ImageGrab
     assert not cmds.about(batch=True) and room.name.startswith("FORGE-P042-compat-")
     profile=Path(cmds.internalVar(userAppDir=True)).resolve()
     assert profile==room/"profile"==Path(os.environ["MAYA_APP_DIR"]) and not cmds.file(query=True,sceneName=True)
@@ -31,7 +30,7 @@ def start(room):
     for folder,key in ((room/"profile/scripts","receiver_pins"),(room/"runtime","runtime_pins")):
         assert all(sha(folder/name)==pin for name,pin in info[key].items())
     cfg=json.loads((room/"host.json").read_bytes())
-    assert Path(cfg["dependencies"])==Path(os.environ["PYTHONPATH"])
+    assert Path(cfg["dependencies"]) in [Path(p) for p in os.environ["PYTHONPATH"].split(os.pathsep) if p]
     bridge.PORT,bridge.PAIR,bridge.ORIGINALS=0,room/"owner-pair.private",room/"imports"
     write(bridge.PAIR,dict(origin="chrome-extension://"+"a"*32,token=secrets.token_hex(32)))
     bridge.start(show_ui=False)
@@ -48,6 +47,8 @@ def start(room):
     cmds.file(save=True,type="mayaAscii")
     saved=sha(scene)
     ext=enable(root)
+    from PIL import ImageGrab
+    assert Path(ImageGrab.__file__).parent==Path(cfg["dependencies"])/"PIL"
     owner=wrapInstance(int(OpenMayaUI.MQtUtil.findWindow(ext.window)),QtWidgets.QWidget)
     hwnd=int(owner.winId())
     def photo(label):
