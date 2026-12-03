@@ -33,6 +33,10 @@ class OperatorHost(FixtureHost):
         require(self.supervised() and tuple(ops)==('scene.inspect',), 'P02_READ_ONLY')
         return super().issue(ops)
 
+    def configure_host(self,before_bind,bound_port):
+        super().configure_host(before_bind,bound_port)
+        self.save('p02-ready.json',dict(pid=os.getpid(),session_id=self.session,scope='scene.inspect'))
+
     def oracle(self):
         snapshot=super().oracle()
         if self.phase=='WIRE' and snapshot!=self.initial:

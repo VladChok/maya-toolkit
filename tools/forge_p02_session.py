@@ -64,13 +64,14 @@ def view(folder):
         op=read(folder/'operation.json')
         if op['state'] in ('PENDING','UNKNOWN'):
             return dict(state='HOLD',operation=op,reason='OPERATOR_ACK_UNCONFIRMED')
-    if not (native/'host-identity.json').is_file() or not (native/'p04-port.json').is_file():
+    if not (native/'p02-ready.json').is_file():
         return dict(state='STARTING')
     host=read(native/'host-identity.json')
+    ready=read(native/'p02-ready.json')
     if (native/'ui-result.json').exists():
         ui=read(native/'ui-result.json')
         return dict(state='STOPPING' if ui['status']=='PASS' else 'HOLD',host=host,reason=ui.get('error'))
-    check(live(host) and read(native/'GO.json')=={'child_pid':host['pid']} and
+    check(ready['pid']==host['pid'] and ready['scope']=='scene.inspect' and live(host) and read(native/'GO.json')=={'child_pid':host['pid']} and
           read(native/'p04-port.json')['pid']==host['pid'],'HOST_IDENTITY_UNCONFIRMED')
     grant=plain(native/'codex-grant.private')
     if grant.is_file():
@@ -78,7 +79,7 @@ def view(folder):
         binding=read(folder/'grant.json')
         check(binding['id']==principal,'GRANT_BINDING_CHANGED')
         return dict(state='READ_ONLY',host=host,client=binding['client'],grant=principal)
-    return dict(state='DISCONNECTED',host=host)
+    return dict(state='DISCONNECTED',host=host,native_session=ready['session_id'])
 
 
 def launch(root,target,args):
@@ -137,8 +138,8 @@ def bound_client(folder, client, grant=None):
     check(state['state']=='READ_ONLY' and state['client']==client and (grant is None or state['grant']==grant),
           'READ_GRANT_REQUIRED')
     conn=SessionClient(folder/'native')
-    check(conn.principal.client_id==state['grant'] and conn.available() and
-          conn.health()['operations']==['scene.inspect'],'READ_BINDING_UNCONFIRMED')
+    check(conn.principal.client_id==state['grant'] and conn.available() and conn.principal.session_id==
+          read(folder/'native/p02-ready.json')['session_id'] and conn.health()['operations']==['scene.inspect'],'READ_BINDING_UNCONFIRMED')
     return conn
 
 

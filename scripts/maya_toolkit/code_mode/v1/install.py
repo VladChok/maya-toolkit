@@ -76,6 +76,13 @@ def exclusive(profile):
 
 
 def file_map(folder):
+    # Autodesk's embedded Python 3.11 silently omits long unprefixed names
+    # during rglob on Windows. Enumerate and hash those files using Win32's
+    # extended path form; manifest keys stay relative and unchanged.
+    folder=plain(folder)
+    if os.name=='nt' and not str(folder).startswith('\\\\?\\'):
+        name=str(folder)
+        folder=Path('\\\\?\\UNC\\'+name[2:] if name.startswith('\\\\') else '\\\\?\\'+name)
     files = {}
     for path in folder.rglob('*'):
         plain(path)

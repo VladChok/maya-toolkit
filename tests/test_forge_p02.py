@@ -62,6 +62,18 @@ class InstallationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'PAYLOAD_CHANGED'): install.update(self.root,*b)
         self.assertEqual(install.read(self.root/'state.json'),first)
 
+    def test_full_manifest_includes_long_windows_path(self):
+        sys.path.insert(0,str(ROOT/'scripts'))
+        from maya_toolkit.code_mode.v1.install import file_map
+        base=self.path/'payload'
+        old=base
+        while len(str(old))<270:
+            old=old/'private-session-components'
+        old.mkdir(parents=True)
+        sample=old/'expected.patch'
+        sample.write_bytes(b'original')
+        self.assertEqual(file_map(base),{sample.relative_to(base).as_posix():install.sha(sample)})
+
     def test_losing_sole_controller_handle_preserves_the_synthetic_child(self):
         # Both processes are created by this test. The child exits on our pipe EOF.
         script="""import json,os,subprocess,sys

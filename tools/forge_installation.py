@@ -170,7 +170,11 @@ def update(root, package, expected):
             check(set(names)==set(info['files'])|{'manifest.json'},'PACKAGE_INVENTORY')
             target=dict(version=info['version'],manifest=hashlib.sha256(raw).hexdigest())
             dest=plain(root/'releases'/info['version'])
-            if not dest.exists():
+            if dest.exists():
+                for name,pin in info['files'].items():
+                    with z.open(name) as member:
+                        check(hashlib.file_digest(member,'sha256').hexdigest()==pin,'PACKAGE_PAYLOAD_CHANGED')
+            else:
                 staging=plain(root/'releases'/('staging-'+uuid.uuid4().hex))
                 staging.mkdir()
                 for name in names:
