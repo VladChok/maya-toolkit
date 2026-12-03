@@ -93,6 +93,101 @@
             "type": "string"
           }
         },
+        "integrated_feature": {
+          "type": "object",
+          "required": [
+            "parent_tool_id",
+            "parent_system",
+            "description",
+            "platform",
+            "production_status",
+            "qa_status",
+            "lifecycle",
+            "active_release",
+            "update_channel",
+            "type",
+            "default_state",
+            "operations",
+            "published_commit",
+            "rollback"
+          ],
+          "properties": {
+            "parent_tool_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "parent_system": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform": {
+              "type": "string",
+              "minLength": 1
+            },
+            "production_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "qa_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lifecycle": {
+              "type": "string",
+              "minLength": 1
+            },
+            "active_release": {
+              "type": "string",
+              "minLength": 1
+            },
+            "update_channel": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "const": "INTEGRATED_SYSTEM_FEATURE"
+            },
+            "default_state": {
+              "enum": [
+                "ON",
+                "OFF"
+              ]
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "published_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "rollback": {
+              "type": "object",
+              "required": [
+                "supported",
+                "release"
+              ],
+              "properties": {
+                "supported": {
+                  "const": true
+                },
+                "release": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
         "executable_policy": {
           "const": "DENY_READ_ONLY_INVENTORY"
         },

@@ -3,8 +3,8 @@
 // 705020b2f090e4579eaa608542538298a654b1e5; P1.1 has its own distinct schema.
 export const PINNED_SNAPSHOT = Object.freeze({
   commit: "aeac13c46a00188eb645f8f8ae7ff9aba079fc4c", date: "2026-11-08",
-  catalog: "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
-  sources: "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
+  catalog: "c900c0303843a002f25e36b6535be6394ac5b9117744780aedaf54cd83ac10ac",
+  sources: "a7d47ae90a1f727352e03857273ff6d7dd5e09040e426b77a8c55d54d720f0eb",
   top10: "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b",
 });
 export const CATEGORIES = Object.freeze(["all", "model", "sculpt", "uv", "rig", "anim", "export", "system"]);
@@ -61,7 +61,6 @@ export function validateSnapshot(catalog, ledger, top10) {
   if (catalog.last_checked !== PINNED_SNAPSHOT.date) fail("stale", "Snapshot date differs from the pinned source");
   privacy([catalog, ledger, top10]);
   const entries = array(catalog.entries, "entries"), sources = array(ledger.sources, "sources");
-  if (entries.length !== 99 || sources.length !== 418) fail("counts", "Expected 83 families, 16 ancillary records and 418 sources");
   const sourceById = Object.create(null), byId = Object.create(null);
   for (const s of sources) {
     if (!object(s)) fail("malformed", "Source must be an object");
@@ -73,7 +72,7 @@ export function validateSnapshot(catalog, ledger, top10) {
   for (const e of entries) {
     if (!object(e)) fail("malformed", "Entry must be an object");
     const id = string(e.tool_id, "tool ID");
-    if (!/^[A-Za-z0-9_-]{1,100}$/.test(id) || byId[id]) fail("duplicate", "Invalid or duplicate tool ID");
+    if (!/^[A-Za-z0-9_.-]{1,100}$/.test(id) || byId[id]) fail("duplicate", "Invalid or duplicate tool ID");
     string(e.title, "tool title"); string(e.category, "source category");
     if (!["OWN", "THIRD_PARTY", "STOCK", "UNKNOWN"].includes(e.origin) ||
         !["MAYA_NATIVE", "CROSS_DCC", "EXTERNAL_REFERENCE"].includes(e.applicability)) fail("malformed", "Invalid source axes");
@@ -83,7 +82,12 @@ export function validateSnapshot(catalog, ledger, top10) {
     if (e.count_as_unique_tool) familyCount++;
     const refs = array(e.source_refs, "source references");
     if (!refs.length || new Set(refs).size !== refs.length || refs.some((ref) => !sourceById[ref])) fail("crossref", "Unresolved source reference");
-    if (e.last_checked !== PINNED_SNAPSHOT.date) fail("stale", "Entry is from a different snapshot");
+    if (e.integrated_feature) {
+      if (e.entry_kind !== "INTEGRATION_COMPONENT" || e.integrated_feature.type !== "INTEGRATED_SYSTEM_FEATURE" ||
+          e.installation?.status !== "REPORTED_INSTALLED") fail("policy", "Invalid integrated feature record");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.last_checked) || e.last_checked < PINNED_SNAPSHOT.date)
+        fail("stale", "Integrated feature predates the baseline snapshot");
+    } else if (e.last_checked !== PINNED_SNAPSHOT.date) fail("stale", "Entry is from a different snapshot");
     if (!object(e.approval) || e.approval.status !== "NOT_GRANTED" || e.approval.toolvault_approved !== false ||
         e.executable_policy !== "DENY_READ_ONLY_INVENTORY") fail("policy", "Preview may not grant execution authority");
     if (!object(e.tests) || e.tests.status !== "NOT_RUN" || e.tests.current_runtime !== "NOT_RUN" ||
@@ -99,8 +103,9 @@ export function validateSnapshot(catalog, ledger, top10) {
     if (!object(e.license) || !object(e.entrypoint)) fail("malformed", "Missing rights or entrypoint metadata");
     byId[id] = e;
   }
-  if (familyCount !== 83 || catalog.summary?.catalog_entries !== 99 || catalog.summary?.unique_tool_families !== 83 ||
-      catalog.summary?.non_counted_components_config_and_uncertain_groups !== 16 || catalog.summary?.source_records !== 418)
+  if (catalog.summary?.catalog_entries !== entries.length || catalog.summary?.unique_tool_families !== familyCount ||
+      catalog.summary?.non_counted_components_config_and_uncertain_groups !== entries.length - familyCount ||
+      catalog.summary?.source_records !== sources.length)
     fail("counts", "Snapshot totals disagree");
   for (const [field, summaryKey] of [["origin", "families_by_origin"], ["applicability", "families_by_applicability"], ["installation", "families_by_installation_evidence"]]) {
     const counts = Object.create(null);
@@ -112,7 +117,15 @@ export function validateSnapshot(catalog, ledger, top10) {
     if (!object(claimed) || Object.keys(counts).length !== Object.keys(claimed).length ||
         Object.entries(counts).some(([key, total]) => claimed[key] !== total)) fail("counts", "Family evidence-axis counts disagree");
   }
-  for (const e of entries) if (e.related_entries.some((ref) => !object(ref) || !byId[ref.tool_id])) fail("crossref", "Unresolved related entry");
+  for (const e of entries) {
+    if (e.related_entries.some((ref) => !object(ref) || !byId[ref.tool_id])) fail("crossref", "Unresolved related entry");
+    if (e.integrated_feature) {
+      const parent = byId[e.integrated_feature.parent_tool_id];
+      if (!parent?.count_as_unique_tool || !e.related_entries.some((ref) => ref.tool_id === parent.tool_id && ref.relation === "PART_OF") ||
+          !parent.related_entries.some((ref) => ref.tool_id === e.tool_id && ref.relation === "HAS_INTEGRATED_FEATURE"))
+        fail("crossref", "Unresolved integrated feature parent");
+    }
+  }
   const priorities = array(top10.tools, "Top 10");
   if (priorities.length !== 10 || new Set(priorities.map((p) => p.tool_id)).size !== 10) fail("counts", "Expected ten unique priorities");
   priorities.forEach((p, index) => {
@@ -122,7 +135,7 @@ export function validateSnapshot(catalog, ledger, top10) {
     if (array(p.source_refs, "Top 10 source refs").some((id) => !sourceById[id])) fail("crossref", "Unresolved priority source");
   });
   const rank = Object.fromEntries(priorities.map((p) => [p.tool_id, p.rank]));
-  const categoryCounts = Object.fromEntries(CATEGORIES.map((id) => [id, id === "all" ? 83 : entries.filter((e) => e.count_as_unique_tool && categoryFor(e) === id).length]));
+  const categoryCounts = Object.fromEntries(CATEGORIES.map((id) => [id, id === "all" ? familyCount : entries.filter((e) => e.count_as_unique_tool && categoryFor(e) === id).length]));
   return freeze({ catalog, ledger, top10, entries, sources, byId, sourceById, rank, categoryCounts });
 }
 export async function decodeSnapshot(buffers) {
@@ -152,8 +165,11 @@ export const defaultViewState = () => ({ query: "", category: "all", collection:
 export function selectEntries(model, state = defaultViewState()) {
   const query = String(state.query || "").trim().toLocaleLowerCase();
   const favorites = new Set(state.favorites || []);
+  const includesFeatures = state.collection === "installed" || (state.collection === "all" && query);
   const items = model.entries.filter((e) => {
-    if (state.collection === "ancillary" ? e.count_as_unique_tool : !e.count_as_unique_tool) return false;
+    if (state.collection === "ancillary") {
+      if (e.count_as_unique_tool) return false;
+    } else if (!e.count_as_unique_tool && !(includesFeatures && e.integrated_feature)) return false;
     if (state.collection === "top10" && !model.rank[e.tool_id]) return false;
     if (state.collection === "own" && e.origin !== "OWN") return false;
     if (state.collection === "installed" && !["FILES_PRESENT", "REPORTED_INSTALLED"].includes(e.installation.status)) return false;

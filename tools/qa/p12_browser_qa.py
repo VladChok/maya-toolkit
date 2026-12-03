@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parents[2]
 UI = ROOT / "toolvault" / "preview_p12"
 OPTIONS = None
 EVIDENCE = []
-PINNED_DATA = {"catalog": "d8d179d58bfb9747ffd6a204333887ebbf50741b531220747f3a820460870ea5",
-               "sources": "8828f612176bbd0e9647ff6acaa719d8ea28a086594d5813154f36c0eb51e16e",
+PINNED_DATA = {"catalog": "c900c0303843a002f25e36b6535be6394ac5b9117744780aedaf54cd83ac10ac",
+               "sources": "a7d47ae90a1f727352e03857273ff6d7dd5e09040e426b77a8c55d54d720f0eb",
                "top10": "53456f3b0667df0d036328b81f15d7ad58053cd3df2511dce52578774c3cf43b"}
 ALLOWED = {"/", "/index.html", "/app.js", "/model.js", "/styles.css", "/tokens.css", "/favicon.ico",
            "/assets/engraved-frame.png", "/assets/category-illustrations.png", "/assets/painted-metal.svg",
@@ -102,7 +102,7 @@ class BrowserQA(unittest.TestCase):
         self.load()
         expect(self.page.locator(".tool-card")).to_have_count(83)
         self.assertEqual(self.ids(), self.family_ids)
-        expect(self.page.locator("#snapshot-counts")).to_have_text("83 families + 16 ancillary · 0 execution approvals")
+        expect(self.page.locator("#snapshot-counts")).to_have_text("83 families + 17 ancillary · 0 execution approvals")
         expect(self.page.locator(".category-tile")).to_have_count(8)
         self.assertEqual(sum(int(v) for v in self.page.locator(".category-count").all_text_contents()[1:]), 83)
         expect(self.page.locator("#run-unavailable")).to_be_disabled()
@@ -136,7 +136,7 @@ class BrowserQA(unittest.TestCase):
         expected = {
             "top10": {e["tool_id"] for e in self.top10["tools"]},
             "own": {e["tool_id"] for e in entries if e["count_as_unique_tool"] and e["origin"] == "OWN"},
-            "installed": {e["tool_id"] for e in entries if e["count_as_unique_tool"] and e["installation"]["status"] in ("FILES_PRESENT", "REPORTED_INSTALLED")},
+            "installed": {e["tool_id"] for e in entries if e["count_as_unique_tool"] and e["installation"]["status"] in ("FILES_PRESENT", "REPORTED_INSTALLED")} | {"clear.clean_groups"},
             "external": {e["tool_id"] for e in entries if e["count_as_unique_tool"] and e["applicability"] != "MAYA_NATIVE"},
             "legacy": {e["tool_id"] for e in entries if e["count_as_unique_tool"] and "legacy" in e["category"].lower()},
             "ancillary": {e["tool_id"] for e in entries if not e["count_as_unique_tool"]},
@@ -145,7 +145,7 @@ class BrowserQA(unittest.TestCase):
             self.page.locator("#collection-filter").select_option(name)
             expect(self.page.locator(".tool-card")).to_have_count(len(wanted))
             self.assertEqual(self.ids(), wanted, name)
-        expect(self.page.locator("#result-count")).to_have_text("16 ancillary records")
+        expect(self.page.locator("#result-count")).to_have_text("17 ancillary records")
         self.reset()
         self.page.locator("#origin-filter").select_option("THIRD_PARTY")
         expect(self.page.locator(".tool-card")).to_have_count(27)
@@ -159,6 +159,20 @@ class BrowserQA(unittest.TestCase):
         self.page.locator('[data-category="uv"]').click()
         self.assertIn("MAYA-001", self.ids())
         self.assertNotIn("MAYA-019", self.ids())
+
+    def test_clean_groups_is_one_installed_clear_feature(self):
+        self.load()
+        self.page.locator("#search").fill("clear.clean_groups")
+        expect(self.page.locator(".tool-card")).to_have_count(1)
+        self.assertEqual(self.ids(), {"clear.clean_groups"})
+        self.page.locator("#collection-filter").select_option("installed")
+        expect(self.page.locator(".tool-card")).to_have_count(1)
+        self.page.locator('.card-select[data-tool-id="clear.clean_groups"]').click()
+        expect(self.page.locator("#inspector-id")).to_have_text("clear.clean_groups")
+        expect(self.page.locator("#inspector-content")).to_contain_text("CLEAR Maya (CLEAR-P02)")
+        expect(self.page.locator("#inspector-content")).to_contain_text("PRODUCTION_INSTALLED")
+        expect(self.page.locator("#inspector-content")).to_contain_text("ACCEPT_WITH_LIMITS")
+        expect(self.page.locator("#run-unavailable")).to_be_disabled()
 
     def test_04_session_favorites_do_not_change_permission_or_persist(self):
         self.load()
@@ -430,7 +444,7 @@ class BrowserQA(unittest.TestCase):
                     self.assertEqual(violations, [], (width, height, collection, mode, violations[:10]))
                     checked += self.page.locator(".tool-card").count()
         EVIDENCE.append({"test": "all_actual_title_identity_geometry", "card_layout_samples": checked,
-                         "families": 83, "ancillary": 16, "viewport_count": 4, "layouts": ["grid", "list"]})
+                         "families": 83, "ancillary": 17, "viewport_count": 4, "layouts": ["grid", "list"]})
 
 
 class RecordingResult(unittest.TextTestResult):
