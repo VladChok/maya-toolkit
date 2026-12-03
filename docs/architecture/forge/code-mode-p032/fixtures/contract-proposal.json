@@ -1,0 +1,49 @@
+{
+  "schema": "forge-native-read-proposal/0.1",
+  "status": "DESIGN_ONLY_PRODUCTION_HOLD",
+  "current_wire": "P04 status/inspect/cancel only",
+  "default": "DENY",
+  "operations": [
+    {
+      "name": "scene.summary",
+      "admitted": false,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "name": "geometry.counts",
+      "admitted": false,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "name": "uv.summary",
+      "admitted": false,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "name": "material.summary",
+      "admitted": false,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "name": "diagnostics.status",
+      "admitted": false,
+      "arguments": {},
+      "max_result_bytes": 131072
+    }
+  ],
+  "states": [
+    "ACCEPTED",
+    "QUEUED",
+    "RUNNING",
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "UNKNOWN"
+  ],
+  "autonomous_timer": "NOT_VERIFIED",
+  "native_ui_qa": "NOT_RUN_LICENSE_BLOCKER"
+}

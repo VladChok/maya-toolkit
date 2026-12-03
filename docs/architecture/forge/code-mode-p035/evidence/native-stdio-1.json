@@ -1,0 +1,275 @@
+{
+  "scope": "Owned native Maya P04 for every arm, B and C actual standard MCP stdio processes",
+  "tokenizer": "tiktoken/0.12.0 o200k_base",
+  "context": "HIDDEN_MODEL_CONTEXT_NOT_MEASURED",
+  "samples_per_mode_per_size": 1,
+  "model_api_calls": 0,
+  "rows": [
+    {
+      "latency_ms": 360.0292,
+      "mode": "A",
+      "model_calls": 0,
+      "native_reads": 1,
+      "request_wire_bytes": 0,
+      "response_wire_bytes": 0,
+      "result": {
+        "count": 6,
+        "empty": false,
+        "field": "polygons",
+        "max": 361,
+        "min": 96,
+        "numeric_policy": "EXACT_INTEGER",
+        "sum": 1551
+      },
+      "steps": 20,
+      "tool_outputs": 1,
+      "unmapped_faces": 225,
+      "output_bytes": 67742,
+      "visible_transcript_tokens": 35685,
+      "tool_output_tokens": 34910,
+      "output_sha256": [
+        "67c2842e6e70d862e86e7896dc80d1f193af346bcc5d00ab23e81dafcf2eefff"
+      ]
+    },
+    {
+      "latency_ms": 1039.4284,
+      "mode": "B",
+      "model_calls": 0,
+      "native_reads": 1,
+      "request_wire_bytes": 2283,
+      "response_wire_bytes": 1221252,
+      "result": {
+        "count": 6,
+        "empty": false,
+        "field": "polygons",
+        "max": 361,
+        "min": 96,
+        "numeric_policy": "EXACT_INTEGER",
+        "sum": 1551
+      },
+      "steps": 20,
+      "tool_outputs": 20,
+      "unmapped_faces": 225,
+      "output_bytes": 1217001,
+      "visible_transcript_tokens": 627329,
+      "tool_output_tokens": 625460,
+      "output_sha256": [
+        "a3f5e488ca747f1a9b193d69bc9b931fbec1d48b47240b736a895f9fce1a79ed",
+        "532e9adfcaa63940e99cbfcb29050e533c83a6c517bc11031a2827d60b778b3f",
+        "df969ccb24f9ee1ef4dfb3107f07692991379cf5bfa1d39f019f31b6355e15e5",
+        "32af7b2d05a2b1f85a6af5c6c9d0b40b92b3813bca1beb407092242b73cf9888",
+        "8a2618dc33730287a601aaaa52563fa6705dc47e35ebaee376334509269741b8",
+        "e1af6fae0a00c89181764a93e7536ae97ca13616335de5631391849c84ced266",
+        "852e314b8510051dede7f11b7e428c0967886f1b9fc4c17b30a9cd0428f35d73",
+        "cb34c5766926847a8930078f20a5042cf2158e9f65207f0d0bdbd6190c8af9dd",
+        "aaa651b1abb4a1a1146ba42ae374f5fc9c40abbc72564069f3b25b425ac4a120",
+        "e1200bbb41b0ca3f4cb890ca297665efc5e5058a57f83aee42e8aac074b1c1a3",
+        "c09d434efc9e94ba5490d221ca805783b1c2f985cc4bd543ba4c9ce533c5d836",
+        "72fd3c63b0c7cbbc1a1378995a0c1f8dfeb6617daf89cbc17a7e1247b425acd5",
+        "0ad48e3646f32ad4dcdd2c8967498ca6461a91a99a65184a4e9cdde49c7d55fc",
+        "0ad1ffd1642077a87d15cf4b4559c75fde4a1be53b30e58288cc7e0b4c826ca5",
+        "1ad5dda9d86282c7e0d7c5adfbdcae9141d57c2c0ea56fd0af40582dde2c6538",
+        "6514cdb5e74e24138fd496b1d130f6f5abff3c84d63b6d9747dea7b302fb73e7",
+        "eca5671342f62bce17eb29631d27283abbbf5ffe139b2e88d709a4b9f1adacab",
+        "6d7f30f6a3c01bee4c206489321f5ee444f09f833cb9eaaf145268d1c8879427",
+        "f5653914e0e11232248419eee3878067a76b70f85f2790fa0a1a96db5d5b33fa",
+        "59937a7e11d6bb95aa4240f5069a988b58d2b29dc936c492dd61721c7b123766"
+      ]
+    },
+    {
+      "latency_ms": 987.8201,
+      "mode": "C",
+      "model_calls": 0,
+      "native_reads": 1,
+      "request_wire_bytes": 2300,
+      "response_wire_bytes": 892,
+      "result": {
+        "count": 6,
+        "empty": false,
+        "field": "polygons",
+        "max": 361,
+        "min": 96,
+        "numeric_policy": "EXACT_INTEGER",
+        "sum": 1551
+      },
+      "steps": 20,
+      "tool_outputs": 1,
+      "unmapped_faces": 225,
+      "output_bytes": 719,
+      "visible_transcript_tokens": 1829,
+      "tool_output_tokens": 220,
+      "output_sha256": [
+        "121e92d88119d1b1f225fef1cbca09aa562a733a2f229f76d2416096ca328ad6"
+      ]
+    },
+    {
+      "latency_ms": 1718.5564,
+      "mode": "C",
+      "model_calls": 0,
+      "native_reads": 1,
+      "request_wire_bytes": 5748,
+      "response_wire_bytes": 893,
+      "result": {
+        "count": 4,
+        "empty": false,
+        "field": "polygons",
+        "max": 361,
+        "min": 256,
+        "numeric_policy": "EXACT_INTEGER",
+        "sum": 1230
+      },
+      "steps": 50,
+      "tool_outputs": 1,
+      "unmapped_faces": 225,
+      "output_bytes": 720,
+      "visible_transcript_tokens": 3808,
+      "tool_output_tokens": 219,
+      "output_sha256": [
+        "0f2f53add61c35d5bacd1243ac2aeaba52fd79731b62938baf5767f95d283c77"
+      ]
+    },
+    {
+      "latency_ms": 451.0345,
+      "mode": "B",
+      "model_calls": 0,
+      "native_reads": 1,
+      "request_wire_bytes": 5740,
+      "response_wire_bytes": 3106147,
+      "result": {
+        "count": 4,
+        "empty": false,
+        "field": "polygons",
+        "max": 361,
+        "min": 256,
+        "numeric_policy": "EXACT_INTEGER",
+        "sum": 1230
+      },
+      "steps": 50,
+      "tool_outputs": 50,
+      "unmapped_faces": 225,
+      "output_bytes": 3095879,
+      "visible_transcript_tokens": 1601433,
+      "tool_output_tokens": 1596990,
+      "output_sha256": [
+        "a3f5e488ca747f1a9b193d69bc9b931fbec1d48b47240b736a895f9fce1a79ed",
+        "532e9adfcaa63940e99cbfcb29050e533c83a6c517bc11031a2827d60b778b3f",
+        "df969ccb24f9ee1ef4dfb3107f07692991379cf5bfa1d39f019f31b6355e15e5",
+        "32af7b2d05a2b1f85a6af5c6c9d0b40b92b3813bca1beb407092242b73cf9888",
+        "8a2618dc33730287a601aaaa52563fa6705dc47e35ebaee376334509269741b8",
+        "e1af6fae0a00c89181764a93e7536ae97ca13616335de5631391849c84ced266",
+        "852e314b8510051dede7f11b7e428c0967886f1b9fc4c17b30a9cd0428f35d73",
+        "cb34c5766926847a8930078f20a5042cf2158e9f65207f0d0bdbd6190c8af9dd",
+        "aaa651b1abb4a1a1146ba42ae374f5fc9c40abbc72564069f3b25b425ac4a120",
+        "e1200bbb41b0ca3f4cb890ca297665efc5e5058a57f83aee42e8aac074b1c1a3",
+        "c09d434efc9e94ba5490d221ca805783b1c2f985cc4bd543ba4c9ce533c5d836",
+        "72fd3c63b0c7cbbc1a1378995a0c1f8dfeb6617daf89cbc17a7e1247b425acd5",
+        "0ad48e3646f32ad4dcdd2c8967498ca6461a91a99a65184a4e9cdde49c7d55fc",
+        "0ad1ffd1642077a87d15cf4b4559c75fde4a1be53b30e58288cc7e0b4c826ca5",
+        "1ad5dda9d86282c7e0d7c5adfbdcae9141d57c2c0ea56fd0af40582dde2c6538",
+        "6514cdb5e74e24138fd496b1d130f6f5abff3c84d63b6d9747dea7b302fb73e7",
+        "eca5671342f62bce17eb29631d27283abbbf5ffe139b2e88d709a4b9f1adacab",
+        "6d7f30f6a3c01bee4c206489321f5ee444f09f833cb9eaaf145268d1c8879427",
+        "009532a163663946fdafa09182c20bd259c5a74d3b0fd27e2fdce4bddb6f43bd",
+        "3e93ce5c94db7fde414f75cab7748770b636a723a07926eb8f20cfcb07b4ee81",
+        "9619efcebd8d910ebedd932154d730db68adbb59d2b5bc0fcba427e3e4414150",
+        "21ff4e90410e0c3fc2819cc60be0fdcab4fd1eb3a0cb9e1ac17e3ac4d6d5b0f6",
+        "10190babaffbc9dc111566e9092949a9675b78f58315eafaee3bc5cd261d5f90",
+        "e1c7264ba17baa1cbc9292d46fa2130a37ff9b6f91eaca48f5e69fe400cbd635",
+        "7f79fd2e18f3158725407c9f9293d492c90e7e65387570d6d018ba1d44b6d9da",
+        "c01c8cb5ae9367ed42ab29ac55aee6d0de9f4f832962e189aedf533297ba72fe",
+        "59b2f382548efc3e53a10cb0a43e9b7010e8c603e6745f7ffdd84f7dbbd60cdf",
+        "b12db77b1e00dc3574c919835acfdea2a2ff0cfe3ede141963718c302572edd3",
+        "c3ac77e314ffd73263fb853a45429ff4005b35aee6957d6d833c921c27911439",
+        "002eb7beb259110aa52d00688e1b43ca77f624d5a3be608254fbec876157c862",
+        "c27d1d9257d2a5ff0c5097017204959fd6b9ff4ae19318ec261424060d79d1df",
+        "bb8659856acb442e4126c2fb4a7546de078fc12d16cf3ce4add32787fee3b341",
+        "47f1a1e1127cd53167847892dbafbbe1594690b36294975596bd3440052d67a3",
+        "cfb0f506d7b8698c5c7c14f598f36ac102f7df26c597e236d159a24e0a1b0f98",
+        "a2691daf0c3d7339e6dbde31c8d52c874203fb829656440c4e7735ad5b049170",
+        "d4dd60bfceb953b975c657ed31c9402387288848d8d38a4c7d39fda6f6ddff04",
+        "69a3e07f2f9683df107cd3382d89b4c7c31bfa867f0aaa04263596729e3d592e",
+        "e2878ef85b9fd02893ed9687b0f1be102526a59e9ada1edc44b59d9abe4d89b3",
+        "be72f63e8d64315beaa298e49b8650ec89317a0d22403db56f32ef2d46a7e990",
+        "fe3670c348e11c9ad9027ca0ac0ed899aa56f73b2afbbfdc43392ffe582268f0",
+        "a165007659d53b0a4f00ded2183b08f57b467c0851a5a8caf5ebe2f42dbf6bbe",
+        "30faa0dd10164b4206cfd0b3ae480ef0e8f825a75fb615a74c15c875c4cbccd6",
+        "b13118b5e6b493e5215bc05dd904e23d28cda91661a8e39d9eb2aff105b9d07a",
+        "cef89faa203acbc81ac29ed84081aa3fa344943fa81c96af4b62f1a936f24b4a",
+        "5223bd80910395472e9752364cbb80eb800522dd08836b2cd5ff1d47c64fb33e",
+        "ce6c3770649232f5452baf9b23a024a459dc86775f554c8e048336ef33617f4a",
+        "7e6263d9db7d52ef6bd47c8038ed2f892a432d3dbb4ac64cdf9e9b06eac98019",
+        "bd871d45f7e427b1998e62669037652f52affbb5e925f8df7a07af53bc67b8e0",
+        "96a7af9a0eb63bfe0111d3e7290e4cf2e27d58d4718bdba04a40d08f47353703",
+        "cd34464a9a4da250653ad32fdf7a55ecf22a36aa5ac80bdfdcbac3aa4d5fe668"
+      ]
+    },
+    {
+      "latency_ms": 754.7753,
+      "mode": "A",
+      "model_calls": 0,
+      "native_reads": 1,
+      "request_wire_bytes": 0,
+      "response_wire_bytes": 0,
+      "result": {
+        "count": 4,
+        "empty": false,
+        "field": "polygons",
+        "max": 361,
+        "min": 256,
+        "numeric_policy": "EXACT_INTEGER",
+        "sum": 1230
+      },
+      "steps": 50,
+      "tool_outputs": 1,
+      "unmapped_faces": 225,
+      "output_bytes": 67742,
+      "visible_transcript_tokens": 36735,
+      "tool_output_tokens": 34910,
+      "output_sha256": [
+        "67c2842e6e70d862e86e7896dc80d1f193af346bcc5d00ab23e81dafcf2eefff"
+      ]
+    }
+  ],
+  "totals": {
+    "20": {
+      "A": {
+        "tokens": 34910,
+        "ms": 360.0292,
+        "bytes": 67742,
+        "tool_outputs": 1
+      },
+      "B": {
+        "tokens": 625460,
+        "ms": 1039.4284,
+        "bytes": 1217001,
+        "tool_outputs": 20
+      },
+      "C": {
+        "tokens": 220,
+        "ms": 987.8201,
+        "bytes": 719,
+        "tool_outputs": 1
+      }
+    },
+    "50": {
+      "C": {
+        "tokens": 219,
+        "ms": 1718.5564,
+        "bytes": 720,
+        "tool_outputs": 1
+      },
+      "B": {
+        "tokens": 1596990,
+        "ms": 451.0345,
+        "bytes": 3095879,
+        "tool_outputs": 50
+      },
+      "A": {
+        "tokens": 34910,
+        "ms": 754.7753,
+        "bytes": 67742,
+        "tool_outputs": 1
+      }
+    }
+  }
+}

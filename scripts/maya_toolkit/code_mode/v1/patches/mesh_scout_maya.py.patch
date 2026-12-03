@@ -1,0 +1,27 @@
+--- a/mesh_scout_maya.py
++++ b/mesh_scout_maya.py
+@@ -612,11 +612,22 @@
+ 
+ 
+ def register_read_queue(api_version, queue_owner):
+     """Host-only registration on this generation of the original dispatcher."""
++    if api_version != 'forge-read/1':
++        raise ValueError('HOLD_QUEUE_REGISTRATION')
++    _register_queue(queue_owner)
++
++
++def register_fixture_queue(api_version, queue_owner):
++    if api_version != 'forge-control/1':
++        raise ValueError('HOLD_QUEUE_REGISTRATION')
++    _register_queue(queue_owner)
++
++
++def _register_queue(queue_owner):
+     import threading
+-    if (threading.current_thread() is not threading.main_thread() or api_version != 'forge-read/1'
+-            or not _STATE['enabled'] or _STATE.get('read_queue') is not None):
++    if (threading.current_thread() is not threading.main_thread() or not _STATE['enabled']
++            or _STATE.get('read_queue') is not None):
+         raise ValueError('HOLD_QUEUE_REGISTRATION')
+     _STATE['read_queue'] = (_STATE['generation'], queue_owner)
+ 

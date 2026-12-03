@@ -1,0 +1,310 @@
+{
+  "schema": "forge-p031-static-discovery/1",
+  "production": "HOLD",
+  "installed_files": {
+    "p04/adapter.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\adapter.py",
+      "sha256": "da17ee7e8f873c4a6d552b866d9499d5abbf35a6cbf7114a19dcee767a3e9239",
+      "size": 13856,
+      "symbols": {
+        "require": 23,
+        "digest": 28,
+        "canonical": 32,
+        "uuid": 36,
+        "pin": 41,
+        "local": 46,
+        "read_file": 57,
+        "strict_json": 86,
+        "identity": 97,
+        "terminal": 104,
+        "Ledger": 115,
+        "Companion": 178,
+        "attach": 249,
+        "unique": 87,
+        "__init__": 179,
+        "_snapshot": 128,
+        "observe_terminal": 149,
+        "resolve": 165,
+        "handle": 185,
+        "_run": 215,
+        "write_receipt": 262,
+        "restore": 271
+      }
+    },
+    "p04/server.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\server.py",
+      "sha256": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+      "size": 5114,
+      "symbols": {
+        "Service": 12,
+        "__init__": 13,
+        "close": 102,
+        "Handler": 19,
+        "Server": 71,
+        "log_message": 20,
+        "setup": 23,
+        "reply": 27,
+        "do_OPTIONS": 41,
+        "do_POST": 50,
+        "server_bind": 77,
+        "process_request": 82,
+        "process_request_thread": 92
+      }
+    },
+    "p04/runner.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\runner.py",
+      "sha256": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+      "size": 3004,
+      "symbols": {
+        "PinnedForge": 11,
+        "__init__": 12,
+        "__call__": 23
+      }
+    },
+    "p04/worker.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\worker.py",
+      "sha256": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946",
+      "size": 2686,
+      "symbols": {
+        "main": 14
+      }
+    },
+    "p04/summary.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\summary.py",
+      "sha256": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+      "size": 4404,
+      "symbols": {
+        "validate_summary": 15,
+        "from_reports": 40
+      }
+    },
+    "p04/pins.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\pins.py",
+      "sha256": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+      "size": 1446,
+      "symbols": {
+        "verify_release": 11
+      }
+    },
+    "p04/process_tree.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\process_tree.py",
+      "sha256": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+      "size": 5766,
+      "symbols": {
+        "Tree": 14,
+        "execute": 87,
+        "__init__": 15,
+        "close": 58,
+        "Basic": 25,
+        "Counters": 31,
+        "Extended": 34,
+        "Accounting": 63
+      }
+    },
+    "p04/operator_host/config.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\operator_host\\config.py",
+      "sha256": "2ffaf1eef4c1711ed0d3df73cf7a800bc79346f016f642934989bfcae4cd93a9",
+      "size": 9827,
+      "symbols": {
+        "load": 46,
+        "verify_files": 77,
+        "verify_module_code": 111,
+        "verify_loaded_runtime": 147,
+        "check_fn": 117
+      }
+    },
+    "p04/operator_host/bootstrap.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\p04\\operator_host\\bootstrap.py",
+      "sha256": "e127a16c45806818c338303e3b9e648408c9bc54c36f93ade5fe10e5cd9db28e",
+      "size": 11139,
+      "symbols": {
+        "require_idle": 21,
+        "maya_facts": 27,
+        "verified_helper": 41,
+        "LiveGuard": 59,
+        "validate_existing": 105,
+        "Context": 127,
+        "open_panel": 195,
+        "disconnect": 222,
+        "__init__": 128,
+        "check": 70,
+        "full_check": 92,
+        "live": 100,
+        "show": 164,
+        "close": 169,
+        "abort_setup": 181,
+        "handle": 154,
+        "guarded_runner": 137,
+        "write_receipt": 145
+      }
+    },
+    "maya/mesh_scout_maya.py": {
+      "path": "C:\\Users\\vladek\\Documents\\maya\\2026\\scripts\\mesh_scout_maya.py",
+      "sha256": "e151c3a76b83e3fc14a85deded3e0912148639b0e1646d72dc2a9bf0b3ff240c",
+      "size": 36530,
+      "symbols": {
+        "blender_executable": 44,
+        "_set_status": 62,
+        "_convert_in_worker": 75,
+        "_add_texture_nodes": 108,
+        "_missing_assets_from_warnings": 155,
+        "_decode_fbx_material_name": 169,
+        "_match_imported_material": 177,
+        "_editable_fallback": 201,
+        "_import_clean_maya": 237,
+        "_raw_failure": 314,
+        "_import_raw_maya": 325,
+        "_import_maya": 418,
+        "_tick": 502,
+        "show_panel": 566,
+        "_event": 579,
+        "diagnostics": 590,
+        "_cleanup_resources": 614,
+        "_hold": 645,
+        "start": 650,
+        "stop": 726,
+        "decode": 171,
+        "dispatch": 697
+      }
+    },
+    "maya/mesh_scout_receiver.py": {
+      "path": "C:\\Users\\vladek\\Documents\\maya\\2026\\scripts\\mesh_scout_receiver.py",
+      "sha256": "9af1b72303ab24109cd1cf789b897e766aaca4eafe83ec4124fabee8a967e479",
+      "size": 44948,
+      "symbols": {
+        "review_provenance": 41,
+        "import_options": 76,
+        "validate_image": 98,
+        "_ImageBudget": 141,
+        "relative": 159,
+        "_validate_accessor_counts": 174,
+        "validate_gltf": 226,
+        "validate_glb": 316,
+        "validate_payload": 360,
+        "Receiver": 454,
+        "__init__": 455,
+        "reserve": 146,
+        "inspect": 153,
+        "reference": 179,
+        "request_recovery_witness": 712,
+        "service_recovery_witness": 754,
+        "preserve": 766,
+        "write_receipt": 790,
+        "expire": 797,
+        "release": 804,
+        "close": 808,
+        "inspect_external": 394,
+        "Handler": 478,
+        "Server": 670,
+        "log_message": 479,
+        "setup": 482,
+        "reply": 486,
+        "do_OPTIONS": 498,
+        "dispatch": 507,
+        "body": 552,
+        "route": 569,
+        "server_bind": 678,
+        "process_request": 683,
+        "process_request_thread": 693,
+        "unique": 515
+      }
+    },
+    "maya/mesh_scout_recovery.py": {
+      "path": "C:\\Users\\vladek\\Documents\\maya\\2026\\scripts\\mesh_scout_recovery.py",
+      "sha256": "14623a725cca01ecced315fd15b2cf2875f10b8a11c20a101457db1a904e61ca",
+      "size": 11752,
+      "symbols": {
+        "validate_challenge": 14,
+        "validate_retirement_challenge": 29,
+        "_listener_owner": 50,
+        "_process_created": 65,
+        "_code_at": 76,
+        "_verify_loaded_code": 84,
+        "collect_machine_witness": 107,
+        "FILETIME": 66
+      }
+    },
+    "maya/mesh_scout_forge_p04.py": {
+      "path": "C:\\Users\\vladek\\Documents\\maya\\2026\\scripts\\mesh_scout_forge_p04.py",
+      "sha256": "5373b77da61e347224c63fadf0ace96af51b6490806d964b8ddda8b5800dd44d",
+      "size": 6817,
+      "symbols": {
+        "_require": 9,
+        "_read": 12,
+        "_source_graph": 20,
+        "_code_at": 34,
+        "_check_cache": 40,
+        "_SourceLoader": 72,
+        "_Finder": 80,
+        "_invoke": 87,
+        "show": 103,
+        "disconnect": 104,
+        "__init__": 81,
+        "create_module": 74,
+        "exec_module": 75,
+        "find_spec": 82,
+        "check_fn": 47
+      }
+    },
+    "maya/userSetup.py": {
+      "path": "C:\\Users\\vladek\\Documents\\maya\\2026\\scripts\\userSetup.py",
+      "sha256": "a90aa43f3f9b99a1a582ee900d537decfa3f585d8178057cae3d161ae0709fe7",
+      "size": 1112,
+      "symbols": {
+        "_clear_queue_autostart": 11,
+        "_clear_run_autostart": 15
+      }
+    },
+    "extension/manifest.json": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\extension\\manifest.json",
+      "sha256": "2c1919fd7889fa6fb1fbe2d454b11c06f3bc7e015f5cff58dad995d7f99a6687",
+      "size": 1057
+    },
+    "rc02/Source_Revisions.json": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\rc02\\Source_Revisions.json",
+      "sha256": "1fb0319994f01019a5b79bc8c03024848da2bb0eb802b7a9c0519464ad67b4e9",
+      "size": 23175
+    },
+    "rc02/host.py": {
+      "path": "C:\\Users\\vladek\\AppData\\Local\\MeshScout\\forge-p04\\rc02\\maya-toolkit\\scripts\\maya_toolkit\\forge\\host.py",
+      "sha256": "2d9de98f5c37be087b6f2187e3318b92f71c148ae567152c198cafadc6b3f100",
+      "size": 4297,
+      "symbols": {
+        "Host": 15,
+        "__init__": 16,
+        "verify": 38,
+        "run": 44
+      }
+    }
+  },
+  "settings": {
+    "schema": "mesh-scout-forge-operator-host/v1",
+    "mode": "PRIMARY_PROFILE",
+    "receiver_cohort": "P03_3_IMAGE16_AND_789e0b",
+    "mayapy": "E:/apps/Maya_2026/Maya2026/bin/mayapy.exe",
+    "mayapy_sha256": "26379ed42b138fd9d82d8f0176930a8f2c28db4b8bf8b5ee5f6dd0e57750ba0c",
+    "maya_exe": "E:\\apps\\Maya_2026\\Maya2026\\bin\\maya.exe",
+    "maya_exe_sha256": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95",
+    "mayapy_actual_sha256": "26379ed42b138fd9d82d8f0176930a8f2c28db4b8bf8b5ee5f6dd0e57750ba0c",
+    "maya_exe_actual_sha256": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95"
+  },
+  "rc02_source_revisions": {
+    "artist": "9c43da4109c8d3af2bf7c9b7a126673bac358410",
+    "core": "46d5e5e03b1656108f9fbcb4daf6c097ba2b8ae9",
+    "installer": "eef45ae0aa9b9e006dc79159634e0d89eb2070d9",
+    "release": "288cf83a2ae7e3334be052ea9bf23a9ba65f8b4a",
+    "scout": "5ab26e81ab00eeda3c722e2eb6d6448ade01757f"
+  },
+  "extension_version": "0.9.0",
+  "python": {
+    "version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\vladek\\AppData\\Local\\Programs\\Python\\Python313\\python.exe"
+  },
+  "live_requests": 0,
+  "working_scene_operations": 0,
+  "installed_changes": 0,
+  "limitations": [
+    "On-disk source identity only; loaded working-process identity not queried",
+    "No pairing file opened; no unclassified ports probed"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "stage": "P03.9-ENROLLED",
+  "candidate": "22358296ce74c51c003eede6099238211d3e1327",
+  "tree": "928d193caa1946bbe727e802123d6256dc1dd358",
+  "production": "HOLD",
+  "runs": {
+    "gui-codex-identity": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true,
+        "independent_native_points_uv_and_results": true,
+        "codex_offline_client": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:57518"
+      ],
+      "production": "HOLD"
+    }
+  },
+  "source.zip": "13d3454d09385a56459d9d98c175495ee302541241df732199bf1ba43b6f6d0e",
+  "evidence.zip": "60e366abac49582474c957ed6b86e536fd2b2c371ec49d9274182fa337ee0c53"
+}

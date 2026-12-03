@@ -1,0 +1,120 @@
+{
+  "stage": "P03.5",
+  "candidate": "add296ac6b0094cb1bfdd7303b878a61ac8d70c6",
+  "tree": "88788507e7a7c5423fffec4bec7d464f0e04cc61",
+  "production": "HOLD",
+  "runs": {
+    "gui-bench-1": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:57182"
+      ],
+      "production": "HOLD"
+    },
+    "gui-bench-points": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:58823"
+      ],
+      "production": "HOLD"
+    },
+    "gui-stdio-1": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true,
+        "independent_native_points_uv_and_results": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:60178"
+      ],
+      "production": "HOLD"
+    },
+    "gui-stdio-2": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true,
+        "independent_native_points_uv_and_results": true
+      },
+      "native_calls": 6,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 24,
+      "requests": 6,
+      "observed_listeners": [
+        "127.0.0.1:60974"
+      ],
+      "production": "HOLD"
+    }
+  },
+  "source.zip": "105da9d799f59a3ccfd71f33da0301a4da02f6a0b4f8ec1f445ed7fdc6295fe9",
+  "evidence.zip": "5b97aac44620bb586a8a6fe9f86ed3b1f99b87e43ed65966cb9b610c9015e6a7"
+}

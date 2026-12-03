@@ -1,0 +1,35 @@
+{
+  "QUEUED": {
+    "observed": "UNKNOWN",
+    "live_contender": "DENIED",
+    "orphan_detected": true,
+    "original_invocations": 0,
+    "new_invocations": 0,
+    "original_request_id": "aca9188e-0ecd-455e-8f17-26f75d965c50",
+    "original_owner": "10f74fff-8a64-48b1-8350-ef4429fc67b1",
+    "successor_owner": "8f091714-e7b0-47b6-a380-d929d6f9a43a",
+    "worker_returncode": 1
+  },
+  "RUNNING": {
+    "observed": "UNKNOWN",
+    "live_contender": "DENIED",
+    "orphan_detected": true,
+    "original_invocations": 1,
+    "new_invocations": 0,
+    "original_request_id": "c06cd856-1d39-4e67-a5ea-71d7d18b1bcc",
+    "original_owner": "1c90796e-9a46-453d-82fb-35cd35f45e27",
+    "successor_owner": "a9738ce1-e60c-4eda-907d-d344a113d7d0",
+    "worker_returncode": 1
+  },
+  "COMPLETED": {
+    "observed": "COMPLETED",
+    "live_contender": "DENIED",
+    "orphan_detected": true,
+    "original_invocations": 1,
+    "new_invocations": 0,
+    "original_request_id": "6d5f76bd-38cf-413f-9537-7ebf4742a0fe",
+    "original_owner": "52bf68c0-be79-42a7-83f2-4b88616be423",
+    "successor_owner": "f68ee76d-0f74-452d-933b-3cc486217c2c",
+    "worker_returncode": 1
+  }
+}

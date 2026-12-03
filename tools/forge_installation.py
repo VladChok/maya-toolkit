@@ -1,0 +1,258 @@
+"""FORGE P02 bootstrap ABI 1. Install and operate only an isolated integration layout."""
+import argparse
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import uuid
+import zipfile
+
+ABI = 1
+SCOPE = 'ISOLATED_INTEGRATION'
+PROFILE = 'p011-codex-0173'
+VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[0-9]+)?\Z')
+PIN = re.compile(r'[0-9a-f]{64}\Z')
+
+
+def check(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def plain(path):
+    path=Path(os.path.abspath(path))
+    for item in (*reversed(path.parents),path):
+        if os.path.lexists(item):
+            meta=item.lstat()
+            check(not item.is_symlink() and not (getattr(meta,'st_file_attributes',0) & stat.FILE_ATTRIBUTE_REPARSE_POINT),
+                  'LINK_DENIED')
+    return path
+
+
+def sha(path):
+    with plain(path).open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+def read(path):
+    return json.loads(plain(path).read_bytes())
+
+
+def write(path, value):
+    temp=plain(path.parent/(uuid.uuid4().hex+'.pending'))
+    with temp.open('xb') as fp:
+        fp.write((json.dumps(value,sort_keys=True,indent=2)+'\n').encode())
+        fp.flush()
+        os.fsync(fp.fileno())
+    os.replace(temp,plain(path))
+
+
+def layout(path):
+    root=plain(path)
+    check(root.name.casefold()=='forge' and root.parent.name.casefold()=='forge-p02-qa','ISOLATED_LAYOUT_REQUIRED')
+    blocked=[Path.home()/'Documents/maya', Path('E:/apps/FORGE')]
+    blocked.extend(Path(os.environ[n]) for n in ('MAYA_APP_DIR','MAYA_LOCATION') if os.environ.get(n))
+    check(all(not root.is_relative_to(p.resolve()) for p in blocked),'WORKING_INSTALLATION_DENIED')
+    return root
+
+
+def initialize(path):
+    root=layout(path)
+    if root.exists():
+        return identity(root)
+    root.parent.mkdir(parents=True,exist_ok=True)
+    staging=plain(root.parent/('init-'+uuid.uuid4().hex))
+    staging.mkdir()
+    for name in ('releases','sessions','settings'):
+        (staging/name).mkdir()
+    script=Path(__file__).resolve()
+    shim=script.with_name('FORGE.cmd')
+    if not shim.is_file():
+        shim=script.parents[1]/'FORGE.cmd'
+    shutil.copyfile(script,staging/'forge_installation.py')
+    shutil.copyfile(shim,staging/'FORGE.cmd')
+    write(staging/'identity.json',dict(scope=SCOPE,abi=ABI,root=str(root),id=str(uuid.uuid4())))
+    write(staging/'state.json',dict(active=None,history=[],generation=0))
+    (staging/'lifecycle.lock').write_bytes(b'0')
+    staging.rename(root)
+    return identity(root)
+
+
+def identity(root):
+    marker=read(layout(root)/'identity.json')
+    check(Path(marker['root'])==root and marker['scope']==SCOPE and marker['abi']==ABI,'LAYOUT_IDENTITY')
+    return marker
+
+
+@contextmanager
+def lifecycle(root):
+    import msvcrt
+    identity(root)
+    with plain(root/'lifecycle.lock').open('r+b') as lock:
+        msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+        try:
+            yield
+        finally:
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
+
+
+def valid_name(name):
+    path=PurePosixPath(name)
+    check(not path.is_absolute() and path.as_posix()==name and
+          all(re.fullmatch(r'[A-Za-z0-9_.-]+',s) and s not in ('.','..') and not s.endswith('.') and
+              not os.path.isreserved(s) for s in path.parts) and path.parts, 'PACKAGE_PATH')
+    return path
+
+
+def manifest(info):
+    check(info['abi']==ABI and info['scope']==SCOPE and VERSION.fullmatch(info['version']) and
+          re.fullmatch(r'[0-9a-f]{40}',info['source']) and info['profile']==PROFILE and
+          info['maya_api']==20260300 and info['transport']=='forge-control/1','PACKAGE_ABI')
+    files=info['files']
+    check(0<len(files)<=1000 and len({n.casefold() for n in files})==len(files) and
+          {'tools/forge_p02_session.py','tools/forge_p02_native.py','tools/forge_owner.py'}<=set(files),'PACKAGE_FILES')
+    for n,d in files.items():
+        valid_name(n)
+        check(PIN.fullmatch(d) and n.casefold()!='manifest.json','PACKAGE_HASH')
+    return info
+
+
+def edition(root, target):
+    check(isinstance(target,dict) and VERSION.fullmatch(target['version']) and PIN.fullmatch(target['manifest']),'EDITION_POINTER')
+    folder=plain(root/'releases'/target['version'])
+    check(sha(folder/'manifest.json')==target['manifest'],'EDITION_MANIFEST_CHANGED')
+    info=manifest(read(folder/'manifest.json'))
+    actual={p.relative_to(folder).as_posix():sha(p) for p in folder.rglob('*') if plain(p).is_file() and p!=folder/'manifest.json'}
+    check(info['version']==target['version'] and actual==info['files'],'EDITION_PAYLOAD_CHANGED')
+    return folder
+
+
+def idle(root):
+    for entry in plain(root/'sessions').iterdir():
+        if not entry.is_dir():
+            continue
+        result=plain(entry/'result.json')
+        check(result.is_file() and read(result).get('state') in ('CLOSED','RECOVERED'),'SESSION_ACTIVE_OR_HELD')
+
+
+def switch(root, state, target, operation):
+    if state['active']==target:
+        return state
+    audit=dict(previous=state['active'],active=target,operation=operation)
+    value=dict(active=target,history=[*state['history'],audit],generation=state['generation']+1)
+    write(root/'state.json',value)
+    return value
+
+
+def update(root, package, expected):
+    check(PIN.fullmatch(expected or ''),'EXPLICIT_PACKAGE_SHA256_REQUIRED')
+    with lifecycle(root), plain(package).open('rb') as src:
+        check(hashlib.file_digest(src,'sha256').hexdigest()==expected,'PACKAGE_SHA256_MISMATCH')
+        src.seek(0)
+        idle(root)
+        state=read(root/'state.json')
+        if state['active']:
+            edition(root,state['active'])
+        with zipfile.ZipFile(src) as z:
+            entries=z.infolist()
+            check(len(entries)<=1001 and sum(e.file_size for e in entries)<=64*1024**2,'PACKAGE_SIZE')
+            names=[e.filename for e in entries]
+            check(names.count('manifest.json')==1 and len(names)==len(set(n.casefold() for n in names)),'PACKAGE_MEMBERS')
+            raw=z.read('manifest.json')
+            info=manifest(json.loads(raw))
+            check(set(names)==set(info['files'])|{'manifest.json'},'PACKAGE_INVENTORY')
+            target=dict(version=info['version'],manifest=hashlib.sha256(raw).hexdigest())
+            dest=plain(root/'releases'/info['version'])
+            if dest.exists():
+                for name,pin in info['files'].items():
+                    with z.open(name) as member:
+                        check(hashlib.file_digest(member,'sha256').hexdigest()==pin,'PACKAGE_PAYLOAD_CHANGED')
+            else:
+                staging=plain(root/'releases'/('staging-'+uuid.uuid4().hex))
+                staging.mkdir()
+                for name in names:
+                    out=plain(staging/valid_name(name))
+                    out.parent.mkdir(parents=True,exist_ok=True)
+                    with out.open('xb') as f:
+                        f.write(z.read(name))
+                        f.flush()
+                        os.fsync(f.fileno())
+                    if name!='manifest.json':
+                        check(sha(out)==info['files'][name],'PACKAGE_PAYLOAD_CHANGED')
+                staging.rename(dest)
+            edition(root,target)
+        return switch(root,state,target,'ACTIVATE')
+
+
+def rollback(root):
+    with lifecycle(root):
+        idle(root)
+        state=read(root/'state.json')
+        check(state['history'] and state['history'][-1]['active']==state['active'],'ROLLBACK_HISTORY')
+        prior=state['history'][-1]['previous']
+        if prior:
+            edition(root,prior)
+        return switch(root,state,prior,'ROLLBACK')
+
+
+def session_dir(root, sid):
+    check(str(uuid.UUID(sid))==sid,'SESSION_ID')
+    return plain(root/'sessions'/sid)
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root',required=True,type=Path)
+    parser.add_argument('action',choices=('init','install','update','rollback','status','preflight','start','grant-read',
+                        'config','connect','revoke','stop','recover','logs','inspect','receipt'))
+    parser.add_argument('--package',type=Path)
+    parser.add_argument('--sha256')
+    parser.add_argument('--stage',type=Path)
+    parser.add_argument('--session')
+    parser.add_argument('--peer')
+    parser.add_argument('--client',choices=('codex','claude','t3','local'))
+    parser.add_argument('--request')
+    parser.add_argument('--grant',help=argparse.SUPPRESS)
+    args=parser.parse_args(argv)
+    root=layout(args.root)
+    if args.action=='init':
+        return initialize(root)
+    identity(root)
+    if args.action in ('install','update'):
+        check(args.package,'PACKAGE_REQUIRED')
+        return update(root,args.package,args.sha256)
+    if args.action=='rollback':
+        return rollback(root)
+    state=read(root/'state.json')
+    target=state['active']
+    if args.action=='status' and not args.session:
+        if target: edition(root,target)
+        return dict(scope=SCOPE,active=target,generation=state['generation'],default='DISCONNECTED',
+                    sessions=sorted(p.name for p in (root/'sessions').iterdir() if p.is_dir()),production='HOLD')
+    if args.session:
+        folder=session_dir(root,args.session)
+        binding=read(folder/'session.json')
+        check(binding['layout']==identity(root)['id'] and binding['id']==args.session,'WRONG_SESSION')
+        target=binding['edition']
+    release=edition(root,target)
+    # Import only the selected, hash-verified edition. Installed startup never needs a source checkout.
+    sys.path[:0]=[str(release/'tools'),str(release/'scripts')]
+    from forge_p02_session import operate
+    return operate(root,target,args)
+
+
+if __name__=='__main__':
+    try:
+        result=main()
+        if result is not None:
+            print(json.dumps(result,ensure_ascii=False))
+    except Exception as exc:
+        print(json.dumps(dict(state='HOLD',reason=str(exc)),ensure_ascii=False))
+        sys.exit(2)

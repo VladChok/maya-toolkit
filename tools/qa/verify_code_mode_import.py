@@ -35,7 +35,14 @@ def check():
     metadata = {k:v for k,v in registry.items() if k != 'entries'}
     assert digest(canonical(metadata)) == base['registry_metadata_sha256'], 'Registry metadata changed'
     readme=(ROOT/'README.md').read_bytes().replace(b'\r\n',b'\n')
-    assert digest(readme[:base['readme_prefix_bytes']])==base['readme_prefix_sha256'], 'Main README changed'
+    # Current main added CLEAR inside the historical prefix. Pin the complete
+    # reconciliation with #42, then independently reconstruct the original prefix.
+    assert digest(readme)=='36d14bf6014dc5b38d8f14d546eebd540c5afb9148042fdbbe63460c3fe9e9eb', 'Integrated README changed'
+    clear=(b'## External Maya integrations\n[Accepted CLEAR Clean Groups P04 and ToolVault ownership]'
+           b'(docs/integrations/clear-clean-groups.md).\n\n\n')
+    assert readme.count(clear)==1
+    previous=readme.replace(clear,b'',1)
+    assert digest(previous[:base['readme_prefix_bytes']])==base['readme_prefix_sha256'], 'Historical README changed'
     added = registry['entries'][base['registry_entry_count']:]
     assert len(added) == 1 and added[0]['id'] == 'MAYA-029', 'Unexpected registry delta'
     assert added[0]['verified'] == 0 and not added[0]['maya_verified']
