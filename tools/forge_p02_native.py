@@ -1,5 +1,6 @@
 """Use the existing Maya dispatcher with a read-only operator and a pinned controller."""
 import os
+import time
 
 from forge_process_witness import Process
 from maya_toolkit.code_mode.p033.ui import schedule
@@ -32,6 +33,13 @@ class OperatorHost(FixtureHost):
     def issue(self, ops):
         require(self.supervised() and tuple(ops)==('scene.inspect',), 'P02_READ_ONLY')
         return super().issue(ops)
+
+    def publish_grant(self, client):
+        from forge_installation import write
+        principal=client.principal.client_id
+        remaining=self.authority.grants[principal].expires-self.authority.clock()
+        write(self.out/'read-window.json',dict(client=principal,expires_at=time.time()+remaining))
+        super().publish_grant(client)
 
     def configure_host(self,before_bind,bound_port):
         super().configure_host(before_bind,bound_port)

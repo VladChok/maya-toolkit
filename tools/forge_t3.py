@@ -477,14 +477,17 @@ def grant_lifetime(session):
                 raise RuntimeError('REVOKED_GRANT_ACTIVE')
 
 
-def drive(folder,project,env,session,prompt):
+def drive(folder,project,env,session,prompt,*,read_binding=None):
     # Bind the private T3 runtime itself to loopback. A free port is claimed by the T3 process.
     import socket
     with socket.socket() as allocation:
         allocation.bind(('127.0.0.1',0))
         port=allocation.getsockname()[1]
     cmd=[sys.executable,'-I','-B',str(Path(__file__).with_name('forge_t3_worker.py')),str(folder),str(port)]
-    with grant_lifetime(session) as health, (folder/'t3-server.private.log').open('xb') as log:
+    if read_binding is not None:
+        check(read_binding['operations']==['scene.inspect'],'READ_BINDING_REQUIRED')
+    access=grant_lifetime(session) if read_binding is None else contextlib.nullcontext(read_binding)
+    with access as health, (folder/'t3-server.private.log').open('xb') as log:
         save_new(folder/'binding.json',dict(client_id=health['client_id'],context=health['context'],scope=health['scope']))
         server=subprocess.Popen(cmd,cwd=project,env=env,stdin=subprocess.PIPE,stdout=log,stderr=log,
                                 creationflags=subprocess.CREATE_NO_WINDOW)

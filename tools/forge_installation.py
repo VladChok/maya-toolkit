@@ -15,6 +15,7 @@ import zipfile
 
 ABI = 1
 SCOPE = 'ISOLATED_INTEGRATION'
+PILOT = 'OWNED_DISPOSABLE_PILOT'
 PROFILE = 'p011-codex-0173'
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+(?:-rc\.[0-9]+)?\Z')
 PIN = re.compile(r'[0-9a-f]{64}\Z')
@@ -53,10 +54,19 @@ def write(path, value):
     os.replace(temp,plain(path))
 
 
+def pilot_root(root):
+    return root==Path('E:/apps/FORGE') or (
+        root.is_relative_to(Path.home()) and tuple(n.casefold() for n in root.parts[-3:])==
+        ('forge-pilot-stage','apps','forge'))
+
+
 def layout(path):
     root=plain(path)
-    check(root.name.casefold()=='forge' and root.parent.name.casefold()=='forge-p02-qa','ISOLATED_LAYOUT_REQUIRED')
-    blocked=[Path.home()/'Documents/maya', Path('E:/apps/FORGE')]
+    if not pilot_root(root):
+        check(root.name.casefold()=='forge' and root.parent.name.casefold()=='forge-p02-qa','ISOLATED_LAYOUT_REQUIRED')
+    blocked=[Path.home()/'Documents/maya']
+    if root!=Path('E:/apps/FORGE'):
+        blocked.append(Path('E:/apps/FORGE'))
     blocked.extend(Path(os.environ[n]) for n in ('MAYA_APP_DIR','MAYA_LOCATION') if os.environ.get(n))
     check(all(not root.is_relative_to(p.resolve()) for p in blocked),'WORKING_INSTALLATION_DENIED')
     return root
@@ -64,6 +74,7 @@ def layout(path):
 
 def initialize(path):
     root=layout(path)
+    check(not pilot_root(root),'VERIFIED_PILOT_SETUP_REQUIRED')
     if root.exists():
         return identity(root)
     root.parent.mkdir(parents=True,exist_ok=True)
@@ -86,21 +97,38 @@ def initialize(path):
 
 def identity(root):
     marker=read(layout(root)/'identity.json')
-    check(Path(marker['root'])==root and marker['scope']==SCOPE and marker['abi']==ABI,'LAYOUT_IDENTITY')
+    scope=PILOT if pilot_root(root) else SCOPE
+    check(Path(marker['root'])==root and marker['scope']==scope and marker['abi']==ABI,'LAYOUT_IDENTITY')
+    if scope==PILOT:
+        check(set(marker['bootstrap'])==set(PILOT_BOOT) and
+              all(sha(root/n)==v for n,v in marker['bootstrap'].items()),'PILOT_BOOTSTRAP_CHANGED')
     return marker
+
+
+PILOT_BOOT=('forge_installation.py','forge_pilot_setup.py','FORGE.cmd','FORGE Operator.pyw')
 
 
 @contextmanager
 def lifecycle(root):
     import msvcrt
-    identity(root)
-    with plain(root/'lifecycle.lock').open('r+b') as lock:
-        msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
-        try:
-            yield
-        finally:
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
+    from contextlib import nullcontext
+    guard=nullcontext()
+    if pilot_root(root):
+        identity(root)
+        # -I omits the script directory. Resolve the lock from the verified
+        # bootstrap even when rollback runs before an edition is imported.
+        sys.path.insert(0,str(root))
+        from forge_pilot_setup import site_lock
+        guard=site_lock(root)
+    with guard:
+        identity(root)
+        with plain(root/'lifecycle.lock').open('r+b') as lock:
+            msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+            try:
+                yield
+            finally:
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
 
 
 def valid_name(name):
@@ -111,11 +139,14 @@ def valid_name(name):
     return path
 
 
-def manifest(info):
-    check(info['abi']==ABI and info['scope']==SCOPE and VERSION.fullmatch(info['version']) and
+def manifest(info,scope=SCOPE):
+    check(info['abi']==ABI and info['scope']==scope and VERSION.fullmatch(info['version']) and
           re.fullmatch(r'[0-9a-f]{40}',info['source']) and info['profile']==PROFILE and
           info['maya_api']==20260300 and info['transport']=='forge-control/1','PACKAGE_ABI')
     files=info['files']
+    if scope==PILOT:
+        check('tools/forge_operator.py' in files and set(info['bootstrap'])==set(PILOT_BOOT) and
+              all(PIN.fullmatch(pin) for pin in info['bootstrap'].values()),'PILOT_EDITION')
     check(0<len(files)<=1000 and len({n.casefold() for n in files})==len(files) and
           {'tools/forge_p02_session.py','tools/forge_p02_native.py','tools/forge_owner.py'}<=set(files),'PACKAGE_FILES')
     for n,d in files.items():
@@ -128,7 +159,10 @@ def edition(root, target):
     check(isinstance(target,dict) and VERSION.fullmatch(target['version']) and PIN.fullmatch(target['manifest']),'EDITION_POINTER')
     folder=plain(root/'releases'/target['version'])
     check(sha(folder/'manifest.json')==target['manifest'],'EDITION_MANIFEST_CHANGED')
-    info=manifest(read(folder/'manifest.json'))
+    scope=PILOT if pilot_root(root) else SCOPE
+    info=manifest(read(folder/'manifest.json'),scope)
+    if scope==PILOT:
+        check(info['bootstrap']==identity(root)['bootstrap'],'PILOT_BOOTSTRAP_ABI')
     actual={p.relative_to(folder).as_posix():sha(p) for p in folder.rglob('*') if plain(p).is_file() and p!=folder/'manifest.json'}
     check(info['version']==target['version'] and actual==info['files'],'EDITION_PAYLOAD_CHANGED')
     return folder
@@ -166,7 +200,10 @@ def update(root, package, expected):
             names=[e.filename for e in entries]
             check(names.count('manifest.json')==1 and len(names)==len(set(n.casefold() for n in names)),'PACKAGE_MEMBERS')
             raw=z.read('manifest.json')
-            info=manifest(json.loads(raw))
+            scope=PILOT if pilot_root(root) else SCOPE
+            info=manifest(json.loads(raw),scope)
+            if scope==PILOT:
+                check(info['bootstrap']==identity(root)['bootstrap'],'PILOT_BOOTSTRAP_ABI')
             check(set(names)==set(info['files'])|{'manifest.json'},'PACKAGE_INVENTORY')
             target=dict(version=info['version'],manifest=hashlib.sha256(raw).hexdigest())
             dest=plain(root/'releases'/info['version'])
@@ -211,7 +248,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',required=True,type=Path)
     parser.add_argument('action',choices=('init','install','update','rollback','status','preflight','start','grant-read',
-                        'config','connect','revoke','stop','recover','logs','inspect','receipt'))
+                        'config','connect','revoke','stop','recover','logs','inspect','receipt','ui','overview'))
     parser.add_argument('--package',type=Path)
     parser.add_argument('--sha256')
     parser.add_argument('--stage',type=Path)
@@ -226,6 +263,7 @@ def main(argv=None):
         return initialize(root)
     identity(root)
     if args.action in ('install','update'):
+        check(not pilot_root(root),'USE_VERIFIED_PILOT_KIT')
         check(args.package,'PACKAGE_REQUIRED')
         return update(root,args.package,args.sha256)
     if args.action=='rollback':
@@ -234,7 +272,7 @@ def main(argv=None):
     target=state['active']
     if args.action=='status' and not args.session:
         if target: edition(root,target)
-        return dict(scope=SCOPE,active=target,generation=state['generation'],default='DISCONNECTED',
+        return dict(scope=identity(root)['scope'],active=target,generation=state['generation'],default='DISCONNECTED',
                     sessions=sorted(p.name for p in (root/'sessions').iterdir() if p.is_dir()),production='HOLD')
     if args.session:
         folder=session_dir(root,args.session)
@@ -244,6 +282,10 @@ def main(argv=None):
     release=edition(root,target)
     # Import only the selected, hash-verified edition. Installed startup never needs a source checkout.
     sys.path[:0]=[str(release/'tools'),str(release/'scripts')]
+    if args.action in ('ui','overview'):
+        check(pilot_root(root),'PILOT_EDITION_REQUIRED')
+        from forge_operator import show,overview
+        return show(root) if args.action=='ui' else overview(root,state)
     from forge_p02_session import operate
     return operate(root,target,args)
 
