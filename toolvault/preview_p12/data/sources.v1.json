@@ -2,6 +2,75 @@
   "schema": "toolvault-p11-source-ledger@1",
   "sources": [
     {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-SOURCE",
+      "kind": "repository_code",
+      "title": "Clean Groups implementation at P04",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/blob/42157995ea7be6d7985c9419c00453bd98a9960e/clear/clear_clean_groups.py",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-DOCS",
+      "kind": "repository_record",
+      "title": "Canonical P04 documentation",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/blob/42157995ea7be6d7985c9419c00453bd98a9960e/CLEAN_GROUPS_P04_RU.md",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-RELEASE",
+      "kind": "github_release",
+      "title": "Published production release",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/releases/tag/clear-clean-groups-p04-7d7865fbe40c",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-ACCEPTANCE",
+      "kind": "release_asset",
+      "title": "FRIDAY acceptance record",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/releases/download/clear-clean-groups-p04-7d7865fbe40c/acceptance.json",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e",
+      "sha256": "e60059eee57e40af20a260a41e2b37f5cef0760189f9317500fd5bf626b3540a",
+      "hash_scope": "Exact published GitHub release asset bytes"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-QA",
+      "kind": "release_asset",
+      "title": "P04 QA evidence archive",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/releases/download/clear-clean-groups-p04-7d7865fbe40c/P04-QA.zip",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e",
+      "sha256": "6272785816929b6c76b7465bb2bf6b305d65ab67fea5f8b417255f7d3cef2f81",
+      "hash_scope": "Exact published GitHub release asset bytes"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-ROLLBACK",
+      "kind": "release_asset",
+      "title": "P04 rollback kit",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/releases/download/clear-clean-groups-p04-7d7865fbe40c/P04-rollback-kit.zip",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e",
+      "sha256": "d3b9b1b357c823c6a5dd08e9936b21777614b15d731f11a866752f0608eabc23",
+      "hash_scope": "Exact published GitHub release asset bytes"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-HANDOFF",
+      "kind": "repository_record",
+      "title": "FRIDAY handoff, CLEAR update and rollback procedure",
+      "repository": "VladChok/clear-maya-ui",
+      "source_ref": "https://github.com/VladChok/clear-maya-ui/blob/42157995ea7be6d7985c9419c00453bd98a9960e/releases/clean-groups-p04/FRIDAY_HANDOFF_RU.md",
+      "commit": "42157995ea7be6d7985c9419c00453bd98a9960e"
+    },
+    {
+      "source_id": "EXT-CLEAR-CLEAN-GROUPS-P04-TOOLKIT",
+      "kind": "repository_record",
+      "title": "maya-toolkit integration reference",
+      "repository": "VladChok/maya-toolkit",
+      "source_ref": "https://github.com/VladChok/maya-toolkit/blob/main/docs/integrations/clear-clean-groups.md"
+    },
+    {
       "source_id": "ARCH-SRC-001",
       "kind": "repository_record",
       "repository": "VladChok/maya-toolkit",

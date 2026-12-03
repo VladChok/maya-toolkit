@@ -7,9 +7,9 @@
   "count_policy": "One logical user-facing family regardless of versions/copies. Components, configuration records, workflow infrastructure and unresolved hard-edge group are not counted as unique tools. Registry-only leads are counted as known candidate families, not executable source or working installs.",
   "version_policy": "Latest observed source lane/static declaration; no global latest-release or upgrade claim.",
   "summary": {
-    "catalog_entries": 99,
+    "catalog_entries": 100,
     "unique_tool_families": 83,
-    "non_counted_components_config_and_uncertain_groups": 16,
+    "non_counted_components_config_and_uncertain_groups": 17,
     "families_by_origin": {
       "OWN": 27,
       "THIRD_PARTY": 27,
@@ -26,7 +26,7 @@
       "REPORTED_INSTALLED": 10,
       "FILES_PRESENT": 49
     },
-    "source_records": 418,
+    "source_records": 426,
     "private_source_records": 334,
     "maya_id_coverage": [
       "MAYA-001",
@@ -153,10 +153,15 @@
         "scope": "No permission derived from inventory"
       },
       "executable_policy": "DENY_READ_ONLY_INVENTORY",
-      "related_entries": [],
+      "related_entries": [
+        {
+          "tool_id": "clear.clean_groups",
+          "relation": "HAS_INTEGRATED_FEATURE"
+        }
+      ],
       "last_checked": "2026-11-08",
       "limitations": [
-        "Independent FRIDAY and artist/UX acceptance pending; no production install.",
+        "P02 prototype: independent FRIDAY and artist/UX acceptance was pending and no production installation was reported.",
         "One production Shelf changed during historical concurrent-session interval; writer attribution unknown.",
         "Do not rewrite or install Maya UI as part of this inventory.",
         "No tool/runtime execution, installation, compatibility test or execution approval was performed by P1.1."
@@ -167,6 +172,162 @@
         "INSTALLED": null,
         "TESTED": null,
         "APPROVED": false
+      }
+    },
+    {
+      "tool_id": "clear.clean_groups",
+      "title": "Clean Groups",
+      "aliases": [
+        "CLEAR Clean Groups"
+      ],
+      "entry_kind": "INTEGRATION_COMPONENT",
+      "count_as_unique_tool": false,
+      "origin": "OWN",
+      "category": "Modeling / Scene Hygiene",
+      "applicability": "MAYA_NATIVE",
+      "source_refs": [
+        "EXT-CLEAR-CLEAN-GROUPS-P04-SOURCE",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-DOCS",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-RELEASE",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-ACCEPTANCE",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-QA",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-ROLLBACK",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-HANDOFF",
+        "EXT-CLEAR-CLEAN-GROUPS-P04-TOOLKIT"
+      ],
+      "observations": [
+        {
+          "lane": "CLEAR_PRODUCTION_RELEASE",
+          "source_refs": [
+            "EXT-CLEAR-CLEAN-GROUPS-P04-RELEASE",
+            "EXT-CLEAR-CLEAN-GROUPS-P04-ACCEPTANCE"
+          ],
+          "discovery_status": "FOUND_REFERENCE_OR_SOURCE",
+          "installation_status": "PRODUCTION_INSTALLED",
+          "runtime_status": "FRIDAY P04 ACCEPT_WITH_LIMITS on Maya 2026.3 for Windows",
+          "trust_status": "NOT_APPROVED_TO_RUN_IN_TOOLVAULT",
+          "evidence": [],
+          "lineage": []
+        }
+      ],
+      "versions": [
+        {
+          "lane": "CLEAR_PRODUCTION_RELEASE",
+          "value": "P04",
+          "source_commit": "be2664db736d8fcd7d4dc898baeb149830ebe089",
+          "primary_git_blob_sha": "6f23b0d3e096f365b84d3d02c470f6f0fe7754f9",
+          "sha256": "7d7865fbe40cb25ba206d8eda876809cd5ab897177d8cb5eb05d9639830691a3",
+          "hash_scope": "P04 runtime-manifest.json bytes (SHA-256) and clear/clear_clean_groups.py Git blob (SHA-1)",
+          "source_refs": [
+            "EXT-CLEAR-CLEAN-GROUPS-P04-SOURCE",
+            "EXT-CLEAR-CLEAN-GROUPS-P04-RELEASE",
+            "EXT-CLEAR-CLEAN-GROUPS-P04-ACCEPTANCE"
+          ],
+          "variants": []
+        }
+      ],
+      "entrypoint": {
+        "status": "HOST_OWNED_UI_CONTROL",
+        "hint": "The single Clean Groups ON/OFF button in the CLEAR modeling header owns the clearCleanGroupsEnabled option."
+      },
+      "dependencies": {
+        "status": "HOST_REQUIRED",
+        "static_hints": [
+          "CLEAR Maya",
+          "CLEAR-P02",
+          "Autodesk Maya 2026.3 for Windows"
+        ]
+      },
+      "license": {
+        "status": "Owner-maintained in VladChok/clear-maya-ui"
+      },
+      "compatibility": {
+        "current_test": "NOT_RUN",
+        "notes": [
+          "FRIDAY acceptance applies to Autodesk Maya 2026.3 for Windows."
+        ]
+      },
+      "discovery": {
+        "status": "FOUND",
+        "basis": "PUBLISHED_CLEAR_RELEASE",
+        "source_available": true
+      },
+      "installation": {
+        "status": "REPORTED_INSTALLED",
+        "current_loaded": "NOT_QUERIED",
+        "notes": [
+          "FRIDAY reports P04 installed in the primary Maya 2026.3 Windows profile."
+        ]
+      },
+      "tests": {
+        "status": "NOT_RUN",
+        "current_runtime": "NOT_RUN",
+        "historical_reports": [
+          {
+            "claim": "FRIDAY ACCEPT_WITH_LIMITS. 24 ON/OFF GUI scenarios per profile in the isolated and primary Maya 2026.3 profiles.",
+            "source_refs": [
+              "EXT-CLEAR-CLEAN-GROUPS-P04-ACCEPTANCE",
+              "EXT-CLEAR-CLEAN-GROUPS-P04-QA",
+              "EXT-CLEAR-CLEAN-GROUPS-P04-HANDOFF"
+            ],
+            "witnessed_current": false
+          }
+        ],
+        "historical_reports_available": true
+      },
+      "approval": {
+        "status": "NOT_GRANTED",
+        "toolvault_approved": false,
+        "scope": "No permission derived from inventory"
+      },
+      "executable_policy": "DENY_READ_ONLY_INVENTORY",
+      "related_entries": [
+        {
+          "tool_id": "CLEAR-P02",
+          "relation": "PART_OF"
+        }
+      ],
+      "last_checked": "2026-12-03",
+      "limitations": [
+        "One Undo after Paste can leave imported objects.",
+        "Rigs, references, instances, animations and ambiguous or nonstandard histories retain native Maya behavior.",
+        "Direct calls to some third-party Python commands bypass the CLEAR integration.",
+        "Combine with construction history can retain source meshes as editable history inputs."
+      ],
+      "upstream_url": "https://github.com/VladChok/clear-maya-ui/releases/tag/clear-clean-groups-p04-7d7865fbe40c",
+      "independent_flags": {
+        "FOUND": true,
+        "INSTALLED": null,
+        "TESTED": null,
+        "APPROVED": false
+      },
+      "integrated_feature": {
+        "type": "INTEGRATED_SYSTEM_FEATURE",
+        "parent_tool_id": "CLEAR-P02",
+        "parent_system": "CLEAR Maya",
+        "description": "Prevents unintended automatically created groups and transforms in the Outliner during standard modeling. User-created groups are preserved. Ordinary polygon Combine retains editable construction history without the extra wrappers. OFF restores native Maya behavior for subsequent operations.",
+        "platform": "Autodesk Maya 2026.3 for Windows",
+        "default_state": "ON",
+        "operations": [
+          "Duplicate / Duplicate Special",
+          "Copy / Paste",
+          "Combine",
+          "Separate",
+          "Detach",
+          "Extract",
+          "Boolean",
+          "Group / Ctrl+G"
+        ],
+        "production_status": "PRODUCTION_INSTALLED",
+        "qa_status": "ACCEPT_WITH_LIMITS",
+        "lifecycle": "ACTIVE / MAINTENANCE",
+        "active_release": "clear-clean-groups-p04-7d7865fbe40c",
+        "published_commit": "42157995ea7be6d7985c9419c00453bd98a9960e",
+        "update_channel": "CLEAR Maya",
+        "rollback": {
+          "supported": true,
+          "release": "clear-clean-groups-p03-becd5e38fa92"
+        }
       }
     },
     {

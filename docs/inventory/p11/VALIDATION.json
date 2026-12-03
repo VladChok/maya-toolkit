@@ -2,12 +2,12 @@
   "schema": "toolvault-p11-validation@1",
   "verdict": "PASS",
   "checks_scope": "Static data integrity, status semantics, shortlist, privacy and source crossrefs only; no tool/Maya tests",
-  "entries": 99,
+  "entries": 100,
   "unique_tool_families": 83,
-  "sources": 418,
+  "sources": 426,
   "file_sha256": {
-    "catalog.v1.json": "7a2db16d861203c33bb11844bc1ee95a06abcd03532b8d01bb740fbad940f108",
-    "sources.v1.json": "1fe144950d15cb6016ce776e02bdc4aae8f05a08536a354e244d8504ae4def50",
+    "catalog.v1.json": "af76fbf2e643c5781946f6a8398b26b961017c87b64e45f6fa978e6f33d5473f",
+    "sources.v1.json": "240f99de88369857ef2b2e0090e1fe8e5d6ee111a8b8004b0d9a06485f8cec3f",
     "top10.v1.json": "f639df3f9aa272b7bb02aabddae6e5bac834c58c4a3da2629493d84ec6593d18",
     "duplicates.v1.json": "9e0071a642e6da050c01fd1357033a1de50838bed6a0fda4dfc52fa0a91452b8",
     "shelf-observations.v1.json": "1d61758f5d22c7a5597a08547535f9b9ccb5f021a0a672b7c4567e006e217343"

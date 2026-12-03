@@ -29,7 +29,7 @@ Use the URL printed as `TOOLVAULT_P12_LOCAL_URL`; port 0 chooses an available po
 
 ## Evidence and limits
 
-The baseline data files come from P1.1 commit `aeac13c46a00188eb645f8f8ae7ff9aba079fc4c` (PR #28): 83 counted families, 16 ancillary records, 418 sources. SHA-256 pins are in model.js. Missing, altered, malformed, private-path-bearing or permission-upgraded data fails closed. The catalog carries release annotations on the existing MAYA-014 (VI ID Painter V1.0) and MAYA-015 (RizomUV Bridge v1.2.0) rows. The snapshot remains pinned and does not synchronize automatically.
+The baseline data files come from P1.1 commit `aeac13c46a00188eb645f8f8ae7ff9aba079fc4c` (PR #28): 83 counted families, 16 ancillary records, 418 sources. SHA-256 pins are in model.js. Missing, altered, malformed, private-path-bearing or permission-upgraded data fails closed. The catalog carries release annotations on the existing MAYA-014 (VI ID Painter V1.0) and MAYA-015 (RizomUV Bridge v1.2.0) rows. Clean Groups P04 is listed under Installed evidence and Ancillary records as one integrated feature of CLEAR Maya. The snapshot remains pinned and does not synchronize automatically.
 
 `FILES_PRESENT`, `REPORTED_INSTALLED`, historical PASS claims, current runtime testing and approval are separate facts. Current tests remain `NOT_RUN`, loaded state `NOT_QUERIED`, approval `NOT_GRANTED`, execution `DENY`. Version evidence is source-scoped and does not assert a current installed version. No tool execution, approval, file picker, script upload, source-code execution or Maya connection exists. Private local evidence is represented by opaque IDs; its files and mapping are not shipped.
 

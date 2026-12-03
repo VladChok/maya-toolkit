@@ -78,7 +78,9 @@ function renderCatalog() {
   $("list-view").setAttribute("aria-pressed", String(state.layout === "list"));
   $("favorites-filter").setAttribute("aria-pressed", String(state.favoritesOnly));
   const ancillary = state.collection === "ancillary";
-  $("result-count").textContent = `${visibleEntries.length} ${ancillary ? "ancillary records" : "families"}`;
+  const resultKind = ancillary ? "ancillary records" :
+    visibleEntries.some((entry) => entry.integrated_feature) ? "records" : "families";
+  $("result-count").textContent = `${visibleEntries.length} ${resultKind}`;
   $("catalog-status").textContent = visibleEntries.length
     ? (ancillary ? "Separate supporting records — excluded from the 83-family total." :
       state.collection === "top10" ? "Top 10 are source-review priorities. None is approved to run." : "All execution remains DENY. Select a card to inspect its evidence.")
@@ -126,7 +128,16 @@ function renderOverview(info) {
   const versions = section("Version evidence", "Static declarations and source lanes; not a latest-release or loaded-version claim.");
   for (const version of e.versions) versions.append(detailList([["Lane", version.lane], ["Declared value", version.value],
     ["Source commit", version.source_commit], ["Git blob SHA-1", version.primary_git_blob_sha], ["SHA-256", version.sha256], ["Hash scope", version.hash_scope]]));
-  return [block, versions];
+  const feature = e.integrated_feature;
+  if (!feature) return [block, versions];
+  const integrated = section("Integrated system feature", feature.description);
+  integrated.append(detailList([
+    ["Parent system", `${feature.parent_system} (${feature.parent_tool_id})`], ["Platform", feature.platform],
+    ["Default", feature.default_state], ["Operations", feature.operations], ["Production status", feature.production_status],
+    ["QA status", feature.qa_status], ["Lifecycle", feature.lifecycle], ["Active release", feature.active_release],
+    ["Published commit", feature.published_commit], ["Update channel", feature.update_channel], ["Rollback release", feature.rollback.release],
+  ]));
+  return [integrated, block, versions];
 }
 function safePublicURLs(source) {
   const urls = new Set();
@@ -262,7 +273,8 @@ function wire() {
 async function start() {
   try {
     model = await loadSnapshot(); wire(); syncControls(); renderCategories(); renderCatalog(); renderInspector();
-    $("snapshot-counts").textContent = "83 families + 16 ancillary · 0 execution approvals";
+    const summary = model.catalog.summary;
+    $("snapshot-counts").textContent = `${summary.unique_tool_families} families + ${summary.non_counted_components_config_and_uncertain_groups} ancillary · 0 execution approvals`;
     document.body.dataset.loaded = "true";
   } catch (error) {
     $("catalog-status").textContent = `Catalog unavailable: ${error.message}. No metadata or permissions were inferred.`;

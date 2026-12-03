@@ -60,6 +60,16 @@ def main():
         require('local_paths_private' not in row,key+': private paths field in public catalog')
         for relation in row['related_entries']:
             require(relation['tool_id'] in indexed,key+': unresolved related entry')
+        if feature := row.get('integrated_feature'):
+            parent_id = feature['parent_tool_id']
+            parent = indexed.get(parent_id)
+            require(row['entry_kind']=='INTEGRATION_COMPONENT' and not row['count_as_unique_tool'],key+': feature counted as a family')
+            require(row['entrypoint']['status']=='HOST_OWNED_UI_CONTROL',key+': feature control is not host owned')
+            require({'tool_id': parent_id, 'relation': 'PART_OF'} in row['related_entries'],key+': missing feature parent link')
+            require(parent and parent['count_as_unique_tool'] and
+                    {'tool_id': key, 'relation': 'HAS_INTEGRATED_FEATURE'} in parent['related_entries'],key+': missing parent backlink')
+            require(row['installation']['status']=='REPORTED_INSTALLED' and row['independent_flags']['INSTALLED'] is None,
+                    key+': integrated feature installation evidence')
         if row['count_as_unique_tool']:
             require(row['entry_kind']=='TOOL_FAMILY',key+': component counted as family')
         if row['installation']['status']=='FILES_PRESENT':

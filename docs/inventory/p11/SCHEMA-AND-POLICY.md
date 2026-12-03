@@ -11,6 +11,8 @@ The catalog is a data-only P1.1 snapshot. One stable family ID has multiple sour
 
 `independent_flags` concern current evidence: FOUND=true, INSTALLED=true only for the excluded Coordinator static manifest/launcher record (otherwise null), TESTED=null, APPROVED=false for ToolVault execution. Unknown is not false/not-installed. Historical loaded/test/approval testimony stays in observations with source/date/version/scope; it cannot silently overwrite a current axis.
 
+An `INTEGRATION_COMPONENT` can carry an `integrated_feature` with a stable host ID, its parent family, and release metadata. A host release can report `PRODUCTION_INSTALLED` while the inventory records `REPORTED_INSTALLED` and leaves the independent `INSTALLED` flag unknown.
+
 Version strings retain evidence basis and conflicts. Exact SHA-256 may describe a single Git blob, local source file, report or archive; `hash_scope`/source kind must be kept. Git SHA-1 blob IDs, source commits and SHA-256 are different identifiers. No whole package digest is invented from one file.
 
 Public artifacts exclude absolute host paths, user/guest private locations, email addresses, raw Shelf command bodies, raw third-party sources, binaries and license credentials. Public hashes/relative logical filenames/source IDs are metadata. Owner-only metadata is delivered separately and must not be staged in GitHub. The unverified Phoenix fix is STAT_ONLY/sha256=null and no content is copied.

@@ -1,15 +1,15 @@
 # ToolVault P1.1 — read-only full tool inventory
 
-## External controls
-CLEAR Clean Groups (`clear.clean_groups`) is a native CLEAR header control, accepted by FRIDAY for Maya 2026.3. The catalog counts and executable entries stay as inventoried. [maya-toolkit integration record](https://github.com/VladChok/maya-toolkit/blob/main/docs/integrations/clear-clean-groups.md) · [Canonical P04 release](https://github.com/VladChok/clear-maya-ui/releases/tag/clear-clean-groups-p04-7d7865fbe40c).
+## Installed integrated features
 
+[Clean Groups P04](CATALOG.md#integration_component-14) (`clear.clean_groups`) is built into CLEAR Maya (`CLEAR-P02`). FRIDAY confirmed `PRODUCTION_INSTALLED` and `ACCEPT_WITH_LIMITS` for Maya 2026.3 on Windows. Updates and rollback are managed through CLEAR Maya. [Canonical P04 release](https://github.com/VladChok/clear-maya-ui/releases/tag/clear-clean-groups-p04-7d7865fbe40c) · [maya-toolkit integration record](https://github.com/VladChok/maya-toolkit/blob/main/docs/integrations/clear-clean-groups.md).
 
 Issue [#27](https://github.com/VladChok/maya-toolkit/issues/27). Checked 2026-11-08.
 Decision sought: **READ_ONLY_INVENTORY_READY**, not V1 release acceptance.
 
 ## Result and counting
 
-The catalog contains **83 logical candidate tool families** and **16 separately listed integration components, configuration/infrastructure records and unresolved groups**: 99 records total. Version copies, shelves, entrypoint buttons, support modules and plugin binaries are not added as extra tools. Registry-only historical leads are known candidate families, not proof that executable source exists.
+The catalog contains **83 logical candidate tool families** and **17 separately listed integration components, configuration/infrastructure records and unresolved groups**. The catalog has 100 records. Version copies, shelves, entrypoint buttons, support modules and plugin binaries are not added as extra tools. Registry-only historical leads are known candidate families, not proof that executable source exists.
 
 | Families | Count |
 | --- | ---: |
@@ -36,7 +36,7 @@ These are inventory classifications, not 83 working or approved tools. Current f
 
 ## Evidence scope
 
-418 source records include pinned GitHub code/docs, explicit historical issue testimony and 334 source locators kept private in the owner-only delivery. Read scopes: Maya Toolkit main and named historical/development branches; historical recovery audit/CSV metadata; versioned/shared Maya scripts; named shelves/modules and their payload locations; ordinary plugin file metadata; current Structura permanent registry; explicit existing pilot receipts; FORGE, Mesh Scout, Maya Asset Library, SID, Roblox and LGS source lanes; CLEAR and VI Cursor sources. No broad disk scan, license-credential read, live database open or discovered-code import was performed.
+426 source records include pinned GitHub code/docs, explicit historical issue testimony and 334 source locators kept private in the owner-only delivery. Read scopes: Maya Toolkit main and named historical/development branches; historical recovery audit/CSV metadata; versioned/shared Maya scripts; named shelves/modules and their payload locations; ordinary plugin file metadata; current Structura permanent registry; explicit existing pilot receipts; FORGE, Mesh Scout, Maya Asset Library, SID, Roblox and LGS source lanes; CLEAR and VI Cursor sources. No broad disk scan, license-credential read, live database open or discovered-code import was performed.
 
 The 138 current PY/MEL files are one input, not the denominator. The inventory also covers 89 stock/plugin metadata files, 26 shelves, historical 163-file archive testimony, newer repository tools, the Structura registry and external pilot records. Of the 138 scripts, 24 are startup/test/package support and four more are unassigned package support; even the remaining 110 action candidates need review and are not counted per file.
 
