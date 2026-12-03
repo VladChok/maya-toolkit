@@ -1,0 +1,34 @@
+{
+  "blender": "e546b2a0d81ae19bd5b306b668733102d91d23db2e2be02d68b7ecbe548af0a1",
+  "companion": {
+    "adapter.py": "da17ee7e8f873c4a6d552b866d9499d5abbf35a6cbf7114a19dcee767a3e9239",
+    "operator_host/__init__.py": "cce986d936ba1a62b902de8361ddc2a0550cd624aced41e926a50c2c9921e238",
+    "operator_host/bootstrap.py": "e127a16c45806818c338303e3b9e648408c9bc54c36f93ade5fe10e5cd9db28e",
+    "operator_host/config.py": "2ffaf1eef4c1711ed0d3df73cf7a800bc79346f016f642934989bfcae4cd93a9",
+    "operator_host/prepare.py": "b85cb108666316e2b0491933df64c63bd4aeec9a906aa3ccffeec23c9571742d",
+    "pins.py": "ec460633d546a229468cc77227946d5137cecc08e6fb71c941ee77bcb3133dbd",
+    "process_tree.py": "a1fb251e05e711cf7648f581f6d896cfd9c42e9ab9ed74c26706646064ef5ec4",
+    "runner.py": "eda0f1fe02bec20e7fe29de2beed31696c89ebdac88058141f7bbf6f583bb1f3",
+    "server.py": "96d7cc8b6b34f1fbf5bb9d0266118cb91614815de5a2c82ccac4df1f87ceae37",
+    "summary.py": "93325fcc840bf99e7d87680de162d5680d6d4de265da9c3e1dfbd68d1cb692a4",
+    "ui/__init__.py": "11223593c99e68c9dfd6b03269c1439aa0aa615ef48b663c9dcac9d8492d79ea",
+    "ui/controller.py": "40aa3666984c0c47a60ade3b4480ba96632f866d7bd41591d475954c595c7a54",
+    "ui/maya_panel.py": "a75daaf17b7671bff257ce1076b9e690546cc23195960c22096f4fab5f7640f3",
+    "worker.py": "56e3b6a3903e4a8eca5d67015057c867de62f494bd74645ceb542fdd4e129946"
+  },
+  "maya": "681191b037059d8c2dd824d8d94584aa3c60051ac6ab50311dd36b3c41989e95",
+  "maya_api": 20260300,
+  "mayapy": "26379ed42b138fd9d82d8f0176930a8f2c28db4b8bf8b5ee5f6dd0e57750ba0c",
+  "name": "P03_3_IMAGE16_AND_789e0b",
+  "pillow_tree": "9e6821b4d1170e0c38d09ee581a462e8a21c0427a262553db1d4f101e4db926f",
+  "python": "85b71d8c6ec1905935f74be0c9869aae198d00e98f39df699ec66f9c5a84cecd",
+  "receiver": {
+    "maya_convert.py": "37fa01db08de3acc34572f1a1f8765286a7087401488d29b13ccf81568817cb3",
+    "mesh_scout_clean_blender.py": "363ad7a490f7b17b26948d3f6154bf91ec67af25b6a3bb0b124d78aa502afbbb",
+    "mesh_scout_clean_maya.py": "70c83379eb417c5cbb421fcd78e33e6b0bd470f460dd34914fbc4b1adc6fb69d",
+    "mesh_scout_clean_topology.py": "e4364d845d9254b8e96b6eae4053da6f64cd11d486943d258532d003fbc704bc",
+    "mesh_scout_maya.py": "300078c57468be8523e84c49ca85fa10035bb5c8d44b9f78d06df5bcc88b075c",
+    "mesh_scout_receiver.py": "752711f551834e106ddab23574ff31643f82dd5d44f30cffc6f7f754294e32b7",
+    "mesh_scout_recovery.py": "87cf9c42722afa9ce2cf9a5123172adcb2b0cd9c1848cffa0925036beca4fbb1"
+  }
+}

@@ -23,6 +23,8 @@ def overview(root,state):
     sessions=[]
     for p in (root/'sessions').iterdir():
         if not p.is_dir():continue
+        if p.name.startswith('live-'):
+            continue
         try:
             folder=session_dir(root,p.name)
             meta=read(folder/'session.json')
@@ -33,7 +35,8 @@ def overview(root,state):
             sessions.append(dict(id=p.name,state='HOLD',created=0,reason=str(exc)))
     previous=state['history'][-1]['previous'] if state['history'] else None
     settings=root/'settings/private-stage.json'
-    return dict(version=state['active']['version'],profile=PROFILE,sessions=sorted(sessions,key=lambda s:-s['created']),
+    live_busy=any(p.is_dir() and not (p/'result.json').is_file() for p in (root/'sessions').glob('live-*'))
+    return dict(version=state['active']['version'],profile=PROFILE,live_busy=live_busy,sessions=sorted(sessions,key=lambda s:-s['created']),
                 previous=previous and previous['version'],stage=read(settings)['path'] if settings.is_file() else None)
 
 
@@ -76,8 +79,9 @@ class Operator:
         self.sessions.pack(fill='both',expand=True);self.sessions.bind('<<ListboxSelect>>',self.select)
         self.btn={}
         self.button(sidebar,'start','Новая тестовая Maya',self.start).pack(fill='x',pady=(10,4))
-        self.button(sidebar,'live','Рабочая Maya · недоступно',lambda:None).pack(fill='x')
-        self.btn['live'].state(['disabled'])
+        self.button(sidebar,'live','Live · открытая Maya',self.open_live).pack(fill='x')
+        if permanent_kind(root):self.btn['live'].state(['disabled'])
+        self.live_panel=None
         card=tk.Frame(body,bg=PAPER,padx=19,pady=14,highlightbackground=LINE,highlightthickness=1)
         card.grid(row=0,column=1,sticky='nsew');card.columnconfigure(0,weight=1)
         self.state=self.value(card,'Состояние сессии',0,('Segoe UI',18,'bold'),ACCENT)
@@ -120,9 +124,16 @@ class Operator:
         return self.btn[key]
 
     def close(self):
+        if self.live_panel:self.live_panel.close()
         self.closed=True
         if self.timer is not None:self.w.after_cancel(self.timer)
         self.w.destroy()
+
+    def open_live(self):
+        from forge_live.operator_ui import LivePanel
+        if self.live_panel and self.live_panel.window.winfo_exists():
+            self.live_panel.window.lift()
+        else:self.live_panel=LivePanel(self.w,self.root)
 
     def task(self,fn,done=None,*,poll=False):
         if self.busy:
@@ -178,7 +189,7 @@ class Operator:
 
     def draw(self):
         rows=self.data.get('sessions',[]);sel=next((s for s in rows if s['id']==self.sid),{})
-        state=sel.get('state');idle=all(s['state'] in ('CLOSED','RECOVERED') for s in rows)
+        state=sel.get('state');idle=not self.data.get('live_busy') and all(s['state'] in ('CLOSED','RECOVERED') for s in rows)
         self.version.set('Пилот   /   '+self.data.get('version','…'))
         reason=sel.get('reason') or sel.get('details',{}).get('reason') or sel.get('launch',{}).get('reason')
         self.state.set(STATES.get(state,'Выберите сессию' if rows else 'Нет открытых сессий'))

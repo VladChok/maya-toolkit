@@ -29,7 +29,7 @@ def load(path):
     return json.loads(Path(path).read_bytes())
 
 
-def prepare(sources, fixture_repo, output, blender=None, dependencies=None):
+def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live_install=None):
     sys.path.insert(0, str(REPO/"tools"))
     from forge_installation import local_pilot, plain
     from forge_pilot_setup import private_directory
@@ -93,7 +93,7 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None):
     host.update(mesh_scout=str(root/"rc02/mesh-scout"),jobs=str(root/"forge/jobs"),
                 blender=cfg["blender"],dependencies=cfg["dependencies"])
     write(root/"host.json",host)
-    write(root/"run.json",dict(python=cfg["python"],python_pin=cfg["python_sha256"],host_pin=hash_file(root/"host.json"),
+    write(root/"run.json",dict(python=cfg["python"],python_pin=cfg["python_sha256"],host_pin=hash_file(root/"host.json"),live_install=str(live_install) if live_install else None,
                                 drift=drift,cohort=cfg["receiver_cohort"],receiver_pins=cfg["receiver_code"],
                                 runtime_pins=cfg["runtime_code"],generator_pin=hash_file(generator),
                                 configured_blender_matches=configured_blender_matches,
@@ -117,11 +117,21 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None):
 def worker(root):
     assert root.name.startswith("FORGE-P042-compat-") and Path(os.environ["MAYA_APP_DIR"]).resolve()==root/"profile"
     cfg=load(root/"run.json")
+    def check_trial():
+        if cfg.get("live_install") and (root/"abort").exists():
+            raise RuntimeError("ENVIRONMENT_OR_DRIVER_HOLD")
+    check_trial()
     assert hash_file(root/"host.json")==cfg["host_pin"]
     scripts, runtime = root/"profile/scripts", root/"runtime"
     for base,pins in ((scripts,cfg["receiver_pins"]),(runtime,cfg["runtime_pins"])):
         assert all(hash_file(base/name)==pin for name,pin in pins.items())
-    sys.path[:0]=[str(scripts),str(runtime),str(REPO/"tools")]
+    tools=REPO/"tools"
+    if cfg.get("live_install"):
+        install=Path(cfg["live_install"])
+        assert install.parts[-3:]==("FORGE-Pilot-Stage","apps","FORGE") and install.is_relative_to(Path.home())
+        edition=load(install/"state.json")["active"]
+        tools=install/"releases"/edition["version"]/"tools"
+    sys.path[:0]=[str(scripts),str(runtime),str(tools)]
     # Authorize only the two standard constructors' own exclusive loopback binds.
     allowed={str(scripts/"mesh_scout_receiver.py"),str(runtime/"server.py")}
     bound=set()
@@ -177,12 +187,13 @@ def worker(root):
             if self.path.startswith(PREFIX):
                 return dispatch(self,live,ports[1],adapter.strict_json)
             return super().do_POST()
-    service.server.RequestHandlerClass=WithLive
+    if not cfg.get("live_install"):service.server.RequestHandlerClass=WithLive
     pair=str(uuid4())
     def panel(action,**kw):
         return send(companion_peer,"panel",panel_key,dict(action=action,pair=pair,**kw))
-    assert panel("select",client="codex",client_hash=key_hash(secrets.token_hex(32)))["state"]=="CONFIRM_IN_MAYA"
-    assert panel("detach")["state"]=="DISCONNECTED"
+    if not cfg.get("live_install"):
+        assert panel("select",client="codex",client_hash=key_hash(secrets.token_hex(32)))["state"]=="CONFIRM_IN_MAYA"
+        assert panel("detach")["state"]=="DISCONNECTED"
     def call(peer,verb,path,body):
         conn=connected(peer)
         binary=isinstance(body,bytes)
@@ -210,6 +221,7 @@ def worker(root):
     intake("commit",dict(sha256=wire["source_glb_sha256"]))
     until=time.monotonic()+180
     while time.monotonic()<until:
+        check_trial()
         bridge._STATE["timer_callback"](0.4,0,None)
         job=intake("jobs",{})
         if job["status"] in ("done","error"):
@@ -221,6 +233,7 @@ def worker(root):
     assert diagnostic("inspect",dict(**wire,receipt_sha256=ready["receipt_sha256"]))["status"]=="RUNNING"
     until=time.monotonic()+935
     while time.monotonic()<until:
+        check_trial()
         result=diagnostic("status",wire)
         if result["status"]!="RUNNING":break
         time.sleep(0.8)
@@ -228,13 +241,19 @@ def worker(root):
     assert result["diagnostic_status"]=="DIAGNOSTIC_VERIFIED" and result["images"] in (30,31)
     assert hash_file(root/"imports"/jid/"receipt.json")==ready["receipt_sha256"]
     assert hash_file(root/"imports"/jid/"payload.glb")==wire["source_glb_sha256"]
-    service.server.RequestHandlerClass=previous
+    integration={}
+    if cfg.get("live_install"):
+        from p043_host_trial import exercise
+        def stock():
+            return dict(receiver=intake("jobs",{})["status"],companion=diagnostic("status",wire)["status"])
+        integration=exercise(root,install,stock,bridge,service)
+    else:service.server.RequestHandlerClass=previous
     assert diagnostic("status",wire)["status"]=="PASS"
     report=dict(status="PASS",maya_api=cmds.about(apiVersion=True),addresses=2,profile="standalone private native Maya",
                 configured_cohort=cfg["cohort"],raw_receiver_pins=cfg["receiver_pins"],in_place_mismatch=cfg["drift"],
                 configured_blender_matches=cfg["configured_blender_matches"],tested_blender_pin=load(root/"host.json")["blender_sha256"],
                 dependencies_sha256=cfg["dependencies_sha256"],
-                live_detach_before_legacy_import=True,legacy_import=ready["import_status"],source_sha256=wire["source_glb_sha256"],
+                live_detach_before_legacy_import=not cfg.get("live_install"),integration=integration,legacy_import=ready["import_status"],source_sha256=wire["source_glb_sha256"],
                 receipt_sha256=ready["receipt_sha256"],diagnostic=result["diagnostic_status"],images=result["images"],
                 **{k:result[k] for k in ("inspection_sha256","diagnostic_sha256","manifest_sha256")},stock_status_after_hook_removal="PASS")
     write(root/"result.json",report)
@@ -256,5 +275,6 @@ if __name__=="__main__":
             parser.add_argument(arg,type=Path)
         parser.add_argument("--blender",type=Path,help="Private portable copy matching the configured executable SHA-256")
         parser.add_argument("--dependencies",type=Path,help="Verified plain private directory containing the QA Python libraries")
+        parser.add_argument("--live-install",type=Path,help="Installed private integration candidate")
         args=parser.parse_args()
-        prepare(args.sources,args.fixture_repo.resolve(),args.output.resolve(),args.blender,args.dependencies)
+        prepare(args.sources,args.fixture_repo.resolve(),args.output.resolve(),args.blender,args.dependencies,args.live_install)
