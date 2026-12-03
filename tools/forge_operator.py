@@ -9,7 +9,7 @@ import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
-from forge_installation import PROFILE,check,identity,plain,read,session_dir
+from forge_installation import PROFILE,check,identity,permanent_kind,plain,read,session_dir
 from forge_p02_session import view
 
 NAMES={'codex':'Codex','claude':'Claude Code','t3':'T3 CLI','local':'Локальная модель'}
@@ -250,7 +250,7 @@ class Operator:
         pin=simpledialog.askstring('Проверка комплекта','Опубликованный SHA-256 комплекта',parent=self.w)
         if not pin:return
         flags=[]
-        if self.root==Path('E:/apps/FORGE'):
+        if permanent_kind(self.root):
             if not messagebox.askyesno('Обновление пилота','Новый комплект принят FRIDAY и одобрен владельцем?',parent=self.w):return
             flags=['--owner-and-friday-approved']
         self.task(lambda:execute(self.root,'install','--kit',kit,'--sha256',pin.strip(),*flags,setup=True),self.changed)
