@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sqlite3
 import subprocess
+import time
 import uuid
 from contextlib import closing
 
@@ -56,6 +57,21 @@ def claude(config,out,native):
     return dict(client='Claude Code',exe_sha256=pin,model=MODEL,**native_receipt(native,rid))
 
 
+def t3_tools(db):
+    # OpenCode has already exited. Windows may still be releasing the private
+    # WAL and shared-memory files. Retry only a read of the closed client's log.
+    deadline=time.monotonic()+12
+    while True:
+        try:
+            with closing(sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True)) as conn:
+                return [p for (raw,) in conn.execute("select data from session_message where type='assistant'")
+                        for p in json.loads(raw).get('content',[]) if p.get('type')=='tool']
+        except sqlite3.OperationalError as exc:
+            if (getattr(exc,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED,sqlite3.SQLITE_IOERR) or time.monotonic()>=deadline:
+                raise
+            time.sleep(.25)
+
+
 def t3(server,out,native):
     out.mkdir()
     env=private_env(out)
@@ -78,9 +94,7 @@ def t3(server,out,native):
     reply=read(out/'t3-cli-result.json')
     check(reply['status']=='completed' and reply.get('reply'),'T3_TURN')
     db=out/'t3-private/data/opencode/opencode.db'
-    with closing(sqlite3.connect(db.resolve().as_uri()+'?mode=ro',uri=True)) as conn:
-        parts=[p for (raw,) in conn.execute("select data from session_message where type='assistant'")
-               for p in json.loads(raw).get('content',[]) if p.get('type')=='tool']
+    parts=t3_tools(db)
     check(len(parts)==1 and parts[0]['name']==tool and parts[0]['state']['status']=='completed' and
           parts[0]['state']['input']['request_id']==rid,'T3_TOOL_RESULT')
     check(read(out/'t3-shutdown.json')['tree_closed'],'T3_SHUTDOWN')
