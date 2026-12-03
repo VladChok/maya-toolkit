@@ -51,7 +51,7 @@ class Operator:
     def __init__(self,window,root):
         self.w,self.root=window,root
         self.events=queue.Queue();self.busy=False;self.polling=False;self.pending=None
-        self.closed=False;self.data={};self.sid=None;self.keylist=[]
+        self.closed=False;self.data={};self.sid=None;self.keylist=[];self.timer=None
         window.title('FORGE — управление подключениями')
         window.geometry('868x555');window.minsize(840,540);window.configure(bg=BG)
         window.protocol('WM_DELETE_WINDOW',self.close)
@@ -120,7 +120,9 @@ class Operator:
         return self.btn[key]
 
     def close(self):
-        self.closed=True;self.w.destroy()
+        self.closed=True
+        if self.timer is not None:self.w.after_cancel(self.timer)
+        self.w.destroy()
 
     def task(self,fn,done=None,*,poll=False):
         if self.busy:
@@ -152,7 +154,7 @@ class Operator:
             self.draw()
             if not self.busy and time.monotonic()>=self.next_poll:
                 self.task(lambda:execute(self.root,'overview'),self.received,poll=True)
-            self.w.after(300,self.tick)
+            self.timer=self.w.after(300,self.tick)
 
     def received(self,result):
         first=not self.data

@@ -39,19 +39,19 @@ def claude(config,out,native):
                HTTP_PROXY='http://127.0.0.1:1',HTTPS_PROXY='http://127.0.0.1:1')
     rid=str(uuid.uuid4())
     tool='mcp__forge__forge_inspect'
-    prompt=f'Call forge_inspect exactly once with request_id {rid}, section summary, offset 0, limit 1. Report the returned state.'
+    prompt=f'Call forge_health once, then forge_inspect once with section summary, offset 0, limit 1 and request_id {rid}. Use these exact arguments. Report the polygon count.'
     args=[str(exe),'--bare','-p','--strict-mcp-config','--mcp-config',str(entry),'--model',MODEL,'--permission-mode',
-          'dontAsk','--tools','','--allowedTools',tool,'--no-session-persistence','--output-format','stream-json',
+          'dontAsk','--tools','','--allowedTools','mcp__forge__forge_health,'+tool,'--no-session-persistence','--output-format','stream-json',
           '--verbose','--system-prompt','Perform the requested read-only FORGE inspection.','--',prompt]
-    run=subprocess.run(args,cwd=project,env=env,capture_output=True,timeout=180,creationflags=subprocess.CREATE_NO_WINDOW)
-    (out/'stream.private').write_bytes(run.stdout);(out/'stderr.private').write_bytes(run.stderr)
+    with (out/'stream.private').open('xb') as stream,(out/'stderr.private').open('xb') as diag:
+        run=subprocess.run(args,cwd=project,env=env,stdout=stream,stderr=diag,timeout=300,creationflags=subprocess.CREATE_NO_WINDOW)
     check(run.returncode==0,'CLAUDE_EXIT_'+str(run.returncode))
-    events=[json.loads(l) for l in run.stdout.splitlines() if l]
+    events=[json.loads(l) for l in (out/'stream.private').read_bytes().splitlines() if l]
     check(events[-1]['type']=='result' and not events[-1].get('is_error'),'CLAUDE_TURN')
     blocks=[part for event in events for part in event.get('message',{}).get('content',[]) if isinstance(part,dict)]
     called=[r for r in blocks if r.get('type')=='tool_use']
-    check(len(called)==1 and called[0]['name']==tool and called[0]['input']['request_id']==rid,'CLAUDE_TOOL')
-    result=next(r for r in blocks if r.get('type')=='tool_result' and r['tool_use_id']==called[0]['id'])
+    check([v['name'] for v in called]==['mcp__forge__forge_health',tool] and called[1]['input']['request_id']==rid,'CLAUDE_TOOL')
+    result=next(r for r in blocks if r.get('type')=='tool_result' and r['tool_use_id']==called[1]['id'])
     check(not result.get('is_error'),'CLAUDE_TOOL_RESULT')
     return dict(client='Claude Code',exe_sha256=pin,model=MODEL,**native_receipt(native,rid))
 
