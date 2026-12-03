@@ -1,5 +1,6 @@
 """FORGE P02 bootstrap ABI 1. Install and operate only an isolated integration layout."""
 import argparse
+import ctypes
 from contextlib import contextmanager
 import hashlib
 import json
@@ -54,8 +55,22 @@ def write(path, value):
     os.replace(temp,plain(path))
 
 
+def local_pilot():
+    # Use the account's registered Known Folder, including redirects. A client
+    # environment variable cannot designate an additional permanent destination.
+    buf=ctypes.create_unicode_buffer(260)
+    check(ctypes.windll.shell32.SHGetFolderPathW(None,0x1c,None,0,buf)==0 and buf.value,'LOCAL_APP_DATA_UNAVAILABLE')
+    return Path(buf.value)/'FORGE'
+
+
+def permanent_kind(root):
+    if root==Path('E:/apps/FORGE'):return 'PERMANENT_E'
+    if os.name=='nt' and root==local_pilot():return 'PERMANENT_USER'
+    return None
+
+
 def pilot_root(root):
-    return root==Path('E:/apps/FORGE') or (
+    return bool(permanent_kind(root)) or (
         root.is_relative_to(Path.home()) and tuple(n.casefold() for n in root.parts[-3:])==
         ('forge-pilot-stage','apps','forge'))
 
@@ -65,8 +80,9 @@ def layout(path):
     if not pilot_root(root):
         check(root.name.casefold()=='forge' and root.parent.name.casefold()=='forge-p02-qa','ISOLATED_LAYOUT_REQUIRED')
     blocked=[Path.home()/'Documents/maya']
-    if root!=Path('E:/apps/FORGE'):
-        blocked.append(Path('E:/apps/FORGE'))
+    permanent=[Path('E:/apps/FORGE')]
+    if os.name=='nt':permanent.append(local_pilot())
+    blocked.extend(p for p in permanent if root!=p)
     blocked.extend(Path(os.environ[n]) for n in ('MAYA_APP_DIR','MAYA_LOCATION') if os.environ.get(n))
     check(all(not root.is_relative_to(p.resolve()) for p in blocked),'WORKING_INSTALLATION_DENIED')
     return root
@@ -95,13 +111,41 @@ def initialize(path):
     return identity(root)
 
 
-def identity(root):
-    marker=read(layout(root)/'identity.json')
+def site_key(root):
+    key=hashlib.sha256(str(root).casefold().encode()).hexdigest()
+    return r'Software\FORGE\PilotSites'+'\\'+key
+
+
+def site_record(root):
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,site_key(root)) as k:
+            value,kind=winreg.QueryValueEx(k,'VerifiedInstallation')
+    except FileNotFoundError:
+        return None
+    check(kind==winreg.REG_SZ,'SITE_TRUST_RECORD')
+    return json.loads(value)
+
+
+def directory_id(path):
+    stat=plain(path).stat()
+    check(stat.st_ino!=0,'DIRECTORY_ID_UNAVAILABLE')
+    return [stat.st_dev,stat.st_ino]
+
+
+def identity(root,*,directory=None):
+    layout(root)
+    folder=root if directory is None else plain(directory)
+    marker=read(folder/'identity.json')
     scope=PILOT if pilot_root(root) else SCOPE
     check(Path(marker['root'])==root and marker['scope']==scope and marker['abi']==ABI,'LAYOUT_IDENTITY')
     if scope==PILOT:
+        record=site_record(root)
+        check(record and Path(record['root'])==root and record['id']==marker['id'] and
+              record['kind']==(permanent_kind(root) or 'STAGING') and record['directory']==directory_id(folder)
+              and record['bootstrap']==marker['bootstrap'],'EXTERNAL_SITE_BINDING')
         check(set(marker['bootstrap'])==set(PILOT_BOOT) and
-              all(sha(root/n)==v for n,v in marker['bootstrap'].items()),'PILOT_BOOTSTRAP_CHANGED')
+              all(sha(folder/n)==v for n,v in marker['bootstrap'].items()),'PILOT_BOOTSTRAP_CHANGED')
     return marker
 
 
@@ -122,6 +166,9 @@ def lifecycle(root):
         guard=site_lock(root)
     with guard:
         identity(root)
+        if pilot_root(root):
+            from forge_pilot_setup import require_site
+            require_site(root)
         with plain(root/'lifecycle.lock').open('r+b') as lock:
             msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
             try:
@@ -155,14 +202,16 @@ def manifest(info,scope=SCOPE):
     return info
 
 
-def edition(root, target):
+def edition(root, target, *, directory=None):
     check(isinstance(target,dict) and VERSION.fullmatch(target['version']) and PIN.fullmatch(target['manifest']),'EDITION_POINTER')
-    folder=plain(root/'releases'/target['version'])
+    folder=plain((root if directory is None else directory)/'releases'/target['version'])
     check(sha(folder/'manifest.json')==target['manifest'],'EDITION_MANIFEST_CHANGED')
     scope=PILOT if pilot_root(root) else SCOPE
     info=manifest(read(folder/'manifest.json'),scope)
     if scope==PILOT:
-        check(info['bootstrap']==identity(root)['bootstrap'],'PILOT_BOOTSTRAP_ABI')
+        check(info['bootstrap']==identity(root,directory=directory)['bootstrap'],'PILOT_BOOTSTRAP_ABI')
+        approved=site_record(root)['editions'].get(info['version'])
+        check(approved and approved['manifest']==target['manifest'],'UNAPPROVED_EDITION')
     actual={p.relative_to(folder).as_posix():sha(p) for p in folder.rglob('*') if plain(p).is_file() and p!=folder/'manifest.json'}
     check(info['version']==target['version'] and actual==info['files'],'EDITION_PAYLOAD_CHANGED')
     return folder
@@ -206,6 +255,9 @@ def update(root, package, expected):
                 check(info['bootstrap']==identity(root)['bootstrap'],'PILOT_BOOTSTRAP_ABI')
             check(set(names)==set(info['files'])|{'manifest.json'},'PACKAGE_INVENTORY')
             target=dict(version=info['version'],manifest=hashlib.sha256(raw).hexdigest())
+            if scope==PILOT:
+                approved=site_record(root)['editions'].get(info['version'])
+                check(approved and approved['manifest']==target['manifest'],'UNAPPROVED_EDITION')
             dest=plain(root/'releases'/info['version'])
             if dest.exists():
                 for name,pin in info['files'].items():
@@ -233,6 +285,7 @@ def rollback(root):
         idle(root)
         state=read(root/'state.json')
         check(state['history'] and state['history'][-1]['active']==state['active'],'ROLLBACK_HISTORY')
+        if pilot_root(root) and state['active']:edition(root,state['active'])
         prior=state['history'][-1]['previous']
         if prior:
             edition(root,prior)
@@ -262,6 +315,10 @@ def main(argv=None):
     if args.action=='init':
         return initialize(root)
     identity(root)
+    if pilot_root(root):
+        sys.path.insert(0,str(root))
+        from forge_pilot_setup import require_site
+        require_site(root)
     if args.action in ('install','update'):
         check(not pilot_root(root),'USE_VERIFIED_PILOT_KIT')
         check(args.package,'PACKAGE_REQUIRED')

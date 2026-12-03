@@ -1,6 +1,7 @@
 """Plan, install, retire or restore a FORGE owned-session pilot. Windows Python 3.13."""
 import argparse
 from contextlib import contextmanager
+from contextlib import ExitStack
 import ctypes
 from ctypes import wintypes
 import hashlib
@@ -8,6 +9,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +26,25 @@ TOP={*base.PILOT_BOOT,'identity.json','state.json','lifecycle.lock','settings','
 
 
 @contextmanager
+def pinned_parents(root):
+    # Hold the existing path components against rename while making a lifecycle
+    # change. The final directory itself must remain movable for retire/restore.
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    create=kernel.CreateFileW
+    create.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,
+                     wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+    create.restype=wintypes.HANDLE
+    kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+    with ExitStack() as held:
+        for parent in reversed(root.parents):
+            handle=create(str(parent),0x80,3,None,3,0x02200000,None)
+            if handle==ctypes.c_void_p(-1).value:raise ctypes.WinError(ctypes.get_last_error())
+            held.callback(kernel.CloseHandle,handle)
+            base.plain(parent)
+        yield
+
+
+@contextmanager
 def site_lock(root):
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
     create=kernel.CreateMutexW
@@ -36,7 +57,8 @@ def site_lock(root):
     if not handle: raise ctypes.WinError(ctypes.get_last_error())
     try:
         base.check(kernel.WaitForSingleObject(handle,0) in (0,128),'PILOT_BUSY')
-        try: yield
+        try:
+            with pinned_parents(root):yield
         finally: kernel.ReleaseMutex(handle)
     finally: kernel.CloseHandle(handle)
 
@@ -52,12 +74,16 @@ def verified_kit(kit,expected):
             data={n:z.read(n) for n in z.namelist()}
     digest=lambda b:hashlib.sha256(b).hexdigest()
     info=json.loads(data['kit.json'])
+    info['kit_sha256']=expected
     base.check(info['files']=={n:digest(v) for n,v in data.items() if n!='kit.json'},'KIT_FILES')
-    for n in base.PILOT_BOOT:
-        base.check(base.sha(HERE/n)==info['files'][n],'EXTRACTED_BOOTSTRAP_CHANGED')
+    if HERE!=base.plain(kit):
+        for n in base.PILOT_BOOT:
+            base.check(base.sha(HERE/n)==info['files'][n],'EXTRACTED_BOOTSTRAP_CHANGED')
     with zipfile.ZipFile(io.BytesIO(data['release.zip'])) as z:
         base.check(len(z.infolist())<=1001 and sum(e.file_size for e in z.infolist())<=64*1024**2,'PACKAGE_SIZE')
-        release=base.manifest(json.loads(z.read('manifest.json')),base.PILOT)
+        manifest_bytes=z.read('manifest.json')
+        release=base.manifest(json.loads(manifest_bytes),base.PILOT)
+        info['release_manifest']=digest(manifest_bytes)
         base.check(release['source']==info['source'] and release['version']==info['version'] and
                    release['bootstrap']=={n:info['files'][n] for n in base.PILOT_BOOT},'KIT_SOURCE_BINDING')
         base.check(len(z.infolist())==1+len(release['files']) and set(z.namelist())=={'manifest.json',*release['files']},
@@ -74,59 +100,150 @@ def powershell(script,path):
         "$ErrorActionPreference='Stop';"+script],env=env,timeout=20,creationflags=subprocess.CREATE_NO_WINDOW)
 
 
-def audit_acl(path):
-    script="""$a=[IO.Directory]::GetAccessControl($env:FORGE_ACL_PATH)
+def acl_rows(paths):
+    # One OS read per named component. No directory enumeration or ACL writes.
+    script="""$paths=ConvertFrom-Json $env:FORGE_ACL_PATH
 $me=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])|ForEach-Object {
-    @{sid=$_.IdentityReference.Value; rights=[long]$_.FileSystemRights; allow=($_.AccessControlType -eq 'Allow')}
+$rows=@(foreach ($p in $paths) {
+ $a=if ([IO.Directory]::Exists($p)) {[IO.Directory]::GetAccessControl($p)} else {[IO.File]::GetAccessControl($p)}
+ $raw=New-Object Security.AccessControl.RawSecurityDescriptor($a.GetSecurityDescriptorBinaryForm(),0)
+ $rules=@(foreach ($ace in $raw.DiscretionaryAcl) {
+  if (([int]$ace.AceFlags -band 8) -ne 0) {continue}
+  if ($ace -isnot [Security.AccessControl.CommonAce] -or $ace.IsCallback) {throw 'UNSUPPORTED_EFFECTIVE_ACE'}
+  @{sid=$ace.SecurityIdentifier.Value; rights=[long]$ace.AccessMask; type=$ace.AceQualifier.ToString()}
+ })
+ @{owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; null_dacl=($null -eq $raw.DiscretionaryAcl); rules=$rules}
 })
-@{owner=$a.GetOwner([Security.Principal.SecurityIdentifier]).Value; me=$me; rules=$rules}|ConvertTo-Json -Compress -Depth 4"""
-    data=json.loads(powershell(script,path))
-    trusted={data['me'],'S-1-5-18','S-1-5-32-544','S-1-3-0'}
-    # Includes generic WRITE/ALL, create/delete child, delete and change permissions.
-    writes=0x500d0156
-    writable=sorted({r['sid'] for r in data['rules'] if r['allow'] and r['sid'] not in trusted and r['rights'] & writes})
-    return dict(owner_trusted=data['owner'] in trusted,other_writers=writable,
-                private_to_owner=all(not r['allow'] or r['sid'] in trusted for r in data['rules']))
+@{me=$me;rows=$rows}|ConvertTo-Json -Compress -Depth 6"""
+    return json.loads(powershell(script,json.dumps([str(p) for p in paths],ensure_ascii=True)))
+
+
+SYSTEM_OWNERS={'S-1-5-18','S-1-5-32-544',
+               'S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464'}  # TrustedInstaller
+
+
+def classify_acl(path,row,me,role):
+    trusted=SYSTEM_OWNERS|{me}
+    # A right to create a sibling alone cannot rename an existing ancestor.
+    # DELETE, WRITE_DAC, WRITE_OWNER, DELETE_CHILD and attribute writes can
+    # compromise the path. For the install parent, also reject child creation.
+    mask=0x500d0156
+    if role=='ancestor':
+        mask &= ~0x6
+        if path==Path(path.anchor):mask &= ~0x10000  # a volume root cannot be unlinked
+    outsiders=[v for v in row['rules'] if v['sid'] not in trusted and v['type']=='AccessAllowed']
+    writers=[dict(sid=v['sid'],mask=v['rights']&mask) for v in outsiders if v['rights']&mask]
+    private=role in ('root','bootstrap')
+    known=all(v['type'] in ('AccessAllowed','AccessDenied') for v in row['rules'])
+    unsafe=(not known or row['null_dacl'] or row['owner'] not in trusted or bool(writers) or (private and bool(outsiders)))
+    return dict(path=str(path),role=role,owner=row['owner'],owner_trusted=row['owner'] in trusted,
+                null_dacl=row['null_dacl'],untrusted_write_grants=writers,untrusted_allow_count=len(outsiders),
+                safe=not unsafe)
+
+
+def site_security(root):
+    base.plain(root)
+    base.check(ctypes.windll.kernel32.GetDriveTypeW(str(root.anchor))==3,'LOCAL_FIXED_VOLUME_REQUIRED')
+    paths=list(reversed(root.parents))
+    roles=['ancestor']*(len(paths)-1)+['parent']
+    if root.exists():
+        paths.append(root);roles.append('root')
+        for n in base.PILOT_BOOT:
+            file=base.plain(root/n)
+            if file.is_file():paths.append(file);roles.append('bootstrap')
+    raw=acl_rows(paths)
+    rows=[classify_acl(p,r,raw['me'],role) for p,r,role in zip(paths,raw['rows'],roles,strict=True)]
+    return dict(components=rows,issues=list(dict.fromkeys(
+        {'ancestor':'UNSAFE_ANCESTOR','parent':'PARENT_ACL_ALLOWS_REPLACEMENT',
+         'root':'PILOT_ACL','bootstrap':'BOOTSTRAP_ACL'}[r['role']] for r in rows if not r['safe'])))
+
+
+def require_site(root):
+    report=site_security(root)
+    base.check(not report['issues'],','.join(report['issues']))
+    return report
+
+
+def parent_access(path):
+    # OPEN_EXISTING with directory-create/file-create access checks the current
+    # Windows token, including its group denies, without creating either object.
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    open_file=kernel.CreateFileW
+    open_file.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+    open_file.restype=wintypes.HANDLE
+    h=open_file(str(path),0x6,7,None,3,0x02000000,None)
+    if h==ctypes.c_void_p(-1).value:return False
+    kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+    kernel.CloseHandle(h)
+    return True
 
 
 def private_directory(path):
-    path.mkdir()
+    base.check(not base.plain(path).exists(),'OCCUPIED_STAGING')
     powershell("""$me=[Security.Principal.WindowsIdentity]::GetCurrent().User
 $a=New-Object Security.AccessControl.DirectorySecurity
 $a.SetAccessRuleProtection($true,$false)
-$a.SetOwner($me)
 foreach ($s in @($me.Value,'S-1-5-18','S-1-5-32-544')) {
  $sid=New-Object Security.Principal.SecurityIdentifier($s)
  $rule=New-Object Security.AccessControl.FileSystemAccessRule($sid,'FullControl','ContainerInherit,ObjectInherit','None','Allow')
  $a.AddAccessRule($rule)
 }
-[IO.Directory]::SetAccessControl($env:FORGE_ACL_PATH,$a)""",path)
-    acl=audit_acl(path)
-    base.check(acl['owner_trusted'] and acl['private_to_owner'],'PRIVATE_DIRECTORY_ACL')
+[IO.Directory]::CreateDirectory($env:FORGE_ACL_PATH,$a)|Out-Null""",path)
+    require_site(path)
+
+
+def store_record(root,record):
+    import winreg
+    with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER,base.site_key(root),access=winreg.KEY_SET_VALUE) as k:
+        winreg.SetValueEx(k,'VerifiedInstallation',0,winreg.REG_SZ,json.dumps(record,sort_keys=True))
+
+
+def pending_folder(root,record,info):
+    pending=record['pending']
+    base.check(re.fullmatch(r'FORGE\.install-[0-9a-f]{32}',pending['name']) and
+               pending['kit']==info['kit_sha256'],'PENDING_INSTALLATION_KIT')
+    folder=base.plain(root.parent/pending['name'])
+    base.identity(root,directory=folder)
+    require_site(folder)
+    return folder
 
 
 def plan(root,info,size):
     base.check(base.pilot_root(base.layout(root)) and root.parent.is_dir(),'PILOT_PARENT_REQUIRED')
-    acl=audit_acl(root.parent)
-    issues=[]
-    if acl['other_writers'] or not acl['owner_trusted']:issues.append('PARENT_ACL_ALLOWS_REPLACEMENT')
+    acl=site_security(root)
+    issues=list(acl['issues'])
+    record=base.site_record(root)
     occupied='ABSENT'
     if root.exists():
         try:
-            base.identity(root)
+            marker=base.identity(root)
+            state=base.read(root/'state.json')
+            if state['active']:base.edition(root,state['active'])
             occupied='FORGE_PILOT'
-            a=audit_acl(root)
-            if not a['private_to_owner'] or not a['owner_trusted']:issues.append('PILOT_ACL')
+            if marker['bootstrap']!={n:info['files'][n] for n in base.PILOT_BOOT}:
+                issues.append('BOOTSTRAP_CHANGE_REQUIRES_NEW_KIT_REVIEW')
+            bound=record['editions'].get(info['version'])
+            if bound and bound!=dict(kit=info['kit_sha256'],manifest=info['release_manifest']):
+                issues.append('VERSION_ALREADY_BOUND')
+            if 'pending' in record and record['pending']['kit']!=info['kit_sha256']:
+                issues.append('PENDING_INSTALLATION_KIT')
         except (OSError,ValueError,KeyError):
             occupied='FOREIGN'; issues.append('OCCUPIED_TARGET')
+    elif record is not None:
+        if 'pending' in record:
+            try:
+                pending_folder(root,record,info)
+                occupied='PENDING_INSTALLATION'
+            except (OSError,ValueError,KeyError):issues.append('PENDING_INSTALLATION_REVIEW_REQUIRED')
+        else:issues.append('BOUND_DIRECTORY_ABSENT_RESTORE_REQUIRED')
     required=64*1024**2+3*size
     free=shutil.disk_usage(root.parent).free
     if free<required:issues.append('FREE_SPACE')
-    if not os.access(root.parent,os.W_OK):issues.append('PARENT_NOT_WRITABLE')
-    return dict(target=str(root),target_kind='PROPOSED_LIVE' if root==LIVE else 'STAGING',occupied=occupied,
+    can_create=parent_access(root.parent)
+    if not can_create:issues.append('PARENT_NOT_WRITABLE')
+    return dict(target=str(root),target_kind=base.permanent_kind(root) or 'STAGING',occupied=occupied,
                 source=info['source'],version=info['version'],release_sha256=info['files']['release.zip'],
-                parent_acl=acl,required_bytes=required,free_bytes=free,neighbors=len(list(root.parent.iterdir())),
+                path_acl=acl,current_token_create=can_create,required_bytes=required,free_bytes=free,
                 settings_policy='private settings; existing profiles untouched',issues=issues,state='HOLD' if issues else 'READY')
 
 
@@ -135,8 +252,10 @@ def deploy(root,kit,expected,authorize):
     with site_lock(root):
         report=plan(root,info,size)
         base.check(not report['issues'],','.join(report['issues']))
-        base.check(root!=LIVE or authorize,'OWNER_AND_FRIDAY_AUTHORIZATION_REQUIRED')
-        if not root.exists():
+        base.check(not base.permanent_kind(root) or authorize,'OWNER_AND_FRIDAY_AUTHORIZATION_REQUIRED')
+        if report['occupied']=='PENDING_INSTALLATION':
+            pending_folder(root,base.site_record(root),info).rename(root)
+        elif not root.exists():
             staging=base.plain(root.parent/('FORGE.install-'+uuid.uuid4().hex))
             private_directory(staging)
             for n in ('settings','releases','sessions'): (staging/n).mkdir()
@@ -145,9 +264,23 @@ def deploy(root,kit,expected,authorize):
             base.write(staging/'identity.json',dict(id=str(uuid.uuid4()),abi=base.ABI,scope=base.PILOT,root=str(root),
                        bootstrap={n:info['files'][n] for n in base.PILOT_BOOT}))
             base.write(staging/'state.json',dict(active=None,history=[],generation=0))
+            marker=base.read(staging/'identity.json')
+            require_site(staging)
+            require_site(root)
+            store_record(root,dict(root=str(root),directory=base.directory_id(staging),id=marker['id'],
+                         kind=base.permanent_kind(root) or 'STAGING',bootstrap=marker['bootstrap'],editions={},
+                         pending=dict(name=staging.name,kit=expected)))
             staging.rename(root)
         marker=base.identity(root)
         base.check(marker['bootstrap']=={n:info['files'][n] for n in base.PILOT_BOOT},'BOOTSTRAP_CHANGE_REQUIRES_NEW_KIT_REVIEW')
+        record=base.site_record(root)
+        previous=record['editions'].get(info['version'])
+        approved=dict(kit=expected,manifest=info['release_manifest'])
+        base.check(previous is None or previous==approved,'VERSION_ALREADY_BOUND')
+        require_site(root)
+        record['editions'][info['version']]=approved
+        record.pop('pending',None)
+        store_record(root,record)
         # The release bytes just verified stay private, outside the immutable editions.
         import tempfile
         with tempfile.TemporaryDirectory(dir=root/'settings') as temp:
@@ -162,7 +295,7 @@ def inventory(folder):
 
 
 def retire(root,authorize):
-    base.check(root!=LIVE or authorize,'OWNER_AND_FRIDAY_AUTHORIZATION_REQUIRED')
+    base.check(not base.permanent_kind(root) or authorize,'OWNER_AND_FRIDAY_AUTHORIZATION_REQUIRED')
     with site_lock(root):
         with base.lifecycle(root):
             base.idle(root)
@@ -170,6 +303,7 @@ def retire(root,authorize):
             if state['active']:base.edition(root,state['active'])
         # The process-wide site mutex still excludes every lifecycle writer.
         # Release the byte-range lock before hashing its file on Windows.
+        require_site(root)
         hashes=inventory(root)
         name='FORGE.backup-'+uuid.uuid4().hex
         receipt=base.plain(root.parent/(name+'.json'))
@@ -179,17 +313,19 @@ def retire(root,authorize):
 
 
 def restore(root,receipt,expected,authorize):
-    base.check(root!=LIVE or authorize,'OWNER_AND_FRIDAY_AUTHORIZATION_REQUIRED')
+    base.check(not base.permanent_kind(root) or authorize,'OWNER_AND_FRIDAY_AUTHORIZATION_REQUIRED')
     with site_lock(root):
         base.check(not root.exists() and base.plain(receipt).parent==root.parent and base.sha(receipt)==expected,'RESTORE_TARGET_OR_PIN')
         data=base.read(receipt)
-        import re
         base.check(data['root']==str(root) and re.fullmatch(r'FORGE\.backup-[0-9a-f]{32}',data['backup']) and
                    receipt.name==data['backup']+'.json','BACKUP_BINDING')
         folder=base.plain(root.parent/data['backup'])
         base.check(inventory(folder)==data['files'],'BACKUP_CHANGED')
-        acl=audit_acl(root.parent)
-        base.check(acl['owner_trusted'] and not acl['other_writers'] and audit_acl(folder)['private_to_owner'],'RESTORE_ACL')
+        require_site(folder)
+        require_site(root)
+        base.identity(root,directory=folder)
+        state=base.read(folder/'state.json')
+        if state['active']:base.edition(root,state['active'],directory=folder)
         folder.rename(root)
         return dict(state='RESTORED',identity=base.identity(root)['id'])
 
@@ -197,18 +333,23 @@ def restore(root,receipt,expected,authorize):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('plan','install','uninstall','restore'))
-    p.add_argument('--root',type=Path,default=LIVE)
+    p.add_argument('--root',type=Path,default=base.local_pilot())
     p.add_argument('--kit',type=Path)
     p.add_argument('--sha256',required=False)
     p.add_argument('--receipt',type=Path)
     p.add_argument('--owner-and-friday-approved',action='store_true')
     a=p.parse_args();root=base.layout(a.root)
     base.check(base.pilot_root(root),'PILOT_LAYOUT_REQUIRED')
+    if a.kit is None or HERE!=base.plain(a.kit):
+        base.check(HERE==root,'USE_EXTERNAL_KIT_VERIFIER')
+        base.identity(root)
+        require_site(root)
     if a.action=='uninstall':return retire(root,a.owner_and_friday_approved)
     if a.action=='restore':return restore(root,a.receipt,a.sha256,a.owner_and_friday_approved)
     if a.action=='install':return deploy(root,a.kit,a.sha256,a.owner_and_friday_approved)
     info,_,size=verified_kit(a.kit,a.sha256)
-    return plan(root,info,size)
+    with pinned_parents(root):
+        return plan(root,info,size)
 
 
 if __name__=='__main__':
