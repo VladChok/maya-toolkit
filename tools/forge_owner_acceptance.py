@@ -10,8 +10,9 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 from maya_toolkit.code_mode.core import Fault
+from maya_toolkit.code_mode.p031.registry import Denied
 from maya_toolkit.code_mode.p031.reconciliation import digest
-from maya_toolkit.code_mode.p039.client import CodexClient, CODEX_SHA
+from maya_toolkit.code_mode.p039.client import CodexClient, CODEX, CODEX_SHA
 from maya_toolkit.code_mode.v1.client import SessionClient
 from maya_toolkit.code_mode.v1.install import save_new
 from maya_toolkit.code_mode.v1.mcp import DEFINITIONS
@@ -52,7 +53,7 @@ def check_closure(folder):
                 peers_preserved=True, installed_pins_preserved=True)
 
 
-def accept(folder):
+def accept(folder, *, build=(CODEX, CODEX_SHA)):
     wait_file(folder/'p04-port.json')
     release = folder/'profile/forge-v1/releases/1.0.0'
     entry = release/'scripts/maya_toolkit/code_mode/v1/mcp.py'
@@ -90,6 +91,13 @@ def accept(folder):
         check(reconnected.action(request['operation'],request['arguments'],request['request_id'])==baseline,
               'RECONNECT_RECEIPT_CHANGED')
         denials = {}
+        try:
+            reconnected.action(request['operation'],dict(request['arguments'],limit=2),request['request_id'])
+        except Denied as exc:
+            check(str(exc)=='REQUEST_ID_COLLISION','WRONG_ID_DENIAL')
+            denials['changed_arguments_same_id']=str(exc)
+        else:
+            raise RuntimeError('CONFLICTING_ID_ACCEPTED')
         for operation in ('model.preview','geometry.bevel'):
             trial = dict(request,request_id=str(uuid.uuid4()),operation=operation,
                          arguments=dict(kind='primitive.create',shape='cube',name='Forge_ScopeTest'))
@@ -108,8 +116,9 @@ def accept(folder):
         else:
             raise RuntimeError('OLD_GRANT_ACTIVE')
         op('grant-model')
-        client = CodexClient(folder,entry)
+        client = CodexClient(folder,entry,build=build)
         inventory = client.connect(folder,DEFINITIONS)
+        check({t['name'] for t in inventory}==set(DEFINITIONS),'UNEXPECTED_CODEX_CATALOG')
         health = rpc('health')
         check(health['scope']=='DISPOSABLE_SCENE' and not health['held']
               and set(health['operations'])=={'scene.inspect','model.preview','model.apply','object.validate'},
@@ -140,10 +149,19 @@ def accept(folder):
         after = summary()
         check(after['polygons']-before['polygons']==7 and after['vertices']-before['vertices']==12,
               'GEOMETRY_DELTA')
+        first_home = client.home
+        client.close()
+        client = None
+        first_home.rename(folder/'codex-profile-first')
+        client = CodexClient(folder,entry,build=build)
+        second_inventory = client.connect(folder,DEFINITIONS)
+        check({t['name'] for t in second_inventory}==set(DEFINITIONS),'RECONNECT_CATALOG')
+        check(rpc('health')['client_id']==health['client_id'],'RECONNECT_CLIENT_CHANGED')
         check(rpc('status',request_id=first['request_id'])==first,'ORIGINAL_RECEIPT')
         check(rpc('disconnect')['disconnected'],'DISCONNECT')
-        report = dict(phase='OWNER_ACCEPTANCE',model_turns=0,codex=client.version,codex_sha256=CODEX_SHA,
-                      live_controls=dict(reconnected_request=baseline['request_id'],denied=denials,
+        report = dict(phase='OWNER_ACCEPTANCE',model_turns=0,codex=client.version,codex_sha256=client.binary_sha256,
+                      live_controls=dict(reconnected_request=baseline['request_id'],codex_processes=2,
+                                         reconnected_codex_receipt=first['request_id'],denied=denials,
                                          revoked_client='HOLD_AUTH'),
                       tools=sorted(t['name'] for t in inventory),observations=observations,
                       first_grant=read_health['operations'],model_grant=health['operations'],calls=len(log))

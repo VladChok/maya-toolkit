@@ -1,6 +1,7 @@
 """Owner entry point for the reviewed V1 in a fresh private Windows Maya fixture."""
 import argparse
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -17,12 +18,12 @@ from maya_toolkit.code_mode.p033.service import P04_PINS
 from maya_toolkit.code_mode.v1.install import exclusive, plain, root_for, save_new
 from maya_toolkit.code_mode.v1.operator import submit
 from forge_owner_acceptance import accept,check_closure,wait_file
-from forge_t3 import PROMPT, run as t3_test
+from forge_t3 import PROMPT, capabilities, run as t3_test
+from forge_client_builds import BASELINE, PROFILES, OLLAMA_VERSIONS, builds, inspect_profile
 from forge_t3_cases import PROMPTS
-from maya_toolkit.code_mode.p039.client import CODEX, CODEX_SHA
 
-BASE='b44a13ac5ddd3cbc76957c32d4ed05612385c357'
-BASE_RUNTIME_SHA='d6af90a592a8d4559d6daae5b54f96a0c109978b5e17b867410398cc4643acd4'
+BASE='ee06cf4f8ef3eb16e95ccae4cefc65bc097c2bb8'
+BASE_RUNTIME_SHA='5b4429717f9c9fc139e383ad9543a4ad0ff54831fa3fdd640c043e35fcab1c0c'
 WORK=Path(os.environ.get('USERPROFILE',''))/'Documents/Codex/forge-v1-owner'
 
 
@@ -58,7 +59,7 @@ def check_runtime(root):
         hashes[p.relative_to(root).as_posix()]=hashlib.sha256(raw).hexdigest()
     actual=hashlib.sha256(json.dumps(hashes,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     if actual!=BASE_RUNTIME_SHA:
-        raise RuntimeError('Reviewed V1 runtime differs from '+BASE)
+        raise RuntimeError('Client requalification runtime differs from pinned candidate')
     return actual
 
 
@@ -105,12 +106,28 @@ def recover_owner_session(folder):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',nargs='?',default='start',
-                   choices=('start','accept','t3','t3-test','grant-model','revoke','stop','recover','info'))
+                   choices=('preflight','start','accept','t3','t3-test','claude-check','grant-model','revoke','stop','recover','info'))
     p.add_argument('--session',type=Path,help='Specific session, or destination for a new start')
     p.add_argument('--root',type=Path,default=WORK)
     p.add_argument('--stage',type=Path)
+    p.add_argument('--client-profile', choices=PROFILES, default=BASELINE,
+                   help='Installed binary pins for preflight, accept, t3, t3-test or grant-model.')
     p.add_argument('--scenario',choices=tuple(PROMPTS),help='Run one expanded local T3 acceptance case, A through E.')
     args=p.parse_args()
+    if args.action=='claude-check' and 'claude' not in builds(args.client_profile):
+        p.error('Select the client profile with a pinned Claude Code binary.')
+    if args.action=='preflight':
+        rows = inspect_profile(args.client_profile)
+        try:
+            model = capabilities()
+            service_ok = model['version'] == OLLAMA_VERSIONS[args.client_profile]
+        except (OSError, http.client.HTTPException, RuntimeError, ValueError, KeyError) as exc:
+            model = dict(error=type(exc).__name__)
+            service_ok = False
+        ok = service_ok and all(row['status']=='MATCH' for row in rows.values())
+        print(json.dumps(dict(profile=args.client_profile, components=rows, ollama=model,
+                              runtime_sha256=check_runtime(ROOT), status='PASS' if ok else 'HOLD')))
+        return 0 if ok else 2
     if args.scenario and args.action not in ('t3-test','t3'):
         p.error('--scenario applies to t3 or t3-test')
     work=plain(args.root)
@@ -140,8 +157,12 @@ def main():
         print(json.dumps(dict(session=str(folder),running=False,grant=False)))
         return 0
     root_for(folder/'profile')
+    if args.action=='claude-check':
+        from forge_claude_check import run as claude_check
+        claude_check(folder)
+        return 0
     if args.action=='accept':
-        accept(folder)
+        accept(folder,build=builds(args.client_profile)['codex'])
         return 0
     if args.action in ('t3','t3-test'):
         prompt=PROMPTS[args.scenario] if args.scenario else PROMPT
@@ -149,7 +170,7 @@ def main():
             print(prompt)
             prompt=input('T3 > ').strip() or prompt
         try:
-            t3_test(folder,prompt,case=args.scenario)
+            t3_test(folder,prompt,case=args.scenario,profile=args.client_profile)
         finally:
             end=submit(folder,'stop')
             if end['state']!='DONE':
@@ -173,8 +194,9 @@ def main():
     if (args.action=='grant-model' and result['state']=='DONE' and not (folder/'owner-codex-home').exists()):
         configure_codex(folder)
         print('CODEX_HOME for this session: '+str(folder/'owner-codex-home'))
-        if CODEX.is_file() and sha(CODEX)==CODEX_SHA:
-            print('Codex executable: '+str(CODEX))
+        path,pin = builds(args.client_profile)['codex']
+        if path.is_file() and sha(path)==pin:
+            print('Codex executable: '+str(path))
     print(json.dumps(result))
     return 0 if result['state']=='DONE' else 2
 

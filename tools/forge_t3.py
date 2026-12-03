@@ -16,6 +16,7 @@ import time
 import uuid
 
 from forge_owner_acceptance import check, load, wait_file
+from forge_client_builds import BASELINE, COMPONENTS, OLLAMA_VERSIONS, builds, inspect_build
 from forge_t3_mcp import CATALOG, EXTENDED
 from forge_t3_cases import PROMPTS
 from maya_toolkit.code_mode.v1.install import save_new
@@ -27,20 +28,13 @@ MODEL_SHA = '9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9'
 TOOL_NAMES = {'maya_'+name for name in CATALOG}
 
 
-def component_pins():
-    installed=Path(os.environ['LOCALAPPDATA'])/'Programs'
-    npm=Path(os.environ['APPDATA'])/'npm/node_modules/@opencode/cli'
-    binaries={
-        't3':(installed/'t3code/T3 Code (Beta).exe','08c88508634ae5b1d77e9a9c2f65793ad9fba2d844b4b5a4382b4d14382e8cfc'),
-        't3_server':(installed/'t3code/resources/server.asar','020e467c9be0cadd297a7295ef0deeeb02690d6a1d3cc1f6dbb45d6076a39051'),
-        'opencode':(npm/'bin/opencode.exe','e06a04f8ec2cbaab32262e9af1474975228a5e8d9ae516da67ac4d1cf0bade8a'),
-        'ollama':(installed/'Ollama/ollama.exe','4ccefcbfecc50fb6526471adabbc20869dd614e29e351120b15083cb174b0b8a'),
-    }
-    pins={}
-    for name,(path,expected) in binaries.items():
-        with path.open('rb') as stream:
-            pins[name]=hashlib.file_digest(stream,'sha256').hexdigest()
-        check(pins[name]==expected,'INSTALLED_COMPONENT_CHANGED_'+name)
+def component_pins(profile=BASELINE):
+    selected = builds(profile)
+    pins = {}
+    for name in COMPONENTS:
+        row = inspect_build(*selected[name])
+        check(row['status'] == 'MATCH', 'INSTALLED_COMPONENT_CHANGED_'+name)
+        pins[name] = row['actual_sha256']
     return pins
 
 
@@ -325,7 +319,7 @@ def private_env(folder):
     return env
 
 
-def run(session, prompt=PROMPT, *, case=None):
+def run(session, prompt=PROMPT, *, case=None, profile=BASELINE):
     wait_file(session/'p04-port.json')
     expected=PROMPT if case is None else PROMPTS[case]
     if prompt.strip().rstrip('.').casefold()!=expected.strip().rstrip('.').casefold():
@@ -333,12 +327,14 @@ def run(session, prompt=PROMPT, *, case=None):
     folder=session/'t3-runs'/str(uuid.uuid4())
     folder.mkdir(parents=True)
     print('T3 fixture evidence '+str(folder),flush=True)
+    save_new(folder/'component-pins.json',component_pins(profile))
     facts=capabilities()
+    check(facts['version']==OLLAMA_VERSIONS[profile],'OLLAMA_SERVICE_VERSION_CHANGED')
     save_new(folder/'local-model.json',facts)
     env=private_env(folder)
+    env['PATH'] = str(builds(profile)['opencode'][0].parent) + os.pathsep + env['PATH']
     if case:
         save_new(folder/'stability-case.json',dict(case=case,prompt=prompt))
-        save_new(folder/'component-pins.json',component_pins())
         save_new(session/'fixture-file-pins.json',{n:hashlib.sha256((session/n).read_bytes()).hexdigest()
                  for n in ('fixture-main.ma','fixture-reference.ma','texture.ppm')})
     with LocalModelEndpoint(folder,catalog=EXTENDED if case else CATALOG) as endpoint:
