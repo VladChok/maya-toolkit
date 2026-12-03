@@ -232,6 +232,7 @@ class Extension:
         self.host.replace_document(self.path is not None)
         self.open_depth=0
         self.saving=False
+        self.path_dirty=False
         owner=self
         class WithLive(self.original_handler):
             forge_live_extension=True
@@ -256,7 +257,7 @@ class Extension:
             for event,ready in ((om.MSceneMessage.kBeforeNew,False),(om.MSceneMessage.kBeforeOpen,False),
                                 (om.MSceneMessage.kAfterNew,True),(om.MSceneMessage.kAfterOpen,True)):
                 self.callbacks.append(om.MSceneMessage.addCallback(event,lambda *_, ready=ready:self.open_document(ready)))
-            for event,callback in ((om.MSceneMessage.kSceneUpdate,self.validate_document),
+            for event,callback in ((om.MSceneMessage.kSceneUpdate,self.scene_updated),
                                    (om.MSceneMessage.kBeforeSave,self.before_save),
                                    (om.MSceneMessage.kAfterSave,self.after_save)):
                 self.callbacks.append(om.MSceneMessage.addCallback(event,callback))
@@ -325,6 +326,11 @@ class Extension:
         if path!=self.path:self.change_path(path)
         return path
 
+    def scene_updated(self,*_):
+        # Maya may notify during rename, before its final filename settles.
+        self.path_dirty=True
+        self.validate_document()
+
     def open_document(self,ready):
         if not ready:
             self.open_depth+=1
@@ -358,6 +364,9 @@ class Extension:
         require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
         if not self.enabled:return
         if not self.saving:
+            if self.path_dirty and not self.open_depth:
+                self.path_dirty=False
+                self.validate_document()
             self.host.tick(self.read_count)
             self.host.publish_on_main_thread(self.validate_document)
         self.release_closed()

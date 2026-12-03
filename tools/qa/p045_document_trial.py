@@ -86,8 +86,13 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
         folder=install/"sessions"/name
         meta=read(folder/"live.json")
         secret=secrets.token_hex(32)
+        from maya.OpenMaya import MFileIO
+        mark(f"select {Path(MFileIO.currentFile()).name}, tracked {Path(ext.path).name if ext.path else None}")
         assert wire(install,meta,"select",client="codex",client_hash=digest(secret))["state"]=="CONFIRM_IN_MAYA"
-        ext.confirm(meta["pair"])
+        try:ext.confirm(meta["pair"])
+        except Refused:
+            mark(f"refused: {ext.host.metadata()['state']}, reason {list(ext.host.closed)[-1:]}, tracked {ext.path}, current {MFileIO.currentFile()}")
+            raise
         g=wire(install,meta,"heartbeat")
         assert g["state"]=="READ_ONLY"
         return folder,meta,secret,g["grant"]
