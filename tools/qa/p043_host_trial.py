@@ -1,0 +1,55 @@
+"""Native private fixture. The owner action is simulated only in Maya standalone."""
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+
+def exercise(arena,install,stock,bridge,service):
+    import maya.standalone
+    import maya.cmds as cmds
+    from maya.api import OpenMaya as om
+    from forge_installation import write,sha
+    from forge_live.extension import Extension
+    from PIL import Image, _imaging
+    assert cmds.about(batch=True) and Path(os.environ["MAYA_APP_DIR"])==arena/"profile"
+    assert Path(_imaging.__file__).resolve().parent == Path(json.loads((arena/"host.json").read_bytes())["dependencies"])/"PIL"
+    original=bridge._tick,service.server.RequestHandlerClass
+    checks={"before":stock()}
+    ext=Extension(install,show=False)
+    checks["registered"]=stock()
+    count=om.MGlobal.getActiveSelectionList().length()
+    seen=set()
+    write(arena/"registered.json",dict(epoch=ext.epoch,pid=os.getpid(),count=count))
+    start=time.monotonic()
+    try:
+        while time.monotonic()-start<420:
+            if (arena/"abort").exists():raise RuntimeError("ENVIRONMENT_OR_DRIVER_HOLD")
+            bridge._STATE["timer_callback"](.4,0,None)
+            view=ext.host.metadata()
+            if view["state"]=="CONFIRM_IN_MAYA" and view["pair"] not in seen:
+                if (arena/("approve-"+view["pair"])).is_file():
+                    ext.confirm(view["pair"])
+                    seen.add(view["pair"])
+                    checks["active"]=stock()
+            if (arena/"replace-document").is_file() and not (arena/"document-replaced.json").exists():
+                cmds.file(new=True,force=True)
+                write(arena/"document-replaced.json",dict(closed=ext.host.metadata()["state"]))
+            if (arena/"finish").is_file():break
+            time.sleep(.04)
+        else:raise TimeoutError("OPERATOR_TRIAL_TIMEOUT")
+        assert seen and ext.host.metadata()["state"]=="DISCONNECTED"
+        checks["detached"]=stock()
+        closed=list(ext.host.closed)
+    finally:
+        ext.remove()
+    checks["removed"]=stock()
+    assert (bridge._tick,service.server.RequestHandlerClass)==original
+    assert all(v=={"receiver":"done","companion":"PASS"} for v in checks.values())
+    assert ext.rec is bridge._STATE["receiver"] and ext.rec._p04_companion is service
+    return dict(routes=checks,removal_restored_original_objects=True,confirmed_fixture_pairs=len(seen),
+                close_journal=closed, maya_python=sys.version.split()[0],maya_api=cmds.about(apiVersion=True),
+                pillow=Image.__version__,pillow_core=_imaging.PILLOW_VERSION,pillow_extension=Path(_imaging.__file__).name,
+                pillow_loaded_sha256=sha(Path(_imaging.__file__)),host_module_sha256=sha(Path(sys.modules[Extension.__module__].__file__)),
+                owner_scope="private Maya standalone surrogate")

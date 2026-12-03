@@ -34,6 +34,9 @@ def build(revision,version,out,*,pilot=False):
     git=['git','-C',str(ROOT)]
     commit=subprocess.check_output([*git,'rev-parse','--verify',revision+'^{commit}'],text=True).strip()
     extra=['tools/forge_pilot_setup.py','tools/forge_operator.py'] if pilot else []
+    if pilot and subprocess.check_output([*git,'ls-tree','--name-only',commit,'--','tools/forge_live/operator_ui.py']).strip():
+        extra.extend("tools/forge_live/"+n for n in ("authority.py","client.py","windows.py","transport.py",
+            "operator.py","operator_ui.py","extension.py","mcp_entry.py","cohort.json"))
     source=subprocess.check_output([*git,'archive','--format=zip',commit,'--',*PATHS,*extra])
     with zipfile.ZipFile(io.BytesIO(source)) as original:
         files={e.filename:original.read(e) for e in original.infolist() if not e.is_dir()}
