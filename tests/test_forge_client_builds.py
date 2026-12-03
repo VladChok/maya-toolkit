@@ -29,5 +29,8 @@ class ClientPinTests(unittest.TestCase):
             self.assertNotIn('claude',old)
             self.assertTrue(all(old[name][1]!=new[name][1] for name in old))
             self.assertEqual(old['codex'],(profiles.CODEX,profiles.CODEX_SHA))
+            stable=profiles.builds(profiles.STABILITY)
+            self.assertEqual(set(stable),set(new))
+            self.assertEqual([name for name in new if new[name]!=stable[name]],['codex'])
             with self.assertRaises(KeyError):
                 profiles.builds('auto')

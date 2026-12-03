@@ -25,6 +25,17 @@ def save(path, value):
     temporary.replace(path)
 
 
+def registered_listeners(observed, pid, allocation):
+    if not observed:
+        return True
+    if not isinstance(allocation,dict) or allocation.get('pid')!=pid:
+        return False
+    port=allocation.get('port')
+    if type(port) is not int or not 1024<=port<=65535 or port in (17556,17557,45000,50007):
+        return False
+    return all(line.split()==['TCP',f'127.0.0.1:{port}','0.0.0.0:0','LISTENING',str(pid)] for line in observed)
+
+
 def owned_worker(stage, out):
     if sys.stdin.buffer.readline(32) != b"CONTAINED_GO\n":
         raise RuntimeError("JOB_REQUIRED")
@@ -36,8 +47,30 @@ def owned_worker(stage, out):
     return process.wait()
 
 
-def run(stage, out, bridge_source, mode, p04_source=None):
+def spawn_worker(stage, out, log):
+    # A hidden console can add conhost.exe to the private job before GO.
+    # This worker uses explicit stdin and log handles and needs no console.
+    return subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
+                             "--stage", str(stage), "--output", str(out), "--owned-worker"],
+                            stdin=subprocess.PIPE, stdout=log, stderr=log,
+                            creationflags=subprocess.DETACHED_PROCESS)
+
+
+def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None, qualification_viewport=False):
+    from forge_process_witness import Witness, process_table
     out.mkdir(parents=True, exist_ok=False)
+    peers=sorted(pid for pid,(_,name) in process_table().items() if name.casefold()=='maya.exe')
+    witness=Witness(out,peers)
+    try:
+        if any(Path(p.image).name.casefold()!='maya.exe' for p in witness.peers):
+            raise RuntimeError('PEER_IDENTITY_CHANGED_BEFORE_PREFLIGHT')
+        peer_listeners=listeners(peers)
+        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study,qualification_viewport)
+    finally:
+        witness.close()
+
+
+def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study=None,qualification_viewport=False):
     proof = probe(stage, out / "pre-gui")
     save(out / "pre-gui.json", proof)
     v1 = mode.startswith("v1")
@@ -80,6 +113,10 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         else:
             from maya_toolkit.code_mode.p033.service import stage_service
             stage_service(p04_source, out / "p04-copy")
+    if camera_study is not None:
+        cfg["camera_study"] = camera_study
+    if qualification_viewport:
+        cfg["qualification_viewport"] = True
     save(out / "request.json", cfg)
     module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui",
               "stdio": "p035.stdio_ui", "admit": "p036.ui", "complex": "p038.ui",
@@ -88,9 +125,11 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     code = ("import sys; sys.dont_write_bytecode=True; sys.path.insert(0," + repr(str(runtime)) +
             "); from maya_toolkit.code_mode." + module + " import start; start(" +
             repr(str(out / "request.json")) + ")")
+    if camera_study is not None:
+        code = ("import sys; sys.dont_write_bytecode=True; sys.path[:0]=" +
+                repr([str(runtime),str(ROOT / 'tools/qa')]) +
+                "; from forge_camera_fixture import start; start(" + repr(str(out / "request.json")) + ")")
     (out / "bootstrap.mel").write_text("python(" + json.dumps(code) + ");\n")
-    peers = maya_pids()
-    peer_listeners = listeners(peers)
     pid = tree = process = None
     samples, reason = [], None
     # The real Codex app-server owns additional helpers and one stdio MCP
@@ -99,16 +138,21 @@ def run(stage, out, bridge_source, mode, p04_source=None):
     crash_fault = False
     result_seen = None
     try:
+        if not witness.sample() or set(peers)!=set(maya_pids()):
+            raise RuntimeError("MAYA_PROCESS_SET_CHANGED_BEFORE_LAUNCH")
         with (out / "process.log").open("xb") as log:
-            process = subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
-                                        "--stage", str(stage), "--output", str(out), "--owned-worker"],
-                                       stdin=subprocess.PIPE, stdout=log, stderr=log,
-                                       creationflags=subprocess.CREATE_NO_WINDOW)
+            process = spawn_worker(stage, out, log)
             tree = Tree(process, memory_limit=8 * 1024**3, process_limit=process_limit)
+            witness.begin(tree)
+            if not witness.sample():
+                raise RuntimeError("PEER_EXIT_BEFORE_GO")
             process.stdin.write(b"CONTAINED_GO\n")
             process.stdin.close()
             end = time.monotonic() + 300
             while process.poll() is None:
+                if not witness.sample(tree.handle):
+                    reason = "PEER_EXIT_DURING_SESSION"
+                    break
                 # A manual host stays available across grants. Startup and clean exit remain bounded.
                 if time.monotonic() > end and not (mode == "v1-session" and (out/"p04-port.json").is_file()):
                     reason = "GUI_DEADLINE"
@@ -120,16 +164,19 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                         reason = "NATIVE_EXIT_UNCONFIRMED"
                         break
                 if not pid and (out / "GO.json").exists():
-                    pid = json.loads((out / "GO.json").read_text())["child_pid"]
+                    reported_pid = json.loads((out / "GO.json").read_text())["child_pid"]
+                    witness.identify_host(tree,reported_pid,stage/"bin/maya.exe")
+                    pid = reported_pid
                 if pid:
                     observed = listeners([pid])
                     samples.append(dict(t=time.monotonic(), listeners=observed))
-                    allowed = None
+                    allocation = None
                     if mode != "queue" and (out / "p04-port.json").is_file():
                         allocation = json.loads((out / "p04-port.json").read_text())
-                        if allocation["pid"] == pid and allocation["port"] not in (17556, 17557, 45000, 50007):
-                            allowed = allocation["port"]
-                    if any(line.split()[1] != f"127.0.0.1:{allowed}" for line in observed):
+                    if observed and (len(samples)==1 or samples[-2]['listeners']!=observed or allocation is None):
+                        witness.record('listener_observation',host=witness.host.identity(),registration=allocation,
+                                       listeners=observed,poll_monotonic=samples[-1]['t'])
+                    if not registered_listeners(observed,pid,allocation):
                         reason = "UNEXPECTED_OWNED_LISTENER"
                         break
                     if mode in ("crash","v1-crash") and (out / "dispatch-crash.json").is_file():
@@ -141,10 +188,23 @@ def run(stage, out, bridge_source, mode, p04_source=None):
                         # this specific child. Never select a process by name.
                         break
                 time.sleep(.12)
+    except (OSError,RuntimeError,ValueError,KeyError) as exc:
+        reason = str(exc)
     finally:
+        if reason:
+            # The job may need to remain open while its members are identified.
+            # Ask only this disposable host to stop while the ownership check runs.
+            try:
+                save(out/'launcher-hold.json', dict(reason=reason,owned_pid=pid))
+            except OSError as exc:
+                witness.record('hold_marker_failed',error=str(exc))
         try:
+            if process and process.stdin and not process.stdin.closed:
+                process.stdin.close()
             if tree:
-                tree.close()
+                witness.cleanup(tree)
+        except (OSError, RuntimeError) as exc:
+            reason = reason or str(exc)
         finally:
             if process and process.poll() is None:
                 try:
@@ -159,18 +219,24 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         child = json.loads(result_path.read_text()) if result_path.is_file() else {}
         after = maya_pids()
         after_listeners = listeners(peers)
+        try:
+            peers_alive = witness.sample()
+        except (RuntimeError,OSError) as exc:
+            peers_alive=False
+            reason=reason or str(exc)
+        host_gone = bool(witness.host and not witness.host.alive())
         save(out / "peer-observations.json", dict(before=peer_listeners, after=after_listeners,
              initial_pids=peers, initial_pids_still_present=sorted(set(peers).intersection(after))))
         receipt = dict(mode=mode, child_status=child.get("status"), returncode=process.returncode if process else None,
-                       reason=reason or child.get("error"), owned_pid=pid, child_gone=bool(pid and pid not in after),
-                       peers_preserved=set(peers).issubset(after), peer_listeners_preserved=after_listeners == peer_listeners,
+                       reason=reason or child.get("error"), owned_pid=pid, child_gone=host_gone and pid not in after,
+                       peers_preserved=peers_alive and set(peers).issubset(after), peer_listeners_preserved=after_listeners == peer_listeners,
                        pins_preserved=all(sha(bridge_source / n) == pin for n,pin in BRIDGE_PINS.items()),
                        job_processes=process_limit, job_gib=8, samples=len(samples), production="HOLD")
         receipt["status"] = "PASS" if (not receipt["reason"] and child.get("status") == "PASS"
             and receipt["returncode"] == 0 and all(receipt[k] for k in ("child_gone", "peers_preserved",
             "peer_listeners_preserved", "pins_preserved")) and samples) else "HOLD"
         if crash_fault:
-            if not all(receipt[k] for k in ("child_gone","peers_preserved","peer_listeners_preserved","pins_preserved")):
+            if reason or not all(receipt[k] for k in ("child_gone","peers_preserved","peer_listeners_preserved","pins_preserved")):
                 receipt["reason"] = "OWNED_CRASH_CLEANUP_UNCONFIRMED"
             else:
                 if mode == "v1-crash":

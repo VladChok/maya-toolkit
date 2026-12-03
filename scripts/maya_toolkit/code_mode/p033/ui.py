@@ -98,6 +98,7 @@ class WireHost(StableHost):
         def before_bind(server):
             if server.server_address != ("127.0.0.1", 0):
                 raise RuntimeError("OWNED_EPHEMERAL_P04_REQUIRED")
+            self.log('p04_before_bind',utc_ns=time.time_ns(),address=server.server_address)
             sitecustomize.allow_owned_service(server.socket)
         def bound_port(server):
             port = server.server_address[1]
@@ -107,6 +108,7 @@ class WireHost(StableHost):
             port_file = self.out / "p04-port.tmp"
             port_file.write_text(json.dumps(dict(pid=os.getpid(), port=port)))
             port_file.replace(self.out / "p04-port.json")
+            self.log('p04_registration_published',utc_ns=time.time_ns(),address=server.server_address)
         self.configure_host(before_bind, bound_port)
         self.checks = {}
         self.scene_test_requested = threading.Event()
@@ -199,8 +201,14 @@ class WireHost(StableHost):
             self.verify_work()
             after = self.oracle()
             self.save("preservation-after.json", after)
-            if after != self.initial or any(hashlib.sha256(Path(p).read_bytes()).hexdigest() != pin
-                                            for p,pin in self.file_pins.items()):
+            final_pins = {}
+            for path in self.file_pins:
+                try:
+                    final_pins[path] = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                except OSError as exc:
+                    final_pins[path] = {"error": type(exc).__name__}
+            self.save("final-file-pins.json", final_pins)
+            if after != self.initial or final_pins != self.file_pins:
                 raise RuntimeError("PRESERVATION_FAILED")
             self.result.update(status="PASS", idle_ticks=self.idle_ticks, native_calls=self.native_calls,
                                preservation="PASS", initial=digest(self.initial), final=digest(after),

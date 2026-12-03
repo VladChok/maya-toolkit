@@ -8,8 +8,9 @@ from maya_toolkit.code_mode.p039.client import CODEX, CODEX_SHA
 
 BASELINE = 'baseline'
 CANDIDATE = 'rq-20261203'
-PROFILES = (BASELINE, CANDIDATE)
-OLLAMA_VERSIONS = {BASELINE: '0.40.16', CANDIDATE: '0.40.19'}
+STABILITY = 'p011-codex-0173'
+PROFILES = (BASELINE, CANDIDATE, STABILITY)
+OLLAMA_VERSIONS = {BASELINE: '0.40.16', CANDIDATE: '0.40.19', STABILITY: '0.40.19'}
 COMPONENTS = ('t3', 't3_server', 'opencode', 'ollama')
 BASE_HASHES = (
     '08c88508634ae5b1d77e9a9c2f65793ad9fba2d844b4b5a4382b4d14382e8cfc',
@@ -26,17 +27,21 @@ CANDIDATE_HASHES = (
 
 
 def builds(profile):
-    hashes = {BASELINE: BASE_HASHES, CANDIDATE: CANDIDATE_HASHES}[profile]
+    hashes = {BASELINE: BASE_HASHES, CANDIDATE: CANDIDATE_HASHES, STABILITY: CANDIDATE_HASHES}[profile]
     programs = Path(os.environ['LOCALAPPDATA']) / 'Programs'
     t3 = programs / 't3code'
     paths = (t3 / 'T3 Code (Beta).exe', t3 / 'resources/server.asar',
              Path(os.environ['APPDATA']) / 'npm/node_modules/@opencode/cli/bin/opencode.exe',
              programs / 'Ollama/ollama.exe')
     result = dict(zip(COMPONENTS, zip(paths, hashes, strict=True), strict=True))
-    result['codex'] = (CODEX, CODEX_SHA) if profile == BASELINE else (
-        CODEX.parents[1] / '05cc0fd428644ef6/codex.exe',
-        '2a1ec3f1dd463fd30224be4c0c67d3fe83d3d863a3d7539ccad366952436d2aa')
-    if profile == CANDIDATE:
+    result['codex'] = {
+        BASELINE: (CODEX, CODEX_SHA),
+        CANDIDATE: (CODEX.parents[1] / '05cc0fd428644ef6/codex.exe',
+                    '2a1ec3f1dd463fd30224be4c0c67d3fe83d3d863a3d7539ccad366952436d2aa'),
+        STABILITY: (CODEX.parents[1] / '4e09a9cebd63f38b/codex.exe',
+                    '47240fce05f01962ab3b12ee04b2cccdb225e8f9b7be1da8143da0ff7422f30e'),
+    }[profile]
+    if profile in (CANDIDATE,STABILITY):
         result['claude'] = (Path.home() / '.local/bin/claude.exe',
                             '87e0cb6ae0f4775da388cd3043f4d8097ef961dcddbf55fe90bc61ffc3f57a30')
     return result

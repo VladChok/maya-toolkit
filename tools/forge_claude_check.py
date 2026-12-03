@@ -15,7 +15,7 @@ from maya_toolkit.code_mode.v1.mcp import DEFINITIONS
 from maya_toolkit.code_mode.v1.operator import submit
 
 
-def run(session):
+def run(session,profile=CANDIDATE):
     check(not (session/'codex-grant.private').exists() and not (session/'request-audit.jsonl').exists(),
           'FRESH_UNGRANTED_SESSION_REQUIRED')
     work = session / 'claude-trial'
@@ -24,7 +24,7 @@ def run(session):
     config = work / 'config'
     project.mkdir()
     config.mkdir()
-    selected = builds(CANDIDATE)
+    selected = builds(profile)
     exe, pin = selected['claude']
     allowed = ['forge_health', 'forge_inspect', 'forge_status']
     prefix = 'mcp__forge__'
@@ -72,7 +72,7 @@ def run(session):
         check(all(inspect_build(*selected[name])['status']=='MATCH' for name in ('claude','ollama')),
               'CLAUDE_OR_OLLAMA_PIN')
         model = capabilities()
-        check(model['version']==OLLAMA_VERSIONS[CANDIDATE], 'OLLAMA_SERVICE_VERSION_CHANGED')
+        check(model['version']==OLLAMA_VERSIONS[profile], 'OLLAMA_SERVICE_VERSION_CHANGED')
         version = subprocess.check_output([str(exe),'--version'],env=env,cwd=project,timeout=10).decode().strip()
         check(submit(session,'grant-inspect')['state']=='DONE','READ_GRANT')
         health = SessionClient(session).health()

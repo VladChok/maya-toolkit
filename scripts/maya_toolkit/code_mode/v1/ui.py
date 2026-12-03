@@ -27,6 +27,36 @@ from .native import NativeFixture
 
 
 class FixtureHost(WireHost):
+    def poll(self):
+        if (self.out/'launcher-hold.json').is_file():
+            self.monitor.stop()
+            self.result.update(status='HOLD',error='LAUNCHER_HOLD')
+            self.save('ui-result.json',self.result)
+            self.quit_host(2)
+            return
+        return super().poll()
+
+    def dispatch_allowed(self, request):
+        return not (self.out/'launcher-hold.json').is_file() and self.authority.dispatch_allowed(request)
+
+    def save(self,name,value):
+        super().save(name,value)
+        if name in ('preservation-before.json','modeling-after.json','preservation-after.json'):
+            self.log('snapshot_saved',file=name,utc_ns=time.time_ns(),phase=self.phase)
+
+    def save_read_snapshot(self,phase,rid):
+        name='inspect-'+rid+'-'+phase+'.json'
+        self.save(name,self.previous_oracle)
+        self.log('read_snapshot',phase=phase,request_id=rid,file=name,utc_ns=time.time_ns())
+
+    def baseline(self):
+        result=super().baseline()
+        pending=getattr(self,'pending_read_snapshot',None)
+        if pending and threading.current_thread() is threading.main_thread() and self.engine.active==pending:
+            self.save_read_snapshot('after',pending)
+            self.pending_read_snapshot=None
+        return result
+
     def open_journal(self):
         return RecoverableJournal(self.out/'request-audit.jsonl')
 
@@ -51,6 +81,11 @@ class FixtureHost(WireHost):
         # apply revalidates its preview internally on the same native stack.
         if not (op == 'model.preview' and self.engine.rows[self.engine.active]['request']['operation']=='model.apply'):
             self.dispatch_witness(op)
+        if op=='scene.inspect':
+            rid=self.engine.active
+            self.save_read_snapshot('before',rid)
+            # The executor already takes another full baseline after invocation.
+            self.pending_read_snapshot=rid
         return self.before_native(op,args,owner)
 
     def write_witness(self, args, rid, owner):
@@ -85,6 +120,7 @@ class FixtureHost(WireHost):
             raise RuntimeError('QA_VERIFY_FAILURE')
 
     def configure_host(self, before_bind, bound_port):
+        self.save('initial-file-pins.json',self.file_pins)
         self.lifecycle = exclusive(self.out/'profile')
         root = self.lifecycle.__enter__()
         release = verify(root,json.loads((root/'active.json').read_bytes()))
@@ -92,7 +128,7 @@ class FixtureHost(WireHost):
                 and Path(__file__).resolve().is_relative_to(release/'scripts'), 'INSTALLED_PAYLOAD_REQUIRED')
         self.directory = ClientDirectory(self.out)
         self.authority = FixtureAuthority(self.engine,self.cached_context,OPERATIONS,directory=self.directory)
-        self.engine.authorize_dispatch = self.authority.dispatch_allowed
+        self.engine.authorize_dispatch = self.dispatch_allowed
         self.bridge.register_fixture_queue(API,self.engine)
         routes = FaultWindow(ControlAPI(self.authority))
         routes.api_version = API

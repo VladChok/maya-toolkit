@@ -22,8 +22,8 @@ from forge_t3 import PROMPT, capabilities, run as t3_test
 from forge_client_builds import BASELINE, PROFILES, OLLAMA_VERSIONS, builds, inspect_profile
 from forge_t3_cases import PROMPTS
 
-BASE='ee06cf4f8ef3eb16e95ccae4cefc65bc097c2bb8'
-BASE_RUNTIME_SHA='5b4429717f9c9fc139e383ad9543a4ad0ff54831fa3fdd640c043e35fcab1c0c'
+BASE='054721b6c4a20f3663315f78d25ec3d9f25cea3a'
+BASE_RUNTIME_SHA='d8c3a4e06c47a9c5419f772e5bdac4263de37c4b08c9a6b7366aedc4db0724ed'
 WORK=Path(os.environ.get('USERPROFILE',''))/'Documents/Codex/forge-v1-owner'
 
 
@@ -48,7 +48,8 @@ def check_runtime(root):
     # These Git text files may be checked out with CRLF on Windows. The vendor
     # process-tree module and all installed Maya payloads retain exact byte pins.
     normalized_launchers={'code_mode_p032_ui_qa.py','code_mode_p032a_launch.py','code_mode_p032b_stage.py',
-                          'code_mode_p032b_probe.py','code_mode_p032b_site.py','code_mode_p032b_run.py'}
+                          'code_mode_p032b_probe.py','code_mode_p032b_site.py','code_mode_p032b_run.py',
+                          'forge_process_witness.py'}
     paths.extend(root/'tools'/n for n in normalized_launchers)
     paths.append(root/'tools/code_mode_vendor/process_tree.py')
     hashes={}
@@ -110,6 +111,7 @@ def main():
     p.add_argument('--session',type=Path,help='Specific session, or destination for a new start')
     p.add_argument('--root',type=Path,default=WORK)
     p.add_argument('--stage',type=Path)
+    p.add_argument('--qa-viewport',action='store_true',help='Consume wheel events in the disposable automated QA viewport.')
     p.add_argument('--client-profile', choices=PROFILES, default=BASELINE,
                    help='Installed binary pins for preflight, accept, t3, t3-test or grant-model.')
     p.add_argument('--scenario',choices=tuple(PROMPTS),help='Run one expanded local T3 acceptance case, A through E.')
@@ -147,7 +149,7 @@ def main():
         os.replace(pending,pointer)
         print('Disposable Maya session: '+str(folder),flush=True)
         print('In another terminal run Start-FORGE-V1.cmd accept, t3 or t3-test on this fresh host. For manual Codex use grant-model.',flush=True)
-        result=run(stage,folder,bridge,'v1-session',companion)
+        result=run(stage,folder,bridge,'v1-session',companion,qualification_viewport=args.qa_viewport)
         save_new(folder/'owner-pins.json',dict(base=BASE,runtime_sha256=runtime_pin,installed=pins))
         return result
     folder=plain(args.session or Path(json.loads(pointer.read_bytes())['session'])).resolve()
@@ -159,7 +161,7 @@ def main():
     root_for(folder/'profile')
     if args.action=='claude-check':
         from forge_claude_check import run as claude_check
-        claude_check(folder)
+        claude_check(folder,profile=args.client_profile)
         return 0
     if args.action=='accept':
         accept(folder,build=builds(args.client_profile)['codex'])
