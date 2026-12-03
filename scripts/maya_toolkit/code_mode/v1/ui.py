@@ -27,6 +27,18 @@ from .native import NativeFixture
 
 
 class FixtureHost(WireHost):
+    def poll(self):
+        if (self.out/'launcher-hold.json').is_file():
+            self.monitor.stop()
+            self.result.update(status='HOLD',error='LAUNCHER_HOLD')
+            self.save('ui-result.json',self.result)
+            self.quit_host(2)
+            return
+        return super().poll()
+
+    def dispatch_allowed(self, request):
+        return not (self.out/'launcher-hold.json').is_file() and self.authority.dispatch_allowed(request)
+
     def save(self,name,value):
         super().save(name,value)
         if name in ('preservation-before.json','modeling-after.json','preservation-after.json'):
@@ -116,7 +128,7 @@ class FixtureHost(WireHost):
                 and Path(__file__).resolve().is_relative_to(release/'scripts'), 'INSTALLED_PAYLOAD_REQUIRED')
         self.directory = ClientDirectory(self.out)
         self.authority = FixtureAuthority(self.engine,self.cached_context,OPERATIONS,directory=self.directory)
-        self.engine.authorize_dispatch = self.authority.dispatch_allowed
+        self.engine.authorize_dispatch = self.dispatch_allowed
         self.bridge.register_fixture_queue(API,self.engine)
         routes = FaultWindow(ControlAPI(self.authority))
         routes.api_version = API

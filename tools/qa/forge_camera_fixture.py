@@ -102,6 +102,7 @@ class PlainCamera(StableHost):
 
     def poll(self):
         try:
+            confirm(not (self.out/'launcher-hold.json').is_file(),'LAUNCHER_HOLD')
             if time.monotonic()-self.started > 72:
                 raise RuntimeError('PLAIN_CONTROL_DEADLINE')
             if self.phase=='WAIT_GO':

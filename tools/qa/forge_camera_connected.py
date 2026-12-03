@@ -15,6 +15,16 @@ from maya_toolkit.code_mode.v1.client import SessionClient
 
 
 class ConnectedCamera(FixtureHost):
+    def poll(self):
+        # The baseline comparison uses an older installed FixtureHost.
+        if (self.out/'launcher-hold.json').is_file():
+            self.monitor.stop()
+            self.result.update(status='HOLD',error='LAUNCHER_HOLD')
+            self.save('ui-result.json',self.result)
+            self.quit_host(2)
+            return
+        return super().poll()
+
     def setup(self):
         import maya.api.OpenMaya as om
         self.service = None
@@ -74,6 +84,7 @@ class ConnectedCamera(FixtureHost):
             self.log('stable_window_started',utc_ns=time.time_ns())
 
     def read_witness(self,op,args,owner):
+        confirm(not (self.out/'launcher-hold.json').is_file(),'LAUNCHER_HOLD')
         confirm(op=='scene.inspect' and not self.native_calls,'EXTRA_DISPATCH')
         self.read_id=self.engine.active
         save_sample(self,'direct-before.json',self.previous_oracle)

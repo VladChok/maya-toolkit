@@ -189,6 +189,13 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
     except (OSError,RuntimeError,ValueError,KeyError) as exc:
         reason = str(exc)
     finally:
+        if reason:
+            # The job may need to remain open while its members are identified.
+            # Ask only this disposable host to stop while the ownership check runs.
+            try:
+                save(out/'launcher-hold.json', dict(reason=reason,owned_pid=pid))
+            except OSError as exc:
+                witness.record('hold_marker_failed',error=str(exc))
         try:
             if process and process.stdin and not process.stdin.closed:
                 process.stdin.close()

@@ -69,16 +69,32 @@ def process_table():
 
 
 class Process:
-    def __init__(self,pid):
+    def __init__(self,pid,*,job_witness=None):
         self.pid = pid
         # SYNCHRONIZE and query-limited-information. No terminate or write rights.
-        self.handle = checked(open_process(0x100000|0x1000,False,pid))
+        self.handle = open_process(0x100000|0x1000,False,pid)
+        if not self.handle:
+            raise OSError(f'OpenProcess({pid}): {ct.WinError(ct.get_last_error())}')
         try:
             self.created = self.clock()[0]
-            buf,size = ct.create_unicode_buffer(32768),w.DWORD(32768)
-            checked(image_name(self.handle,0,buf,ct.byref(size)))
-            self.image = buf.value
-            self.parent = process_table()[pid][0]
+            # The process table and mapped executable can become observable at
+            # different times during Windows process creation. Keep this exact
+            # kernel handle pinned for every retry. Never substitute a PID.
+            table_parent,table_name = process_table()[pid]
+            self.parent = table_parent
+            deadline=time.monotonic()+.12 if job_witness else 0
+            while True:
+                buf,size = ct.create_unicode_buffer(32768),w.DWORD(32768)
+                if image_name(self.handle,0,buf,ct.byref(size)):
+                    self.image=buf.value
+                    break
+                error=ct.get_last_error()
+                if job_witness:
+                    job_witness('job_image_pending',pid=pid,created_filetime=self.created,
+                                parent_pid=table_parent,image_name=table_name,winerror=error)
+                if error!=5 or time.monotonic()>=deadline or not self.alive():
+                    raise OSError(f'QueryFullProcessImageName({pid}): {ct.WinError(error)}')
+                time.sleep(.01)
             if not self.alive():
                 raise RuntimeError('PROCESS_EXITED_DURING_IDENTIFICATION')
         except BaseException:
@@ -249,7 +265,7 @@ class Witness:
                     expected=known[pid].created
                 else:
                     try:
-                        fresh[pid]=Process(pid)
+                        fresh[pid]=Process(pid,job_witness=self.record)
                         continue
                     except (OSError,RuntimeError,KeyError) as exc:
                         self.record('job_identity_lookup_failed',pid=pid,error=str(exc))
@@ -268,7 +284,8 @@ class Witness:
                 elif pid not in job_pids(job):
                     inactive.add(pid)
                 else:
-                    self.record('unresolved_job_member',pid=pid,members=job_pids(job))
+                    self.record('unresolved_job_member',pid=pid,members=job_pids(job),
+                                process_table_row=process_table().get(pid))
                     raise RuntimeError('ACTIVE_JOB_IDENTITY_UNKNOWN')
             while fresh:
                 proved=[p for p in fresh.values() if p.parent in known and known[p.parent].existed_at(p.created)

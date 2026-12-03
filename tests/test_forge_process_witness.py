@@ -1,5 +1,6 @@
 """Windows-only closed fixtures. These tests use Python children and never start Maya."""
 import json
+import ctypes
 import os
 from pathlib import Path
 import subprocess
@@ -12,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 if os.name=='nt':
     from code_mode_p032b_run import Tree, registered_listeners, spawn_worker
-    from forge_process_witness import Witness, job_pids, exited_identity
+    from forge_process_witness import Witness, job_pids, exited_identity, image_name, Process
 
 
 @unittest.skipUnless(os.name=='nt','Windows Job Object')
@@ -162,6 +163,31 @@ class ProcessWitnessTests(unittest.TestCase):
         events=[json.loads(l) for l in (folder/'process-witness.jsonl').read_bytes().splitlines()]
         self.assertTrue(any(row['event']=='job_member_already_exited' for row in events))
         scope.cleanup(tree)
+
+    def test_image_query_retries_same_handle_or_holds(self):
+        child=self.process('input()')
+        folder,scope=self.observer([])
+        handles=[]
+        def early(handle,*args):
+            handles.append(handle)
+            if len(handles)==1:
+                ctypes.set_last_error(5)
+                return False
+            return image_name(handle,*args)
+        with patch('forge_process_witness.image_name',side_effect=early):
+            proc=Process(child.pid,job_witness=scope.record)
+        try:
+            self.assertEqual(handles,[proc.handle,proc.handle])
+            self.assertEqual(Path(proc.image),Path(sys.executable))
+        finally:
+            proc.close()
+        def denied(*args):
+            ctypes.set_last_error(5)
+            return False
+        with patch('forge_process_witness.image_name',side_effect=denied):
+            with self.assertRaisesRegex(OSError,'QueryFullProcessImageName'):
+                Process(child.pid,job_witness=scope.record)
+        self.assertIsNone(child.poll())
 
     def test_unrelated_synthetic_sibling_blocked_by_lineage(self):
         root=self.process('import sys; sys.stdin.read()')

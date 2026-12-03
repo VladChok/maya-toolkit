@@ -125,6 +125,22 @@ class HostContract(unittest.TestCase):
         self.assertEqual(after,host.previous_oracle)
         self.assertIsNone(host.pending_read_snapshot)
 
+    def test_launcher_hold_stops_fixture_and_revokes_dispatch_admission(self):
+        from maya_toolkit.code_mode.v1.ui import FixtureHost
+        host=object.__new__(FixtureHost)
+        host.out=self.path.parent
+        host.authority=Mock()
+        host.authority.dispatch_allowed.return_value=True
+        self.assertTrue(host.dispatch_allowed({'operation':'scene.inspect'}))
+        (host.out/'launcher-hold.json').write_text('{}')
+        self.assertFalse(host.dispatch_allowed({'operation':'scene.inspect'}))
+        self.assertEqual(host.authority.dispatch_allowed.call_count,1)
+        host.monitor,host.quit_host=Mock(),Mock()
+        host.result={}
+        host.poll()
+        host.quit_host.assert_called_once_with(2)
+        self.assertEqual(json.loads((host.out/'ui-result.json').read_bytes())['status'],'HOLD')
+
     def test_preview_once_replay_returns_original_effect(self):
         preview = self.preview()
         req = self.req('model.apply',dict(preview=preview))
