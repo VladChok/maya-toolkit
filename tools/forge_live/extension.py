@@ -1,5 +1,6 @@
 """Explicit, reversible registration on an already running Receiver and Companion."""
 import hashlib
+from concurrent.futures import Future, TimeoutError
 from hmac import compare_digest
 import json
 import os
@@ -13,7 +14,7 @@ from uuid import uuid4
 
 import forge_installation as base
 from forge_pilot_setup import site_lock
-from .authority import ABI, LiveRead, digest, require
+from .authority import ABI, LiveRead, Refused, digest, require
 from .operator import CLOSED_REASON, COHORT, TOOLS, allowed_ports, folder_for
 from .transport import PREFIX, dispatch
 from .windows import process_identity, owns_socket
@@ -47,13 +48,19 @@ def primary_runner(root, bridge, service, profile, policy):
     return runner
 
 
-def trial_document():
+def trial_document(directory, name=None):
+    """Return the exact eligible spelling, or no document on ambiguous input."""
     import maya.cmds as cmds
-    name=cmds.file(query=True,sceneName=True)
-    if not name:
-        return False
-    path=base.plain(name)
-    return path.is_file() and path.suffix.lower() in (".ma",".mb") and path.is_relative_to(Path.home()/"Documents/FORGE-Live-Trials")
+    try:
+        if name is None:
+            name=cmds.file(query=True,sceneName=True)
+        if name and Path(name).is_absolute():
+            path=base.plain(name)
+            if path.is_relative_to(directory) and path.suffix.lower() in (".ma",".mb") and path.is_file():
+                return str(path)
+    except (OSError,RuntimeError,ValueError):
+        pass
+    return None
 
 
 def verified_sources(root, bridge, service):
@@ -89,7 +96,7 @@ def verified_sources(root, bridge, service):
     require(base.plain(mesh_scout_recovery.__file__)==scripts/"mesh_scout_recovery.py","LOADED_MODULE")
     mesh_scout_recovery._verify_loaded_code(bridge._STATE,bridge._STATE["receiver"])
     if primary:
-        require(not cmds.about(batch=True) and trial_document(),"SAVED_TRIAL_DOCUMENT_REQUIRED")
+        require(not cmds.about(batch=True) and trial_document(Path.home()/"Documents/FORGE-Live-Trials"),"SAVED_TRIAL_DOCUMENT_REQUIRED")
         runner=primary_runner(root,bridge,service,profile,policy)
     else:
         runner=service.companion.runner
@@ -131,6 +138,50 @@ def verified_sources(root, bridge, service):
 
 
 class RegisteredAuthority(LiveRead):
+    # Only the Maya timer can commit a take. The HTTP worker waits for at most
+    # one READY request and never calls a Maya API or holds the lock while waiting.
+    publication=None
+
+    def _clear(self,reason=None):
+        super()._clear(reason)
+        if self.publication is not None:
+            self.publication[2].set_exception(Refused("STALE_GRANT"))
+            self.publication=None
+
+    def client(self,key,request):
+        if not isinstance(request,dict) or request.get("action")!="take":
+            return super().client(key,request)
+        with self.lock:
+            status=super().client(key,dict(request,action="status"))
+            if status["state"]!="READY":
+                return status
+            require(self.publication is None,"PUBLICATION_PENDING")
+            result=Future()
+            self.publication=(key,dict(request),result)
+        try:
+            return result.result(timeout=1.4)
+        except TimeoutError:
+            with self.lock:
+                if result.done():
+                    return result.result()
+                self.publication=None
+                raise Refused("PUBLICATION_TIMEOUT")
+
+    def publish_on_main_thread(self,validate):
+        require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
+        with self.lock:
+            if self.publication is None:
+                return
+            validate()
+            if self.publication is None:
+                return  # Document invalidation already woke the caller.
+            key,request,result=self.publication
+            self.publication=None
+            try:
+                result.set_result(super().client(key,request))
+            except Refused as exc:
+                result.set_exception(exc)
+
     def panel(self,key,request):
         with self.lock:
             if isinstance(request,dict) and request.get("action")=="select":
@@ -163,11 +214,18 @@ class Extension:
         folder.mkdir(parents=True)
         self.folder, self.fence, self.held_pair = folder,None,None
         self.callbacks, self.window, self.shown = [],None,None
+        self.last_display=None
         self.original_handler, self.original_tick = service.server.RequestHandlerClass,bridge._tick
         require(not getattr(self.original_handler,"forge_live_extension",False), "ALREADY_REGISTERED")
         key=secrets.token_hex(32)
         self.host=RegisteredAuthority(self.target,key,self.current)
         self.host.extension=self
+        self.trials=(Path.home()/"Documents/FORGE-Live-Trials" if base.permanent_kind(self.root)
+                     else Path(os.environ["MAYA_APP_DIR"]).parent/"workspace")
+        self.path=trial_document(self.trials)
+        self.host.replace_document(self.path is not None)
+        self.open_depth=0
+        self.saving=False
         owner=self
         class WithLive(self.original_handler):
             forge_live_extension=True
@@ -178,7 +236,7 @@ class Extension:
         self.handler=WithLive
         def tick(*args):
             try:
-                self.tick()
+                if self.enabled:self.tick()
             except Exception:
                 self.host.revoke_in_maya()
                 # Keep the lifecycle fence until the private receipt can be written.
@@ -187,10 +245,15 @@ class Extension:
         self.enabled=True
         try:
             service.server.RequestHandlerClass=WithLive
-            self.callbacks.append(om.MTimerMessage.addTimerCallback(.15,tick))
+            self.timer_id=om.MTimerMessage.addTimerCallback(.15,tick)
+            self.callbacks.append(self.timer_id)
             for event,ready in ((om.MSceneMessage.kBeforeNew,False),(om.MSceneMessage.kBeforeOpen,False),
                                 (om.MSceneMessage.kAfterNew,True),(om.MSceneMessage.kAfterOpen,True)):
-                self.callbacks.append(om.MSceneMessage.addCallback(event,lambda *_, ready=ready:self.host.replace_document(ready)))
+                self.callbacks.append(om.MSceneMessage.addCallback(event,lambda *_, ready=ready:self.open_document(ready)))
+            for event,callback in ((om.MSceneMessage.kSceneUpdate,self.validate_document),
+                                   (om.MSceneMessage.kBeforeSave,self.before_save),
+                                   (om.MSceneMessage.kAfterSave,self.after_save)):
+                self.callbacks.append(om.MSceneMessage.addCallback(event,callback))
             self.callbacks.append(om.MEventMessage.addEventCallback("SelectionChanged",lambda *_:self.host.selection_changed()))
             if show:self.show()
             (folder/"panel.private").write_text(key,encoding="ascii")
@@ -215,8 +278,7 @@ class Extension:
     def confirm(self, displayed):
         with self.host.lock:
             require(threading.current_thread() is threading.main_thread() and self.fence is None and self.current(),"HOST_BUSY")
-            if base.permanent_kind(self.root):
-                require(trial_document(),"SAVED_TRIAL_DOCUMENT_REQUIRED")
+            require(not self.saving and self.validate_document(),"SAVED_TRIAL_DOCUMENT_REQUIRED")
             guard=site_lock(self.root)
             with_guard=False
             try:
@@ -247,10 +309,51 @@ class Extension:
             self.fence.__exit__(None,None,None)
             self.fence,self.held_pair=None,None
 
-    def tick(self):
-        import maya.api.OpenMaya as om
+    def change_path(self,path):
+        self.path=path
+        self.host.replace_document(path is not None)
+
+    def validate_document(self,*_):
         require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
-        self.host.tick(lambda:om.MGlobal.getActiveSelectionList().length())
+        path=trial_document(self.trials) if self.enabled and not self.open_depth else None
+        if path!=self.path:self.change_path(path)
+        return path
+
+    def open_document(self,ready):
+        if not ready:
+            self.open_depth+=1
+            self.change_path(None)  # Also rotates the epoch on a same-path reopen.
+        else:
+            self.open_depth=max(0,self.open_depth-1)
+            self.saving=False
+            self.validate_document()
+
+    def before_save(self,*_):
+        from maya.OpenMaya import MFileIO
+        self.saving=True
+        try:
+            target=trial_document(self.trials,MFileIO.beforeSaveFilename())
+        except (OSError,ValueError,RuntimeError):
+            target=None
+        if target is None or target!=self.path:self.change_path(None)
+
+    def after_save(self,*_):
+        self.saving=False
+        self.validate_document()
+
+    def read_count(self):
+        import maya.api.OpenMaya as om
+        require(self.validate_document() and self.host.grant,"DOCUMENT_REPLACED")
+        count=om.MGlobal.getActiveSelectionList().length()
+        self.validate_document()
+        return count
+
+    def tick(self):
+        require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
+        if not self.enabled:return
+        if not self.saving:
+            self.host.tick(self.read_count)
+            self.host.publish_on_main_thread(self.validate_document)
         self.release_closed()
         if self.window:self.render()
 
@@ -278,8 +381,12 @@ class Extension:
         if not self.shown and self.host.closed:
             reason=CLOSED_REASON.get(self.host.closed[-1][1])
             if reason:labels["DISCONNECTED"]="Доступ закрыт · "+reason
-        cmds.text(self.label,edit=True,label=labels[state["state"]]+("   "+self.shown[:8]+"   ·   "+str(seconds)+" с" if self.shown else ""))
-        cmds.button(self.approve,edit=True,enable=state["state"]=="CONFIRM_IN_MAYA")
+        display=(labels[state["state"]]+("   "+self.shown[:8]+"   ·   "+str(seconds)+" с" if self.shown else ""),
+                 state["state"]=="CONFIRM_IN_MAYA")
+        if display!=self.last_display:
+            cmds.text(self.label,edit=True,label=display[0])
+            cmds.button(self.approve,edit=True,enable=display[1])
+            self.last_display=display
 
     def remove(self):
         import maya.api.OpenMaya as om
@@ -288,17 +395,24 @@ class Extension:
         with self.host.lock:
             self.enabled=False
             self.host.revoke_in_maya()
-            self.release_closed("EXTENSION_REMOVED")
-            for marker in (self.root/"sessions").glob("live-*/live.json"):
-                meta=base.read(marker)
-                if meta["peer"]==self.peer and not any((marker.parent/name).exists() for name in ("result.json","host-closed.json")):
-                    base.write(marker.parent/"host-closed.json",dict(pair=meta["pair"],target=self.target,reason="EXTENSION_REMOVED"))
-            if self.service.server.RequestHandlerClass is self.handler:self.service.server.RequestHandlerClass=self.original_handler
-            while self.callbacks:
-                om.MMessage.removeCallback(self.callbacks[-1])
-                self.callbacks.pop()
-            if self.window and cmds.window(self.window,exists=True):cmds.deleteUI(self.window,window=True)
-            for f in ("peer.json","panel.private"):(self.folder/f).unlink(missing_ok=True)
+            try:
+                self.release_closed("EXTENSION_REMOVED")
+                for marker in (self.root/"sessions").glob("live-*/live.json"):
+                    meta=base.read(marker)
+                    if meta["peer"]==self.peer and not any((marker.parent/name).exists() for name in ("result.json","host-closed.json")):
+                        base.write(marker.parent/"host-closed.json",dict(pair=meta["pair"],target=self.target,reason="EXTENSION_REMOVED"))
+            finally:
+                if self.service.server.RequestHandlerClass is self.handler:self.service.server.RequestHandlerClass=self.original_handler
+                errors=[]
+                for callback in reversed(self.callbacks.copy()):
+                    try:
+                        om.MMessage.removeCallback(callback)
+                        self.callbacks.remove(callback)
+                    except RuntimeError as exc:
+                        errors.append(exc)
+                if self.window and cmds.window(self.window,exists=True):cmds.deleteUI(self.window,window=True)
+                for f in ("peer.json","panel.private"):(self.folder/f).unlink(missing_ok=True)
+                if errors:raise errors[0]
 
 
 _installed = None

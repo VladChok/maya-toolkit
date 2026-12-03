@@ -16,6 +16,10 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
     assert cmds.about(batch=True) and Path(os.environ["MAYA_APP_DIR"])==arena/"profile"
     assert Path(_imaging.__file__).resolve().parent == Path(json.loads((arena/"host.json").read_bytes())["dependencies"])/"PIL"
     original=bridge._tick,service.server.RequestHandlerClass
+    def save_trial():
+        cmds.file(rename=str(arena/"workspace/p043-trial.ma"))
+        cmds.file(save=True,type="mayaAscii",force=True)
+    save_trial()
     checks={"before":stock()}
     ext=enable(install,show=False)
     checks["registered"]=stock()
@@ -54,6 +58,7 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
                 earlier_closures.extend(ext.host.closed)
                 old_epoch=ext.epoch
                 disable()
+                save_trial()
                 ext=enable(install,show=False)
                 assert ext.epoch!=old_epoch
                 write(arena/"reregistered.json",dict(epoch=ext.epoch))

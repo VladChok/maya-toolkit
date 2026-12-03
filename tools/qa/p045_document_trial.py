@@ -1,0 +1,209 @@
+"""One disposable Maya GUI, actual callbacks and stock loopback routes. Consent is simulated here only."""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import secrets
+import statistics
+import subprocess
+import sys
+import time
+from unittest.mock import patch
+from uuid import uuid4
+
+
+def gui_worker():
+    import maya.cmds as cmds
+    import traceback
+    room=Path(os.environ["FORGE_PRIVATE_DOCUMENT_TRIAL"])
+    assert room.name.startswith("FORGE-P042-compat-") and Path(cmds.internalVar(userAppDir=True))==room/"profile"
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from p042_bridge import worker,write
+    try:
+        worker(room,document_trial=True)
+    except BaseException as exc:
+        (room/"trial-error.txt").write_text(traceback.format_exc(),encoding="utf-8")
+        write(room/"result.json",dict(status="HOLD",reason=str(exc)[:180]))
+    finally:
+        cmds.evalDeferred(lambda:cmds.quit(force=True))
+
+
+def exercise(arena,install,stock,bridge,service,fresh_import):
+    import maya.cmds as cmds
+    from maya.api import OpenMaya as om
+    from maya import utils
+    from PySide6 import QtCore
+    import mesh_scout_recovery
+    from forge_installation import read
+    from forge_live import extension
+    from forge_live.authority import ARGS,OP,Refused,digest
+    from forge_live.client import send
+    from forge_live.operator import wire,seal_host_closure
+
+    assert Path(cmds.internalVar(userAppDir=True))==arena/"profile" and not cmds.about(batch=True)
+    def safe():
+        if (arena/"abort").exists():raise RuntimeError("PROTECTED_ENVIRONMENT_HOLD")
+    def pump(seconds):
+        end=time.monotonic()+seconds
+        while time.monotonic()<end:
+            safe()
+            QtCore.QCoreApplication.processEvents()
+            utils.processIdleEvents()
+            time.sleep(.008)
+    def saved(path):
+        safe()
+        cmds.file(rename=str(path))
+        cmds.file(save=True,type="mayaAscii",force=True)
+    scene=arena/"workspace/approved.ma"
+    saved(scene)
+    item=cmds.polyCube(name="FORGE_P045_fixture")[0]
+    cmds.select(item)
+    saved(scene)
+    cfg=read(arena/"run.json")
+    tools=install/"releases"/read(install/"state.json")["active"]["version"]/"tools"
+    rec=bridge._STATE["receiver"]
+    def receiver_identity():
+        return (bridge._STATE["timer"],bridge._STATE["timer_callback"],bridge._tick,
+                bridge._STATE["receiver"],rec.server.socket,service.server.socket)
+    original=receiver_identity()
+    original_handler=service.server.RequestHandlerClass
+    expected_routes=dict(receiver="done",companion="PASS")
+    assert stock()==expected_routes
+    def grant(ext):
+        safe()
+        # Use the original installer interpreter and the normal atomic Operator publication.
+        code=("import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);"
+              "from forge_live.operator import publish;print(publish(Path(sys.argv[2]),sys.argv[3]).name)")
+        name=subprocess.check_output([cfg["python"],"-I","-B","-c",code,str(tools),str(install),ext.epoch],text=True).strip()
+        folder=install/"sessions"/name
+        meta=read(folder/"live.json")
+        secret=secrets.token_hex(32)
+        assert wire(install,meta,"select",client="codex",client_hash=digest(secret))["state"]=="CONFIRM_IN_MAYA"
+        ext.confirm(meta["pair"])
+        g=wire(install,meta,"heartbeat")
+        assert g["state"]=="READ_ONLY"
+        return folder,meta,secret,g["grant"]
+    def command(ctx,action,rid):
+        _,meta,secret,g=ctx
+        msg=dict(action=action,id=rid,pair=meta["pair"],grant=g)
+        if action=="submit":msg.update(op=OP,args=ARGS)
+        return send(meta["peer"],"client",secret,msg)
+    def closure(ext,ctx,reason):
+        ext.tick()
+        folder,meta,_,_=ctx
+        assert seal_host_closure(folder,meta) and read(folder/"result.json")["reason"]==reason
+        assert ext.host.metadata()["state"]=="DISCONNECTED" and ext.host.rows=={} and ext.host.pending is None
+        try:command(ctx,"status",str(uuid4()))
+        except Refused:pass
+        else:raise AssertionError("Old grant still active")
+    timers,removed,measurements={},[],{}
+    add=om.MTimerMessage.addTimerCallback
+    remove=om.MMessage.removeCallback
+    def track_timer(interval,callback):
+        samples=[]
+        def measured(*args):
+            start=time.perf_counter()
+            try:return callback(*args)
+            finally:samples.append((time.perf_counter()-start)*1000)
+        token=add(interval,measured)
+        timers[token]=samples
+        return token
+    def track_removal(token):
+        remove(token)
+        removed.append(token)
+    cases=[]
+    with patch.object(om.MTimerMessage,"addTimerCallback",side_effect=track_timer),patch.object(om.MMessage,"removeCallback",side_effect=track_removal):
+        # Partial registration after real timer/scene callbacks have been installed.
+        with patch.object(extension.Extension,"show",side_effect=RuntimeError("fixture initialization interruption")):
+            try:extension.enable(install)
+            except RuntimeError as exc:assert str(exc)=="fixture initialization interruption"
+            else:raise AssertionError("partial initialization expected")
+        failed_timer=list(timers)[-1]
+        assert removed.count(failed_timer)==1 and receiver_identity()==original and service.server.RequestHandlerClass is original_handler
+        ext=extension.enable(install)
+        assert extension.enable(install) is ext and ext.enabled
+        ids=list(ext.callbacks)
+        timer=ext.timer_id
+        pump(1.3)
+        assert len(timers[timer])>=3,("real Maya timer",len(timers[timer]))
+        idle=list(timers[timer])
+        assert statistics.median(idle)<15 and max(idle)<150
+        measurements.update(idle_callbacks=len(idle),idle_median_ms=round(statistics.median(idle),3),idle_max_ms=round(max(idle),3))
+        with ThreadPoolExecutor(1) as pool:
+            ctx=grant(ext)
+            document=ext.host.document
+            cmds.file(save=True,type="mayaAscii")
+            assert ext.host.grant==ctx[3] and ext.host.document==document
+            rid=str(uuid4())
+            assert command(ctx,"submit",rid)["state"]=="QUEUED"
+            ext.tick()
+            assert command(ctx,"status",rid)["state"]=="READY"
+            reply=pool.submit(command,ctx,"take",rid)
+            until=time.monotonic()+2
+            while not reply.done() and time.monotonic()<until:pump(.02)
+            assert reply.result(timeout=.5)==dict(state="DELIVERED",id=rid,summary=dict(selection_count=1))
+            assert command(ctx,"take",rid)==dict(state="DELIVERED",id=rid)
+            assert stock()==expected_routes
+            ext.host.revoke_in_maya()
+            closure(ext,ctx,"MAYA_REVOKE")
+            cases.extend(["same_path_save","bounded_publication_once","owner_revoke"])
+            for name,phase in (("rename_without_save","QUEUED"),("same_folder_save_as","READY"),
+                               ("outside_save_as","READY"),("same_path_reopen","QUEUED"),("new_unsaved","QUEUED")):
+                if name!="rename_without_save":cmds.file(str(scene),open=True,force=True)
+                ctx=grant(ext)
+                rid=str(uuid4())
+                assert command(ctx,"submit",rid)["state"]=="QUEUED"
+                if phase=="READY":
+                    ext.tick()
+                    assert command(ctx,"status",rid)["state"]=="READY"
+                if name=="same_folder_save_as":
+                    pending=pool.submit(command,ctx,"take",rid)
+                    until=time.monotonic()+1
+                    while ext.host.publication is None and time.monotonic()<until:time.sleep(.005)
+                    assert ext.host.publication is not None
+                if name=="rename_without_save":
+                    cmds.file(rename=str(arena/"workspace/renamed.ma"))
+                    cmds.file(rename=str(scene))
+                elif name=="same_folder_save_as":saved(arena/"workspace/saved-as.ma")
+                elif name=="outside_save_as":saved(arena/"imports/outside.ma")
+                elif name=="same_path_reopen":cmds.file(str(scene),open=True,force=True)
+                else:cmds.file(new=True,force=True)
+                closure(ext,ctx,"DOCUMENT_REPLACED")
+                if name=="same_folder_save_as":
+                    try:pending.result(timeout=1)
+                    except Refused:pass
+                    else:raise AssertionError("unpublished take survived Save As")
+                cases.append(name)
+        cmds.file(str(scene),open=True,force=True)
+        ctx=grant(ext)
+        nreads=[]
+        with patch.object(ext,"read_count",side_effect=lambda:nreads.append(True)):
+            assert command(ctx,"submit",str(uuid4()))["state"]=="QUEUED"
+            cmds.deleteUI(ext.window,window=True)
+            pump(.6)
+            assert not ext.enabled and not nreads
+            ext.timer_hook(.15,0,None)
+            assert not nreads
+        closure(ext,ctx,"EXTENSION_REMOVED")
+        assert all(removed.count(token)==1 for token in ids) and not ext.callbacks
+        ticks=len(timers[timer])
+        pump(.45)
+        assert len(timers[timer])==ticks
+        second=extension.enable(install,show=False)
+        assert second.epoch!=ext.epoch and second.timer_id!=timer
+        second_ids=list(second.callbacks)
+        extension.disable()
+        extension.disable()
+        assert all(removed.count(token)==1 for token in second_ids)
+        assert all(Counter(removed)[key]==1 for key in timers) and receiver_identity()==original
+        assert service.server.RequestHandlerClass is original_handler and stock()==expected_routes
+        mesh_scout_recovery._verify_loaded_code(bridge._STATE,rec)
+        _,fresh=fresh_import()
+        assert fresh["status"]=="READY" and stock()==expected_routes
+        assert not list((install/"settings/live-instances").glob("*/peer.json"))
+    assert Path(cmds.file(q=True,sceneName=True))==scene
+    return dict(cases=cases,approval="simulated in disposable GUI only",real_timer=measurements,
+                timer_ids=list(timers),removed_once=True,partial_init_removed=True,ui_close_pending_reads=0,
+                post_detach_timer_calls=0,repeated_disable=True,receiver_identity_preserved=True,
+                stock_after_detach=stock(),fresh_import_after_detach=fresh["import_status"],maya_pid=os.getpid())
