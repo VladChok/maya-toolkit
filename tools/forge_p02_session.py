@@ -78,7 +78,13 @@ def view(folder):
         principal=read(grant)['principal']['client_id']
         binding=read(folder/'grant.json')
         check(binding['id']==principal,'GRANT_BINDING_CHANGED')
-        return dict(state='READ_ONLY',host=host,client=binding['client'],grant=principal)
+        result=dict(state='READ_ONLY',host=host,client=binding['client'],grant=principal)
+        window=native/'read-window.json'
+        if window.exists():
+            timing=read(window)
+            check(timing['client']==principal,'GRANT_WINDOW_CHANGED')
+            result['expires_at']=timing['expires_at']
+        return result
     return dict(state='DISCONNECTED',host=host,native_session=ready['session_id'])
 
 
@@ -236,6 +242,8 @@ def controller(root,sid):
         companion=Path(os.environ['LOCALAPPDATA'])/'MeshScout/forge-p04/p04'
         check_runtime(HERE.parent)
         check_install(stage,bridge,companion)
+        if meta.get('layout') and identity(root)['scope']=='OWNED_DISPOSABLE_PILOT':
+            write(root/'settings/private-stage.json',dict(path=str(stage)))
         policy=Supervision(native,me,meta['peers'])
         rc=run(stage,native,bridge,'v1-session',companion,supervision=policy)
         record=dict(state='CLOSED' if rc==0 else 'HOLD',launch=read(native/'launch.json'))
