@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 import uuid
+from unittest.mock import Mock, patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from maya_toolkit.code_mode.p031.reconciliation import Baseline, Principal
@@ -61,6 +62,68 @@ class HostContract(unittest.TestCase):
         self.engine.submit(req,self.who)
         self.assertEqual(self.engine.run_next()['state'],'COMPLETED')
         return req['request_id']
+
+    def test_read_detects_change_in_unlocked_camera_transform(self):
+        from maya_toolkit.code_mode.p031.reconciliation import digest
+        camera={'attributes':{'|persp':{'translateX':[28.0,False]}}}
+        binding=self.native.baseline.wire()
+        def capture():
+            return Baseline(**dict(binding,fingerprint=digest(camera)))
+        self.native.baseline=capture()
+        self.engine.baseline=capture
+        def read(operation,args,owner):
+            camera['attributes']['|persp']['translateX'][0]=19.447914053225375
+            return {'polygons':108}
+        self.native.read=read
+        req=self.req('scene.inspect',dict(section='summary',offset=0,limit=1))
+        self.engine.submit(req,self.who)
+        receipt=self.engine.run_next()
+        self.assertEqual((receipt['state'],receipt['reason'],receipt['preservation']),
+                         ('FAILED','PRESERVATION_OR_BASELINE_CHANGED','FAILED'))
+
+    def test_late_camera_drift_holds_even_after_read_completed(self):
+        from maya_toolkit.code_mode.p033.ui import WireHost
+        req=self.req('scene.inspect',dict(section='summary',offset=0,limit=1))
+        self.engine.submit(req,self.who)
+        self.assertEqual(self.engine.run_next()['preservation'],'PASS')
+        baseline={'attributes':{'|persp|perspShape':{'centerOfInterest':[44.82186966202994,False]}},
+                  'modified':True}
+        final={'attributes':{'|persp|perspShape':{'centerOfInterest':[31.131852460429563,False]}},
+               'modified':True}
+        missing=str(self.path.parent/'absent.ma')
+        monitor=Mock(phase='WIRE',last_context_refresh=float('inf'),worker_error=None,checks={},
+                     initial=baseline,result={},file_pins={missing:'initial hash'})
+        monitor.worker.is_alive.return_value=False
+        monitor.oracle.return_value=final
+        WireHost.poll(monitor)
+        monitor.save.assert_any_call('preservation-after.json',final)
+        monitor.save.assert_any_call('final-file-pins.json',{missing:{'error':'FileNotFoundError'}})
+        self.assertEqual(monitor.result['error'],'PRESERVATION_FAILED')
+        monitor.quit_host.assert_called_once_with(2)
+
+    def test_read_witness_archives_existing_snapshots_by_request(self):
+        from maya_toolkit.code_mode.v1.ui import FixtureHost, WireHost
+        from types import SimpleNamespace
+        rid=uid()
+        host=object.__new__(FixtureHost)
+        host.out=self.path.parent
+        host.events=host.out/'events.jsonl'
+        host.engine=SimpleNamespace(active=rid)
+        host.previous_oracle={'attributes':{'|persp':{'translateX':[28,False]}}}
+        host.dispatch_witness=Mock()
+        host.before_native=Mock(return_value={'polygons':108})
+        self.assertEqual(host.read_witness('scene.inspect',{},None),{'polygons':108})
+        before=json.loads((host.out/('inspect-'+rid+'-before.json')).read_bytes())
+        self.assertEqual(before,host.previous_oracle)
+        def capture(_host):
+            _host.previous_oracle={'attributes':{'|persp':{'translateX':[19.44,False]}}}
+            return 'post-read binding'
+        with patch.object(WireHost,'baseline',capture):
+            self.assertEqual(host.baseline(),'post-read binding')
+        after=json.loads((host.out/('inspect-'+rid+'-after.json')).read_bytes())
+        self.assertNotEqual(before,after)
+        self.assertEqual(after,host.previous_oracle)
+        self.assertIsNone(host.pending_read_snapshot)
 
     def test_preview_once_replay_returns_original_effect(self):
         preview = self.preview()

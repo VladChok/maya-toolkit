@@ -51,8 +51,19 @@ class StableHost(HostQA):
         attestation(self.cfg)
         from PySide6 import QtCore, QtWidgets
         owner = self
+        observed_events={getattr(QtCore.QEvent.Type,name):name for name in
+                         ('Wheel','MouseButtonPress','MouseButtonRelease','WindowActivate','WindowDeactivate','Resize')}
+        event_counts={}
         class WindowObserver(QtCore.QObject):
             def eventFilter(self, watched, event):
+                kind=observed_events.get(event.type())
+                if kind and event.spontaneous() and isinstance(watched,QtWidgets.QWidget):
+                    count=event_counts.get(kind,0)+1
+                    event_counts[kind]=count
+                    if count<=32:
+                        owner.log('fixture_ui_event',kind=kind,widget=watched.metaObject().className(),utc_ns=time.time_ns())
+                    elif count==33:
+                        owner.log('fixture_ui_event_limit',kind=kind,utc_ns=time.time_ns())
                 if (event.type() == QtCore.QEvent.Show and isinstance(watched, QtWidgets.QDialog)
                         and watched.isWindow()):
                     # Read-only visibility telemetry. Do not interact with prompts.

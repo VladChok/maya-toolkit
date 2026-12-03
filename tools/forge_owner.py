@@ -22,8 +22,8 @@ from forge_t3 import PROMPT, capabilities, run as t3_test
 from forge_client_builds import BASELINE, PROFILES, OLLAMA_VERSIONS, builds, inspect_profile
 from forge_t3_cases import PROMPTS
 
-BASE='ee06cf4f8ef3eb16e95ccae4cefc65bc097c2bb8'
-BASE_RUNTIME_SHA='5b4429717f9c9fc139e383ad9543a4ad0ff54831fa3fdd640c043e35fcab1c0c'
+BASE='054721b6c4a20f3663315f78d25ec3d9f25cea3a'
+BASE_RUNTIME_SHA='7671bbeff4eac23850765923b5f7151dc5eed03d0ffd342c9f6a7ad889a046d4'
 WORK=Path(os.environ.get('USERPROFILE',''))/'Documents/Codex/forge-v1-owner'
 
 
@@ -48,7 +48,8 @@ def check_runtime(root):
     # These Git text files may be checked out with CRLF on Windows. The vendor
     # process-tree module and all installed Maya payloads retain exact byte pins.
     normalized_launchers={'code_mode_p032_ui_qa.py','code_mode_p032a_launch.py','code_mode_p032b_stage.py',
-                          'code_mode_p032b_probe.py','code_mode_p032b_site.py','code_mode_p032b_run.py'}
+                          'code_mode_p032b_probe.py','code_mode_p032b_site.py','code_mode_p032b_run.py',
+                          'forge_process_witness.py'}
     paths.extend(root/'tools'/n for n in normalized_launchers)
     paths.append(root/'tools/code_mode_vendor/process_tree.py')
     hashes={}
