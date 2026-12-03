@@ -9,7 +9,7 @@ import statistics
 import subprocess
 import sys
 import time
-from unittest.mock import patch
+from unittest.mock import Mock,patch
 from uuid import uuid4
 
 
@@ -113,7 +113,11 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
         remove(token)
         removed.append(token)
     cases=[]
-    with patch.object(om.MTimerMessage,"addTimerCallback",side_effect=track_timer),patch.object(om.MMessage,"removeCallback",side_effect=track_removal):
+    timer_api=Mock(wraps=om.MTimerMessage)
+    timer_api.addTimerCallback=track_timer
+    message_api=Mock(wraps=om.MMessage)
+    message_api.removeCallback=track_removal
+    with patch.object(om,"MTimerMessage",timer_api),patch.object(om,"MMessage",message_api):
         # Partial registration after real timer/scene callbacks have been installed.
         with patch.object(extension.Extension,"show",side_effect=RuntimeError("fixture initialization interruption")):
             try:extension.enable(install)

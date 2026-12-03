@@ -172,7 +172,8 @@ class RegisteredAuthority(LiveRead):
         with self.lock:
             if self.publication is None:
                 return
-            validate()
+            if not validate() and self.publication is not None:
+                self.replace_document(False)
             if self.publication is None:
                 return  # Document invalidation already woke the caller.
             key,request,result=self.publication
