@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import subprocess
 import sys
 import threading
 import time
@@ -22,10 +23,23 @@ def verified_sources(root, bridge, service):
     import maya.cmds as cmds
     from runner import PinnedForge
     require(base.pilot_root(root) and not base.permanent_kind(root), "PRIVATE_INSTALLATION_ONLY")
-    marker = base.identity(root)
+    policy = base.read(COHORT)
+    record = base.site_record(root)
+    require(record and set(record["bootstrap"])==set(base.PILOT_BOOT)
+            and all(base.sha(root/name)==pin for name,pin in record["bootstrap"].items()),"BOOTSTRAP_PINS")
+    runner=service.companion.runner
+    require(base.sha(base.plain(runner.python))==policy["python"],"BOOTSTRAP_INTERPRETER")
+    # Maya 3.11 truncates st_dev on Windows. Run the original directory-ID,
+    # ACL and manifest verification in the exact interpreter which bound it.
+    result=subprocess.run([str(runner.python),"-I","-B",str(root/"forge_installation.py"),"--root",str(root),"status"],
+                          capture_output=True,timeout=20,creationflags=subprocess.CREATE_NO_WINDOW)
+    require(result.returncode==0,"ORIGINAL_SITE_VALIDATION")
+    status=json.loads(result.stdout)
+    marker=base.read(root/"identity.json")
     edition = base.read(root/"state.json")["active"]
     release = base.plain(root/"releases"/edition["version"])
-    require(release == TOOLS.parent and base.sha(release/"manifest.json") == edition["manifest"]
+    require(status["active"]==edition and status["scope"]==base.PILOT and marker["id"]==record["id"]
+            and release == TOOLS.parent and base.sha(release/"manifest.json") == edition["manifest"]
             and base.site_record(root)["editions"][edition["version"]]["manifest"] == edition["manifest"], "EDITION")
     manifest = base.read(release/"manifest.json")
     for name,pin in manifest["files"].items():
@@ -35,7 +49,6 @@ def verified_sources(root, bridge, service):
     require(profile == base.plain(os.environ["MAYA_APP_DIR"]) and profile.name == "profile"
             and profile.parent.parent == base.local_pilot().parent
             and profile.parent.name.startswith(("FORGE-P042-compat-","FORGE-P043-native-")), "PRIVATE_PROFILE")
-    policy = base.read(COHORT)
     require(cmds.about(apiVersion=True) == policy["maya_api"]
             and base.sha(Path(sys.executable)) in (policy["maya"],policy["mayapy"]), "MAYA_BUILD")
     import adapter

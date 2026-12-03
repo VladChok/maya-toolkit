@@ -117,6 +117,10 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live
 def worker(root):
     assert root.name.startswith("FORGE-P042-compat-") and Path(os.environ["MAYA_APP_DIR"]).resolve()==root/"profile"
     cfg=load(root/"run.json")
+    def check_trial():
+        if cfg.get("live_install") and (root/"abort").exists():
+            raise RuntimeError("ENVIRONMENT_OR_DRIVER_HOLD")
+    check_trial()
     assert hash_file(root/"host.json")==cfg["host_pin"]
     scripts, runtime = root/"profile/scripts", root/"runtime"
     for base,pins in ((scripts,cfg["receiver_pins"]),(runtime,cfg["runtime_pins"])):
@@ -217,6 +221,7 @@ def worker(root):
     intake("commit",dict(sha256=wire["source_glb_sha256"]))
     until=time.monotonic()+180
     while time.monotonic()<until:
+        check_trial()
         bridge._STATE["timer_callback"](0.4,0,None)
         job=intake("jobs",{})
         if job["status"] in ("done","error"):
@@ -228,6 +233,7 @@ def worker(root):
     assert diagnostic("inspect",dict(**wire,receipt_sha256=ready["receipt_sha256"]))["status"]=="RUNNING"
     until=time.monotonic()+935
     while time.monotonic()<until:
+        check_trial()
         result=diagnostic("status",wire)
         if result["status"]!="RUNNING":break
         time.sleep(0.8)
