@@ -1,0 +1,2 @@
+# Keep reviewed script bytes identical in Windows checkouts and evidence archives.
+*.py text eol=lf

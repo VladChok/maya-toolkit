@@ -29,7 +29,7 @@ def load(path):
     return json.loads(Path(path).read_bytes())
 
 
-def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live_install=None, current_receiver=False, document_trial=False):
+def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live_install=None, current_receiver=False, document_trial=False, owner_entry_trial=False):
     sys.path.insert(0, str(REPO/"tools"))
     from forge_installation import local_pilot, plain
     from forge_pilot_setup import private_directory
@@ -118,16 +118,18 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live
     output.mkdir(exist_ok=False,parents=True)
     (output/"private-path.txt").write_text(str(root))
     command=[cfg["mayapy"],"-B",str(Path(__file__).resolve()),"worker",str(root)]
-    if document_trial:
+    if document_trial or owner_entry_trial:
         assert current_receiver and live_install
         gui=Path(__file__).with_name("p045_document_trial.py").resolve()
+        if owner_entry_trial:
+            env["FORGE_PRIVATE_OWNER_ENTRY_TRIAL"]=str(root)
         snippet="import runpy,maya.utils; maya.utils.executeDeferred(runpy.run_path("+repr(str(gui))+")['gui_worker'])"
         env["FORGE_PRIVATE_DOCUMENT_TRIAL"]=str(root)
         env.update(MAYA_DISABLE_CLIC_IPM="1",MAYA_DISABLE_ADP="1")
         command=[cfg["maya_exe"],"-noAutoloadPlugins","-log",str(root/"maya.log"),"-command","python("+json.dumps(snippet)+")"]
     with (root/"worker.log").open("wb") as log:
         proc=subprocess.Popen(command,cwd=root/"workspace",env=env,stdout=log,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
-        if document_trial:
+        if document_trial or owner_entry_trial:
             from forge_live.windows import process_identity
             write(output/"owned-gui.json",process_identity(proc.pid))
         proc.wait()
@@ -197,6 +199,15 @@ def worker(root,document_trial=False):
     service=adapter.attach(rec,runner,port=0)
     ports=(rec.server.server_port,service.server.server_port)
     assert len(set(ports))==2 and bound==allowed and not set(ports)&{17556,17557,45000,50007}
+    if document_trial and os.environ.get("FORGE_PRIVATE_OWNER_ENTRY_TRIAL")==str(root):
+        from owner_entry_trial import exercise
+        try:
+            report=exercise(root,install,bridge,service)
+        finally:
+            service.close()
+            bridge.stop(show_ui=False)
+        write(root/"result.json",report)
+        return
     identity=process_identity(os.getpid())
     receiver_peer=dict(target=identity,port=ports[0])
     companion_peer=dict(target=identity,port=ports[1])
@@ -307,6 +318,8 @@ if __name__=="__main__":
         parser.add_argument("--dependencies",type=Path,help="Verified plain private directory containing the QA Python libraries")
         parser.add_argument("--live-install",type=Path,help="Installed private integration candidate")
         parser.add_argument("--current-receiver",action="store_true",help="Qualify the versioned seven-file Receiver contract")
-        parser.add_argument("--document-trial",action="store_true",help="Run the focused P04.5 trial in a fresh private Maya GUI")
+        gui_trial=parser.add_mutually_exclusive_group()
+        gui_trial.add_argument("--document-trial",action="store_true",help="Run the focused P04.5 trial in a fresh private Maya GUI")
+        gui_trial.add_argument("--owner-entry-trial",action="store_true",help="Run only the reviewed Source Script preview/abort trial")
         args=parser.parse_args()
-        prepare(args.sources,args.fixture_repo.resolve(),args.output.resolve(),args.blender,args.dependencies,args.live_install,args.current_receiver,args.document_trial)
+        prepare(args.sources,args.fixture_repo.resolve(),args.output.resolve(),args.blender,args.dependencies,args.live_install,args.current_receiver,args.document_trial,args.owner_entry_trial)
