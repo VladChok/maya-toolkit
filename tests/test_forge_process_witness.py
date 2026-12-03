@@ -6,12 +6,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 if os.name=='nt':
-    from code_mode_p032b_run import Tree, registered_listeners
-    from forge_process_witness import Witness, job_pids
+    from code_mode_p032b_run import Tree, registered_listeners, spawn_worker
+    from forge_process_witness import Witness, job_pids, exited_identity
 
 
 @unittest.skipUnless(os.name=='nt','Windows Job Object')
@@ -19,7 +20,7 @@ class ProcessWitnessTests(unittest.TestCase):
     def process(self,source):
         proc=subprocess.Popen([sys.executable,'-I','-B','-c',source],stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,
-                              creationflags=subprocess.CREATE_NO_WINDOW)
+                              creationflags=subprocess.DETACHED_PROCESS)
         def finish():
             if not proc.stdin.closed:
                 proc.stdin.close()
@@ -39,10 +40,26 @@ class ProcessWitnessTests(unittest.TestCase):
         self.addCleanup(scope.close)
         return folder,scope
 
+    def test_real_worker_is_sole_member_and_eof_does_not_launch(self):
+        folder,scope=self.observer([])
+        with (folder/'process.log').open('xb') as log:
+            worker=spawn_worker(folder,folder,log)
+            tree=Tree(worker)
+            try:
+                scope.begin(tree)
+                self.assertEqual(job_pids(tree.handle),[worker.pid])
+            finally:
+                worker.stdin.close()
+                worker.wait(8)
+                scope.cleanup(tree)
+        self.assertNotEqual(worker.returncode,0)
+        self.assertFalse((folder/'GO.json').exists())
+
     def test_cleanup_only_owned_job_and_child(self):
         peer=self.process('input()')
         root=self.process("import sys,subprocess; input(); "
-                          "p=subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(20)']); "
+                          "p=subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(20)'],"
+                          "creationflags=subprocess.DETACHED_PROCESS); "
                           "print(p.pid,flush=True); p.wait()")
         folder,scope=self.observer([peer.pid])
         tree=Tree(root)
@@ -122,6 +139,29 @@ class ProcessWitnessTests(unittest.TestCase):
         for address in ('0.0.0.0:62540','127.0.0.1:50007'):
             other=[lines[0].replace('127.0.0.1:62540',address)]
             self.assertFalse(registered_listeners(other,59036,dict(port=int(address.split(':')[1]),pid=59036)))
+
+    def test_stale_job_list_requires_proof_of_exit(self):
+        root=self.process('import sys; sys.stdin.read()')
+        peer=self.process('import sys; sys.stdin.read(); sys.exit(37)')
+        folder,scope=self.observer([peer.pid])
+        tree=Tree(root)
+        self.addCleanup(tree.close)
+        scope.begin(tree)
+        self.assertIsNone(exited_identity(peer.pid))
+        with patch('forge_process_witness.job_pids',return_value=[root.pid,peer.pid]):
+            with self.assertRaisesRegex(RuntimeError,'FOREIGN_JOB_LINEAGE'):
+                scope.verify_members(tree.handle)
+        peer.stdin.close()
+        self.assertEqual(peer.wait(5),37)
+        created=scope.peers[0].created
+        self.assertEqual(exited_identity(peer.pid,created)['exit_code'],37)
+        with self.assertRaisesRegex(RuntimeError,'EXIT_IDENTITY_MISMATCH'):
+            exited_identity(peer.pid,created+1)
+        with patch('forge_process_witness.job_pids',return_value=[root.pid,peer.pid]):
+            self.assertEqual(scope.verify_members(tree.handle),[root.pid])
+        events=[json.loads(l) for l in (folder/'process-witness.jsonl').read_bytes().splitlines()]
+        self.assertTrue(any(row['event']=='job_member_already_exited' for row in events))
+        scope.cleanup(tree)
 
     def test_unrelated_synthetic_sibling_blocked_by_lineage(self):
         root=self.process('import sys; sys.stdin.read()')

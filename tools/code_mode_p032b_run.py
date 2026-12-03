@@ -47,7 +47,16 @@ def owned_worker(stage, out):
     return process.wait()
 
 
-def run(stage, out, bridge_source, mode, p04_source=None):
+def spawn_worker(stage, out, log):
+    # A hidden console can add conhost.exe to the private job before GO.
+    # This worker uses explicit stdin and log handles and needs no console.
+    return subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
+                             "--stage", str(stage), "--output", str(out), "--owned-worker"],
+                            stdin=subprocess.PIPE, stdout=log, stderr=log,
+                            creationflags=subprocess.DETACHED_PROCESS)
+
+
+def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None):
     from forge_process_witness import Witness, process_table
     out.mkdir(parents=True, exist_ok=False)
     peers=sorted(pid for pid,(_,name) in process_table().items() if name.casefold()=='maya.exe')
@@ -56,12 +65,12 @@ def run(stage, out, bridge_source, mode, p04_source=None):
         if any(Path(p.image).name.casefold()!='maya.exe' for p in witness.peers):
             raise RuntimeError('PEER_IDENTITY_CHANGED_BEFORE_PREFLIGHT')
         peer_listeners=listeners(peers)
-        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners)
+        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study)
     finally:
         witness.close()
 
 
-def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners):
+def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study=None):
     proof = probe(stage, out / "pre-gui")
     save(out / "pre-gui.json", proof)
     v1 = mode.startswith("v1")
@@ -104,6 +113,8 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners):
         else:
             from maya_toolkit.code_mode.p033.service import stage_service
             stage_service(p04_source, out / "p04-copy")
+    if camera_study is not None:
+        cfg["camera_study"] = camera_study
     save(out / "request.json", cfg)
     module = {"queue": "p032b.ui", "rpc": "p033.ui", "code": "p034.ui", "bench": "p035.ui",
               "stdio": "p035.stdio_ui", "admit": "p036.ui", "complex": "p038.ui",
@@ -112,6 +123,10 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners):
     code = ("import sys; sys.dont_write_bytecode=True; sys.path.insert(0," + repr(str(runtime)) +
             "); from maya_toolkit.code_mode." + module + " import start; start(" +
             repr(str(out / "request.json")) + ")")
+    if camera_study is not None:
+        code = ("import sys; sys.dont_write_bytecode=True; sys.path[:0]=" +
+                repr([str(runtime),str(ROOT / 'tools/qa')]) +
+                "; from forge_camera_fixture import start; start(" + repr(str(out / "request.json")) + ")")
     (out / "bootstrap.mel").write_text("python(" + json.dumps(code) + ");\n")
     pid = tree = process = None
     samples, reason = [], None
@@ -124,10 +139,7 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners):
         if not witness.sample() or set(peers)!=set(maya_pids()):
             raise RuntimeError("MAYA_PROCESS_SET_CHANGED_BEFORE_LAUNCH")
         with (out / "process.log").open("xb") as log:
-            process = subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()),
-                                        "--stage", str(stage), "--output", str(out), "--owned-worker"],
-                                       stdin=subprocess.PIPE, stdout=log, stderr=log,
-                                       creationflags=subprocess.CREATE_NO_WINDOW)
+            process = spawn_worker(stage, out, log)
             tree = Tree(process, memory_limit=8 * 1024**3, process_limit=process_limit)
             witness.begin(tree)
             if not witness.sample():

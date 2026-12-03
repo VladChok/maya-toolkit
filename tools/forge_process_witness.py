@@ -126,6 +126,25 @@ class JobPids(ct.Structure):
     _fields_=[('assigned',w.DWORD),('listed',w.DWORD),('pids',ct.c_size_t*64)]
 
 
+def exited_identity(pid, expected_created=None):
+    """Reopen the listed identity. Only a signalled handle and OS exit time count."""
+    handle = checked(open_process(0x100000|0x1000, False, pid))
+    try:
+        result = wait(handle, 0)
+        if result == 258:
+            return None
+        if result != 0:
+            raise ct.WinError(ct.get_last_error())
+        created, ended, _, _ = process_times(handle)
+        if not ended or (expected_created is not None and created != expected_created):
+            raise RuntimeError('EXIT_IDENTITY_MISMATCH')
+        code = w.DWORD()
+        checked(exit_code(handle, ct.byref(code)))
+        return dict(pid=pid, created_filetime=created, exit_filetime=ended, exit_code=code.value)
+    finally:
+        checked(close_handle(handle))
+
+
 class Accounting(ct.Structure):
     _fields_=[('user',ct.c_int64),('kernel',ct.c_int64),('period_user',ct.c_int64),('period_kernel',ct.c_int64),
               ('page_faults',w.DWORD),('total',w.DWORD),('active',w.DWORD),('terminated',w.DWORD)]
@@ -221,17 +240,36 @@ class Witness:
             raise RuntimeError('JOB_PROVENANCE_UNKNOWN')
         known={self.worker.pid:self.worker,**self.descendants}
         fresh={}
+        inactive=set()
         try:
             for pid in members:
                 if pid in known:
-                    if not known[pid].alive() and pid in job_pids(job):
-                        raise RuntimeError('ACTIVE_JOB_IDENTITY_UNKNOWN')
+                    if known[pid].alive():
+                        continue
+                    expected=known[pid].created
+                else:
+                    try:
+                        fresh[pid]=Process(pid)
+                        continue
+                    except (OSError,RuntimeError,KeyError) as exc:
+                        self.record('job_identity_lookup_failed',pid=pid,error=str(exc))
+                    expected=None
+                if pid not in job_pids(job):
+                    inactive.add(pid)
                     continue
                 try:
-                    fresh[pid]=Process(pid)
-                except (OSError,RuntimeError,KeyError):
-                    if pid in job_pids(job):
-                        raise RuntimeError('ACTIVE_JOB_IDENTITY_UNKNOWN')
+                    ended=exited_identity(pid,expected)
+                except OSError as exc:
+                    self.record('job_exit_lookup_failed',pid=pid,error=str(exc))
+                    ended=None
+                if ended:
+                    self.record('job_member_already_exited',process=ended)
+                    inactive.add(pid)
+                elif pid not in job_pids(job):
+                    inactive.add(pid)
+                else:
+                    self.record('unresolved_job_member',pid=pid,members=job_pids(job))
+                    raise RuntimeError('ACTIVE_JOB_IDENTITY_UNKNOWN')
             while fresh:
                 proved=[p for p in fresh.values() if p.parent in known and known[p.parent].existed_at(p.created)
                         and p.member(job)]
@@ -240,7 +278,7 @@ class Witness:
                 for p in proved:
                     self.record('job_descendant',process=p.identity(),parent_created=known[p.parent].created)
                     known[p.pid]=self.descendants[p.pid]=fresh.pop(p.pid)
-            return members
+            return [pid for pid in members if pid not in inactive]
         finally:
             for p in fresh.values():
                 p.close()
