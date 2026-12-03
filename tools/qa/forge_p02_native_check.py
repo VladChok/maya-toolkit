@@ -162,11 +162,26 @@ class Trial:
             self.log('stdio_profile',client=name,tools=sorted(READ))
             if name!='local': self.cli('revoke',*ids)
         started=time.monotonic()
+        # The operator deliberately cycles finite grants during this QA case.
+        # An unsolicited loss of access still stops the run in sample().
+        granted=started
         count=0
         while True:
             self.sample(sid,peer)
             count+=1
             if time.monotonic()-started>=seconds: break
+            if time.monotonic()-granted>=480:
+                previous=self.state(sid)['grant']
+                old_spec=spec
+                self.cli('revoke',*ids)
+                self.stdio(old_spec,revoked=True)
+                spec=self.config(sid,'local')
+                self.stdio(spec)
+                self.stdio(old_spec,revoked=True)
+                current=self.state(sid)['grant']
+                check(current!=previous,'GRANT_REUSED')
+                self.log('operator_regrant',client='local',previous=previous,current=current)
+                granted=time.monotonic()
             time.sleep(min(30,max(0,started+seconds-time.monotonic())))
         elapsed=time.monotonic()-started
         self.cli('revoke',*ids)
