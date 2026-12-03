@@ -93,7 +93,8 @@ class Extension:
         marker,edition = verified_sources(self.root,bridge,service)
         self.epoch = str(uuid4())
         self.target = dict(**process_identity(os.getpid()),epoch=self.epoch,installation=marker["id"],
-                           abi=ABI,build=base.sha(COHORT),edition=edition["manifest"],generation=bridge._STATE["generation"])
+                           abi=ABI,build=base.sha(COHORT),edition=edition["manifest"],generation=bridge._STATE["generation"],
+                           deployment=base.read(self.root/"state.json")["generation"])
         port = service.server.server_port
         self.peer = dict(target=self.target,port=port,receiver_port=rec.server.server_port)
         require(port != self.peer["receiver_port"] and all(p not in (17556,17557,45000,50007) and owns_socket(self.target,p)
@@ -147,7 +148,9 @@ class Extension:
     def permit(self,pair):
         folder=folder_for(self.root,pair)
         meta=base.read(folder/"live.json")
-        require(meta["pair"]==pair and meta["peer"]==self.peer and meta["edition"]==base.read(self.root/"state.json")["active"]
+        state=base.read(self.root/"state.json")
+        require(meta["pair"]==pair and meta["peer"]==self.peer and meta["edition"]==state["active"]
+                and state["generation"]==self.target["deployment"]
                 and not any((folder/f).exists() for f in ("closing.json","result.json","unknown.json")), "FENCED")
 
     def confirm(self, displayed):
@@ -176,7 +179,9 @@ class Extension:
         if self.fence and self.host.metadata()["pair"] != self.held_pair:
             folder=folder_for(self.root,self.held_pair)
             reason=self.host.closed[-1][1] if self.host.closed else "HOST_CLOSED"
-            base.write(folder/"host-closed.json",dict(pair=self.held_pair,target=self.target,reason=reason))
+            with site_lock(folder):
+                base.write(folder/"host-closed.json",dict(pair=self.held_pair,target=self.target,reason=reason))
+                base.plain(folder/"reader.private.json").unlink(missing_ok=True)
             self.fence.__exit__(None,None,None)
             self.fence,self.held_pair=None,None
 
@@ -194,7 +199,11 @@ class Extension:
         self.label=cmds.text(label="Доступ закрыт")
         self.approve=cmds.button(label="Подтвердить чтение для Codex",enable=False,command=lambda *_:self.confirm(self.shown))
         cmds.button(label="Отозвать доступ",command=lambda *_:self.host.revoke_in_maya())
-        self.job=cmds.scriptJob(uiDeleted=[self.window,self.host.revoke_in_maya],runOnce=True)
+        def dismissed(*_):
+            if self.enabled:
+                self.window=None
+                self.remove()
+        self.job=cmds.scriptJob(uiDeleted=[self.window,dismissed],runOnce=True)
         cmds.showWindow(self.window)
 
     def render(self):
@@ -225,3 +234,23 @@ class Extension:
             self.callbacks.clear()
             if self.window and cmds.window(self.window,exists=True):cmds.deleteUI(self.window,window=True)
             for f in ("peer.json","panel.private"):(self.folder/f).unlink(missing_ok=True)
+
+
+_installed = None
+
+
+def enable(root, *, show=True):
+    """Called on the main thread by the approved private Bridge startup after attach."""
+    global _installed
+    if _installed is not None and _installed.enabled:
+        require(_installed.root==base.plain(root) and _installed.current(),"REGISTRATION_CHANGED")
+        return _installed
+    _installed=Extension(root,show=show)
+    return _installed
+
+
+def disable():
+    global _installed
+    if _installed is not None and _installed.enabled:
+        _installed.remove()
+    _installed=None

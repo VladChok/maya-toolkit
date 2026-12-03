@@ -1,9 +1,10 @@
 import json
 from pathlib import Path
 import sys
+import subprocess
+import os
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 from uuid import uuid4
 
 TOOLS=Path(__file__).resolve().parents[1]/"tools"
@@ -15,6 +16,16 @@ from forge_live.authority import digest
 
 
 class LiveLifecycleTests(unittest.TestCase):
+    @unittest.skipUnless(os.name=="nt","Windows process identity")
+    def test_only_original_process_death_is_terminal(self):
+        from forge_live.windows import process_identity,process_ended
+        with subprocess.Popen([sys.executable,"-I","-B","-c","import sys;sys.stdin.buffer.read()"],stdin=subprocess.PIPE) as child:
+            target=process_identity(child.pid)
+            self.assertFalse(process_ended(target))
+            self.assertTrue(process_ended(dict(target,created=target["created"]-1)))
+            child.communicate(b"",timeout=5)
+        self.assertTrue(process_ended(target))
+
     def test_old_loader_blocks_unknown_and_cannot_recover_external_instance(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)

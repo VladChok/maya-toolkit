@@ -9,7 +9,7 @@ import forge_installation as base
 from forge_pilot_setup import site_lock
 from .authority import ABI, Refused, digest, require, uuid_text
 from .client import send
-from .windows import owns_socket
+from .windows import owns_socket,process_ended
 
 TOOLS = Path(__file__).resolve().parents[1]
 COHORT = Path(__file__).with_name("cohort.json")
@@ -39,9 +39,10 @@ def instance(root, epoch):
     require(uuid_text(epoch), "INSTANCE_ID")
     peer = base.read(root/"settings/live-instances"/epoch/"peer.json")
     target = peer["target"]
+    state = base.read(root/"state.json")
     require(target["epoch"] == epoch and target["installation"] == base.identity(root)["id"]
             and target["abi"] == ABI and target["build"] == base.sha(COHORT)
-            and target["edition"] == base.read(root/"state.json")["active"]["manifest"]
+            and target["edition"] == state["active"]["manifest"] and target["deployment"] == state["generation"]
             and peer["port"] != peer["receiver_port"]
             and all(1024 <= p <= 65535 and p not in (17556,17557,45000,50007)
                     and owns_socket(target,p) for p in (peer["port"],peer["receiver_port"])), "INSTANCE_CHANGED")
@@ -96,6 +97,9 @@ def detach(root, pair):
         meta = base.read(folder/"live.json")
         require(meta["pair"] == pair, "SESSION_BINDING")
         base.write(folder/"closing.json",dict(at=time.time()))
+        if process_ended(meta["peer"]["target"]):
+            seal(folder,"ORIGINAL_PROCESS_ENDED")
+            return base.read(folder/"result.json")
         if (folder/"host-closed.json").is_file():
             proof = base.read(folder/"host-closed.json")
             require(proof["pair"] == pair and proof["target"] == meta["peer"]["target"], "CLOSURE_BINDING")

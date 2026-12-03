@@ -30,6 +30,24 @@ def image_id(path):
     return hashlib.sha256(os.path.normcase(os.path.abspath(path)).encode('utf-8')).hexdigest()
 
 
+def process_ended(target):
+    """Positive Windows proof. Denied queries and missing sockets are inconclusive."""
+    kernel=ct.WinDLL('kernel32',use_last_error=True)
+    kernel.OpenProcess.argtypes=[w.DWORD,w.BOOL,w.DWORD]
+    kernel.OpenProcess.restype=w.HANDLE
+    kernel.CloseHandle.argtypes=[w.HANDLE]
+    handle=kernel.OpenProcess(0x1000,False,target['pid'])
+    if not handle:
+        return ct.get_last_error()==87 and target['pid']>0
+    try:
+        times=[w.FILETIME() for _ in range(4)]
+        if not kernel.GetProcessTimes(w.HANDLE(handle),*(ct.byref(t) for t in times)):
+            return False
+        birth=(times[0].dwHighDateTime<<32)|times[0].dwLowDateTime
+        return birth!=target['created'] or bool(times[1].dwHighDateTime or times[1].dwLowDateTime)
+    finally:kernel.CloseHandle(handle)
+
+
 def owns_socket(target, port, peer_port=0):
     """Check a listener before connecting and its accepted socket before sending credentials."""
     if process_identity(target['pid'])!={k:target[k] for k in ('pid','created','image')}:

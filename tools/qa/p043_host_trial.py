@@ -11,13 +11,13 @@ def exercise(arena,install,stock,bridge,service):
     import maya.cmds as cmds
     from maya.api import OpenMaya as om
     from forge_installation import write,sha
-    from forge_live.extension import Extension
+    from forge_live.extension import Extension,enable,disable
     from PIL import Image, _imaging
     assert cmds.about(batch=True) and Path(os.environ["MAYA_APP_DIR"])==arena/"profile"
     assert Path(_imaging.__file__).resolve().parent == Path(json.loads((arena/"host.json").read_bytes())["dependencies"])/"PIL"
     original=bridge._tick,service.server.RequestHandlerClass
     checks={"before":stock()}
-    ext=Extension(install,show=False)
+    ext=enable(install,show=False)
     checks["registered"]=stock()
     count=om.MGlobal.getActiveSelectionList().length()
     seen=set()
@@ -43,12 +43,24 @@ def exercise(arena,install,stock,bridge,service):
         checks["detached"]=stock()
         closed=list(ext.host.closed)
     finally:
-        ext.remove()
+        disable()
     checks["removed"]=stock()
     assert (bridge._tick,service.server.RequestHandlerClass)==original
     assert all(v=={"receiver":"done","companion":"PASS"} for v in checks.values())
     assert ext.rec is bridge._STATE["receiver"] and ext.rec._p04_companion is service
-    return dict(routes=checks,removal_restored_original_objects=True,confirmed_fixture_pairs=len(seen),
+    import adapter
+    runtime=Path(adapter.__file__).parent
+    sources=Path(bridge.__file__).parent
+    roots={"companion":runtime,"receiver":sources,"edition":Path(sys.modules[Extension.__module__].__file__).parents[2]}
+    pins={}
+    for name,module in tuple(sys.modules.items()):
+        filename=getattr(module,"__file__",None)
+        if not filename:continue
+        path=Path(filename)
+        for group,folder in roots.items():
+            if path.is_relative_to(folder) and path.is_file():
+                pins[group+"/"+path.relative_to(folder).as_posix()]=sha(path)
+    return dict(routes=checks,removal_restored_original_objects=True,confirmed_fixture_pairs=len(seen),loaded_sources=pins,
                 close_journal=closed, maya_python=sys.version.split()[0],maya_api=cmds.about(apiVersion=True),
                 pillow=Image.__version__,pillow_core=_imaging.PILLOW_VERSION,pillow_extension=Path(_imaging.__file__).name,
                 pillow_loaded_sha256=sha(Path(_imaging.__file__)),host_module_sha256=sha(Path(sys.modules[Extension.__module__].__file__)),
