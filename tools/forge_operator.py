@@ -71,7 +71,7 @@ class Operator:
         body.columnconfigure(1,weight=1);body.rowconfigure(0,weight=1)
         sidebar=tk.Frame(body,bg=BG,width=230);sidebar.grid(row=0,column=0,sticky='nsw',padx=(0,16))
         self.label(sidebar,'Тестовые сессии',font=('Segoe UI',13,'bold')).pack(anchor='w',pady=(0,8))
-        self.sessions=tk.Listbox(sidebar,width=25,height=8,activestyle='none',selectmode='browse',exportselection=False,
+        self.sessions=tk.Listbox(sidebar,width=30,height=8,activestyle='none',selectmode='browse',exportselection=False,
             bg=PAPER,fg=INK,highlightbackground=LINE,highlightthickness=1,bd=0,selectbackground='#d2ebe2',selectforeground=INK)
         self.sessions.pack(fill='both',expand=True);self.sessions.bind('<<ListboxSelect>>',self.select)
         self.btn={}
@@ -184,6 +184,7 @@ class Operator:
         self.detail.set(('PID '+str(sel.get('host',{}).get('pid') or sel.get('launch',{}).get('owned_pid') or '—'))+
                         '     ·     Maya 2026.3     ·     одноразовая сцена')
         remaining=max(0,int(sel.get('expires_at',0)-time.time()))
+        if state=='READ_ONLY' and not remaining:self.state.set('Срок истёк')
         reading=state=='READ_ONLY' and remaining>0
         if state=='READ_ONLY':self.client.set(NAMES.get(sel.get('client'),'Codex'))
         self.combo.configure(state='disabled' if state=='READ_ONLY' else 'readonly')
@@ -245,7 +246,12 @@ class Operator:
         kit=filedialog.askopenfilename(title='Комплект FORGE',filetypes=[('FORGE ZIP','*.zip')],parent=self.w)
         if not kit:return
         pin=simpledialog.askstring('Проверка комплекта','Опубликованный SHA-256 комплекта',parent=self.w)
-        if pin:self.task(lambda:execute(self.root,'install','--kit',kit,'--sha256',pin.strip(),setup=True),self.changed)
+        if not pin:return
+        flags=[]
+        if self.root==Path('E:/apps/FORGE'):
+            if not messagebox.askyesno('Обновление пилота','Новый комплект принят FRIDAY и одобрен владельцем?',parent=self.w):return
+            flags=['--owner-and-friday-approved']
+        self.task(lambda:execute(self.root,'install','--kit',kit,'--sha256',pin.strip(),*flags,setup=True),self.changed)
 
     def changed(self,_result):
         self.note.set('Версия переключена. Откройте панель заново.')
