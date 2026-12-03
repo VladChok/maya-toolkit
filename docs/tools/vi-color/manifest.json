@@ -1,0 +1,13 @@
+{
+  "family": "VI Color",
+  "version": "P01.2",
+  "release_tag": "vi-color-p01.2",
+  "files": {
+    "vi_color.py": "6221932291515d53cda66ccdb66bef4166e8e3c732a6cd3bb819f6f23e1d2baa",
+    "vi_color_core.py": "bfe4584ed10e167baef73050e0957266c95b9a5547b8f3766b0ed2ffdfa12b46"
+  },
+  "host": {
+    "11.1.1": "ACCEPT_WITH_LIMITS",
+    "12.1.2": "HOLD"
+  }
+}

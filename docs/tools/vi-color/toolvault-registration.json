@@ -1,0 +1,10 @@
+{
+  "title": "VI Color",
+  "version": "P01.2",
+  "package_id": "pkg-1d9379ee0a45465383f0ab80a2162f32",
+  "category": "Texture Tools",
+  "matches": 1,
+  "content_sha256": "46fc94243480e9cabe64ae6358f52b4d0a613f3c09df2561a7dc68644dcccd7e",
+  "plugin_sha256": "6221932291515d53cda66ccdb66bef4166e8e3c732a6cd3bb819f6f23e1d2baa",
+  "execution_policy": "DENY"
+}
