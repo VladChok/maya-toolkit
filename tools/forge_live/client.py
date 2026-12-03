@@ -8,8 +8,16 @@ from .windows import owns_socket
 
 def connected(peer):
     target,port=peer['target'],peer['port']
+    if port==17557:
+        # Only the active permanent edition may send to its registered
+        # Companion. Verify both sockets before sending any credential.
+        from forge_installation import local_pilot
+        from .operator import active,instance
+        root=local_pilot()
+        active(root)
+        require(instance(root,target['epoch'])==peer,'PRIMARY_REGISTRATION')
     require(type(port) is int and 1024<=port<=65535
-            and port not in (17556,17557,45000,50007) and owns_socket(target,port),'LISTENER_IDENTITY')
+            and port not in (17556,45000,50007) and owns_socket(target,port),'LISTENER_IDENTITY')
     con=http.client.HTTPConnection('127.0.0.1',port,timeout=2)
     try:
         con.connect()

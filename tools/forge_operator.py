@@ -80,7 +80,7 @@ class Operator:
         self.btn={}
         self.button(sidebar,'start','Новая тестовая Maya',self.start).pack(fill='x',pady=(10,4))
         self.button(sidebar,'live','Live · открытая Maya',self.open_live).pack(fill='x')
-        if permanent_kind(root):self.btn['live'].state(['disabled'])
+        if permanent_kind(root)=='PERMANENT_E':self.btn['live'].state(['disabled'])
         self.live_panel=None
         card=tk.Frame(body,bg=PAPER,padx=19,pady=14,highlightbackground=LINE,highlightthickness=1)
         card.grid(row=0,column=1,sticky='nsew');card.columnconfigure(0,weight=1)

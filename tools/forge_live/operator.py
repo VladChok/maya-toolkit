@@ -20,7 +20,7 @@ CLOSED_REASON = {"MAYA_REVOKE":"Владелец отозвал доступ", "
 
 
 def active(root):
-    require(base.pilot_root(root) and not base.permanent_kind(root), "PRIVATE_INSTALLATION_ONLY")
+    require(base.pilot_root(root) and base.permanent_kind(root) in (None,"PERMANENT_USER"), "INSTALLATION_SCOPE")
     target = base.read(root/"state.json")["active"]
     require(target and base.edition(root, target) == TOOLS.parent, "REOPEN_CURRENT_OPERATOR")
     return target
@@ -47,10 +47,19 @@ def instance(root, epoch):
     require(target["epoch"] == epoch and target["installation"] == base.identity(root)["id"]
             and target["abi"] == ABI and target["build"] == base.sha(COHORT)
             and target["edition"] == state["active"]["manifest"] and target["deployment"] == state["generation"]
-            and peer["port"] != peer["receiver_port"]
-            and all(1024 <= p <= 65535 and p not in (17556,17557,45000,50007)
-                    and owns_socket(target,p) for p in (peer["port"],peer["receiver_port"])), "INSTANCE_CHANGED")
+            and allowed_ports(root,peer["receiver_port"],peer["port"])
+            and all(owns_socket(target,p) for p in (peer["port"],peer["receiver_port"])), "INSTANCE_CHANGED")
     return peer
+
+
+def allowed_ports(root, receiver, companion):
+    if type(receiver) is not int or type(companion) is not int:
+        return False
+    kind=base.permanent_kind(root)
+    if kind=="PERMANENT_USER":
+        return (receiver,companion)==(17556,17557)
+    return (kind is None and base.pilot_root(root) and receiver!=companion
+            and all(1024<=port<=65535 and port not in (17556,17557,45000,50007) for port in (receiver,companion)))
 
 
 def folder_for(root, pair):
