@@ -155,7 +155,7 @@ class Extension:
         state=base.read(self.root/"state.json")
         require(meta["pair"]==pair and meta["peer"]==self.peer and meta["edition"]==state["active"]
                 and state["generation"]==self.target["deployment"]
-                and not any((folder/f).exists() for f in ("closing.json","result.json","unknown.json")), "FENCED")
+                and not any((folder/f).exists() for f in ("closing.json","result.json","unknown.json","host-closed.json")), "FENCED")
 
     def confirm(self, displayed):
         with self.host.lock:
@@ -179,13 +179,14 @@ class Extension:
             finally:
                 if with_guard and self.fence is not guard:guard.__exit__(None,None,None)
 
-    def release_closed(self):
+    def release_closed(self, reason=None):
         if self.fence and self.host.metadata()["pair"] != self.held_pair:
             folder=folder_for(self.root,self.held_pair)
-            reason=self.host.closed[-1][1] if self.host.closed else "HOST_CLOSED"
-            with site_lock(folder):
-                base.write(folder/"host-closed.json",dict(pair=self.held_pair,target=self.target,reason=reason))
-                base.plain(folder/"reader.private.json").unlink(missing_ok=True)
+            reason=reason or (self.host.closed[-1][1] if self.host.closed else "HOST_CLOSED")
+            # Only the Maya main thread publishes closure. The controller can
+            # own the folder mutex while waiting for this very host to respond.
+            base.write(folder/"host-closed.json",dict(pair=self.held_pair,target=self.target,reason=reason))
+            base.plain(folder/"reader.private.json").unlink(missing_ok=True)
             self.fence.__exit__(None,None,None)
             self.fence,self.held_pair=None,None
 
@@ -206,7 +207,7 @@ class Extension:
         def dismissed(*_):
             if self.enabled:
                 self.window=None
-                self.remove()
+                disable()
         self.job=cmds.scriptJob(uiDeleted=[self.window,dismissed],runOnce=True)
         cmds.showWindow(self.window)
 
@@ -230,15 +231,16 @@ class Extension:
         with self.host.lock:
             self.enabled=False
             self.host.revoke_in_maya()
-            self.release_closed()
+            self.release_closed("EXTENSION_REMOVED")
             for marker in (self.root/"sessions").glob("live-*/live.json"):
                 meta=base.read(marker)
-                if meta["peer"]==self.peer and not (marker.parent/"result.json").exists():
+                if meta["peer"]==self.peer and not any((marker.parent/name).exists() for name in ("result.json","host-closed.json")):
                     base.write(marker.parent/"host-closed.json",dict(pair=meta["pair"],target=self.target,reason="EXTENSION_REMOVED"))
             if self.service.server.RequestHandlerClass is self.handler:self.service.server.RequestHandlerClass=self.original_handler
             if self.bridge._tick is self.timer_hook:self.bridge._tick=self.original_tick
-            for cb in self.callbacks:om.MMessage.removeCallback(cb)
-            self.callbacks.clear()
+            while self.callbacks:
+                om.MMessage.removeCallback(self.callbacks[-1])
+                self.callbacks.pop()
             if self.window and cmds.window(self.window,exists=True):cmds.deleteUI(self.window,window=True)
             for f in ("peer.json","panel.private"):(self.folder/f).unlink(missing_ok=True)
 
@@ -252,8 +254,8 @@ def enable(root, *, show=True):
     root=base.plain(root)
     require(base.pilot_root(root) and not base.permanent_kind(root),"PRIVATE_INSTALLATION_ONLY")
     with site_lock(root):
-        if _installed is not None and _installed.enabled:
-            require(_installed.root==root and _installed.current(),"REGISTRATION_CHANGED")
+        if _installed is not None:
+            require(_installed.enabled and _installed.root==root and _installed.current(),"REGISTRATION_CHANGED")
             return _installed
         _installed=Extension(root,show=show)
     return _installed
@@ -261,6 +263,6 @@ def enable(root, *, show=True):
 
 def disable():
     global _installed
-    if _installed is not None and _installed.enabled:
+    if _installed is not None:
         _installed.remove()
     _installed=None

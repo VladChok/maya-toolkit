@@ -21,6 +21,7 @@ def exercise(arena,install,stock,bridge,service):
     checks["registered"]=stock()
     count=om.MGlobal.getActiveSelectionList().length()
     seen=set()
+    earlier_closures=[]
     write(arena/"registered.json",dict(epoch=ext.epoch,pid=os.getpid(),count=count))
     start=time.monotonic()
     try:
@@ -36,12 +37,28 @@ def exercise(arena,install,stock,bridge,service):
             if (arena/"replace-document").is_file() and not (arena/"document-replaced.json").exists():
                 cmds.file(new=True,force=True)
                 write(arena/"document-replaced.json",dict(closed=ext.host.metadata()["state"]))
+            if (arena/"reregister").is_file() and not (arena/"reregistered.json").exists():
+                assert ext.host.metadata()["state"]=="DISCONNECTED" and ext.fence is None
+                earlier_closures.extend(ext.host.closed)
+                old_epoch=ext.epoch
+                disable()
+                ext=enable(install,show=False)
+                assert ext.epoch!=old_epoch
+                write(arena/"reregistered.json",dict(epoch=ext.epoch))
+            if (arena/"remove-active").is_file() and not (arena/"removed-active.json").exists():
+                assert ext.host.metadata()["state"]=="READ_ONLY" and ext.held_pair
+                pair=ext.held_pair
+                disable()
+                assert ext.fence is None and not ext.callbacks and not ext.enabled
+                assert (bridge._tick,service.server.RequestHandlerClass)==original
+                checks["removed_active"]=stock()
+                write(arena/"removed-active.json",dict(pair=pair,hooks_restored=True))
             if (arena/"finish").is_file():break
             time.sleep(.04)
         else:raise TimeoutError("OPERATOR_TRIAL_TIMEOUT")
         assert seen and ext.host.metadata()["state"]=="DISCONNECTED"
         checks["detached"]=stock()
-        closed=list(ext.host.closed)
+        closed=earlier_closures+list(ext.host.closed)
     finally:
         disable()
     checks["removed"]=stock()

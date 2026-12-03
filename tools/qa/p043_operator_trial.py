@@ -31,6 +31,7 @@ from forge_live.authority import Refused,ARGS,digest
 from forge_client_builds import STABILITY,builds
 from maya_toolkit.code_mode.p039.client import CodexClient
 from forge_operator import Operator,overview
+from forge_pilot_setup import site_lock
 from PIL import ImageGrab
 
 def read(p):return json.loads(p.read_bytes())
@@ -192,6 +193,29 @@ def run():
         assert read(folder/("read-"+lost+".json"))["state"]=="UNKNOWN"
         report["rollback_reactivate"]=dict(restored=stage["previous"],reactivated=stage["active"],
                stale_registration_refused=True,unknown_receipt_preserved=True)
+        (arena/"reregister").touch()
+        until(lambda:(arena/"reregistered.json").is_file())
+        recovery.refresh()
+        recovery.connect.invoke()
+        pair=recovery.pair
+        active_folder=recovery.connection.folder
+        (arena/("approve-"+pair)).touch()
+        until(lambda:recovery.copy.instate(["!disabled"]))
+        assert (active_folder/"reader.private.json").exists()
+        with site_lock(active_folder):
+            (arena/"remove-active").touch()
+            # Model the real controller mutex held across an HTTP call. Do
+            # not run the GUI timer until the native owner has finished.
+            limit=time.monotonic()+8
+            while not (arena/"removed-active.json").exists() and time.monotonic()<limit:
+                time.sleep(.04)
+            assert read(arena/"removed-active.json")==dict(pair=pair,hooks_restored=True)
+            assert read(active_folder/"host-closed.json")["reason"]=="EXTENSION_REMOVED"
+            assert not (active_folder/"reader.private.json").exists()
+        until(lambda:recovery.pair is None)
+        assert read(active_folder/"result.json")["reason"]=="EXTENSION_REMOVED" and not peers(root)
+        report["remove_during_controller_lock"]=dict(reason="EXTENSION_REMOVED",hooks_restored=True,
+            credential_removed=True,closed_in_operator=True)
         (arena/"finish").touch()
         (out/"operator-result.json").write_text(json.dumps(report,indent=2))
     finally:

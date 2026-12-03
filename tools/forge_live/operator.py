@@ -93,6 +93,16 @@ def seal(folder, reason):
     base.write(folder/"result.json",dict(state="CLOSED",reason=reason,at=time.time()))
 
 
+def seal_host_closure(folder, meta):
+    proof_path = folder/"host-closed.json"
+    if not proof_path.is_file():
+        return False
+    proof = base.read(proof_path)
+    require(proof["pair"] == meta["pair"] and proof["target"] == meta["peer"]["target"], "CLOSURE_BINDING")
+    seal(folder,proof["reason"])
+    return True
+
+
 def detach(root, pair):
     folder = folder_for(root,pair)
     with site_lock(folder):
@@ -104,10 +114,7 @@ def detach(root, pair):
         if process_ended(meta["peer"]["target"]):
             seal(folder,"ORIGINAL_PROCESS_ENDED")
             return base.read(folder/"result.json")
-        if (folder/"host-closed.json").is_file():
-            proof = base.read(folder/"host-closed.json")
-            require(proof["pair"] == pair and proof["target"] == meta["peer"]["target"], "CLOSURE_BINDING")
-            seal(folder,proof["reason"])
+        if seal_host_closure(folder,meta):
             return base.read(folder/"result.json")
         # The host checks the durable closing marker under its authority lock
         # before every select. A delayed select cannot revive a fenced pair.
@@ -148,11 +155,15 @@ class Connection:
                 if (self.folder/name).is_file():
                     return state
             try:
+                if seal_host_closure(self.folder,self.meta):
+                    return "CLOSED"
                 reply = wire(self.root,self.meta,"heartbeat")
                 require(reply["pair"] == self.pair, "PAIR")
                 if reply["state"] == "READ_ONLY" and not (self.folder/"reader.private.json").exists():
                     base.write(self.folder/"reader.private.json",dict(peer=self.meta["peer"],secret=self.secret,
                                grant=reply["grant"],pair=self.pair))
+                    if seal_host_closure(self.folder,self.meta):
+                        return "CLOSED"
                 return reply["state"]
             except Refused as exc:
                 if str(exc) == "STALE_PAIR":
@@ -162,6 +173,8 @@ class Connection:
                 unknown(self.folder,str(exc))
             except (ValueError,OSError,KeyError):
                 unknown(self.folder,"HEARTBEAT_UNCONFIRMED")
+            if seal_host_closure(self.folder,self.meta):
+                return "CLOSED"
             return "UNKNOWN"
 
     def profile(self):

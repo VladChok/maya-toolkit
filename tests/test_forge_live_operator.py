@@ -1,21 +1,39 @@
 import json
+from contextlib import nullcontext
 from pathlib import Path
 import sys
 import subprocess
 import os
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from uuid import uuid4
 
 TOOLS=Path(__file__).resolve().parents[1]/"tools"
 sys.path.insert(0,str(TOOLS))
 import forge_installation as base
-from forge_live.operator import folder_for,seal,unknown
+from forge_live.operator import Connection,folder_for,seal,unknown
 from forge_live.extension import RegisteredAuthority
 from forge_live.authority import digest
 
 
 class LiveLifecycleTests(unittest.TestCase):
+    def test_late_heartbeat_reply_cannot_republish_revoked_credentials(self):
+        with TemporaryDirectory() as tmp:
+            conn=Connection.__new__(Connection)
+            conn.root=conn.folder=Path(tmp)
+            conn.pair=str(uuid4())
+            conn.secret="a"*64
+            target={"epoch":str(uuid4())}
+            conn.meta={"pair":conn.pair,"peer":{"target":target}}
+            def late_reply(*_):
+                base.write(conn.folder/"host-closed.json",dict(pair=conn.pair,target=target,reason="EXTENSION_REMOVED"))
+                return dict(pair=conn.pair,state="READ_ONLY",grant=str(uuid4()))
+            with patch("forge_live.operator.site_lock",return_value=nullcontext()), patch("forge_live.operator.wire",late_reply):
+                self.assertEqual(conn.heartbeat(),"CLOSED")
+            self.assertFalse((conn.folder/"reader.private.json").exists())
+            self.assertEqual(base.read(conn.folder/"result.json")["reason"],"EXTENSION_REMOVED")
+
     @unittest.skipUnless(os.name=="nt","Windows process identity")
     def test_only_original_process_death_is_terminal(self):
         from forge_live.windows import process_identity,process_ended
