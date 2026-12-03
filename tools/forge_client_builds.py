@@ -26,19 +26,34 @@ CANDIDATE_HASHES = (
 )
 
 
+def account_folder(variable, csidl):
+    value = os.environ.get(variable)
+    if value:
+        return Path(value)
+    # A stdio host can omit AppData from the child environment. Ask Windows for
+    # the same account's registered folder, including folder redirection.
+    import ctypes
+    folder = ctypes.create_unicode_buffer(260)
+    if ctypes.windll.shell32.SHGetFolderPathW(None, csidl, None, 0, folder) or not folder.value:
+        raise OSError('ACCOUNT_FOLDER_UNAVAILABLE_' + variable)
+    return Path(folder.value)
+
+
 def builds(profile):
     hashes = {BASELINE: BASE_HASHES, CANDIDATE: CANDIDATE_HASHES, STABILITY: CANDIDATE_HASHES}[profile]
-    programs = Path(os.environ['LOCALAPPDATA']) / 'Programs'
+    local = account_folder('LOCALAPPDATA', 0x001c)
+    programs = local / 'Programs'
+    codex_bin = local / 'OpenAI/Codex/bin'
     t3 = programs / 't3code'
     paths = (t3 / 'T3 Code (Beta).exe', t3 / 'resources/server.asar',
-             Path(os.environ['APPDATA']) / 'npm/node_modules/@opencode/cli/bin/opencode.exe',
+             account_folder('APPDATA', 0x001a) / 'npm/node_modules/@opencode/cli/bin/opencode.exe',
              programs / 'Ollama/ollama.exe')
     result = dict(zip(COMPONENTS, zip(paths, hashes, strict=True), strict=True))
     result['codex'] = {
         BASELINE: (CODEX, CODEX_SHA),
-        CANDIDATE: (CODEX.parents[1] / '05cc0fd428644ef6/codex.exe',
+        CANDIDATE: (codex_bin / '05cc0fd428644ef6/codex.exe',
                     '2a1ec3f1dd463fd30224be4c0c67d3fe83d3d863a3d7539ccad366952436d2aa'),
-        STABILITY: (CODEX.parents[1] / '4e09a9cebd63f38b/codex.exe',
+        STABILITY: (codex_bin / '4e09a9cebd63f38b/codex.exe',
                     '47240fce05f01962ab3b12ee04b2cccdb225e8f9b7be1da8143da0ff7422f30e'),
     }[profile]
     if profile in (CANDIDATE,STABILITY):

@@ -11,6 +11,14 @@ import forge_client_builds as profiles
 
 
 class ClientPinTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform=='win32','Windows account folders')
+    def test_stdio_environment_resolves_the_same_pinned_clients(self):
+        expected = profiles.builds(profiles.STABILITY)
+        with patch.dict(profiles.os.environ):
+            for name in ('APPDATA','LOCALAPPDATA'):
+                profiles.os.environ.pop(name,None)
+            self.assertEqual(profiles.builds(profiles.STABILITY),expected)
+
     def test_missing_and_changed_clients_never_start(self):
         with tempfile.TemporaryDirectory() as folder:
             binary = Path(folder)/'client.exe'

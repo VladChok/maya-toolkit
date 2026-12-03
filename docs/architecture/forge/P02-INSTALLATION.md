@@ -4,13 +4,13 @@ FRIDAY принял P01.1 на `dd41824` для одноразовых сцен 
 
 ## Установка на испытательном стенде
 
-Распакуйте bootstrap из проверенного пакета поставки в отдельную папку. Используйте установленный Windows Python 3.13. Команды ниже выполняются в PowerShell. Переменная `$packageSha` должна содержать опубликованный SHA-256 конкретного ZIP, а `$stage` — путь к лицензированной приватной копии Maya, ранее проверенной FORGE. В комплекте нет файлов Autodesk. Путь для предполагаемой будущей установки — `E:\apps\FORGE`. Интеграционная сборка работает только в каталоге вида `…\FORGE-P02-QA\FORGE`.
+Распакуйте bootstrap из проверенного пакета поставки в отдельную папку. Используйте установленный Windows Python 3.13. Команды ниже выполняются в PowerShell. Переменная `$packageFile` задаёт путь к ZIP выбранного выпуска, `$packageSha` должна содержать опубликованный SHA-256 конкретного ZIP, а `$stage` — путь к лицензированной приватной копии Maya, ранее проверенной FORGE. В комплекте нет файлов Autodesk. Путь для предполагаемой будущей установки — `E:\apps\FORGE`. Интеграционная сборка работает только в каталоге вида `…\FORGE-P02-QA\FORGE`.
 
 ```powershell
 $root = Join-Path $env:TEMP 'FORGE-P02-QA\FORGE'
 py -3.13 -I -B .\forge_installation.py --root $root init
 $forge = Join-Path $root FORGE.cmd
-& $forge install --package .\forge-2.0.0-rc.2.zip --sha256 $packageSha
+& $forge install --package $packageFile --sha256 $packageSha
 & $forge status
 & $forge preflight
 ```
@@ -18,7 +18,7 @@ $forge = Join-Path $root FORGE.cmd
 Сохраните `identity.json`, `state.json`, `settings` и `sessions` вместе с установкой. В каталоге `releases` каждая версия имеет полный манифест файлов и исходный Git SHA. Повторная установка той же версии сверяет все байты. Изменить содержимое опубликованной версии под тем же номером нельзя. Обновление проверяет внешний SHA-256, инвентарь и содержимое ZIP, готовит отдельный каталог и переключает один атомарный указатель. При прерывании повторите update с тем же ZIP и SHA. Неполные staging-каталоги сохраняются для разбора и не выбираются для запуска.
 
 ```powershell
-& $forge update --package .\forge-2.0.0-rc.2.zip --sha256 $packageSha
+& $forge update --package $packageFile --sha256 $packageSha
 & $forge rollback
 & $forge status
 ```
