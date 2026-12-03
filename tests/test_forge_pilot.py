@@ -60,10 +60,16 @@ class PilotTests(unittest.TestCase):
         root=secured/'FORGE-PILOT-STAGE/apps/FORGE'
         root.parent.mkdir(parents=True)
         kit=self.folder/'pilot.zip'
-        result=build('HEAD','2.1.0-rc.91',kit,pilot=True)
+        with patch.dict(os.environ,GIT_CONFIG_COUNT='0'):
+            result=build('HEAD','2.1.0-rc.91',kit,pilot=True)
         bootstrap=self.folder/'bootstrap'
         with zipfile.ZipFile(kit) as z:z.extractall(bootstrap)
         subprocess.check_output([sys.executable,'-I','-B',str(bootstrap/'forge_pilot_setup.py'),'install','--root',str(root),
                                  '--kit',str(kit),'--sha256',result['sha256']])
         output=subprocess.check_output([sys.executable,'-I','-B',str(root/'forge_installation.py'),'--root',str(root),'rollback'])
         self.assertIsNone(json.loads(output)['active'])
+        cmd=[sys.executable,'-I','-B',str(bootstrap/'forge_pilot_setup.py'),'--root',str(root)]
+        archived=json.loads(subprocess.check_output([*cmd,'uninstall']))
+        self.assertFalse(root.exists())
+        restored=json.loads(subprocess.check_output([*cmd,'restore','--receipt',archived['receipt'],'--sha256',archived['sha256']]))
+        self.assertEqual(restored['state'],'RESTORED')

@@ -168,10 +168,12 @@ def retire(root,authorize):
             base.idle(root)
             state=base.read(root/'state.json')
             if state['active']:base.edition(root,state['active'])
-            hashes=inventory(root)
-            name='FORGE.backup-'+uuid.uuid4().hex
-            receipt=base.plain(root.parent/(name+'.json'))
-            base.write(receipt,dict(root=str(root),backup=name,files=hashes))
+        # The process-wide site mutex still excludes every lifecycle writer.
+        # Release the byte-range lock before hashing its file on Windows.
+        hashes=inventory(root)
+        name='FORGE.backup-'+uuid.uuid4().hex
+        receipt=base.plain(root.parent/(name+'.json'))
+        base.write(receipt,dict(root=str(root),backup=name,files=hashes))
         root.rename(base.plain(root.parent/name))
         return dict(state='ARCHIVED',receipt=str(receipt),sha256=base.sha(receipt),files=len(hashes))
 
