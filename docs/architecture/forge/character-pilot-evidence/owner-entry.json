@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "maya_api": 20260300,
+  "private_pid": 58088,
+  "entry_sha256": "e948d297636dadddfe05f57216d711268c99f1f3fe9a8e3908e883810a2643e6",
+  "owner_source_sha256": "30b5bcd19970dcb0b29bc3189bbd797b60ae31253bc0d50b77b08620e1a7f97a",
+  "target_bound_source_sha256": {
+    "wrong-target": "3ef292c03ddb5498916253dd06df87ce61278bc1d23e319066408f4e014c5deb",
+    "wrong-scene": "894db4e4105a32412abdc1c35f1258f53a719bc910c7bd57b535e568ed5f40b4",
+    "expired": "5553df474c891acfb7736212f15207795b0c870050acdae977417ca35a309459",
+    "cancel": "55de177b3d6854aa9306af0b395584fe69426e24e27c86b12fc950de3b727824",
+    "activate": "5d925c605d3a831038c23b295a3063cc5c03ecf46f2d00e6a13e1c3b970ea1be"
+  },
+  "preview": "Maya 58088\n<private-profile-root>\\workspace\\character-entry.ma\nПроверено загруженных модулей: 28",
+  "denied": [
+    "wrong-target",
+    "wrong-scene",
+    "expired",
+    "cancelled-replay"
+  ],
+  "cancel_before_activation": true,
+  "activate_then_abort": true,
+  "callbacks_installed": 9,
+  "callbacks_remaining": 0,
+  "sessions_created": 0,
+  "grants": 0,
+  "reads": 0,
+  "in_memory_preserved": [
+    "dirty",
+    "objects",
+    "path",
+    "saved_hash",
+    "selection",
+    "undo"
+  ],
+  "stock_receiver_companion_preserved": true,
+  "saved_scene_sha256": "9fe7bf71969ff51560335fa39203857b302540a39cdfc9e6c574d28a39e7d31b"
+}

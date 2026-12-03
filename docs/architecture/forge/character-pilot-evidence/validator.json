@@ -1,0 +1,56 @@
+{
+  "clean": {
+    "result": "PASS",
+    "meshes": 2,
+    "triangles": 24,
+    "input_sha256": "9bec70c7a724f95e5bb3873c8b304cb77fa29074210dc13024947d325646d871",
+    "input_preserved": true,
+    "detected": []
+  },
+  "broken": {
+    "result": "FAIL",
+    "meshes": 3,
+    "triangles": 18,
+    "input_sha256": "01fc5e722d5aa429efe134fa4acc7287619b696068c5dfafb05478adf90bacb5",
+    "input_preserved": true,
+    "detected": [
+      "INVALID_FACE",
+      "MIRRORED_TRANSFORM",
+      "MISSING_MATERIAL",
+      "MISSING_UV",
+      "NGON",
+      "NONMANIFOLD_EDGE",
+      "NONUNIFORM_SCALE"
+    ]
+  },
+  "empty": {
+    "result": "FAIL",
+    "meshes": 0,
+    "triangles": 0,
+    "input_sha256": "5e68bbd007a76144648bb42309c37b8da8d2c42a14fcf99ce0fb3150de65725e",
+    "input_preserved": true,
+    "detected": [
+      "NO_MESHES"
+    ]
+  },
+  "r15-clean": {
+    "result": "PASS",
+    "meshes": 15,
+    "triangles": 180,
+    "input_sha256": "db41e2ead701a78aa31a2b93ffc9348bb89ff36a91584a83eba6fcf56a17131d",
+    "input_preserved": true,
+    "detected": []
+  },
+  "r15-broken": {
+    "result": "FAIL",
+    "meshes": 14,
+    "triangles": 4954,
+    "input_sha256": "874a8fbb0d7f87010b4df672eb0d83b4db694186b291c9a14b5ef3d84eecf4ef",
+    "input_preserved": true,
+    "detected": [
+      "BODY_PART_COUNT",
+      "BODY_TRIANGLE_BUDGET",
+      "OPEN_BODY"
+    ]
+  }
+}
