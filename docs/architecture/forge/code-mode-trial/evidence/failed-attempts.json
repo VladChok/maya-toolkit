@@ -1,0 +1,42 @@
+{
+  "p036/gui-host-1": {
+    "status": "PRELAUNCH_PIN_FAILURE",
+    "observation": "Git CRLF conversion; no GUI launched"
+  },
+  "p039/gui-codex-1": {
+    "status": "HOLD",
+    "observation": "MCP discovery returned no tools",
+    "child_status": "HOLD",
+    "returncode": 2,
+    "child_gone": true,
+    "peers_preserved": true,
+    "peer_listeners_preserved": true,
+    "pins_preserved": true,
+    "reason": "CODEX_TEST_CLIENT_FAILED",
+    "launch_sha256": "aaa8c9e435278d00716c22a99d15e3df0785730d67405442b0f16414eac73931"
+  },
+  "p039/gui-codex-2": {
+    "status": "HOLD",
+    "observation": "MCP process startup failed with Windows 1816 under the 8-process job",
+    "child_status": "HOLD",
+    "returncode": 2,
+    "child_gone": true,
+    "peers_preserved": true,
+    "peer_listeners_preserved": true,
+    "pins_preserved": true,
+    "reason": "CODEX_TEST_CLIENT_FAILED",
+    "launch_sha256": "41ac8df73a4c9e9dff6378100e70a7ebf6af023d7636c52e1c0a1bc5583f59df"
+  },
+  "p036/gui-identity-1": {
+    "status": "HOLD",
+    "observation": "Pre-existing peer listener equality failed; cause unobserved",
+    "child_status": "PASS",
+    "returncode": 0,
+    "child_gone": true,
+    "peers_preserved": true,
+    "peer_listeners_preserved": false,
+    "pins_preserved": true,
+    "reason": null,
+    "launch_sha256": "77e161014df62b85823cb93d1e99ca2a3135a5a2c47d6197795740b836864648"
+  }
+}

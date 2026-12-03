@@ -1,0 +1,62 @@
+{
+  "schema": "forge-native-capabilities/0.1",
+  "production": "HOLD",
+  "default": "DENY",
+  "operations": [
+    {
+      "id": "scene.inspect",
+      "category": "Scene inspection",
+      "version": 1,
+      "read_only": true,
+      "installed_rpc": "UNAVAILABLE",
+      "production_admitted": false,
+      "isolated_fixture_only": true,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "id": "geometry.inspect",
+      "category": "Geometry inspection",
+      "version": 1,
+      "read_only": true,
+      "installed_rpc": "UNAVAILABLE",
+      "production_admitted": false,
+      "isolated_fixture_only": true,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "id": "uv.inspect",
+      "category": "UV inspection",
+      "version": 1,
+      "read_only": true,
+      "installed_rpc": "UNAVAILABLE",
+      "production_admitted": false,
+      "isolated_fixture_only": true,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "id": "material.inspect",
+      "category": "Material inspection",
+      "version": 1,
+      "read_only": true,
+      "installed_rpc": "UNAVAILABLE",
+      "production_admitted": false,
+      "isolated_fixture_only": true,
+      "arguments": {},
+      "max_result_bytes": 131072
+    },
+    {
+      "id": "diagnostics.snapshot",
+      "category": "Diagnostics",
+      "version": 1,
+      "read_only": true,
+      "installed_rpc": "UNAVAILABLE",
+      "production_admitted": false,
+      "isolated_fixture_only": true,
+      "arguments": {},
+      "max_result_bytes": 131072
+    }
+  ]
+}

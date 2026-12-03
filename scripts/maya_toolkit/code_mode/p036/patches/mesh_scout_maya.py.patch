@@ -1,0 +1,41 @@
+--- a/mesh_scout_maya.py
++++ b/mesh_scout_maya.py
+@@ -611,10 +611,28 @@
+                 events=[item.copy() for item in _STATE['events']])
+ 
+ 
++def register_read_queue(api_version, queue_owner):
++    """Host-only registration on this generation of the original dispatcher."""
++    import threading
++    if (threading.current_thread() is not threading.main_thread() or api_version != 'forge-read/1'
++            or not _STATE['enabled'] or _STATE.get('read_queue') is not None):
++        raise ValueError('HOLD_QUEUE_REGISTRATION')
++    _STATE['read_queue'] = (_STATE['generation'], queue_owner)
++
++
++def unregister_read_queue(queue_owner):
++    import threading
++    current = _STATE.get('read_queue')
++    if threading.current_thread() is not threading.main_thread() or not current or current[1] is not queue_owner:
++        raise ValueError('HOLD_QUEUE_OWNER')
++    _STATE.pop('read_queue')
++
++
+ def _cleanup_resources(om):
+     # Invalidate stale callbacks before releasing the socket. Keep failed handles
+     # for retry instead of losing the only reference to an outstanding resource.
+     _STATE['enabled'] = False
++    _STATE.pop('read_queue', None)
+     _STATE['generation'] += 1
+     _STATE['ready'] = queue.Queue()
+     _STATE['busy'] = None
+@@ -702,6 +720,9 @@
+         _STATE['last_tick_at'] = time.monotonic()
+         try:
+             _tick(elapsed, last, data)
++            reads = _STATE.get('read_queue')
++            if reads is not None and reads[0] == generation and _STATE['enabled']:
++                reads[1].run_next()
+         except Exception as exc:
+             _event('timer_tick', exc)
+             _hold()

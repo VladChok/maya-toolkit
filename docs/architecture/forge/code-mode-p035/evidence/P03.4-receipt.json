@@ -1,0 +1,37 @@
+{
+  "stage": "P03.4",
+  "candidate": "245ebe26328989cc8ecf1b5f40912a25e6c02dcd",
+  "tree": "540b65d6515e8dec67f5adabaaf07ed6e1948dbb",
+  "production": "HOLD",
+  "runs": {
+    "gui-code-1": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true
+      },
+      "native_calls": 3,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 12,
+      "requests": 3,
+      "observed_listeners": [
+        "127.0.0.1:56812"
+      ],
+      "production": "HOLD"
+    }
+  },
+  "source.zip": "46c97550502143e435ea3424c11acb0abe2b25b8fdbb03c6fba4abfbc6e3483d",
+  "evidence.zip": "385aa6e8a1ee466b96aba55c7837321080739c35412d45c939cb94c0480c27da"
+}

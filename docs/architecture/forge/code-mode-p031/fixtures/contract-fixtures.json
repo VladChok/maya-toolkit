@@ -1,0 +1,168 @@
+{
+  "schema": "forge-p031-contract-fixtures/1",
+  "production": "HOLD",
+  "installed_wire_scope": "P04_SOURCE_BOUND_DIAGNOSTICS_ONLY",
+  "proposed_envelope": {
+    "session_id": "10000000-0000-4000-8000-000000000001",
+    "scene_id": "10000000-0000-4000-8000-000000000003",
+    "revision": 1,
+    "bridge_generation": "10000000-0000-4000-8000-000000000004",
+    "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "request_id": "10000000-0000-4000-8000-000000000005",
+    "client_id": "10000000-0000-4000-8000-000000000002",
+    "registry_version": "forge-native-capabilities/0.1",
+    "operation": "diagnostics.snapshot",
+    "arguments": {},
+    "timeout_seconds": 3
+  },
+  "installed_status_request": {
+    "session_id": "10000000-0000-4000-8000-000000000001",
+    "job_uuid": "10000000-0000-4000-8000-000000000002",
+    "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "isolated_p04_events": [
+    {
+      "event": "rpc_request",
+      "operation": "status",
+      "binding": {
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "event": "rpc_reply",
+      "operation": "status",
+      "result": {
+        "status": "READY",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_request",
+      "operation": "inspect",
+      "binding": {
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_reply",
+      "operation": "inspect",
+      "result": {
+        "status": "RUNNING",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_request",
+      "operation": "inspect",
+      "binding": {
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_request",
+      "operation": "cancel",
+      "binding": {
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_reply",
+      "operation": "cancel",
+      "result": {
+        "status": "HOLD",
+        "reason": "HOLD_CANCEL_PENDING",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_request",
+      "operation": "status",
+      "binding": {
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "event": "rpc_reply",
+      "operation": "status",
+      "result": {
+        "status": "HOLD",
+        "reason": "HOLD_CANCELLED",
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "receipt_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "event": "rpc_request",
+      "operation": "status",
+      "binding": {
+        "session_id": "10000000-0000-4000-8000-000000000001",
+        "job_uuid": "10000000-0000-4000-8000-000000000002",
+        "source_glb_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "required_states": [
+    "ACCEPTED",
+    "QUEUED",
+    "RUNNING",
+    "COMPLETED",
+    "FAILED",
+    "CANCELLED",
+    "UNKNOWN"
+  ],
+  "unsupported": [
+    "python",
+    "eval",
+    "filesystem.read",
+    "scene.delete"
+  ],
+  "native_result": {
+    "status": "PASS",
+    "production": "HOLD",
+    "maya_version": "2026",
+    "maya_api": 20260300,
+    "python": "3.11.9 (tags/v3.11.9-dirty:de54cf5be37, Oct 18 2024, 09:47:19) [MSC v.1938 64 bit (AMD64)]",
+    "dispatch": "ORIGINAL_CALLBACK_MANUAL_MAIN_THREAD_TIMER_IDLE_NOT_OBSERVED",
+    "existing_tick_and_mailbox": "UNCHANGED_SOURCE_COPY",
+    "receiver": "IN_MEMORY_FIXTURE_DOUBLE",
+    "installed_rpc_admission": "NOT_IMPLEMENTED",
+    "native_reader_calls": 5,
+    "duplicate_replay_calls": 0,
+    "queued_cancel": "PASS",
+    "stale_revision": "PASS",
+    "preservation": "PASS",
+    "before_sha256": "fb0b8a1498abf5436786de4f10e023c6fbdd6c3db554bcd1d1a9443bde7b7158",
+    "after_sha256": "fb0b8a1498abf5436786de4f10e023c6fbdd6c3db554bcd1d1a9443bde7b7158",
+    "fixture_file_sha256": "60717d9470afa831c10e3b8be7285a6b4bb6e9fe66aefd2c80d5472ef3b8e34e",
+    "listeners_started": 0,
+    "command_ports_created": 0,
+    "limitations": [
+      "Scalar attribute snapshot is not an exhaustive serialization of every Maya/plugin datum",
+      "No working-process loaded-code identity, live RPC, or user-scene proof"
+    ]
+  }
+}

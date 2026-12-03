@@ -1,0 +1,154 @@
+{
+  "stage": "P03.2b",
+  "candidate": "849cfe400bc6c0a109cb8a2536db84346c7cdc2b",
+  "tree": "3dcb2b14c87c541ea31ac7c5a342e767fb803519",
+  "production": "HOLD",
+  "runs": {
+    "ui-rich-1": {
+      "status": "HOLD",
+      "checks": {
+        "outer_exit": false,
+        "peer_integrity": true,
+        "gui_attested": false,
+        "observed_listeners": true,
+        "original_timer": false,
+        "native_main_thread": false,
+        "journal": false,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": false,
+        "child_result": false,
+        "preservation": false
+      },
+      "native_calls": 0,
+      "original_ticks": [],
+      "journal_rows": 0,
+      "requests": 0,
+      "observed_listeners": [],
+      "production": "HOLD"
+    },
+    "ui-rich-2": {
+      "status": "HOLD",
+      "checks": {
+        "outer_exit": false,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": false,
+        "native_main_thread": false,
+        "journal": false,
+        "dispatch_matches_journal": true,
+        "no_fallback": false,
+        "exit_hook": false,
+        "child_result": false,
+        "preservation": false
+      },
+      "native_calls": 0,
+      "original_ticks": [],
+      "journal_rows": 0,
+      "requests": 0,
+      "observed_listeners": [],
+      "production": "HOLD"
+    },
+    "ui-rich-3": {
+      "status": "HOLD",
+      "checks": {
+        "outer_exit": false,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": false,
+        "child_result": false,
+        "preservation": false
+      },
+      "native_calls": 4,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 22,
+      "requests": 6,
+      "observed_listeners": [],
+      "production": "HOLD"
+    },
+    "ui-stable-1": {
+      "status": "HOLD",
+      "checks": {
+        "outer_exit": false,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": false,
+        "child_result": true,
+        "preservation": true
+      },
+      "native_calls": 8,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 42,
+      "requests": 11,
+      "observed_listeners": [],
+      "production": "HOLD"
+    },
+    "ui-stable-2": {
+      "status": "HOLD",
+      "checks": {
+        "outer_exit": false,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": false,
+        "native_main_thread": false,
+        "journal": false,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": false,
+        "child_result": false,
+        "preservation": false
+      },
+      "native_calls": 0,
+      "original_ticks": [],
+      "journal_rows": 0,
+      "requests": 0,
+      "observed_listeners": [],
+      "production": "HOLD"
+    },
+    "ui-stable-3": {
+      "status": "PASS",
+      "checks": {
+        "outer_exit": true,
+        "peer_integrity": true,
+        "gui_attested": true,
+        "observed_listeners": true,
+        "original_timer": true,
+        "native_main_thread": true,
+        "journal": true,
+        "dispatch_matches_journal": true,
+        "no_fallback": true,
+        "exit_hook": true,
+        "child_result": true,
+        "preservation": true
+      },
+      "native_calls": 8,
+      "original_ticks": [
+        3
+      ],
+      "journal_rows": 42,
+      "requests": 11,
+      "observed_listeners": [],
+      "production": "HOLD"
+    }
+  },
+  "source.zip": "f532bfce3a6a2cf5008a14587d5517cc01661f146f12621140da8dadf711b359",
+  "evidence.zip": "e9a3f4eabe8e959722e8400535e7c011e4e8d55c129f91a02709fc25bb53e089"
+}
