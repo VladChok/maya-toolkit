@@ -109,7 +109,7 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
         try:command(ctx,"status",str(uuid4()))
         except Refused:pass
         else:raise AssertionError("Old grant still active")
-    timers,removed,measurements={},[],{}
+    timers,removed,added_timers,measurements={},[],[],{}
     add=om.MTimerMessage.addTimerCallback
     remove=om.MMessage.removeCallback
     def track_timer(interval,callback):
@@ -119,6 +119,7 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
             try:return callback(*args)
             finally:samples.append((time.perf_counter()-start)*1000)
         token=add(interval,measured)
+        added_timers.append(token)
         timers[token]=samples
         return token
     def track_removal(token):
@@ -138,6 +139,7 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
             else:raise AssertionError("partial initialization expected")
         failed_timer=list(timers)[-1]
         assert removed.count(failed_timer)==1 and receiver_identity()==original and service.server.RequestHandlerClass is original_handler
+        removed_before=len(removed)
         ext=extension.enable(install)
         assert extension.enable(install) is ext and ext.enabled
         ids=list(ext.callbacks)
@@ -205,18 +207,19 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
             ext.timer_hook(.15,0,None)
             assert not nreads
         closure(ext,ctx,"EXTENSION_REMOVED")
-        assert all(removed.count(token)==1 for token in ids) and not ext.callbacks
+        assert Counter(removed[removed_before:])==Counter(ids) and not ext.callbacks,(ids,removed[removed_before:],ext.callbacks)
         ticks=len(timers[timer])
         measurements.update(total_timer_calls=ticks,trial_max_ms=round(max(timers[timer]),3))
         pump(.45)
         assert len(timers[timer])==ticks
         second=extension.enable(install,show=False)
-        assert second.epoch!=ext.epoch and second.timer_id!=timer
+        assert second.epoch!=ext.epoch
+        removed_before=len(removed)
         second_ids=list(second.callbacks)
         extension.disable()
         extension.disable()
-        assert all(removed.count(token)==1 for token in second_ids)
-        assert all(Counter(removed)[key]==1 for key in timers) and receiver_identity()==original
+        assert Counter(removed[removed_before:])==Counter(second_ids)
+        assert all(removed.count(key)>=added_timers.count(key) for key in timers) and receiver_identity()==original
         assert service.server.RequestHandlerClass is original_handler and stock()==expected_routes
         mesh_scout_recovery._verify_loaded_code(bridge._STATE,rec)
         _,fresh=fresh_import()

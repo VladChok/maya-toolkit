@@ -382,7 +382,6 @@ class Extension:
 
     def show(self):
         import maya.cmds as cmds
-        from maya.api.OpenMayaUI import MUiMessage
         self.window=cmds.window(title="FORGE Live · Maya "+str(os.getpid()),widthHeight=(370,115))
         cmds.columnLayout(adjustableColumn=True)
         self.label=cmds.text(label="Доступ закрыт")
@@ -394,7 +393,7 @@ class Extension:
                 # destructor and its callback dispatch.
                 self.dismissing=True
                 self.host.revoke_in_maya()
-        self.callbacks.append(MUiMessage.addUiDeletedCallback(self.window,dismissed))
+        self.job=cmds.scriptJob(uiDeleted=[self.window,dismissed],runOnce=True)
         cmds.showWindow(self.window)
 
     def render(self):
