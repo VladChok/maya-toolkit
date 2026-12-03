@@ -1,4 +1,4 @@
-"""Reversible private extension of an already running Receiver and Companion."""
+"""Explicit, reversible registration on an already running Receiver and Companion."""
 import hashlib
 from hmac import compare_digest
 import json
@@ -14,20 +14,86 @@ from uuid import uuid4
 import forge_installation as base
 from forge_pilot_setup import site_lock
 from .authority import ABI, LiveRead, digest, require
-from .operator import CLOSED_REASON, COHORT, TOOLS, folder_for
+from .operator import CLOSED_REASON, COHORT, TOOLS, allowed_ports, folder_for
 from .transport import PREFIX, dispatch
 from .windows import process_identity, owns_socket
+
+
+def primary_runner(root, bridge, service, profile, policy):
+    from operator_host import bootstrap
+    from runner import PinnedForge
+    from inspect import getclosurevars
+    context=bootstrap._context
+    require(type(context) is bootstrap.Context and not context.closed and context.service is service
+            and context.guard.bridge is bridge and context.guard.receiver is bridge._STATE["receiver"],"EXISTING_COMPANION_REQUIRED")
+    cfg=context.cfg
+    host_root=root.parent/"MeshScout/forge-p044"
+    require(profile==base.plain(Path.home()/"Documents/maya")==Path(cfg["profile_root"])
+            and Path(cfg["scripts_root"])==profile/"2026/scripts"
+            and Path(cfg["runtime_root"])==host_root/"p04" and Path(cfg["dependencies"])==host_root/"deps"
+            and Path(cfg["forge_config"])==host_root/"host.json"
+            and cfg["runtime_code"]==policy["companion"] and cfg["receiver_code"]==policy["receiver"]
+            and cfg["receiver_cohort"]==policy["name"] and cfg["blender_sha256"]==policy["blender"],
+            "PRIMARY_CONTRACT")
+    context.guard.full_check()
+    wrapper=service.companion.runner
+    require(getattr(wrapper,"__module__",None)==bootstrap.__name__
+            and getattr(wrapper,"__qualname__",None)=="Context.__init__.<locals>.guarded_runner","GUARDED_RUNNER")
+    closure=getclosurevars(wrapper).nonlocals
+    runner=closure.get("runner")
+    require(closure.get("guard") is context.guard and type(runner) is PinnedForge
+            and runner.config==Path(cfg["forge_config"]) and runner.config_pin==cfg["forge_config_sha256"],
+            "GUARDED_RUNNER")
+    return runner
+
+
+def trial_document():
+    import maya.cmds as cmds
+    name=cmds.file(query=True,sceneName=True)
+    if not name:
+        return False
+    path=base.plain(name)
+    return path.is_file() and path.suffix.lower() in (".ma",".mb") and path.is_relative_to(Path.home()/"Documents/FORGE-Live-Trials")
 
 
 def verified_sources(root, bridge, service):
     import maya.cmds as cmds
     from runner import PinnedForge
-    require(base.pilot_root(root) and not base.permanent_kind(root), "PRIVATE_INSTALLATION_ONLY")
+    primary=base.permanent_kind(root)=="PERMANENT_USER"
+    require(base.pilot_root(root) and (primary or not base.permanent_kind(root)), "INSTALLATION_SCOPE")
     policy = base.read(COHORT)
     record = base.site_record(root)
     require(record and set(record["bootstrap"])==set(base.PILOT_BOOT)
             and all(base.sha(root/name)==pin for name,pin in record["bootstrap"].items()),"BOOTSTRAP_PINS")
-    runner=service.companion.runner
+    profile=base.plain(Path(cmds.internalVar(userAppDir=True)))
+    if primary:
+        require(profile==base.plain(Path.home()/"Documents/maya"),"PRIMARY_PROFILE")
+        scripts, runtime=profile/"2026/scripts", root.parent/"MeshScout/forge-p044/p04"
+    else:
+        require(profile==base.plain(os.environ["MAYA_APP_DIR"]) and profile.name=="profile"
+                and profile.parent.parent==base.local_pilot().parent
+                and profile.parent.name.startswith(("FORGE-P042-compat-","FORGE-P043-native-")), "PRIVATE_PROFILE")
+        scripts, runtime=profile/"scripts",profile.parent/"runtime"
+    import adapter
+    for module,folder,group in ((bridge,scripts,"receiver"),(adapter,runtime,"companion")):
+        require(base.plain(Path(module.__file__).parent)==folder,"BRIDGE_PATH")
+        for name,pin in policy[group].items():
+            require(base.sha(folder/name)==pin,"BRIDGE_COHORT")
+            key=name.removesuffix(".py").replace("/",".").removesuffix(".__init__")
+            loaded=sys.modules.get(key)
+            if loaded is not None:
+                require(base.plain(loaded.__file__)==folder/name,"LOADED_MODULE")
+    from operator_host import config as host_policy
+    host_policy.verify_loaded_runtime({"runtime_root":str(runtime)})
+    import mesh_scout_recovery
+    require(base.plain(mesh_scout_recovery.__file__)==scripts/"mesh_scout_recovery.py","LOADED_MODULE")
+    mesh_scout_recovery._verify_loaded_code(bridge._STATE,bridge._STATE["receiver"])
+    if primary:
+        require(not cmds.about(batch=True) and trial_document(),"SAVED_TRIAL_DOCUMENT_REQUIRED")
+        runner=primary_runner(root,bridge,service,profile,policy)
+    else:
+        runner=service.companion.runner
+    require(type(runner) is PinnedForge,"DIAGNOSTIC_RUNNER")
     require(base.sha(base.plain(runner.python))==policy["python"],"BOOTSTRAP_INTERPRETER")
     # Maya 3.11 truncates st_dev on Windows. Run the original directory-ID,
     # ACL and manifest verification in the exact interpreter which bound it.
@@ -45,30 +111,19 @@ def verified_sources(root, bridge, service):
     for name,pin in manifest["files"].items():
         if name.startswith("tools/forge_live/") or name in ("tools/forge_installation.py","tools/forge_pilot_setup.py"):
             require(base.sha(release/name) == pin, "EDITION_MODULE")
-    profile = base.plain(Path(cmds.internalVar(userAppDir=True)))
-    require(profile == base.plain(os.environ["MAYA_APP_DIR"]) and profile.name == "profile"
-            and profile.parent.parent == base.local_pilot().parent
-            and profile.parent.name.startswith(("FORGE-P042-compat-","FORGE-P043-native-")), "PRIVATE_PROFILE")
     require(cmds.about(apiVersion=True) == policy["maya_api"]
             and base.sha(Path(sys.executable)) in (policy["maya"],policy["mayapy"]), "MAYA_BUILD")
-    import adapter
-    require(type(service.companion.runner) is PinnedForge, "DIAGNOSTIC_RUNNER")
-    for folder,group in ((Path(bridge.__file__).parent,"receiver"),(Path(adapter.__file__).parent,"companion")):
-        require(base.plain(folder).is_relative_to(profile.parent), "PRIVATE_BRIDGE")
-        for name,pin in policy[group].items():
-            require(base.sha(folder/name) == pin, "BRIDGE_COHORT")
-            key = name.removesuffix(".py").replace("/",".").removesuffix(".__init__")
-            mod = sys.modules.get(key)
-            if mod is not None:
-                require(Path(mod.__file__).resolve() == folder/name, "LOADED_MODULE")
-    runner = service.companion.runner
     cfg = base.read(runner.config)
     require(base.sha(runner.config) == runner.config_pin and base.sha(runner.python) == policy["python"]
             and base.sha(Path(cfg["blender"])) == cfg["blender_sha256"] == policy["blender"], "RUNNER_BUILD")
     deps=base.plain(cfg["dependencies"])
     files={p.relative_to(deps).as_posix():base.sha(p) for p in deps.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
     require(hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()==policy["pillow_tree"], "PILLOW_BUILD")
-    from PIL import Image, _imaging
+    sys.path.insert(0,str(deps))
+    try:
+        from PIL import Image, _imaging
+    finally:
+        sys.path.remove(str(deps))
     require(Path(_imaging.__file__).parent==deps/"PIL" and Path(Image.__file__).parent==deps/"PIL"
             and Image.__version__==_imaging.PILLOW_VERSION=="12.3.0"
             and Path(_imaging.__file__).name=="_imaging.cp311-win_amd64.pyd", "LOADED_PILLOW_ABI")
@@ -93,7 +148,8 @@ class Extension:
         require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
         self.root, self.bridge = base.plain(root), bridge
         self.rec = rec = bridge._STATE["receiver"]
-        self.service = service = rec._p04_companion
+        self.service = service = getattr(rec,"_p04_companion",None)
+        require(rec is not None and service is not None,"EXISTING_COMPANION_REQUIRED")
         marker,edition = verified_sources(self.root,bridge,service)
         self.epoch = str(uuid4())
         self.target = dict(**process_identity(os.getpid()),epoch=self.epoch,installation=marker["id"],
@@ -101,8 +157,8 @@ class Extension:
                            deployment=base.read(self.root/"state.json")["generation"])
         port = service.server.server_port
         self.peer = dict(target=self.target,port=port,receiver_port=rec.server.server_port)
-        require(port != self.peer["receiver_port"] and all(p not in (17556,17557,45000,50007) and owns_socket(self.target,p)
-                for p in (port,self.peer["receiver_port"])), "PRIVATE_PORTS")
+        require(allowed_ports(self.root,self.peer["receiver_port"],port)
+                and all(owns_socket(self.target,p) for p in (port,self.peer["receiver_port"])), "BRIDGE_PORTS")
         folder = base.plain(self.root/"settings/live-instances"/self.epoch)
         folder.mkdir(parents=True)
         self.folder, self.fence, self.held_pair = folder,None,None
@@ -121,7 +177,6 @@ class Extension:
                 return super().do_POST()
         self.handler=WithLive
         def tick(*args):
-            self.original_tick(*args)
             try:
                 self.tick()
             except Exception:
@@ -132,7 +187,7 @@ class Extension:
         self.enabled=True
         try:
             service.server.RequestHandlerClass=WithLive
-            bridge._tick=tick
+            self.callbacks.append(om.MTimerMessage.addTimerCallback(.15,tick))
             for event,ready in ((om.MSceneMessage.kBeforeNew,False),(om.MSceneMessage.kBeforeOpen,False),
                                 (om.MSceneMessage.kAfterNew,True),(om.MSceneMessage.kAfterOpen,True)):
                 self.callbacks.append(om.MSceneMessage.addCallback(event,lambda *_, ready=ready:self.host.replace_document(ready)))
@@ -147,7 +202,7 @@ class Extension:
     def current(self):
         return self.enabled and self.bridge._STATE["receiver"] is self.rec and self.bridge._STATE["enabled"] and (
             self.bridge._STATE["generation"]==self.target["generation"] and getattr(self.rec,"_p04_companion",None) is self.service
-            and self.service.server.RequestHandlerClass is self.handler and self.bridge._tick is self.timer_hook)
+            and self.service.server.RequestHandlerClass is self.handler and self.bridge._tick is self.original_tick)
 
     def permit(self,pair):
         folder=folder_for(self.root,pair)
@@ -160,6 +215,8 @@ class Extension:
     def confirm(self, displayed):
         with self.host.lock:
             require(threading.current_thread() is threading.main_thread() and self.fence is None and self.current(),"HOST_BUSY")
+            if base.permanent_kind(self.root):
+                require(trial_document(),"SAVED_TRIAL_DOCUMENT_REQUIRED")
             guard=site_lock(self.root)
             with_guard=False
             try:
@@ -237,7 +294,6 @@ class Extension:
                 if meta["peer"]==self.peer and not any((marker.parent/name).exists() for name in ("result.json","host-closed.json")):
                     base.write(marker.parent/"host-closed.json",dict(pair=meta["pair"],target=self.target,reason="EXTENSION_REMOVED"))
             if self.service.server.RequestHandlerClass is self.handler:self.service.server.RequestHandlerClass=self.original_handler
-            if self.bridge._tick is self.timer_hook:self.bridge._tick=self.original_tick
             while self.callbacks:
                 om.MMessage.removeCallback(self.callbacks[-1])
                 self.callbacks.pop()
@@ -252,7 +308,7 @@ def enable(root, *, show=True):
     """Called on the main thread by the approved private Bridge startup after attach."""
     global _installed
     root=base.plain(root)
-    require(base.pilot_root(root) and not base.permanent_kind(root),"PRIVATE_INSTALLATION_ONLY")
+    require(base.pilot_root(root) and base.permanent_kind(root) in (None,"PERMANENT_USER"),"INSTALLATION_SCOPE")
     with site_lock(root):
         if _installed is not None:
             require(_installed.enabled and _installed.root==root and _installed.current(),"REGISTRATION_CHANGED")

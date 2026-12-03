@@ -29,7 +29,7 @@ def load(path):
     return json.loads(Path(path).read_bytes())
 
 
-def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live_install=None):
+def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live_install=None, current_receiver=False):
     sys.path.insert(0, str(REPO/"tools"))
     from forge_installation import local_pilot, plain
     from forge_pilot_setup import private_directory
@@ -37,6 +37,12 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live
     assert hash_file(installed/"operator.json") == OPERATOR_PIN
     cfg = load(installed/"operator.json")
     assert hash_file(cfg["forge_config"]) == cfg["forge_config_sha256"]
+    contract = None
+    if current_receiver:
+        from p044_companion_contract import config_bytes
+        contract = load(REPO/"tools/forge_live/cohort.json")
+        assert cfg["runtime_code"] == dict(contract["companion"], **{"operator_host/config.py":contract["previous_companion_config"]})
+        cfg.update(receiver_code=contract["receiver"], receiver_cohort=contract["name"], blender_sha256=contract["blender"])
     configured_blender_matches = hash_file(cfg["blender"]) == cfg["blender_sha256"]
     if blender is not None:
         cfg["blender"] = str(plain(blender))
@@ -56,7 +62,7 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live
         if hash_file(Path(cfg["scripts_root"])/name) != pin:
             drift.append(name)
         raw = plain(source_files[name]).read_bytes()
-        if hashlib.sha256(raw).hexdigest() != pin:
+        if not current_receiver and hashlib.sha256(raw).hexdigest() != pin:
             raw = raw.replace(b"\r\n", b"\n")
         assert hashlib.sha256(raw).hexdigest() == pin, name
         (root/"profile/scripts"/name).write_bytes(raw)
@@ -65,7 +71,13 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live
         assert hash_file(original) == pin, name
         dest = root/"runtime"/name
         dest.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(original,dest)
+        if contract and name=="operator_host/config.py":
+            dest.write_bytes(config_bytes(original.read_bytes(),contract))
+        else:
+            shutil.copyfile(original,dest)
+    if contract:
+        assert not drift
+        cfg["runtime_code"]=contract["companion"]
     shutil.copytree(cfg["release_root"],root/"rc02")
     sys.path.insert(0,str(root/"runtime"))
     from pins import verify_release
@@ -91,7 +103,7 @@ def prepare(sources, fixture_repo, output, blender=None, dependencies=None, live
     (root/"test.glb").write_bytes(fixture)
     host = load(cfg["forge_config"])
     host.update(mesh_scout=str(root/"rc02/mesh-scout"),jobs=str(root/"forge/jobs"),
-                blender=cfg["blender"],dependencies=cfg["dependencies"])
+                blender=cfg["blender"],blender_sha256=cfg["blender_sha256"],dependencies=cfg["dependencies"])
     write(root/"host.json",host)
     write(root/"run.json",dict(python=cfg["python"],python_pin=cfg["python_sha256"],host_pin=hash_file(root/"host.json"),live_install=str(live_install) if live_install else None,
                                 drift=drift,cohort=cfg["receiver_cohort"],receiver_pins=cfg["receiver_code"],
@@ -207,29 +219,33 @@ def worker(root):
             return data
         finally:
             conn.close()
-    jid,sid=str(uuid4()),str(uuid4())
-    wire=dict(session_id=sid,job_uuid=jid,source_glb_sha256=hash_file(root/"test.glb"))
-    provenance=dict(schema="mesh-scout-review/v1",session_id=sid,engine="webglripper-1.3.2",selected_indices=[0],
-                    selected_names=["P04OwnedCube"],selected_count=1,triangles=12,texture_count=1)
-    def intake(op,body,verb="POST"):
-        return call(receiver_peer,verb,"/v1/"+op+"/"+jid,body)
     def diagnostic(op,body):
         return call(companion_peer,"POST","/v1/forge/"+op,body)
-    intake("uploads",dict(kind="glb",source_host="qa",clean_maya=True,review_provenance=provenance))
-    payload=(root/"test.glb").read_bytes()
-    assert intake("uploads",payload,"PUT")["received"]==len(payload)
-    intake("commit",dict(sha256=wire["source_glb_sha256"]))
-    until=time.monotonic()+180
-    while time.monotonic()<until:
-        check_trial()
-        bridge._STATE["timer_callback"](0.4,0,None)
-        job=intake("jobs",{})
-        if job["status"] in ("done","error"):
-            break
-        time.sleep(0.08)
-    assert job["status"]=="done",job.get("clean_reason",job["status"])
-    ready=diagnostic("status",wire)
-    assert ready["status"]=="READY"
+    def intake(jid,op,body,verb="POST"):
+        return call(receiver_peer,verb,"/v1/"+op+"/"+jid,body)
+    def fresh_import():
+        jid,sid=str(uuid4()),str(uuid4())
+        wire=dict(session_id=sid,job_uuid=jid,source_glb_sha256=hash_file(root/"test.glb"))
+        provenance=dict(schema="mesh-scout-review/v1",session_id=sid,engine="webglripper-1.3.2",selected_indices=[0],
+                        selected_names=["P04OwnedCube"],selected_count=1,triangles=12,texture_count=1)
+        intake(jid,"uploads",dict(kind="glb",source_host="qa",clean_maya=True,review_provenance=provenance))
+        payload=(root/"test.glb").read_bytes()
+        assert intake(jid,"uploads",payload,"PUT")["received"]==len(payload)
+        intake(jid,"commit",dict(sha256=wire["source_glb_sha256"]))
+        until=time.monotonic()+180
+        while time.monotonic()<until:
+            check_trial()
+            bridge._STATE["timer_callback"](0.4,0,None)
+            job=intake(jid,"jobs",{})
+            if job["status"] in ("done","error"):
+                break
+            time.sleep(0.08)
+        assert job["status"]=="done",job.get("clean_reason",job["status"])
+        ready=diagnostic("status",wire)
+        assert ready["status"]=="READY"
+        return wire,ready
+    wire,ready=fresh_import()
+    jid=wire["job_uuid"]
     assert diagnostic("inspect",dict(**wire,receipt_sha256=ready["receipt_sha256"]))["status"]=="RUNNING"
     until=time.monotonic()+935
     while time.monotonic()<until:
@@ -245,8 +261,8 @@ def worker(root):
     if cfg.get("live_install"):
         from p043_host_trial import exercise
         def stock():
-            return dict(receiver=intake("jobs",{})["status"],companion=diagnostic("status",wire)["status"])
-        integration=exercise(root,install,stock,bridge,service)
+            return dict(receiver=intake(jid,"jobs",{})["status"],companion=diagnostic("status",wire)["status"])
+        integration=exercise(root,install,stock,bridge,service,fresh_import)
     else:service.server.RequestHandlerClass=previous
     assert diagnostic("status",wire)["status"]=="PASS"
     report=dict(status="PASS",maya_api=cmds.about(apiVersion=True),addresses=2,profile="standalone private native Maya",
@@ -276,5 +292,6 @@ if __name__=="__main__":
         parser.add_argument("--blender",type=Path,help="Private portable copy matching the configured executable SHA-256")
         parser.add_argument("--dependencies",type=Path,help="Verified plain private directory containing the QA Python libraries")
         parser.add_argument("--live-install",type=Path,help="Installed private integration candidate")
+        parser.add_argument("--current-receiver",action="store_true",help="Qualify the versioned seven-file Receiver contract")
         args=parser.parse_args()
-        prepare(args.sources,args.fixture_repo.resolve(),args.output.resolve(),args.blender,args.dependencies,args.live_install)
+        prepare(args.sources,args.fixture_repo.resolve(),args.output.resolve(),args.blender,args.dependencies,args.live_install,args.current_receiver)

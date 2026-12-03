@@ -202,6 +202,8 @@ def run():
         (arena/("approve-"+pair)).touch()
         until(lambda:recovery.copy.instate(["!disabled"]))
         assert (active_folder/"reader.private.json").exists()
+        (arena/"fresh-import-active").touch()
+        until(lambda:(arena/"fresh-import-done.json").exists(),180)
         with site_lock(active_folder):
             (arena/"remove-active").touch()
             # Model the real controller mutex held across an HTTP call. Do

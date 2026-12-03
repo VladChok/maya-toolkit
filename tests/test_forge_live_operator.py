@@ -12,12 +12,25 @@ from uuid import uuid4
 TOOLS=Path(__file__).resolve().parents[1]/"tools"
 sys.path.insert(0,str(TOOLS))
 import forge_installation as base
-from forge_live.operator import Connection,folder_for,seal,unknown
+from forge_live.operator import Connection,allowed_ports,folder_for,seal,unknown
 from forge_live.extension import RegisteredAuthority
 from forge_live.authority import digest
 
 
 class LiveLifecycleTests(unittest.TestCase):
+    def test_primary_ports_and_private_ports_are_disjoint(self):
+        stage=Path.home()/"qa/FORGE-Pilot-Stage/apps/FORGE"
+        with patch("forge_installation.permanent_kind",return_value=None):
+            self.assertTrue(allowed_ports(stage,50120,50121))
+            for ports in ((17556,17557),(50120,17557),(50120,50120),(45000,50121)):
+                self.assertFalse(allowed_ports(stage,*ports))
+        with patch("forge_installation.permanent_kind",return_value="PERMANENT_USER"):
+            self.assertTrue(allowed_ports(stage,17556,17557))
+            for ports in ((17557,17556),(50120,17557),(17556,50121),(50120,50121)):
+                self.assertFalse(allowed_ports(stage,*ports))
+        with patch("forge_installation.permanent_kind",return_value="PERMANENT_E"):
+            self.assertFalse(allowed_ports(stage,17556,17557))
+
     def test_late_heartbeat_reply_cannot_republish_revoked_credentials(self):
         with TemporaryDirectory() as tmp:
             conn=Connection.__new__(Connection)
