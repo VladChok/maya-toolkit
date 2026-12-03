@@ -75,7 +75,7 @@ def powershell(script,path):
 
 
 def audit_acl(path):
-    script="""$a=Get-Acl -LiteralPath $env:FORGE_ACL_PATH
+    script="""$a=[IO.Directory]::GetAccessControl($env:FORGE_ACL_PATH)
 $me=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $rules=@($a.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])|ForEach-Object {
     @{sid=$_.IdentityReference.Value; rights=[long]$_.FileSystemRights; allow=($_.AccessControlType -eq 'Allow')}
@@ -101,7 +101,7 @@ foreach ($s in @($me.Value,'S-1-5-18','S-1-5-32-544')) {
  $rule=New-Object Security.AccessControl.FileSystemAccessRule($sid,'FullControl','ContainerInherit,ObjectInherit','None','Allow')
  $a.AddAccessRule($rule)
 }
-Set-Acl -LiteralPath $env:FORGE_ACL_PATH -AclObject $a""",path)
+[IO.Directory]::SetAccessControl($env:FORGE_ACL_PATH,$a)""",path)
     acl=audit_acl(path)
     base.check(acl['owner_trusted'] and acl['private_to_owner'],'PRIVATE_DIRECTORY_ACL')
 
