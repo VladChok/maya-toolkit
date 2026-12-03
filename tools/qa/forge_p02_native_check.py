@@ -9,6 +9,7 @@ import sys
 import time
 import tomllib
 import uuid
+import xml.etree.ElementTree as ET
 
 TOOLS=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(TOOLS),str(TOOLS.parent/'scripts')]
@@ -113,9 +114,22 @@ class Trial:
 
     def events(self):
         end=utc()
-        raw=subprocess.check_output(['powershell','-NoProfile','-File',str(TOOLS/'qa/forge_p02_events.ps1'),
-                                     '-Since',self.last_event_check,'-Until',end],timeout=25)
-        events=json.loads(raw.decode('utf-8-sig'))
+        def stamp(s):
+            return datetime.fromisoformat(s).isoformat(timespec='milliseconds').replace('+00:00','Z')
+        query=f"*[System[TimeCreated[@SystemTime >= '{stamp(self.last_event_check)}' and @SystemTime <= '{stamp(end)}']]]"
+        events=[]
+        for log in ('System','Application'):
+            raw=subprocess.check_output(['wevtutil','qe',log,'/q:'+query,'/f:xml','/e:Events','/uni:true'],timeout=25)
+            for event in ET.fromstring(raw.decode('utf-16')):
+                system=event.find('{*}System')
+                provider=system.find('{*}Provider').get('Name')
+                event_id=int(system.findtext('{*}EventID'))
+                gpu=(log=='System' and provider in ('Display','nvlddmkm','Microsoft-Windows-DxgKrnl',
+                     'Microsoft-Windows-Resource-Exhaustion-Detector') and system.findtext('{*}Level') in ('1','2','3'))
+                data=' '.join(event.itertext()).lower()
+                maya=log=='Application' and event_id in (1000,1001,1002) and ('maya.exe' in data or 'nvoglv64.dll' in data)
+                if gpu or maya:
+                    events.append(dict(log=log,provider=provider,id=event_id,record=system.findtext('{*}EventRecordID')))
         self.log('windows_events',start=self.last_event_check,end=end,events=events)
         self.last_event_check=end
         check(events==[],'GPU_OR_MAYA_EVENT')
