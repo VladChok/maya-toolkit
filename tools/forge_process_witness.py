@@ -320,7 +320,7 @@ class Witness:
                     job=job_metrics(job) if job else None)
         return all(v['alive'] for v in states)
 
-    def cleanup(self,tree):
+    def cleanup(self,tree,*,on_hold=None):
         # No orphan/foreign PID is ever adopted from a marker. The private job had
         # one authenticated worker before GO and inherits only its descendants.
         # Keep the kill-on-close handle open on ambiguity until natural exit.
@@ -334,6 +334,9 @@ class Witness:
                         host=self.host.state() if self.host else None)
         except (OSError,RuntimeError) as exc:
             self.record('cleanup_held',reason=str(exc))
+            if on_hold:
+                on_hold(tree,self,exc)
+                raise
             # A failed query is not a witness of an empty job.
             while True:
                 try:

@@ -23,7 +23,7 @@ from forge_client_builds import BASELINE, PROFILES, OLLAMA_VERSIONS, builds, ins
 from forge_t3_cases import PROMPTS
 
 BASE='054721b6c4a20f3663315f78d25ec3d9f25cea3a'
-BASE_RUNTIME_SHA='d8c3a4e06c47a9c5419f772e5bdac4263de37c4b08c9a6b7366aedc4db0724ed'
+BASE_RUNTIME_SHA='0565281721d8acd583a385896015c7a37d92a4e47e4756342de6ab29ead66785'
 WORK=Path(os.environ.get('USERPROFILE',''))/'Documents/Codex/forge-v1-owner'
 
 
@@ -41,7 +41,7 @@ def find_stage(work,override):
     return stage
 
 
-def check_runtime(root):
+def runtime_digest(root):
     package=root/'scripts/maya_toolkit/code_mode'
     paths=[p for p in package.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc']
     paths.extend(root/'scripts/maya_toolkit'/n for n in ('__init__.py','asset_paths.py'))
@@ -58,7 +58,11 @@ def check_runtime(root):
         if p.parent==root/'tools' and p.name in normalized_launchers:
             raw=raw.replace(b'\r\n',b'\n')
         hashes[p.relative_to(root).as_posix()]=hashlib.sha256(raw).hexdigest()
-    actual=hashlib.sha256(json.dumps(hashes,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(hashes,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+def check_runtime(root):
+    actual=runtime_digest(root)
     if actual!=BASE_RUNTIME_SHA:
         raise RuntimeError('Client requalification runtime differs from pinned candidate')
     return actual

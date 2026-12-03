@@ -92,7 +92,8 @@ def serve(folder):
         plans.close()
 
 
-def messages(client, plans):
+def messages(client, plans, *, definitions=None):
+    offered=DEFINITIONS if definitions is None else definitions
     while True:
         line = sys.stdin.buffer.readline(32770)
         if not line or len(line) > 32768:
@@ -111,10 +112,12 @@ def messages(client, plans):
             elif method == 'ping':
                 data = {}
             elif method == 'tools/list':
-                data = dict(tools=TOOLS)
+                data = dict(tools=list(offered.values()))
             elif method == 'tools/call':
                 try:
                     params = req['params']
+                    if params['name'] not in offered:
+                        raise Denied('CAPABILITY')
                     value = call(client, params['name'],params['arguments'],plans)
                     data = dict(isError=False,content=[dict(type='text',text=canonical(value).decode())])
                 except Exception as exc:

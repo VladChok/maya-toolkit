@@ -56,21 +56,25 @@ def spawn_worker(stage, out, log):
                             creationflags=subprocess.DETACHED_PROCESS)
 
 
-def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None, qualification_viewport=False):
+def run(stage, out, bridge_source, mode, p04_source=None, *, camera_study=None, qualification_viewport=False,
+        supervision=None):
     from forge_process_witness import Witness, process_table
     out.mkdir(parents=True, exist_ok=False)
     peers=sorted(pid for pid,(_,name) in process_table().items() if name.casefold()=='maya.exe')
     witness=Witness(out,peers)
     try:
+        if supervision:
+            supervision.check_peers(witness.peers)
         if any(Path(p.image).name.casefold()!='maya.exe' for p in witness.peers):
             raise RuntimeError('PEER_IDENTITY_CHANGED_BEFORE_PREFLIGHT')
         peer_listeners=listeners(peers)
-        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study,qualification_viewport)
+        return _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study,qualification_viewport,supervision)
     finally:
         witness.close()
 
 
-def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study=None,qualification_viewport=False):
+def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,camera_study=None,qualification_viewport=False,
+         supervision=None):
     proof = probe(stage, out / "pre-gui")
     save(out / "pre-gui.json", proof)
     v1 = mode.startswith("v1")
@@ -115,6 +119,10 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
             stage_service(p04_source, out / "p04-copy")
     if camera_study is not None:
         cfg["camera_study"] = camera_study
+    if supervision:
+        if mode!='v1-session' or camera_study or qualification_viewport:
+            raise RuntimeError('P02_OPERATOR_MODE_REQUIRED')
+        cfg['p02_controller']=supervision.controller
     if qualification_viewport:
         cfg["qualification_viewport"] = True
     save(out / "request.json", cfg)
@@ -129,6 +137,9 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
         code = ("import sys; sys.dont_write_bytecode=True; sys.path[:0]=" +
                 repr([str(runtime),str(ROOT / 'tools/qa')]) +
                 "; from forge_camera_fixture import start; start(" + repr(str(out / "request.json")) + ")")
+    if supervision:
+        code = ("import sys; sys.dont_write_bytecode=True; sys.path[:0]=" + repr([str(runtime),str(ROOT/'tools')]) +
+                "; from forge_p02_native import start; start(" + repr(str(out/'request.json')) + ")")
     (out / "bootstrap.mel").write_text("python(" + json.dumps(code) + ");\n")
     pid = tree = process = None
     samples, reason = [], None
@@ -142,8 +153,11 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
             raise RuntimeError("MAYA_PROCESS_SET_CHANGED_BEFORE_LAUNCH")
         with (out / "process.log").open("xb") as log:
             process = spawn_worker(stage, out, log)
-            tree = Tree(process, memory_limit=8 * 1024**3, process_limit=process_limit)
+            make_tree = supervision.make_tree if supervision else Tree
+            tree = make_tree(process, memory_limit=8 * 1024**3, process_limit=process_limit)
             witness.begin(tree)
+            if supervision:
+                supervision.before_go(tree,witness)
             if not witness.sample():
                 raise RuntimeError("PEER_EXIT_BEFORE_GO")
             process.stdin.write(b"CONTAINED_GO\n")
@@ -167,6 +181,8 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
                     reported_pid = json.loads((out / "GO.json").read_text())["child_pid"]
                     witness.identify_host(tree,reported_pid,stage/"bin/maya.exe")
                     pid = reported_pid
+                    if supervision:
+                        save(out/'host-identity.json',witness.host.identity())
                 if pid:
                     observed = listeners([pid])
                     samples.append(dict(t=time.monotonic(), listeners=observed))
@@ -202,7 +218,11 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
             if process and process.stdin and not process.stdin.closed:
                 process.stdin.close()
             if tree:
-                witness.cleanup(tree)
+                if reason and supervision:
+                    witness.record('cleanup_held',reason=reason)
+                    supervision.hold(tree,witness,reason)
+                else:
+                    witness.cleanup(tree, on_hold=supervision.hold if supervision else None)
         except (OSError, RuntimeError) as exc:
             reason = reason or str(exc)
         finally:
@@ -210,8 +230,11 @@ def _run(stage,out,bridge_source,mode,p04_source,peers,witness,peer_listeners,ca
                 try:
                     process.wait(timeout=2)
                 except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait(timeout=10)
+                    if supervision:
+                        reason = reason or 'OPERATOR_SUPERVISION_REQUIRED'
+                    else:
+                        process.kill()
+                        process.wait(timeout=10)
         deadline = time.monotonic() + 6
         while pid and pid in maya_pids() and time.monotonic() < deadline:
             time.sleep(.1)
