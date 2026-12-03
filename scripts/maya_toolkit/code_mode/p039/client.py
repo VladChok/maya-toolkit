@@ -16,8 +16,11 @@ class CodexClient:
     """Private Codex profile and stdio only. A finite list of app-server commands."""
     methods = ('initialize','thread/start','mcpServerStatus/list','mcpServer/tool/call')
 
-    def __init__(self, folder, entry):
-        if hashlib.sha256(CODEX.read_bytes()).hexdigest() != CODEX_SHA:
+    def __init__(self, folder, entry, *, build=(CODEX, CODEX_SHA)):
+        executable, self.binary_sha256 = build
+        with executable.open('rb') as stream:
+            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if actual != self.binary_sha256:
             raise RuntimeError('CODEX_BINARY_CHANGED')
         self.home = folder/'codex-profile'
         self.home.mkdir()
@@ -34,11 +37,11 @@ class CodexClient:
         env['CODEX_HOME'] = str(self.home)
         env['HTTP_PROXY'] = env['HTTPS_PROXY'] = 'http://127.0.0.1:1'
         env['NO_PROXY'] = 'localhost,127.0.0.1'
-        self.version = subprocess.check_output([str(CODEX),'--version'],env=env,timeout=8).decode().strip()
+        self.version = subprocess.check_output([str(executable),'--version'],env=env,timeout=8).decode().strip()
         self.inbox = queue.Queue()
         self.notifications = {}
         self.serial = 0
-        self.proc = subprocess.Popen([str(CODEX),'app-server','--listen','stdio://'],stdin=subprocess.PIPE,
+        self.proc = subprocess.Popen([str(executable),'app-server','--listen','stdio://'],stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=env,cwd=folder,creationflags=subprocess.CREATE_NO_WINDOW)
         self.worker = threading.Thread(target=self._read,daemon=True)
         self.worker.start()

@@ -75,8 +75,8 @@ def validate(stage):
     if list((stage / MODULE.parent).glob("CommandPort*.pyc")) or list(
             (stage / MODULE.parent / "__pycache__").glob("CommandPort.*.pyc")):
         raise RuntimeError("UNVERIFIED_COMMANDPORT_BYTECODE")
-    if (stage / "Python/Lib/sitecustomize.py").read_bytes() != Path(__file__).with_name(
-            "code_mode_p032b_site.py").read_bytes():
+    guard = Path(__file__).with_name("code_mode_p032b_site.py").read_bytes().replace(b"\r\n", b"\n")
+    if (stage / "Python/Lib/sitecustomize.py").read_bytes() not in (guard, guard.replace(b"\n", b"\r\n")):
         raise RuntimeError("PRIVATE_BIND_GUARD_REQUIRED")
 
 
