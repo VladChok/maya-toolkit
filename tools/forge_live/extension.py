@@ -220,6 +220,7 @@ class Extension:
         folder.mkdir(parents=True)
         self.folder, self.fence, self.held_pair = folder,None,None
         self.callbacks, self.window, self.shown = [],None,None
+        self.dismissing=False
         self.last_display=None
         self.original_handler, self.original_tick = service.server.RequestHandlerClass,bridge._tick
         require(not getattr(self.original_handler,"forge_live_extension",False), "ALREADY_REGISTERED")
@@ -270,7 +271,7 @@ class Extension:
             raise
 
     def current(self):
-        return self.enabled and self.bridge._STATE["receiver"] is self.rec and self.bridge._STATE["enabled"] and (
+        return self.enabled and not self.dismissing and self.bridge._STATE["receiver"] is self.rec and self.bridge._STATE["enabled"] and (
             self.bridge._STATE["generation"]==self.target["generation"] and getattr(self.rec,"_p04_companion",None) is self.service
             and self.service.server.RequestHandlerClass is self.handler and self.bridge._tick is self.original_tick)
 
@@ -344,7 +345,8 @@ class Extension:
         from maya.OpenMaya import MFileIO
         self.saving=True
         try:
-            target=trial_document(self.trials,MFileIO.beforeSaveFilename())
+            name=MFileIO.beforeSaveFilename()
+            target=trial_document(self.trials,name) if name else None
         except (OSError,ValueError,RuntimeError):
             target=None
         if target is None or target!=self.path:self.change_path(None)
@@ -363,6 +365,12 @@ class Extension:
     def tick(self):
         require(threading.current_thread() is threading.main_thread(),"MAIN_THREAD")
         if not self.enabled:return
+        if self.window:
+            import maya.cmds as cmds
+            if not cmds.window(self.window,exists=True):self.dismissing=True
+        if self.dismissing:
+            if _installed is self:disable()
+            return
         if not self.saving:
             if self.path_dirty and not self.open_depth:
                 self.path_dirty=False
@@ -374,6 +382,7 @@ class Extension:
 
     def show(self):
         import maya.cmds as cmds
+        from maya.api.OpenMayaUI import MUiMessage
         self.window=cmds.window(title="FORGE Live · Maya "+str(os.getpid()),widthHeight=(370,115))
         cmds.columnLayout(adjustableColumn=True)
         self.label=cmds.text(label="Доступ закрыт")
@@ -381,9 +390,11 @@ class Extension:
         cmds.button(label="Отозвать доступ",command=lambda *_:self.host.revoke_in_maya())
         def dismissed(*_):
             if self.enabled:
-                self.window=None
-                disable()
-        self.job=cmds.scriptJob(uiDeleted=[self.window,dismissed],runOnce=True)
+                # Deny immediately. Unhook on the next timer turn, outside the UI
+                # destructor and its callback dispatch.
+                self.dismissing=True
+                self.host.revoke_in_maya()
+        self.callbacks.append(MUiMessage.addUiDeletedCallback(self.window,dismissed))
         cmds.showWindow(self.window)
 
     def render(self):

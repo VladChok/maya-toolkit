@@ -201,12 +201,13 @@ def exercise(arena,install,stock,bridge,service,fresh_import):
             assert command(ctx,"submit",str(uuid4()))["state"]=="QUEUED"
             cmds.deleteUI(ext.window,window=True)
             pump(.6)
-            assert not ext.enabled and not nreads
+            assert not ext.enabled and not nreads,("UI close",ext.enabled,ext.dismissing,len(nreads))
             ext.timer_hook(.15,0,None)
             assert not nreads
         closure(ext,ctx,"EXTENSION_REMOVED")
         assert all(removed.count(token)==1 for token in ids) and not ext.callbacks
         ticks=len(timers[timer])
+        measurements.update(total_timer_calls=ticks,trial_max_ms=round(max(timers[timer]),3))
         pump(.45)
         assert len(timers[timer])==ticks
         second=extension.enable(install,show=False)
