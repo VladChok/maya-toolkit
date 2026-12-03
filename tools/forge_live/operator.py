@@ -13,6 +13,10 @@ from .windows import owns_socket,process_ended
 
 TOOLS = Path(__file__).resolve().parents[1]
 COHORT = Path(__file__).with_name("cohort.json")
+CLOSED_REASON = {"MAYA_REVOKE":"Владелец отозвал доступ", "DOCUMENT_REPLACED":"Документ сменился",
+                 "ABSOLUTE_EXPIRY":"Срок доступа истёк", "CONFIRMATION_EXPIRED":"Срок подтверждения истёк",
+                 "HEARTBEAT_LOST":"Истёк срок связи с Operator", "PANEL_DETACH":"Operator отключён",
+                 "EXTENSION_REMOVED":"Расширение отключено", "ORIGINAL_PROCESS_ENDED":"Выбранная Maya закрыта"}
 
 
 def active(root):

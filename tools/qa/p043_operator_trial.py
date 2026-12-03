@@ -27,7 +27,7 @@ sys.path[:0]=[str(edition/"tools"),str(edition/"scripts"),str(root)]
 import forge_installation as base
 from forge_live.operator import Connection,peers,detach
 from forge_live.client import Reader,send
-from forge_live.authority import Refused,ARGS
+from forge_live.authority import Refused,ARGS,digest
 from forge_client_builds import STABILITY,builds
 from maya_toolkit.code_mode.p039.client import CodexClient
 from forge_operator import Operator,overview
@@ -139,11 +139,16 @@ def run():
         report["cli_active"]=future(gates,ui.connection.folder)
         report["gui_update_rollback_disabled"]=True
         report["codex"]=future(codex,profile,cfg)
+        previous=ui.connection
         ui.stop.invoke()
         assert not cfg.exists() and not ui.pair,ui.status.get()
         window.update()
         snap(ui.window,"live-detached")
         report["detached"]=read(cfg.parent/"result.json")["reason"]
+        from forge_live.operator import wire
+        try:wire(root,previous.meta,"select",client="codex",client_hash=digest(previous.secret))
+        except Refused as exc:report["late_select_after_detach"]=str(exc)
+        assert report["late_select_after_detach"]=="FENCED"
         ui.close()
         # A separately started test controller exits without running any cleanup.
         child=subprocess.Popen([sys.executable,"-I","-B",__file__,*sys.argv[1:],"--crash"],creationflags=subprocess.CREATE_NO_WINDOW)

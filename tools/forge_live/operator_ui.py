@@ -4,7 +4,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 from forge_installation import read
-from .operator import Connection, detach, peers
+from .operator import CLOSED_REASON,Connection, detach, peers
 
 
 class LivePanel:
@@ -88,7 +88,9 @@ class LivePanel:
         elif state=="CONFIRM_IN_MAYA":self.status.set("Подтвердите в этой Maya код "+self.pair[:8])
         elif state=="UNKNOWN":self.status.set("Связь не подтверждена. Нажмите «Отключить» для сверки.")
         else:
-            self.status.set("Доступ закрыт в Maya")
+            closure=self.connection.folder/"host-closed.json"
+            reason=CLOSED_REASON.get(read(closure)["reason"]) if closure.is_file() else None
+            self.status.set("Доступ закрыт"+(" · "+reason if reason else " в Maya"))
             self.connection=self.pair=None
         if state in ("CONFIRM_IN_MAYA","READ_ONLY"):
             self.timer=self.window.after(2000,self.poll)

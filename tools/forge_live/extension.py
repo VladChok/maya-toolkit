@@ -14,7 +14,7 @@ from uuid import uuid4
 import forge_installation as base
 from forge_pilot_setup import site_lock
 from .authority import ABI, LiveRead, digest, require
-from .operator import COHORT, TOOLS, folder_for
+from .operator import CLOSED_REASON, COHORT, TOOLS, folder_for
 from .transport import PREFIX, dispatch
 from .windows import process_identity, owns_socket
 
@@ -68,6 +68,10 @@ def verified_sources(root, bridge, service):
     deps=base.plain(cfg["dependencies"])
     files={p.relative_to(deps).as_posix():base.sha(p) for p in deps.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
     require(hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()==policy["pillow_tree"], "PILLOW_BUILD")
+    from PIL import Image, _imaging
+    require(Path(_imaging.__file__).parent==deps/"PIL" and Path(Image.__file__).parent==deps/"PIL"
+            and Image.__version__==_imaging.PILLOW_VERSION=="12.3.0"
+            and Path(_imaging.__file__).name=="_imaging.cp311-win_amd64.pyd", "LOADED_PILLOW_ABI")
     return marker,edition
 
 
@@ -213,6 +217,9 @@ class Extension:
         self.shown=state["pair"]
         labels={"DISCONNECTED":"Доступ закрыт","CONFIRM_IN_MAYA":"Codex · сверьте код","READ_ONLY":"Codex · только чтение"}
         seconds=max(0,int(self.host.hard-time.monotonic())) if self.shown else 0
+        if not self.shown and self.host.closed:
+            reason=CLOSED_REASON.get(self.host.closed[-1][1])
+            if reason:labels["DISCONNECTED"]="Доступ закрыт · "+reason
         cmds.text(self.label,edit=True,label=labels[state["state"]]+("   "+self.shown[:8]+"   ·   "+str(seconds)+" с" if self.shown else ""))
         cmds.button(self.approve,edit=True,enable=state["state"]=="CONFIRM_IN_MAYA")
 
@@ -242,10 +249,13 @@ _installed = None
 def enable(root, *, show=True):
     """Called on the main thread by the approved private Bridge startup after attach."""
     global _installed
-    if _installed is not None and _installed.enabled:
-        require(_installed.root==base.plain(root) and _installed.current(),"REGISTRATION_CHANGED")
-        return _installed
-    _installed=Extension(root,show=show)
+    root=base.plain(root)
+    require(base.pilot_root(root) and not base.permanent_kind(root),"PRIVATE_INSTALLATION_ONLY")
+    with site_lock(root):
+        if _installed is not None and _installed.enabled:
+            require(_installed.root==root and _installed.current(),"REGISTRATION_CHANGED")
+            return _installed
+        _installed=Extension(root,show=show)
     return _installed
 
 
