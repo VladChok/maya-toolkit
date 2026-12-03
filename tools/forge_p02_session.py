@@ -12,7 +12,7 @@ sys.path[:0]=[str(HERE),str(HERE.parent/'scripts')]
 
 from forge_installation import PROFILE, check, edition, identity, lifecycle, plain, read, session_dir, write
 from forge_client_builds import OLLAMA_VERSIONS, builds, inspect_build
-from forge_owner import check_install, check_runtime, recover_owner_session
+from forge_owner import MAYA, check_install, check_runtime, recover_owner_session
 from forge_process_witness import Process, process_table
 from forge_t3 import capabilities
 from maya_toolkit.code_mode.v1.client import SessionClient
@@ -91,6 +91,8 @@ def view(folder):
 def launch(root,target,args):
     check(args.stage is not None,'PRIVATE_STAGE_REQUIRED')
     stage=plain(args.stage)
+    check(stage.is_dir() and not stage.is_relative_to(MAYA) and not MAYA.is_relative_to(stage),
+          'PRIVATE_MAYA_COPY_REQUIRED')
     sid=str(uuid.uuid4())
     folder=session_dir(root,sid)
     with lifecycle(root):
