@@ -1,0 +1,218 @@
+"""Isolated GUI acceptance driver. Launch via ordinary Python with --maya and --output."""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import traceback
+from pathlib import Path
+
+from .trial import TOOLS, environment
+
+
+def launch(maya, room):
+    maya = maya.resolve(strict=True)
+    if maya.stem.lower() != "maya":
+        raise ValueError("Use the Maya GUI executable")
+    room.mkdir(parents=True, exist_ok=False)
+    profile = room / "profile"
+    profile.mkdir()
+    env = environment(profile)
+    env["VI_STAMP_QA_ROOT"] = str(TOOLS)
+    env["VI_STAMP_QA_ROOM"] = str(room)
+    # No user paths are interpolated in MEL. Schedule after native views are ready.
+    init = """python("import sys, os, maya.utils; sys.path.insert(0, os.environ['VI_STAMP_QA_ROOT']); from vi_mesh_stamp.qa.gui import execute; maya.utils.executeDeferred(execute)")"""
+    process = subprocess.run(
+        [str(maya), "-noAutoloadPlugins", "-command", init], env=env, cwd=room, check=False
+    )
+    evidence = room / "gui.json"
+    if process.returncode or not evidence.exists() or json.loads(evidence.read_bytes())["status"] != "PASS":
+        return process.returncode or 1
+    ffmpeg = shutil.which("ffmpeg")
+    if ffmpeg:
+        subprocess.run(
+            [
+                ffmpeg,
+                "-nostdin",
+                "-n",
+                "-loglevel",
+                "error",
+                "-framerate",
+                "8",
+                "-i",
+                "brush-%02d.png",
+                "-vf",
+                "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+                "-pix_fmt",
+                "yuv420p",
+                "brush.mp4",
+            ],
+            cwd=room,
+            check=True,
+        )
+    return 0
+
+
+def execute():
+    from maya import cmds
+
+    room = Path(os.environ["VI_STAMP_QA_ROOM"]).resolve(strict=True)
+    if Path(cmds.internalVar(userAppDir=True)).resolve() != room / "profile" or cmds.about(batch=True):
+        raise RuntimeError("Expected isolated GUI profile")
+    result = {"checks": [], "status": "FAIL"}
+    try:
+        if cmds.about(apiVersion=True) != 20260300:
+            raise RuntimeError("Maya 2026.3 required")
+        exercise(room, result["checks"])
+        result["status"] = "PASS"
+    except Exception:  # noqa: BLE001 - preserve the native failure in the evidence file.
+        result["error"] = traceback.format_exc()
+    finally:
+        (room / "gui.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        cmds.quit(force=True, exitCode=int(result["status"] != "PASS"))
+
+
+def exercise(room, checks):
+    from maya import cmds
+    from maya.api import OpenMaya as om
+    from maya.api import OpenMayaUI as omui
+    from PySide6 import QtCore, QtGui, QtTest
+    from PySide6 import QtWidgets as W
+    from shiboken6 import wrapInstance
+
+    from .. import show
+    from .fixtures import SCENES, buckle
+    from .runtime import count, node_for, snapshot
+
+    cmds.file(
+        str(SCENES / "plane.ma"), open=True, force=True, executeScriptNodes=False, loadReferenceDepth="none"
+    )
+    pane = next(p for p in cmds.getPanel(visiblePanels=True) if cmds.getPanel(typeOf=p) == "modelPanel")
+    camera = cmds.camera()[0]
+    cmds.xform(camera, ws=True, translation=(0, 8, 8), rotation=(-45, 0, 0))
+    cmds.lookThru(pane, camera)
+    cmds.setFocus(pane)
+    view = omui.M3dView.getM3dViewFromModelPanel(pane)
+    widget = wrapInstance(int(view.widget()), W.QWidget)
+    cmds.select("Plane")
+    panel = show((buckle(),))
+    # Move the palette clear of the centre of the view.
+    available = widget.screen().availableGeometry()
+    panel.move(available.left() + 8, available.top() + 8)
+    QtTest.QTest.qWait(150)
+    assert panel.grab().save(str(room / "panel.png"))
+    panel.lock.setChecked(True)
+    QtTest.QTest.mouseClick(panel.brush_button, QtCore.Qt.LeftButton)
+    assert cmds.currentCtx() == panel.brush.context
+    original = snapshot("|Plane|PlaneShape")
+    initial = count()
+
+    def cursor(x, z):
+        px, py, visible = view.worldToView(om.MPoint(x, 0, z))
+        assert visible
+        p = QtCore.QPoint(
+            round(px * widget.width() / view.portWidth()),
+            round((view.portHeight() - 1 - py) * widget.height() / view.portHeight()),
+        )
+        QtGui.QCursor.setPos(widget.mapToGlobal(p))
+        QtTest.QTest.mouseMove(widget, p)
+        QtTest.QTest.qWait(55)
+        return p
+
+    def capture(index):
+        # Capture the real viewport including the overlaid preview.
+        point = widget.mapToGlobal(QtCore.QPoint(0, 0))
+        screen = widget.screen()
+        point -= screen.geometry().topLeft()
+        pix = screen.grabWindow(0, point.x(), point.y(), widget.width(), widget.height())
+        assert not pix.isNull() and pix.save(str(room / f"brush-{index:02}.png"))
+
+    start = cursor(-1.8, 0)
+    assert panel.brush.overlay and panel.brush.overlay.isVisible() and panel.brush.overlay.lines
+    assert count() == initial
+    capture(0)
+    QtTest.QTest.mousePress(widget, QtCore.Qt.LeftButton, pos=start)
+    assert panel.brush.armed
+    for index, x in enumerate((-1.2, -0.6, 0, 0.6, 1.2, 1.8), 1):
+        end = cursor(x, 0)
+        assert count() == initial and panel.brush.overlay.lines
+        capture(index)
+    QtTest.QTest.mouseRelease(widget, QtCore.Qt.LeftButton, pos=end)
+    QtTest.QTest.qWait(80)
+    assert count() == initial + 1 and panel.last
+    node = node_for(panel.last)
+    anchor = panel.last.placement.anchor
+    assert abs(anchor[0] - 1.8) < 0.1 and abs(anchor[1]) < 1e-4
+    capture(7)
+    checks.append("visible hover, press, drag, release at endpoint, one mesh")
+    QtTest.QTest.keyClick(widget, QtCore.Qt.Key_Escape)
+    assert cmds.currentCtx() != panel.brush.context and panel.brush.overlay is None
+    cmds.undo()
+    assert count() == initial
+    cmds.redo()
+    assert count() == initial + 1 and cmds.objExists(node)
+    checks.append("Escape, Undo and Redo")
+    before = cmds.xform(node, q=True, ws=True, matrix=True)
+    panel.fields[0].setValue(1.8)
+
+    def click_button(label):
+        button = next(b for b in panel.findChildren(W.QPushButton) if b.text() == label)
+        QtTest.QTest.mouseClick(button, QtCore.Qt.LeftButton)
+
+    click_button("Adjust Last")
+    assert count() == initial + 1 and before != cmds.xform(node, q=True, ws=True, matrix=True)
+    checks.append("Adjust Last")
+    cmds.select("Plane")
+    panel.brush_button.click()
+    point = cursor(0, 0)
+    for i in range(100):
+        QtTest.QTest.mouseClick(widget, QtCore.Qt.LeftButton, pos=point)
+        assert count() == initial + i + 2
+    QtTest.QTest.keyClick(widget, QtCore.Qt.Key_Escape)
+    assert snapshot("|Plane|PlaneShape") == original
+    checks.append("100 sequential viewport clicks and exact source preservation")
+    cmds.file(
+        str(SCENES / "offset-pivot.ma"),
+        open=True,
+        force=True,
+        executeScriptNodes=False,
+        loadReferenceDepth="none",
+    )
+    cmds.select("OffsetPivot")
+    panel.pivot.setCurrentIndex(1)
+    click_button("Replace Selected")
+    assert count() == 2 and not cmds.getAttr("OffsetPivot.visibility")
+    cmds.undo()
+    assert count() == 1 and cmds.getAttr("OffsetPivot.visibility")
+    cmds.redo()
+    assert count() == 2 and not cmds.getAttr("OffsetPivot.visibility")
+    checks.append("Replace Selected at rotate pivot, Undo and Redo")
+    second = show((buckle(),))
+    assert second is not panel and second.isVisible()
+    assert (
+        len(
+            [
+                w
+                for w in W.QApplication.topLevelWidgets()
+                if w.windowTitle() == "VI · Mesh Stamp" and w.isVisible()
+            ]
+        )
+        == 1
+    )
+    checks.append("reopen palette")
+    target = room / "gui-reopen.mb"
+    cmds.file(rename=str(target))
+    cmds.file(save=True, type="mayaBinary")
+    cmds.file(str(target), open=True, force=True, executeScriptNodes=False, loadReferenceDepth="none")
+    assert count() == 2 and not cmds.getAttr("OffsetPivot.visibility")
+    checks.append("save/reopen")
+    second.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--maya", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    raise SystemExit(launch(args.maya, args.output.resolve()))
