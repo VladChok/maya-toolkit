@@ -19,12 +19,19 @@ def launch(maya, room):
     profile = room / "profile"
     profile.mkdir()
     env = environment(profile)
+    env["MAYA_NO_HOME"] = "1"
+    env["MAYA_SKIP_BLOCK_CHECK"] = "1"
     env["VI_STAMP_QA_ROOT"] = str(TOOLS)
     env["VI_STAMP_QA_ROOM"] = str(room)
     # No user paths are interpolated in MEL. Schedule after native views are ready.
     init = """python("import sys, os, maya.utils; sys.path.insert(0, os.environ['VI_STAMP_QA_ROOT']); from vi_mesh_stamp.qa.gui import execute; maya.utils.executeDeferred(execute)")"""
     process = subprocess.run(
-        [str(maya), "-noAutoloadPlugins", "-command", init], env=env, cwd=room, check=False
+        [str(maya), "-log", str(room / "maya.log"), "-noAutoloadPlugins", "-command", init],
+        env=env,
+        cwd=room,
+        check=False,
+        stdin=subprocess.DEVNULL,
+        timeout=180,
     )
     evidence = room / "gui.json"
     if process.returncode or not evidence.exists() or json.loads(evidence.read_bytes())["status"] != "PASS":
@@ -39,11 +46,11 @@ def launch(maya, room):
                 "-loglevel",
                 "error",
                 "-framerate",
-                "8",
+                "5",
                 "-i",
                 "brush-%02d.png",
                 "-vf",
-                "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+                "pad=ceil(iw/2)*2:ceil(ih/2)*2,tpad=stop_mode=clone:stop_duration=1",
                 "-pix_fmt",
                 "yuv420p",
                 "brush.mp4",
@@ -62,6 +69,8 @@ def execute():
         raise RuntimeError("Expected isolated GUI profile")
     result = {"checks": [], "status": "FAIL"}
     try:
+        if cmds.optionVar(query="SafeModeExecUserSetupScript") != 0:
+            raise RuntimeError("User setup scripts must be disabled in the private test profile")
         if cmds.about(apiVersion=True) != 20260300:
             raise RuntimeError("Maya 2026.3 required")
         exercise(room, result["checks"])
@@ -70,7 +79,9 @@ def execute():
         result["error"] = traceback.format_exc()
     finally:
         (room / "gui.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-        cmds.quit(force=True, exitCode=int(result["status"] != "PASS"))
+        exit_code = int(result["status"] != "PASS")
+        cmds.file(modified=False)
+        cmds.quit(force=True, exitCode=exit_code)
 
 
 def exercise(room, checks):
@@ -85,22 +96,32 @@ def exercise(room, checks):
     from .fixtures import SCENES
     from .runtime import count, node_for, snapshot
 
-    cmds.file(
-        str(SCENES / "plane.ma"), open=True, force=True, executeScriptNodes=False, loadReferenceDepth="none"
-    )
+    # Work only on disposable scene copies, including when Maya prompts on exit.
+    for name in ("plane.ma", "offset-pivot.ma"):
+        shutil.copyfile(SCENES / name, room / name)
+    cmds.file(prompt=False)
+    cmds.file(str(room / "plane.ma"), open=True, force=True, executeScriptNodes=False, loadReferenceDepth="none")
     pane = next(p for p in cmds.getPanel(visiblePanels=True) if cmds.getPanel(typeOf=p) == "modelPanel")
     camera = cmds.camera()[0]
     cmds.xform(camera, ws=True, translation=(0, 8, 8), rotation=(-45, 0, 0))
     cmds.lookThru(pane, camera)
+    cmds.modelEditor(pane, edit=True, displayAppearance="smoothShaded", grid=True)
     cmds.setFocus(pane)
     view = omui.M3dView.getM3dViewFromModelPanel(pane)
     widget = wrapInstance(int(view.widget()), W.QWidget)
+    # This unselected surface both occludes part of the target and extends past it.
+    decoy = cmds.duplicate("Plane", name="OtherSurface")[0]
+    cmds.setAttr(decoy + ".translateX", 6)
+    cmds.setAttr(decoy + ".translateY", 0.25)
     cmds.select("Plane")
     panel = show()
+    widget.window().showNormal()
+    widget.window().raise_()
+    widget.window().activateWindow()
     # Move the palette clear of the centre of the view.
     available = widget.screen().availableGeometry()
     panel.move(available.left() + 8, available.top() + 8)
-    QtTest.QTest.qWait(150)
+    QtTest.QTest.qWait(300)
     icons = panel.findChildren(W.QToolButton)
     assert len(icons) == 12
     for btn in icons:
@@ -122,9 +143,14 @@ def exercise(room, checks):
             round(px * widget.width() / view.portWidth()),
             round((view.portHeight() - 1 - py) * widget.height() / view.portHeight()),
         )
-        QtGui.QCursor.setPos(widget.mapToGlobal(p))
-        QtTest.QTest.mouseMove(widget, p)
-        QtTest.QTest.qWait(55)
+        for _ in range(12):
+            QtGui.QCursor.setPos(widget.mapToGlobal(p))
+            QtTest.QTest.mouseMove(widget, p)
+            QtTest.QTest.qWait(65)
+            if cmds.getPanel(underPointer=True) == pane and widget.mapFromGlobal(QtGui.QCursor.pos()) == p:
+                break
+        else:
+            raise AssertionError(f"Cursor did not reach {pane} at {p}, active panel: {cmds.getPanel(underPointer=True)}")
         return p
 
     def capture(index):
@@ -141,7 +167,7 @@ def exercise(room, checks):
     capture(0)
     QtTest.QTest.mousePress(widget, QtCore.Qt.LeftButton, pos=start)
     assert panel.brush.armed
-    for index, x in enumerate((-1.2, -0.6, 0, 0.6, 1.2, 1.8), 1):
+    for index, x in enumerate((-1.2, -0.6, 0, 0.5, 1.0, 1.5), 1):
         end = cursor(x, 0)
         assert count() == initial and panel.brush.overlay.lines
         capture(index)
@@ -150,7 +176,9 @@ def exercise(room, checks):
     assert count() == initial + 1 and panel.last
     node = node_for(panel.last)
     anchor = panel.last.placement.anchor
-    assert abs(anchor[0] - 1.8) < 0.1 and abs(anchor[1]) < 1e-4
+    assert abs(anchor[0] - 1.5) < 0.1 and abs(anchor[1]) < 1e-4, anchor
+    cursor(-1.8, 0)
+    cmds.refresh(force=True)
     capture(7)
     checks.append("visible hover, press, drag, release at endpoint, one mesh")
     QtTest.QTest.keyClick(widget, QtCore.Qt.Key_Escape)
@@ -172,6 +200,18 @@ def exercise(room, checks):
     checks.append("Adjust Last")
     cmds.select("Plane")
     panel.brush_button.click()
+    start = cursor(2.4, 0)
+    placement = panel.brush.sample(widget.mapToGlobal(start))[0]
+    assert abs(placement.anchor[0] - 2.4) < 0.1 and abs(placement.anchor[1]) < 1e-4
+    QtTest.QTest.mousePress(widget, QtCore.Qt.LeftButton, pos=start)
+    miss = cursor(4.3, 0)
+    assert panel.brush.armed and not panel.brush.overlay.isVisible()
+    QtTest.QTest.mouseRelease(widget, QtCore.Qt.LeftButton, pos=miss)
+    assert not panel.brush.armed and count() == initial + 1
+    QtTest.QTest.keyClick(widget, QtCore.Qt.Key_Escape)
+    checks.append("selected target under occluder, hidden preview and cancelled release on other surface")
+    cmds.select("Plane")
+    panel.brush_button.click()
     point = cursor(0, 0)
     for i in range(100):
         QtTest.QTest.mouseClick(widget, QtCore.Qt.LeftButton, pos=point)
@@ -180,7 +220,7 @@ def exercise(room, checks):
     assert snapshot("|Plane|PlaneShape") == original
     checks.append("100 sequential viewport clicks and exact source preservation")
     cmds.file(
-        str(SCENES / "offset-pivot.ma"),
+        str(room / "offset-pivot.ma"),
         open=True,
         force=True,
         executeScriptNodes=False,

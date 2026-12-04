@@ -184,10 +184,11 @@ def mesh_attributes(preset):
         edge_ids = " ".join(map(str, loop))
         uv_ids = " ".join(map(str, uv))
         faces.append(f"f {len(loop)} {edge_ids} mu 0 {len(uv)} {uv_ids}")
+    face_range = "0" if len(faces) == 1 else f"0:{len(faces) - 1}"
     return [
         array("vt", "float3", preset.points),
         f'setAttr -s {len(edges)} ".ed[0:{len(edges) - 1}]" {flat(edges)};',
         'setAttr ".uvst[0].uvsn" -type "string" "map1";',
         array("uvst[0].uvsp", "float2", preset.uvs),
-        f'setAttr -s {len(faces)} ".fc[0:{len(faces) - 1}]" -type "polyFaces" ' + "\n".join(faces) + ";",
+        f'setAttr -s {len(faces)} ".fc[{face_range}]" -type "polyFaces" ' + "\n".join(faces) + ";",
     ]

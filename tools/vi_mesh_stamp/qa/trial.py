@@ -14,6 +14,16 @@ TOOLS = HERE.parents[2]
 
 
 def environment(profile):
+    # Fresh Maya profiles otherwise enable both MEL and Python userSetup at first launch.
+    prefs = profile / "2026" / "prefs"
+    prefs.mkdir(parents=True)
+    (prefs / "userPrefs.mel").write_text(
+        '//Maya Preference 2026 (Release 1)\noptionVar -version 3;\n'
+        'optionVar -category "Security" -iv "SafeModeExecUserSetupScript" 0;\n',
+        encoding="ascii",
+    )
+    project = profile / "project"
+    project.mkdir()
     env = {
         k: v
         for k, v in os.environ.items()
@@ -21,6 +31,7 @@ def environment(profile):
     }
     env.update(
         MAYA_APP_DIR=str(profile),
+        MAYA_PROJECT=str(project),
         MAYA_SKIP_USERSETUP_PY="1",
         PYTHONNOUSERSITE="1",
         PYTHONDONTWRITEBYTECODE="1",

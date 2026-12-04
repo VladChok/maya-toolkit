@@ -5,10 +5,10 @@ from dataclasses import dataclass
 from dataclasses import replace as with_fields
 from uuid import uuid4
 
-from maya import cmds, mel
+from maya import cmds
 from maya.api import OpenMaya as om
 
-from .geometry import AXES, frame, matrix, mesh_attributes, oriented_box, principal_axes
+from .geometry import AXES, frame, matrix, oriented_box, principal_axes
 
 
 def dag(name):
@@ -48,10 +48,25 @@ def set_matrix(node, m):
 def create(preset, placement):
     node = cmds.createNode("transform", name="viStamp#", skipSelect=True)
     node = cmds.ls(node, long=True)[0]
-    cmds.createNode("mesh", name=node.split("|")[-1] + "Shape", parent=node, skipSelect=True)
-    full_shape = cmds.listRelatives(node, shapes=True, fullPath=True)[0]
-    for statement in mesh_attributes(preset):
-        mel.eval(statement.replace('".', '"' + full_shape + ".", 1))
+    # The undoable transform owns the complete mesh, including its UV and edge data.
+    mesh = om.MFnMesh()
+    counts = [len(face) for face in preset.faces]
+    mesh.create(
+        [om.MPoint(*p) for p in preset.points],
+        counts,
+        [v for face in preset.faces for v in face],
+        parent=dag(node).node(),
+    )
+    u, v = zip(*preset.uvs)
+    mesh.setUVs(u, v)
+    mesh.assignUVs(counts, [i for face in preset.uv_faces for i in face])
+    mesh.setEdgeSmoothings(
+        list(range(mesh.numEdges)),
+        [tuple(sorted(mesh.getEdgeVertices(i))) in preset.smooth_edges for i in range(mesh.numEdges)],
+    )
+    mesh.cleanupEdgeSmoothing()
+    mesh.updateSurface()
+    full_shape = mesh.fullPathName()
     cmds.addAttr(node, longName="viMeshStampP02", attributeType="bool", defaultValue=True)
     cmds.sets(full_shape, edit=True, forceElement="initialShadingGroup")
     set_matrix(node, placement)

@@ -60,10 +60,10 @@ class Panel(W.QDialog):
             btn.setToolTip(preset.label)
             btn.setAccessibleName(preset.label)
             btn.setCheckable(True)
-            buttons.addButton(btn)
+            buttons.addButton(btn, i)
             btn.setChecked(i == 0)
-            btn.clicked.connect(lambda checked, p=preset: self.active(p))
             grid.addWidget(btn, i // 4, i % 4)
+        buttons.idClicked.connect(lambda index: self.active(presets[index]))
         form = W.QFormLayout()
         layout.addLayout(form)
         self.fields = []

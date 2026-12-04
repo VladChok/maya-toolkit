@@ -28,9 +28,17 @@ class Overlay(QtWidgets.QWidget):
     """Transient wire preview, transparent to pointer events."""
 
     def __init__(self, parent):
-        super().__init__(parent)
+        flags = (
+            QtCore.Qt.Tool
+            | QtCore.Qt.FramelessWindowHint
+            | QtCore.Qt.WindowTransparentForInput
+            | QtCore.Qt.WindowDoesNotAcceptFocus
+            | QtCore.Qt.NoDropShadowWindowHint
+        )
+        super().__init__(parent, flags)
+        self.setAttribute(QtCore.Qt.WA_TranslucentBackground)
+        self.setAttribute(QtCore.Qt.WA_ShowWithoutActivating)
         self.setAttribute(QtCore.Qt.WA_TransparentForMouseEvents)
-        self.setAttribute(QtCore.Qt.WA_NoSystemBackground)
         self.lines = []
 
     def paintEvent(self, event):
@@ -53,6 +61,7 @@ class Brush(QtCore.QObject):
         self.targets = None
         self.armed = False
         self.previous = None
+        self.event_position = None
 
     def start(self, selected_only):
         self.stop()
@@ -86,6 +95,8 @@ class Brush(QtCore.QObject):
         if event.type() == QtCore.QEvent.KeyPress and event.key() == QtCore.Qt.Key_Escape:
             self.stop()
             return True
+        if event.type() in (QtCore.QEvent.MouseButtonPress, QtCore.QEvent.MouseButtonRelease):
+            self.event_position = event.globalPosition().toPoint()
         return False
 
     def finalize(self, *_):
@@ -116,13 +127,13 @@ class Brush(QtCore.QObject):
         self.context = None
         self.finalize()
 
-    def sample(self):
+    def sample(self, event_position=None):
         panel = cmds.getPanel(underPointer=True)
         if not panel or cmds.getPanel(typeOf=panel) != "modelPanel" or self.targets is None:
             return None
         view = omui.M3dView.getM3dViewFromModelPanel(panel)
         widget = wrapInstance(int(view.widget()), QtWidgets.QWidget)
-        pos = widget.mapFromGlobal(QtGui.QCursor.pos())
+        pos = widget.mapFromGlobal(QtGui.QCursor.pos() if event_position is None else event_position)
         if not widget.rect().contains(pos):
             return None
         sx = view.portWidth() / max(1, widget.width())
@@ -155,7 +166,7 @@ class Brush(QtCore.QObject):
             if self.overlay is None or not isValid(self.overlay) or self.overlay.parentWidget() != widget:
                 self.clear_overlay()
                 self.overlay = Overlay(widget)
-            self.overlay.setGeometry(widget.rect())
+            self.overlay.setGeometry(QtCore.QRect(widget.mapToGlobal(QtCore.QPoint(0, 0)), widget.size()))
             preset = self.panel.preset
             m = placement.matrix(preset, self.panel.settings())
             projected = [view.worldToView(om.MPoint(*transform(p, m))) for p in preset.points]
@@ -169,18 +180,17 @@ class Brush(QtCore.QObject):
                 if projected[a][2] and projected[b][2]
             ]
             self.overlay.show()
-            self.overlay.raise_()
             self.overlay.update()
         except (ValueError, RuntimeError) as exc:
             self.stop()
             cmds.warning(str(exc))
 
     def press(self, *_):
-        self.armed = cmds.draggerContext(self.context, q=True, button=True) == 1 and self.sample() is not None
+        self.armed = cmds.draggerContext(self.context, q=True, button=True) == 1 and self.sample(self.event_position) is not None
 
     def release(self, *_):
         armed, self.armed = self.armed, False
         if armed:
-            sample = self.sample()
+            sample = self.sample(self.event_position)
             if sample:
                 self.panel.last = scene.stamp(self.panel.preset, self.panel.settings(), sample[0])
