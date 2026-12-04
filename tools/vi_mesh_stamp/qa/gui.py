@@ -24,7 +24,7 @@ def launch(maya, room):
     env["VI_STAMP_QA_ROOT"] = str(TOOLS)
     env["VI_STAMP_QA_ROOM"] = str(room)
     # No user paths are interpolated in MEL. Schedule after native views are ready.
-    init = """python("import sys, os, maya.utils; sys.path.insert(0, os.environ['VI_STAMP_QA_ROOT']); from vi_mesh_stamp.qa.gui import execute; maya.utils.executeDeferred(execute)")"""
+    init = """python("import sys, os; sys.path.insert(0, os.environ['VI_STAMP_QA_ROOT']); from vi_mesh_stamp.qa.gui import after_startup; after_startup()")"""
     process = subprocess.run(
         [str(maya), "-log", str(room / "maya.log"), "-noAutoloadPlugins", "-command", init],
         env=env,
@@ -59,6 +59,14 @@ def launch(maya, room):
             check=True,
         )
     return 0
+
+
+def after_startup():
+    from maya import cmds
+    from PySide6 import QtCore
+
+    # Let Maya finish first-run UI and undo initialization before opening the fixture.
+    cmds.evalDeferred(lambda: QtCore.QTimer.singleShot(2000, execute), lowestPriority=True)
 
 
 def execute():
@@ -185,8 +193,10 @@ def exercise(room, checks):
     cmds.refresh(force=True)
     capture(7)
     checks.append("visible hover, press, drag, release at endpoint, one mesh")
+    assert not cmds.undoInfo(q=True, undoQueueEmpty=True), "Stamp missing from Undo queue before Escape"
     QtTest.QTest.keyClick(widget, QtCore.Qt.Key_Escape)
     assert cmds.currentCtx() != panel.brush.context and panel.brush.overlay is None
+    assert not cmds.undoInfo(q=True, undoQueueEmpty=True), "Undo queue cleared on Escape"
     cmds.undo()
     assert count() == initial
     cmds.redo()
