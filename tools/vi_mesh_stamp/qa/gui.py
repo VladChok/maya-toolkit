@@ -147,10 +147,14 @@ def exercise(room, checks):
             QtGui.QCursor.setPos(widget.mapToGlobal(p))
             QtTest.QTest.mouseMove(widget, p)
             QtTest.QTest.qWait(65)
-            if cmds.getPanel(underPointer=True) == pane and widget.mapFromGlobal(QtGui.QCursor.pos()) == p:
+            observed = widget.mapFromGlobal(QtGui.QCursor.pos())
+            if cmds.getPanel(underPointer=True) == pane and (observed - p).manhattanLength() <= 2:
                 break
         else:
-            raise AssertionError(f"Cursor did not reach {pane} at {p}, active panel: {cmds.getPanel(underPointer=True)}")
+            raise AssertionError(
+                f"Cursor requested at {p} in {pane}, observed at {observed} "
+                f"in {cmds.getPanel(underPointer=True)} (device pixel ratio {widget.devicePixelRatioF()})"
+            )
         return p
 
     def capture(index):
