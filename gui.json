@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "twelve P01 previews and exclusive active preset",
+    "visible hover, press, drag, release at endpoint, one mesh",
+    "Escape, Undo and Redo",
+    "Adjust Last",
+    "selected target under occluder, hidden preview and cancelled release on other surface",
+    "100 sequential viewport clicks and exact source preservation",
+    "Replace Selected at rotate pivot, Undo and Redo",
+    "reopen palette",
+    "save/reopen"
+  ],
+  "status": "PASS"
+}

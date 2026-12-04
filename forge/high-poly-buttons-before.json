@@ -1,0 +1,123 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "high-poly-buttons.ma",
+  "maya_api": 20260300,
+  "status": "PASS",
+  "mesh_instances": 2,
+  "parts": 2,
+  "triangles": 2112,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|ButtonA|ButtonAShape",
+      "part": "|ButtonA",
+      "vertices": 530,
+      "faces": 576,
+      "triangles": 1056,
+      "face_sizes": {
+        "3": 96,
+        "4": 480
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 2208,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 576
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|ButtonB|ButtonBShape",
+      "part": "|ButtonB",
+      "vertices": 530,
+      "faces": 576,
+      "triangles": 1056,
+      "face_sizes": {
+        "3": 96,
+        "4": 480
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 2208,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        0.9131794542702809,
+        0.35053675002762896,
+        -0.20791169081775937,
+        0.0,
+        0.038646582056886425,
+        0.4333647250681161,
+        0.9003896138683278,
+        0.0,
+        0.4057212417337208,
+        -0.8302523724426831,
+        0.38219271586379544,
+        0.0,
+        2.6,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 576
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    }
+  ]
+}

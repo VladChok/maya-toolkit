@@ -1,0 +1,321 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "scaled-after.mb",
+  "maya_api": 20260300,
+  "status": "WARN",
+  "mesh_instances": 5,
+  "parts": 5,
+  "triangles": 208,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|Mirrored|MirroredShape",
+      "part": "|Mirrored",
+      "vertices": 16,
+      "faces": 16,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 64,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        -0.7518776340826482,
+        0.46982528992434314,
+        0.9507598121049217,
+        0.0,
+        0.3883745359593143,
+        0.44936297106847006,
+        0.08507725930531981,
+        0.0,
+        1.0426360159408243,
+        -1.1663577403577445,
+        1.400899625158998,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.3,
+        0.6,
+        2.1
+      ],
+      "world_determinant": -1.6380000000000003,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "MIRRORED_TRANSFORM",
+          "count": 1,
+          "advice": "Проверьте ориентацию при экспорте."
+        },
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|Stretched|StretchedShape",
+      "part": "|Stretched",
+      "vertices": 16,
+      "faces": 16,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 64,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7,
+        0.0,
+        6.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.4,
+        2.0,
+        0.7
+      ],
+      "world_determinant": 1.9599999999999997,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp1|polySurfaceShape1",
+      "part": "|viStamp1",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0307783756488234,
+        -0.7926451703375654,
+        -0.5188540972521131,
+        0.0,
+        -0.2761962333305665,
+        0.4820091973371163,
+        -1.2850613893415508,
+        0.0,
+        0.7249658004573869,
+        0.838810879327811,
+        0.15881088403659727,
+        0.0,
+        -0.8004700645169294,
+        0.8901882182716803,
+        -2.020932673084895,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.4,
+        1.4000000000000001,
+        1.1200000000000003
+      ],
+      "world_determinant": 2.195200000000001,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp2|polySurfaceShape2",
+      "part": "|viStamp2",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        -2.5062587802754943,
+        1.5660842997478113,
+        3.1691993736830746,
+        0.0,
+        -2.8435528837403403,
+        3.180975781921737,
+        -3.8206354931611317,
+        0.0,
+        -0.8224402264770351,
+        -0.951592211840228,
+        -0.18016361509973597,
+        0.0,
+        0.06990741925054801,
+        0.08088533800641937,
+        0.015313907283477595,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        4.333333333333335,
+        5.7272729548541,
+        1.2705882857827628
+      ],
+      "world_determinant": 31.533692345644894,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp3|polySurfaceShape3",
+      "part": "|viStamp3",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        4.666666666666667,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.909090984951366,
+        0.0,
+        0.0,
+        4.235294285942526,
+        0.0,
+        0.0,
+        6.0,
+        -0.36000001430511475,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        4.666666666666667,
+        1.909090984951366,
+        4.235294285942526
+      ],
+      "world_determinant": 37.73262331957491,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    }
+  ]
+}

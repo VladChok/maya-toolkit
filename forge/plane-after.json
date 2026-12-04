@@ -1,0 +1,5972 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "plane-after.mb",
+  "maya_api": 20260300,
+  "status": "WARN",
+  "mesh_instances": 102,
+  "parts": 102,
+  "triangles": 4014,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|Plane|PlaneShape",
+      "part": "|Plane",
+      "vertices": 4,
+      "faces": 1,
+      "triangles": 2,
+      "face_sizes": {
+        "4": 1
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 4,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 1
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp100|polySurfaceShape100",
+      "part": "|viStamp100",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp101|polySurfaceShape101",
+      "part": "|viStamp101",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp10|polySurfaceShape10",
+      "part": "|viStamp10",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp11|polySurfaceShape11",
+      "part": "|viStamp11",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp12|polySurfaceShape12",
+      "part": "|viStamp12",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp13|polySurfaceShape13",
+      "part": "|viStamp13",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp14|polySurfaceShape14",
+      "part": "|viStamp14",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp15|polySurfaceShape15",
+      "part": "|viStamp15",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp16|polySurfaceShape16",
+      "part": "|viStamp16",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp17|polySurfaceShape17",
+      "part": "|viStamp17",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp18|polySurfaceShape18",
+      "part": "|viStamp18",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp19|polySurfaceShape19",
+      "part": "|viStamp19",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp1|polySurfaceShape1",
+      "part": "|viStamp1",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.3522961568046956,
+        0.0,
+        -0.36234666314352904,
+        0.0,
+        -0.36234666314352904,
+        0.0,
+        -1.3522961568046956,
+        0.0,
+        0.0,
+        1.1199999999999999,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        -0.03,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.4,
+        1.4,
+        1.1199999999999999
+      ],
+      "world_determinant": 2.1952,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp20|polySurfaceShape20",
+      "part": "|viStamp20",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp21|polySurfaceShape21",
+      "part": "|viStamp21",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp22|polySurfaceShape22",
+      "part": "|viStamp22",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp23|polySurfaceShape23",
+      "part": "|viStamp23",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp24|polySurfaceShape24",
+      "part": "|viStamp24",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp25|polySurfaceShape25",
+      "part": "|viStamp25",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp26|polySurfaceShape26",
+      "part": "|viStamp26",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp27|polySurfaceShape27",
+      "part": "|viStamp27",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp28|polySurfaceShape28",
+      "part": "|viStamp28",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp29|polySurfaceShape29",
+      "part": "|viStamp29",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp2|polySurfaceShape2",
+      "part": "|viStamp2",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp30|polySurfaceShape30",
+      "part": "|viStamp30",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp31|polySurfaceShape31",
+      "part": "|viStamp31",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp32|polySurfaceShape32",
+      "part": "|viStamp32",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp33|polySurfaceShape33",
+      "part": "|viStamp33",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp34|polySurfaceShape34",
+      "part": "|viStamp34",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp35|polySurfaceShape35",
+      "part": "|viStamp35",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp36|polySurfaceShape36",
+      "part": "|viStamp36",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp37|polySurfaceShape37",
+      "part": "|viStamp37",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp38|polySurfaceShape38",
+      "part": "|viStamp38",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp39|polySurfaceShape39",
+      "part": "|viStamp39",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp3|polySurfaceShape3",
+      "part": "|viStamp3",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp40|polySurfaceShape40",
+      "part": "|viStamp40",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp41|polySurfaceShape41",
+      "part": "|viStamp41",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp42|polySurfaceShape42",
+      "part": "|viStamp42",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp43|polySurfaceShape43",
+      "part": "|viStamp43",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp44|polySurfaceShape44",
+      "part": "|viStamp44",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp45|polySurfaceShape45",
+      "part": "|viStamp45",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp46|polySurfaceShape46",
+      "part": "|viStamp46",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp47|polySurfaceShape47",
+      "part": "|viStamp47",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp48|polySurfaceShape48",
+      "part": "|viStamp48",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp49|polySurfaceShape49",
+      "part": "|viStamp49",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp4|polySurfaceShape4",
+      "part": "|viStamp4",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp50|polySurfaceShape50",
+      "part": "|viStamp50",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp51|polySurfaceShape51",
+      "part": "|viStamp51",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp52|polySurfaceShape52",
+      "part": "|viStamp52",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp53|polySurfaceShape53",
+      "part": "|viStamp53",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp54|polySurfaceShape54",
+      "part": "|viStamp54",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp55|polySurfaceShape55",
+      "part": "|viStamp55",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp56|polySurfaceShape56",
+      "part": "|viStamp56",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp57|polySurfaceShape57",
+      "part": "|viStamp57",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp58|polySurfaceShape58",
+      "part": "|viStamp58",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp59|polySurfaceShape59",
+      "part": "|viStamp59",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp5|polySurfaceShape5",
+      "part": "|viStamp5",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp60|polySurfaceShape60",
+      "part": "|viStamp60",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp61|polySurfaceShape61",
+      "part": "|viStamp61",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp62|polySurfaceShape62",
+      "part": "|viStamp62",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp63|polySurfaceShape63",
+      "part": "|viStamp63",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp64|polySurfaceShape64",
+      "part": "|viStamp64",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp65|polySurfaceShape65",
+      "part": "|viStamp65",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp66|polySurfaceShape66",
+      "part": "|viStamp66",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp67|polySurfaceShape67",
+      "part": "|viStamp67",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp68|polySurfaceShape68",
+      "part": "|viStamp68",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp69|polySurfaceShape69",
+      "part": "|viStamp69",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp6|polySurfaceShape6",
+      "part": "|viStamp6",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp70|polySurfaceShape70",
+      "part": "|viStamp70",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp71|polySurfaceShape71",
+      "part": "|viStamp71",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp72|polySurfaceShape72",
+      "part": "|viStamp72",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp73|polySurfaceShape73",
+      "part": "|viStamp73",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp74|polySurfaceShape74",
+      "part": "|viStamp74",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp75|polySurfaceShape75",
+      "part": "|viStamp75",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp76|polySurfaceShape76",
+      "part": "|viStamp76",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp77|polySurfaceShape77",
+      "part": "|viStamp77",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp78|polySurfaceShape78",
+      "part": "|viStamp78",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp79|polySurfaceShape79",
+      "part": "|viStamp79",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp7|polySurfaceShape7",
+      "part": "|viStamp7",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp80|polySurfaceShape80",
+      "part": "|viStamp80",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp81|polySurfaceShape81",
+      "part": "|viStamp81",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp82|polySurfaceShape82",
+      "part": "|viStamp82",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp83|polySurfaceShape83",
+      "part": "|viStamp83",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp84|polySurfaceShape84",
+      "part": "|viStamp84",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp85|polySurfaceShape85",
+      "part": "|viStamp85",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp86|polySurfaceShape86",
+      "part": "|viStamp86",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp87|polySurfaceShape87",
+      "part": "|viStamp87",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp88|polySurfaceShape88",
+      "part": "|viStamp88",
+      "vertices": 12,
+      "faces": 8,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 6,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 36,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 8
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp89|polySurfaceShape89",
+      "part": "|viStamp89",
+      "vertices": 16,
+      "faces": 10,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 8,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp8|polySurfaceShape8",
+      "part": "|viStamp8",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp90|polySurfaceShape90",
+      "part": "|viStamp90",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp91|polySurfaceShape91",
+      "part": "|viStamp91",
+      "vertices": 12,
+      "faces": 10,
+      "triangles": 20,
+      "face_sizes": {
+        "4": 10
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 40,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 10
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp92|polySurfaceShape92",
+      "part": "|viStamp92",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp93|polySurfaceShape93",
+      "part": "|viStamp93",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp94|polySurfaceShape94",
+      "part": "|viStamp94",
+      "vertices": 48,
+      "faces": 48,
+      "triangles": 96,
+      "face_sizes": {
+        "4": 48
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 192,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 48
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp95|polySurfaceShape95",
+      "part": "|viStamp95",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp96|polySurfaceShape96",
+      "part": "|viStamp96",
+      "vertices": 16,
+      "faces": 14,
+      "triangles": 28,
+      "face_sizes": {
+        "4": 14
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 56,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp97|polySurfaceShape97",
+      "part": "|viStamp97",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp98|polySurfaceShape98",
+      "part": "|viStamp98",
+      "vertices": 18,
+      "faces": 14,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 12,
+        "6": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 60,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 14
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp99|polySurfaceShape99",
+      "part": "|viStamp99",
+      "vertices": 24,
+      "faces": 18,
+      "triangles": 44,
+      "face_sizes": {
+        "4": 16,
+        "8": 2
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 80,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NGON",
+          "count": 2,
+          "advice": "Проверьте триангуляцию перед экспортом."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp9|polySurfaceShape9",
+      "part": "|viStamp9",
+      "vertices": 24,
+      "faces": 24,
+      "triangles": 48,
+      "face_sizes": {
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 96,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    }
+  ]
+}

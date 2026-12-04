@@ -1,0 +1,54 @@
+{
+  "tested_commit": "f9f2eb92d8e25dfac5ec4e511dfab7e90ef4d887",
+  "maya_api": 20260300,
+  "maya_build": "26.3.0.3310",
+  "os": "Windows 10 Pro (build 19045)",
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "viewport": "OpenGL 4.6",
+  "driver": "610.88",
+  "visible_ram_GiB": 61.61,
+  "method": "One target DAG path per fixture in mayapy. First call and 100 subsequent ray hits. Wall time in milliseconds including hit normal computation. Not GUI frame timing.",
+  "scenes": {
+    "combined-shells.ma": {
+      "cold": 0.1116,
+      "median": 0.0048,
+      "p95": 0.0128
+    },
+    "curved-cloth.ma": {
+      "cold": 0.048,
+      "median": 0.0053,
+      "p95": 0.0054
+    },
+    "high-poly-buttons.ma": {
+      "cold": 0.1798,
+      "median": 0.0069,
+      "p95": 0.0072
+    },
+    "incline.ma": {
+      "cold": 0.0295,
+      "median": 0.0046,
+      "p95": 0.0049
+    },
+    "offset-pivot.ma": {
+      "cold": 0.0324,
+      "median": 0.005,
+      "p95": 0.0052
+    },
+    "oriented-buckles.ma": {
+      "cold": 0.0375,
+      "median": 0.0049,
+      "p95": 0.0051
+    },
+    "plane.ma": {
+      "cold": 0.0273,
+      "median": 0.0046,
+      "p95": 0.0047
+    },
+    "scaled.ma": {
+      "cold": 0.041,
+      "median": 0.0051,
+      "p95": 0.0053
+    }
+  }
+}
