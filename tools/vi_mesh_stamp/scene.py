@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 from dataclasses import dataclass
+from dataclasses import replace as with_fields
 from uuid import uuid4
 
 from maya import cmds, mel
@@ -51,14 +52,28 @@ def create(preset, placement):
     full_shape = cmds.listRelatives(node, shapes=True, fullPath=True)[0]
     for statement in mesh_attributes(preset):
         mel.eval(statement.replace('".', '"' + full_shape + ".", 1))
+    cmds.addAttr(node, longName="viMeshStampP02", attributeType="bool", defaultValue=True)
     cmds.sets(full_shape, edit=True, forceElement="initialShadingGroup")
     set_matrix(node, placement)
     return node
 
 
+def eligible(path):
+    name = path.fullPathName()
+    node = name.rsplit("|", 1)[0]
+    if any(cmds.attributeQuery(tag, node=node, exists=True) for tag in ("viMeshStampP01", "viMeshStampP02")):
+        return False
+    return not path.isTemplated() and not any(
+        cmds.getAttr(n + ".overrideEnabled") and cmds.getAttr(n + ".overrideDisplayType") != 0
+        for n in (name, node)
+    )
+
+
 class Targets:
     def __init__(self, paths):
-        self.paths = [(path, om.MFnMesh(path), om.MFnMesh.autoUniformGridParams()) for path in paths]
+        self.paths = [
+            (path, om.MFnMesh(path), om.MFnMesh.autoUniformGridParams()) for path in paths if eligible(path)
+        ]
 
     def hit(self, origin, direction, allowed=None):
         """Choose nearest hit in world space even under mirrored, scaled parents."""
@@ -71,8 +86,8 @@ class Targets:
             ):
                 continue
             result = fn.closestIntersection(
-                om.MFloatPoint(origin),
-                om.MFloatVector(direction),
+                om.MFloatPoint(origin.x, origin.y, origin.z),
+                om.MFloatVector(direction.x, direction.y, direction.z),
                 om.MSpace.kWorld,
                 closest[0] if closest else 1e10,
                 False,
@@ -114,9 +129,16 @@ class Placement:
     axes: tuple
     anchor: tuple
     fit: tuple = None
+    pivot: bool = False
 
     def matrix(self, preset, settings):
-        return matrix(preset, self.axes, self.anchor, settings, self.fit)
+        unit_cm = om.MDistance(1.0, om.MDistance.uiUnit()).asCentimeters()
+        internal = with_fields(
+            settings,
+            depth=settings.depth * unit_cm,
+            size=settings.size if self.fit else settings.size * unit_cm,
+        )
+        return matrix(preset, self.axes, self.anchor, internal, self.fit, self.pivot)
 
 
 @dataclass
@@ -143,7 +165,8 @@ def replace(preset, settings, pivot=False, axis="Auto", flip=False):
     node, path = selection_target()
     attr = node + ".visibility"
     if (
-        dag(node).isInstanced()
+        not eligible(path)
+        or dag(node).isInstanced()
         or not path.isVisible()
         or not cmds.getAttr(attr, settable=True)
         or cmds.referenceQuery(node, isNodeReferenced=True)
@@ -152,18 +175,18 @@ def replace(preset, settings, pivot=False, axis="Auto", flip=False):
     pts = [xyz(p) for p in om.MFnMesh(path).getPoints(om.MSpace.kWorld)]
     transform = path.inclusiveMatrix()
     reference = [xyz(om.MVector(*v) * transform) for v in AXES]
-    basis = frame(reference[1], reference[0])
+    basis = frame(reference[2], reference[0])
     if axis == "Auto":
         axes = principal_axes(pts, basis)
     else:
         normal = reference["XYZ".index(axis)]
         axes = frame(normal, reference[2 if axis == "X" else 0])
     if flip:
-        axes = frame(tuple(-a for a in axes[1]), axes[0])
+        axes = frame(tuple(-a for a in axes[2]), axes[0])
     center, fit = oriented_box(pts, axes)
     if pivot:
         center = xyz(om.MFnTransform(dag(node)).rotatePivot(om.MSpace.kWorld))
-    placement = Placement(axes, center, fit)
+    placement = Placement(axes, center, fit, pivot)
     with edit():
         new = create(preset, placement.matrix(preset, settings))
         cmds.setAttr(attr, False)

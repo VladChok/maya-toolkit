@@ -11,7 +11,7 @@ _panel = None
 
 
 def thumbnail(preset):
-    camera = unit((0.45, 0.84, 0.65))
+    camera = unit((0.40, 0.38, 0.86))
     right = unit(cross((0, 1, 0), camera))
     up = cross(camera, right)
     points = [(dot(p, right), -dot(p, up), dot(p, camera)) for p in preset.points]

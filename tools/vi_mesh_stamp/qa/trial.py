@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -59,6 +60,31 @@ def trial(mayapy, room):
     inputs = sorted(scenes.glob("*.ma"))
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     subprocess.run([str(mayapy), "-I", "-B", str(HERE), "--worker", str(room)], cwd=room, env=env, check=True)
+    # Run the supplied P01 smoke independently so a historical failure doesn't
+    # suppress the current candidate's FORGE evidence.
+    baseline = room / "p01"
+    baseline.mkdir()
+    archive = HERE.parent / "VI_Mesh_Stamp_P01.zip"
+    if (
+        hashlib.sha256(archive.read_bytes()).hexdigest()
+        != "b5a7faeb612840fc8a3b067d692515ce9e1b8ec44ec7c7214cb16828a8a6469f"
+    ):
+        raise ValueError("Unexpected P01 archive")
+    with zipfile.ZipFile(archive) as source:
+        for name in ("vi_mesh_stamp.py", "smoke_maya.py"):
+            source.extract(name, baseline)
+    entry = (
+        "import sys,runpy; sys.path.insert(0,sys.argv[1]); runpy.run_path(sys.argv[2],run_name='__main__')"
+    )
+    with (room / "p01-smoke.txt").open("wb") as log:
+        smoke = subprocess.run(
+            [str(mayapy), "-I", "-B", "-c", entry, str(baseline), str(baseline / "smoke_maya.py")],
+            env=env,
+            cwd=room,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=False,
+        )
     validator = TOOLS / "harness" / "roblox_character.py"
     statuses = {}
     for scene in inputs:
@@ -94,9 +120,10 @@ def trial(mayapy, room):
     if hashes != {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}:
         raise RuntimeError("Input fixture changed")
     (room / "trial.json").write_text(
-        json.dumps({"input_sha256": hashes, "forge": statuses}, indent=2), encoding="utf-8"
+        json.dumps({"input_sha256": hashes, "forge": statuses, "p01_smoke_exit": smoke.returncode}, indent=2),
+        encoding="utf-8",
     )
-    return int("FAIL" in statuses.values())
+    return int("FAIL" in statuses.values() or smoke.returncode != 0)
 
 
 if __name__ == "__main__":

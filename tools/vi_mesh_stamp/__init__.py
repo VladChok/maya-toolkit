@@ -1,10 +1,12 @@
-"""VI Mesh Stamp. Importing the package has no Maya side effects."""
+"""VI Mesh Stamp for Maya 2026.3. Import has no Maya side effects."""
+
+from .library import LIBRARY, presets, tri_count
+
+__all__ = ["LIBRARY", "presets", "show", "tri_count"]
 
 
-def show(presets=None):
-    """Show the palette for a sequence of geometry.Preset records."""
-    if presets is None:
-        raise RuntimeError("P01 library unavailable. See FRIDAY_HANDOFF.md.")
+def show():
+    """Open the artist palette with the twelve original P01 presets."""
     from .panel import open_panel
 
-    return open_panel(tuple(presets))
+    return open_panel(presets())

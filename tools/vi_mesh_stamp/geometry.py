@@ -31,7 +31,7 @@ def bounds(points):
 
 @dataclass(frozen=True)
 class Preset:
-    """Centered or offset, +Y outward, ordered face loops, zero-based indices."""
+    """Centered or offset, +Z outward, ordered face loops, zero-based indices."""
 
     label: str
     points: tuple
@@ -77,33 +77,33 @@ class Settings:
 
 
 def frame(normal, tangent):
-    y = unit(normal)
-    if abs(dot(unit(tangent), y)) > 0.999:
-        tangent = min(AXES, key=lambda axis: abs(dot(axis, y)))
-    z = unit(cross(tangent, y))
+    z = unit(normal)
+    if abs(dot(unit(tangent), z)) > 0.999:
+        tangent = min(AXES, key=lambda axis: abs(dot(axis, z)))
+    y = unit(cross(z, tangent))
     return cross(y, z), y, z
 
 
-def matrix(preset, axes, anchor, settings, fit=None):
-    """Row-vector Maya matrix. Surface seats the base, replace seats the centre."""
+def matrix(preset, axes, anchor, settings, fit=None, pivot=False):
+    """Row-vector Maya matrix. +Z is outward and positive depth sinks the base."""
     x, y, z = axes
     angle = math.radians(settings.rotation)
     c, s = math.cos(angle), math.sin(angle)
-    x, z = (tuple(c * a - s * b for a, b in zip(x, z)), tuple(s * a + c * b for a, b in zip(x, z)))
+    x, y = (tuple(c * a + s * b for a, b in zip(x, y)), tuple(-s * a + c * b for a, b in zip(x, y)))
     box = bounds(preset.points)
     spans = [hi - lo for lo, hi in box]
     if min(spans) <= 1e-10 or min(settings.size, settings.thickness) <= 0:
         raise ValueError("A stamp requires three positive dimensions")
-    scale = [target / span for span, target in zip(spans, fit)] if fit else [1 / max(spans[0], spans[2])] * 3
+    scale = [target / span for span, target in zip(spans, fit)] if fit else [1.0] * 3
     rows = [
         tuple(v * k * settings.size for v in axis)
-        for axis, k in zip((x, y, z), (scale[0], scale[1] * settings.thickness, scale[2]))
+        for axis, k in zip((x, y, z), (scale[0], scale[1], scale[2] * settings.thickness))
     ]
     center = [(lo + hi) / 2 for lo, hi in box]
-    if fit is None:
-        center[1] = box[1][0]
+    if fit is None or pivot:
+        center[2] = box[2][0]
     origin = [
-        anchor[i] + settings.depth * y[i] - sum(center[j] * rows[j][i] for j in range(3)) for i in range(3)
+        anchor[i] - settings.depth * z[i] - sum(center[j] * rows[j][i] for j in range(3)) for i in range(3)
     ]
     return tuple(value for row in rows for value in (*row, 0.0)) + (*origin, 1.0)
 

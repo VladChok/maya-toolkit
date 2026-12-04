@@ -12,7 +12,7 @@ from maya.api import OpenMaya as om
 
 from .. import scene
 from ..geometry import Settings, dot, frame, oriented_box
-from .fixtures import buckle
+from ..library import make_preset, presets
 
 
 def snapshot(shape):
@@ -110,7 +110,7 @@ def exercise(source, room):
     )
     originals = sorted(cmds.ls(type="mesh", noIntermediate=True, long=True))
     before = inventory(originals)
-    preset = buckle()
+    preset = make_preset("Buckle_4")
     initial = count()
     path = scene.dag(originals[0])
     source_node = cmds.listRelatives(originals[0], parent=True, fullPath=True)[0]
@@ -144,8 +144,8 @@ def exercise(source, room):
     observed_uvs = list(zip(*saved["uv"]["map1"][0]))
     assert len(observed_uvs) == len(preset.uvs)
     assert all(math.dist(uv, expected_uv) < 1e-6 for uv, expected_uv in zip(observed_uvs, preset.uvs))
-    local_y = om.MVector.kYaxisVector * scene.dag(shape).inclusiveMatrix()
-    assert dot(scene.xyz(local_y.normal()), hit[2]) > 0.99999
+    local_z = om.MVector.kZaxisVector * scene.dag(shape).inclusiveMatrix()
+    assert dot(scene.xyz(local_z.normal()), hit[2]) > 0.99999
     for observed, expect in zip(saved["points"], preset.points):
         assert math.dist(observed, expect) < 1e-6
     cmds.undo()
@@ -176,7 +176,14 @@ def exercise(source, room):
                 [scene.xyz(p) for p in expected_pts], repl.placement.axes
             )
             if use_pivot:
-                expected_center = cmds.xform(target, q=True, rotatePivot=True, worldSpace=True)
+                pivot = cmds.xform(target, q=True, rotatePivot=True, worldSpace=True)
+                assert (
+                    math.dist(cmds.xform(replacement, q=True, rotatePivot=True, worldSpace=True), pivot)
+                    < 1e-5
+                )
+                expected_center = tuple(
+                    p + n * expected_dims[2] / 2 for p, n in zip(pivot, repl.placement.axes[2])
+                )
             assert math.dist(center, expected_center) < 1e-5 and math.dist(dims, expected_dims) < 1e-5
             cmds.undo()
             assert count() == prior_count and cmds.getAttr(target + ".visibility") == source_visibility
@@ -192,8 +199,19 @@ def exercise(source, room):
             raise AssertionError("Component replacement changed the combined mesh")
         assert count() == initial + 1 and cmds.getAttr(source_node + ".visibility") == source_visibility
     if source.stem == "plane":
-        for _ in range(100):
-            scene.stamp(preset, Settings(), placement)
+        library = presets()
+        for i in range(100):
+            item = library[i % len(library)]
+            placed = scene.stamp(item, Settings(), placement)
+            if i < len(library):
+                (part_shape,) = cmds.listRelatives(node_for(placed), shapes=True, fullPath=True)
+                actual = snapshot(part_shape)
+                assert len(actual["points"]) == len(item.points)
+                assert all(math.dist(p, q) < 1e-6 for p, q in zip(actual["points"], item.points))
+                assert actual["faces"][1] == [v for face in item.faces for v in face]
+                assert sum(actual["triangles"][0]) == sum(len(face) - 2 for face in item.faces)
+                assert not actual["degenerate_faces"] and all(e[2] == 2 for e in actual["edges"])
+                assert {tuple(sorted(e[:2])) for e in actual["edges"] if e[3]} == item.smooth_edges
         assert count() == initial + 101
     assert inventory(originals) == before
     after_shapes = sorted(cmds.ls(type="mesh", noIntermediate=True, long=True))

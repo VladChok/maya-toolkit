@@ -82,7 +82,7 @@ def exercise(room, checks):
     from shiboken6 import wrapInstance
 
     from .. import show
-    from .fixtures import SCENES, buckle
+    from .fixtures import SCENES
     from .runtime import count, node_for, snapshot
 
     cmds.file(
@@ -96,11 +96,18 @@ def exercise(room, checks):
     view = omui.M3dView.getM3dViewFromModelPanel(pane)
     widget = wrapInstance(int(view.widget()), W.QWidget)
     cmds.select("Plane")
-    panel = show((buckle(),))
+    panel = show()
     # Move the palette clear of the centre of the view.
     available = widget.screen().availableGeometry()
     panel.move(available.left() + 8, available.top() + 8)
     QtTest.QTest.qWait(150)
+    icons = panel.findChildren(W.QToolButton)
+    assert len(icons) == 12
+    for btn in icons:
+        QtTest.QTest.mouseClick(btn, QtCore.Qt.LeftButton)
+        assert btn.isChecked() and panel.preset.label == btn.text() and sum(b.isChecked() for b in icons) == 1
+    QtTest.QTest.mouseClick(icons[0], QtCore.Qt.LeftButton)
+    checks.append("twelve P01 previews and exclusive active preset")
     assert panel.grab().save(str(room / "panel.png"))
     panel.lock.setChecked(True)
     QtTest.QTest.mouseClick(panel.brush_button, QtCore.Qt.LeftButton)
@@ -188,7 +195,7 @@ def exercise(room, checks):
     cmds.redo()
     assert count() == 2 and not cmds.getAttr("OffsetPivot.visibility")
     checks.append("Replace Selected at rotate pivot, Undo and Redo")
-    second = show((buckle(),))
+    second = show()
     assert second is not panel and second.isVisible()
     assert (
         len(

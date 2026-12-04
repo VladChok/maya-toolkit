@@ -7,7 +7,7 @@ from PySide6 import QtCore, QtGui, QtWidgets
 from shiboken6 import isValid, wrapInstance
 
 from . import scene
-from .geometry import frame, transform
+from .geometry import cross, frame, transform
 
 
 @contextmanager
@@ -138,8 +138,9 @@ class Brush(QtCore.QObject):
         hit = self.targets.hit(origin, direction.normal(), allowed)
         if hit is None:
             return None
-        camera = view.getCamera().inclusiveMatrix()
-        tangent = scene.xyz(om.MVector.kXaxisVector * camera)
+        normal = hit[2]
+        up = (0, 1, 0) if abs(normal[1]) < 0.99999 else (0, 0, 1)
+        tangent = cross(up, normal)
         placement = scene.Placement(frame(hit[2], tangent), hit[1])
         return placement, view, widget, sx, sy
 

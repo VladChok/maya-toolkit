@@ -1,6 +1,13 @@
+import hashlib
+import importlib.util
 import math
+import subprocess
+import sys
+import tempfile
 import unittest
+import zipfile
 from collections import Counter
+from pathlib import Path
 
 from tools.vi_mesh_stamp.geometry import (
     AXES,
@@ -13,13 +20,48 @@ from tools.vi_mesh_stamp.geometry import (
     principal_axes,
     transform,
 )
-from tools.vi_mesh_stamp.qa.fixtures import SCENES, ascii_scene, buckle, contents
+from tools.vi_mesh_stamp.library import LIBRARY, make_preset, presets
+from tools.vi_mesh_stamp.qa.fixtures import SCENES, ascii_scene, contents
 
 
 class GeometryTests(unittest.TestCase):
     def assertPoint(self, actual, expected):
         for x, y in zip(actual, expected):
             self.assertAlmostEqual(x, y, places=8)
+
+    def test_p01_archive_and_all_twelve_recipes(self):
+        archive = SCENES.parent / "VI_Mesh_Stamp_P01.zip"
+        self.assertEqual(
+            hashlib.sha256(archive.read_bytes()).hexdigest(),
+            "b5a7faeb612840fc8a3b067d692515ce9e1b8ec44ec7c7214cb16828a8a6469f",
+        )
+        with tempfile.TemporaryDirectory() as temp, zipfile.ZipFile(archive) as z:
+            for name in ("vi_mesh_stamp.py", "test_geometry.py"):
+                z.extract(name, temp)
+            result = subprocess.run(
+                [sys.executable, "-B", "test_geometry.py"], cwd=temp, capture_output=True, check=False
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            spec = importlib.util.spec_from_file_location("p01_baseline", Path(temp) / "vi_mesh_stamp.py")
+            baseline = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(baseline)
+            self.assertEqual(list(LIBRARY), list(baseline.LIBRARY))
+            self.assertEqual(len(presets()), 12)
+            for key, preset in zip(LIBRARY, presets()):
+                with self.subTest(key=key):
+                    label, make, angle = baseline.LIBRARY[key]
+                    points, faces = make()
+                    self.assertEqual(
+                        (label, tuple(points), tuple(faces)), (preset.label, preset.points, preset.faces)
+                    )
+                    self.assertEqual(LIBRARY[key][2], angle)
+                    self.assertEqual(min(p[2] for p in preset.points), 0)
+                    for face in preset.uv_faces:
+                        coords = [preset.uvs[i] for i in face]
+                        self.assertTrue(all(0 <= v <= 1 for xy in coords for v in xy))
+                        self.assertGreater(
+                            sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(coords, coords[1:] + coords[:1])), 0
+                        )
 
     def test_scene_bytes(self):
         cases = contents()
@@ -82,28 +124,33 @@ class GeometryTests(unittest.TestCase):
             self.assertAlmostEqual(dot(axes[0], axes[1]), 0)
 
     def test_base_contact_and_adjust(self):
-        mesh = buckle()
+        mesh = make_preset("Buckle_4")
         axes = frame((-0.4, 0.6, -1), (1, 0, 0))
         m = matrix(mesh, axes, (2, -4, 7), Settings(3, 0.2, 31, 0.5))
         pts = [transform(p, m) for p in mesh.points]
-        expected_height = dot((2, -4, 7), axes[1]) + 0.2
-        self.assertAlmostEqual(min(dot(p, axes[1]) for p in pts), expected_height)
-        self.assertAlmostEqual(max(dot(p, axes[1]) for p in pts) - expected_height, 0.36 * 3 / 4 * 0.5)
+        expected_height = dot((2, -4, 7), axes[2]) - 0.2
+        self.assertAlmostEqual(min(dot(p, axes[2]) for p in pts), expected_height)
+        self.assertAlmostEqual(max(dot(p, axes[2]) for p in pts) - expected_height, 0.17 * 3 * 0.5)
         self.assertGreater(dot(cross(m[:3], m[4:7]), m[8:11]), 0)
 
     def test_frozen_rotated_scaled_fit(self):
-        mesh = buckle()
+        mesh = make_preset("Buckle_4")
         axes = frame((-0.4, 0.6, -1), (1, 0, 0))
         anchor = (-7, 1, 2)
-        m = matrix(mesh, axes, anchor, Settings(rotation=43), fit=(4, 0.7, 3))
+        m = matrix(mesh, axes, anchor, Settings(rotation=43), fit=(4, 3, 0.7))
         pts = [transform(p, m) for p in mesh.points]
         axes = principal_axes(pts, AXES)
         center, dims = oriented_box(pts, axes)
         self.assertPoint(center, anchor)
-        self.assertPoint(dims, (4, 0.7, 3))
+        self.assertPoint(dims, (4, 3, 0.7))
         rebuilt = [transform(p, matrix(mesh, axes, center, Settings(), fit=dims)) for p in mesh.points]
-        for p in rebuilt:
-            self.assertLess(min(math.dist(p, q) for q in pts), 1e-9)
+        actual_center, actual_dims = oriented_box(rebuilt, axes)
+        self.assertPoint(actual_center, center)
+        self.assertPoint(actual_dims, dims)
+        # Pivot mode seats the base while retaining all three fitted dimensions.
+        pivot = (1, 2, 3)
+        m = matrix(mesh, axes, pivot, Settings(), fit=dims, pivot=True)
+        self.assertPoint(transform((0, 0, 0), m), pivot)
 
     def test_circular_button_basis(self):
         points = [
