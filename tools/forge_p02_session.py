@@ -10,8 +10,8 @@ import uuid
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent/'scripts')]
 
-from forge_installation import PROFILE, check, edition, identity, lifecycle, plain, read, session_dir, write
-from forge_client_builds import OLLAMA_VERSIONS, builds, inspect_build
+from forge_installation import check, edition, identity, lifecycle, plain, read, session_dir, write
+from forge_client_builds import OLLAMA_VERSIONS, OPERATOR, builds, inspect_build
 from forge_owner import MAYA, check_install, check_runtime, recover_owner_session
 from forge_process_witness import Process, process_table
 from forge_t3 import capabilities
@@ -38,14 +38,14 @@ def live(ident):
 
 
 def preflight(client):
-    names=CLIENTS[client] if client else tuple(builds(PROFILE))
-    pins=builds(PROFILE)
+    pins=builds(OPERATOR)
+    names=CLIENTS[client] if client else tuple(pins)
     checks={n:inspect_build(*pins[n]) for n in names}
     check(all(v['status']=='MATCH' for v in checks.values()),'CLIENT_BINARY_DRIFT_REQUALIFY')
-    result=dict(profile=PROFILE,components=checks,runtime=check_runtime(HERE.parent))
+    result=dict(profile=OPERATOR,components=checks,runtime=check_runtime(HERE.parent))
     if 'ollama' in names:
         model=capabilities()
-        check(model['version']==OLLAMA_VERSIONS[PROFILE],'LOCAL_SERVICE_DRIFT_REQUALIFY')
+        check(model['version']==OLLAMA_VERSIONS[OPERATOR],'LOCAL_SERVICE_DRIFT_REQUALIFY')
         result['model']=model
     return result
 

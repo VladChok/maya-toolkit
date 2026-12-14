@@ -40,5 +40,11 @@ class ClientPinTests(unittest.TestCase):
             stable=profiles.builds(profiles.STABILITY)
             self.assertEqual(set(stable),set(new))
             self.assertEqual([name for name in new if new[name]!=stable[name]],['codex'])
+            operator = profiles.builds(profiles.OPERATOR)
+            self.assertEqual(set(operator), set(stable))
+            self.assertEqual([name for name in stable if stable[name] != operator[name]], ['codex'])
+            self.assertEqual(operator['codex'][0].parent.name, '0c5c13f43ecf19fd')
+            self.assertEqual(profiles.OLLAMA_VERSIONS[profiles.OPERATOR],
+                             profiles.OLLAMA_VERSIONS[profiles.STABILITY])
             with self.assertRaises(KeyError):
                 profiles.builds('auto')
