@@ -1,0 +1,1018 @@
+[
+  {
+    "run": "native-01",
+    "status": "HOLD",
+    "failure": "ValueError: FIXTURE_HOLD b11-session.json",
+    "sources_at_start": {
+      "__init__.py": "6352640c6f444460d234fecf600f6b1e9070b10a668b6be07e8a88cfd3cb73cd",
+      "client.py": "f5b1733d8e6a929d33100fc7e32d8dc3cef94df7204b8a6a8d6aa007243f1218",
+      "forge_b11_plugin.py": "bb8d487266179fbcf5aa3d1a1ec2a4be03ac7e6c162973e0815187862b3eea73",
+      "host.py": "7f4c43391c83d61bdcfec0a6a136a4b5b7a8cb39468e94f6612439630338744b",
+      "native.py": "2e989debd9c3d67feb4e49260931c8465d56e62d86202914598503cfa0a474b4",
+      "native_check.py": "6431c823937cf1df762b0efa0138551f1bb94b36243250f0525dbd5e26664585",
+      "native_hook.py": "b363b56e8d048147029eeda8a59bcaea7e61696e4479091c5edca5aa26bb108a",
+      "scenario.py": "da36afae63a12c71f017722962896167bc0a369635266ea91fa120b3d10aff74",
+      "transaction.py": "7378abae0274c064cbae0d0f10e9c13d25b381d3fabaf8201e31c43adcba9bf2",
+      "ui.py": "e5d5bf0e523547891737341cad9380803057cd710dbfe117dac1ca2023c545fa"
+    },
+    "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+    "model_runs": 0,
+    "launch": {
+      "mode": "v1-session",
+      "child_status": "HOLD",
+      "returncode": 2,
+      "reason": "TRANSACTION_PLUGIN",
+      "child_gone": true,
+      "peers_preserved": true,
+      "peer_listeners_preserved": true,
+      "pins_preserved": true,
+      "job_processes": 14,
+      "job_gib": 8,
+      "samples": 363,
+      "production": "HOLD",
+      "status": "HOLD"
+    },
+    "actions": {},
+    "grant_absent_after_exit": true,
+    "checks": {},
+    "input_sha256": "291168b5e1f2b827174ba52e6ab4c05777bdb3622ed75bd72edda321db1782f6",
+    "write_exceptions": [],
+    "ui": {
+      "maya_api": 20260300,
+      "status": "HOLD",
+      "error": "TRANSACTION_PLUGIN"
+    },
+    "trust_flag_requested": false,
+    "load_mode": "dismissed",
+    "observations": []
+  },
+  {
+    "run": "native-02",
+    "status": "HOLD",
+    "failure": "Hold: success_completed",
+    "sources_at_start": {
+      "__init__.py": "6352640c6f444460d234fecf600f6b1e9070b10a668b6be07e8a88cfd3cb73cd",
+      "client.py": "f5b1733d8e6a929d33100fc7e32d8dc3cef94df7204b8a6a8d6aa007243f1218",
+      "forge_b11_plugin.py": "bb8d487266179fbcf5aa3d1a1ec2a4be03ac7e6c162973e0815187862b3eea73",
+      "host.py": "7f4c43391c83d61bdcfec0a6a136a4b5b7a8cb39468e94f6612439630338744b",
+      "native.py": "2e989debd9c3d67feb4e49260931c8465d56e62d86202914598503cfa0a474b4",
+      "native_check.py": "6431c823937cf1df762b0efa0138551f1bb94b36243250f0525dbd5e26664585",
+      "native_hook.py": "b363b56e8d048147029eeda8a59bcaea7e61696e4479091c5edca5aa26bb108a",
+      "scenario.py": "da36afae63a12c71f017722962896167bc0a369635266ea91fa120b3d10aff74",
+      "transaction.py": "7378abae0274c064cbae0d0f10e9c13d25b381d3fabaf8201e31c43adcba9bf2",
+      "ui.py": "e5d5bf0e523547891737341cad9380803057cd710dbfe117dac1ca2023c545fa"
+    },
+    "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+    "model_runs": 0,
+    "launch": {
+      "mode": "v1-session",
+      "child_status": "HOLD",
+      "returncode": 2,
+      "reason": "PRESERVATION_FAILED",
+      "child_gone": true,
+      "peers_preserved": true,
+      "peer_listeners_preserved": true,
+      "pins_preserved": true,
+      "job_processes": 14,
+      "job_gib": 8,
+      "samples": 458,
+      "production": "HOLD",
+      "status": "HOLD"
+    },
+    "actions": {
+      "stop": "DONE",
+      "grant-assembly": "DONE"
+    },
+    "grant_absent_after_exit": true,
+    "checks": {
+      "bare_command_history": true,
+      "bare_command_refused": true,
+      "bare_command_scene": true,
+      "second_failed_history": true,
+      "second_failed_scene": true,
+      "second_fault_fired": true,
+      "second_preview": true,
+      "second_replay_history": true,
+      "second_replay_not_run": true,
+      "second_replay_receipt": true,
+      "second_replay_scene": true,
+      "second_rolled_back": true,
+      "success_completed": false,
+      "success_preview": true,
+      "user_edits_are_separate_entries": true,
+      "user_queues_not_empty": true,
+      "user_redo_Y": true,
+      "user_redo_Z": true,
+      "user_redo_round_trip_history": true,
+      "user_redo_round_trip_scene": true,
+      "verify_failed_history": true,
+      "verify_failed_scene": true,
+      "verify_fault_fired": true,
+      "verify_preview": true,
+      "verify_replay_history": true,
+      "verify_replay_not_run": true,
+      "verify_replay_receipt": true,
+      "verify_replay_scene": true,
+      "verify_rolled_back": true
+    },
+    "input_sha256": "40bcf07a226763aa38cfbfcf3df69eb4e47c5ddd453ed2917c0b2d7a7cbd3599",
+    "write_exceptions": [
+      {
+        "reason": "EDIT_REJECTED_ROLLED_BACK",
+        "cause": "QA_INJECT_SECOND"
+      },
+      {
+        "reason": "EDIT_REJECTED_ROLLED_BACK",
+        "cause": "ASSEMBLY_TRANSFORM"
+      },
+      {
+        "reason": "ROLLBACK_UNCONFIRMED",
+        "cause": "UNDO_NOT_REGISTERED"
+      }
+    ],
+    "ui": {
+      "maya_api": 20260300,
+      "status": "HOLD",
+      "error": "PRESERVATION_FAILED"
+    },
+    "trust_flag_requested": true,
+    "load_mode": "disposable profile",
+    "observations": [
+      {
+        "step": "seed",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 0,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "inject_second",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 0,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "after_second",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 1,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "replay_second",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 1,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "inject_verify",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 1,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "after_verify",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "replay_verify",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "bare",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "redo_Y",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "0dcb2048a0e96a331696310773b36ddadbd2ddf78bff64e70cd5136c5a895765",
+        "sphere_xyz": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "redo_Z",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 6,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9ad8c48744fa626ff721db9328dba418563328db9f6e580308d7bfae30a81358",
+        "sphere_xyz": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "undo_Z",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "0dcb2048a0e96a331696310773b36ddadbd2ddf78bff64e70cd5136c5a895765",
+        "sphere_xyz": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "undo_Y",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "8794f23f787b1531d4ea85b213d19cbcab513eb7638b4bb8893ba34fed624331",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "success",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "6fed92485b84807dc9038f566c3451687e61f5dcc52389df884c206d0efb85df",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": [
+          [
+            "|Forge_BenchCube",
+            "transform",
+            [
+              "82541A03-4DAD-F6DE-DA40-EBAC19B7CF3A"
+            ]
+          ],
+          [
+            "|Forge_BenchCube|Forge_BenchCubeShape",
+            "mesh",
+            [
+              "47285D9F-4081-83FB-74C3-508BFDCC2745"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane",
+            "transform",
+            [
+              "8C3B2813-41E4-E517-2E40-B6BD4972CA11"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane|Forge_BenchPlaneShape",
+            "mesh",
+            [
+              "9437D074-4E08-3BE3-503E-309BBA3ABDAD"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "run": "native-03",
+    "status": "PASS",
+    "failure": null,
+    "sources_at_start": {
+      "__init__.py": "6352640c6f444460d234fecf600f6b1e9070b10a668b6be07e8a88cfd3cb73cd",
+      "client.py": "f5b1733d8e6a929d33100fc7e32d8dc3cef94df7204b8a6a8d6aa007243f1218",
+      "forge_b11_plugin.py": "6bc416a66461995d7a3929e9514e31b42f2a039736bb5520ad6ae21b75d82155",
+      "host.py": "7f4c43391c83d61bdcfec0a6a136a4b5b7a8cb39468e94f6612439630338744b",
+      "native.py": "c306d0cb466fe0ffe5c6d9fd4e24a990da6a36a5483a9e5aa196f2808d4f2c96",
+      "native_check.py": "6431c823937cf1df762b0efa0138551f1bb94b36243250f0525dbd5e26664585",
+      "native_hook.py": "40e9daea05716012e4a7d50ccc4d70b55043d3518120a699e66107511455a8ea",
+      "scenario.py": "332fb180ef64db7a0f81102f4a1a6df19b065a2d0e6e677f6b8b723d46417708",
+      "transaction.py": "266c1efc3e8131e0fdfe69266c9c4dfed5a83ef10d32297153c99c6e34ebad79",
+      "ui.py": "e5d5bf0e523547891737341cad9380803057cd710dbfe117dac1ca2023c545fa"
+    },
+    "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+    "model_runs": 0,
+    "launch": {
+      "mode": "v1-session",
+      "child_status": "PASS",
+      "returncode": 0,
+      "reason": null,
+      "child_gone": true,
+      "peers_preserved": true,
+      "peer_listeners_preserved": true,
+      "pins_preserved": true,
+      "job_processes": 14,
+      "job_gib": 8,
+      "samples": 1294,
+      "production": "HOLD",
+      "status": "PASS"
+    },
+    "actions": {
+      "grant-assembly": "DONE",
+      "stop": "DONE"
+    },
+    "grant_absent_after_exit": true,
+    "checks": {
+      "first_redo_history": true,
+      "first_redo_scene": true,
+      "first_undo_history": true,
+      "first_undo_scene": true,
+      "no_op_command_history": true,
+      "no_op_command_scene": true,
+      "no_second_mutation_history": true,
+      "no_second_mutation_scene": true,
+      "occupied_names_refused": true,
+      "receipt_object_valid_after_redo": true,
+      "second_failed_history": true,
+      "second_failed_scene": true,
+      "second_fault_fired": true,
+      "second_preview": true,
+      "second_redo_history": true,
+      "second_redo_scene": true,
+      "second_replay_history": true,
+      "second_replay_not_run": true,
+      "second_replay_receipt": true,
+      "second_replay_scene": true,
+      "second_rolled_back": true,
+      "second_undo_history": true,
+      "second_undo_scene": true,
+      "success_completed": true,
+      "success_hard_normals_Forge_BenchCube": true,
+      "success_hard_normals_Forge_BenchPlane": true,
+      "success_native_shape_Forge_BenchCube": true,
+      "success_native_shape_Forge_BenchPlane": true,
+      "success_nodes": true,
+      "success_one_undo": true,
+      "success_preview": true,
+      "success_replay_receipt": true,
+      "used_preview_refused": true,
+      "user_edits_are_separate_entries": true,
+      "user_queues_not_empty": true,
+      "user_redo_Y": true,
+      "user_redo_Z": true,
+      "user_redo_round_trip_history": true,
+      "user_redo_round_trip_scene": true,
+      "verify_failed_history": true,
+      "verify_failed_scene": true,
+      "verify_fault_fired": true,
+      "verify_preview": true,
+      "verify_replay_history": true,
+      "verify_replay_not_run": true,
+      "verify_replay_receipt": true,
+      "verify_replay_scene": true,
+      "verify_rolled_back": true
+    },
+    "input_sha256": "8b7b69235072350fbfa8297fdaf74ee7e1c58157ae90fa3e47026dc2d1fed308",
+    "write_exceptions": [
+      {
+        "reason": "EDIT_REJECTED_ROLLED_BACK",
+        "cause": "QA_INJECT_SECOND"
+      },
+      {
+        "reason": "EDIT_REJECTED_ROLLED_BACK",
+        "cause": "ASSEMBLY_TRANSFORM"
+      }
+    ],
+    "ui": {
+      "maya_api": 20260300,
+      "native_calls": [
+        "model.preview",
+        "model.apply",
+        "model.preview",
+        "model.apply",
+        "model.preview",
+        "model.apply",
+        "model.preview",
+        "object.validate"
+      ],
+      "initial": "773e24992dcc0d1f8f5499fefa75b08f8ae5a5f37831b84bb60d70988d823e00",
+      "final": "773e24992dcc0d1f8f5499fefa75b08f8ae5a5f37831b84bb60d70988d823e00",
+      "preservation": "PASS",
+      "status": "PASS"
+    },
+    "trust_flag_requested": true,
+    "load_mode": "declined adding location, allowed single plugin only",
+    "observations": [
+      {
+        "step": "seed",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 0,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "inject_second",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 0,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "after_second",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 1,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "replay_second",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 1,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "inject_verify",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 1,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "after_verify",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "replay_verify",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "bare",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "redo_Y",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "6c5a91e3fda5cca982877b9c2cd50204de31f4ffa90fadbd6d26184fa9ebc855",
+        "sphere_xyz": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "redo_Z",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 6,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "aca0b3cfb3f2791f5118771b09669aa2d3dcbbf4add034bd4609eb64c97a8999",
+        "sphere_xyz": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "undo_Z",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "6c5a91e3fda5cca982877b9c2cd50204de31f4ffa90fadbd6d26184fa9ebc855",
+        "sphere_xyz": [
+          1.0,
+          2.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "undo_Y",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "success",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "eb56f82771ed05f239500e3930f9dc94f162cf076a043ae81856266d0dbcf033",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": [
+          [
+            "|Forge_BenchCube",
+            "transform",
+            [
+              "B2DC4276-4CFE-422F-287B-1DB4F68C1B6E"
+            ]
+          ],
+          [
+            "|Forge_BenchCube|Forge_BenchCubeShape",
+            "mesh",
+            [
+              "025BCFDF-42ED-259A-EC86-86BBD0999D9D"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane",
+            "transform",
+            [
+              "6C3C1496-44EC-9B58-D823-1A99EE9FF886"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane|Forge_BenchPlaneShape",
+            "mesh",
+            [
+              "80020545-4646-FECE-EF62-3F8ADD8AEB88"
+            ]
+          ]
+        ]
+      },
+      {
+        "step": "refusals",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "eb56f82771ed05f239500e3930f9dc94f162cf076a043ae81856266d0dbcf033",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": [
+          [
+            "|Forge_BenchCube",
+            "transform",
+            [
+              "B2DC4276-4CFE-422F-287B-1DB4F68C1B6E"
+            ]
+          ],
+          [
+            "|Forge_BenchCube|Forge_BenchCubeShape",
+            "mesh",
+            [
+              "025BCFDF-42ED-259A-EC86-86BBD0999D9D"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane",
+            "transform",
+            [
+              "6C3C1496-44EC-9B58-D823-1A99EE9FF886"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane|Forge_BenchPlaneShape",
+            "mesh",
+            [
+              "80020545-4646-FECE-EF62-3F8ADD8AEB88"
+            ]
+          ]
+        ]
+      },
+      {
+        "step": "undo_1",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "redo_1",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "eb56f82771ed05f239500e3930f9dc94f162cf076a043ae81856266d0dbcf033",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": [
+          [
+            "|Forge_BenchCube",
+            "transform",
+            [
+              "B2DC4276-4CFE-422F-287B-1DB4F68C1B6E"
+            ]
+          ],
+          [
+            "|Forge_BenchCube|Forge_BenchCubeShape",
+            "mesh",
+            [
+              "025BCFDF-42ED-259A-EC86-86BBD0999D9D"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane",
+            "transform",
+            [
+              "6C3C1496-44EC-9B58-D823-1A99EE9FF886"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane|Forge_BenchPlaneShape",
+            "mesh",
+            [
+              "80020545-4646-FECE-EF62-3F8ADD8AEB88"
+            ]
+          ]
+        ]
+      },
+      {
+        "step": "undo_2",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 4,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "9c9ede6e86eed8f35b2f723668857480be038272b714ceaaa3fa053c1073174c",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      },
+      {
+        "step": "redo_2",
+        "history": {
+          "redo_empty": true,
+          "redo_name": "",
+          "undo_depth": 5,
+          "undo_empty": false,
+          "undo_name": ""
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "eb56f82771ed05f239500e3930f9dc94f162cf076a043ae81856266d0dbcf033",
+        "sphere_xyz": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": [
+          [
+            "|Forge_BenchCube",
+            "transform",
+            [
+              "B2DC4276-4CFE-422F-287B-1DB4F68C1B6E"
+            ]
+          ],
+          [
+            "|Forge_BenchCube|Forge_BenchCubeShape",
+            "mesh",
+            [
+              "025BCFDF-42ED-259A-EC86-86BBD0999D9D"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane",
+            "transform",
+            [
+              "6C3C1496-44EC-9B58-D823-1A99EE9FF886"
+            ]
+          ],
+          [
+            "|Forge_BenchPlane|Forge_BenchPlaneShape",
+            "mesh",
+            [
+              "80020545-4646-FECE-EF62-3F8ADD8AEB88"
+            ]
+          ]
+        ]
+      },
+      {
+        "step": "release",
+        "history": {
+          "redo_empty": false,
+          "redo_name": "",
+          "undo_depth": 3,
+          "undo_empty": false,
+          "undo_name": "hikDefinitionFileNewCallback;"
+        },
+        "fired": 2,
+        "modified": true,
+        "scene_sha256": "6f56a036c6926d2f6220e65d0b10bf7c0a0d051dc4cd7bd5bd734799605b626c",
+        "sphere_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "forge_nodes": []
+      }
+    ],
+    "preservation_equal": true
+  }
+]

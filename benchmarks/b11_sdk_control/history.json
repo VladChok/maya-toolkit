@@ -1,0 +1,128 @@
+{
+  "scope": "SDK control, two transforms only",
+  "before": {
+    "undo": "",
+    "redo": "",
+    "depth": 4,
+    "redo_empty": false,
+    "dirty": true,
+    "value": 3.0,
+    "names": [],
+    "uuids": []
+  },
+  "after": {
+    "undo": "",
+    "redo": "",
+    "depth": 4,
+    "redo_empty": false,
+    "dirty": true,
+    "value": 3.0,
+    "names": [],
+    "uuids": []
+  },
+  "walk": [
+    {
+      "undo": "",
+      "redo": "",
+      "depth": 3,
+      "redo_empty": false,
+      "dirty": true,
+      "value": 2.0,
+      "names": [],
+      "uuids": []
+    },
+    {
+      "undo": "",
+      "redo": "",
+      "depth": 2,
+      "redo_empty": false,
+      "dirty": true,
+      "value": 1.0,
+      "names": [],
+      "uuids": []
+    },
+    {
+      "undo": "",
+      "redo": "",
+      "depth": 3,
+      "redo_empty": false,
+      "dirty": true,
+      "value": 2.0,
+      "names": [],
+      "uuids": []
+    },
+    {
+      "undo": "",
+      "redo": "",
+      "depth": 4,
+      "redo_empty": false,
+      "dirty": true,
+      "value": 3.0,
+      "names": [],
+      "uuids": []
+    },
+    {
+      "undo": "",
+      "redo": "",
+      "depth": 5,
+      "redo_empty": false,
+      "dirty": true,
+      "value": 4.0,
+      "names": [],
+      "uuids": []
+    },
+    {
+      "undo": "",
+      "redo": "",
+      "depth": 6,
+      "redo_empty": true,
+      "dirty": true,
+      "value": 5.0,
+      "names": [],
+      "uuids": []
+    }
+  ],
+  "success": {
+    "undo": "",
+    "redo": "",
+    "depth": 6,
+    "redo_empty": true,
+    "dirty": true,
+    "value": 4.0,
+    "names": [
+      "|QAElement1",
+      "|QAElement2"
+    ],
+    "uuids": [
+      "1AE31838-4B65-9C01-7FEB-AA950E94191D",
+      "E402ACA7-4662-184A-F407-0AAD45C25504"
+    ]
+  },
+  "undo": {
+    "undo": "",
+    "redo": "",
+    "depth": 5,
+    "redo_empty": false,
+    "dirty": true,
+    "value": 4.0,
+    "names": [],
+    "uuids": []
+  },
+  "redo_after_second_failure": {
+    "undo": "",
+    "redo": "",
+    "depth": 6,
+    "redo_empty": true,
+    "dirty": true,
+    "value": 4.0,
+    "names": [
+      "|QAElement1",
+      "|QAElement2"
+    ],
+    "uuids": [
+      "1AE31838-4B65-9C01-7FEB-AA950E94191D",
+      "E402ACA7-4662-184A-F407-0AAD45C25504"
+    ]
+  },
+  "status": "PASS"
+}

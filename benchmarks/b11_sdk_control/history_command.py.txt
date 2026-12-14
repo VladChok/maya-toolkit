@@ -1,0 +1,46 @@
+"""Private Maya SDK experiment, registers a fixed two-transform test command."""
+import maya.api.OpenMaya as om
+
+
+def maya_useNewAPI():
+    pass
+
+
+class Probe(om.MPxCommand):
+    def doIt(self,args):
+        self.committed=False
+        mode=args.asString(0)
+        if mode not in ("fail","commit"):
+            raise ValueError("MODE")
+        self.ops=[]
+        for i in (1,2):
+            op=om.MDagModifier()
+            node=op.createNode("transform")
+            op.renameNode(node,"QAElement"+str(i))
+            op.doIt()
+            self.ops.append(op)
+            if i==1 and mode=="fail":
+                op.undoIt()
+                self.setResult("ABORTED")
+                return
+        self.committed=True
+        self.setResult("COMMITTED")
+
+    def isUndoable(self):
+        return self.committed
+
+    def undoIt(self):
+        for op in reversed(self.ops):
+            op.undoIt()
+
+    def redoIt(self):
+        for op in self.ops:
+            op.doIt()
+
+
+def initializePlugin(obj):
+    om.MFnPlugin(obj).registerCommand("forgeHistoryProbe",Probe)
+
+
+def uninitializePlugin(obj):
+    om.MFnPlugin(obj).deregisterCommand("forgeHistoryProbe")

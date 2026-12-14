@@ -1,0 +1,61 @@
+"""SDK control only. No FORGE code or live session. Run from the private QA launcher."""
+import json
+import os
+from pathlib import Path
+import sys
+
+stage=Path("D:/Agents/codex/forge-recovery-58-r01/maya-stage")
+if not (Path(sys.executable).resolve()==stage/"bin/mayapy.exe"
+        and Path(os.environ["MAYA_APP_DIR"]).resolve()==Path.cwd()/"profile"
+        and getattr(sys.modules.get("sitecustomize"),"FORGE_BIND_GUARD",False)):
+    raise RuntimeError("DISPOSABLE_PROFILE_REQUIRED")
+import maya.standalone
+maya.standalone.initialize(name="python")
+import maya.cmds as c
+
+
+def history():
+    return dict(undo=c.undoInfo(q=True,undoName=True),redo=c.undoInfo(q=True,redoName=True),
+                depth=c.undoInfo(q=True),redo_empty=c.undoInfo(q=True,redoQueueEmpty=True),
+                dirty=c.file(q=True,modified=True),value=c.getAttr("Anchor.tx"),
+                names=sorted(c.ls("QAElement*",long=True) or []),
+                uuids=sorted(c.ls("QAElement*",uuid=True) or []))
+
+
+try:
+    assert c.about(batch=True) and c.about(apiVersion=True)==20260300 and c.undoInfo(q=True,state=True)
+    c.loadPlugin(str(Path.cwd()/"history_command.py"),quiet=True)
+    c.createNode("transform",name="Anchor",skipSelect=True)
+    for value in range(1,6):
+        c.setAttr("Anchor.tx",value)
+    c.undo()
+    c.undo()
+    before=history()
+    assert before['value']==3 and not before['redo_empty']
+    assert c.forgeHistoryProbe("fail")==["ABORTED"]
+    after=history()
+    assert before==after
+    events=[]
+    for op in ["undo","undo","redo","redo","redo","redo"]:
+        getattr(c,op)()
+        events.append(history())
+    assert [e['value'] for e in events]==[2,1,2,3,4,5] and all(not e["names"] for e in events)
+    c.undo()
+    base=history()
+    assert c.forgeHistoryProbe("commit")==["COMMITTED"]
+    complete=history()
+    assert complete["depth"]==base["depth"]+1 and complete["redo_empty"] and len(complete["names"])==2
+    c.undo()
+    pending=history()
+    assert not pending["names"] and pending["value"]==4 and not pending["redo_empty"]
+    assert c.forgeHistoryProbe("fail")==["ABORTED"] and history()==pending
+    c.redo()
+    restored=history()
+    assert restored==complete
+    c.undo()
+    assert history()==pending
+    result=dict(scope="SDK control, two transforms only",before=before,after=after,walk=events,
+                success=complete,undo=pending,redo_after_second_failure=restored,status="PASS")
+    Path("history.json").write_text(json.dumps(result,indent=2))
+finally:
+    maya.standalone.uninitialize()
