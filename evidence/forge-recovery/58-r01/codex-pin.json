@@ -1,0 +1,32 @@
+{
+  "status": "REPORTED_PRIVATE_V1_PASS_PENDING_FRIDAY",
+  "release": {
+    "manifestSha256": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37",
+    "commit": "a8c44ceeb34c4f14818d6a28b6bc45679e33f04e",
+    "version": "2.2.2-rc.1"
+  },
+  "previous": {
+    "present": false,
+    "version": "0.173",
+    "path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\4e09a9cebd63f38b\\codex.exe",
+    "profile": "p011-codex-0173",
+    "sha256": "47240fce05f01962ab3b12ee04b2cccdb225e8f9b7be1da8143da0ff7422f30e"
+  },
+  "candidate": {
+    "provenance": "Installed OpenAI Codex desktop runtime, running app-server executable",
+    "signature": {
+      "status": "Valid",
+      "subject": "OpenAI OpCo, LLC"
+    },
+    "path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\0c5c13f43ecf19fd\\codex.exe",
+    "version": "0.177.1",
+    "sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef"
+  },
+  "qualification": {
+    "procedure": "CLIENT-REQUALIFICATION / P01.1",
+    "route": "V1 native disposable Maya profile",
+    "publicLive": false,
+    "acceptanceCommit": "dd41824a70f1612567f4dc636b2bcfe62a37ca91"
+  },
+  "persistentScope": "New versioned Operator pilot ZIP on installed baseline. Preserve bootstrap ABI, preflight hash checks and existing profiles, grant behavior, global config, Receiver, Companion and releases. Require exact-pin FRIDAY and target owner approval before production-root install. Stock rollback to 2.2.2-rc.1; old Codex pin remains absent."
+}

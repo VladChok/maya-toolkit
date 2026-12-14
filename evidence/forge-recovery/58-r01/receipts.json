@@ -1,0 +1,307 @@
+{
+  "issue": "https://github.com/VladChok/maya-toolkit/issues/58",
+  "installed": {
+    "version": "2.2.2-rc.1",
+    "source": "a8c44ceeb34c4f14818d6a28b6bc45679e33f04e",
+    "profile": "p011-codex-0173",
+    "maya_api": 20260300,
+    "scope": "OWNED_DISPOSABLE_PILOT"
+  },
+  "editions": [
+    {
+      "manifest": "8fc3f16a452325ade8217530625c4edcde0c11faf8cc7551906d756d4b4ec78f",
+      "version": "2.1.1-rc.1",
+      "matches": true,
+      "source": "fba896a803262e0e7d95caf8f1542c55782d1f7b",
+      "files": 107
+    },
+    {
+      "manifest": "29f45871392e2a680877bc6f3fd97035a5d02142a383300ae44c938d0e082e01",
+      "version": "2.2.1-rc.1",
+      "matches": true,
+      "source": "c4cbc69328dbf828e1c4596345dfd8f6bc054e47",
+      "files": 116
+    },
+    {
+      "manifest": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37",
+      "version": "2.2.2-rc.1",
+      "matches": true,
+      "source": "a8c44ceeb34c4f14818d6a28b6bc45679e33f04e",
+      "files": 116
+    }
+  ],
+  "installed_preflight_after": {
+    "state": "HOLD",
+    "reason": "CLIENT_BINARY_DRIFT_REQUALIFY"
+  },
+  "client": {
+    "path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\0c5c13f43ecf19fd\\codex.exe",
+    "version": "codex-cli 0.177.1",
+    "signature": "Valid",
+    "previous_path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\4e09a9cebd63f38b\\codex.exe",
+    "previous_present": false,
+    "previous_version": "0.173",
+    "global_forge_registered": false,
+    "previous_sha256": "47240fce05f01962ab3b12ee04b2cccdb225e8f9b7be1da8143da0ff7422f30e",
+    "sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef"
+  },
+  "private_check": {
+    "calls": [
+      {
+        "args": {
+          "limit": 1,
+          "offset": 0,
+          "request_id": "e6024399-8937-447c-95f1-056320a579aa",
+          "section": "summary"
+        },
+        "error": false,
+        "result": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "e6024399-8937-447c-95f1-056320a579aa",
+          "result": {
+            "counts": {
+              "diagnostics": 1,
+              "geometry": 3,
+              "hierarchy": 14,
+              "materials": 3,
+              "selection": 1,
+              "textures": 2,
+              "topology": 3,
+              "transforms": 7,
+              "uv": 4
+            },
+            "details": [
+              "hierarchy",
+              "geometry",
+              "topology",
+              "uv",
+              "materials",
+              "textures",
+              "transforms",
+              "selection",
+              "diagnostics"
+            ],
+            "nonfinite_uvs": 0,
+            "polygons": 108,
+            "texture_status": {
+              "MISSING": 1,
+              "PRESENT": 1,
+              "UNRESOLVED": 0
+            },
+            "unassigned_faces": 0,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "unmapped_faces": 0,
+            "vertices": 102
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "inspect"
+      },
+      {
+        "args": {
+          "edit": {
+            "kind": "primitive.create",
+            "name": "Forge_Refusal",
+            "shape": "cube"
+          },
+          "request_id": "6537225f-2624-449a-88bd-41cda05a22d2"
+        },
+        "error": true,
+        "result": {
+          "error": "HOLD_CAPABILITY"
+        },
+        "tool": "preview"
+      },
+      {
+        "args": {
+          "request_id": "e6024399-8937-447c-95f1-056320a579aa"
+        },
+        "error": false,
+        "result": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "e6024399-8937-447c-95f1-056320a579aa",
+          "result": {
+            "counts": {
+              "diagnostics": 1,
+              "geometry": 3,
+              "hierarchy": 14,
+              "materials": 3,
+              "selection": 1,
+              "textures": 2,
+              "topology": 3,
+              "transforms": 7,
+              "uv": 4
+            },
+            "details": [
+              "hierarchy",
+              "geometry",
+              "topology",
+              "uv",
+              "materials",
+              "textures",
+              "transforms",
+              "selection",
+              "diagnostics"
+            ],
+            "nonfinite_uvs": 0,
+            "polygons": 108,
+            "texture_status": {
+              "MISSING": 1,
+              "PRESENT": 1,
+              "UNRESOLVED": 0
+            },
+            "unassigned_faces": 0,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "unmapped_faces": 0,
+            "vertices": 102
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "status"
+      },
+      {
+        "args": {},
+        "error": false,
+        "result": {
+          "disconnected": true,
+          "schema": "forge-control/1"
+        },
+        "tool": "disconnect"
+      }
+    ],
+    "before_grant": "NO_GRANT",
+    "explicit_revoke": "HOLD_AUTH",
+    "host": {
+      "pid": 43328,
+      "port": 59211
+    },
+    "launch": {
+      "mode": "v1-session",
+      "child_status": "PASS",
+      "returncode": 0,
+      "reason": null,
+      "owned_pid": 43328,
+      "child_gone": true,
+      "peers_preserved": true,
+      "peer_listeners_preserved": true,
+      "pins_preserved": true,
+      "job_processes": 14,
+      "job_gib": 8,
+      "samples": 587,
+      "production": "HOLD",
+      "status": "PASS"
+    },
+    "fixture_file_hashes_before": {
+      "fixture-main.ma": "b16abfc2ec6c0874983a6fd3827fa8b3736fee35045fead7272a6602e46d69ed",
+      "fixture-reference.ma": "ba787c90e60ebf74b25f842a2873a7f237e0a3902f6ab53e17a2d6cb89eb9c42",
+      "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+    },
+    "model_turns": 0,
+    "fixture_file_hashes_after": {
+      "fixture-main.ma": "b16abfc2ec6c0874983a6fd3827fa8b3736fee35045fead7272a6602e46d69ed",
+      "fixture-reference.ma": "ba787c90e60ebf74b25f842a2873a7f237e0a3902f6ab53e17a2d6cb89eb9c42",
+      "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+    },
+    "undo_chunks": 0,
+    "canonical_scene_snapshot_sha256": "eb8f529e613b52e4260141eb1d24c6cbfb853fe119991f5045f4c60efa46b7dd",
+    "disconnected_grant": "HOLD_AUTH",
+    "maya": {
+      "maya_api": 20260300,
+      "maya_version": "2026",
+      "batch": false,
+      "native_calls": [
+        "scene.inspect"
+      ],
+      "autonomous_timer": true,
+      "manual_callback_calls": 0,
+      "preservation": "PASS"
+    },
+    "status": "PASS",
+    "route": "FORGE V1 fixture",
+    "app_server_pids": [
+      57904,
+      69720
+    ],
+    "screenshot_sha256": "33f8e88801eb376a3b5f9f5c1886cd11f4020dd8161553c9d0dbae1116797ec3",
+    "tool_inventory": [
+      "forge_apply",
+      "forge_cancel",
+      "forge_details",
+      "forge_disconnect",
+      "forge_health",
+      "forge_inspect",
+      "forge_plan",
+      "forge_preview",
+      "forge_status",
+      "forge_validate"
+    ],
+    "owner_commands": [
+      {
+        "action": "grant-inspect",
+        "id": "f71d77ab-9c9a-40e3-91fa-b9d6e19f6a2b",
+        "state": "DONE"
+      },
+      {
+        "action": "grant-inspect",
+        "id": "a694efd8-699a-4f70-8bd6-5f33dee34c49",
+        "state": "DONE"
+      },
+      {
+        "action": "revoke",
+        "id": "a1db210e-99ad-490c-a2ed-e6b29eaab45c",
+        "state": "DONE"
+      },
+      {
+        "action": "stop",
+        "id": "436403b7-bfd4-40a6-afce-3121b8885d09",
+        "state": "DONE"
+      }
+    ]
+  },
+  "preservation": {
+    "companion_manifest_sha256": "0fe37183b2cfc896a1a9e600a6c725bb409be1114b626fc43249906a14336640",
+    "peers": {
+      "before": [
+        "TCP 127.0.0.1:17556 0.0.0.0:0 LISTENING 41188",
+        "TCP 127.0.0.1:50007 0.0.0.0:0 LISTENING 41188"
+      ],
+      "after": [
+        "TCP 127.0.0.1:17556 0.0.0.0:0 LISTENING 41188",
+        "TCP 127.0.0.1:50007 0.0.0.0:0 LISTENING 41188"
+      ],
+      "initial_pids": [
+        41188
+      ],
+      "initial_pids_still_present": [
+        41188
+      ]
+    },
+    "companion_files_verified": 131,
+    "storage_before": {
+      "taskCeilingBytes": 4294967296,
+      "utc": "2026-12-14T19:11:44.8662852Z",
+      "stageLogicalBytes": 3230356060,
+      "dFreeBytes": 293603913728,
+      "mode": "direct",
+      "task": "58-r01",
+      "cFreeBytes": 40507633664,
+      "firstOutput": "D:\\Agents\\codex\\forge-recovery-58-r01\\storage-preflight.json",
+      "project": "maya-toolkit"
+    },
+    "storage_after": {
+      "dFreeBytes": 290330722304,
+      "cFreeBytes": 40499666944
+    },
+    "compared_paths_without_reparse": 10
+  }
+}
