@@ -1,0 +1,9 @@
+{"event":"tool_send","layer":"external","mono_ns":175551288484400,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","seq":1,"tool":"direct_batch"}
+{"event":"direct_response","layer":"native","mono_ns":175551453074500,"native_ms":3.1485,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","seq":2,"tool":"direct_batch"}
+{"event":"tool_reply_lost_after_native_commit","layer":"fault","mono_ns":175551453323300,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","seq":3}
+{"event":"tool_result","layer":"external","mono_ns":175551453411600,"ms":164.9275999807287,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","result":{"reason":"RESPONSE_LOST","request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","state":"UNKNOWN"},"seq":4,"tool":"direct_batch"}
+{"event":"tool_send","layer":"external","mono_ns":175551453791500,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","seq":5,"tool":"direct_status"}
+{"event":"direct_response","layer":"native","mono_ns":175551536992100,"native_ms":0.1435,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","seq":6,"tool":"direct_status"}
+{"event":"tool_result","layer":"external","mono_ns":175551537166400,"ms":83.37410000967793,"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","result":{"objects":[{"faces":6,"name":"Forge_BenchRecovery","referenced":false,"shape":"|Forge_BenchRecovery|Forge_BenchRecoveryShape","transform":"|Forge_BenchRecovery","vertices":8,"xyz":[0.0,0.0,0.0]}],"request_id":"93360b39-cb90-4dac-a4e7-e255c52f17e2","state":"COMPLETED"},"seq":7,"tool":"direct_status"}
+{"event":"isolated_operator_stop","layer":"setup","mono_ns":175551652529000,"seq":8,"state":"DONE"}
+{"event":"run_final","layer":"oracle","mono_ns":175562736885500,"outcome":"BLOCKED","reason":"UnboundLocalError: cannot access local variable 'target_in' where it is not associated with a value","seq":9}

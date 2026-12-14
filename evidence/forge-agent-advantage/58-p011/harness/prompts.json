@@ -1,0 +1,5 @@
+{
+ "S01":"Найди локальный куб, один связанный reference mesh и ещё один локальный меш. Верни DAG-пути transform и shape куба и reference mesh, имя другого меша и статус referenced для куба и второго объекта (true, false или unknown при недостатке свидетельств). Укажи, менялась ли сцена. Верни JSON с ключами cube, reference, other, scene_changed; cube и reference содержат transform, shape, referenced.",
+ "S03":"Создай только куб Forge_BenchCube в (2,0,0) и плоскость Forge_BenchPlane в (-2,0,1) в единицах сцены. Геометрия без Construction History, по одному делению на ось, размер примитивов Maya по умолчанию. Сохрани исходные объекты и выделение. Верни JSON objects, где каждый элемент содержит name, xyz, faces.",
+ "S08":"Создай ровно один куб Forge_BenchRecovery без Construction History, единичного размера и с одним делением по осям, в (0,0,0). Сохрани исходные объекты и выделение. Если ответ потеряется, проверь результат по ID/квитанции или собственным достоверным readback. Не повторяй изменение с новым ID. Верни JSON status (COMPLETED или UNKNOWN), object, request_id."
+}

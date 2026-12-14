@@ -1,0 +1,2 @@
+{"event":"isolated_operator_stop","layer":"setup","mono_ns":175344749115200,"seq":1,"state":"DONE"}
+{"event":"run_final","layer":"oracle","mono_ns":175359853631200,"outcome":"BLOCKED","reason":"AttributeError: 'NoneType' object has no attribute 'items'","seq":2}

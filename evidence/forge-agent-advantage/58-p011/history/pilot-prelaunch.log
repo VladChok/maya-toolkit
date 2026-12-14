@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\Agents\codex\forge-agent-advantage-p011\bench.py", line 288, in <module>
+    main()
+    ~~~~^^
+  File "D:\Agents\codex\forge-agent-advantage-p011\bench.py", line 284, in main
+    launch(args.mode)
+    ~~~~~~^^^^^^^^^^^
+  File "D:\Agents\codex\forge-agent-advantage-p011\agent.py", line 180, in launch
+    raise RuntimeError("APPROVED_PROVIDER_CREDENTIAL_MISSING")
+RuntimeError: APPROVED_PROVIDER_CREDENTIAL_MISSING

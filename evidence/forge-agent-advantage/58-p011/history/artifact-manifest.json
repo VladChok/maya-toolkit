@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "taskId": "forge-agent-advantage-p011",
+  "projectId": "maya-toolkit",
+  "artifacts": [
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 266,
+      "createdAt": "2026-12-14T20:47:03.2529514Z",
+      "artifactPath": "storage-preflight.json"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 15219,
+      "createdAt": "2026-12-14T20:49:54.4259049Z",
+      "artifactPath": "bench.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 13232,
+      "createdAt": "2026-12-14T20:51:21.4537353Z",
+      "artifactPath": "agent.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 9111,
+      "createdAt": "2026-12-14T20:48:41.2558028Z",
+      "artifactPath": "oracle.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 1455,
+      "createdAt": "2026-12-14T20:47:47.5352554Z",
+      "artifactPath": "launch_fixture.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 5736,
+      "createdAt": "2026-12-14T20:47:47.5341119Z",
+      "artifactPath": "native_hook.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 3295,
+      "createdAt": "2026-12-14T20:55:58.5700841Z",
+      "artifactPath": "verify_controls.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 3542,
+      "createdAt": "2026-12-14T20:54:29.6586130Z",
+      "artifactPath": "test_contract.py"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 933,
+      "createdAt": "2026-12-14T20:47:03.2539715Z",
+      "artifactPath": "protocol.json"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 1624,
+      "createdAt": "2026-12-14T20:47:03.2539715Z",
+      "artifactPath": "prompts.json"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 14028,
+      "createdAt": "2026-12-14T20:59:21.3157433Z",
+      "artifactPath": "scripted-verification.json"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 1090,
+      "createdAt": "2026-12-14T20:59:22.5566454Z",
+      "artifactPath": "approval-pilot.json"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 1082,
+      "createdAt": "2026-12-14T20:59:22.5708905Z",
+      "artifactPath": "approval-continue.json"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 471,
+      "createdAt": "2026-12-14T20:59:23.3253168Z",
+      "artifactPath": "pilot-prelaunch-final.log"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 1348,
+      "createdAt": "2026-12-14T20:57:16.0347501Z",
+      "artifactPath": "r03-baseline.md"
+    },
+    {
+      "protected": true,
+      "artifactType": "test-result",
+      "retentionPolicy": "manual",
+      "sizeBytes": 170,
+      "createdAt": "2026-12-14T20:59:23.4901257Z",
+      "artifactPath": "agent-report-current.md"
+    }
+  ]
+}

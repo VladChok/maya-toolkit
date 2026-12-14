@@ -1,0 +1,20 @@
+{
+  "agentRuns": 0,
+  "after": {
+    "dFreeBytes": 287556284416,
+    "cFreeBytes": 28889497600
+  },
+  "before": {
+    "projectId": "maya-toolkit",
+    "dFreeBytes": 287596122112,
+    "taskId": "forge-agent-advantage-p011",
+    "reuseStage": "D:\\Agents\\codex\\forge-recovery-58-r01\\maya-stage",
+    "cFreeBytes": 36160602112,
+    "mode": "direct",
+    "plannedBytes": 2147483648
+  },
+  "blocker": "APPROVED_PROVIDER_CREDENTIAL_MISSING",
+  "cleanup": "none",
+  "fixtureOracles": 6,
+  "approval": "recorded"
+}
