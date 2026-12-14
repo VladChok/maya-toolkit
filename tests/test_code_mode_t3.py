@@ -1,5 +1,6 @@
 """Protocol tests. No network, GUI or inference."""
 import json
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -12,7 +13,7 @@ sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'tools')]
 from forge_t3 import LocalModelEndpoint, TOOL_NAMES, decode_calls
 from forge_t3_mcp import EXTENDED, View, editing_slot
 from forge_ollama_native import native_request,openai_response
-from forge_owner import check_runtime, BASE_RUNTIME_SHA
+from forge_owner import check_runtime, runtime_digest, BASE_RUNTIME_SHA
 from maya_toolkit.code_mode.v1.contract import API,Registry
 from maya_toolkit.code_mode.v1.client import SessionClient
 from maya_toolkit.code_mode.p031.reconciliation import Baseline,Principal
@@ -131,7 +132,20 @@ class ModelViewTests(unittest.TestCase):
                              'preview_material','apply','validate','status')})
 
     def test_owner_launcher_exact_reviewed_source_closure(self):
-        self.assertEqual(check_runtime(ROOT),BASE_RUNTIME_SHA)
+        # The production owner must refuse this opt-in candidate. Reconstruct the
+        # reviewed tree separately, so any change outside the addition still fails.
+        self.assertEqual(runtime_digest(ROOT),
+                         'ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20')
+        with self.assertRaisesRegex(RuntimeError, 'differs from pinned candidate'):
+            check_runtime(ROOT)
+        addition = ROOT/'scripts/maya_toolkit/code_mode/v1/b1'
+        def exclude(folder, names):
+            return ['b1'] if Path(folder) == addition.parent else []
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            for name in ('scripts', 'tools'):
+                shutil.copytree(ROOT/name, base/name, ignore=exclude)
+            self.assertEqual(check_runtime(base), BASE_RUNTIME_SHA)
 
     def test_native_model_calls_and_usage_survive_transport_conversion(self):
         real=dict(model='devstral:24b',done=True,prompt_eval_count=45,eval_count=12,

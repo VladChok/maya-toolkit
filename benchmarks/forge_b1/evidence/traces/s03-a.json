@@ -1,0 +1,48 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "c333b947-d611-4351-80e9-5038733a84c7",
+    "seq": 1,
+    "tool": "direct_batch"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "c333b947-d611-4351-80e9-5038733a84c7",
+    "result": {
+      "objects": [
+        {
+          "faces": 6,
+          "name": "Forge_BenchCube",
+          "referenced": false,
+          "shape": "|Forge_BenchCube|Forge_BenchCubeShape",
+          "transform": "|Forge_BenchCube",
+          "vertices": 8,
+          "xyz": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "faces": 1,
+          "name": "Forge_BenchPlane",
+          "referenced": false,
+          "shape": "|Forge_BenchPlane|Forge_BenchPlaneShape",
+          "transform": "|Forge_BenchPlane",
+          "vertices": 4,
+          "xyz": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "request_id": "c333b947-d611-4351-80e9-5038733a84c7",
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "direct_batch"
+  }
+]

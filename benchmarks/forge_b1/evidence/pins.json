@@ -1,0 +1,59 @@
+{
+  "arms": {
+    "A": {
+      "catalog": null,
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "client": null
+    },
+    "B0": {
+      "catalog": "7a604d3af08ff944745e62cc7f10e5c90464aa4f7f728b674cc612f3dd2abeec",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "client": "codex-cli 0.177.1"
+    },
+    "B1-prior": {
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "manifest": "c03b23672e26ccf09958c08699dcc53bd9656e995466eda2d5bca3b027465200",
+      "runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+      "client": "codex-cli 0.177.1"
+    },
+    "B1": {
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+      "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+      "client": "codex-cli 0.177.1"
+    }
+  },
+  "files": {
+    "benchmarks/forge_b1/cards.py": "d446f2ac51edfea764793f37ab13a8203d751a4cc73ea3ff5537c984082838c2",
+    "benchmarks/forge_b1/codex_replay.py": "0ef8375d1b95b384a0657588220038b5e8dfc3e359227fdfa3183d86b117e83b",
+    "benchmarks/forge_b1/context_fit.py": "45e91cbd13593992458262fa1b40d5ad62cb77b66b9057d4756261f571a4a95c",
+    "benchmarks/forge_b1/evidence.py": "901f03ee7bf437342edf837a2d94cd383832a74bdb96d6ebeeaa7e8b4f3565da",
+    "benchmarks/forge_b1/inject_failure.py": "6386c5e581bcd5fb9d82a27a3c6e0d015f82d2d559605861e36b915b46752476",
+    "benchmarks/forge_b1/modeler.py": "4af9b9de0b5f0878ad8fd3209f733e061c750e3f9dd3dfef6ff7d20595505226",
+    "benchmarks/forge_b1/oracle.py": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+    "benchmarks/forge_b1/P012-PLAN-RU.md": "7c685a32d1af40f7b2dee2ab9a47514882ea360561e16c69c87b77c2a5264cbb",
+    "benchmarks/forge_b1/private_control.py": "bfd0be54b1ce2402697fa48cb2023985ec95406d4f5afcbb8beb7e77454824e9",
+    "benchmarks/forge_b1/prompts.json": "8ea7f0fe7ea7a130a6d759ff2b5a5c185ed47a3b3f3d6a7edd16b9917ff1f5d4",
+    "benchmarks/forge_b1/protocol.json": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+    "benchmarks/forge_b1/recheck.py": "6a64daddafcc33ebff3a7607a5e1213848177bc3b915bda56337b806ae1734f2",
+    "benchmarks/forge_b1/responses_replay.py": "81f8c62066ada81ee8c4a282674a14ce6d604c6981e376a24b08d0a537ae3d22",
+    "benchmarks/forge_b1/review.py": "85013d680878db5107d4e21b15fef882fb692e0815a747d14e0c3c483317f23e",
+    "benchmarks/forge_b1/schema_check.py": "c860a186df255be6b57abb19e6a289bcbaaf6d86e5b82c5a07ab8159780796fa",
+    "benchmarks/forge_b1/test_benchmark.py": "351cf6d2f5db476b8dbc381c83648c4ef772d9fb1dcc962b9d0f170135460246",
+    "scripts/maya_toolkit/code_mode/v1/b1/__init__.py": "ab8a987f6feb5e070a7ddfe8ae77bdc1d4f8fe004fc435167cf67927b46dd68d",
+    "scripts/maya_toolkit/code_mode/v1/b1/client.py": "338bd082dbd91c5465185366998cfab6345b1a6531e468d6214b5459fd7c06e7",
+    "scripts/maya_toolkit/code_mode/v1/b1/contract.py": "4638cb401dc348038361274d1bbdef10533eb0645c494326b549fdfdadf8183c",
+    "scripts/maya_toolkit/code_mode/v1/b1/host.py": "4e5957dbe3f34783be138ee30964db8d14bbe649f5d1ce6b505e3be716428271",
+    "scripts/maya_toolkit/code_mode/v1/b1/mcp.py": "431c21d06c6276c34b7de0db1babe45c5b51013f344acf10c6d538c0978b589a",
+    "scripts/maya_toolkit/code_mode/v1/b1/native.py": "d41f1a91140fb4b077f617d4c7dcdbd1fd0e092f8f4d6aa7c6abd8378c40359e",
+    "scripts/maya_toolkit/code_mode/v1/b1/owner.py": "904b382e10771d71574d8f6426472a572b984df46c3e579c8cd6870ed876631d",
+    "scripts/maya_toolkit/code_mode/v1/b1/ui.py": "7e0bfbf681ed706a1c4b8536b20f81a5888239b41a50c6ba3ab49edcfb6230e2",
+    "tests/test_code_mode_t3.py": "9b22712b9d556987e8d33200a735f6c6a1a5254a838678e8d80f2355e317a0ba",
+    "tests/test_code_mode_v1_b1.py": "1f098ceaf35247869a4bb4d1f14cfcc579dc64a510f78157100038652d0588e2",
+    "tests/test_code_mode_v1_b1_scene.py": "804e820685112e9e43c217faab43d2868783d947272c5be48d897d0813775396"
+  },
+  "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+  "original_hook": "1fc5d17695b0370e07b29f986734c10d9236de2fe20416e5f83b4e97e48a4f71"
+}

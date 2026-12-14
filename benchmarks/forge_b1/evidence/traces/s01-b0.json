@@ -1,0 +1,87 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "3edbf24d-3570-4721-8a1d-429fcd1f7b6c",
+    "seq": 1,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "3edbf24d-3570-4721-8a1d-429fcd1f7b6c",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "3edbf24d-3570-4721-8a1d-429fcd1f7b6c",
+      "result": {
+        "next_offset": null,
+        "offset": 0,
+        "rows": [
+          {
+            "path": "|P032_cube",
+            "type": "transform"
+          },
+          {
+            "path": "|P032_cube|P032_cubeShape",
+            "type": "mesh"
+          },
+          {
+            "path": "|P032_sphere",
+            "type": "transform"
+          },
+          {
+            "path": "|P032_sphere|P032_sphereShape",
+            "type": "mesh"
+          },
+          {
+            "path": "|front",
+            "type": "transform"
+          },
+          {
+            "path": "|front|frontShape",
+            "type": "camera"
+          },
+          {
+            "path": "|persp",
+            "type": "transform"
+          },
+          {
+            "path": "|persp|perspShape",
+            "type": "camera"
+          },
+          {
+            "path": "|qaRef:referenceMesh",
+            "type": "transform"
+          },
+          {
+            "path": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+            "type": "mesh"
+          },
+          {
+            "path": "|side",
+            "type": "transform"
+          },
+          {
+            "path": "|side|sideShape",
+            "type": "camera"
+          },
+          {
+            "path": "|top",
+            "type": "transform"
+          },
+          {
+            "path": "|top|topShape",
+            "type": "camera"
+          }
+        ],
+        "section": "hierarchy",
+        "total": 14
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_inspect"
+  }
+]

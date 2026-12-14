@@ -1,0 +1,155 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "61deea26-96f8-4221-9b3c-4275c83852f6",
+    "seq": 1,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "61deea26-96f8-4221-9b3c-4275c83852f6",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "61deea26-96f8-4221-9b3c-4275c83852f6",
+      "result": {
+        "next_offset": null,
+        "offset": 0,
+        "provenance": {
+          "references": {
+            "complete": true,
+            "total": 1,
+            "unknown": [],
+            "unknown_count": 0,
+            "unloaded": [],
+            "unloaded_count": 0
+          },
+          "source": "maya.referenceQuery",
+          "version": "forge-b1/1"
+        },
+        "rows": [
+          {
+            "isReferenced": false,
+            "path": "|P032_cube",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": false,
+            "path": "|P032_cube|P032_cubeShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "mesh"
+          },
+          {
+            "isReferenced": false,
+            "path": "|P032_sphere",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": false,
+            "path": "|P032_sphere|P032_sphereShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "mesh"
+          },
+          {
+            "isReferenced": false,
+            "path": "|front",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": false,
+            "path": "|front|frontShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "camera"
+          },
+          {
+            "isReferenced": false,
+            "path": "|persp",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": false,
+            "path": "|persp|perspShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "camera"
+          },
+          {
+            "isReferenced": true,
+            "path": "|qaRef:referenceMesh",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": true,
+            "path": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "mesh"
+          },
+          {
+            "isReferenced": false,
+            "path": "|side",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": false,
+            "path": "|side|sideShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "camera"
+          },
+          {
+            "isReferenced": false,
+            "path": "|top",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "transform"
+          },
+          {
+            "isReferenced": false,
+            "path": "|top|topShape",
+            "reason": null,
+            "source": "maya.referenceQuery",
+            "status": "OK",
+            "type": "camera"
+          }
+        ],
+        "section": "hierarchy",
+        "total": 14
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_inspect"
+  }
+]

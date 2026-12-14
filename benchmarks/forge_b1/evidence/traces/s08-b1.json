@@ -1,0 +1,161 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+    "seq": 1,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+      "result": {
+        "creates": 1,
+        "dry_run": true,
+        "edit": {
+          "items": [
+            {
+              "name": "Forge_BenchRecovery",
+              "shape": "cube",
+              "xyz": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "edition": "forge-b1/1",
+        "plan": {
+          "items": [
+            {
+              "name": "Forge_BenchRecovery",
+              "shape": "cube",
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "plan_sha256": "e9c4cba5fe43506f3d7c4ae0390f6a61e12312308521605ab237e03dcd868e44",
+        "previous": null,
+        "remaining_after": 15
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+    "seq": 3,
+    "tool": "forge_apply"
+  },
+  {
+    "event": "tool_reply_lost_after_native_commit",
+    "layer": "fault",
+    "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+    "seq": 4
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+    "result": {
+      "reason": "RESPONSE_LOST",
+      "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+      "state": "UNKNOWN"
+    },
+    "seq": 5,
+    "tool": "forge_apply"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+    "seq": 6,
+    "tool": "forge_status"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "SCOPED_DELTA",
+      "reason": null,
+      "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+      "result": {
+        "after": "3b835b87b344e211de1dc179af35c991aaa02b4a05f07edc46dd897eddf75146",
+        "before": "b978f9140b6e2b79f03e8e2f3e424d2ac760c23b7340aaa60a573e932f128b9f",
+        "created": 1,
+        "edition": "forge-b1/1",
+        "kind": "assembly.create",
+        "objects": [
+          {
+            "object": "f36d0f96-4d90-31f9-f7f7-1f9977dcccaf",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_BenchRecovery",
+              "object": "f36d0f96-4d90-31f9-f7f7-1f9977dcccaf",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shape": "cube"
+          }
+        ],
+        "plan_sha256": "e9c4cba5fe43506f3d7c4ae0390f6a61e12312308521605ab237e03dcd868e44",
+        "undo_chunk": "ForgeB1_e903d54c-3120-4717-a4a4-4cc21729d8bd",
+        "verified": true
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 7,
+    "tool": "forge_status"
+  }
+]

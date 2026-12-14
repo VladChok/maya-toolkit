@@ -1,0 +1,80 @@
+{
+  "asset": "Modeler Lab P03 Tron",
+  "mode": "offline_export_only",
+  "pins": {
+    "Tron.fbx": "ecd86cbbfe1f7a56f5fa85ac3a7265a78f76493ea5cad6960b3bb4dab91c7986",
+    "Tron_baseline.mb": "23a2da91e2108c985830703847fb3acddc1d888e2d97e5d9f1f82ec416fbf3d6",
+    "mesh.json": "3ca45a901787cfd60bb5fec1dbb2c7cae0e7ab94cb4c1a57c0d1e73d31ca2022",
+    "baseline.json": "279d4c311caf8ef7007fa97d8dbe4a5280d3c59723ab1b455274d636ecaef957",
+    "uv.json": "dbfdc9660e1e294d557b50546e649de02ffdc7faa7a384b3c83500aa63b35bd2"
+  },
+  "vertices": 1286,
+  "polygons": 1697,
+  "triangles": 2564,
+  "registration": {
+    "corners": 4,
+    "minimum_gap_cm": 1.1825332641601562,
+    "maximum_gap_cm": 1.3640899658203125
+  },
+  "edges": 2979,
+  "bounds": [
+    [
+      -35.63591003417969,
+      0.011440485715866089,
+      -17.817466735839844
+    ],
+    [
+      33.64435577392578,
+      96.42461395263672,
+      37.74775695800781
+    ]
+  ],
+  "uv_shells": 27,
+  "uv_count": 1812,
+  "injected_missing_uv_index": "detected",
+  "candidate_plan": {
+    "kind": "assembly.create",
+    "items": [
+      {
+        "shape": "cube",
+        "name": "Forge_LeftRear",
+        "xyz": [
+          -37.5,
+          0.5,
+          -19.5
+        ]
+      },
+      {
+        "shape": "cube",
+        "name": "Forge_LeftFront",
+        "xyz": [
+          -37.5,
+          0.5,
+          39.5
+        ]
+      },
+      {
+        "shape": "cube",
+        "name": "Forge_RightRear",
+        "xyz": [
+          35.5,
+          0.5,
+          -19.5
+        ]
+      },
+      {
+        "shape": "cube",
+        "name": "Forge_RightFront",
+        "xyz": [
+          35.5,
+          0.5,
+          39.5
+        ]
+      }
+    ]
+  },
+  "plan_digest": "f32881070f453dbe25be9131d0b07379bee73cec6a4fbcca2f686b960166d319",
+  "agent_runs": 0,
+  "native_asset_execution": "HOLD",
+  "defect_verdict_56": "NOT_EVALUATED"
+}

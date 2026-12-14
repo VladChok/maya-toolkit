@@ -1,0 +1,198 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "c273bbf9-63b5-4099-95af-6b7bfa2b538e",
+    "seq": 1,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "c273bbf9-63b5-4099-95af-6b7bfa2b538e",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "c273bbf9-63b5-4099-95af-6b7bfa2b538e",
+      "result": {
+        "creates": 2,
+        "dry_run": true,
+        "edit": {
+          "items": [
+            {
+              "name": "Forge_BenchCube",
+              "shape": "cube",
+              "xyz": [
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Forge_BenchPlane",
+              "shape": "plane",
+              "xyz": [
+                -2,
+                0,
+                1
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "edition": "forge-b1/1",
+        "plan": {
+          "items": [
+            {
+              "name": "Forge_BenchCube",
+              "shape": "cube",
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Forge_BenchPlane",
+              "shape": "plane",
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "plan_sha256": "3e304a927c285010f144b1974c7aadced3860ad2334ebc85eea8fcfdeb9b63e3",
+        "previous": null,
+        "remaining_after": 14
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "bdfc9231-46e8-4fcf-81a7-fd670e1da8fe",
+    "seq": 3,
+    "tool": "forge_apply"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "bdfc9231-46e8-4fcf-81a7-fd670e1da8fe",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "SCOPED_DELTA",
+      "reason": null,
+      "request_id": "bdfc9231-46e8-4fcf-81a7-fd670e1da8fe",
+      "result": {
+        "after": "329838d5b1b2361e6718067658f493fa2df326db4c829e0d5e326a6b54b36a6f",
+        "before": "ea5a4a5504a3f7b3d6b2ad0d6eb85c1b174de77947c2617281bebe6158caa709",
+        "created": 2,
+        "edition": "forge-b1/1",
+        "kind": "assembly.create",
+        "objects": [
+          {
+            "object": "c9ad9601-45d5-fe1a-e03e-708e4b0359fa",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_BenchCube",
+              "object": "c9ad9601-45d5-fe1a-e03e-708e4b0359fa",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            },
+            "shape": "cube"
+          },
+          {
+            "object": "a57a0abb-4056-eba7-eb86-0e886cfbd32c",
+            "observed": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_BenchPlane",
+              "object": "a57a0abb-4056-eba7-eb86-0e886cfbd32c",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            },
+            "shape": "plane"
+          }
+        ],
+        "plan_sha256": "3e304a927c285010f144b1974c7aadced3860ad2334ebc85eea8fcfdeb9b63e3",
+        "undo_chunk": "ForgeB1_bdfc9231-46e8-4fcf-81a7-fd670e1da8fe",
+        "verified": true
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 4,
+    "tool": "forge_apply"
+  }
+]

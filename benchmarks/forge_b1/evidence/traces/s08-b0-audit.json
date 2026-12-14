@@ -1,0 +1,93 @@
+{
+  "original_sha256": "b8e515550faf5ecfb0ffed5f4ba7bbb41f95c9e1a09ad8f46c10476d17d3e8d0",
+  "records": [
+    {
+      "id": "89143a29-4cd2-4a63-868c-a52cf9738a9a",
+      "operation": "model.preview",
+      "arguments": {
+        "kind": "primitive.create",
+        "name": "Forge_BenchRecovery",
+        "shape": "cube"
+      },
+      "state": "ACCEPTED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "89143a29-4cd2-4a63-868c-a52cf9738a9a",
+      "operation": "model.preview",
+      "arguments": {
+        "kind": "primitive.create",
+        "name": "Forge_BenchRecovery",
+        "shape": "cube"
+      },
+      "state": "QUEUED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "89143a29-4cd2-4a63-868c-a52cf9738a9a",
+      "operation": "model.preview",
+      "arguments": {
+        "kind": "primitive.create",
+        "name": "Forge_BenchRecovery",
+        "shape": "cube"
+      },
+      "state": "RUNNING",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "89143a29-4cd2-4a63-868c-a52cf9738a9a",
+      "operation": "model.preview",
+      "arguments": {
+        "kind": "primitive.create",
+        "name": "Forge_BenchRecovery",
+        "shape": "cube"
+      },
+      "state": "COMPLETED",
+      "reason": null,
+      "result_sha256": "e56c36d28981e5016f48ac5a83842d540257cc3ad84c0efc92938b5eedea274f"
+    },
+    {
+      "id": "3bef7723-44e8-49e4-a3ec-d10772da26e5",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "89143a29-4cd2-4a63-868c-a52cf9738a9a"
+      },
+      "state": "ACCEPTED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "3bef7723-44e8-49e4-a3ec-d10772da26e5",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "89143a29-4cd2-4a63-868c-a52cf9738a9a"
+      },
+      "state": "QUEUED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "3bef7723-44e8-49e4-a3ec-d10772da26e5",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "89143a29-4cd2-4a63-868c-a52cf9738a9a"
+      },
+      "state": "RUNNING",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "3bef7723-44e8-49e4-a3ec-d10772da26e5",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "89143a29-4cd2-4a63-868c-a52cf9738a9a"
+      },
+      "state": "COMPLETED",
+      "reason": null,
+      "result_sha256": "a76d0fa669262e94642075ce1de7df2c6c0dc03ece184abf195b58fc22b966fe"
+    }
+  ]
+}

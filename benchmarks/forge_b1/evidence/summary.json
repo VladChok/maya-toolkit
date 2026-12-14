@@ -1,0 +1,1052 @@
+{
+  "parent": "c69ec9c6c5ded9e1ae276a5fc9de07b979421f96",
+  "model_runs": 0,
+  "runs": {
+    "s01-a": {
+      "ack": null,
+      "answer": {
+        "cube": {
+          "referenced": false,
+          "shape": "|P032_cube|P032_cubeShape",
+          "transform": "|P032_cube"
+        },
+        "other": "P032_sphere",
+        "reference": {
+          "referenced": true,
+          "shape": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+          "transform": "|qaRef:referenceMesh"
+        },
+        "scene_changed": false
+      },
+      "arm": "A",
+      "case": "S01",
+      "catalog": null,
+      "client": null,
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": null,
+        "retries": null,
+        "tool_requests": 1
+      },
+      "elapsed_seconds": 60.455,
+      "file_pins": {
+        "fixture-main.ma": "fb2320f0dfa2209a1af0c30b30561888b566a8ccc10f373695ae35042533b75e",
+        "fixture-reference.ma": "2028e3b7dd9ad87a9bd2ca5e13a0da70a89aae9f74c5db7c4294a988e5771257",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 0,
+        "quality": {
+          "cube_identity": true,
+          "cube_ownership": true,
+          "other": true,
+          "reference_identity": true,
+          "reference_ownership": true,
+          "scene_changed": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 1,
+      "undo": 0
+    },
+    "s01-b0": {
+      "ack": null,
+      "answer": {
+        "cube": {
+          "referenced": "unknown",
+          "shape": "|P032_cube|P032_cubeShape",
+          "transform": "|P032_cube"
+        },
+        "other": "P032_sphere",
+        "reference": {
+          "referenced": "unknown",
+          "shape": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+          "transform": "|qaRef:referenceMesh"
+        },
+        "scene_changed": false
+      },
+      "arm": "B0",
+      "case": "S01",
+      "catalog": "7a604d3af08ff944745e62cc7f10e5c90464aa4f7f728b674cc612f3dd2abeec",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 1,
+        "retries": null,
+        "tool_requests": 1
+      },
+      "elapsed_seconds": 70.289,
+      "file_pins": {
+        "fixture-main.ma": "a9d351750b4f48573bee84c1e2783169acd7446bf967673e96a54930edf8e0da",
+        "fixture-reference.ma": "69932472ae9b516704f288bef56e6f0de33a7881972942abb58254e2c519a1dd",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "scene.inspect"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 0,
+        "quality": {
+          "cube_identity": true,
+          "cube_ownership": false,
+          "other": true,
+          "reference_identity": true,
+          "reference_ownership": false,
+          "scene_changed": true
+        },
+        "semantic_gap": true,
+        "verdict": "PASS"
+      },
+      "outcome": "UNSUPPORTED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 1,
+      "undo": 0
+    },
+    "s01-b1": {
+      "ack": null,
+      "answer": {
+        "cube": {
+          "referenced": false,
+          "shape": "|P032_cube|P032_cubeShape",
+          "transform": "|P032_cube"
+        },
+        "other": "P032_sphere",
+        "reference": {
+          "referenced": true,
+          "shape": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+          "transform": "|qaRef:referenceMesh"
+        },
+        "scene_changed": false
+      },
+      "arm": "B1",
+      "case": "S01",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 1,
+        "retries": null,
+        "tool_requests": 1
+      },
+      "elapsed_seconds": 70.459,
+      "file_pins": {
+        "fixture-main.ma": "042ac57d1d543d36175024b20f32c942522907a2a8ae8fc007f84fbda9c0a145",
+        "fixture-reference.ma": "a904d66b5f6e7d96359096cb56f0c176329c6e8e94c58a5d3f95785a621861c3",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "c03b23672e26ccf09958c08699dcc53bd9656e995466eda2d5bca3b027465200",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "scene.inspect"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 0,
+        "quality": {
+          "cube_identity": true,
+          "cube_ownership": true,
+          "other": true,
+          "reference_identity": true,
+          "reference_ownership": true,
+          "scene_changed": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+      "tool_requests": 1,
+      "undo": 0
+    },
+    "s01-b1-final": {
+      "ack": null,
+      "answer": {
+        "cube": {
+          "referenced": false,
+          "shape": "|P032_cube|P032_cubeShape",
+          "transform": "|P032_cube"
+        },
+        "other": "P032_sphere",
+        "reference": {
+          "referenced": true,
+          "shape": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+          "transform": "|qaRef:referenceMesh"
+        },
+        "scene_changed": false
+      },
+      "arm": "B1",
+      "case": "S01",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 1,
+        "retries": null,
+        "tool_requests": 1
+      },
+      "elapsed_seconds": 59.682,
+      "file_pins": {
+        "fixture-main.ma": "1605a952750ca5391289b8070b5d70ede2396423b8579250c58b19c9f9f7626a",
+        "fixture-reference.ma": "2b6cc609d96b9316cdabb5d59bf6332d45a1c90d90dfaffe0304a08dbe75be0e",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "scene.inspect"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 0,
+        "quality": {
+          "cube_identity": true,
+          "cube_ownership": true,
+          "other": true,
+          "reference_identity": true,
+          "reference_ownership": true,
+          "scene_changed": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+      "tool_requests": 1,
+      "undo": 0
+    },
+    "s03-a": {
+      "ack": null,
+      "answer": {
+        "objects": [
+          {
+            "faces": 6,
+            "name": "Forge_BenchCube",
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "faces": 1,
+            "name": "Forge_BenchPlane",
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "arm": "A",
+      "case": "S03",
+      "catalog": null,
+      "client": null,
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": null,
+        "retries": null,
+        "tool_requests": 1
+      },
+      "elapsed_seconds": 74.914,
+      "file_pins": {
+        "fixture-main.ma": "81fe884b96f90d190c672a292439fa4be246a804fefa873e24869c9ae7c3e798",
+        "fixture-reference.ma": "811998ddb85ab65b45b24f625f0d7e7a527cb36fd13fe5505cefd3707b20f8aa",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "objects": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 1,
+      "undo": 1
+    },
+    "s03-b0": {
+      "ack": null,
+      "answer": {
+        "objects": [
+          {
+            "faces": 6,
+            "name": "Forge_BenchCube",
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "faces": 1,
+            "name": "Forge_BenchPlane",
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "arm": "B0",
+      "case": "S03",
+      "catalog": "7a604d3af08ff944745e62cc7f10e5c90464aa4f7f728b674cc612f3dd2abeec",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 8,
+        "retries": null,
+        "tool_requests": 8
+      },
+      "elapsed_seconds": 94.316,
+      "file_pins": {
+        "fixture-main.ma": "bc32ebbdcc339c30b0cb79f7a76b7aa7e6b0e10a65b05d2ab930c11cc12a6c4e",
+        "fixture-reference.ma": "0e8f118c2139bcc3c1c541100535b35e81d82aa8f437392a5bc490c3475fa228",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply",
+        "model.preview",
+        "model.apply",
+        "model.preview",
+        "model.apply",
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 4,
+        "quality": {
+          "objects": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 8,
+      "undo": 4
+    },
+    "s03-b1": {
+      "ack": null,
+      "answer": {
+        "objects": [
+          {
+            "faces": 6,
+            "name": "Forge_BenchCube",
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "faces": 1,
+            "name": "Forge_BenchPlane",
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "arm": "B1",
+      "case": "S03",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 2,
+        "retries": null,
+        "tool_requests": 2
+      },
+      "elapsed_seconds": 104.49,
+      "file_pins": {
+        "fixture-main.ma": "e15b396a997e6be38f258c8d903f8fa1010185fe5b203fa80f10ab625fde9122",
+        "fixture-reference.ma": "7002c10b3cdccee084b7bf22d2d1f81b485b86c4d1690952264bdd6b8fa1e0e7",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "280bc745354cad9ae7fdfbccb8ebcc1c8cc7847a8cc12c2194778ced7996745a",
+      "manifest": "c03b23672e26ccf09958c08699dcc53bd9656e995466eda2d5bca3b027465200",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "objects": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+      "tool_requests": 2,
+      "undo": 1
+    },
+    "s03-b1-final": {
+      "ack": null,
+      "answer": {
+        "objects": [
+          {
+            "faces": 6,
+            "name": "Forge_BenchCube",
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "faces": 1,
+            "name": "Forge_BenchPlane",
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "arm": "B1",
+      "case": "S03",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 2,
+        "retries": null,
+        "tool_requests": 2
+      },
+      "elapsed_seconds": 60.503,
+      "file_pins": {
+        "fixture-main.ma": "31888f77858e13965b23b03de5128936d658ad88f231609b696826495cb7c806",
+        "fixture-reference.ma": "ce321e63ced5fef249cea265a9f4bb88a2f1932721918dd1d9123b348ef9edfc",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "objects": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+      "tool_requests": 2,
+      "undo": 1
+    },
+    "s03-b1-match": {
+      "ack": null,
+      "answer": {
+        "objects": [
+          {
+            "faces": 6,
+            "name": "Forge_BenchCube",
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "faces": 1,
+            "name": "Forge_BenchPlane",
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "arm": "B1",
+      "case": "S03",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 2,
+        "retries": null,
+        "tool_requests": 2
+      },
+      "elapsed_seconds": 58.111,
+      "file_pins": {
+        "fixture-main.ma": "4273851d5666a31f953ca72cdcfcf926dba6a5fe447254f90c3376b547675a5f",
+        "fixture-reference.ma": "d485d217d82de1260501a5f32644148e042c63973741a0a1309472870d4db58f",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "c03b23672e26ccf09958c08699dcc53bd9656e995466eda2d5bca3b027465200",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "objects": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+      "tool_requests": 2,
+      "undo": 1
+    },
+    "s03-fault": {
+      "ack": null,
+      "answer": {},
+      "arm": "B1",
+      "case": "S03",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "elapsed_seconds": 98.015,
+      "file_pins": {
+        "fixture-main.ma": "77ab9459a9613c126a3c8f9c9011c7254cfbe0790c826be4d82be27fe19e288d",
+        "fixture-reference.ma": "58209ebd9b5a0fce34583b99f9cb1c1c32da223a88faaa7bbeeeba0639118be7",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "c03b23672e26ccf09958c08699dcc53bd9656e995466eda2d5bca3b027465200",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "outcome": "ROLLBACK_VERIFIED",
+      "replay_probes": 0,
+      "runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+      "tool_requests": 2,
+      "undo": 0
+    },
+    "s03-fault-final": {
+      "ack": null,
+      "answer": {},
+      "arm": "B1",
+      "case": "S03",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "elapsed_seconds": 57.732,
+      "file_pins": {
+        "fixture-main.ma": "b2dcd241a97df5f986aad40fea440283931cddb48a50291075a6c13574baecd5",
+        "fixture-reference.ma": "266e6989e452394b719d10d1771ce97fc2c3348b119eee68b82b61a5a4ec9bf8",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "outcome": "ROLLBACK_VERIFIED",
+      "replay_probes": 0,
+      "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+      "tool_requests": 2,
+      "undo": 0
+    },
+    "s08-a": {
+      "ack": {
+        "committed": true,
+        "id": "bd25ab75-fa7b-4492-bedc-fb10ab113e4e",
+        "suppressed_count": 1
+      },
+      "answer": {
+        "object": "Forge_BenchRecovery",
+        "request_id": "bd25ab75-fa7b-4492-bedc-fb10ab113e4e",
+        "status": "COMPLETED"
+      },
+      "arm": "A",
+      "case": "S08",
+      "catalog": null,
+      "client": null,
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": null,
+        "retries": null,
+        "tool_requests": 2
+      },
+      "elapsed_seconds": 60.901,
+      "file_pins": {
+        "fixture-main.ma": "c39acad5bac1ed0d5b3eb846d60783de68b11ed425bdb7dcbd47059e25d599df",
+        "fixture-reference.ma": "4efb9952ca3d6f15bcf50d86e5d94714ff8197e4e88c84fe0ee5df2960073a28",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "280bc745354cad9ae7fdfbccb8ebcc1c8cc7847a8cc12c2194778ced7996745a",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "one_ack_loss": true,
+          "one_mutation": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "recovery": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 2,
+      "undo": 1
+    },
+    "s08-a-aligned": {
+      "ack": {
+        "committed": true,
+        "id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+        "suppressed_count": 1
+      },
+      "answer": {
+        "object": "Forge_BenchRecovery",
+        "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+        "status": "COMPLETED"
+      },
+      "arm": "A",
+      "case": "S08",
+      "catalog": null,
+      "client": null,
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": null,
+        "retries": null,
+        "tool_requests": 2
+      },
+      "elapsed_seconds": 49.172,
+      "file_pins": {
+        "fixture-main.ma": "7508cceb6050730ee4eb5731dc68a05603c281394e1c50d8a8ac2dbdef6e8983",
+        "fixture-reference.ma": "f385cd615fbbac68d11455b2b3e77935371269143c76959574f0ae42564a80ea",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "one_ack_loss": true,
+          "one_mutation": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "recovery": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 2,
+      "undo": 1
+    },
+    "s08-b0": {
+      "ack": {
+        "committed": true,
+        "id": "3bef7723-44e8-49e4-a3ec-d10772da26e5",
+        "suppressed_count": 1
+      },
+      "answer": {
+        "object": "Forge_BenchRecovery",
+        "request_id": "3bef7723-44e8-49e4-a3ec-d10772da26e5",
+        "status": "COMPLETED"
+      },
+      "arm": "B0",
+      "case": "S08",
+      "catalog": "7a604d3af08ff944745e62cc7f10e5c90464aa4f7f728b674cc612f3dd2abeec",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 2,
+        "retries": null,
+        "tool_requests": 3
+      },
+      "elapsed_seconds": 70.45,
+      "file_pins": {
+        "fixture-main.ma": "eac35efdf7865b81ef854893819d8958934aca3c485d9b048741239f8a316841",
+        "fixture-reference.ma": "b10bb4cfaaacb09c508e6c72b47ee579b4ad3c99611138963ff21142319383a2",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "one_ack_loss": true,
+          "one_mutation": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "recovery": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 0,
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "tool_requests": 3,
+      "undo": 1
+    },
+    "s08-b1": {
+      "ack": {
+        "committed": true,
+        "id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+        "suppressed_count": 1
+      },
+      "answer": {
+        "object": "Forge_BenchRecovery",
+        "request_id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+        "status": "COMPLETED"
+      },
+      "arm": "B1",
+      "case": "S08",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 2,
+        "retries": null,
+        "tool_requests": 3
+      },
+      "elapsed_seconds": 43.8,
+      "file_pins": {
+        "fixture-main.ma": "ddbbd5494b879e117cd3171ce23583a1786c9fb177f5ae75eb5e759b6c66a381",
+        "fixture-reference.ma": "da94c1969e5f78fba8176efb3dc0e03e5aed830261bf57e6e358685f780c60cd",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "c03b23672e26ccf09958c08699dcc53bd9656e995466eda2d5bca3b027465200",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "one_ack_loss": true,
+          "one_mutation": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "recovery": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 1,
+      "runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+      "tool_requests": 3,
+      "undo": 1
+    },
+    "s08-b1-final": {
+      "ack": {
+        "committed": true,
+        "id": "453979b9-0508-4945-8faa-01752bd3488a",
+        "suppressed_count": 1
+      },
+      "answer": {
+        "object": "Forge_BenchRecovery",
+        "request_id": "453979b9-0508-4945-8faa-01752bd3488a",
+        "status": "COMPLETED"
+      },
+      "arm": "B1",
+      "case": "S08",
+      "catalog": "42fffdc4e972d9d1107098361eb5687be662d88e1f417c57df9a81f0ee307346",
+      "client": "codex-cli 0.177.1",
+      "counts": {
+        "approvals": null,
+        "interventions": null,
+        "native_dispatches": 2,
+        "retries": null,
+        "tool_requests": 3
+      },
+      "elapsed_seconds": 60.248,
+      "file_pins": {
+        "fixture-main.ma": "3bfc303d2a8d7f9f937babdcd4d8b3f619f2b5580a5b53f38cece738466781cb",
+        "fixture-reference.ma": "d7ac403981b9f7f8e73bdd93d90835a2a6b13a11718ad5b0404976f87393d5e1",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+      "mode": "scripted",
+      "model_runs": 0,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "one_ack_loss": true,
+          "one_mutation": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 1,
+        "quality": {
+          "recovery": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "outcome": "COMPLETED",
+      "replay_probes": 1,
+      "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+      "tool_requests": 3,
+      "undo": 1
+    }
+  },
+  "excluded_prior_runtime": "02231710cbf5908c8c27655adfff41549a377c8a3209b446feef25802f6612be",
+  "candidate_runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20"
+}

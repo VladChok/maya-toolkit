@@ -1,0 +1,15 @@
+{
+  "mode": "experimental_schema_only",
+  "client_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+  "schema_sha256": {
+    "v2/ThreadStartParams": "e32a9ebe79425619b1cc541768cf0ac199294f4106a86e9cc08e74e1e5139b30",
+    "v2/ThreadStartResponse": "9faf240aa726a8401e6d9f3ceba4061ab4ee05f97fe51959e87acc8b2cf04104",
+    "v2/TurnStartParams": "6624fbfa2a279ff5979bc82c4ed01c6f266e2600467437772d55a6845df6e7b6",
+    "DynamicToolCallParams": "493dde1b1ebc8f87de27050b3e4d9cf1accca07ec6e7c6e25a88a48ff6e03237",
+    "DynamicToolCallResponse": "af6db1f02adfc877d79827d3645f566ec5e72998df6dca75a34850682f54f9ee",
+    "v2/ThreadTokenUsageUpdatedNotification": "aba4f6c7e4a19b2b842c08ee793b57000c07dafd57b922ad0d8e7c76609108c2",
+    "v2/GetAccountResponse": "c8f5bcaa0aa026af178060134f5e4e3d048940eaaf5082a8011ac9dcc5996ad1",
+    "v2/ModelListResponse": "4f64f86c507002814f7b00d89334723cae6d93a1050eb5b170e0ba8457195fb2"
+  },
+  "live_qualification": "HOLD"
+}

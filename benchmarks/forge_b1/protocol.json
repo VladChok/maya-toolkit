@@ -1,0 +1,32 @@
+{
+  "status": "HOLD",
+  "protocol": "b1-review-1",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "reasoning_effort": "low",
+  "verbosity": "low",
+  "store": false,
+  "parallel_tool_calls": false,
+  "service_tier": "default",
+  "wall_seconds": 240,
+  "startup_seconds": 120,
+  "max_turns": 12,
+  "max_input_tokens_per_turn": 7000,
+  "max_output_tokens_per_turn": 900,
+  "input_tokens_per_run": 40000,
+  "output_tokens_per_run": 7200,
+  "input_usd_per_million": 0.75,
+  "output_usd_per_million": 4.5,
+  "count_request_bytes_limit": 32768,
+  "count_reserved_input_per_turn": 36000,
+  "maya_api": 20260300,
+  "operator_manifest": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+  "v1_manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+  "codex_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+  "astra": {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "openai",
+    "auth": "chatgpt",
+    "service_tier": "default"
+  }
+}

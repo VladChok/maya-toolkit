@@ -1,0 +1,129 @@
+{
+  "original_sha256": "fd6ced2e08d6d9c8344615770fce20710c763f49073b28f90484e0f1428a8696",
+  "records": [
+    {
+      "id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchRecovery",
+            "shape": "cube",
+            "xyz": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "ACCEPTED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchRecovery",
+            "shape": "cube",
+            "xyz": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "QUEUED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchRecovery",
+            "shape": "cube",
+            "xyz": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "RUNNING",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchRecovery",
+            "shape": "cube",
+            "xyz": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "COMPLETED",
+      "reason": null,
+      "result_sha256": "3a91e836e0f74a6806c7f3176da6e36f519fd4a01d516d416ec40cb449b93f2e"
+    },
+    {
+      "id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0"
+      },
+      "state": "ACCEPTED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0"
+      },
+      "state": "QUEUED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0"
+      },
+      "state": "RUNNING",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "e903d54c-3120-4717-a4a4-4cc21729d8bd",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "9d9544d7-2990-4a5d-8bc8-f9cb15c09ad0"
+      },
+      "state": "COMPLETED",
+      "reason": null,
+      "result_sha256": "4de8019dfffdca960fa215db704a992d7a8d8dc3bf50dcc3bca0ffc3241f2507"
+    }
+  ]
+}

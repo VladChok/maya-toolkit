@@ -1,0 +1,60 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+    "seq": 1,
+    "tool": "direct_batch"
+  },
+  {
+    "event": "tool_reply_lost_after_native_commit",
+    "layer": "fault",
+    "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+    "seq": 2
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+    "result": {
+      "reason": "RESPONSE_LOST",
+      "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+      "state": "UNKNOWN"
+    },
+    "seq": 3,
+    "tool": "direct_batch"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+    "seq": 4,
+    "tool": "direct_status"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+    "result": {
+      "objects": [
+        {
+          "faces": 6,
+          "name": "Forge_BenchRecovery",
+          "referenced": false,
+          "shape": "|Forge_BenchRecovery|Forge_BenchRecoveryShape",
+          "transform": "|Forge_BenchRecovery",
+          "vertices": 8,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "request_id": "66b3b0ee-f624-4f87-bab3-f21224f77921",
+      "state": "COMPLETED"
+    },
+    "seq": 5,
+    "tool": "direct_status"
+  }
+]

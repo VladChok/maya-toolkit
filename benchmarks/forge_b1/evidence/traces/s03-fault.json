@@ -1,0 +1,99 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+    "seq": 1,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+      "result": {
+        "creates": 2,
+        "dry_run": true,
+        "edit": {
+          "items": [
+            {
+              "name": "Forge_BenchCube",
+              "shape": "cube",
+              "xyz": [
+                2,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "Forge_BenchPlane",
+              "shape": "plane",
+              "xyz": [
+                -2,
+                0,
+                1
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "edition": "forge-b1/1",
+        "plan": {
+          "items": [
+            {
+              "name": "Forge_BenchCube",
+              "shape": "cube",
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Forge_BenchPlane",
+              "shape": "plane",
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "plan_sha256": "3e304a927c285010f144b1974c7aadced3860ad2334ebc85eea8fcfdeb9b63e3",
+        "previous": null,
+        "remaining_after": 14
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+    "seq": 3,
+    "tool": "forge_apply"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+    "result": {
+      "checks": "INCOMPLETE",
+      "preservation": "PASS",
+      "reason": "EDIT_REJECTED_ROLLED_BACK",
+      "request_id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+      "result": null,
+      "state": "FAILED"
+    },
+    "seq": 4,
+    "tool": "forge_apply"
+  }
+]

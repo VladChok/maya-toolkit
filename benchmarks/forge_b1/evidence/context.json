@@ -1,0 +1,57 @@
+{
+  "s03-a": {
+    "serialized_input_bytes": [
+      2061,
+      2962
+    ],
+    "dynamic_tools_sha256": "08cfaf160a26a469ac0f7dc96e951ee2ac859b234efeb66ab753c3232c7c2ac5",
+    "token_fit": "UNMEASURED",
+    "inference": false
+  },
+  "s03-b0": {
+    "serialized_input_bytes": [
+      4407,
+      5042,
+      6327,
+      7553,
+      8838,
+      9477,
+      10761,
+      11988,
+      13273
+    ],
+    "dynamic_tools_sha256": "634c3fa4ecf02d601f807c345644b7db1e2904e042f68c10460f1cbbd38f5780",
+    "token_fit": "UNMEASURED",
+    "inference": false
+  },
+  "s03-b1": {
+    "serialized_input_bytes": [
+      5286,
+      6465,
+      8653
+    ],
+    "dynamic_tools_sha256": "266d6280509c6fb8b1da9311f41c1ab384bb89f16372331a95b6e61b7e45c9b1",
+    "token_fit": "UNMEASURED",
+    "inference": false
+  },
+  "s03-b1-final": {
+    "serialized_input_bytes": [
+      5286,
+      6465,
+      8653
+    ],
+    "dynamic_tools_sha256": "266d6280509c6fb8b1da9311f41c1ab384bb89f16372331a95b6e61b7e45c9b1",
+    "token_fit": "UNMEASURED",
+    "inference": false
+  },
+  "s03-b1-match": {
+    "serialized_input_bytes": [
+      5286,
+      6465,
+      8653
+    ],
+    "dynamic_tools_sha256": "266d6280509c6fb8b1da9311f41c1ab384bb89f16372331a95b6e61b7e45c9b1",
+    "token_fit": "UNMEASURED",
+    "inference": false
+  }
+}

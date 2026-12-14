@@ -1,0 +1,165 @@
+{
+  "original_sha256": "6e965a705beadf13108934f8077159124b1e08098bf03b8f7894a75deef11f0f",
+  "records": [
+    {
+      "id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchCube",
+            "shape": "cube",
+            "xyz": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Forge_BenchPlane",
+            "shape": "plane",
+            "xyz": [
+              -2,
+              0,
+              1
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "ACCEPTED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchCube",
+            "shape": "cube",
+            "xyz": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Forge_BenchPlane",
+            "shape": "plane",
+            "xyz": [
+              -2,
+              0,
+              1
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "QUEUED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchCube",
+            "shape": "cube",
+            "xyz": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Forge_BenchPlane",
+            "shape": "plane",
+            "xyz": [
+              -2,
+              0,
+              1
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "RUNNING",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31",
+      "operation": "model.preview",
+      "arguments": {
+        "items": [
+          {
+            "name": "Forge_BenchCube",
+            "shape": "cube",
+            "xyz": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Forge_BenchPlane",
+            "shape": "plane",
+            "xyz": [
+              -2,
+              0,
+              1
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "state": "COMPLETED",
+      "reason": null,
+      "result_sha256": "8bbcdb48f94f768afa48267ac587c0ab9404d8d50aebbb7f0b80d924e825b3f4"
+    },
+    {
+      "id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31"
+      },
+      "state": "ACCEPTED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31"
+      },
+      "state": "QUEUED",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31"
+      },
+      "state": "RUNNING",
+      "reason": null,
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "id": "a7171290-5a88-47d7-a92e-7ed7234a9c80",
+      "operation": "model.apply",
+      "arguments": {
+        "preview": "4f6e77ab-ae88-43ef-a07a-07ee7fd44d31"
+      },
+      "state": "FAILED",
+      "reason": "EDIT_REJECTED_ROLLED_BACK",
+      "result_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    }
+  ]
+}
