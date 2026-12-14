@@ -1,0 +1,29 @@
+{
+  "verified": [
+    {
+      "arm": "A",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "contains_b1": false,
+      "installer": "scripts/maya_toolkit/code_mode/v1/install.py",
+      "model_turns": 0,
+      "maya": false
+    },
+    {
+      "arm": "B0",
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "contains_b1": false,
+      "installer": "scripts/maya_toolkit/code_mode/v1/install.py",
+      "model_turns": 0,
+      "maya": false
+    },
+    {
+      "arm": "B1",
+      "manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+      "contains_b1": true,
+      "installer": "scripts/maya_toolkit/code_mode/v1/install.py",
+      "model_turns": 0,
+      "maya": false
+    }
+  ],
+  "preloaded_wrong_installer": "REJECTED"
+}

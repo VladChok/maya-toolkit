@@ -1,0 +1,39 @@
+{
+  "projectId": "maya-toolkit",
+  "taskId": "forge-astra-r2-58",
+  "mode": "direct on D, no Router",
+  "state": "HOLD S01/B0. Approval consumed. No retries.",
+  "source": "18cf01b465a71122f555dfeb5543780cceef4e98",
+  "branch": "forge-astra-package-fix-58",
+  "status": "",
+  "stash": "",
+  "worktrees": "D:/Agents/codex/forge-astra-r2-58/repo 18cf01b [forge-astra-package-fix-58]",
+  "manifestSha256": "2bb4d7fb41ecd3ba78377468e121c762acc3885da409af19782a3372d6b17dc9",
+  "files": {
+    "approved-block-01-r2.lease": "78cea49e39ac044dac63ef40c57d2ffc9d757f8377a804180dbafd604f5993c1",
+    "artifact-manifest.json": "2bb4d7fb41ecd3ba78377468e121c762acc3885da409af19782a3372d6b17dc9",
+    "block-witness.jsonl": "175379ae426a6a8020f82cebf8d5a12ff63c183ac6eaecd16a24b013f101a781",
+    "block.log": "38755ac8eec561a6b74a590e7602e5e36b14ec0f17bcb988b19e178a69707e87",
+    "hashes-through-0.json": "1505494d891cb5b22b498f96ac4b6c07970cb8db3cb3ce7912a3c5b8121b749c",
+    "mock-receipt.json": "bfa680f06a82c36184310e7dbb3d0fd0d3579d799575effeb7044e8458b7336c",
+    "packages-checked.json": "4b86e37d284505c9589072b5c9f149cf5aae16b481b3b402ae7668e80b37439b",
+    "preflight-r2.json": "44ce1f0fe2705ad47471664337da9f6ab8c799edc31c43acc4be65e01a7da7dd",
+    "process-exits.jsonl": "94c6d76254ca4c0f7b5f451f3aff6f4868694cdfc7caf2f66e36c53c149da84c",
+    "qualification-142a31480568.json": "5f0cc1e6f966426dc5da94ff43ca8477a5638b7487647fee8daf7a028674828a",
+    "r2-summary.json": "0fa16620bb821047b135901e8f8ee2dc07f25764639683745c1cb8cc41c2914c",
+    "STOP-R2.md": "edd2143fd1ea5b3e1aeeeeaff3acc88f1a6951c1e07abd5139e8fedbc4a62a5d",
+    "storage-preflight.json": "ade0c7dd074907b00d109ea0590dae66a90fa89b9970d91cbbc4687bfaa9e8d9",
+    "verify-r2.py": "ed6183ad95d0cbbbc80079ef93365796ae8527067b17d5c89da0655e9990c269"
+  },
+  "recovery": "Local report, hashes, process handles, fixture snapshots, A oracle and offline UUID dispatch verified. No external publication.",
+  "cleanup": "No unique artifact deletion",
+  "freeBefore": {
+    "C": 32199069696,
+    "D": 286665572352
+  },
+  "freeAfter": {
+    "C": 31878664192,
+    "D": 286616313856
+  },
+  "logicalBytes": 22536939
+}

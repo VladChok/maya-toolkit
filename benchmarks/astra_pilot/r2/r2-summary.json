@@ -1,0 +1,196 @@
+{
+  "status": "HOLD",
+  "reason": "S01/B0 malformed request_id before dispatch",
+  "plan_sha256": "142a314805686a7a900e4d02093a9c772b599fd4b894983167d48209397020bf",
+  "source_commit": "18cf01b465a71122f555dfeb5543780cceef4e98",
+  "route": "codex-chatgpt",
+  "version": "0.177.1",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "zero_turn_qualified": 9,
+  "turns_sent": 2,
+  "completed": 1,
+  "unstarted": 7,
+  "attempts": [
+    {
+      "ordinal": 0,
+      "case": "S01",
+      "arm": "A",
+      "outcome": "COMPLETED",
+      "error": null,
+      "turns": 1,
+      "turn_ms": 5312,
+      "run_wall_ms": 46095,
+      "tools": [
+        "direct_inspect"
+      ],
+      "tokens": {
+        "cached": 4880,
+        "input": 10190,
+        "output": 121,
+        "reasoning": 0,
+        "total": 10311
+      },
+      "native_calls": null,
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 0,
+        "quality": {
+          "cube_identity": true,
+          "cube_ownership": true,
+          "other": true,
+          "reference_identity": true,
+          "reference_ownership": true,
+          "scene_changed": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "actions": {
+        "stop": "DONE"
+      },
+      "client_exits": [
+        0
+      ],
+      "run_exit": 0,
+      "host_status": "PASS",
+      "host_reason": null,
+      "scene_restored": true,
+      "closed": true,
+      "controller_dispatches": 1,
+      "session_sha256": "df6b1d61a42ec2560502d024601bb4f7d964e837a90eb9a0e063afa664f7b85c",
+      "trace_sha256": "a8ecccd527f8827d204abd56553d6862b8ad50501c8be4deb89c9ffd270da683",
+      "unchanged_read_snapshots": true,
+      "launch_sha256": "478645afa2ee8b4aacf11028eabba6b428925e1fba1eea7b1d195c922955ff3f",
+      "owner_access_absent": true
+    },
+    {
+      "ordinal": 1,
+      "case": "S01",
+      "arm": "B0",
+      "outcome": "HOLD",
+      "error": "badly formed hexadecimal UUID string",
+      "turns": 1,
+      "turn_ms": 2258,
+      "run_wall_ms": 45805,
+      "tools": [
+        "forge_inspect"
+      ],
+      "tokens": null,
+      "native_calls": [],
+      "oracle": null,
+      "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+      "actions": {
+        "grant-inspect": "DONE",
+        "stop": "DONE"
+      },
+      "client_exits": [
+        0,
+        0
+      ],
+      "run_exit": 1,
+      "host_status": "PASS",
+      "host_reason": null,
+      "scene_restored": true,
+      "closed": true,
+      "controller_dispatches": 0,
+      "session_sha256": "5658e2f5e3fdfe5352599e0eb89ec5b54d0aa4b733f493ff2f9b8f6b0fa0900e",
+      "trace_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged_read_snapshots": true,
+      "launch_sha256": "c1d840723e0739671a768e54a04f5a1eb8f302604a97807390736bd228a3dfdc",
+      "owner_access_absent": true
+    }
+  ],
+  "skipped": [
+    "codex-chatgpt/block-01-S01/B1",
+    "codex-chatgpt/block-01-S03/B0",
+    "codex-chatgpt/block-01-S03/B1",
+    "codex-chatgpt/block-01-S03/A",
+    "codex-chatgpt/block-01-S08/B1",
+    "codex-chatgpt/block-01-S08/A",
+    "codex-chatgpt/block-01-S08/B0"
+  ],
+  "wall_ms": 92172,
+  "block_exit": 1,
+  "remaining_observed_processes": [],
+  "peers_preserved": true,
+  "clock": "process-exits.jsonl: parent process with Codex child, kernel FILETIME",
+  "id_schema": {
+    "type": "function",
+    "name": "forge_inspect",
+    "description": "Read compact totals or an exact page from a named scene inspection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "section": {
+          "enum": [
+            "summary",
+            "hierarchy",
+            "geometry",
+            "topology",
+            "uv",
+            "materials",
+            "textures",
+            "transforms",
+            "selection",
+            "diagnostics"
+          ]
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        }
+      },
+      "required": [
+        "request_id",
+        "section",
+        "offset",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "invalid_call_arguments_sha256": "18087515a04f84bb1265c65ce74ef9cd8751c3a14c0171213e1c0900fdbe652b",
+  "interrupt_requested": true,
+  "interrupt_acknowledged": null,
+  "offline_examples": {
+    "malformed": "badly formed hexadecimal UUID string",
+    "uppercase": "REQUEST_ID",
+    "canonical": "COMPLETED",
+    "duplicate": "DUPLICATE_ID",
+    "mock_dispatches": 1
+  },
+  "redo_risk": "B1 unresolved, not reached",
+  "hashes": {
+    "approved-block-01-r2.lease": "78cea49e39ac044dac63ef40c57d2ffc9d757f8377a804180dbafd604f5993c1",
+    "block-witness.jsonl": "175379ae426a6a8020f82cebf8d5a12ff63c183ac6eaecd16a24b013f101a781",
+    "process-exits.jsonl": "94c6d76254ca4c0f7b5f451f3aff6f4868694cdfc7caf2f66e36c53c149da84c",
+    "block.log": "38755ac8eec561a6b74a590e7602e5e36b14ec0f17bcb988b19e178a69707e87",
+    "preflight-r2.json": "44ce1f0fe2705ad47471664337da9f6ab8c799edc31c43acc4be65e01a7da7dd",
+    "qualification-142a31480568.json": "5f0cc1e6f966426dc5da94ff43ca8477a5638b7487647fee8daf7a028674828a",
+    "packages-checked.json": "4b86e37d284505c9589072b5c9f149cf5aae16b481b3b402ae7668e80b37439b",
+    "hashes-through-0.json": "1505494d891cb5b22b498f96ac4b6c07970cb8db3cb3ce7912a3c5b8121b749c"
+  }
+}

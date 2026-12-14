@@ -1,0 +1,3 @@
+# R2 ? frozen partial block
+
+[Original stop report](STOP-R2.md) and [metrics](r2-summary.json) are byte copies. Paths inside the original report and verify-r2.py refer to the original offline workspace at 18cf01b. Run that script only on the original preserved tree. The B0 trace is empty because UUID parsing failed before dispatch. The only recorded argument evidence is its digest in B0-attempt.json. No reconstructed arguments or inferred usage. Owner and UI extracts omit tickets and profile paths. closeout.json lists hashes of local originals, including non-public logs. Only R3 is eligible for this stage.

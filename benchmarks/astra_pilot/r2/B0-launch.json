@@ -1,0 +1,16 @@
+{
+  "mode": "v1-session",
+  "child_status": "PASS",
+  "returncode": 0,
+  "reason": null,
+  "owned_pid": 76848,
+  "child_gone": true,
+  "peers_preserved": true,
+  "peer_listeners_preserved": true,
+  "pins_preserved": true,
+  "job_processes": 14,
+  "job_gib": 8,
+  "samples": 282,
+  "production": "HOLD",
+  "status": "PASS"
+}
