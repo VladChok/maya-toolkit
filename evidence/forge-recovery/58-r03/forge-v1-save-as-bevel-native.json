@@ -1,0 +1,112 @@
+{
+  "reopen": {
+    "status": "PASS",
+    "maya_api": 20260300,
+    "observed": {
+      "uuid": "F108F174-46A6-4EF8-5846-018571689EC6",
+      "counts": {
+        "vertex": 12,
+        "edge": 18,
+        "face": 8
+      },
+      "shading": [
+        "Prototype_SG"
+      ],
+      "xyz": [
+        3.0,
+        0.0,
+        2.0
+      ],
+      "uv": 36
+    },
+    "reopened_sha256": "ca225f1f515c4dfac5905d67e665aa247d0e966dd3a1d0a016086a86ea8fbbf1",
+    "source_sha256": "7cd4f2a9d4abacfb7ecdd69ac1c06fb3633e4d991c0be7f341a414d3fbd8d723"
+  },
+  "scope": "native feasibility outside MCP",
+  "build": {
+    "status": "PASS",
+    "maya_api": 20260300,
+    "before": {
+      "scene": "D:/Agents/codex/forge-recovery-58-r03/modeling-extension-native/bevel-source.ma",
+      "dirty": false,
+      "selection": [
+        "|Forge_BevelPrototype"
+      ],
+      "undo": "",
+      "redo": "",
+      "mesh": {
+        "uuid": "F108F174-46A6-4EF8-5846-018571689EC6",
+        "counts": {
+          "vertex": 8,
+          "edge": 12,
+          "face": 6
+        },
+        "shading": [
+          "Prototype_SG"
+        ],
+        "xyz": [
+          3.0,
+          0.0,
+          2.0
+        ],
+        "uv": 14
+      }
+    },
+    "beveled": {
+      "scene": "D:/Agents/codex/forge-recovery-58-r03/modeling-extension-native/bevel-source.ma",
+      "dirty": true,
+      "selection": [
+        "|Forge_BevelPrototype"
+      ],
+      "undo": "FORGE_NATIVE_PROBE_BEVEL",
+      "redo": "",
+      "mesh": {
+        "uuid": "F108F174-46A6-4EF8-5846-018571689EC6",
+        "counts": {
+          "vertex": 12,
+          "edge": 18,
+          "face": 8
+        },
+        "shading": [
+          "Prototype_SG"
+        ],
+        "xyz": [
+          3.0,
+          0.0,
+          2.0
+        ],
+        "uv": 36
+      }
+    },
+    "after_undo": {
+      "scene": "D:/Agents/codex/forge-recovery-58-r03/modeling-extension-native/bevel-source.ma",
+      "dirty": true,
+      "selection": [
+        "|Forge_BevelPrototype"
+      ],
+      "undo": "",
+      "redo": "FORGE_NATIVE_PROBE_BEVEL",
+      "mesh": {
+        "uuid": "F108F174-46A6-4EF8-5846-018571689EC6",
+        "counts": {
+          "vertex": 8,
+          "edge": 12,
+          "face": 6
+        },
+        "shading": [
+          "Prototype_SG"
+        ],
+        "xyz": [
+          3.0,
+          0.0,
+          2.0
+        ],
+        "uv": 14
+      }
+    },
+    "source_sha256": "7cd4f2a9d4abacfb7ecdd69ac1c06fb3633e4d991c0be7f341a414d3fbd8d723",
+    "copy_sha256": "ca225f1f515c4dfac5905d67e665aa247d0e966dd3a1d0a016086a86ea8fbbf1",
+    "no_overwrite": true,
+    "method": "mayaAscii exportAll with create-new publication"
+  }
+}

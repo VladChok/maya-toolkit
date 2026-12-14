@@ -1,0 +1,16 @@
+{
+  "forge-recovery-58-r03.md": "0b50718cc87d62fa4ce202ad32fdabc0e3248cd61af5091efe45689905474228",
+  "forge-recovery-58-r03-receipts.json": "37012a07a72923796bffe1ca5d81b95434b53252ce1507fea7eadcdc31d4ba98",
+  "codex-pin-recheck.json": "668b4810d60a3fdfd6dcfc495afc9e622f9b27ebd976a05a0a86bf274c85fa3d",
+  "operator-install.json": "be1241d3f15874d611f0383e8433d3391f9db936680719ee754c21775ac64a38",
+  "installed-preflight.json": "a83783a1d182e900f7a31bcd94c6ac8297f2b8df3cd925f2834bffa3fb907be5",
+  "verified-editions-after.json": "7c3837809b00d95cf07a1ebab8c89810f35bc92a7a6b1b2d0c4a5d1c6a0b04cd",
+  "rollback-release-inventory.json": "e8984ca9e3e094c927afafc427f05a3d589924eae82ee862bce7049f6363985a",
+  "live-snapshot-before.json": "d6e8b4199556b2512222a73eaeb6d97a43d6ca1296e17cabaf51be7f15f0f859",
+  "live-snapshot-after.json": "d6e8b4199556b2512222a73eaeb6d97a43d6ca1296e17cabaf51be7f15f0f859",
+  "forge-live-read-only.png": "a6d8eefbc90932d2d1c62e32b53343482de16e866fab6b3c80c654ff05aa177a",
+  "forge-live-revoked.png": "452f6eded84971eecb0caf594fd2a6353a0118c73d06a7dfa9e74cd2eef214f6",
+  "forge-v1-save-as-bevel-design.md": "4e26b2fc7f0a9c70ad08972d938c285455b3374e0a016a566a5d1a4bf552a14b",
+  "forge-v1-save-as-bevel-native.json": "fe15efc70c213e441d0fafa50198d3fa8857a941cbb40fadfc966454632044f1",
+  "forge-v1-bevel-native-demo.ma": "ca225f1f515c4dfac5905d67e665aa247d0e966dd3a1d0a016086a86ea8fbbf1"
+}

@@ -1,0 +1,242 @@
+{
+  "installed_overview": {
+    "version": "2.2.2-rc.2",
+    "profile": "p011-codex-0173",
+    "live_busy": false,
+    "sessions": [],
+    "previous": "2.2.2-rc.1",
+    "stage": null
+  },
+  "portable_blender": {
+    "source": "Blender official 5.3.0 Windows portable ZIP",
+    "expected": "6670c69fbb562c0fd1fae1e35f5413a90781cdf7d44af151ee4c9c3b82a38174",
+    "actual": "6670c69fbb562c0fd1fae1e35f5413a90781cdf7d44af151ee4c9c3b82a38174",
+    "match": true,
+    "exe": "D:\\Agents\\codex\\forge-recovery-58-r03\\blender-recovery\\portable\\blender-5.3.0-windows-x64\\blender.exe"
+  },
+  "storage": {
+    "cleanup": "none",
+    "before": {
+      "estimatedBytes": 1073741824,
+      "cFreeBytes": 39779098624,
+      "taskId": "forge-recovery-58-r03",
+      "dFreeBytes": 290291662848,
+      "mode": "direct",
+      "firstOutput": "D:\\Agents\\codex\\forge-recovery-58-r03\\storage-preflight.json"
+    },
+    "after": {
+      "cFreeBytes": 39434756096,
+      "dFreeBytes": 288858005504
+    }
+  },
+  "installed_preflight": {
+    "profile": "operator-codex-0177.1",
+    "components": {
+      "codex": {
+        "path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\0c5c13f43ecf19fd\\codex.exe",
+        "expected_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "actual_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "status": "MATCH"
+      }
+    },
+    "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac"
+  },
+  "installation": {
+    "state": "PASS",
+    "active": {
+      "version": "2.2.2-rc.2",
+      "manifest": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380"
+    },
+    "codex": "MATCH",
+    "protectedFiles": 138,
+    "peerProcesses": 1,
+    "peerPorts": 3,
+    "rollbackBaseline": "2.2.2-rc.1"
+  },
+  "live": {
+    "undo_after": {
+      "state": true,
+      "depth": 5,
+      "name": "setupRendererSceneOpenedCallback",
+      "empty": false,
+      "redo_name": "",
+      "redo_empty": true,
+      "queue_output": [
+        "0: ",
+        "1: ",
+        "2: selectionMaskResetAll",
+        "3: selectionMaskResetAll",
+        "4: setupRendererSceneOpenedCallback"
+      ],
+      "print_queue_available": true
+    },
+    "undo_before": {
+      "state": true,
+      "depth": 5,
+      "name": "setupRendererSceneOpenedCallback",
+      "empty": false,
+      "redo_name": "",
+      "redo_empty": true,
+      "queue_output": [
+        "0: ",
+        "1: ",
+        "2: selectionMaskResetAll",
+        "3: selectionMaskResetAll",
+        "4: setupRendererSceneOpenedCallback"
+      ],
+      "print_queue_available": true
+    },
+    "stable_before_sha256": "d6e8b4199556b2512222a73eaeb6d97a43d6ca1296e17cabaf51be7f15f0f859",
+    "working_processes": [
+      {
+        "ProcessId": 41188,
+        "Name": "maya.exe",
+        "CreationDate": "2026-12-15T00:01:14.46917+07:00",
+        "ExecutablePath": "E:\\apps\\Maya_2026\\Maya2026\\bin\\maya.exe"
+      }
+    ],
+    "preservation": "PASS",
+    "second_round": {
+      "state": "HOLD",
+      "peer": {
+        "port": 60177,
+        "receiver_port": 60176,
+        "target": {
+          "abi": "forge-live/0.1",
+          "build": "a9d1291ca237575805de5942add6f3302c83ad2f45b3bbd801698fcd52eb989d",
+          "created": 134417522690584668,
+          "deployment": 4,
+          "edition": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+          "epoch": "40937abe-7381-490e-96b2-de556457e243",
+          "generation": 1,
+          "image": "a0290296093385ef872908dcebb6eed383d5ca2c029b6f9cab7a4049ee0ff3b6",
+          "installation": "be67e7e9-f91f-445d-8da9-be41110f50ba",
+          "pid": 46528
+        }
+      },
+      "model_turns": 0,
+      "without_grant": "CLIENT_AUTH",
+      "codex": {
+        "result": {
+          "id": "d4373878-f019-4be4-8032-825454ddc106",
+          "state": "DELIVERED",
+          "summary": {
+            "selection_count": 1
+          }
+        },
+        "codex": "codex-cli 0.177.1",
+        "pin": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "inventory": [
+          "forge_inspect"
+        ]
+      },
+      "native_receipt": {
+        "id": "d4373878-f019-4be4-8032-825454ddc106",
+        "state": "DELIVERED"
+      },
+      "error": "AssertionError: HOLD_AUTH"
+    },
+    "stable_after_sha256": "d6e8b4199556b2512222a73eaeb6d97a43d6ca1296e17cabaf51be7f15f0f859",
+    "working_ports": [
+      {
+        "LocalAddress": "::1",
+        "LocalPort": 62436,
+        "OwningProcess": 41188
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 17556,
+        "OwningProcess": 41188
+      },
+      {
+        "LocalAddress": "127.0.0.1",
+        "LocalPort": 50007,
+        "OwningProcess": 41188
+      }
+    ],
+    "second_round_reconciled": {
+      "old_grant_refused": "HOLD_AUTH",
+      "native_receipt": {
+        "id": "d4373878-f019-4be4-8032-825454ddc106",
+        "state": "DELIVERED"
+      },
+      "host_closure": {
+        "pair": "0b00d7e6-8563-4d3d-92a0-862b9eb5de58",
+        "reason": "MAYA_REVOKE",
+        "target": {
+          "abi": "forge-live/0.1",
+          "build": "a9d1291ca237575805de5942add6f3302c83ad2f45b3bbd801698fcd52eb989d",
+          "created": 134417522690584668,
+          "deployment": 4,
+          "edition": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+          "epoch": "40937abe-7381-490e-96b2-de556457e243",
+          "generation": 1,
+          "image": "a0290296093385ef872908dcebb6eed383d5ca2c029b6f9cab7a4049ee0ff3b6",
+          "installation": "be67e7e9-f91f-445d-8da9-be41110f50ba",
+          "pid": 46528
+        }
+      },
+      "private_config_removed": true,
+      "owner_finished": {
+        "bridge_preserved": true,
+        "label": "Доступ закрыт · Владелец отозвал доступ",
+        "pid": 46528,
+        "reason": "MAYA_REVOKE",
+        "scene_open": true,
+        "scene_sha256": "98517e83d38e70c13c3bb5fd37567d4ad46e883c2704bde9ca64ca8c0c1f2585",
+        "unregistered": true
+      },
+      "state": "PASS",
+      "closure": {
+        "at": 1797278763.6229155,
+        "reason": "MAYA_REVOKE",
+        "state": "CLOSED"
+      }
+    },
+    "first_round": {
+      "state": "PASS",
+      "peer": {
+        "port": 57301,
+        "receiver_port": 57300,
+        "target": {
+          "abi": "forge-live/0.1",
+          "build": "a9d1291ca237575805de5942add6f3302c83ad2f45b3bbd801698fcd52eb989d",
+          "created": 134417518566890496,
+          "deployment": 4,
+          "edition": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+          "epoch": "8e875248-d5eb-442f-92aa-7d0273afdab4",
+          "generation": 1,
+          "image": "a0290296093385ef872908dcebb6eed383d5ca2c029b6f9cab7a4049ee0ff3b6",
+          "installation": "be67e7e9-f91f-445d-8da9-be41110f50ba",
+          "pid": 76580
+        }
+      },
+      "model_turns": 0,
+      "without_grant": "CLIENT_AUTH",
+      "codex": {
+        "result": {
+          "id": "0937abd3-d05b-4d87-b419-fc256d766534",
+          "state": "DELIVERED",
+          "summary": {
+            "selection_count": 1
+          }
+        },
+        "codex": "codex-cli 0.177.1",
+        "pin": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "inventory": [
+          "forge_inspect"
+        ]
+      },
+      "native_receipt": {
+        "id": "0937abd3-d05b-4d87-b419-fc256d766534",
+        "state": "DELIVERED"
+      },
+      "revoked": "CLIENT_AUTH",
+      "disconnect": {
+        "at": 1797278533.7611768,
+        "reason": "MAYA_REVOKE",
+        "state": "CLOSED"
+      }
+    }
+  }
+}
