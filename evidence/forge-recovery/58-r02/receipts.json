@@ -1,0 +1,1573 @@
+{
+  "operator": {
+    "source_commit": "c69ec9c6c5ded9e1ae276a5fc9de07b979421f96",
+    "negative": {
+      "missing": "CLIENT_BINARY_DRIFT_REQUALIFY",
+      "changed": "CLIENT_BINARY_DRIFT_REQUALIFY"
+    },
+    "preflight_stage": {
+      "profile": "operator-codex-0177.1",
+      "components": {
+        "codex": {
+          "path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\0c5c13f43ecf19fd\\codex.exe",
+          "expected_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+          "actual_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+          "status": "MATCH"
+        }
+      },
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac"
+    },
+    "stage_summary": {
+      "unchangedPermanentStateSha256": "49fa16a46ccbd5c05c20530700dfe7950f712b9d28dfc133d4da6f890b119055",
+      "status": "PASS",
+      "candidateKitSha256": "f459777b135d6c0a095e12da506e7471a884519b19f27645dea3d2383c5dbb57",
+      "stage": "C:\\Users\\vladek\\AppData\\Local\\FORGE-Recovery-58-R02-Stage\\FORGE-Pilot-Stage\\apps\\FORGE",
+      "candidateManifest": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+      "changedPayload": [
+        "tools/forge_client_builds.py",
+        "tools/forge_p02_session.py"
+      ],
+      "baselineManifest": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37"
+    },
+    "tests_passed": 62,
+    "pack_rebuild_sha256": "f459777b135d6c0a095e12da506e7471a884519b19f27645dea3d2383c5dbb57",
+    "preflight_permanent": {
+      "state": "HOLD",
+      "reason": "CLIENT_BINARY_DRIFT_REQUALIFY"
+    },
+    "rollback_stage": {
+      "active": {
+        "manifest": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37",
+        "version": "2.2.2-rc.1"
+      },
+      "history": [
+        {
+          "active": {
+            "manifest": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37",
+            "version": "2.2.2-rc.1"
+          },
+          "operation": "ACTIVATE",
+          "previous": null
+        },
+        {
+          "active": {
+            "manifest": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+            "version": "2.2.2-rc.2"
+          },
+          "operation": "ACTIVATE",
+          "previous": {
+            "manifest": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37",
+            "version": "2.2.2-rc.1"
+          }
+        },
+        {
+          "previous": {
+            "manifest": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+            "version": "2.2.2-rc.2"
+          },
+          "active": {
+            "manifest": "f4b1dc1e0642e38111dced92025e8978bd5bea129bf294aa68f3cd66f0542d37",
+            "version": "2.2.2-rc.1"
+          },
+          "operation": "ROLLBACK"
+        }
+      ],
+      "generation": 3
+    },
+    "pack": {
+      "file": "D:\\Agents\\codex\\forge-recovery-58-r02\\forge-candidate.zip",
+      "version": "2.2.2-rc.2",
+      "source": "c69ec9c6c5ded9e1ae276a5fc9de07b979421f96",
+      "files": 116,
+      "sha256": "f459777b135d6c0a095e12da506e7471a884519b19f27645dea3d2383c5dbb57"
+    },
+    "preflight_after_rollback": {
+      "state": "HOLD",
+      "reason": "CLIENT_BINARY_DRIFT_REQUALIFY"
+    },
+    "plan_permanent": {
+      "target": "C:\\Users\\vladek\\AppData\\Local\\FORGE",
+      "target_kind": "PERMANENT_USER",
+      "state": "READY",
+      "occupied": "FORGE_PILOT",
+      "source": "c69ec9c6c5ded9e1ae276a5fc9de07b979421f96",
+      "version": "2.2.2-rc.2",
+      "release_sha256": "ca1b7df609a55c9d613ab599f6280c4882f9009433b51911c3d9eea27fc983ad",
+      "issues": []
+    }
+  },
+  "issue": "https://github.com/VladChok/maya-toolkit/issues/58",
+  "storage": {
+    "after": {
+      "dFreeBytes": 290291683328,
+      "cFreeBytes": 40281083904
+    },
+    "cleanup": "none",
+    "before": {
+      "taskId": "forge-recovery-58-r02",
+      "reusedStage": "D:\\Agents\\codex\\forge-recovery-58-r01\\maya-stage",
+      "firstOutput": "D:\\Agents\\codex\\forge-recovery-58-r02\\storage-preflight.json",
+      "utc": "2026-12-14T19:26:04.7214148Z",
+      "projectId": "maya-toolkit",
+      "cFreeBytes": 40496238592,
+      "requiredBytes": 1073741824,
+      "mode": "direct",
+      "dFreeBytes": 290330705920
+    }
+  },
+  "r01_evidence_commit": "d5e04355a6ece77bea927c3086e6e831ef0de294",
+  "model": {
+    "peers": {
+      "before": [
+        "TCP 127.0.0.1:17556 0.0.0.0:0 LISTENING 41188",
+        "TCP 127.0.0.1:50007 0.0.0.0:0 LISTENING 41188"
+      ],
+      "after": [
+        "TCP 127.0.0.1:17556 0.0.0.0:0 LISTENING 41188",
+        "TCP 127.0.0.1:50007 0.0.0.0:0 LISTENING 41188"
+      ],
+      "initial_pids": [
+        41188
+      ],
+      "initial_pids_still_present": [
+        41188
+      ]
+    },
+    "calls": [
+      {
+        "arguments": {
+          "limit": 1,
+          "offset": 0,
+          "request_id": "39e11a2e-ed3d-498b-8bef-2e27f1a3ec83",
+          "section": "summary"
+        },
+        "ms": 1707.94,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "39e11a2e-ed3d-498b-8bef-2e27f1a3ec83",
+          "result": {
+            "counts": {
+              "diagnostics": 1,
+              "geometry": 3,
+              "hierarchy": 14,
+              "materials": 3,
+              "selection": 1,
+              "textures": 2,
+              "topology": 3,
+              "transforms": 7,
+              "uv": 4
+            },
+            "details": [
+              "hierarchy",
+              "geometry",
+              "topology",
+              "uv",
+              "materials",
+              "textures",
+              "transforms",
+              "selection",
+              "diagnostics"
+            ],
+            "nonfinite_uvs": 0,
+            "polygons": 108,
+            "texture_status": {
+              "MISSING": 1,
+              "PRESENT": 1,
+              "UNRESOLVED": 0
+            },
+            "unassigned_faces": 0,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "unmapped_faces": 0,
+            "vertices": 102
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "inspect"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "kind": "primitive.create",
+            "name": "Forge_OwnerCube",
+            "shape": "cube"
+          },
+          "request_id": "8741cbf1-ebf0-40f5-897b-75202e151850"
+        },
+        "ms": 2162.5,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "8741cbf1-ebf0-40f5-897b-75202e151850",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "kind": "primitive.create",
+              "name": "Forge_OwnerCube",
+              "shape": "cube"
+            },
+            "previous": null
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "8741cbf1-ebf0-40f5-897b-75202e151850",
+          "request_id": "51756c80-4101-4eba-a07c-046a3088534c"
+        },
+        "ms": 1961.57,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "51756c80-4101-4eba-a07c-046a3088534c",
+          "result": {
+            "after": "a51c32b73c8727df5548d0a2140f708e994b8119a5f0f9e52825582ff7f73875",
+            "before": "d6af566cc80d0730c1cfc705beebe3a22f0652aec2bfa2af8415f2efc64fe392",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "kind": "transform.set",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "xyz": [
+              2,
+              0,
+              0
+            ]
+          },
+          "request_id": "621e4f9d-72ac-44e2-b7bc-a359f66fac9b"
+        },
+        "ms": 1965.09,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "621e4f9d-72ac-44e2-b7bc-a359f66fac9b",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "kind": "transform.set",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "xyz": [
+                2,
+                0,
+                0
+              ]
+            },
+            "previous": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "621e4f9d-72ac-44e2-b7bc-a359f66fac9b",
+          "request_id": "08c08fae-691d-4087-9098-9d0343223632"
+        },
+        "ms": 1840.02,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "08c08fae-691d-4087-9098-9d0343223632",
+          "result": {
+            "after": "17d58620266e9f7058e70f617ef075503e8adc19fc5a3b27eadf446f4a4a234b",
+            "before": "a51c32b73c8727df5548d0a2140f708e994b8119a5f0f9e52825582ff7f73875",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "group": "fixture",
+            "kind": "material.assign",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f"
+          },
+          "request_id": "1cc9ef19-5483-4084-a0b3-ebd26be3bba8"
+        },
+        "ms": 1485.12,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "1cc9ef19-5483-4084-a0b3-ebd26be3bba8",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "group": "fixture",
+              "kind": "material.assign",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f"
+            },
+            "previous": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "1cc9ef19-5483-4084-a0b3-ebd26be3bba8",
+          "request_id": "58e93d47-0022-4db0-8c4c-ad78d3867fc7"
+        },
+        "ms": 1625.57,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "58e93d47-0022-4db0-8c4c-ad78d3867fc7",
+          "result": {
+            "after": "f2eb90c5905f8605aea4bfaa911617166c06ce3e8e87247abb5478d2636cb059",
+            "before": "17d58620266e9f7058e70f617ef075503e8adc19fc5a3b27eadf446f4a4a234b",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [],
+              "groups": [
+                "P032_SG"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "duv": [
+              0.25,
+              -0.125
+            ],
+            "kind": "uv.translate",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f"
+          },
+          "request_id": "61876b00-6592-4391-98ba-47631338f605"
+        },
+        "ms": 1265.47,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "61876b00-6592-4391-98ba-47631338f605",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "duv": [
+                0.25,
+                -0.125
+              ],
+              "kind": "uv.translate",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f"
+            },
+            "previous": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [],
+              "groups": [
+                "P032_SG"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "61876b00-6592-4391-98ba-47631338f605",
+          "request_id": "f2b20299-63e2-483f-add5-fdb9986d44d5"
+        },
+        "ms": 1679.25,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "f2b20299-63e2-483f-add5-fdb9986d44d5",
+          "result": {
+            "after": "1f5e102147ee3fd1bea4ed78d13547cda409cec2d1272196f0bdfd52c490ff40",
+            "before": "f2eb90c5905f8605aea4bfaa911617166c06ce3e8e87247abb5478d2636cb059",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [],
+              "groups": [
+                "P032_SG"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.25,
+                  1.25
+                ],
+                [
+                  -0.125,
+                  0.875
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                2.0,
+                0.0,
+                0.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+          "request_id": "dcfc6381-8b08-4378-9b31-59e16bfd9af8"
+        },
+        "ms": 1611.94,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "dcfc6381-8b08-4378-9b31-59e16bfd9af8",
+          "result": {
+            "assigned_faces": 6,
+            "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+            "edges": 12,
+            "faces": 6,
+            "findings": [],
+            "groups": [
+              "P032_SG"
+            ],
+            "name": "Forge_OwnerCube",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+            "uv_bounds": [
+              [
+                0.25,
+                1.25
+              ],
+              [
+                -0.125,
+                0.875
+              ]
+            ],
+            "uv_count": 14,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 8,
+            "xyz": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "validate"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "kind": "primitive.create",
+            "name": "Forge_OwnerPlane",
+            "shape": "plane"
+          },
+          "request_id": "a7408697-261b-4e69-a66e-f5e4986eee7c"
+        },
+        "ms": 1335.99,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "a7408697-261b-4e69-a66e-f5e4986eee7c",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "kind": "primitive.create",
+              "name": "Forge_OwnerPlane",
+              "shape": "plane"
+            },
+            "previous": null
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "a7408697-261b-4e69-a66e-f5e4986eee7c",
+          "request_id": "0c522577-8e16-4cfa-b4ff-937a04f28aaa"
+        },
+        "ms": 1751.73,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "0c522577-8e16-4cfa-b4ff-937a04f28aaa",
+          "result": {
+            "after": "5217a75ad299465382d8726e07e8fcd608442e0f4b7b0127e4888d0b18e41ff2",
+            "before": "1f5e102147ee3fd1bea4ed78d13547cda409cec2d1272196f0bdfd52c490ff40",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+            "observed": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "kind": "transform.set",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+            "xyz": [
+              -2,
+              0,
+              1
+            ]
+          },
+          "request_id": "14491bc0-ed1e-425f-a7f8-8dcd9977ba19"
+        },
+        "ms": 1407.36,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "14491bc0-ed1e-425f-a7f8-8dcd9977ba19",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "kind": "transform.set",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "xyz": [
+                -2,
+                0,
+                1
+              ]
+            },
+            "previous": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "14491bc0-ed1e-425f-a7f8-8dcd9977ba19",
+          "request_id": "4343a369-db81-42c0-8e01-3f06a89488d0"
+        },
+        "ms": 2713.76,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "4343a369-db81-42c0-8e01-3f06a89488d0",
+          "result": {
+            "after": "002bd3a9bc74124ebe30395be87b26699b798deea7e5ea552d8053844e312db4",
+            "before": "5217a75ad299465382d8726e07e8fcd608442e0f4b7b0127e4888d0b18e41ff2",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+            "observed": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "group": "fixture",
+            "kind": "material.assign",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49"
+          },
+          "request_id": "497ecc56-21e4-4bd5-b417-c5576dc12cb6"
+        },
+        "ms": 1245.6,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "497ecc56-21e4-4bd5-b417-c5576dc12cb6",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "group": "fixture",
+              "kind": "material.assign",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49"
+            },
+            "previous": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "497ecc56-21e4-4bd5-b417-c5576dc12cb6",
+          "request_id": "67dce2eb-0f1b-492c-8eee-68b946956eb7"
+        },
+        "ms": 1801.73,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "67dce2eb-0f1b-492c-8eee-68b946956eb7",
+          "result": {
+            "after": "35000f08b8c8465287fbca693f8ee110b3b1fc8e0f4a5de66324f61c2619c428",
+            "before": "002bd3a9bc74124ebe30395be87b26699b798deea7e5ea552d8053844e312db4",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+            "observed": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [],
+              "groups": [
+                "P032_SG"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "edit": {
+            "duv": [
+              -0.125,
+              0.25
+            ],
+            "kind": "uv.translate",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49"
+          },
+          "request_id": "305ea4a8-feb1-48f6-ac3e-404086c0c2b4"
+        },
+        "ms": 1525.67,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "305ea4a8-feb1-48f6-ac3e-404086c0c2b4",
+          "result": {
+            "dry_run": true,
+            "edit": {
+              "duv": [
+                -0.125,
+                0.25
+              ],
+              "kind": "uv.translate",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49"
+            },
+            "previous": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [],
+              "groups": [
+                "P032_SG"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "preview"
+      },
+      {
+        "arguments": {
+          "preview": "305ea4a8-feb1-48f6-ac3e-404086c0c2b4",
+          "request_id": "8e25d262-ac80-4cdb-b89c-8fc4925d5522"
+        },
+        "ms": 1799.7,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "8e25d262-ac80-4cdb-b89c-8fc4925d5522",
+          "result": {
+            "after": "9b949322ec8481970d2c2ae92150e7f7aacb556b25095170d7dcf623b62f0324",
+            "before": "35000f08b8c8465287fbca693f8ee110b3b1fc8e0f4a5de66324f61c2619c428",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+            "observed": {
+              "assigned_faces": 1,
+              "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "edges": 4,
+              "faces": 1,
+              "findings": [],
+              "groups": [
+                "P032_SG"
+              ],
+              "name": "Forge_OwnerPlane",
+              "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+              "uv_bounds": [
+                [
+                  -0.125,
+                  0.875
+                ],
+                [
+                  0.25,
+                  1.25
+                ]
+              ],
+              "uv_count": 4,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 4,
+              "xyz": [
+                -2.0,
+                0.0,
+                1.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "apply"
+      },
+      {
+        "arguments": {
+          "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+          "request_id": "52660401-1485-4a3f-b313-7c5ca57467a7"
+        },
+        "ms": 1613.85,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "52660401-1485-4a3f-b313-7c5ca57467a7",
+          "result": {
+            "assigned_faces": 1,
+            "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "edges": 4,
+            "faces": 1,
+            "findings": [],
+            "groups": [
+              "P032_SG"
+            ],
+            "name": "Forge_OwnerPlane",
+            "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+            "shells": 1,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+            "uv_bounds": [
+              [
+                -0.125,
+                0.875
+              ],
+              [
+                0.25,
+                1.25
+              ]
+            ],
+            "uv_count": 4,
+            "uv_sets": [
+              "map1"
+            ],
+            "vertices": 4,
+            "xyz": [
+              -2.0,
+              0.0,
+              1.0
+            ]
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "validate"
+      },
+      {
+        "arguments": {
+          "limit": 1,
+          "offset": 0,
+          "request_id": "c115b717-8b79-4cc9-a620-3eb5dc2e7585",
+          "section": "summary"
+        },
+        "ms": 1890.85,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "PASS",
+          "reason": null,
+          "request_id": "c115b717-8b79-4cc9-a620-3eb5dc2e7585",
+          "result": {
+            "counts": {
+              "diagnostics": 1,
+              "geometry": 5,
+              "hierarchy": 18,
+              "materials": 5,
+              "selection": 1,
+              "textures": 2,
+              "topology": 5,
+              "transforms": 9,
+              "uv": 6
+            },
+            "details": [
+              "hierarchy",
+              "geometry",
+              "topology",
+              "uv",
+              "materials",
+              "textures",
+              "transforms",
+              "selection",
+              "diagnostics"
+            ],
+            "nonfinite_uvs": 0,
+            "polygons": 115,
+            "texture_status": {
+              "MISSING": 1,
+              "PRESENT": 1,
+              "UNRESOLVED": 0
+            },
+            "unassigned_faces": 0,
+            "unchecked": [
+              "uv_overlap",
+              "self_intersection"
+            ],
+            "unmapped_faces": 0,
+            "vertices": 114
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "inspect"
+      },
+      {
+        "arguments": {
+          "request_id": "51756c80-4101-4eba-a07c-046a3088534c"
+        },
+        "ms": 3.01,
+        "reply": {
+          "checks": "COMPLETE",
+          "preservation": "SCOPED_DELTA",
+          "reason": null,
+          "request_id": "51756c80-4101-4eba-a07c-046a3088534c",
+          "result": {
+            "after": "a51c32b73c8727df5548d0a2140f708e994b8119a5f0f9e52825582ff7f73875",
+            "before": "d6af566cc80d0730c1cfc705beebe3a22f0652aec2bfa2af8415f2efc64fe392",
+            "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_OwnerCube",
+              "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "verified": true
+          },
+          "state": "COMPLETED"
+        },
+        "tool": "status"
+      },
+      {
+        "arguments": {},
+        "ms": 629.5,
+        "reply": {
+          "disconnected": true,
+          "schema": "forge-control/1"
+        },
+        "tool": "disconnect"
+      }
+    ],
+    "tools_confirm_save_as_absent": true,
+    "raw_snapshot_after": "d9971ade63d582a33acf459d4a7c6e3f2ee5b1a041e46902a01ed953a2c88107",
+    "undo_full_queue_dumped": false,
+    "launch": {
+      "mode": "v1-session",
+      "child_status": "PASS",
+      "returncode": 0,
+      "reason": null,
+      "owned_pid": 77676,
+      "child_gone": true,
+      "peers_preserved": true,
+      "peer_listeners_preserved": true,
+      "pins_preserved": true,
+      "job_processes": 14,
+      "job_gib": 8,
+      "samples": 835,
+      "production": "HOLD",
+      "status": "PASS"
+    },
+    "raw_snapshot_before": "d9971ade63d582a33acf459d4a7c6e3f2ee5b1a041e46902a01ed953a2c88107",
+    "undo_event": {
+      "event": "verified_undo_sequence",
+      "monotonic": 170355.187,
+      "pid": 77676,
+      "thread_id": 72320,
+      "main_thread": true,
+      "chunks": 8
+    },
+    "native_calls": [
+      "scene.inspect",
+      "scene.inspect",
+      "model.preview",
+      "model.apply",
+      "model.preview",
+      "model.apply",
+      "model.preview",
+      "model.apply",
+      "model.preview",
+      "model.apply",
+      "object.validate",
+      "model.preview",
+      "model.apply",
+      "model.preview",
+      "model.apply",
+      "model.preview",
+      "model.apply",
+      "model.preview",
+      "model.apply",
+      "object.validate",
+      "scene.inspect"
+    ],
+    "report": {
+      "calls": 24,
+      "codex": "codex-cli 0.177.1",
+      "codex_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+      "first_grant": [
+        "scene.inspect"
+      ],
+      "installed_pins_preserved": true,
+      "launch": "PASS",
+      "live_controls": {
+        "codex_processes": 2,
+        "denied": {
+          "changed_arguments_same_id": "REQUEST_ID_COLLISION",
+          "geometry.bevel": "HOLD_CAPABILITY",
+          "model.preview": "HOLD_CAPABILITY"
+        },
+        "reconnected_codex_receipt": "51756c80-4101-4eba-a07c-046a3088534c",
+        "reconnected_request": "280330f6-9296-48f5-8483-59ffea5f45c5",
+        "revoked_client": "HOLD_AUTH"
+      },
+      "maya_api": 20260300,
+      "model_grant": [
+        "model.apply",
+        "model.preview",
+        "object.validate",
+        "scene.inspect"
+      ],
+      "model_turns": 0,
+      "observations": {
+        "Forge_OwnerCube": {
+          "assigned_faces": 6,
+          "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+          "edges": 12,
+          "faces": 6,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_OwnerCube",
+          "object": "4c12e782-4152-c7af-92c4-368229a1924f",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+          "uv_bounds": [
+            [
+              0.25,
+              1.25
+            ],
+            [
+              -0.125,
+              0.875
+            ]
+          ],
+          "uv_count": 14,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 8,
+          "xyz": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Forge_OwnerPlane": {
+          "assigned_faces": 1,
+          "connectivity": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+          "edges": 4,
+          "faces": 1,
+          "findings": [],
+          "groups": [
+            "P032_SG"
+          ],
+          "name": "Forge_OwnerPlane",
+          "object": "233d5349-41b1-de8a-4904-70bf72fc3b49",
+          "shells": 1,
+          "unchecked": [
+            "uv_overlap",
+            "self_intersection"
+          ],
+          "uv_assignment": "377729bd4c511ef2e52d43b3c4ad1de7ebb1f1de14d224c9cd23054b6b21395d",
+          "uv_bounds": [
+            [
+              -0.125,
+              0.875
+            ],
+            [
+              0.25,
+              1.25
+            ]
+          ],
+          "uv_count": 4,
+          "uv_sets": [
+            "map1"
+          ],
+          "vertices": 4,
+          "xyz": [
+            -2.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "original_files": {
+        "fixture-main.ma": "1fe6011304a160c60dc670498f216f314feb75fc1bf9280c1fae4fda28bf6348",
+        "fixture-reference.ma": "684c946e2e15cf6aeb7ac5d445f86033c5f88cd622495636e03ff822adcaaf72",
+        "texture.ppm": "8dee30e2caa26a23f15a2e903788b34b4bd247a15ccb4feed7ec8b3db1bc71ee"
+      },
+      "peers_preserved": true,
+      "phase": "OWNER_ACCEPTANCE",
+      "snapshot_sha256": "d6af566cc80d0730c1cfc705beebe3a22f0652aec2bfa2af8415f2efc64fe392",
+      "status": "PASS",
+      "tools": [
+        "forge_apply",
+        "forge_cancel",
+        "forge_details",
+        "forge_disconnect",
+        "forge_health",
+        "forge_inspect",
+        "forge_plan",
+        "forge_preview",
+        "forge_status",
+        "forge_validate"
+      ]
+    }
+  },
+  "codex": {
+    "signature": "Valid",
+    "path": "C:\\Users\\vladek\\AppData\\Local\\OpenAI\\Codex\\bin\\0c5c13f43ecf19fd\\codex.exe",
+    "certificate_thumbprint": "6BE74F5397388678094A9742385A1089F816B91B",
+    "signer": "CN=\"OpenAI OpCo, LLC\", O=\"OpenAI OpCo, LLC\", L=San Francisco, S=California, C=US",
+    "version": "codex-cli 0.177.1",
+    "sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef"
+  }
+}
