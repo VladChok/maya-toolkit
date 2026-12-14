@@ -1,0 +1,50 @@
+{
+  "blocked_input": {},
+  "checks": {
+    "own_chunk": true,
+    "partial_only": true,
+    "replay_restored": true,
+    "replay_status": true,
+    "scene_restored": true,
+    "undo_restored": true
+  },
+  "chunk": "ForgeB1_18e7ef92-fa40-44ff-a987-3f0aec679cff",
+  "client": "codex-cli 0.177.1",
+  "full_after": "6fa6140636abfa74a2e2d351ffe74bd6d9b08a6768816d1457d6092294979008",
+  "full_before": "6fa6140636abfa74a2e2d351ffe74bd6d9b08a6768816d1457d6092294979008",
+  "model_runs": 0,
+  "partial_operation_redoable": true,
+  "queue_after": {
+    "enabled": true,
+    "redo_depth": null,
+    "redo_empty": false,
+    "redo_name": "ForgeB1_18e7ef92-fa40-44ff-a987-3f0aec679cff",
+    "undo_depth": 3,
+    "undo_empty": false,
+    "undo_name": "hikDefinitionFileNewCallback;"
+  },
+  "queue_before": {
+    "enabled": true,
+    "redo_depth": null,
+    "redo_empty": true,
+    "redo_name": "",
+    "undo_depth": 3,
+    "undo_empty": false,
+    "undo_name": "hikDefinitionFileNewCallback;"
+  },
+  "redo_changed": true,
+  "replay": {
+    "status": "REPLAYED"
+  },
+  "replay_added": [
+    "|Forge_BenchCube",
+    "|Forge_BenchCube|Forge_BenchCubeShape"
+  ],
+  "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+  "scenario": "undo",
+  "sources": {
+    "native_probe.py": "455818fd2ea8eb99a88248fc1a15bdfd45c5fb1301187507e6ec6ab98a0242f2",
+    "probe_hook.py": "e637b19d5c4d134b15177be6082ddf7415ea2b5d9144f20653836111fc1c4f02"
+  },
+  "status": "PASS"
+}

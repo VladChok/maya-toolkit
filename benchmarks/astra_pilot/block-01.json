@@ -1,0 +1,325 @@
+{
+  "status": "HOLD_PENDING_OWNER",
+  "scope": "one disposable block only",
+  "candidate": "dde26cd84dc31a535a82727d2ce2c66d29330e1d",
+  "settings": {
+    "model": "gpt-6.3-astra",
+    "effort": "high",
+    "provider": "openai",
+    "auth": "chatgpt",
+    "tier": "default",
+    "ephemeral": true,
+    "fallback": false,
+    "tool_limit": 11,
+    "model_turns_per_run": 1,
+    "turn_seconds": 240,
+    "policy": {
+      "features.apps": false,
+      "features.computer_use": false,
+      "features.hooks": false,
+      "features.plugins": false,
+      "features.remote_plugin": false,
+      "features.shell_tool": false,
+      "features.unified_exec": false,
+      "features.multi_agent": false,
+      "features.multi_agent_v2": false,
+      "features.memories": false,
+      "features.image_generation": false,
+      "features.view_image": false,
+      "features.sleep_tool": false,
+      "features.tool_suggest": false,
+      "features.code_mode": false,
+      "features.mcp_connection_sharing": false,
+      "web_search": "disabled",
+      "notify": [],
+      "analytics.enabled": false,
+      "feedback.enabled": false,
+      "model_reasoning_effort": "high",
+      "project_doc_max_bytes": 0,
+      "model_provider": "openai"
+    }
+  },
+  "pins": {
+    "A": {
+      "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+      "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+      "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "catalog": "8b5577560fc6a47dd321cd4eab229f559a67b3d0f539baa4f13c1ade0c07c306",
+      "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+    },
+    "B0": {
+      "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+      "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+      "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+      "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+      "catalog": "a17ee69212f80fad29a675ed40c27d1db71e2774d65a48215b07ab8d6c20931f",
+      "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+    },
+    "B1": {
+      "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+      "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+      "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+      "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+      "catalog": "764cf86beb3702a4bf4bc1d1fd1b3fc69591fd56289fd45fcd4699ade4d70031",
+      "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+    }
+  },
+  "files": {
+    "pilot.py": "d824742376143ebfa1a9440df53f45b9906ae6576f1be2765ee89adc67eb9971",
+    "route.py": "21e95ef9e52146a7474d4061365503ccb87ae82dd96943c578f64123f804bfb5",
+    "fixture.py": "fcd677d5a8a6097cfc80ff893fde25e4dbb69177786e00ec0a755fac18fe3d0e",
+    "turn.py": "490bc4add946101274bead2a878022b14e7923dceda5f591c63e60c9e767647c",
+    "probe_hook.py": "e637b19d5c4d134b15177be6082ddf7415ea2b5d9144f20653836111fc1c4f02"
+  },
+  "observer": "1fc5d17695b0370e07b29f986734c10d9236de2fe20416e5f83b4e97e48a4f71",
+  "source_pins": "b96214e0c92bf37e15ee881cd049a7729f40769f7cccbe545349e3e640a45721",
+  "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+  "start": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+  "rows": [
+    {
+      "ordinal": 0,
+      "pair_id": "block-01-S01",
+      "arm": "A",
+      "case": "S01",
+      "run_id": "codex-chatgpt/block-01-S01/A",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+        "catalog": "8b5577560fc6a47dd321cd4eab229f559a67b3d0f539baa4f13c1ade0c07c306",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "cc3fdb17eed520744f77a85c88d94ce631c6359f3c1477335e866aa8fa876cec",
+      "tools": [
+        "direct_inspect"
+      ],
+      "dynamic_sha256": "13df5ed17856b44d109779232de4aef4cdb386d8e084914ac6203de765688c53"
+    },
+    {
+      "ordinal": 1,
+      "pair_id": "block-01-S01",
+      "arm": "B0",
+      "case": "S01",
+      "run_id": "codex-chatgpt/block-01-S01/B0",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+        "catalog": "a17ee69212f80fad29a675ed40c27d1db71e2774d65a48215b07ab8d6c20931f",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "cc3fdb17eed520744f77a85c88d94ce631c6359f3c1477335e866aa8fa876cec",
+      "tools": [
+        "forge_inspect",
+        "forge_plan",
+        "forge_details"
+      ],
+      "dynamic_sha256": "2acfb1d66a194716ca60ff3c5a6f4f2009bfe2687771d0eed33063d861c01911"
+    },
+    {
+      "ordinal": 2,
+      "pair_id": "block-01-S01",
+      "arm": "B1",
+      "case": "S01",
+      "run_id": "codex-chatgpt/block-01-S01/B1",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+        "catalog": "764cf86beb3702a4bf4bc1d1fd1b3fc69591fd56289fd45fcd4699ade4d70031",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "cc3fdb17eed520744f77a85c88d94ce631c6359f3c1477335e866aa8fa876cec",
+      "tools": [
+        "forge_inspect",
+        "forge_plan",
+        "forge_details"
+      ],
+      "dynamic_sha256": "c561a3f882d1953d99b967f706ec250699a6d6254068f86ccbbb0bb0eeba9fec"
+    },
+    {
+      "ordinal": 3,
+      "pair_id": "block-01-S03",
+      "arm": "B0",
+      "case": "S03",
+      "run_id": "codex-chatgpt/block-01-S03/B0",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+        "catalog": "a17ee69212f80fad29a675ed40c27d1db71e2774d65a48215b07ab8d6c20931f",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "384b98d0acf4a16d246aa4045aa8ab881d75c9e80e43a1bdb84ae7ff323bca6b",
+      "tools": [
+        "forge_inspect",
+        "forge_plan",
+        "forge_details",
+        "forge_preview",
+        "forge_apply",
+        "forge_status"
+      ],
+      "dynamic_sha256": "634c3fa4ecf02d601f807c345644b7db1e2904e042f68c10460f1cbbd38f5780"
+    },
+    {
+      "ordinal": 4,
+      "pair_id": "block-01-S03",
+      "arm": "B1",
+      "case": "S03",
+      "run_id": "codex-chatgpt/block-01-S03/B1",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+        "catalog": "764cf86beb3702a4bf4bc1d1fd1b3fc69591fd56289fd45fcd4699ade4d70031",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "384b98d0acf4a16d246aa4045aa8ab881d75c9e80e43a1bdb84ae7ff323bca6b",
+      "tools": [
+        "forge_inspect",
+        "forge_plan",
+        "forge_details",
+        "forge_preview",
+        "forge_apply",
+        "forge_status"
+      ],
+      "dynamic_sha256": "266d6280509c6fb8b1da9311f41c1ab384bb89f16372331a95b6e61b7e45c9b1"
+    },
+    {
+      "ordinal": 5,
+      "pair_id": "block-01-S03",
+      "arm": "A",
+      "case": "S03",
+      "run_id": "codex-chatgpt/block-01-S03/A",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+        "catalog": "8b5577560fc6a47dd321cd4eab229f559a67b3d0f539baa4f13c1ade0c07c306",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "384b98d0acf4a16d246aa4045aa8ab881d75c9e80e43a1bdb84ae7ff323bca6b",
+      "tools": [
+        "direct_inspect",
+        "direct_batch",
+        "direct_status"
+      ],
+      "dynamic_sha256": "08cfaf160a26a469ac0f7dc96e951ee2ac859b234efeb66ab753c3232c7c2ac5"
+    },
+    {
+      "ordinal": 6,
+      "pair_id": "block-01-S08",
+      "arm": "B1",
+      "case": "S08",
+      "run_id": "codex-chatgpt/block-01-S08/B1",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+        "catalog": "764cf86beb3702a4bf4bc1d1fd1b3fc69591fd56289fd45fcd4699ade4d70031",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "d5acc3ab1422e417aa02107aa15886945317bb8caca3bd358a7ad13da07a576c",
+      "tools": [
+        "forge_inspect",
+        "forge_plan",
+        "forge_details",
+        "forge_preview",
+        "forge_apply",
+        "forge_status"
+      ],
+      "dynamic_sha256": "266d6280509c6fb8b1da9311f41c1ab384bb89f16372331a95b6e61b7e45c9b1"
+    },
+    {
+      "ordinal": 7,
+      "pair_id": "block-01-S08",
+      "arm": "A",
+      "case": "S08",
+      "run_id": "codex-chatgpt/block-01-S08/A",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+        "catalog": "8b5577560fc6a47dd321cd4eab229f559a67b3d0f539baa4f13c1ade0c07c306",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "d5acc3ab1422e417aa02107aa15886945317bb8caca3bd358a7ad13da07a576c",
+      "tools": [
+        "direct_inspect",
+        "direct_batch",
+        "direct_status"
+      ],
+      "dynamic_sha256": "08cfaf160a26a469ac0f7dc96e951ee2ac859b234efeb66ab753c3232c7c2ac5"
+    },
+    {
+      "ordinal": 8,
+      "pair_id": "block-01-S08",
+      "arm": "B0",
+      "case": "S08",
+      "run_id": "codex-chatgpt/block-01-S08/B0",
+      "route": "codex-chatgpt",
+      "mode": "agent",
+      "model": "gpt-6.3-astra",
+      "pins": {
+        "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "driver": "6ccbb63edeb77f9349fb9f9f695e55fdcb7fb7de3f172dc053ce939975ae8325",
+        "oracle": "7da326e61df8c14b0699f9687013210d6b3792cc5109b1041d85292782fde7cd",
+        "runtime": "9fb1d3000710c7ea6c3757a331328e72c5132826b371d7e723495aebe4fca4ac",
+        "catalog": "a17ee69212f80fad29a675ed40c27d1db71e2774d65a48215b07ab8d6c20931f",
+        "settings": "bc093a60455713087c1a4d291bae17de2011c0b1eee18bed6071198b19bc7037"
+      },
+      "protocol_sha256": "955b0ed5335b4b82498c02569b44333882e2c690d64ea054430fa2572d81798c",
+      "prompt_sha256": "d5acc3ab1422e417aa02107aa15886945317bb8caca3bd358a7ad13da07a576c",
+      "tools": [
+        "forge_inspect",
+        "forge_plan",
+        "forge_details",
+        "forge_preview",
+        "forge_apply",
+        "forge_status"
+      ],
+      "dynamic_sha256": "634c3fa4ecf02d601f807c345644b7db1e2904e042f68c10460f1cbbd38f5780"
+    }
+  ]
+}

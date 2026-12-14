@@ -1,0 +1,67 @@
+{
+  "advertised": true,
+  "catalog_sha256": "d5e12c17a38d2d4a7b8a05b71d02e679d3289cfd3e0cbce8af3ce422b47d1568",
+  "chatgpt": true,
+  "client": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+  "disabled_mcp_entries": 6,
+  "dynamic_tools": [
+    "forge_inspect"
+  ],
+  "effort": "high",
+  "enabled_mcp_tools": 0,
+  "ephemeral": true,
+  "exit": 0,
+  "features_disabled": [
+    "apps",
+    "computer_use",
+    "hooks",
+    "plugins",
+    "remote_plugin",
+    "shell_tool",
+    "unified_exec",
+    "multi_agent",
+    "multi_agent_v2",
+    "memories",
+    "image_generation",
+    "view_image",
+    "sleep_tool",
+    "tool_suggest",
+    "code_mode",
+    "mcp_connection_sharing"
+  ],
+  "fixture": false,
+  "grants": false,
+  "high": true,
+  "history": 0,
+  "metrics": {
+    "elapsed_ms": 5332,
+    "tokens": {
+      "cached": 4954,
+      "input": 10111,
+      "output": 91,
+      "reasoning": 0,
+      "total": 10202
+    },
+    "tools": [
+      {
+        "arguments_sha256": "99def40c6049cba5b54abd23cd2b7faf96d0806fe6b36dea0df16c82f0365272",
+        "ms": 0,
+        "name": "forge_inspect",
+        "response_sha256": "f916de72bc85fec527fccad6c036971bab724f38726ff55ba0131e95232a8af9",
+        "start_ms": 3204
+      }
+    ],
+    "turns_sent": 1,
+    "usage_updates": 2
+  },
+  "model": "gpt-6.3-astra",
+  "prompt_sha256": "ad4152ab71a77ed96a52f1cdf0af7eeb85425a9b46716735e2937e7ffecfa981",
+  "proof_matched": true,
+  "provider": "openai",
+  "requires_auth": true,
+  "sandbox": "readOnly",
+  "scenario": "mock-inspect",
+  "servers_enabled": 0,
+  "status": "PASS",
+  "tier": "default"
+}

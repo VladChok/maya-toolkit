@@ -1,0 +1,12 @@
+{
+  "dispatches": [
+    "scene.inspect"
+  ],
+  "grant": "grant-inspect",
+  "local": false,
+  "model_turns": 0,
+  "reference": true,
+  "row_count": 14,
+  "state": "7fcbe0b82f6450272b1da74f5c2bb431109c194b14aed5d8fe1d0acc320b5a4a",
+  "status": "PASS"
+}

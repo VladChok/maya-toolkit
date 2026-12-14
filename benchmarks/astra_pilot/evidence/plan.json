@@ -1,0 +1,43 @@
+{
+  "blocked_input": {
+    "KeyRelease": 1,
+    "MouseMove": 6
+  },
+  "checks": {
+    "exact_plan": true,
+    "no_forge_objects_at_start": true,
+    "one_undo": true,
+    "requests": true,
+    "sizes_agree": true,
+    "within_limit": true
+  },
+  "client": "codex-cli 0.177.1",
+  "envelopes": [
+    {
+      "canonical_bytes": 813,
+      "operation": "model.preview",
+      "rebuilt_bytes": 813,
+      "received_bytes": 813,
+      "request_id": "b8e15b6d-cdc5-4c78-aa7f-494e927008ea",
+      "spare_bytes": 211
+    },
+    {
+      "canonical_bytes": 565,
+      "operation": "model.apply",
+      "rebuilt_bytes": 565,
+      "received_bytes": 565,
+      "request_id": "68e84aee-b55a-4eb6-9a20-c57f9224dc3a",
+      "spare_bytes": 459
+    }
+  ],
+  "limit": 1024,
+  "model_runs": 0,
+  "plan_sha256": "f32881070f453dbe25be9131d0b07379bee73cec6a4fbcca2f686b960166d319",
+  "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+  "scenario": "plan",
+  "sources": {
+    "native_probe.py": "455818fd2ea8eb99a88248fc1a15bdfd45c5fb1301187507e6ec6ab98a0242f2",
+    "probe_hook.py": "e637b19d5c4d134b15177be6082ddf7415ea2b5d9144f20653836111fc1c4f02"
+  },
+  "status": "PASS"
+}

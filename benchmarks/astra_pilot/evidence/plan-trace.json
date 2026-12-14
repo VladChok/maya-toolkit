@@ -1,0 +1,322 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "b8e15b6d-cdc5-4c78-aa7f-494e927008ea",
+    "seq": 1,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "b8e15b6d-cdc5-4c78-aa7f-494e927008ea",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "b8e15b6d-cdc5-4c78-aa7f-494e927008ea",
+      "result": {
+        "creates": 4,
+        "dry_run": true,
+        "edit": {
+          "items": [
+            {
+              "name": "Forge_LeftRear",
+              "shape": "cube",
+              "xyz": [
+                -37.5,
+                0.5,
+                -19.5
+              ]
+            },
+            {
+              "name": "Forge_LeftFront",
+              "shape": "cube",
+              "xyz": [
+                -37.5,
+                0.5,
+                39.5
+              ]
+            },
+            {
+              "name": "Forge_RightRear",
+              "shape": "cube",
+              "xyz": [
+                35.5,
+                0.5,
+                -19.5
+              ]
+            },
+            {
+              "name": "Forge_RightFront",
+              "shape": "cube",
+              "xyz": [
+                35.5,
+                0.5,
+                39.5
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "edition": "forge-b1/1",
+        "plan": {
+          "items": [
+            {
+              "name": "Forge_LeftRear",
+              "shape": "cube",
+              "xyz": [
+                -37.5,
+                0.5,
+                -19.5
+              ]
+            },
+            {
+              "name": "Forge_LeftFront",
+              "shape": "cube",
+              "xyz": [
+                -37.5,
+                0.5,
+                39.5
+              ]
+            },
+            {
+              "name": "Forge_RightRear",
+              "shape": "cube",
+              "xyz": [
+                35.5,
+                0.5,
+                -19.5
+              ]
+            },
+            {
+              "name": "Forge_RightFront",
+              "shape": "cube",
+              "xyz": [
+                35.5,
+                0.5,
+                39.5
+              ]
+            }
+          ],
+          "kind": "assembly.create"
+        },
+        "plan_sha256": "f32881070f453dbe25be9131d0b07379bee73cec6a4fbcca2f686b960166d319",
+        "previous": null,
+        "remaining_after": 12
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_preview"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "68e84aee-b55a-4eb6-9a20-c57f9224dc3a",
+    "seq": 3,
+    "tool": "forge_apply"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "68e84aee-b55a-4eb6-9a20-c57f9224dc3a",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "SCOPED_DELTA",
+      "reason": null,
+      "request_id": "68e84aee-b55a-4eb6-9a20-c57f9224dc3a",
+      "result": {
+        "after": "b48bdd05f8a5747a968ae23f4bc54c2e54537065624fe84686026da7ec561bf7",
+        "before": "989340a99ce10ffbc86e7a1ba23c43f5bc05dfee3b29ed1726af13b7d7594c08",
+        "created": 4,
+        "edition": "forge-b1/1",
+        "kind": "assembly.create",
+        "objects": [
+          {
+            "object": "3af2fff9-48e2-3dda-c457-a6a87b5d7728",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_LeftRear",
+              "object": "3af2fff9-48e2-3dda-c457-a6a87b5d7728",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                -37.5,
+                0.5,
+                -19.5
+              ]
+            },
+            "shape": "cube"
+          },
+          {
+            "object": "301c495d-4e39-ab57-90bf-fbb56f8eb55d",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_LeftFront",
+              "object": "301c495d-4e39-ab57-90bf-fbb56f8eb55d",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                -37.5,
+                0.5,
+                39.5
+              ]
+            },
+            "shape": "cube"
+          },
+          {
+            "object": "47fd7807-46fa-769f-5308-22823481cb40",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_RightRear",
+              "object": "47fd7807-46fa-769f-5308-22823481cb40",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                35.5,
+                0.5,
+                -19.5
+              ]
+            },
+            "shape": "cube"
+          },
+          {
+            "object": "c5987470-4f37-86f6-4e29-03977c2bc260",
+            "observed": {
+              "assigned_faces": 6,
+              "connectivity": "8775876c15463a192b97626b72fe3ec4b7e66f88274bcd1430913e2e64af7d98",
+              "edges": 12,
+              "faces": 6,
+              "findings": [
+                "FIXTURE_MATERIAL_REQUIRED"
+              ],
+              "groups": [
+                "initialShadingGroup"
+              ],
+              "name": "Forge_RightFront",
+              "object": "c5987470-4f37-86f6-4e29-03977c2bc260",
+              "shells": 1,
+              "unchecked": [
+                "uv_overlap",
+                "self_intersection"
+              ],
+              "uv_assignment": "c3e530949879405fa9ca86e5f3cba02e160c634409b11d03512def13db85a868",
+              "uv_bounds": [
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.0,
+                  1.0
+                ]
+              ],
+              "uv_count": 14,
+              "uv_sets": [
+                "map1"
+              ],
+              "vertices": 8,
+              "xyz": [
+                35.5,
+                0.5,
+                39.5
+              ]
+            },
+            "shape": "cube"
+          }
+        ],
+        "plan_sha256": "f32881070f453dbe25be9131d0b07379bee73cec6a4fbcca2f686b960166d319",
+        "undo_chunk": "ForgeB1_68e84aee-b55a-4eb6-9a20-c57f9224dc3a",
+        "verified": true
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 4,
+    "tool": "forge_apply"
+  }
+]
