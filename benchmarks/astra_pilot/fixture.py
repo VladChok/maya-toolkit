@@ -23,6 +23,9 @@ def folder(index):
 def setup(arm):
     root=REPO if arm=="B1" else PC.BASE
     sys.path[:0]=[str(root/"tools"),str(root/"scripts")]
+    from maya_toolkit.code_mode.v1 import install
+    require(Path(install.__file__).resolve()==root/"scripts/maya_toolkit/code_mode/v1/install.py",
+            "INSTALLER_SOURCE_DRIFT")
     PC.check_source(root,SOURCE["arms"][arm]["runtime"])
     return root
 

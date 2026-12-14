@@ -20,8 +20,21 @@ import evidence as E
 import oracle as O
 import private_control as PC
 from evidence import require
-from maya_toolkit.code_mode.v1.mcp import DEFINITIONS as B0
-from maya_toolkit.code_mode.v1.b1.mcp import DEFINITIONS as B1
+
+# Do not bind maya_toolkit in the launcher before the arm has selected its source.
+# install() copies the package containing its own __file__, even after a sys.path change.
+def read_catalogs():
+    code = """import json,sys
+sys.path.insert(0,sys.argv[1])
+from maya_toolkit.code_mode.v1.mcp import DEFINITIONS as b0
+from maya_toolkit.code_mode.v1.b1.mcp import DEFINITIONS as b1
+print(json.dumps([b0,b1]))
+"""
+    return json.loads(subprocess.check_output(
+        [sys.executable,"-I","-B","-c",code,str(REPO/"scripts")],timeout=15))
+
+
+B0,B1=read_catalogs()
 
 EMPTY = WORK/"empty"
 PIN = "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef"

@@ -1,0 +1,200 @@
+{
+  "plan": "dd4c6088910388eb78fb47cd1487e931f2ce170bcda08b08cd9a48fcffefe837",
+  "commit": "1c3c1cd72dd215a513fbe6bc0b7cf7d584e6da96",
+  "route": "codex-chatgpt",
+  "model": "gpt-6.3-astra",
+  "setting": "high",
+  "pilot_exit": 1,
+  "attempts": 1,
+  "submitted": 0,
+  "unattempted": 8,
+  "rows": [
+    {
+      "ordinal": 0,
+      "case": "S01",
+      "arm": "A",
+      "run_id": "codex-chatgpt/block-01-S01/A",
+      "status": "HOLD",
+      "error": "PACKAGE_DRIFT",
+      "turns": 0,
+      "turn_ms": null,
+      "tokens": null,
+      "updates": null,
+      "tools": [],
+      "client_exit": 0,
+      "interrupt_requested": null,
+      "interrupt_ack": null,
+      "wall_ms": 64108,
+      "run_exit": 1,
+      "client_exits": [
+        0
+      ],
+      "processes_gone": true,
+      "isolation": {
+        "status": "PASS",
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "grant_absent": true,
+      "actions": {
+        "stop": "DONE"
+      },
+      "cleanup": true,
+      "native_forge": null,
+      "host_match": true,
+      "requests": [],
+      "responses": [],
+      "start": "f73bbd50c93ca687d6dd1a1cddb360a8d51697e635bb7cde2ff356faaf8e39eb",
+      "fixture": "5791cf0caf8d569c86634b88679de47f345965e6aa5a71e9d0e2721754e6de85",
+      "initial_undo": 3
+    }
+  ],
+  "expected_manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+  "actual_manifest": "9c116e81b76e8ff34e30bf0d6cd67110e13c98a9d892c67e49b83fdd1b90248e",
+  "attempt": {
+    "error": "PACKAGE_DRIFT",
+    "exit": 0,
+    "metrics": {},
+    "ordinal": 0,
+    "session": {
+      "advertised": true,
+      "catalog_sha256": "13df5ed17856b44d109779232de4aef4cdb386d8e084914ac6203de765688c53",
+      "chatgpt": true,
+      "disabled_mcp_entries": 6,
+      "dynamic_tools": [
+        "direct_inspect"
+      ],
+      "effort": "high",
+      "enabled_mcp_tools": 0,
+      "ephemeral": true,
+      "features_disabled": [
+        "apps",
+        "computer_use",
+        "hooks",
+        "plugins",
+        "remote_plugin",
+        "shell_tool",
+        "unified_exec",
+        "multi_agent",
+        "multi_agent_v2",
+        "memories",
+        "image_generation",
+        "view_image",
+        "sleep_tool",
+        "tool_suggest",
+        "code_mode",
+        "mcp_connection_sharing"
+      ],
+      "high": true,
+      "history": 0,
+      "model": "gpt-6.3-astra",
+      "provider": "openai",
+      "requires_auth": true,
+      "sandbox": "readOnly",
+      "servers_enabled": 0,
+      "tier": "default"
+    },
+    "status": "HOLD"
+  },
+  "launcher": {
+    "mode": "v1-session",
+    "child_status": "PASS",
+    "returncode": 0,
+    "reason": null,
+    "owned_pid": 87172,
+    "child_gone": true,
+    "peers_preserved": true,
+    "peer_listeners_preserved": true,
+    "pins_preserved": true,
+    "job_processes": 14,
+    "job_gib": 8,
+    "samples": 382,
+    "production": "HOLD",
+    "status": "PASS"
+  },
+  "observed_processes": [
+    {
+      "utc_ns": 1797287589398165600,
+      "event": "preflight",
+      "plan": "dd4c6088910388eb78fb47cd1487e931f2ce170bcda08b08cd9a48fcffefe837",
+      "peers": [
+        41188
+      ],
+      "redo_risk_known": true,
+      "d_free": 287034494976,
+      "c_free": 32109637632
+    },
+    {
+      "utc_ns": 1797287589403463100,
+      "event": "block",
+      "pid": 65088
+    },
+    {
+      "utc_ns": 1797287589718590600,
+      "event": "start",
+      "role": "run",
+      "parent": 65088,
+      "pid": 82580,
+      "created_filetime": 134417611895634405,
+      "alive": true
+    },
+    {
+      "utc_ns": 1797287590833403100,
+      "event": "start",
+      "role": "client",
+      "parent": 82580,
+      "pid": 83848,
+      "created_filetime": 134417611906436210,
+      "alive": true
+    },
+    {
+      "utc_ns": 1797287593048699200,
+      "event": "start",
+      "role": "launcher",
+      "parent": 82580,
+      "pid": 88740,
+      "created_filetime": 134417611928525408,
+      "alive": true
+    },
+    {
+      "utc_ns": 1797287653932560800,
+      "event": "finish",
+      "role": "run",
+      "parent": 65088,
+      "pid": 82580,
+      "created_filetime": 134417611895634405,
+      "alive": false,
+      "exit_filetime": 134417612536716486,
+      "exit_code": 1
+    },
+    {
+      "utc_ns": 1797287653932752700,
+      "event": "finish",
+      "role": "client",
+      "parent": 82580,
+      "pid": 83848,
+      "created_filetime": 134417611906436210,
+      "alive": false,
+      "exit_filetime": 134417612536397113,
+      "exit_code": 0
+    },
+    {
+      "utc_ns": 1797287653932799400,
+      "event": "finish",
+      "role": "launcher",
+      "parent": 82580,
+      "pid": 88740,
+      "created_filetime": 134417611928525408,
+      "alive": false,
+      "exit_filetime": 134417612536245123,
+      "exit_code": 0
+    },
+    {
+      "utc_ns": 1797287653932819300,
+      "event": "block_exit",
+      "code": 1
+    }
+  ]
+}

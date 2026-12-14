@@ -1,3 +1,5 @@
+**Обновление.** [Отчёт об остановке блока 01 и проект исправления R2](STOP-01.md). Ниже приведён исходный отчёт подготовки для коммита 1c3c1cd.
+
 # Astra Practical Pilot · подготовка первой девятки
 
 [Ревью FRIDAY](https://github.com/VladChok/maya-toolkit/issues/58#issuecomment-7715385207) · [отдельный кандидат B1](https://github.com/VladChok/maya-toolkit/commit/dde26cd84dc31a535a82727d2ce2c66d29330e1d) · [план](block-01.json) · [квитанции](evidence)

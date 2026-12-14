@@ -8,7 +8,8 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 os.environ.setdefault("LOCALAPPDATA",str(HERE))  # Path placeholder for the frozen Windows-only launcher import.
-from pilot import PLAN
+from pilot import PLAN as REVISION
+PLAN=HERE/"block-01.json"
 from route import O,require,PIN
 
 
@@ -33,7 +34,7 @@ def verify():
                 and actual["chatgpt"] and actual["ephemeral"] and actual["sandbox"]=="readOnly"
                 and actual["tier"]=="default" and actual["provider"]=="openai" and actual["effort"]=="high",
                 "NO_TURN")
-    print("Mock proof PASS, 1 turn. Empty-session qualification 9/9. No block turns in package.")
+    print("Mock proof PASS, 1 turn. Empty-session qualification 9/9. Archived plan only. No block turns in package.")
     with tarfile.open(root/"observations.tar.xz","r:xz") as archive:
         raw={m.name:json.loads(archive.extractfile(m).read()) for m in archive if m.isfile()}
     for label in ("undo","plan","read"):
@@ -91,7 +92,19 @@ def frozen_offline():
     # The local launcher additionally verifies the external D: observer before native use.
     from pilot import describe
     plan=O.load(PLAN)
-    require(plan==describe(),"DRIFT")
+    require(O.sha(PLAN)=="dd4c6088910388eb78fb47cd1487e931f2ce170bcda08b08cd9a48fcffefe837","OLD_PLAN_DRIFT")
+    revision=O.load(REVISION)
+    require(revision==describe(),"DRIFT")
+    # Prior zero-turn receipts belong to the original driver only. Only the
+    # source hashes and their derived driver fingerprint may differ here.
+    import copy
+    updated=copy.deepcopy(plan)
+    updated["files"]=revision["files"]
+    for key in ("A","B0","B1"):
+        updated["pins"][key]["driver"]=revision["pins"][key]["driver"]
+    for row in updated["rows"]:
+        row["pins"]["driver"]=updated["pins"][row["arm"]]["driver"]
+    require(updated==revision,"SCOPE_DRIFT")
     return plan
 
 

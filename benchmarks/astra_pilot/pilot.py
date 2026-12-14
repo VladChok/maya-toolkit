@@ -10,9 +10,9 @@ from route import C,E,O,PC,PIN,HERE,WORK,FROZEN,Server,card,require,LIMIT,WALL,P
 from fixture import Fixture, RESULTS, ROUTE, SOURCE, folder, setup, launch_private
 from turn import run_turn
 
-PLAN=HERE/"block-01.json"
+PLAN=HERE/"block-01-r2.json"
 ITEMS=list(E.schedule(1))
-LEASE=WORK/"approved-block-01.lease"
+LEASE=WORK/"approved-block-01-r2.lease"
 
 
 def describe():
@@ -50,7 +50,9 @@ def qualify(plan):
     records=[]
     for index,row in enumerate(plan["rows"]):
         # No tools invoked. Includes grant-independent inspection of both source closures.
-        setup(row["arm"])
+        subprocess.run([sys.executable,"-I","-B","-c",
+            "import sys; sys.path.insert(0,sys.argv[1]); import pilot; pilot.setup(sys.argv[2])",
+            str(HERE),row["arm"]],check=True,timeout=30)
         info=dict(ordinal=index,arm=row["arm"],case=row["case"],model_turns=0)
         server=Server()
         try:
