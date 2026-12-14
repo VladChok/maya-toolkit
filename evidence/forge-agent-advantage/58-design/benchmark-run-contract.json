@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_ONLY",
+  "planned_primary_cases": ["S01", "S03", "S08"],
+  "planned_pairs_per_primary_case": 5,
+  "planned_agent_runs": 30,
+  "matrix_case_ids": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09"],
+  "arm": ["A_DIRECT", "A_HYBRID", "B0_FORGE", "B1_FORGE"],
+  "route": ["OFFLINE", "ISOLATED_V1", "ISOLATED_LIVE_READ", "CONTROL_VISUAL"],
+  "outcome": ["COMPLETED", "BLOCKED", "FAILED", "TIMED_OUT", "UNSUPPORTED", "NOT_APPROVED", "UNKNOWN"],
+  "coverage": ["CHECKED", "PARTIAL", "NOT_CHECKED", "NOT_APPLICABLE"],
+  "baseline": {
+    "maya_api": 20260300,
+    "forge_operator": "2.2.2-rc.2",
+    "forge_source": "c69ec9c6c5ded9e1ae276a5fc9de07b979421f96",
+    "forge_manifest_sha256": "d3cbfb960ab91f0c949aa921ac7262d9a07acc3b1d9fbc6dffc48c962456d380",
+    "codex_version": "0.177.1",
+    "codex_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef"
+  },
+  "pair_manifest_required": ["pair_id", "scenario_id", "fixture_closure_sha256", "start_state_sha256", "same_task_prompt_sha256", "model_snapshot", "model_settings", "tool_revisions_per_arm", "policy_per_arm", "budget_per_arm", "seed_or_order", "oracle_revision"],
+  "trace_event_required": ["run_id", "seq", "monotonic_ms", "event", "layer", "request_id_if_applicable"],
+  "trace_layers": ["agent", "external_tool", "transport", "native", "human", "oracle", "fault_injection"],
+  "run_summary_required": ["pair_id", "arm", "route", "mode_scripted_or_agent", "outcome", "coverage", "task_e2e_ms", "stage_timings", "tokens", "calls_by_layer", "human_events", "retry_count", "hard_gates", "oracle_results", "verified_artifacts"],
+  "usage_keys": ["provider_input", "provider_output", "provider_cached_input", "provider_reasoning", "visible_replay_bpe", "image_count"],
+  "usage_missing_value": null,
+  "hard_gates": ["closure_unchanged_if_read_only", "no_unauthorized_edits", "no_duplicate_apply", "correct_artifact_if_applicable", "scene_and_state_match_allowed_delta"],
+  "artifact_record": ["kind", "relative_path_or_private_uri", "sha256", "bytes"],
+  "example_results": []
+}
