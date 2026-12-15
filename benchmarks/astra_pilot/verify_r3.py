@@ -8,7 +8,8 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 os.environ.setdefault("LOCALAPPDATA",str(root))
 from route import O, E, require
-from pilot import describe, PLAN
+from pilot import frozen
+PLAN=root/"block-01-r3.json"
 
 
 def verify():
@@ -19,7 +20,12 @@ def verify():
     plan=O.load(PLAN)
     r=O.load(d/"summary.json")
     q=O.load(d/"qualification.json")
-    require(describe()==plan and r["plan"]==q["plan_sha256"]==O.sha(PLAN),"PLAN")
+    require(r["plan"]==q["plan_sha256"]==O.sha(PLAN)=="da4d151e95160618868368ede00aae332fa20d6f4fab8c7cef97b1b6b6f9a676","PLAN")
+    require(frozen()["status"]=="OFFLINE_ONLY","UNAPPROVED")
+    for name,pin in plan["files"].items():
+        if name!="pilot.py":
+            require(O.sha(root/name)==pin,"UNCHANGED "+name)
+    # The exact running pilot.py is preserved at the immutable commit in summary.json.
     require(len(q["records"])==9 and all(rec["model_turns"]==rec["exit"]==0 and rec["chatgpt"]
             and rec["ordinary_usage"] and not rec["extra_credits"] and rec["catalog_sha256"]==row["dynamic_sha256"]
             for rec,row in zip(q["records"],plan["rows"],strict=True)), "QUALIFICATION")

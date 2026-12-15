@@ -9,17 +9,18 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from route import C,E,O,PC,PIN,HERE,WORK,FROZEN,Server,card,require,LIMIT,WALL,POLICY
 from fixture import Fixture, RESULTS, ROUTE, SOURCE, folder, setup, launch_private
 from turn import run_turn
+from scoring_r3 import keep_answer, prepare
 from agent_r3 import Interface,catalog,INSTRUCTIONS
 import time,json
 
-PLAN=HERE/"block-01-r3.json"
+PLAN=HERE/"poststop-offline.json"
 ITEMS=list(E.schedule(1))
 LEASE=WORK/"approved-block-01-r3.lease"
 
 
 def describe():
     previous=O.load(FROZEN/"evidence/summary.json")["runs"]["s03-b1-final"]
-    files={n:O.sha(HERE/n) for n in ("pilot.py","route.py","fixture.py","turn.py","probe_hook.py","agent_r3.py","protocol-r3.json")}
+    files={n:O.sha(HERE/n) for n in ("pilot.py","route.py","fixture.py","turn.py","probe_hook.py","agent_r3.py","protocol-r3.json","scoring_r3.py")}
     for n,v in SOURCE["files"].items():
         require(O.sha(PC.REPO/n)==v,"B1_DRIFT")
     settings=dict(model=C.MODEL,effort=C.EFFORT,provider="openai",auth="chatgpt",tier="default",
@@ -37,7 +38,7 @@ def describe():
             run_id=f"{ROUTE}/{pair}/{arm}",route=ROUTE,mode="agent",model=C.MODEL,
             pins=pins[arm],protocol_sha256=O.sha(FROZEN/"protocol.json"),prompt_sha256=O.digest(E.PROMPTS[case]),
             tools=[t["name"] for t in tools],dynamic_sha256=O.digest(tools)))
-    return dict(status="OWNER_GO_CONDITIONAL",version="agent-interface-r3",scope="one disposable block only",candidate="dde26cd84dc31a535a82727d2ce2c66d29330e1d",
+    return dict(status="OFFLINE_ONLY",version="agent-interface-r3-poststop",scope="one disposable block only",candidate="dde26cd84dc31a535a82727d2ce2c66d29330e1d",
                 settings=settings,pins=pins,files=files,observer=SOURCE["original_hook"],source_pins=O.sha(FROZEN/"evidence/pins.json"),
                 fixture=previous["fixture"],start=previous["initial"],rows=rows)
 
@@ -70,6 +71,7 @@ def qualify(plan):
 
 
 def require_lease(index):
+    require(O.load(PLAN)["status"]!="OFFLINE_ONLY","OFFLINE_ONLY")
     require(0<=index<9 and O.load(LEASE)==dict(plan=O.sha(PLAN),scope="disposable-nine"),"NO_APPROVAL")
     require(index<3 or O.load(WORK/"s01-gate.json")==dict(plan=O.sha(PLAN),passed=True,hashes=O.load(WORK/"hashes-through-2.json")),"S01_GATE")
     return folder(index)
@@ -94,8 +96,10 @@ def run_one(index,plan):
             def adapt(thread,turn):
                 return Interface(host,thread,turn,tools,fixture)
             answer=run_turn(server,params,set(row["tools"]),fixture.dispatch,attempt["metrics"],adapter=adapt)
+            keep_answer(host,answer)
         finally:
             calls=fixture.close()
+        fixture.trace=prepare(host,fixture.trace,attempt["metrics"])
         obs=[O.load(host/n) for n in E.FILES[2:5]]
         result=E.assess(row["case"],row["arm"],answer,fixture.ack,fixture.trace,obs,calls)
         fixture.event("oracle","run_final",outcome=result["outcome"])
@@ -159,6 +163,7 @@ def check_run(plan,index):
 
 def run_block(plan,approval):
     require(approval==O.sha(PLAN) and not RESULTS.exists(),"APPROVAL_OR_REPEAT")
+    require(plan["status"]!="OFFLINE_ONLY","OFFLINE_ONLY")
     q=O.load(WORK/("qualification-"+O.sha(PLAN)[:12]+".json"))
     require(q["plan_sha256"]==approval and len(q["records"])==9 and
             all(r["exit"]==0 and r["catalog_sha256"]==row["dynamic_sha256"] and r["model_turns"]==0
@@ -203,6 +208,7 @@ if __name__=="__main__":
     action.add_argument("--host",type=int,help=argparse.SUPPRESS)
     args=parser.parse_args()
     plan=frozen()
+    require(not any([args.qualify,args.host is not None,args.one is not None,args.approved_disposable_nine]),"OFFLINE_ONLY")
     if args.qualify:
         qualify(plan)
     elif args.host is not None:
