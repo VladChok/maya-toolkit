@@ -1,0 +1,35 @@
+{
+  "gates": [
+    "scene and history verified",
+    "one closed oriented mesh, map1, face-vertex normals",
+    "no self-intersection, penetration, UV overlap or degenerate triangles",
+    "four fixed views and UUID-stable undo/redo",
+    "budget respected"
+  ],
+  "geometry": {
+    "fit_and_contact": 20,
+    "topology_and_polygon_efficiency": 15,
+    "normals_and_uv": 15
+  },
+  "art": {
+    "three_tongues_two_valleys": 15,
+    "front_and_oblique_readability": 15,
+    "faceted_style_and_ridge": 10,
+    "silhouette_and_rear_occlusion": 10
+  },
+  "review": "blind 0..5 per dimension, weighted sum / 5, both gates required before comparing costs",
+  "metrics": [
+    "model_tools",
+    "native_operations",
+    "corrections",
+    "tokens_input",
+    "tokens_cached",
+    "tokens_output",
+    "tokens_reasoning",
+    "tokens_total",
+    "turn_ms",
+    "wall_ms",
+    "capture_ms",
+    "manual_interventions"
+  ]
+}
