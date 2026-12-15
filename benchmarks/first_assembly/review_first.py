@@ -68,6 +68,7 @@ def review():
     answer=O.load(OUT/'answer.json')
     require(json.loads(O.load(OUT/'final-text.json')['text'])==answer==dict(status='COMPLETED',
             names=[item['name'] for item in scenario.PLAN['items']]),'ANSWER')
+    geometry.check_receipt(O.load(OUT/'start.json'),O.load(OUT/'done.json'),value['result'])
     checked=geometry.verify(*(O.load(OUT/(n+'.json')) for n in ('start','done','undone','redone')))
     require(O.canonical(checked)==O.canonical(prior['notes']['geometry']),'GEOMETRY')
     return dict(summary,review='PASS',model_turns=1,model_tools=list(TOOLS),tokens=metrics['tokens'],

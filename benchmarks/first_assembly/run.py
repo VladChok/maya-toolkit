@@ -181,10 +181,8 @@ def walk(tool,qa,stop,checks,notes):
         require(session_record['exit']==0,'CLIENT_EXIT')
         checks['model']=True
         done=sample('observe','done')
-        from maya_toolkit.code_mode.p031.reconciliation import digest
         result=bridge.applied['result']
-        require(result['before']==digest(start['full']) and result['after']==digest(done['full']),'SCENE_RECEIPT')
-        require(done['history']['undo_depth']==start['history']['undo_depth']+1,'DEPTH')
+        geometry.check_receipt(start,done,result)
         restored=sample('undo','undone')
         require(scenario.scene(restored)==scenario.scene(start),'UNDO_SCENE')
         redone=sample('redo','redone')
