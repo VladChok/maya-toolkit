@@ -1,0 +1,29 @@
+{
+  "version": "R4",
+  "scope": "S01_READ_ONLY_ONCE",
+  "base": "82554645541caf811526e0cdef05e8a6839f8a78",
+  "order": [
+    "A",
+    "B0",
+    "B1"
+  ],
+  "client": "0.177.1",
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "quota": "ChatGPT ordinary only",
+  "max_turns": 3,
+  "per_turn": {
+    "attempts": 11,
+    "seconds": 240,
+    "corrections_before_dispatch": 1
+  },
+  "writes": false,
+  "retries": 0,
+  "continuation": false,
+  "required": [
+    "offline end-to-end",
+    "three zero-turn checks",
+    "fresh owner GO"
+  ],
+  "stop": "first error or uncertainty, revoke and close disposable only"
+}
