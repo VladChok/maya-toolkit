@@ -1,0 +1,206 @@
+{
+  "stage": "Modeler Lab P02",
+  "pair": "pair-03 + continuation",
+  "date": "2026-12-16",
+  "source_commit": "6a451b647352bdbb345f61549aebdbeee20d3b76",
+  "blind_key": {
+    "X": "B",
+    "Y": "A"
+  },
+  "common_sha256": "d7e69eec9cba26a3006c5e1d4d6d43138577168e2b93fcdcfc488cada7013a90",
+  "limits": {
+    "bytes": 262144,
+    "corrections": 2,
+    "max_shells": 16,
+    "model_tools": 6,
+    "proposals": 3,
+    "seconds": 900,
+    "seconds_per_turn": 240,
+    "tokens": 120000,
+    "triangles": 1536,
+    "triangles_per_shell": 384,
+    "turns": 4
+  },
+  "model": "Astra 6.3/high",
+  "client": "Codex 0.177.1",
+  "ranking_allowed": false,
+  "arms": {
+    "A": {
+      "measured_ms": 226753,
+      "token_lower_bound": 58246,
+      "tools": 3,
+      "turns": 4,
+      "usage_complete": false,
+      "status": "REVIEWED_COST_PARTIAL",
+      "final_agent_review": true,
+      "phases": [
+        {
+          "phase": 1,
+          "ms": 33753,
+          "tools": [
+            "maya_python_create"
+          ],
+          "session_cumulative_tokens": 16417,
+          "session": 1
+        },
+        {
+          "phase": 2,
+          "ms": 146306,
+          "tools": [
+            "maya_python_create"
+          ],
+          "session_cumulative_tokens": null,
+          "session": 1
+        },
+        {
+          "phase": 3,
+          "ms": 19261,
+          "tools": [
+            "maya_python_create"
+          ],
+          "session_cumulative_tokens": 26795,
+          "session": 2
+        },
+        {
+          "phase": 4,
+          "ms": 4278,
+          "tools": [],
+          "session_cumulative_tokens": 41829,
+          "session": 2
+        }
+      ],
+      "recorded_versions": [
+        {
+          "phase": 1,
+          "triangles": 200,
+          "vertices": 112,
+          "shells": 6,
+          "geometry_sha256": "d03c085bcb9d39d2566097e32941adababc4643242a2840e29dbfee3236eb785",
+          "max_abs_coordinate_delta": 2.95639037695139e-08,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "reopen": true,
+          "identity": true,
+          "checked_pairs": 15,
+          "isolated": 0,
+          "same_facing_overlaps": 0,
+          "frames_ms": 11319
+        },
+        {
+          "phase": 3,
+          "triangles": 1124,
+          "vertices": 594,
+          "shells": 16,
+          "geometry_sha256": "39ab66c62c3d74c8b74ff2910226f413f763f7f39b8afc67579161b18e234ccc",
+          "max_abs_coordinate_delta": 2.622604367008563e-08,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "reopen": true,
+          "identity": true,
+          "checked_pairs": 120,
+          "isolated": 0,
+          "same_facing_overlaps": 0,
+          "frames_ms": 11836
+        }
+      ]
+    },
+    "B": {
+      "measured_ms": 288295,
+      "tokens": 120939,
+      "tools": 5,
+      "turns": 3,
+      "usage_complete": true,
+      "status": "HOLD_BUDGET_NO_FINAL_AGENT_REVIEW",
+      "final_agent_review": false,
+      "phases": [
+        {
+          "phase": 1,
+          "ms": 31767,
+          "tools": [
+            "forge_mesh_preview",
+            "forge_mesh_apply"
+          ],
+          "session_cumulative_tokens": 24774,
+          "session": 1
+        },
+        {
+          "phase": 2,
+          "ms": 104655,
+          "tools": [
+            "forge_mesh_preview"
+          ],
+          "session_cumulative_tokens": 54372,
+          "session": 1
+        },
+        {
+          "phase": 3,
+          "ms": 127488,
+          "tools": [
+            "forge_mesh_preview",
+            "forge_mesh_apply"
+          ],
+          "session_cumulative_tokens": 120939,
+          "session": 1
+        }
+      ],
+      "recorded_versions": [
+        {
+          "phase": 1,
+          "triangles": 160,
+          "vertices": 92,
+          "shells": 6,
+          "geometry_sha256": "dc60ac08cee5dbc24764e3ae074111d75313747ab119371a2158ac7c5b2eaab0",
+          "max_abs_coordinate_delta": 2.5749206544745107e-08,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "reopen": true,
+          "identity": true,
+          "checked_pairs": 15,
+          "isolated": 0,
+          "same_facing_overlaps": 0,
+          "frames_ms": 11244
+        },
+        {
+          "phase": 3,
+          "triangles": 1104,
+          "vertices": 584,
+          "shells": 16,
+          "geometry_sha256": "3d79bb8b6eb4308e090da9d951ecb7b40f676f8ef110ada035850308b97f55df",
+          "max_abs_coordinate_delta": 2.8610229518832853e-08,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "reopen": true,
+          "identity": true,
+          "checked_pairs": 120,
+          "isolated": 0,
+          "same_facing_overlaps": 0,
+          "frames_ms": 13141
+        }
+      ]
+    }
+  }
+}
