@@ -13,13 +13,13 @@ def usage(total, prior):
     return value
 
 
-def run_turn(server, params, allowed, callback, metrics, *, limit=LIMIT, seconds=WALL):
+def run_turn(server, params, allowed, callback, metrics, *, limit=LIMIT, seconds=WALL, adapter=None):
     require(0<limit<=LIMIT and 0<seconds<=WALL,"CAP")
     start=time.monotonic()
     end=start+seconds
     tid=params["threadId"]
     turn_id=None
-    seen=set()
+    interface=None
     answer=None
     completed=False
     metrics.update(tokens=None,tools=[],usage_updates=0,turns_sent=1)
@@ -53,13 +53,17 @@ def run_turn(server, params, allowed, callback, metrics, *, limit=LIMIT, seconds
             if name=="item/tool/call":
                 key=body["tool"]
                 require(key in allowed and "id" in msg and not body.get("namespace")
-                        and isinstance(body["arguments"],dict) and body["callId"] not in seen
-                        and len(seen)<limit,"TOOL_DENIED")
-                seen.add(body["callId"])
+                        and isinstance(body["arguments"],dict) and type(body["callId"]) is str
+                        and len(metrics["tools"])<limit,"TOOL_DENIED")
                 t=time.monotonic()
                 row=dict(name=key,start_ms=round(1000*(t-start)),arguments_sha256=O.digest(body["arguments"]))
                 metrics["tools"].append(row)
-                result=callback(key,body["arguments"])
+                if adapter is None:
+                    result=callback(key,body["arguments"])
+                else:
+                    if interface is None:
+                        interface=adapter(tid,turn_id)
+                    result=interface(key,body["arguments"],body["callId"],row)
                 row.update(ms=round(1000*(time.monotonic()-t)),response_sha256=O.digest(result))
                 require(time.monotonic()<end,"DEADLINE")
                 if body.get("supportedResultFormat")=="structuredContent":

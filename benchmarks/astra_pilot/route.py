@@ -20,6 +20,7 @@ import evidence as E
 import oracle as O
 import private_control as PC
 from evidence import require
+from agent_r3 import catalog, INSTRUCTIONS
 
 # Do not bind maya_toolkit in the launcher before the arm has selected its source.
 # install() copies the package containing its own __file__, even after a sys.path change.
@@ -104,7 +105,7 @@ class Server:
 
     def rpc(self,name,params,timeout=35):
         require(name in {"initialize","account/read","model/list","thread/start","mcpServerStatus/list",
-                         "thread/unsubscribe","config/read"},"METHOD")
+                         "thread/unsubscribe","config/read","account/rateLimits/read"},"METHOD")
         self.serial+=1
         self.write(dict(id=self.serial,method=name,params=params))
         end=time.monotonic()+timeout
@@ -136,8 +137,21 @@ class Server:
         record["features_disabled"]=[k for k in OFF if flags.get(k) is False]
         record["servers_enabled"]=sum(v.get("enabled",True) for v in (cfg.get("mcp_servers") or {}).values())
         require(not record["servers_enabled"] and not set(OFF)-set(record["features_disabled"]),"TOOL_CONFIG")
-        tools=C.dynamic_catalog(run)
-        params=C.thread_params(run,a,m,PC.CODEX,expected,EMPTY)
+        quota=self.rpc("account/rateLimits/read",{})
+        limits=quota["rateLimits"]
+        windows=[limits.get(k) for k in ("primary","secondary") if limits.get(k)]
+        require(quota.get("ordinaryUsageAllowed") is True and limits.get("limitId")=="codex"
+                and not limits.get("rateLimitReachedType") and windows and
+                all(0<=x["usedPercent"]<100 for x in windows) and
+                (limits.get("credits") or {}).get("hasCredits") is False, "STANDARD_QUOTA_ONLY")
+        record.update(ordinary_usage=True,extra_credits=False,used_percent=[x["usedPercent"] for x in windows])
+        original=C.dynamic_catalog(run)
+        tools=catalog(original) if not mock else original
+        require(O.digest(tools)==expected,"CATALOG_DRIFT")
+        params=C.thread_params(run,a,m,PC.CODEX,O.digest(original),EMPTY)
+        params["dynamicTools"]=tools
+        if not mock:
+            params["developerInstructions"]=INSTRUCTIONS
         if mock:
             tools=tools[:1]
             require([t["name"] for t in tools]==["forge_inspect"],"MOCK_SCOPE")

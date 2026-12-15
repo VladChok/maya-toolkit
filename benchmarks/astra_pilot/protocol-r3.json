@@ -1,0 +1,23 @@
+{
+  "version": "agent-interface-r3",
+  "base": "block-01-r2.json",
+  "new_ids": [
+    "direct_batch",
+    "forge_inspect",
+    "forge_preview",
+    "forge_apply"
+  ],
+  "corrections": 1,
+  "max_calls": 11,
+  "seconds": 240,
+  "first_gate": [
+    "S01/A",
+    "S01/B0",
+    "S01/B1"
+  ],
+  "expected_gap": "S01/B0 UNSUPPORTED",
+  "loss": "S08 committed reply only, status with original ID",
+  "attempts": 9,
+  "quota": "ordinary ChatGPT subscription only",
+  "retries": 0
+}

@@ -158,6 +158,7 @@ class Fixture(PC.Card):
         try:
             if self.client:
                 self.client.close()
+                require(self.client.proc.returncode==0,"MCP_EXIT")
         finally:
             if self.proc.poll() is None:
                 try:
@@ -165,6 +166,7 @@ class Fixture(PC.Card):
                         require(self.submit(self.host,"stop")["state"]=="DONE","STOP_HOLD")
                 finally:
                     self.proc.wait(timeout=90 if self.before is not None else 325)
+        require(not (self.host/"codex-grant.private").exists(),"GRANT_REMAINS")
         if self.disk is None:
             return None
         launch=O.load(self.host/"launch.json")

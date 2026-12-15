@@ -8,7 +8,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 os.environ.setdefault("LOCALAPPDATA",str(HERE))  # Path placeholder for the frozen Windows-only launcher import.
-from pilot import PLAN as REVISION
+REVISION=HERE/"block-01-r2.json"
 PLAN=HERE/"block-01.json"
 from route import O,require,PIN
 
@@ -94,7 +94,7 @@ def frozen_offline():
     plan=O.load(PLAN)
     require(O.sha(PLAN)=="dd4c6088910388eb78fb47cd1487e931f2ce170bcda08b08cd9a48fcffefe837","OLD_PLAN_DRIFT")
     revision=O.load(REVISION)
-    require(revision==describe(),"DRIFT")
+    require(O.sha(REVISION)=="142a314805686a7a900e4d02093a9c772b599fd4b894983167d48209397020bf","R2_DRIFT")
     # Prior zero-turn receipts belong to the original driver only. Only the
     # source hashes and their derived driver fingerprint may differ here.
     import copy
