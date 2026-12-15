@@ -1,0 +1,328 @@
+{
+  "source": "07fbc52825da34f7adb9cb0a80594c2a7cddebf9",
+  "closed": {
+    "continuation": false,
+    "plan": "0ef0c33b7689715326e458bc1faf562802ad613e565ef4dc8ed62aba07adf499",
+    "started": [
+      "A",
+      "B0"
+    ],
+    "status": "HOLD"
+  },
+  "rows": [
+    {
+      "arm": "A",
+      "status": "COMPLETED",
+      "error": null,
+      "model_turns": 1,
+      "response_available": true,
+      "interrupt_requested": false,
+      "usage_updates": 2,
+      "model_ms": 7234,
+      "wall_ms": 57208,
+      "tokens": {
+        "cached": 4951,
+        "input": 10332,
+        "output": 121,
+        "reasoning": 0,
+        "total": 10453
+      },
+      "tools": [
+        {
+          "name": "direct_inspect",
+          "dispatched": true,
+          "ms": 285,
+          "arguments_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "response_sha256": "d229172a19ac96f582d70e347806f15d19d9e5c59ed3c2fad6d6889b7f80b2c1",
+          "rejection": null,
+          "response_json_bytes": 527
+        }
+      ],
+      "response_json_bytes": 527,
+      "native_calls": [],
+      "owner": {
+        "stop": "DONE"
+      },
+      "grant_absent": true,
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "snapshots_equal": true,
+      "answer": {
+        "cube": {
+          "referenced": false,
+          "shape": "|P032_cube|P032_cubeShape",
+          "transform": "|P032_cube"
+        },
+        "other": "P032_sphere",
+        "reference": {
+          "referenced": true,
+          "shape": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+          "transform": "|qaRef:referenceMesh"
+        },
+        "scene_changed": false
+      },
+      "oracle": {
+        "checks": {
+          "allowed_delta": true,
+          "authored_nodes": true,
+          "expected_dirty": true,
+          "invariant": true,
+          "original_attributes": true,
+          "original_meshes": true,
+          "original_payload": true,
+          "original_relations": true,
+          "primitive_payload": true,
+          "restored": true
+        },
+        "observed_undo": 0,
+        "quality": {
+          "cube_identity": true,
+          "cube_ownership": true,
+          "other": true,
+          "reference_identity": true,
+          "reference_ownership": true,
+          "scene_changed": true
+        },
+        "semantic_gap": false,
+        "verdict": "PASS"
+      },
+      "n_files": 21,
+      "manifest_sha256": "6841f85b21a8ea0cad83e445bfebaca29a469784fe5062e61091bf2a6f037df0",
+      "attempt_sha256": "90e2da92fd51ea3c0eed274df8d69a51963030be9cbe1fb1c102f3ed202b4e81",
+      "key_hashes": {
+        "raw-answer.json": "0e133b5e62cf8038bf1da2e657673e6df6a3e333d982235b60d3ec9164756ba2",
+        "answer.json": "82dc31595034b8081d06cdeb2ff10719d7277df02bccc6cd9027c39ead2e1b53",
+        "raw-events.json": "0cfd6ef8befcc884c74162151289e866adfe7d53d394525c04453da305b4f06d",
+        "trace.jsonl": "b5b8ea5de807ef2240abc533904b85ba5f7f7c88fbc53d545f2f81b94499001f",
+        "run.json": "e9ae66aa5e7b5e42d7b4d919f72b1ef8141dafc143febaacfb9b159b5a0f3784"
+      }
+    },
+    {
+      "arm": "B0",
+      "status": "HOLD",
+      "error": "TOOL_DENIED",
+      "model_turns": 1,
+      "response_available": false,
+      "interrupt_requested": true,
+      "usage_updates": 3,
+      "model_ms": 21210,
+      "wall_ms": 65198,
+      "tokens": {
+        "cached": 10387,
+        "input": 16165,
+        "output": 123,
+        "reasoning": 0,
+        "total": 16288
+      },
+      "tools": [
+        {
+          "name": "forge_inspect",
+          "dispatched": false,
+          "ms": 251,
+          "arguments_sha256": "bb667e40d8c0af6c32de2ed4c21412b4f4f8647fa30eb0b2b0833d5f6e2c0172",
+          "response_sha256": "73a36412f5e04c7ce006c622599c02696a5a0e7de92ee3cbf23ec4703a2b2a6f",
+          "rejection": "INVALID_ARGUMENT",
+          "response_json_bytes": 108,
+          "query": {
+            "section": "hierarchy",
+            "offset": 0,
+            "limit": 50
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 637,
+          "arguments_sha256": "355161c612797c90b4de0e502e05ac64667fc884eceb7b8e4bd11360e48c14c5",
+          "response_sha256": "c985e0eeb5a5da557c157851464bd0bd4149f540eecc9a3a6e7b7ead136fb5ac",
+          "rejection": null,
+          "response_json_bytes": 686,
+          "query": {
+            "section": "hierarchy",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 902,
+          "arguments_sha256": "45f0c8b8294b36ee228160785f3efa75aca5c72ff4247c78946a9ae97220aafe",
+          "response_sha256": "7baa39ca581ab072059c2a0eaee3bef22c6ca84b459dceaf3e14df44fb340be6",
+          "rejection": null,
+          "response_json_bytes": 368,
+          "query": {
+            "section": "hierarchy",
+            "offset": 10,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 776,
+          "arguments_sha256": "c99db23584d7e7796f355fe1a12826179b8c83d18b9c58ecc4e6372acf5e2ca9",
+          "response_sha256": "35639264e4ea8574cec920bf436bd8832fa482c061b954f267a6ea79bb8890a5",
+          "rejection": null,
+          "response_json_bytes": 450,
+          "query": {
+            "section": "geometry",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 893,
+          "arguments_sha256": "7f68cb6f0a33ccc26faaa79acc947525badb244fe9d26fc2e69b5999100921e7",
+          "response_sha256": "8d5fbd19d3f1494bd2082d96a6cbd7d62e6edc852f800d216f4e60acea12f0cf",
+          "rejection": null,
+          "response_json_bytes": 943,
+          "query": {
+            "section": "transforms",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 727,
+          "arguments_sha256": "68cd7cbb883285c902c8af5f34b72037207b88de20b8f39c8d04e68d0d2238c7",
+          "response_sha256": "d0dab687b0dcd89323c5365c0075bbcea1730e0e2b3bbbce5949302aed7071a9",
+          "rejection": null,
+          "response_json_bytes": 577,
+          "query": {
+            "section": "summary",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 962,
+          "arguments_sha256": "b95fa086b58590d156adae03cacbb51fc7690a6af3215962941d11bc3877fd82",
+          "response_sha256": "5d24cfbe18a6df5fc930b68f07bb22efc59f1419f4ed3871ad65c7c84940b038",
+          "rejection": null,
+          "response_json_bytes": 290,
+          "query": {
+            "section": "diagnostics",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 670,
+          "arguments_sha256": "5c4ab3488d15acbbefa4248226474f689a133ceed5dc3a3323f8d27c2f41a23c",
+          "response_sha256": "ace5b4e6487eb7fb3354430006036cfc64da4b83b55c8adeae0baa1f6581bfe9",
+          "rejection": null,
+          "response_json_bytes": 225,
+          "query": {
+            "section": "selection",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 940,
+          "arguments_sha256": "3945f75e7f48b706d68c4c1f55702a73325e50a729b8810c927a07d6845cf223",
+          "response_sha256": "029da80d6b4612178c4444a6aa6a223e0a6e84eedf86d5397a003e943288837f",
+          "rejection": null,
+          "response_json_bytes": 778,
+          "query": {
+            "section": "materials",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 665,
+          "arguments_sha256": "15c19889bc1a57851245e8a461a64f53ebae6277eb788f2b01794a76cceaa621",
+          "response_sha256": "844a2c7aa37e48342d27553f4cdb37a56a5bf4f7552b60c4e995a7f81032adb1",
+          "rejection": null,
+          "response_json_bytes": 561,
+          "query": {
+            "section": "topology",
+            "offset": 0,
+            "limit": 10
+          }
+        },
+        {
+          "name": "forge_inspect",
+          "dispatched": true,
+          "ms": 954,
+          "arguments_sha256": "a5e1eb8ed7728d6033aa3f3ac02e3d18d0bab5639af0430455277462a6361cfe",
+          "response_sha256": "6177d2d114ac6f47ddc722d41e49dac4fda5de373a42f94a74c00a99e03e3fb5",
+          "rejection": null,
+          "response_json_bytes": 825,
+          "query": {
+            "section": "uv",
+            "offset": 0,
+            "limit": 10
+          }
+        }
+      ],
+      "response_json_bytes": 5703,
+      "native_calls": [
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect"
+      ],
+      "owner": {
+        "grant-inspect": "DONE",
+        "stop": "DONE"
+      },
+      "grant_absent": true,
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "snapshots_equal": true,
+      "answer": null,
+      "oracle": null,
+      "n_files": 61,
+      "manifest_sha256": "386171c0605caf764da326f69111f8921cffbc8a0873cdd709702cfa7042949d",
+      "attempt_sha256": "cfbfe95559e98f4d100e30d2869e23bbb26a4494f3d20a3ce78f30be7a5d6d98",
+      "key_hashes": {
+        "raw-answer.json": "e7f0b265e19dc08552aa0bfccdec7810e65b9e0f4405f555477339247163ea0e",
+        "raw-events.json": "6c6b84bb6ce7f8b1af56c84fb7d708f47d1610939e09e72d05c296303c001a8f",
+        "trace.jsonl": "eabc38d6571da945209bf38081015ee8f4e7ac46f8dcb361323ec5c515de19de"
+      }
+    }
+  ],
+  "raw_manifest_sha256": "31c39a65834ef2253054e9c3d32b349516cdd82ae5a5ee09eb2be3f9a8fd0d14",
+  "zero_turn_qualification": "70f98938f462bd5544a3bc2150ba7d9d332c5565584ca372ef98ad822a060571",
+  "offline_proof": {
+    "continuation": false,
+    "manifest": "784eb5ae71c0188c2a9bbb2e62b8331907c82d9834428a45bfcc55a7f9780b57",
+    "offline": true,
+    "plan": "0ef0c33b7689715326e458bc1faf562802ad613e565ef4dc8ed62aba07adf499",
+    "status": "PASS"
+  },
+  "catalogs": [
+    "13df5ed17856b44d109779232de4aef4cdb386d8e084914ac6203de765688c53",
+    "042d8f7491e546ac7e4416784448d254568ac3571984f67615d577bcf708ab48",
+    "f9300812e7df17867bbee8affb74f6553d1ecab0cae6278473788b7fb63d0219"
+  ]
+}
