@@ -44,7 +44,7 @@ def read_mesh(path):
     return dict(shaders=[om.MFnDependencyNode(s).uuid().asString() for s in shaders],
                 assignments=list(face_shaders),points=[[p.x,p.y,p.z] for p in fn.getPoints(om.MSpace.kWorld)],counts=list(counts),
                 indices=list(indices),uv_counts=list(uv_counts),uv_ids=list(uv_ids),uvs=list(map(list,zip(u,v))),
-                normals=normals,sets=fn.getUVSetNames())
+                normals=normals,sets=list(fn.getUVSetNames()))
 
 
 def verify_buffers(m,actual):

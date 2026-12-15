@@ -236,7 +236,7 @@ def ready(c):
     try:
         return bool(c.pluginInfo(PLUGIN_NAME, q=True, loaded=True)
                     and Path(c.pluginInfo(PLUGIN_NAME, q=True, path=True)).resolve() == PLUGIN
-                    and c.exists(COMMAND))
+                    and callable(getattr(c, COMMAND, None)))
     except RuntimeError:
         return False
 

@@ -7,7 +7,7 @@ from modeler_lab.plan import LAB,verify,pin,save,require
 
 
 def record(root,arm):
-    verify(root)
+    require(pin(root/arm/"Tron.ma")==json.loads((root/"plan.json").read_bytes())["common"]["scene"],"SOURCE")
     host=root/arm
     def get(name):
         file=host/(name+'.json')

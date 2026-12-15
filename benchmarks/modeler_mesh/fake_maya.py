@@ -164,7 +164,7 @@ class Commands:
     def ls(self, *names, uuid=False, recursive=False, long=False):
         nodes = self.s.nodes
         if not names:
-            return [n.uuid for n in nodes.values()] if uuid else [n.name for n in nodes.values()]
+            return [n.name for n in nodes.values()]  # Maya ignores uuid=True without explicit names
         out = []
         for name in names:
             if name.upper() in nodes:
@@ -189,9 +189,6 @@ class Commands:
         if q:
             return self.s.dirty
         self.s.dirty = bool(modified)
-
-    def exists(self, name):
-        return name in self.s.commands
 
     # plug-ins
 

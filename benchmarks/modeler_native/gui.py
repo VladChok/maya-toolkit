@@ -102,7 +102,7 @@ def qualify(h):
     from modeler_mesh.host import probe
     m=sample()
     # Seed a real Redo entry on a lab-only camera, then prove that a late failure preserves it.
-    plug='Lab_front.nearClipPlane'
+    plug=h.rig.panels['front',False][2]+'.nearClipPlane'
     old=c.getAttr(plug)
     c.setAttr(plug,old+.025)
     c.undo()

@@ -29,7 +29,14 @@ def history(c):
 
 
 def probe(c):
-    return dict(uuids=sorted(u.lower() for u in (c.ls(uuid=True) or [])),
+    # Maya 2026 returns node names for an unqualified ls(uuid=True).
+    # Explicit paths are necessary to obtain a real UUID for each dependency node.
+    import uuid
+    paths=c.ls(long=True) or []
+    values=c.ls(*paths,uuid=True) or []
+    if not paths or len(values)!=len(paths):
+        raise MeshError('NODE_INVENTORY')
+    return dict(uuids=sorted(str(uuid.UUID(u)) for u in values),
                 members=sorted(c.sets(transaction.SHADING_GROUP, q=True) or []),
                 dirty=bool(c.file(q=True, modified=True)), history=history(c))
 

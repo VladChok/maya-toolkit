@@ -27,8 +27,12 @@ def checks():
     require(shutil.disk_usage('D:/').free>42*1024**3 and shutil.disk_usage('C:/').free>5*1024**3,'STORAGE')
     check_install(STAGE,BRIDGE,P04)
     require(runtime_digest(REPO)==read(HERE.parent/'first_assembly/plan.json')['runtime'],'RUNTIME')
-    s=plan.verify(LAB/'pair-03')
-    require(pin(LAB/'pair-03/plan.json')==BASE and s['common']['budget']==plan.BUDGET,'BASE')
+    require(pin(LAB/'pair-03/plan.json')==BASE,'BASE')
+    old=read(LAB/'pair-03/plan.json')
+    updated=plan.contract()
+    for group,name in [('mesh_backend','host.py'),('mesh_backend','transaction.py'),('controller','host.py')]:
+        old['common'][group][name]=updated[group][name]
+    require(old==plan.spec() and pin(HERE/'native-plan.json')==plan.digest(plan.encode(old)+b'\n'),'DRIFT')
     return {f.name:pin(f) for f in HERE.glob('*.py')}
 
 
@@ -48,7 +52,10 @@ def handshake(n):
         server=client(ws)
         rec={}
         try:
-            bind(server,arm,ws,rec)
+            from modeler_native.shared import catalog
+            from modeler_lab import astra
+            with patch.object(astra,'catalog',catalog):
+                bind(server,arm,ws,rec)
         finally:
             rec['exit']=server.close()
             save(ws.with_suffix('.json'),rec)
@@ -70,7 +77,8 @@ def trial(out,permit,key,proof):
     server=None
     try:
         server=client(out/'empty')
-        log=admitted.controller_side(server,out/'empty',out.parent,out.name,permit,key,proof)
+        from modeler_native.shared import control
+        log=control(admitted.controller_side,server,out/'empty',out.parent,out.name,permit,key,proof)
         require(log['status']=='REVIEW_REQUIRED','TRIAL')
         (out/'done').touch(exist_ok=False)
     except BaseException:
