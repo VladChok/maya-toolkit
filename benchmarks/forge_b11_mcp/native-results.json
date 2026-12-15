@@ -1,0 +1,288 @@
+{
+  "source": "e0b7c19feaa952659fee1acb02208824b0faad3d",
+  "bundle": "b902f2a794d08a4df58b906b5c6481a40428834773deb8661a697541ea559928",
+  "plugin": "6bc416a66461995d7a3929e9514e31b42f2a039736bb5520ad6ae21b75d82155",
+  "model_turns": 0,
+  "cases": [
+    {
+      "stop": "redo",
+      "verdict": "PASS",
+      "host_status": "PASS",
+      "host_reason": null,
+      "actions": {
+        "stop": "DONE",
+        "grant-assembly": "DONE"
+      },
+      "dispatch": [
+        "model.preview",
+        "model.apply"
+      ],
+      "grant_absent": true,
+      "dialog_count": 1,
+      "trusted_directory_added": false,
+      "checks": {
+        "apply": true,
+        "health": true,
+        "one_undo_entry": true,
+        "preview": true,
+        "queue_witness": true,
+        "redo_scene": true,
+        "redo_status": true,
+        "repeat_same_id": true,
+        "status": true,
+        "undo_scene": true,
+        "undo_status": true
+      },
+      "depths": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "stop_undo_count": 1,
+      "queue": [
+        {
+          "phase": "initial",
+          "depth": 3,
+          "alive": false,
+          "transaction": null,
+          "unlimited": true,
+          "enabled": true,
+          "entries": 0
+        },
+        {
+          "phase": "before_stop",
+          "depth": 4,
+          "alive": true,
+          "transaction": "APPLIED",
+          "unlimited": true,
+          "enabled": true,
+          "entries": 1
+        },
+        {
+          "phase": "after_stop",
+          "depth": 3,
+          "alive": true,
+          "transaction": "UNDONE",
+          "unlimited": true,
+          "enabled": true,
+          "entries": 1
+        }
+      ],
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "api": 20260300,
+      "native_sources": {
+        "__init__.py": "f7d4556218ae911cd634c28502686d75b12c293d38a983e7d448c4d288e0f044",
+        "host.py": "b18586f40462b3110c35efbf6374ee6111a8d1f7882c088d0c1954b5b4025ce7",
+        "native_smoke.py": "b1787b79ed90c8fe52f678dbaa78119c9aebd1ec2bc772fc9bce630856f9ea6c",
+        "ownership.py": "7d268bb358cb3dd69de0d74132e1b271fd9dab2b719774416ae4464100f16003",
+        "pins.json": "cf27877712e29a2755b7d01dc4bf52275ef76452f089745fde3d1425b7a22140",
+        "pins.py": "69a35f250d6a35b57db4a27020cbe16cf71c37a3714a113e0fa2c699723ce0be",
+        "server.py": "aea376982945b388dba2fd26c3fa2a10e5d428914bdb733f96965225990cb8f3",
+        "smoke_probe.py": "722bd8eefac4a32b7c2e5f7b0b6e9ce643a501eda9dde759209307fd6dddf0f3"
+      },
+      "raw_sha256": {
+        "result.json": "5d13de1a75c485d52e1f897117b1482cc47ace41368bf344191f0e236215c51f",
+        "launch.json": "2a438a214acd2096a999058096c33a3be0227e31a02a4fff406de7c67e493f40",
+        "ui-result.json": "35226c6b865d16be15b81c17e22a19e5a3a8330463df950c8b35a1b24bf78a39",
+        "ui-events.jsonl": "34961e89bac3b2bb0630e2bf3234ee78dcf1d41b09d50bded9255b66b8489861",
+        "b11-mcp-session.json": "34b1bec5a21acc00c468e7bc1040853118dd265d6c4dbccf8c7af9c76207fc9f"
+      },
+      "snapshot_sha256": [
+        "8cef246cacdb2047fcfaa3bd159c8df91f34764d5947a60ac5aca25de0c0a3e7",
+        "5cc50575523704503dcf1fb27b5d22bcf79d169a2ff919bc571d107a45fb0dcd",
+        "9ba779a4616b679537d06458757f5f5bdbc0b5c597040def673011c83638bce0",
+        "5cc50575523704503dcf1fb27b5d22bcf79d169a2ff919bc571d107a45fb0dcd"
+      ]
+    },
+    {
+      "stop": "undo",
+      "verdict": "PASS",
+      "host_status": "PASS",
+      "host_reason": null,
+      "actions": {
+        "grant-assembly": "DONE",
+        "stop": "DONE"
+      },
+      "dispatch": [
+        "model.preview",
+        "model.apply"
+      ],
+      "grant_absent": true,
+      "dialog_count": 1,
+      "trusted_directory_added": false,
+      "checks": {
+        "apply": true,
+        "health": true,
+        "one_undo_entry": true,
+        "preview": true,
+        "queue_witness": true,
+        "repeat_same_id": true,
+        "status": true,
+        "undo_scene": true,
+        "undo_status": true
+      },
+      "depths": [
+        3,
+        4,
+        3
+      ],
+      "stop_undo_count": 0,
+      "queue": [
+        {
+          "phase": "initial",
+          "depth": 3,
+          "alive": false,
+          "transaction": null,
+          "unlimited": true,
+          "enabled": true,
+          "entries": 0
+        },
+        {
+          "phase": "before_stop",
+          "depth": 3,
+          "alive": true,
+          "transaction": "UNDONE",
+          "unlimited": true,
+          "enabled": true,
+          "entries": 1
+        },
+        {
+          "phase": "after_stop",
+          "depth": 3,
+          "alive": true,
+          "transaction": "UNDONE",
+          "unlimited": true,
+          "enabled": true,
+          "entries": 1
+        }
+      ],
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "api": 20260300,
+      "native_sources": {
+        "__init__.py": "f7d4556218ae911cd634c28502686d75b12c293d38a983e7d448c4d288e0f044",
+        "host.py": "b18586f40462b3110c35efbf6374ee6111a8d1f7882c088d0c1954b5b4025ce7",
+        "native_smoke.py": "b1787b79ed90c8fe52f678dbaa78119c9aebd1ec2bc772fc9bce630856f9ea6c",
+        "ownership.py": "7d268bb358cb3dd69de0d74132e1b271fd9dab2b719774416ae4464100f16003",
+        "pins.json": "cf27877712e29a2755b7d01dc4bf52275ef76452f089745fde3d1425b7a22140",
+        "pins.py": "69a35f250d6a35b57db4a27020cbe16cf71c37a3714a113e0fa2c699723ce0be",
+        "server.py": "aea376982945b388dba2fd26c3fa2a10e5d428914bdb733f96965225990cb8f3",
+        "smoke_probe.py": "722bd8eefac4a32b7c2e5f7b0b6e9ce643a501eda9dde759209307fd6dddf0f3"
+      },
+      "raw_sha256": {
+        "result.json": "b989ae21aec2f1cffd3c003bbd4618dfade9781e5aa86dd0d1cad3a0e1bccf8f",
+        "launch.json": "7e2c45b7dfce5b87e079ecafab7687b8e5e39af4b43cac86d24cb4983ebba181",
+        "ui-result.json": "ee0b046f276ae6df9191b7238cdd20c70ca4867e3e457e0fd4c511bdca4e6b05",
+        "ui-events.jsonl": "9ff557b4e6af9d4e816d3bfa2273748aafb148eba8a57952674b29c834f7c1f2",
+        "b11-mcp-session.json": "34b1bec5a21acc00c468e7bc1040853118dd265d6c4dbccf8c7af9c76207fc9f"
+      },
+      "snapshot_sha256": [
+        "5ecdcf7b498c37815464974341d72ace200d8759122bc87e5640427c9179bd34",
+        "c03d42c8efab4fa2a494ae6fe1a11ad44e1957fd73f5edf0df85e1718313ca40",
+        "33543bca1d4ef86fcd9174f69b47c6e7a2654f128b755fb87591ec027f7d9f5b"
+      ]
+    },
+    {
+      "stop": "foreign",
+      "verdict": "PASS",
+      "host_status": "HOLD",
+      "host_reason": "HISTORY_NOT_OWNED",
+      "actions": {
+        "grant-assembly": "DONE",
+        "stop": "DONE"
+      },
+      "dispatch": [
+        "model.preview",
+        "model.apply"
+      ],
+      "grant_absent": true,
+      "dialog_count": 1,
+      "trusted_directory_added": false,
+      "checks": {
+        "apply": true,
+        "foreign_entry_on_top": true,
+        "health": true,
+        "one_undo_entry": true,
+        "preview": true,
+        "queue_witness": true,
+        "repeat_same_id": true,
+        "seed_status": true,
+        "status": true
+      },
+      "depths": [
+        3,
+        4,
+        5
+      ],
+      "stop_undo_count": 0,
+      "queue": [
+        {
+          "phase": "initial",
+          "depth": 3,
+          "alive": false,
+          "transaction": null,
+          "unlimited": true,
+          "enabled": true,
+          "entries": 0
+        },
+        {
+          "phase": "before_stop",
+          "depth": 5,
+          "alive": true,
+          "transaction": "APPLIED",
+          "unlimited": true,
+          "enabled": true,
+          "entries": 1
+        },
+        {
+          "phase": "after_stop",
+          "depth": 5,
+          "alive": true,
+          "transaction": "APPLIED",
+          "unlimited": true,
+          "enabled": true,
+          "entries": 1
+        }
+      ],
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "api": 20260300,
+      "native_sources": {
+        "__init__.py": "f7d4556218ae911cd634c28502686d75b12c293d38a983e7d448c4d288e0f044",
+        "host.py": "b18586f40462b3110c35efbf6374ee6111a8d1f7882c088d0c1954b5b4025ce7",
+        "native_smoke.py": "b1787b79ed90c8fe52f678dbaa78119c9aebd1ec2bc772fc9bce630856f9ea6c",
+        "ownership.py": "7d268bb358cb3dd69de0d74132e1b271fd9dab2b719774416ae4464100f16003",
+        "pins.json": "cf27877712e29a2755b7d01dc4bf52275ef76452f089745fde3d1425b7a22140",
+        "pins.py": "69a35f250d6a35b57db4a27020cbe16cf71c37a3714a113e0fa2c699723ce0be",
+        "server.py": "aea376982945b388dba2fd26c3fa2a10e5d428914bdb733f96965225990cb8f3",
+        "smoke_probe.py": "722bd8eefac4a32b7c2e5f7b0b6e9ce643a501eda9dde759209307fd6dddf0f3"
+      },
+      "raw_sha256": {
+        "result.json": "99e9c4cd19952a2054d10744370670a6ddc6eaf0c43c08824b803730a9c241e2",
+        "launch.json": "ee6b094892144eefb6a026116fbb1ea95b34a3729519684c24b397679ee2b02a",
+        "ui-result.json": "be899c2b868462045579443b5cad7e9dccfd0dd3273f707eaaf9a5358365d8ae",
+        "ui-events.jsonl": "16f573f66ba27fad0f52de8e8bf2a3eb264f903ba8c1f77665475e1449e59575",
+        "b11-mcp-session.json": "34b1bec5a21acc00c468e7bc1040853118dd265d6c4dbccf8c7af9c76207fc9f"
+      },
+      "snapshot_sha256": [
+        "886babc65c6ba07aa8103c819986fb0a71fcbe31c95c9d4e9f876e7cfdee60d9",
+        "7baf0581ca019b74f43b323248e1ca113a36c8664bcce9886ff6b96765bad45d",
+        "1c45a2d8e797055b96327abef1fff5b59de294183d2965d2b229316d4b5cd6d4"
+      ]
+    }
+  ]
+}
