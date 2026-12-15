@@ -82,17 +82,20 @@ def trial(out,permit,key,proof):
 
 def execute(mode,n):
     pins=checks()
-    q=mode=='Q'
+    visual=mode=='V'
+    q=mode in ('Q','V')
     arm='B' if q else mode
-    require(n.isdigit() and len(n)==2 and mode in ('Q','A','B'),'ARGS')
-    root=LAB/(('qual-' if q else 'run-')+n)
+    require(n.isdigit() and len(n)==2 and mode in ('V','Q','A','B'),'ARGS')
+    root=LAB/(('views-' if visual else 'qual-' if q else 'run-')+n)
     if mode!='B':
         plan.prepare(root)
     else:
         plan.verify(root)
     out=root/arm
     if not q:
-        require(read(NATIVE/'qualified.json')['status']=='PASS','UNQUALIFIED')
+        prior=read(NATIVE/'qualified.json')
+        require(prior['status']=='PASS' and prior['plan']==pin(root/'plan.json')
+                and prior['plugin']==pin(HERE.parent/'modeler_mesh/modeler_mesh_plugin.py'),'UNQUALIFIED')
     plugin=HERE.parent/('modeler_mesh/modeler_mesh_plugin.py' if arm=='B' else 'modeler_lab/direct_plugin.py')
     for name in ('profile/2026/prefs','temp','workspace'):
         (out/name).mkdir(parents=True)
@@ -102,8 +105,8 @@ def execute(mode,n):
     w=Witness(out,peers)
     initial=listeners(peers)
     key=os.urandom(32)
-    permit=dict(arm=arm,qualification=q,scope='DISPOSABLE_MODELER_LAB',plan_sha256=pin(root/'plan.json'),
-        manual_once=True,deadline=time.monotonic()+(275 if q else 1220),plugin_sha256=pin(plugin),
+    permit=dict(arm=arm,capture_only=visual,qualification=q,scope='DISPOSABLE_MODELER_LAB',plan_sha256=pin(root/'plan.json'),
+        manual_once=True,deadline=time.monotonic()+(310 if visual else 780 if q else 1620),plugin_sha256=pin(plugin),
         stage=str(STAGE),driver=pins)
     save(out/'permit.json',permit)
     code='import sys; sys.dont_write_bytecode=True; sys.path[:0]='+repr([str(HERE.parent),str(REPO/'scripts')])+'; from modeler_native.gui import start; start('+repr(str(out))+')'
@@ -122,7 +125,7 @@ def execute(mode,n):
             process.stdin.close()
             pid=None
             prompt=False
-            deadline=time.monotonic()+270
+            deadline=time.monotonic()+(280 if visual else 720)
             while process.poll() is None:
                 require(w.sample(tree.handle),'PEER_GONE')
                 if not pid and (out/'GO.json').exists():
@@ -162,6 +165,10 @@ def execute(mode,n):
                 grant_absent=(out/'ui-result.json').exists() and read(out/'ui-result.json')['revoked'],
                 client_closed=q or ((out/'client-exit.json').exists() and read(out/'client-exit.json')['exit']==0))
             result['returncode']=process.returncode
+            if (not (out/'launcher-error.txt').exists() and process.returncode==0
+                    and read(out/'ui-result.json')['status']=='PASS'
+                    and all(v is True for k,v in result.items() if k not in ('status','arm','returncode'))):
+                result['status']='PASS'
             save(out/'launch.json',result)
             print(result,flush=True)
         finally:
@@ -169,7 +176,13 @@ def execute(mode,n):
     require(process.returncode==0 and read(out/'ui-result.json')['status']=='PASS' and
         all(v is True for k,v in result.items() if k not in ('status','arm','returncode')),'CLOSURE')
     require_closed_profile(out/'profile')
-    if q:
+    if visual:
+        from modeler_lab import capture,qa
+        view=out/'view-1'
+        require(len(capture.frames(view))==8,'VIEWS')
+        qa.assess(view,read(view/'evaluated.json'))
+        save(out/'views-pass.json',dict(arm='V',status='PASS',files={f.name:pin(f) for f in view.iterdir()}))
+    elif q:
         from modeler_lab.capture import frames
         require(read(out/'qualification.json')['cycles']==2 and len(frames(out/'view-1'))==8,'QUAL')
         save(NATIVE/'qualified.json',dict(status='PASS',name=root.name,plugin=pin(plugin),plan=pin(root/'plan.json')))

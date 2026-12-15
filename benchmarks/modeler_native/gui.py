@@ -10,6 +10,52 @@ from modeler_lab import admitted, plan, host
 from modeler_lab.plan import require, save, pin
 
 
+class CaptureOnly:
+    """Run the two display commands outside recording, as individual MGlobal calls.
+    The Maya Undo queue stays enabled. Model operations never use this wrapper.
+    """
+    def __getattr__(self,name):
+        return getattr(c,name)
+
+    def refresh(self,force):
+        import maya.OpenMaya as om
+        require(force is True,'REFRESH')
+        om.MGlobal.executeCommand('refresh -force;',False,False)
+
+    def playblast(self,**kw):
+        import maya.OpenMaya as om
+        path=Path(kw['completeFilename'])
+        panel=kw['editorPanelName']
+        require(panel.replace('|','').replace('_','').isalnum()
+                and path.parent.parent==folder and path.resolve()==path and not path.exists()
+                and path.name in {v+s+'.png' for v in plan.VIEWS for s in ('','_wire')}
+                and path.parent.name in {f'view-{i}' for i in range(1,5)},'CAPTURE_SCOPE')
+        global display
+        display=kw
+        try:
+            om.MGlobal.executeCommand('python("from modeler_native import gui; gui.capture_frame()");',False,False)
+        finally:
+            display=None
+
+
+def capture_frame():
+    require(display is not None,'NO_FRAME')
+    c.playblast(**display)
+
+
+def install_capture(h):
+    h.rig.c=CaptureOnly()
+    original=h.rig.capture
+    def measured(path,witness):
+        def sample():
+            state=witness()
+            with (folder/'capture-states.jsonl').open('a') as fp:
+                fp.write(json.dumps(state)+'\n')
+            return state
+        return original(path,sample)
+    h.rig.capture=measured
+
+
 class Events(QtCore.QObject):
     count=0
     locked=False
@@ -34,7 +80,7 @@ def finish(ok):
     events.locked=False
     try:
         empty_allowlist(c)
-        require(events.count==1,'DIALOG_COUNT')
+        require(events.count==(0 if visual else 1),'DIALOG_COUNT')
         if ok and not qual:
             h=dispatch.host
             require(h.owned and h.witness()==h.owned,'FINAL_OWNERSHIP')
@@ -116,13 +162,16 @@ def tick():
                 out.write(json.dumps([ik,equal,age,s['depth']])+'\n')
             if not (ik==[False,True] and equal>=3 and age>=3):
                 return
-            require(events.count==1 and h.contents()==h.original,'SETUP_DRIFT')
+            require(events.count==(0 if visual else 1) and h.contents()==h.original,'SETUP_DRIFT')
             empty_allowlist(c)
             ready=True
             save(folder/'ready.json',dict(dialog_count=events.count,trusted_paths=0,ik_ready=True,
                  equal_samples=equal,stable_seconds=age,profile_owned=True))
             if qual:
-                qualify(h)
+                if visual:
+                    h.capture(1)
+                else:
+                    qualify(h)
                 finish(True)
                 return
         if (folder/'done').exists():
@@ -143,7 +192,12 @@ def setup():
         attestation(dict(output=str(folder),stage=permit['stage']))
         require(os.getpid()==json.loads((folder/'GO.json').read_bytes())['child_pid'],'PID')
         plan.verify(folder.parent)
-        if qual:
+        if visual:
+            require(arm=='B' and folder.parent.name.startswith('views-'),'VIEWS')
+            admitted.open_copy(c,folder)
+            from types import SimpleNamespace
+            dispatch=SimpleNamespace(host=host.Host(c,folder.parent,arm))
+        elif qual:
             require(arm=='B' and folder.parent.name.startswith('qual-'),'QUAL')
             admitted.open_copy(c,folder)
             require(pin(plugin)==permit['plugin_sha256'] and not c.pluginInfo(plugin.stem,q=True,loaded=True),'PLUGIN')
@@ -154,6 +208,7 @@ def setup():
             dispatch=SimpleNamespace(host=host.Host(c,folder.parent,arm))
         else:
             dispatch=admitted.host_side(c,folder.parent,arm,permit,key)
+        install_capture(dispatch.host)
         events.locked=True
         started=time.monotonic()
         QtCore.QTimer.singleShot(500,tick)
@@ -163,12 +218,13 @@ def setup():
 
 
 def start(path):
-    global folder,permit,plugin,arm,events,dispatch,qual,ready,finished,previous,key
+    global folder,permit,plugin,arm,events,dispatch,qual,ready,finished,previous,key,visual
     folder=Path(path)
     permit=json.loads((folder/'permit.json').read_bytes())
     key=bytes.fromhex(os.environ.pop('P01_SESSION'))
     arm=folder.name
     qual=permit['qualification']
+    visual=permit['capture_only']
     if arm=='B':
         from modeler_mesh.transaction import PLUGIN as plugin
     else:
