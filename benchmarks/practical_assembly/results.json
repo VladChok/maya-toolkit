@@ -1,0 +1,382 @@
+{
+  "commit": "be57beb45f05cd2bec5ae19b68fb5b1df46acba2",
+  "attempts": [
+    {
+      "status": "HOLD",
+      "plan": "abbcf306af5eff07ff8cc3804574e7a0777d08251a335a447e9dfa9295972eae",
+      "elapsed_ms": 16499,
+      "review": "HOLD",
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "attempt": 1,
+      "archive_sha256": "8768bc0ed788fc85e6342a8c6223a292b78fb64dfc7e204180c3ef054bd62a37",
+      "qualification_sha256": "1022ca155260901062ad8a64a3928c14e1d3fd07e5797f632b6407ec8cfded3a",
+      "allowlist": "NONEMPTY",
+      "dispatch": [],
+      "grants": 0,
+      "reason": "TRUST_DIRECTORY_OR_UNKNOWN",
+      "model_started": false,
+      "pins": {
+        "client": "0.177.1",
+        "client_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "plugin_sha256": "6bc416a66461995d7a3929e9514e31b42f2a039736bb5520ad6ae21b75d82155",
+        "bundle": "b902f2a794d08a4df58b906b5c6481a40428834773deb8661a697541ea559928",
+        "driver_sha256": "5a0ec613160d8c50820561209009438719e023effc66b899172f0cb52cb0a181",
+        "edition": "forge-b11/1",
+        "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+        "catalog_sha256": "cf10515b5066ef9f332ecf6b8152e481f2cd9e72e903ecf85afef94df9397c8a"
+      }
+    },
+    {
+      "status": "HOLD",
+      "plan": "4262594f1db6cb919c4904a4e3e6a37d9e98e97f59d5c05489c64a419c555afd",
+      "elapsed_ms": 15796,
+      "review": "HOLD",
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "attempt": 2,
+      "archive_sha256": "057049b88d5212297876653c599908fdcfecdc3c260e1fa06fdd3ca54c7de56e",
+      "qualification_sha256": "1ab73234365ca84af190873254f3de93f3ff1e08303e4680ea2d0102e44d6503",
+      "allowlist": "NONEMPTY",
+      "dispatch": [],
+      "grants": 0,
+      "reason": "TRUST_DIRECTORY_OR_UNKNOWN",
+      "model_started": false,
+      "pins": {
+        "client": "0.177.1",
+        "client_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "plugin_sha256": "6bc416a66461995d7a3929e9514e31b42f2a039736bb5520ad6ae21b75d82155",
+        "bundle": "b902f2a794d08a4df58b906b5c6481a40428834773deb8661a697541ea559928",
+        "driver_sha256": "5a0ec613160d8c50820561209009438719e023effc66b899172f0cb52cb0a181",
+        "edition": "forge-b11/1",
+        "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+        "catalog_sha256": "cf10515b5066ef9f332ecf6b8152e481f2cd9e72e903ecf85afef94df9397c8a"
+      }
+    },
+    {
+      "status": "PASS",
+      "plan": "6e90a63fd372897d36c07a7386ae93e0f9382d45ff809161e54c43e69258a16e",
+      "elapsed_ms": 87793,
+      "review": "PASS",
+      "model_turns": 1,
+      "model_tools": [
+        "forge_preview",
+        "forge_apply"
+      ],
+      "tokens": {
+        "cached": 10545,
+        "input": 17601,
+        "output": 133,
+        "reasoning": 0,
+        "total": 17734
+      },
+      "model_ms": 17201,
+      "native_calls": [
+        "model.preview",
+        "model.apply"
+      ],
+      "geometry": {
+        "status": "PASS",
+        "kind": "assembly.create",
+        "unit": "cm",
+        "start": {
+          "names_free": [
+            "Forge_BenchCube",
+            "Forge_BenchCubeShape",
+            "Forge_BenchPlane",
+            "Forge_BenchPlaneShape"
+          ],
+          "nodes": 85,
+          "undo_depth": 3,
+          "scene_sha256": "b97467a4ef434584a18ad5de52ce019181be67d970b7dcdf8d118385dbf67e7b"
+        },
+        "objects": {
+          "Forge_BenchCube": {
+            "transform": {
+              "translate": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "shear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "bbox": {
+              "centre": [
+                2.0,
+                0.0,
+                0.0
+              ],
+              "size": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "vertices": 8,
+              "faces": 6,
+              "face_vertices": [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ],
+              "normals": 24,
+              "hard_normals": true
+            },
+            "uv": {
+              "set": "map1",
+              "uvs": 14,
+              "shells": 1,
+              "in_unit_square": true,
+              "u": [
+                0.0,
+                1.0
+              ],
+              "v": [
+                0.0,
+                1.0
+              ]
+            },
+            "material": {
+              "shading_group": "initialShadingGroup",
+              "member": "initialShadingGroup.dagSetMembers[3]"
+            },
+            "uuid": {
+              "transform": "002EF5E9-4423-4578-77F9-E9969461D721",
+              "shape": "499FFF91-463B-E0A0-0237-4AB03578CE40"
+            }
+          },
+          "Forge_BenchPlane": {
+            "transform": {
+              "translate": [
+                -2.0,
+                0.0,
+                1.0
+              ],
+              "rotate": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "shear": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "bbox": {
+              "centre": [
+                -2.0,
+                0.0,
+                1.0
+              ],
+              "size": [
+                1.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "vertices": 4,
+              "faces": 1,
+              "face_vertices": [
+                4
+              ],
+              "normals": 4,
+              "hard_normals": true
+            },
+            "uv": {
+              "set": "map1",
+              "uvs": 4,
+              "shells": 1,
+              "in_unit_square": true,
+              "u": [
+                0.0,
+                1.0
+              ],
+              "v": [
+                0.0,
+                1.0
+              ]
+            },
+            "material": {
+              "shading_group": "initialShadingGroup",
+              "member": "initialShadingGroup.dagSetMembers[4]"
+            },
+            "uuid": {
+              "transform": "650C9A04-43D2-6BBD-9B17-B3BA4B3905B6",
+              "shape": "2704E1DB-42CC-71A2-EFEE-4DBFBA90F82B"
+            }
+          }
+        },
+        "record": {
+          "entries": 1,
+          "undo_depth": [
+            3,
+            4,
+            3,
+            4
+          ],
+          "undo_name": "",
+          "redo_after_undo": true
+        },
+        "redo": {
+          "uuids_stable": true,
+          "scene_equal": true,
+          "history_equal": true
+        },
+        "undo": {
+          "scene_equal": true,
+          "uuids_absent": true
+        },
+        "preservation": {
+          "scene_file": "fixture-main.ma",
+          "sections_unchanged": [
+            "animation",
+            "fixture_plugin",
+            "references",
+            "scene",
+            "selection",
+            "textures",
+            "time",
+            "units"
+          ],
+          "modified": true,
+          "fired": 0,
+          "start_sha256": "b97467a4ef434584a18ad5de52ce019181be67d970b7dcdf8d118385dbf67e7b",
+          "done_sha256": "22b69f2fa9cdd21b48619f217c21b617c5d7e3041cd7b58871d2181b5a145354"
+        },
+        "limits": [
+          "material: shading-group membership only; surfaceShader is checked as unchanged, not by name",
+          "uv: map1 layout, coverage and shells as recorded; no reference UV layout exists in B1.1",
+          "record: undo_name is compared between observations; the receipt undo_chunk is the driver's check"
+        ]
+      },
+      "controller_reads": [
+        "forge_health",
+        "forge_health",
+        "forge_health"
+      ],
+      "envelope_bytes": [
+        669,
+        566
+      ],
+      "trust": "EMPTY",
+      "admission": {
+        "stages": [
+          "before_plugin",
+          "after_plugin",
+          "before_service"
+        ],
+        "samples": 23,
+        "stable_seconds": 3.0
+      },
+      "closure": {
+        "child_gone": true,
+        "peers_preserved": true,
+        "peer_listeners_preserved": true,
+        "pins_preserved": true
+      },
+      "attempt": 3,
+      "archive_sha256": "586408cfd0f53008eeec0bb546417746b878e87d976cd13fb38afbd18dba6fef",
+      "qualification_sha256": "cce404733f56aef2320906550f978d6bdf6cc8871a8d48ccecc36a1dca22b761",
+      "allowlist": "EMPTY",
+      "dispatch": [
+        "model.preview",
+        "model.apply"
+      ],
+      "grants": 1,
+      "first_ready_ms": 15313,
+      "tool_ms": [
+        482,
+        1105
+      ],
+      "stop_undo": [
+        1
+      ],
+      "profiles_reused": false,
+      "reason": null,
+      "model_started": true,
+      "edit": {
+        "items": [
+          {
+            "name": "Forge_BenchCube",
+            "shape": "cube",
+            "xyz": [
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Forge_BenchPlane",
+            "shape": "plane",
+            "xyz": [
+              -2,
+              0,
+              1
+            ]
+          }
+        ],
+        "kind": "assembly.create"
+      },
+      "session": {
+        "model": "gpt-6.3-astra",
+        "effort": "high",
+        "tier": "default",
+        "ordinary_usage": true,
+        "chatgpt": true,
+        "extra_credits": false,
+        "history": 0,
+        "exit": 0
+      },
+      "answer": {
+        "names": [
+          "Forge_BenchCube",
+          "Forge_BenchPlane"
+        ],
+        "status": "COMPLETED"
+      },
+      "pins": {
+        "client": "0.177.1",
+        "client_sha256": "c30054e1e11e6362f1f4f30ae50b0100cfc37fc5c5ff47a81ba541532fbbd8ef",
+        "plugin_sha256": "6bc416a66461995d7a3929e9514e31b42f2a039736bb5520ad6ae21b75d82155",
+        "bundle": "b902f2a794d08a4df58b906b5c6481a40428834773deb8661a697541ea559928",
+        "driver_sha256": "5a0ec613160d8c50820561209009438719e023effc66b899172f0cb52cb0a181",
+        "edition": "forge-b11/1",
+        "runtime": "ec6ea284e1a05aea73a6bce8cdf9d9215a6f69c79048588b1d07fad41f9f0b20",
+        "catalog_sha256": "cf10515b5066ef9f332ecf6b8152e481f2cd9e72e903ecf85afef94df9397c8a"
+      }
+    }
+  ]
+}
