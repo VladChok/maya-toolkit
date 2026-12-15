@@ -1,0 +1,58 @@
+[
+  {
+    "accepted": false,
+    "call": "19afba307fd5682bf29234762a7b419872833ab7ae71633fed1a34b1b393c007",
+    "fingerprint": "4e7a2a958438ce407f848a8772119eaf56ecb2245dedef58185891961e3d3ec8",
+    "generated": null,
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  },
+  {
+    "accepted": true,
+    "call": "19f845157a901883d3c387758f2e54c2725bd746393410e671a88cd50bb1f46e",
+    "fingerprint": "609cde012fc1a001f3049e7f68ff770ee3b7626d048d920b14365d2520d82af7",
+    "generated": "8ac88dd7-7e1f-418a-b171-582b036147f0",
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  },
+  {
+    "accepted": true,
+    "call": "772ad48115f676464ea06f4801eb395861f19a205bc32ce71bc5689aded8426f",
+    "fingerprint": "a498fbbe24d31148c0d8d4de54599d0a219e62fea432b4524800a48ba83f334e",
+    "generated": "2cee1177-2fdf-4410-8f5b-90566c1c7ccb",
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  },
+  {
+    "accepted": true,
+    "call": "a17611e0840ed27f0cdda30ace037f6cf5b26ea0de0ce62dc6cdf8386fb964af",
+    "fingerprint": "561a8718171e107b060e4f0311656e2b6f17dccd377df6b10d6e80a079196203",
+    "generated": "b822c8a2-6769-4abc-a1d6-4477fcfd946a",
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  },
+  {
+    "accepted": true,
+    "call": "ad65b1cc923acb665a078d1837f546ce60b1970061c4a430bc0b57e262965b15",
+    "fingerprint": "a8152153eb11b432a8b7508551de1c3810ac6975389072b6b0c387081c291d56",
+    "generated": "ca87b5d4-9b3b-4609-bdc0-091dfdf0a84f",
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  },
+  {
+    "accepted": true,
+    "call": "b130aec96f387bd390fad585e25555057fe1bbf87b0fd626a0d5282ec73f68e0",
+    "fingerprint": "50bcbd74490f764e6d1ac9b76f3a0d657a4b980df98425dc389238651d6bd6d1",
+    "generated": "c87d4210-ceb5-4522-b3b8-ce85c02ae2c4",
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  },
+  {
+    "accepted": true,
+    "call": "e396c3fbf343a55e17cc47ab1784b66b5496303423dcbd5ea095733679f36da3",
+    "fingerprint": "520bc4c78c0fabb9cbb39c9f762eb1a8a7d3a4ddae7afeb4a6e13c1e2eed5820",
+    "generated": "b843f2c2-9c54-490c-8afe-aa2d74ef9603",
+    "session": "4120e49b1e52eea2963a2049d8be3ac13900c327a04f5a956c31bfe35f13e58c",
+    "tool": "forge_inspect"
+  }
+]

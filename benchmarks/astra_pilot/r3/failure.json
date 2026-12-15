@@ -1,0 +1,8 @@
+{
+  "stage": "after turn and fixture shutdown",
+  "code": "KeyError",
+  "key": "section",
+  "source": "benchmarks/forge_b1/evidence.py:53",
+  "answer_persisted": false,
+  "block_log_sha256": "30a78a1c9a33ed0a4aa660de20fac7f3b38ec9ef50576e302a9fb2e9de518278"
+}

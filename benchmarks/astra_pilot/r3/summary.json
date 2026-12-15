@@ -1,0 +1,91 @@
+{
+  "plan": "da4d151e95160618868368ede00aae332fa20d6f4fab8c7cef97b1b6b6f9a676",
+  "source": "2ca20f367daf139753cf60998c73a2b4e25feb11",
+  "status": "HOLD",
+  "turns": 2,
+  "attempts": [
+    {
+      "ordinal": 0,
+      "case": "S01",
+      "arm": "A",
+      "outcome": "COMPLETED",
+      "error": null,
+      "turns": 1,
+      "tokens": {
+        "cached": 4951,
+        "input": 10332,
+        "output": 121,
+        "reasoning": 0,
+        "total": 10453
+      },
+      "turn_ms": 6279,
+      "wall_ms": 55905,
+      "attempted": 1,
+      "tools": [
+        "direct_inspect"
+      ],
+      "native": null,
+      "quality": {
+        "cube_identity": true,
+        "cube_ownership": true,
+        "other": true,
+        "reference_identity": true,
+        "reference_ownership": true,
+        "scene_changed": true
+      },
+      "undo": 0,
+      "scene_restored": true,
+      "closed": true,
+      "package_match": true
+    },
+    {
+      "ordinal": 1,
+      "case": "S01",
+      "arm": "B0",
+      "outcome": "HOLD",
+      "error": "KeyError",
+      "turns": 1,
+      "tokens": {
+        "cached": 22804,
+        "input": 29586,
+        "output": 279,
+        "reasoning": 10,
+        "total": 29865
+      },
+      "turn_ms": 17967,
+      "wall_ms": 64187,
+      "attempted": 7,
+      "tools": [
+        "forge_inspect",
+        "forge_inspect",
+        "forge_inspect",
+        "forge_inspect",
+        "forge_inspect",
+        "forge_inspect"
+      ],
+      "native": [
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect",
+        "scene.inspect"
+      ],
+      "quality": null,
+      "undo": null,
+      "scene_restored": true,
+      "closed": true,
+      "package_match": true
+    }
+  ],
+  "block_ms": 120459,
+  "not_started": [
+    "codex-chatgpt/block-01-S01/B1",
+    "codex-chatgpt/block-01-S03/B0",
+    "codex-chatgpt/block-01-S03/B1",
+    "codex-chatgpt/block-01-S03/A",
+    "codex-chatgpt/block-01-S08/B1",
+    "codex-chatgpt/block-01-S08/A",
+    "codex-chatgpt/block-01-S08/B0"
+  ]
+}

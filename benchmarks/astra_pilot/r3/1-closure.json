@@ -1,0 +1,45 @@
+{
+  "launch": {
+    "mode": "v1-session",
+    "child_status": "PASS",
+    "returncode": 0,
+    "reason": null,
+    "owned_pid": 83508,
+    "child_gone": true,
+    "peers_preserved": true,
+    "peer_listeners_preserved": true,
+    "pins_preserved": true,
+    "job_processes": 14,
+    "job_gib": 8,
+    "samples": 408,
+    "production": "HOLD",
+    "status": "PASS"
+  },
+  "ui": {
+    "status": "PASS",
+    "native_calls": [
+      "scene.inspect",
+      "scene.inspect",
+      "scene.inspect",
+      "scene.inspect",
+      "scene.inspect",
+      "scene.inspect"
+    ],
+    "initial": "cf86829f4a2327a2e80c8afeb8ab966b38980fa59796da965992445dd112bb7c",
+    "final": "cf86829f4a2327a2e80c8afeb8ab966b38980fa59796da965992445dd112bb7c",
+    "preservation": "PASS",
+    "maya_api": 20260300
+  },
+  "owner": {
+    "stop": "DONE",
+    "grant-inspect": "DONE"
+  },
+  "grant_absent": true,
+  "exit": 0,
+  "manifest": "cb9d40cab420dee99e76bf580c06997ff9f80c0e644bb11a350e8d8f5ae8fc76",
+  "wall": {
+    "exit": 1,
+    "ordinal": 1,
+    "wall_ms": 64187
+  }
+}

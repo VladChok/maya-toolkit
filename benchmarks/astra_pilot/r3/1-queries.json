@@ -1,0 +1,32 @@
+{
+  "2cee1177-2fdf-4410-8f5b-90566c1c7ccb": {
+    "limit": 10,
+    "offset": 0,
+    "section": "summary"
+  },
+  "8ac88dd7-7e1f-418a-b171-582b036147f0": {
+    "limit": 10,
+    "offset": 0,
+    "section": "diagnostics"
+  },
+  "b822c8a2-6769-4abc-a1d6-4477fcfd946a": {
+    "limit": 10,
+    "offset": 0,
+    "section": "geometry"
+  },
+  "b843f2c2-9c54-490c-8afe-aa2d74ef9603": {
+    "limit": 10,
+    "offset": 0,
+    "section": "hierarchy"
+  },
+  "c87d4210-ceb5-4522-b3b8-ce85c02ae2c4": {
+    "limit": 10,
+    "offset": 0,
+    "section": "transforms"
+  },
+  "ca87b5d4-9b3b-4609-bdc0-091dfdf0a84f": {
+    "limit": 10,
+    "offset": 10,
+    "section": "hierarchy"
+  }
+}

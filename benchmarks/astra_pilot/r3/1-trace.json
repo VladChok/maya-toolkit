@@ -1,0 +1,412 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "b843f2c2-9c54-490c-8afe-aa2d74ef9603",
+    "seq": 1,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "b843f2c2-9c54-490c-8afe-aa2d74ef9603",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "b843f2c2-9c54-490c-8afe-aa2d74ef9603",
+      "result": {
+        "next_offset": 10,
+        "offset": 0,
+        "rows": [
+          {
+            "path": "|P032_cube",
+            "type": "transform"
+          },
+          {
+            "path": "|P032_cube|P032_cubeShape",
+            "type": "mesh"
+          },
+          {
+            "path": "|P032_sphere",
+            "type": "transform"
+          },
+          {
+            "path": "|P032_sphere|P032_sphereShape",
+            "type": "mesh"
+          },
+          {
+            "path": "|front",
+            "type": "transform"
+          },
+          {
+            "path": "|front|frontShape",
+            "type": "camera"
+          },
+          {
+            "path": "|persp",
+            "type": "transform"
+          },
+          {
+            "path": "|persp|perspShape",
+            "type": "camera"
+          },
+          {
+            "path": "|qaRef:referenceMesh",
+            "type": "transform"
+          },
+          {
+            "path": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+            "type": "mesh"
+          }
+        ],
+        "section": "hierarchy",
+        "total": 14
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "ca87b5d4-9b3b-4609-bdc0-091dfdf0a84f",
+    "seq": 3,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "ca87b5d4-9b3b-4609-bdc0-091dfdf0a84f",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "ca87b5d4-9b3b-4609-bdc0-091dfdf0a84f",
+      "result": {
+        "next_offset": null,
+        "offset": 10,
+        "rows": [
+          {
+            "path": "|side",
+            "type": "transform"
+          },
+          {
+            "path": "|side|sideShape",
+            "type": "camera"
+          },
+          {
+            "path": "|top",
+            "type": "transform"
+          },
+          {
+            "path": "|top|topShape",
+            "type": "camera"
+          }
+        ],
+        "section": "hierarchy",
+        "total": 14
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 4,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "2cee1177-2fdf-4410-8f5b-90566c1c7ccb",
+    "seq": 5,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "2cee1177-2fdf-4410-8f5b-90566c1c7ccb",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "2cee1177-2fdf-4410-8f5b-90566c1c7ccb",
+      "result": {
+        "counts": {
+          "diagnostics": 1,
+          "geometry": 3,
+          "hierarchy": 14,
+          "materials": 3,
+          "selection": 1,
+          "textures": 2,
+          "topology": 3,
+          "transforms": 7,
+          "uv": 4
+        },
+        "details": [
+          "hierarchy",
+          "geometry",
+          "topology",
+          "uv",
+          "materials",
+          "textures",
+          "transforms",
+          "selection",
+          "diagnostics"
+        ],
+        "nonfinite_uvs": 0,
+        "polygons": 108,
+        "texture_status": {
+          "MISSING": 1,
+          "PRESENT": 1,
+          "UNRESOLVED": 0
+        },
+        "unassigned_faces": 0,
+        "unchecked": [
+          "uv_overlap",
+          "self_intersection"
+        ],
+        "unmapped_faces": 0,
+        "vertices": 102
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 6,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "b822c8a2-6769-4abc-a1d6-4477fcfd946a",
+    "seq": 7,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "b822c8a2-6769-4abc-a1d6-4477fcfd946a",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "b822c8a2-6769-4abc-a1d6-4477fcfd946a",
+      "result": {
+        "next_offset": null,
+        "offset": 0,
+        "rows": [
+          {
+            "edges": 12,
+            "faces": 6,
+            "path": "|P032_cube|P032_cubeShape",
+            "vertices": 8
+          },
+          {
+            "edges": 180,
+            "faces": 96,
+            "path": "|P032_sphere|P032_sphereShape",
+            "vertices": 86
+          },
+          {
+            "edges": 12,
+            "faces": 6,
+            "path": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+            "vertices": 8
+          }
+        ],
+        "section": "geometry",
+        "total": 3
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 8,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "c87d4210-ceb5-4522-b3b8-ce85c02ae2c4",
+    "seq": 9,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "c87d4210-ceb5-4522-b3b8-ce85c02ae2c4",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "c87d4210-ceb5-4522-b3b8-ce85c02ae2c4",
+      "result": {
+        "next_offset": null,
+        "offset": 0,
+        "rows": [
+          {
+            "path": "|P032_cube",
+            "rotate": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              6.010518407212624,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "path": "|P032_sphere",
+            "rotate": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "path": "|front",
+            "rotate": [
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              0.0,
+              0.0,
+              1000.1
+            ]
+          },
+          {
+            "path": "|persp",
+            "rotate": [
+              -27.93835272960238,
+              44.99999999999997,
+              -5.172681101354183e-14
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              2.1316282072803006e-14,
+              -1.9539925233402755e-14,
+              44.82186966202994
+            ]
+          },
+          {
+            "path": "|qaRef:referenceMesh",
+            "rotate": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              0.0,
+              0.0,
+              3.0
+            ]
+          },
+          {
+            "path": "|side",
+            "rotate": [
+              -0.0,
+              90.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              0.0,
+              0.0,
+              1000.1
+            ]
+          },
+          {
+            "path": "|top",
+            "rotate": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "xyz": [
+              0.0,
+              0.0,
+              1000.1
+            ]
+          }
+        ],
+        "section": "transforms",
+        "total": 7
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 10,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "8ac88dd7-7e1f-418a-b171-582b036147f0",
+    "seq": 11,
+    "tool": "forge_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "8ac88dd7-7e1f-418a-b171-582b036147f0",
+    "result": {
+      "checks": "COMPLETE",
+      "preservation": "PASS",
+      "reason": null,
+      "request_id": "8ac88dd7-7e1f-418a-b171-582b036147f0",
+      "result": {
+        "next_offset": null,
+        "offset": 0,
+        "rows": [
+          {
+            "api": 20260300,
+            "scope": "DISPOSABLE_SCENE",
+            "undo_enabled": true,
+            "units": "cm"
+          }
+        ],
+        "section": "diagnostics",
+        "total": 1
+      },
+      "state": "COMPLETED"
+    },
+    "seq": 12,
+    "tool": "forge_inspect"
+  }
+]

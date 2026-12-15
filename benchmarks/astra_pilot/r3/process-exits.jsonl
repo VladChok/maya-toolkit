@@ -1,0 +1,25 @@
+{"event": "preflight", "utc_ns": 1797293119024915900, "plan": "da4d151e95160618868368ede00aae332fa20d6f4fab8c7cef97b1b6b6f9a676", "commit": "2ca20f367daf139753cf60998c73a2b4e25feb11"}
+{"event": "block", "utc_ns": 1797293119027620800, "pid": 73880}
+{"event": "start", "utc_ns": 1797293119165241600, "role": "python", "parent": 73880, "pid": 79608, "created_filetime": 134417667191028242, "alive": true}
+{"event": "start", "utc_ns": 1797293119297125800, "role": "python", "parent": 73880, "pid": 84036, "created_filetime": 134417667192019138, "alive": true}
+{"event": "start", "utc_ns": 1797293119305262100, "role": "python.exe", "parent": 84036, "pid": 18424, "created_filetime": 134417667192686288, "alive": true}
+{"event": "finish", "utc_ns": 1797293119639388200, "role": "python", "parent": 73880, "pid": 79608, "created_filetime": 134417667191028242, "alive": false, "exit_filetime": 134417667191887924, "exit_code": 0}
+{"event": "finish", "utc_ns": 1797293119639461300, "role": "python.exe", "parent": 84036, "pid": 18424, "created_filetime": 134417667192686288, "alive": false, "exit_filetime": 134417667193601615, "exit_code": 0}
+{"event": "start", "utc_ns": 1797293120222763000, "role": "codex.exe", "parent": 84036, "pid": 85532, "created_filetime": 134417667201231764, "alive": true}
+{"event": "start", "utc_ns": 1797293123470156700, "role": "python.exe", "parent": 84036, "pid": 80596, "created_filetime": 134417667234141432, "alive": true}
+{"event": "finish", "utc_ns": 1797293175143806100, "role": "python", "parent": 73880, "pid": 84036, "created_filetime": 134417667192019138, "alive": false, "exit_filetime": 134417667751040941, "exit_code": 0}
+{"event": "finish", "utc_ns": 1797293175143849600, "role": "codex.exe", "parent": 84036, "pid": 85532, "created_filetime": 134417667201231764, "alive": false, "exit_filetime": 134417667750878773, "exit_code": 0}
+{"event": "finish", "utc_ns": 1797293175143863200, "role": "python.exe", "parent": 84036, "pid": 80596, "created_filetime": 134417667234141432, "alive": false, "exit_filetime": 134417667750612249, "exit_code": 0}
+{"event": "start", "utc_ns": 1797293175266904000, "role": "python", "parent": 73880, "pid": 85516, "created_filetime": 134417667751479458, "alive": true}
+{"event": "start", "utc_ns": 1797293175273860800, "role": "python.exe", "parent": 85516, "pid": 81380, "created_filetime": 134417667752326928, "alive": true}
+{"event": "finish", "utc_ns": 1797293175387660400, "role": "python.exe", "parent": 85516, "pid": 81380, "created_filetime": 134417667752326928, "alive": false, "exit_filetime": 134417667753264139, "exit_code": 0}
+{"event": "start", "utc_ns": 1797293176198864600, "role": "codex.exe", "parent": 85516, "pid": 86320, "created_filetime": 134417667761020858, "alive": true}
+{"event": "start", "utc_ns": 1797293178651771300, "role": "python.exe", "parent": 85516, "pid": 63028, "created_filetime": 134417667785731392, "alive": true}
+{"event": "start", "utc_ns": 1797293208431093400, "role": "codex.exe", "parent": 85516, "pid": 67276, "created_filetime": 134417668083115788, "alive": true}
+{"event": "start", "utc_ns": 1797293209100601100, "role": "codex.exe", "parent": 85516, "pid": 70852, "created_filetime": 134417668090062366, "alive": true}
+{"event": "finish", "utc_ns": 1797293209100741100, "role": "codex.exe", "parent": 85516, "pid": 67276, "created_filetime": 134417668083115788, "alive": false, "exit_filetime": 134417668089999833, "exit_code": 0}
+{"event": "finish", "utc_ns": 1797293228666226800, "role": "codex.exe", "parent": 85516, "pid": 70852, "created_filetime": 134417668090062366, "alive": false, "exit_filetime": 134417668285641407, "exit_code": 0}
+{"event": "finish", "utc_ns": 1797293239348098200, "role": "python", "parent": 73880, "pid": 85516, "created_filetime": 134417667751479458, "alive": false, "exit_filetime": 134417668393323055, "exit_code": 1}
+{"event": "finish", "utc_ns": 1797293239348139500, "role": "codex.exe", "parent": 85516, "pid": 86320, "created_filetime": 134417667761020858, "alive": false, "exit_filetime": 134417668393116385, "exit_code": 0}
+{"event": "finish", "utc_ns": 1797293239348153500, "role": "python.exe", "parent": 85516, "pid": 63028, "created_filetime": 134417667785731392, "alive": false, "exit_filetime": 134417668392930657, "exit_code": 0}
+{"event": "block_exit", "utc_ns": 1797293239487001200, "code": 1, "unclosed": [], "peers_preserved": true}

@@ -1,0 +1,66 @@
+[
+  {
+    "event": "tool_send",
+    "layer": "external",
+    "request_id": "1d2a7541-80c0-4139-b62d-fc155f6efc76",
+    "seq": 1,
+    "tool": "direct_inspect"
+  },
+  {
+    "event": "tool_result",
+    "layer": "external",
+    "request_id": "1d2a7541-80c0-4139-b62d-fc155f6efc76",
+    "result": {
+      "meshes": [
+        {
+          "faces": 6,
+          "name": "P032_cube",
+          "referenced": false,
+          "shape": "|P032_cube|P032_cubeShape",
+          "transform": "|P032_cube",
+          "vertices": 8,
+          "xyz": [
+            6.010518407212624,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "faces": 96,
+          "name": "P032_sphere",
+          "referenced": false,
+          "shape": "|P032_sphere|P032_sphereShape",
+          "transform": "|P032_sphere",
+          "vertices": 86,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "faces": 6,
+          "name": "qaRef:referenceMesh",
+          "referenced": true,
+          "shape": "|qaRef:referenceMesh|qaRef:referenceMeshShape",
+          "transform": "|qaRef:referenceMesh",
+          "vertices": 8,
+          "xyz": [
+            0.0,
+            0.0,
+            3.0
+          ]
+        }
+      ],
+      "state": "COMPLETED"
+    },
+    "seq": 2,
+    "tool": "direct_inspect"
+  },
+  {
+    "event": "run_final",
+    "layer": "oracle",
+    "outcome": "COMPLETED",
+    "seq": 3
+  }
+]
