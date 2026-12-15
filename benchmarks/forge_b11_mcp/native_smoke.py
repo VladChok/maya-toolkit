@@ -30,7 +30,6 @@ from forge_b11 import EDITION, native_check, scenario
 
 pc, require = native_check.pc, native_check.require
 APPROVAL = 'HOLD_PLUGIN_APPROVAL_REQUIRED'
-DIALOG = b'Untrusted Plugin Loading'
 # What happens between the proven write and `stop`, then: host status, its reason, Undo steps made by `stop`.
 STOPS = {'redo': (('undo','redo'), 'PASS', None, 1),
          'undo': (('undo',), 'PASS', None, 0),
@@ -42,7 +41,7 @@ def bootstrap(code, host):
     prefix, sep, tail = code.partition('; from maya_toolkit.code_mode.v1.ui')
     require(sep and tail.startswith(' import start; start('), 'BOOTSTRAP')
     return (prefix+'; sys.path.append('+repr(str(HERE.parent))+'); import forge_b11_mcp.host'
-            '; from forge_b11.native_hook import install; install('+repr(str(host))+'); from forge_b11_mcp.host'+tail)
+            '; from forge_b11.native_hook import install; install('+repr(str(host))+'); from forge_b11_mcp.smoke_probe import attach; attach(); from forge_b11_mcp.host'+tail)
 
 
 def preflight(out):
@@ -52,6 +51,12 @@ def preflight(out):
     require(runtime_digest(ROOT) == native_check.PIN, 'UNPINNED_RUNTIME')
     require(shutil.disk_usage(pc.HOME).free > 42*1024**3 and shutil.disk_usage('C:/').free > 5*1024**3, 'STORAGE')
     check_install(pc.STAGE, *installed())
+    require(pins.verify(ROOT/'scripts/maya_toolkit/code_mode') ==
+            'b902f2a794d08a4df58b906b5c6481a40428834773deb8661a697541ea559928', 'BUNDLE_DRIFT')
+    plugin = HERE.parent/'forge_b11/forge_b11_plugin.py'
+    require(plugin.resolve() == plugin and pins.sha(plugin) ==
+            '6bc416a66461995d7a3929e9514e31b42f2a039736bb5520ad6ae21b75d82155', 'PLUGIN_DRIFT')
+    print('Owner only, load once:', plugin, pins.sha(plugin), file=sys.stderr, flush=True)
 
 
 def installed():
@@ -168,7 +173,16 @@ def control(out, stop, child):
         proc = subprocess.Popen(child, stdout=log, stderr=subprocess.STDOUT, creationflags=subprocess.CREATE_NO_WINDOW)
 
     def dialog():
-        return journal.is_file() and DIALOG in journal.read_bytes()
+        if not journal.is_file():
+            return False
+        for line in journal.read_bytes().splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:  # journal may still be appending its last line
+                continue
+            if event.get('event') == 'owned_dialog_shown' and event.get('title') == 'Untrusted Plugin Loading - Security Warning':
+                return True
+        return False
 
     def qa(name):
         rid, folder = str(uuid4()), host/'b11-qa'
@@ -193,11 +207,16 @@ def control(out, stop, child):
                 print('WAITING: Maya asks about an untrusted plug-in. A person decides, only for forge_b11_plugin.py and '
                       'only once. Do not trust the folder.', file=sys.stderr, flush=True)
             time.sleep(.1)
+        if not dialog():
+            raise scenario.Hold(APPROVAL)
+        from forge_b11_mcp import ADAPTER
+        require(json.loads(marker.read_bytes()) == dict(adapter=ADAPTER, edition=EDITION,
+                bundle=pins.verify(ROOT/'scripts/maya_toolkit/code_mode')), 'HOST_BUNDLE')
         require(submit(host,'grant-assembly')['state'] == 'DONE', 'GRANT')
         adapter = Adapter(host)
         walk(adapter.tool, qa, stop, checks, notes)
     except Exception as failure:
-        error = type(failure).__name__+': '+str(failure)[:300]
+        error = APPROVAL if str(failure)==APPROVAL else type(failure).__name__+': '+str(failure)[:300]
     ready = marker.is_file()
     # Close in any case: end the client, revoke and stop through the owner mailbox, wait for the owned launcher only.
     try:
@@ -219,10 +238,16 @@ def control(out, stop, child):
         error = error or 'GRANT_FILE_LEFT'
     launched = json.loads((host/'launch.json').read_bytes()) if (host/'launch.json').is_file() else {}
     events = [json.loads(line) for line in journal.read_bytes().splitlines()] if journal.is_file() else []
+    notes['queue'] = [e for e in events if e['event']=='smoke_queue']
+    if ready and not error:
+        from forge_b11_mcp.smoke_probe import matches
+        checks['queue_witness'] = matches(notes['queue'], stop)
+        if not checks['queue_witness']:
+            error = 'QUEUE_WITNESS'
     status, reason = verdict(stop, error, ready, dialog(), launched, events, checks)
     result = dict(status=status, reason=reason, error=error, stop=stop, checks=checks, notes=notes, model_runs=0,
                   trusted_plugin_path=False, plugin_dialog_shown=dialog(),
-                  sources={n:pins.sha(HERE/n) for n in (*pins.OWN,'native_smoke.py')},
+                  sources={n:pins.sha(HERE/n) for n in (*pins.OWN,'native_smoke.py','smoke_probe.py')},
                   launch={k:launched.get(k) for k in ('status','reason','returncode')})
     pc.save(out/'result.json', result)
     print(json.dumps(result, indent=2))

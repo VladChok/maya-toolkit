@@ -695,11 +695,14 @@ class Smoke(Rig):
                 self.setUp()
                 self.scene.plugin_entry_name = ''
                 controls, mcp, checks, notes = self.controls(), self.connect(), {}, {}
+                from forge_b11_mcp import smoke_probe
                 initial = self.oracle()
-                native_smoke.walk(mcp.tool, lambda name:json.loads(json.dumps(controls.call(name))), stop, checks, notes)
-                self.assertTrue(all(checks.values()))
                 gate = Stop.gate(SimpleNamespace(engine=self.engine, ownership=self.ownership, oracle=self.oracle,
                                                  initial=initial))
+                smoke_probe.sample(gate,self.cmds,'initial')
+                native_smoke.walk(mcp.tool, lambda name:json.loads(json.dumps(controls.call(name))), stop, checks, notes)
+                self.assertTrue(all(checks.values()))
+                smoke_probe.sample(gate,self.cmds,'before_stop')
                 if reason:
                     with self.assertRaisesRegex(Denied, '^'+reason+'$'):
                         gate.verify_work()
@@ -708,6 +711,9 @@ class Smoke(Rig):
                 launched = dict(status=status, reason=reason, child_gone=True, peers_preserved=True,
                                 peer_listeners_preserved=True, pins_preserved=True)
                 events = [dict(fields, event=event) for event, fields in gate.events]
+                smoke_probe.sample(gate,self.cmds,'after_stop')
+                rows=[dict(fields,main_thread=True) for name,fields in gate.events if name=='smoke_queue']
+                self.assertTrue(smoke_probe.matches(rows,stop),rows)
                 args = stop, None, True, False, launched, events, checks
                 self.assertEqual(native_smoke.verdict(*args), ('PASS',None))
                 for change in (dict(pins_preserved=False), dict(status='HOLD',reason='PRESERVATION_FAILED')):
