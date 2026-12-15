@@ -36,6 +36,10 @@ def catalog(arm):
 
 
 class Artist(cycle.Trial):
+    def __init__(self,arm,folder,host,ask):
+        from .compact import bounded
+        super().__init__(arm,folder,host,bounded(ask,folder))
+
     def dispatch(self,name,args):
         if name==self.tools[0]['name'] and 'outline' in args.get('mesh',{}):
             require(args.get('frame')==self.frame and not self.proposed and not self.wrote,'FRAME')
