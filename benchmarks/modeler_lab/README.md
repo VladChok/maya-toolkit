@@ -2,7 +2,7 @@
 
 [План и воспроизведение проверок](OFFLINE.md)
 
-**Подготовка и имитация. Реальное моделирование требует отдельного GO.** Предыдущий [PASS Practical Assembly](https://github.com/VladChok/maya-toolkit/issues/58#issuecomment-7741400775) относится к двум примитивам. Его результаты не входят в A/B.
+**[Нативная пара завершена, открыта слепая приёмка X/Y](../modeler_native/README.md).** Ниже сохранён первоначальный проект испытания. В натуре использован общий построитель сетки по контуру и высотам. Предыдущий [PASS Practical Assembly](https://github.com/VladChok/maya-toolkit/issues/58#issuecomment-7741400775) относится к двум примитивам. Его результаты не входят в A/B.
 
 [Задание для художника](../practical_assembly/MODELER-LAB.md) · [измерения трона](../practical_assembly/throne.json) · [оценка](rubric.json) · [создание сетки FORGE](../modeler_mesh/) · [подготовка файлов](prepare_pair.py)
 

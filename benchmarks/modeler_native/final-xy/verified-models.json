@@ -1,0 +1,14 @@
+{
+  "X": {
+    "bytes": 489217,
+    "removed_test_cameras": 4,
+    "reopened": true,
+    "sha256": "93522d14c51d0988646e2872e29d19aed6191e1e30a81f71dfb4ea8a5d3260bc"
+  },
+  "Y": {
+    "bytes": 490491,
+    "removed_test_cameras": 4,
+    "reopened": true,
+    "sha256": "a2c4bc2a36e47e9b64447337bf2e6a22a3cee311b88f4a0a6ecbc8b94a47d5ac"
+  }
+}

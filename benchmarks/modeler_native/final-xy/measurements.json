@@ -1,0 +1,118 @@
+{
+  "X": {
+    "contact_xy_cm": [
+      [
+        -2.4125,
+        68.6125
+      ],
+      [
+        0.5625,
+        50.7375
+      ],
+      [
+        5.3875,
+        60.7125
+      ]
+    ],
+    "counts": {
+      "edges": 493,
+      "face_vertices": 986,
+      "faces": 315,
+      "triangles": 356,
+      "uvs": 344,
+      "vertices": 180
+    },
+    "dimensions_cm": [
+      11.299999713897705,
+      18.810001373291016
+    ],
+    "hard_edges": 467,
+    "max_gap_cm": 0.4474439078347592,
+    "min_gap_cm": 0.0051232173175213,
+    "penetration_pixels": 0,
+    "relief_range_cm": [
+      0.5279417943339615,
+      1.6079377304589384
+    ],
+    "soft_edges": 26,
+    "triangle_min_gap_cm": 0.004999366452827836,
+    "uv_coverage": 0.4572266095999995,
+    "uv_set": "map1",
+    "views": {
+      "front": {
+        "outside_source_px": 0,
+        "visible_crest_px": 11954
+      },
+      "rear": {
+        "outside_source_px": 0,
+        "visible_crest_px": 0
+      },
+      "side": {
+        "outside_source_px": 874,
+        "visible_crest_px": 7056
+      },
+      "three_quarter": {
+        "outside_source_px": 0,
+        "visible_crest_px": 10302
+      }
+    }
+  },
+  "Y": {
+    "contact_xy_cm": [
+      [
+        -3.3125,
+        69.5375
+      ],
+      [
+        0.3375,
+        50.6625
+      ],
+      [
+        5.5625,
+        61.4625
+      ]
+    ],
+    "counts": {
+      "edges": 490,
+      "face_vertices": 980,
+      "faces": 312,
+      "triangles": 356,
+      "uvs": 356,
+      "vertices": 180
+    },
+    "dimensions_cm": [
+      11.339999675750732,
+      18.909996032714844
+    ],
+    "hard_edges": 441,
+    "max_gap_cm": 0.3301260719354935,
+    "min_gap_cm": 0.005085284030350579,
+    "penetration_pixels": 0,
+    "relief_range_cm": [
+      0.5253301370408341,
+      1.6393502630231414
+    ],
+    "soft_edges": 49,
+    "triangle_min_gap_cm": 0.0049987052193283255,
+    "uv_coverage": 0.4556805720000001,
+    "uv_set": "map1",
+    "views": {
+      "front": {
+        "outside_source_px": 0,
+        "visible_crest_px": 11892
+      },
+      "rear": {
+        "outside_source_px": 0,
+        "visible_crest_px": 0
+      },
+      "side": {
+        "outside_source_px": 519,
+        "visible_crest_px": 6602
+      },
+      "three_quarter": {
+        "outside_source_px": 0,
+        "visible_crest_px": 10333
+      }
+    }
+  }
+}
