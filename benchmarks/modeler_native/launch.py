@@ -30,7 +30,7 @@ def checks():
     require(pin(LAB/'pair-03/plan.json')==BASE,'BASE')
     old=read(LAB/'pair-03/plan.json')
     updated=plan.contract()
-    for group,name in [('mesh_backend','host.py'),('mesh_backend','transaction.py'),('controller','host.py')]:
+    for group,name in [('mesh_backend','host.py'),('mesh_backend','transaction.py'),('mesh_backend','geometry.py'),('controller','host.py')]:
         old['common'][group][name]=updated[group][name]
     require(old==plan.spec() and pin(HERE/'native-plan.json')==plan.digest(plan.encode(old)+b'\n'),'DRIFT')
     return {f.name:pin(f) for f in HERE.glob('*.py')}
@@ -95,14 +95,21 @@ def execute(mode,n):
     arm='B' if q else mode
     require(n.isdigit() and len(n)==2 and mode in ('V','Q','A','B'),'ARGS')
     root=LAB/(('views-' if visual else 'qual-' if q else 'run-')+n)
-    if mode!='B':
+    resuming=mode=='B' and n=='04'
+    if resuming:
+        from modeler_native.resume import check,ROOT
+        plan.prepare(root)
+        check(root)
+        # Only a reference to the actual closed A session. Never create a synthetic A trial.
+        save(root/'A/closed.json',dict(external='run-02/A/closed.json',sha256=pin(ROOT/'A/closed.json')))
+    elif mode!='B':
         plan.prepare(root)
     else:
         plan.verify(root)
     out=root/arm
     if not q:
         prior=read(NATIVE/'qualified.json')
-        require(prior['status']=='PASS' and prior['plan']==pin(root/'plan.json')
+        require(prior['status']=='PASS' and prior['plan']==pin((ROOT if resuming else root)/'plan.json')
                 and prior['plugin']==pin(HERE.parent/'modeler_mesh/modeler_mesh_plugin.py'),'UNQUALIFIED')
     plugin=HERE.parent/('modeler_mesh/modeler_mesh_plugin.py' if arm=='B' else 'modeler_lab/direct_plugin.py')
     for name in ('profile/2026/prefs','temp','workspace'):

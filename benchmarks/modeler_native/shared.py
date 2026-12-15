@@ -39,6 +39,9 @@ class Artist(cycle.Trial):
     def __init__(self,arm,folder,host,ask):
         from .compact import bounded
         super().__init__(arm,folder,host,bounded(ask,folder))
+        if arm=='B' and folder.parent.name=='run-04':
+            from .resume import restore
+            self.ask=restore(self,ask)
 
     def dispatch(self,name,args):
         if name==self.tools[0]['name'] and 'outline' in args.get('mesh',{}):

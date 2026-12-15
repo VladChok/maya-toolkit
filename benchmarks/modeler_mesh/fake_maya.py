@@ -352,6 +352,7 @@ def api_module(s):
                 size = math.sqrt(n.x*n.x + n.y*n.y + n.z*n.z)
                 store[(f, v)] = [f32(n.x/size), f32(n.y/size), f32(n.z/size)]
             self.m['normals'] = store
+            self.m['smooth'] = [False] * len(self.m['smooth'])
 
         def getPoints(self, space):
             s.step('getPoints')

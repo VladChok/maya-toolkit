@@ -30,7 +30,7 @@ UV_MIN_AREA = 1e-9
 UV_EPS = 1e-9
 NORMAL_UNIT_TOL = 1e-3
 NORMAL_MIN_DOT = 1e-3  # a face-vertex normal must point to the outer side of its own face
-SOFT_DOT = 1.0 - 1e-6  # equal face-vertex normals on both sides of an edge make it soft
+SOFT_DOT = 1.0 - 1e-14  # equal face-vertex normals on both sides of an edge make it soft
 
 
 class MeshError(Exception):

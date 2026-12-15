@@ -12,18 +12,48 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def seal(root):
+def split_packet(root,roots):
+    from modeler_lab.capture import frames
+    from modeler_lab.plan import verify
+    import secrets
+    verify(root)
+    order=['A','B']
+    secrets.SystemRandom().shuffle(order)
+    views=root/'blind/views'
+    views.mkdir(parents=True)
+    key={}
+    for label,arm in zip('XY',order):
+        folder=roots[arm]/arm
+        trial=read(folder/'trial.json')
+        final=trial['captures'][-1]
+        src=folder/f"view-{len(trial['captures'])}"
+        require(frames(src)==final['images'],'DRIFT')
+        dest=views/label
+        dest.mkdir()
+        for v in ('front','rear','side','three_quarter'):
+            for suffix in ('','_mask','_wire'):
+                name=v+suffix+'.png'
+                data=(src/name).read_bytes()
+                require(hashlib.sha256(data).hexdigest()==final['files'][name],'BLIND_HASH')
+                (dest/name).write_bytes(data)
+        key[label]=dict(arm=arm,trial_sha256=pin(folder/'trial.json'))
+    save(views.parent/'private-key.json',key)
+    save(views/'rubric.json',RUBRIC)
+    return views
+
+
+def seal(root,roots=None):
     blank=dict(art=dict.fromkeys(RUBRIC['art']),geometry=dict.fromkeys(RUBRIC['geometry']),
                notes='',gates=dict.fromkeys(RUBRIC['gates']))
     for arm in ('A','B'):
-        f=root/arm
+        f=(roots[arm] if roots else root)/arm
         require(pin(f/'Result.ma')==read(f/'export.json')['sha256'],'MISSING_EXPORT')
         check=dict(art=dict.fromkeys(RUBRIC['art'],0),geometry=dict.fromkeys(RUBRIC['geometry'],0),
                    notes='File-integrity check only',gates=dict.fromkeys(RUBRIC['gates'],False),
                    trial_sha256=pin(f/'trial.json'),manual_interventions=0)
-        summarize(root,arm,check)  # validate traces, never assign a human score
+        summarize(roots[arm] if roots else root,arm,check)  # validate traces, never assign a human score
     target=root/'blind'
-    folder=blind_packet(root,target)
+    folder=split_packet(root,roots) if roots else blind_packet(root,target)
     for label in ('X','Y'):
         for p in (folder/label).glob('*.png'):
             # Strip any embedded application identity or capture time.

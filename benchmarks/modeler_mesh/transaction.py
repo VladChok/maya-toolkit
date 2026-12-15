@@ -138,10 +138,11 @@ class MeshWork:
         ids = {frozenset(int(k) for k in fn.getEdgeVertices(e)): e for e in range(fn.numEdges)}
         if len(ids) != len(p['edges']) or any(frozenset((a, b)) not in ids for a, b, _ in p['edges']):
             fail('MAYA_EDGES')
-        fn.setEdgeSmoothings([ids[frozenset((a, b))] for a, b, _ in p['edges']], [s for _, _, s in p['edges']])
-        fn.cleanupEdgeSmoothing()
         fn.setFaceVertexNormals([om.MVector(*n) for n in p['normals']], p['normal_faces'], p['normal_vertices'],
                                 om.MSpace.kObject)
+        # Maya splits edges when face-vertex normals are set. Restore only coincident normals.
+        fn.setEdgeSmoothings([ids[frozenset((a, b))] for a, b, _ in p['edges']], [s for _, _, s in p['edges']])
+        fn.cleanupEdgeSmoothing()
         self.join(om)
         self.back = read(om, self.top, self.shape)
         self.deviation = compare(p, self.back)
