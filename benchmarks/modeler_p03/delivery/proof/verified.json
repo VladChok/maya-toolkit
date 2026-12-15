@@ -1,0 +1,37 @@
+{
+  "edit_undo_redo_restore_s": 0.00027319999935571104,
+  "build_s": 0.4018184000015026,
+  "save_and_reopen_checks_s": 0.7367853000032483,
+  "groups": [
+    "",
+    "Paving",
+    "Meadow",
+    "Paths",
+    "Coping",
+    "Arcades",
+    "Supports",
+    "Finial",
+    "Ruins",
+    "Banners",
+    "Greenery",
+    "Roots"
+  ],
+  "meshes": 232,
+  "materials": 46,
+  "triangles": 116456,
+  "vertices": 70416,
+  "scene": "FloatingArena.ma",
+  "cameras": [
+    "Hero",
+    "Plan",
+    "Elevation",
+    "Below",
+    "Reverse",
+    "Sector",
+    "Undercroft"
+  ],
+  "sha256": "7bfc56ff6950eefb06c414d3dc61ca4eafe95ebfcefe4d29f3e593b91e4fca29",
+  "fbx_sha256": "ef32220b0bc559bb9fbe5adb04f0e39aebb5871dc4ded4d995519030452e0021",
+  "fbx_roundtrip_m": 8.503655994241461e-07,
+  "fbx_seconds": 1.5934768000006443
+}

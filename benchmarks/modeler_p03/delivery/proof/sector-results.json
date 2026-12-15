@@ -1,0 +1,1049 @@
+[
+  {
+    "input_sha256": "3be0a18a5a8ac518f92183d713a3985fca6658c8a695eb70286b143026c490eb",
+    "label": "sector01",
+    "packets": 2,
+    "pins": {
+      "modeler_mesh/__init__.py": "e35b0d9e0567fa3ef7451788f72b3983080ba633b3c73675c4864fb2c407bd82",
+      "modeler_mesh/fake_maya.py": "a3c96f2f848a56c5e0cf2dd5184a4b4ed2306a957f6446f3ec62f50010076e9c",
+      "modeler_mesh/geometry.py": "375b4ebc92b4c55bfe3f6c95e5f006868320f77cb38120acd8b888c5e877f7f1",
+      "modeler_mesh/host.py": "f6f80899f7efb952715328d6f8a4a5d55bc53d5dac6d6aea765040cf39411acf",
+      "modeler_mesh/modeler_mesh_plugin.py": "7ec10053f833ad2834371eb3448ba31c8f0e60f3678a5961cafca3651d9b2be4",
+      "modeler_mesh/test_modeler_mesh.py": "3d3ecbaea17fd0aceabf3c0b4bb133c1d3dfb9ef2e9b1e8481d92f786109b577",
+      "modeler_mesh/transaction.py": "eaff5969ae30091568c8d0a292ddaba3a8c6842141f61d57c7e7f22d764c4512",
+      "modeler_p02/art_units.py": "ff883ea84d6a81b98d4e2f7515f0f0b868483f38316faa40b8ab88c65228dd59",
+      "modeler_p02/isolated.py": "0b7e7ccba4dbcd9fd8107cc2769580a96bca8bde6b12d49de73a804b3c4b8839",
+      "modeler_p02/lab_batch_plugin.py": "c28338b1fc2dfd3e5330e618dcba2b85759a3ed9210897fab358b86b83a5b606",
+      "modeler_p02/native_work.py": "89ea909ac455659c2a0de2435057c5f4b3376f70bf420668bac1418d0dccc706",
+      "modeler_p02/prepare.py": "bde85a5ef2d3e33cec70f950810aabd2c799e135065f541404be746003173698",
+      "modeler_p02/sdk.py": "3b75074850ceeae91cafe32018d84d5da19b19b70465693d1f6a54175b85c6d4",
+      "modeler_p03/sector_test.py": "dec20da64f558aaefa3a9797a9b4720009e9fb18342dbff4429081198183ea46"
+    },
+    "shells": 31,
+    "status": "PASS",
+    "totals": {
+      "A": {
+        "apply_ms": 96.302,
+        "export_ms": 8.166,
+        "reopen_ms": 99.301,
+        "undo_redo_ms": 152.523,
+        "wall_ms": 7826
+      },
+      "B": {
+        "apply_ms": 108.083,
+        "export_ms": 7.419,
+        "reopen_ms": 97.202,
+        "undo_redo_ms": 170.897,
+        "wall_ms": 7606
+      }
+    },
+    "triangles": 804,
+    "packets_detail": [
+      {
+        "A": {
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "2dd3dcc8488cd651f27790d8aa42a62053b2bbb4383e188e0a59064f20cc828e",
+          "native": "6dff446f900e67166f4f21b5c9dcfe5d81419b741dff72f5d18c128c1f7b4207",
+          "timing": {
+            "apply_ms": 42.39,
+            "execute_ms": 199.564,
+            "export_ms": 4.584,
+            "init_ms": 3012.641,
+            "open_ms": 12.778,
+            "plugin_ms": 17.869,
+            "redo_ms": [
+              30.775,
+              30.964
+            ],
+            "reopen_ms": 44.764,
+            "undo_ms": [
+              0.883,
+              0.876
+            ],
+            "undo_redo_ms": 63.498
+          },
+          "wall_ms": 4020,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "B": {
+          "apply_admission_ms": 21.504,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "1a7d275253c8b4c0c42205db652fe301942a27e92516081794282bbc0c07a4cc",
+          "native": "63297f91d927b6f02c0424f1514272671dd850ea638b5db9052af1a3cfdc56a1",
+          "preview_ms": 22.42,
+          "timing": {
+            "apply_ms": 49.217,
+            "execute_ms": 210.652,
+            "export_ms": 3.621,
+            "init_ms": 2763.167,
+            "open_ms": 11.502,
+            "plugin_ms": 18.332,
+            "redo_ms": [
+              34.538,
+              34.726
+            ],
+            "reopen_ms": 40.951,
+            "undo_ms": [
+              1.004,
+              0.926
+            ],
+            "undo_redo_ms": 71.194
+          },
+          "wall_ms": 3804,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "compare": {
+          "max_ab_point": 0.0,
+          "max_input_point_A": 2.9661426315108486e-08,
+          "max_input_point_B": 2.9661426315108486e-08,
+          "mesh_sha256": [
+            "d63304d4eb625d0b159f9a06a5c929fb809a9c52eb80f6f1ffadd057d44cf233",
+            "44e9a253efe5abc6b65c34304da71a3efcb062c76081f186a8e424e7cc4d8b53",
+            "50aa83136e340c9746a56b77e5b2d114396285ea52e5623a7ab1eba48bb04ab4",
+            "d9cfd3cdf0e4afa49a35796df6496f1106ebbe418ceec6b71928cf841f93f060",
+            "5f443962e935d918827983003d9c8c083e2307c36b1d63967d29832f1e9496d2",
+            "c2105277103ab89e20eedef19cbe30640328add11441728a8f3b3eb3c6cb229e",
+            "debc713e43c6d71b823837c1aa39f24eaf0e3de7ded433502a587868798a0f7c",
+            "4644172083f008f7bf568be48023d71b38130575973b84fe0868dcc0fd8693bc",
+            "359fe27ad6dfceb5ac5a9255ed6711ef47e093c7f400e853e8c30f044986ea8a",
+            "28aa3902b79d2eec9a455007f05d313441c11a0c14b87efce52c5cca5c53d809",
+            "7fc99b983d3a9088cdda182f15ab60f228e49098587d9b7faf2f982863167322",
+            "b6f3c3758fad1853ae55ca960a0f54e88e9aea6c9bbd4113ef24655576e72700",
+            "7292f74d41d374680d159471146260da6e584e87e02df5fe5930d7339526ca88",
+            "1c7f031d313cf6b82c2ec447abb505c05ce62d398316c49e03b3b6e9eafd2432",
+            "e5c3d6b1c297f168825043d2c8affaaf0953971a7ddb403784d080146e32ba11",
+            "5edef5926206e8b8e40541ed118e30bc09adf80c3f93510d5bc95a20849a5b86"
+          ],
+          "shells": 16,
+          "status": "MATCH",
+          "triangles": 368
+        },
+        "packet": 0
+      },
+      {
+        "A": {
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "07736d023bc0b46f517e172b7d7b9a38e1820ae68fd67315d2be24650e24fb0f",
+          "native": "af8f86a55f7be605604e4a838525e7d17b2bd80819b3033a5423efe045c6efe9",
+          "timing": {
+            "apply_ms": 53.912,
+            "execute_ms": 236.927,
+            "export_ms": 3.582,
+            "init_ms": 2848.657,
+            "open_ms": 11.856,
+            "plugin_ms": 18.881,
+            "redo_ms": [
+              44.784,
+              42.123
+            ],
+            "reopen_ms": 54.537,
+            "undo_ms": [
+              1.104,
+              1.014
+            ],
+            "undo_redo_ms": 89.025
+          },
+          "wall_ms": 3806,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "B": {
+          "apply_admission_ms": 30.369,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "ddb22c388bccd68c8b15bbcdbcb8c68958ecbf3162046335614cb1c94fb3781a",
+          "native": "19bd2a8c7c28ec708fb8978f0b19fe8c4e430137952f8886b66ce237f270d599",
+          "preview_ms": 35.147,
+          "timing": {
+            "apply_ms": 58.866,
+            "execute_ms": 291.181,
+            "export_ms": 3.798,
+            "init_ms": 2879.49,
+            "open_ms": 13.327,
+            "plugin_ms": 20.982,
+            "redo_ms": [
+              49.116,
+              48.434
+            ],
+            "reopen_ms": 56.251,
+            "undo_ms": [
+              0.986,
+              1.167
+            ],
+            "undo_redo_ms": 99.703
+          },
+          "wall_ms": 3802,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "compare": {
+          "max_ab_point": 0.0,
+          "max_input_point_A": 2.68015827309398e-08,
+          "max_input_point_B": 2.68015827309398e-08,
+          "mesh_sha256": [
+            "17f5853e5e1d17b5798251cd711d7ffc56102a175dd7109ca0dc5e59e487dfd4",
+            "030ff9389d50df4ee0799ee6a0f52d83679655c522f1f6c331ea85a26db36c48",
+            "e9042ba7b1351b56e9a40b597577817bda63d31fcf69d8c6d08a6874a0bf119d",
+            "aed599034576c278b2d6a5bba4e8a90d4d9454a1c12f398a07003b04c56800da",
+            "de38ff72fa149a5cca5d827d5bd8e7cd7c301f7a9a428aec222f828ed30eea4a",
+            "36a58d9a670a77fb08fb4d1f774366a3ea7aecc33372fdae751b5bbd566525c0",
+            "93c71e5629fb5e32eecf0c7b3b73a3529e04427e71f801bb317e2ffda25178a0",
+            "dd5b8bfc2ea4822b8e9a2e60ebc8b6f5808f6602a23639f9d8b1aea70a14aa8c",
+            "766727d7edc74114c9bd2fafbbb13d40865f4e36c014194231972db6f77346f0",
+            "b7128a2e4dcc5f91be4b2eec4635045fca60363c9e7bbdc76c2d0068f465d4e9",
+            "81e8f8b73ca2312df33bed9d60de567bbc16f03bc1a331763598cfb2d6493c14",
+            "d3c60fa6d3d1c1843b3cd6c2855ba78d0b34df88bf4e1f1cc35af437f2af5743",
+            "6ec42d3b99e7d829a363694275479d25e33d15af68e130b4317bcfbb2c9810a1",
+            "693fb76510e315badd2faa017bbc9375b081c41372eec89da9a18a5d28993e63",
+            "a7c109e1b4f3a8ba51a09780fb00d6064cb79294e8dbc6d767ba4cea20d0f67d"
+          ],
+          "shells": 15,
+          "status": "MATCH",
+          "triangles": 436
+        },
+        "packet": 1
+      }
+    ],
+    "preview_total_ms": 57.567,
+    "admission_total_ms": 51.873000000000005
+  },
+  {
+    "input_sha256": "76902af9414a7afbd399f19597066b5a7520f72592c6ad04749de83a28409577",
+    "label": "sector02",
+    "packets": 2,
+    "pins": {
+      "modeler_mesh/__init__.py": "e35b0d9e0567fa3ef7451788f72b3983080ba633b3c73675c4864fb2c407bd82",
+      "modeler_mesh/fake_maya.py": "a3c96f2f848a56c5e0cf2dd5184a4b4ed2306a957f6446f3ec62f50010076e9c",
+      "modeler_mesh/geometry.py": "375b4ebc92b4c55bfe3f6c95e5f006868320f77cb38120acd8b888c5e877f7f1",
+      "modeler_mesh/host.py": "f6f80899f7efb952715328d6f8a4a5d55bc53d5dac6d6aea765040cf39411acf",
+      "modeler_mesh/modeler_mesh_plugin.py": "7ec10053f833ad2834371eb3448ba31c8f0e60f3678a5961cafca3651d9b2be4",
+      "modeler_mesh/test_modeler_mesh.py": "3d3ecbaea17fd0aceabf3c0b4bb133c1d3dfb9ef2e9b1e8481d92f786109b577",
+      "modeler_mesh/transaction.py": "eaff5969ae30091568c8d0a292ddaba3a8c6842141f61d57c7e7f22d764c4512",
+      "modeler_p02/art_units.py": "ff883ea84d6a81b98d4e2f7515f0f0b868483f38316faa40b8ab88c65228dd59",
+      "modeler_p02/isolated.py": "0b7e7ccba4dbcd9fd8107cc2769580a96bca8bde6b12d49de73a804b3c4b8839",
+      "modeler_p02/lab_batch_plugin.py": "c28338b1fc2dfd3e5330e618dcba2b85759a3ed9210897fab358b86b83a5b606",
+      "modeler_p02/native_work.py": "89ea909ac455659c2a0de2435057c5f4b3376f70bf420668bac1418d0dccc706",
+      "modeler_p02/prepare.py": "bde85a5ef2d3e33cec70f950810aabd2c799e135065f541404be746003173698",
+      "modeler_p02/sdk.py": "3b75074850ceeae91cafe32018d84d5da19b19b70465693d1f6a54175b85c6d4",
+      "modeler_p03/sector_test.py": "dec20da64f558aaefa3a9797a9b4720009e9fb18342dbff4429081198183ea46"
+    },
+    "shells": 31,
+    "status": "PASS",
+    "totals": {
+      "A": {
+        "apply_ms": 100.562,
+        "export_ms": 7.85,
+        "reopen_ms": 97.212,
+        "undo_redo_ms": 157.398,
+        "wall_ms": 8025
+      },
+      "B": {
+        "apply_ms": 103.705,
+        "export_ms": 8.017,
+        "reopen_ms": 97.546,
+        "undo_redo_ms": 169.744,
+        "wall_ms": 7628
+      }
+    },
+    "triangles": 804,
+    "packets_detail": [
+      {
+        "A": {
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "4439e38bf40c81f6616c395d4551eb95315c83bed009d44e25a9ee3b43c39cda",
+          "native": "ec890f0d1d8cfc9ae80bb6053d2cbc56cf3db6e79119c223e1646af9e20936ef",
+          "timing": {
+            "apply_ms": 45.042,
+            "execute_ms": 184.363,
+            "export_ms": 4.021,
+            "init_ms": 2813.162,
+            "open_ms": 12.654,
+            "plugin_ms": 19.778,
+            "redo_ms": [
+              31.158,
+              32.007
+            ],
+            "reopen_ms": 43.217,
+            "undo_ms": [
+              1.658,
+              0.942
+            ],
+            "undo_redo_ms": 65.765
+          },
+          "wall_ms": 3820,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "B": {
+          "apply_admission_ms": 21.491,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "20509fa88f18ac2e8907cee919149ef87653a1ccf9ebb3b77c40a30cd651019d",
+          "native": "3a8a502de84baf1f7c6c665dc330925b9067091e71bb4c486008069888dbf70e",
+          "preview_ms": 22.517,
+          "timing": {
+            "apply_ms": 47.278,
+            "execute_ms": 217.267,
+            "export_ms": 4.061,
+            "init_ms": 2863.209,
+            "open_ms": 13.77,
+            "plugin_ms": 19.112,
+            "redo_ms": [
+              35.435,
+              37.118
+            ],
+            "reopen_ms": 45.026,
+            "undo_ms": [
+              1.107,
+              1.225
+            ],
+            "undo_redo_ms": 74.885
+          },
+          "wall_ms": 3812,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "compare": {
+          "max_ab_point": 0.0,
+          "max_input_point_A": 2.9661426315108486e-08,
+          "max_input_point_B": 2.9661426315108486e-08,
+          "mesh_sha256": [
+            "d63304d4eb625d0b159f9a06a5c929fb809a9c52eb80f6f1ffadd057d44cf233",
+            "44e9a253efe5abc6b65c34304da71a3efcb062c76081f186a8e424e7cc4d8b53",
+            "50aa83136e340c9746a56b77e5b2d114396285ea52e5623a7ab1eba48bb04ab4",
+            "d9cfd3cdf0e4afa49a35796df6496f1106ebbe418ceec6b71928cf841f93f060",
+            "5f443962e935d918827983003d9c8c083e2307c36b1d63967d29832f1e9496d2",
+            "c2105277103ab89e20eedef19cbe30640328add11441728a8f3b3eb3c6cb229e",
+            "debc713e43c6d71b823837c1aa39f24eaf0e3de7ded433502a587868798a0f7c",
+            "4644172083f008f7bf568be48023d71b38130575973b84fe0868dcc0fd8693bc",
+            "359fe27ad6dfceb5ac5a9255ed6711ef47e093c7f400e853e8c30f044986ea8a",
+            "28aa3902b79d2eec9a455007f05d313441c11a0c14b87efce52c5cca5c53d809",
+            "7fc99b983d3a9088cdda182f15ab60f228e49098587d9b7faf2f982863167322",
+            "b6f3c3758fad1853ae55ca960a0f54e88e9aea6c9bbd4113ef24655576e72700",
+            "7292f74d41d374680d159471146260da6e584e87e02df5fe5930d7339526ca88",
+            "1c7f031d313cf6b82c2ec447abb505c05ce62d398316c49e03b3b6e9eafd2432",
+            "e5c3d6b1c297f168825043d2c8affaaf0953971a7ddb403784d080146e32ba11",
+            "5edef5926206e8b8e40541ed118e30bc09adf80c3f93510d5bc95a20849a5b86"
+          ],
+          "shells": 16,
+          "status": "MATCH",
+          "triangles": 368
+        },
+        "packet": 0
+      },
+      {
+        "A": {
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "dc8dd3e11aa722d87b4fe28bc3ff23b99f5731126e9d9b7bc90912bb3d0bb915",
+          "native": "ab2692815231643ed85be9d2e8e649b8cc773ba8930c1f8463548f386cdde09e",
+          "timing": {
+            "apply_ms": 55.52,
+            "execute_ms": 242.692,
+            "export_ms": 3.829,
+            "init_ms": 3117.674,
+            "open_ms": 11.757,
+            "plugin_ms": 19.742,
+            "redo_ms": [
+              42.914,
+              46.332
+            ],
+            "reopen_ms": 53.995,
+            "undo_ms": [
+              0.981,
+              1.406
+            ],
+            "undo_redo_ms": 91.633
+          },
+          "wall_ms": 4205,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "B": {
+          "apply_admission_ms": 30.398,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "50bcaea639af4c7ec984b3220fbf2fae5acfd46e10381db1acaf5106bc7e7a92",
+          "native": "345788a4a48b6d46bf0ed148768f42b869d434d939365fd20affbefa8a231f90",
+          "preview_ms": 31.128,
+          "timing": {
+            "apply_ms": 56.427,
+            "execute_ms": 274.445,
+            "export_ms": 3.956,
+            "init_ms": 2877.532,
+            "open_ms": 11.705,
+            "plugin_ms": 18.632,
+            "redo_ms": [
+              46.11,
+              46.946
+            ],
+            "reopen_ms": 52.52,
+            "undo_ms": [
+              0.934,
+              0.869
+            ],
+            "undo_redo_ms": 94.859
+          },
+          "wall_ms": 3816,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "compare": {
+          "max_ab_point": 0.0,
+          "max_input_point_A": 2.68015827309398e-08,
+          "max_input_point_B": 2.68015827309398e-08,
+          "mesh_sha256": [
+            "17f5853e5e1d17b5798251cd711d7ffc56102a175dd7109ca0dc5e59e487dfd4",
+            "030ff9389d50df4ee0799ee6a0f52d83679655c522f1f6c331ea85a26db36c48",
+            "e9042ba7b1351b56e9a40b597577817bda63d31fcf69d8c6d08a6874a0bf119d",
+            "aed599034576c278b2d6a5bba4e8a90d4d9454a1c12f398a07003b04c56800da",
+            "de38ff72fa149a5cca5d827d5bd8e7cd7c301f7a9a428aec222f828ed30eea4a",
+            "36a58d9a670a77fb08fb4d1f774366a3ea7aecc33372fdae751b5bbd566525c0",
+            "93c71e5629fb5e32eecf0c7b3b73a3529e04427e71f801bb317e2ffda25178a0",
+            "dd5b8bfc2ea4822b8e9a2e60ebc8b6f5808f6602a23639f9d8b1aea70a14aa8c",
+            "116693a19ebe40f7b6c4c38c3a2799618e160aaabbcc5cf8da3c49fefb89de3d",
+            "564094de8bf473053e62127398ebe302ef1f2e2ae50786dc2d01f82214d5f02b",
+            "81e8f8b73ca2312df33bed9d60de567bbc16f03bc1a331763598cfb2d6493c14",
+            "d3c60fa6d3d1c1843b3cd6c2855ba78d0b34df88bf4e1f1cc35af437f2af5743",
+            "6ec42d3b99e7d829a363694275479d25e33d15af68e130b4317bcfbb2c9810a1",
+            "693fb76510e315badd2faa017bbc9375b081c41372eec89da9a18a5d28993e63",
+            "a7c109e1b4f3a8ba51a09780fb00d6064cb79294e8dbc6d767ba4cea20d0f67d"
+          ],
+          "shells": 15,
+          "status": "MATCH",
+          "triangles": 436
+        },
+        "packet": 1
+      }
+    ],
+    "preview_total_ms": 53.644999999999996,
+    "admission_total_ms": 51.888999999999996
+  },
+  {
+    "input_sha256": "76902af9414a7afbd399f19597066b5a7520f72592c6ad04749de83a28409577",
+    "label": "sector03",
+    "packets": 2,
+    "pins": {
+      "modeler_mesh/__init__.py": "e35b0d9e0567fa3ef7451788f72b3983080ba633b3c73675c4864fb2c407bd82",
+      "modeler_mesh/fake_maya.py": "a3c96f2f848a56c5e0cf2dd5184a4b4ed2306a957f6446f3ec62f50010076e9c",
+      "modeler_mesh/geometry.py": "375b4ebc92b4c55bfe3f6c95e5f006868320f77cb38120acd8b888c5e877f7f1",
+      "modeler_mesh/host.py": "f6f80899f7efb952715328d6f8a4a5d55bc53d5dac6d6aea765040cf39411acf",
+      "modeler_mesh/modeler_mesh_plugin.py": "7ec10053f833ad2834371eb3448ba31c8f0e60f3678a5961cafca3651d9b2be4",
+      "modeler_mesh/test_modeler_mesh.py": "3d3ecbaea17fd0aceabf3c0b4bb133c1d3dfb9ef2e9b1e8481d92f786109b577",
+      "modeler_mesh/transaction.py": "eaff5969ae30091568c8d0a292ddaba3a8c6842141f61d57c7e7f22d764c4512",
+      "modeler_p02/art_units.py": "ff883ea84d6a81b98d4e2f7515f0f0b868483f38316faa40b8ab88c65228dd59",
+      "modeler_p02/isolated.py": "0b7e7ccba4dbcd9fd8107cc2769580a96bca8bde6b12d49de73a804b3c4b8839",
+      "modeler_p02/lab_batch_plugin.py": "c28338b1fc2dfd3e5330e618dcba2b85759a3ed9210897fab358b86b83a5b606",
+      "modeler_p02/native_work.py": "89ea909ac455659c2a0de2435057c5f4b3376f70bf420668bac1418d0dccc706",
+      "modeler_p02/prepare.py": "bde85a5ef2d3e33cec70f950810aabd2c799e135065f541404be746003173698",
+      "modeler_p02/sdk.py": "3b75074850ceeae91cafe32018d84d5da19b19b70465693d1f6a54175b85c6d4",
+      "modeler_p03/sector_test.py": "e7cb42abc0b1ce4ee29566c634d4ea450e8ba2455eef483fe5cde9422d17a912"
+    },
+    "shells": 31,
+    "status": "PASS",
+    "totals": {
+      "A": {
+        "apply_ms": 94.726,
+        "export_ms": 7.098,
+        "reopen_ms": 94.974,
+        "undo_redo_ms": 148.976,
+        "wall_ms": 7240
+      },
+      "B": {
+        "apply_ms": 99.868,
+        "export_ms": 7.366,
+        "reopen_ms": 94.42,
+        "undo_redo_ms": 163.26,
+        "wall_ms": 7254
+      }
+    },
+    "triangles": 804,
+    "packets_detail": [
+      {
+        "A": {
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "0e832ea2d785ff68caed8e949d5f05d2116d4d5ad5f91aebe6d1e7807812dfc6",
+          "native": "b25b0c6824fd09b78f0913b0a40f9565f5f904108035ef5ae78fdb3a141debfe",
+          "timing": {
+            "apply_ms": 41.155,
+            "execute_ms": 169.492,
+            "export_ms": 3.533,
+            "init_ms": 2703.739,
+            "open_ms": 11.46,
+            "plugin_ms": 18.213,
+            "redo_ms": [
+              30.563,
+              31.522
+            ],
+            "reopen_ms": 41.664,
+            "undo_ms": [
+              0.888,
+              0.901
+            ],
+            "undo_redo_ms": 63.874
+          },
+          "wall_ms": 3439,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reopen_deltas": {
+            "10": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "11": {
+              "points": {
+                "max_abs": 9.313225746154785e-10,
+                "rounded_changes": 0
+              }
+            },
+            "9": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            }
+          },
+          "reopen_digest": "6e5f28b187cfb7b1f7e40bc01a4e669725e320928106ee9ec713d908834889c4"
+        },
+        "B": {
+          "apply_admission_ms": 21.145,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "97343b1dc5b3662f06adee325433f6d70572f45ab1e56a1f850c8052eb3da1d8",
+          "native": "6514d556d4deaafa0dd2da6836810bbef8f102487ef42aa9607b4c677de5f655",
+          "preview_ms": 22.198,
+          "timing": {
+            "apply_ms": 44.256,
+            "execute_ms": 202.969,
+            "export_ms": 3.801,
+            "init_ms": 2710.167,
+            "open_ms": 11.721,
+            "plugin_ms": 18.241,
+            "redo_ms": [
+              34.175,
+              33.556
+            ],
+            "reopen_ms": 41.149,
+            "undo_ms": [
+              0.935,
+              0.892
+            ],
+            "undo_redo_ms": 69.558
+          },
+          "wall_ms": 3435,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reopen_deltas": {
+            "10": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "11": {
+              "points": {
+                "max_abs": 9.313225746154785e-10,
+                "rounded_changes": 0
+              }
+            },
+            "9": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            }
+          },
+          "reopen_digest": "6e5f28b187cfb7b1f7e40bc01a4e669725e320928106ee9ec713d908834889c4"
+        },
+        "compare": {
+          "max_ab_point": 0.0,
+          "max_input_point_A": 2.9661426315108486e-08,
+          "max_input_point_B": 2.9661426315108486e-08,
+          "mesh_sha256": [
+            "d63304d4eb625d0b159f9a06a5c929fb809a9c52eb80f6f1ffadd057d44cf233",
+            "44e9a253efe5abc6b65c34304da71a3efcb062c76081f186a8e424e7cc4d8b53",
+            "50aa83136e340c9746a56b77e5b2d114396285ea52e5623a7ab1eba48bb04ab4",
+            "d9cfd3cdf0e4afa49a35796df6496f1106ebbe418ceec6b71928cf841f93f060",
+            "5f443962e935d918827983003d9c8c083e2307c36b1d63967d29832f1e9496d2",
+            "c2105277103ab89e20eedef19cbe30640328add11441728a8f3b3eb3c6cb229e",
+            "debc713e43c6d71b823837c1aa39f24eaf0e3de7ded433502a587868798a0f7c",
+            "4644172083f008f7bf568be48023d71b38130575973b84fe0868dcc0fd8693bc",
+            "359fe27ad6dfceb5ac5a9255ed6711ef47e093c7f400e853e8c30f044986ea8a",
+            "28aa3902b79d2eec9a455007f05d313441c11a0c14b87efce52c5cca5c53d809",
+            "7fc99b983d3a9088cdda182f15ab60f228e49098587d9b7faf2f982863167322",
+            "b6f3c3758fad1853ae55ca960a0f54e88e9aea6c9bbd4113ef24655576e72700",
+            "7292f74d41d374680d159471146260da6e584e87e02df5fe5930d7339526ca88",
+            "1c7f031d313cf6b82c2ec447abb505c05ce62d398316c49e03b3b6e9eafd2432",
+            "e5c3d6b1c297f168825043d2c8affaaf0953971a7ddb403784d080146e32ba11",
+            "5edef5926206e8b8e40541ed118e30bc09adf80c3f93510d5bc95a20849a5b86"
+          ],
+          "reopen_digest": "6e5f28b187cfb7b1f7e40bc01a4e669725e320928106ee9ec713d908834889c4",
+          "shells": 16,
+          "status": "MATCH",
+          "triangles": 368
+        },
+        "packet": 0
+      },
+      {
+        "A": {
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "fb3853f7eab83569b212ea7c13b72d777bf551065998cdb09946d8112a50d058",
+          "native": "8b4ee8569ab97275edb4248aff196b5bdba4341395cdca09bf4e5942a799abf2",
+          "timing": {
+            "apply_ms": 53.571,
+            "execute_ms": 225.345,
+            "export_ms": 3.565,
+            "init_ms": 2718.037,
+            "open_ms": 11.756,
+            "plugin_ms": 18.181,
+            "redo_ms": [
+              41.899,
+              41.485
+            ],
+            "reopen_ms": 53.31,
+            "undo_ms": [
+              0.908,
+              0.81
+            ],
+            "undo_redo_ms": 85.102
+          },
+          "wall_ms": 3801,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reopen_deltas": {
+            "10": {
+              "points": {
+                "max_abs": 7.275957614183426e-12,
+                "rounded_changes": 0
+              }
+            },
+            "12": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "13": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              },
+              "u": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "14": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              },
+              "u": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "5": {
+              "u": {
+                "max_abs": 9.313225746154785e-10,
+                "rounded_changes": 0
+              }
+            },
+            "6": {
+              "u": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 1
+              }
+            }
+          },
+          "reopen_digest": "f104dc55bc31947a227182af07aceb05a528bf1c0a7dc99f80532be8bc896015"
+        },
+        "B": {
+          "apply_admission_ms": 29.038,
+          "depths": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "export": "955cfbf41e40f26e0409dcbd2cf821d8b11acbd943e7c10f581a873875260df6",
+          "native": "ea5fee7706d9fd1d6983215771af013a0f6359662cfbbbc650fc9731186a547c",
+          "preview_ms": 29.24,
+          "timing": {
+            "apply_ms": 55.612,
+            "execute_ms": 272.351,
+            "export_ms": 3.565,
+            "init_ms": 2731.434,
+            "open_ms": 11.985,
+            "plugin_ms": 18.134,
+            "redo_ms": [
+              46.209,
+              45.668
+            ],
+            "reopen_ms": 53.271,
+            "undo_ms": [
+              0.9,
+              0.925
+            ],
+            "undo_redo_ms": 93.702
+          },
+          "wall_ms": 3819,
+          "reopen_max_point": 7.450580596923828e-09,
+          "reopen_mesh_equal": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "reopen_deltas": {
+            "10": {
+              "points": {
+                "max_abs": 7.275957614183426e-12,
+                "rounded_changes": 0
+              }
+            },
+            "12": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "13": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              },
+              "u": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "14": {
+              "points": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              },
+              "u": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 0
+              }
+            },
+            "5": {
+              "u": {
+                "max_abs": 9.313225746154785e-10,
+                "rounded_changes": 0
+              }
+            },
+            "6": {
+              "u": {
+                "max_abs": 7.450580596923828e-09,
+                "rounded_changes": 1
+              }
+            }
+          },
+          "reopen_digest": "f104dc55bc31947a227182af07aceb05a528bf1c0a7dc99f80532be8bc896015"
+        },
+        "compare": {
+          "max_ab_point": 0.0,
+          "max_input_point_A": 2.68015827309398e-08,
+          "max_input_point_B": 2.68015827309398e-08,
+          "mesh_sha256": [
+            "17f5853e5e1d17b5798251cd711d7ffc56102a175dd7109ca0dc5e59e487dfd4",
+            "030ff9389d50df4ee0799ee6a0f52d83679655c522f1f6c331ea85a26db36c48",
+            "e9042ba7b1351b56e9a40b597577817bda63d31fcf69d8c6d08a6874a0bf119d",
+            "aed599034576c278b2d6a5bba4e8a90d4d9454a1c12f398a07003b04c56800da",
+            "de38ff72fa149a5cca5d827d5bd8e7cd7c301f7a9a428aec222f828ed30eea4a",
+            "36a58d9a670a77fb08fb4d1f774366a3ea7aecc33372fdae751b5bbd566525c0",
+            "93c71e5629fb5e32eecf0c7b3b73a3529e04427e71f801bb317e2ffda25178a0",
+            "dd5b8bfc2ea4822b8e9a2e60ebc8b6f5808f6602a23639f9d8b1aea70a14aa8c",
+            "116693a19ebe40f7b6c4c38c3a2799618e160aaabbcc5cf8da3c49fefb89de3d",
+            "564094de8bf473053e62127398ebe302ef1f2e2ae50786dc2d01f82214d5f02b",
+            "81e8f8b73ca2312df33bed9d60de567bbc16f03bc1a331763598cfb2d6493c14",
+            "d3c60fa6d3d1c1843b3cd6c2855ba78d0b34df88bf4e1f1cc35af437f2af5743",
+            "6ec42d3b99e7d829a363694275479d25e33d15af68e130b4317bcfbb2c9810a1",
+            "693fb76510e315badd2faa017bbc9375b081c41372eec89da9a18a5d28993e63",
+            "a7c109e1b4f3a8ba51a09780fb00d6064cb79294e8dbc6d767ba4cea20d0f67d"
+          ],
+          "reopen_digest": "f104dc55bc31947a227182af07aceb05a528bf1c0a7dc99f80532be8bc896015",
+          "shells": 15,
+          "status": "MATCH",
+          "triangles": 436
+        },
+        "packet": 1
+      }
+    ],
+    "preview_total_ms": 51.438,
+    "admission_total_ms": 50.183
+  }
+]
