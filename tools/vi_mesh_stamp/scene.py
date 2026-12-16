@@ -8,7 +8,7 @@ from uuid import uuid4
 from maya import cmds
 from maya.api import OpenMaya as om
 
-from .geometry import AXES, frame, matrix, oriented_box, principal_axes
+from .geometry import AXES, frame, matrix, oriented_box, principal_axes, slot_uvs
 
 
 def dag(name):
@@ -45,7 +45,15 @@ def set_matrix(node, m):
     cmds.xform(node, worldSpace=True, matrix=m)
 
 
-def create(preset, placement):
+def next_uv_slot():
+    # Scene-owned slots survive save/reopen and follow native Undo and Redo.
+    attrs = cmds.ls("*.viStampUvSlot", long=True, recursive=True) or []
+    used = {cmds.getAttr(attr) for attr in attrs}
+    return next(i for i in range(len(used) + 1) if i not in used)
+
+
+def create(preset, placement, pack_uvs=True):
+    slot = next_uv_slot() if pack_uvs else None
     node = cmds.createNode("transform", name="viStamp#", skipSelect=True)
     node = cmds.ls(node, long=True)[0]
     # The undoable transform owns the complete mesh, including its UV and edge data.
@@ -57,7 +65,8 @@ def create(preset, placement):
         [v for face in preset.faces for v in face],
         parent=dag(node).node(),
     )
-    u, v = zip(*preset.uvs)
+    uvs = slot_uvs(preset.uvs, slot) if slot is not None else preset.uvs
+    u, v = zip(*uvs)
     mesh.setUVs(u, v)
     mesh.assignUVs(counts, [i for face in preset.uv_faces for i in face])
     mesh.setEdgeSmoothings(
@@ -68,6 +77,8 @@ def create(preset, placement):
     mesh.updateSurface()
     full_shape = mesh.fullPathName()
     cmds.addAttr(node, longName="viMeshStampP02", attributeType="bool", defaultValue=True)
+    if slot is not None:
+        cmds.addAttr(node, longName="viStampUvSlot", attributeType="long", defaultValue=slot, hidden=True)
     cmds.sets(full_shape, edit=True, forceElement="initialShadingGroup")
     set_matrix(node, placement)
     return node
@@ -172,7 +183,7 @@ class Last:
 
 def stamp(preset, settings, placement):
     with edit():
-        node = create(preset, placement.matrix(preset, settings))
+        node = create(preset, placement.matrix(preset, settings), settings.pack_uvs)
     return Last(cmds.ls(node, uuid=True)[0], preset, placement)
 
 
@@ -203,6 +214,6 @@ def replace(preset, settings, pivot=False, axis="Auto", flip=False):
         center = xyz(om.MFnTransform(dag(node)).rotatePivot(om.MSpace.kWorld))
     placement = Placement(axes, center, fit, pivot)
     with edit():
-        new = create(preset, placement.matrix(preset, settings))
+        new = create(preset, placement.matrix(preset, settings), settings.pack_uvs)
         cmds.setAttr(attr, False)
     return Last(cmds.ls(new, uuid=True)[0], preset, placement)

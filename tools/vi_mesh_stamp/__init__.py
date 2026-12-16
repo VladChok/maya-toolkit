@@ -6,7 +6,7 @@ __all__ = ["LIBRARY", "presets", "show", "tri_count"]
 
 
 def show():
-    """Open the artist palette with the twelve original P01 presets."""
+    """Open the artist palette with the original shapes and optional extras."""
     from .panel import open_panel
 
-    return open_panel(presets())
+    return open_panel(presets(include_extras=True))

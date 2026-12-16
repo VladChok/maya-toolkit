@@ -18,9 +18,10 @@ from tools.vi_mesh_stamp.geometry import (
     matrix,
     oriented_box,
     principal_axes,
+    slot_uvs,
     transform,
 )
-from tools.vi_mesh_stamp.library import LIBRARY, make_preset, presets
+from tools.vi_mesh_stamp.library import EXTRAS, LIBRARY, make_preset, presets
 from tools.vi_mesh_stamp.qa.fixtures import SCENES, ascii_scene, contents
 
 
@@ -51,17 +52,65 @@ class GeometryTests(unittest.TestCase):
                 with self.subTest(key=key):
                     label, make, angle = baseline.LIBRARY[key]
                     points, faces = make()
-                    self.assertEqual(
-                        (label, tuple(points), tuple(faces)), (preset.label, preset.points, preset.faces)
-                    )
+                    self.assertEqual(LIBRARY[key][1](), (points, faces))
+                    self.assertEqual(label, preset.label)
+                    self.assertEqual(tuple(points), preset.points[:len(points)])
+                    sides = [f for f in faces if len(f) <= 4 and any(points[i][2] for i in f)]
+                    self.assertEqual(sides, [f for f in preset.faces if len(f) == 4])
                     self.assertEqual(LIBRARY[key][2], angle)
                     self.assertEqual(min(p[2] for p in preset.points), 0)
-                    for face in preset.uv_faces:
-                        coords = [preset.uvs[i] for i in face]
-                        self.assertTrue(all(0 <= v <= 1 for xy in coords for v in xy))
-                        self.assertGreater(
-                            sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(coords, coords[1:] + coords[:1])), 0
-                        )
+
+    def test_single_uv_shell_and_open_contact_rims(self):
+        library = presets(include_extras=True)
+        self.assertEqual(len(library), len(LIBRARY) + len(EXTRAS))
+        for preset in library:
+            with self.subTest(shape=preset.label):
+                self.assertEqual(preset.faces, preset.uv_faces)
+                self.assertEqual(len(preset.points), len(preset.uvs))
+                self.assertTrue(all(0 < v < 1 for uv in preset.uvs for v in uv))
+                directed = set()
+                for face in preset.faces:
+                    self.assertIn(len(face), (3, 4))
+                    self.assertTrue(any(preset.points[i][2] > 0 for i in face))
+                    for index, b in enumerate(face):
+                        a, c = face[index - 1], face[(index + 1) % len(face)]
+                        self.assertNotIn((a, b), directed)
+                        directed.add((a, b))
+                        x, y = preset.uvs[a]
+                        u, v = preset.uvs[b]
+                        s, t = preset.uvs[c]
+                        self.assertGreater((u-x)*(t-v) - (v-y)*(s-u), 1e-8)
+                rim = [(a, b) for a, b in directed if (b, a) not in directed]
+                base = [i for i, p in enumerate(preset.points) if p[2] == 0]
+                self.assertCountEqual([a for a, b in rim], base)
+                self.assertCountEqual([b for a, b in rim], base)
+                connected = {0}
+                while True:
+                    extended = connected | {b for a, b in directed if a in connected}
+                    if extended == connected:
+                        break
+                    connected = extended
+                self.assertEqual(connected, set(range(len(preset.uvs))))
+
+    def test_hex_button_centre_and_concentric_rings(self):
+        mesh = make_preset("Button_6")
+        self.assertEqual(mesh.uvs[-1], (0.5, 0.5))
+        self.assertEqual(mesh.points[-1], (0, 0, .22))
+        self.assertEqual([f for f in mesh.faces if len(f) == 3],
+                         [(12 + i, 12 + (i + 1) % 6, 18) for i in range(6)])
+        previous = 1
+        for start in (0, 6, 12):
+            radii = [math.dist(uv, mesh.uvs[-1]) for uv in mesh.uvs[start:start + 6]]
+            self.assertAlmostEqual(min(radii), max(radii))
+            self.assertLess(max(radii), previous)
+            previous = min(radii)
+
+    def test_uv_packing_across_rows_and_tiles(self):
+        mesh = make_preset("Button_6")
+        for slot, col, row in ((0, 0, 0), (1, 1, 0), (12, 0, 1), (143, 11, 11),
+                               (144, 12, 0), (1440, 0, 12)):
+            for u, v in slot_uvs(mesh.uvs, slot):
+                self.assertTrue(col < u * 12 < col + 1 and row < v * 12 < row + 1)
 
     def test_scene_bytes(self):
         cases = contents()

@@ -1,4 +1,4 @@
-"""Procedural mesh recipes from VI Mesh Stamp P01. Local +Z points outward."""
+"""P01 source recipes and open-backed, single-shell stamps. Local +Z points outward."""
 
 import math
 from functools import lru_cache
@@ -126,45 +126,98 @@ LIBRARY = {
 }
 
 
+def diamond():
+    base = [(0, -.56), (.38, 0), (0, .56), (-.38, 0)]
+    top = [(x * .75, y * .75) for x, y in base]
+    return solid([(base, 0), (base, .08), (top, .16)])
+
+
+def stud():
+    return solid([(regular(8, radius, radius), z)
+                  for radius, z in ((.4, 0), (.4, .08), (.30, .24), (.15, .32))])
+
+
+EXTRAS = {
+    "Button_12": ("Button 12", lambda: button(12), 75),
+    "Diamond": ("Diamond", diamond, 50),
+    "Stud": ("Stud", stud, 75),
+    "Bar": ("Bar", lambda: plate(1, .28, .11), 50),
+}
+
+
 def tri_count(faces):
     return sum(len(f) - 2 for f in faces)
 
 
-@lru_cache(maxsize=1)
-def presets():
-    return tuple(make_preset(key) for key in LIBRARY)
+@lru_cache(maxsize=2)
+def presets(include_extras=False):
+    keys = (*LIBRARY, *EXTRAS) if include_extras else LIBRARY
+    return tuple(make_preset(key) for key in keys)
+
+
+def unfold(points, width, rectangular, hollow):
+    """Unroll the walls away from the front, sharing one UV per mesh vertex.
+
+    Each layer has the same ordered corners. Frames interleave outer and
+    inner contours, so the inside wall unfolds towards the hole.
+    """
+    uv = [None] * len(points)
+    for i in reversed(range(len(points))):
+        x, y, z = points[i]
+        above = i + width
+        if above >= len(points):
+            uv[i] = x, y
+            continue
+        a, b, height = points[above]
+        u, v = uv[above]
+        if rectangular:
+            direction = -1 if hollow and i % width >= width // 2 else 1
+            du = math.hypot(x - a, height - z)
+            dv = math.hypot(y - b, height - z)
+            uv[i] = u + direction * math.copysign(du, x), v + direction * math.copysign(dv, y)
+        else:
+            scale = math.dist(points[i], points[above]) / math.hypot(x, y)
+            uv[i] = u + x * scale, v + y * scale
+    return uv
+
+
+def stamp_surface(key, points, faces):
+    width = sum(p[2] == 0 for p in points)
+    hollow = key.startswith("Buckle_")
+    rectangular = hollow or key.startswith("Plate_") or key in ("Block", "Tongue", "Bar")
+    uv = unfold(points, width, rectangular, hollow)
+    surface = []
+    for face in faces:
+        if all(points[i][2] == 0 for i in face):
+            continue
+        if len(face) <= 4:
+            surface.append(face)
+            continue
+        # The only remaining n-gon is a convex, centred front cap.
+        centre = len(points)
+        points.append((0.0, 0.0, points[face[0]][2]))
+        uv.append((0.0, 0.0))
+        surface.extend((a, b, centre) for a, b in zip(face, face[1:] + face[:1]))
+    extent = max(abs(value) for pair in uv for value in pair)
+    scale = 0.47 / extent
+    return surface, tuple((0.5 + u * scale, 0.5 + v * scale) for u, v in uv)
 
 
 def make_preset(key):
-    label, recipe, smoothing_angle = LIBRARY[key]
+    label, recipe, smoothing_angle = LIBRARY[key] if key in LIBRARY else EXTRAS[key]
     points, faces = recipe()
+    faces, uv_coords = stamp_surface(key, points, faces)
     threshold = math.cos(math.radians(smoothing_angle))
     adjacent = {}
     smooth = set()
-    uv_coords, uv_faces = [], []
-    grid = math.ceil(math.sqrt(len(faces)))
-    for index, face in enumerate(faces):
+    for face in faces:
         a, b, c = (points[i] for i in face[:3])
         u = unit(tuple(x - y for x, y in zip(b, a)))
         n = unit(cross(u, tuple(x - y for x, y in zip(c, a))))
-        v = cross(n, u)
         for i, j in zip(face, face[1:] + face[:1]):
             edge = tuple(sorted((i, j)))
             if edge in adjacent and dot(adjacent[edge], n) >= threshold - 1e-12:
                 smooth.add(edge)
             adjacent[edge] = n
-        # P01 has no UVs. Project each planar polygon into its own padded cell.
-        local = [(dot(points[i], u), dot(points[i], v)) for i in face]
-        xs, ys = zip(*local)
-        extent = max(max(xs) - min(xs), max(ys) - min(ys))
-        ids = []
-        for x, y in local:
-            ids.append(len(uv_coords))
-            uv_coords.append(
-                (
-                    (index % grid + 0.05 + 0.9 * (x - min(xs)) / extent) / grid,
-                    (index // grid + 0.05 + 0.9 * (y - min(ys)) / extent) / grid,
-                )
-            )
-        uv_faces.append(tuple(ids))
-    return Preset(label, tuple(points), tuple(faces), tuple(uv_coords), tuple(uv_faces), frozenset(smooth))
+    loops = tuple(faces)
+    return Preset(label, tuple(points), loops, uv_coords, loops, frozenset(smooth))

@@ -6,6 +6,7 @@ from shiboken6 import isValid, wrapInstance
 from . import scene
 from .brush import Brush
 from .geometry import Settings, cross, dot, unit
+from .library import LIBRARY
 
 _panel = None
 
@@ -43,7 +44,6 @@ class Panel(W.QDialog):
         self.setAttribute(QtCore.Qt.WA_DeleteOnClose)
         self.last = None
         self.jobs = []
-        self.active(presets[0])
         self.setStyleSheet(
             "QDialog {background:#22252a;color:#e2e5e9} QToolButton {background:#2b2f35;border:1px solid #3b4149;border-radius:4px} QToolButton:checked {border:2px solid #ffa21a} QToolButton:hover {background:#343a43}"
         )
@@ -51,6 +51,12 @@ class Panel(W.QDialog):
         layout.setContentsMargins(6, 6, 6, 6)
         grid = W.QGridLayout()
         layout.addLayout(grid)
+        self.more = W.QPushButton("▸  More shapes")
+        self.more.setCheckable(True)
+        self.more.setVisible(len(presets) > len(LIBRARY))
+        layout.addWidget(self.more)
+        self.extra_buttons = []
+        self.more.toggled.connect(self.toggle_extras)
         buttons = W.QButtonGroup(self)
         for i, preset in enumerate(presets):
             btn = W.QToolButton()
@@ -63,7 +69,11 @@ class Panel(W.QDialog):
             buttons.addButton(btn, i)
             btn.setChecked(i == 0)
             grid.addWidget(btn, i // 4, i % 4)
+            if i >= len(LIBRARY):
+                self.extra_buttons.append(btn)
+                btn.hide()
         buttons.idClicked.connect(lambda index: self.active(presets[index]))
+        self.active(presets[0])
         form = W.QFormLayout()
         layout.addLayout(form)
         self.fields = []
@@ -95,6 +105,12 @@ class Panel(W.QDialog):
             form.addRow(label, row)
         self.lock = W.QCheckBox("Selected surface only")
         layout.addWidget(self.lock)
+        self.pack_uvs = W.QCheckBox("UVs side by side")
+        self.pack_uvs.setChecked(True)
+        self.pack_uvs.setToolTip(
+            "New stamps use adjacent cells (12 × 12 per UV tile). Turn off to use the full 0–1 tile."
+        )
+        layout.addWidget(self.pack_uvs)
         self.brush_button = W.QPushButton("Stamp brush")
         self.brush_button.setCheckable(True)
         layout.addWidget(self.brush_button)
@@ -125,9 +141,18 @@ class Panel(W.QDialog):
     def active(self, preset):
         self.preset = preset
         self.edges = preset.edges()[0]
+        if not self.more.isChecked():
+            self.more.setText("▸  More shapes")
+
+    def toggle_extras(self, expanded):
+        for button in self.extra_buttons:
+            button.setVisible(expanded)
+        active = next((button.text() for button in self.extra_buttons if button.isChecked()), None)
+        self.more.setText("▾  Less" if expanded else "▸  " + (active or "More shapes"))
+        self.adjustSize()
 
     def settings(self):
-        return Settings(*(field.value() for field in self.fields))
+        return Settings(*(field.value() for field in self.fields), pack_uvs=self.pack_uvs.isChecked())
 
     def toggle_brush(self, checked):
         try:

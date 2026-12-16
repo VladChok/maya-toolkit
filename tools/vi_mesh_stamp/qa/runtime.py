@@ -11,7 +11,7 @@ from maya import cmds
 from maya.api import OpenMaya as om
 
 from .. import scene
-from ..geometry import Settings, dot, frame, oriented_box
+from ..geometry import Settings, dot, frame, oriented_box, slot_uvs
 from ..library import make_preset, presets
 
 
@@ -95,6 +95,21 @@ def node_for(last):
     return node
 
 
+def check_surface(shape, data, preset, slot):
+    assert not data["degenerate_faces"] and max(data["faces"][0]) <= 4
+    assert all(e[2] in (1, 2) for e in data["edges"])
+    rim = [e for e in data["edges"] if e[2] == 1]
+    assert len(rim) == sum(p[2] == 0 for p in preset.points)
+    assert all(preset.points[i][2] == 0 for edge in rim for i in edge[:2])
+    assert om.MFnMesh(scene.dag(shape)).getUvShellsIds()[0] == 1
+    coords, assignment = data["uv"]["map1"]
+    assert assignment == data["faces"]
+    expected = preset.uvs if slot is None else slot_uvs(preset.uvs, slot)
+    observed = list(zip(*coords))
+    assert len(observed) == len(expected)
+    assert all(math.dist(a, b) < 1e-6 for a, b in zip(observed, expected))
+
+
 def first_face_ray(path):
     fn = om.MFnMesh(path)
     ids = fn.getPolygonTriangleVertices(0, 0)
@@ -137,13 +152,8 @@ def exercise(source, room):
         len(preset.faces),
         sum(len(f) - 2 for f in preset.faces),
     )
-    assert all(e[2] == 2 for e in saved["edges"])
+    check_surface(shape, saved, preset, 0)
     assert saved["faces"][1] == [i for f in preset.faces for i in f]
-    assert saved["uv"]["map1"][1][1] == [i for f in preset.uv_faces for i in f]
-    assert not saved["degenerate_faces"]
-    observed_uvs = list(zip(*saved["uv"]["map1"][0]))
-    assert len(observed_uvs) == len(preset.uvs)
-    assert all(math.dist(uv, expected_uv) < 1e-6 for uv, expected_uv in zip(observed_uvs, preset.uvs))
     local_z = om.MVector.kZaxisVector * scene.dag(shape).inclusiveMatrix()
     assert dot(scene.xyz(local_z.normal()), hit[2]) > 0.99999
     for observed, expect in zip(saved["points"], preset.points):
@@ -155,6 +165,7 @@ def exercise(source, room):
     last.adjust(Settings(size=1.4, depth=0.03, rotation=15, thickness=0.8))
     changed = snapshot(shape)
     assert changed["world"] != saved["world"] and count() == initial + 1
+    assert changed["uv"] == saved["uv"]
     cmds.undo()
     assert snapshot(shape) == saved
     cmds.redo()
@@ -169,6 +180,7 @@ def exercise(source, room):
             replacement = node_for(repl)
             assert count() == prior_count + 1 and not cmds.getAttr(target + ".visibility")
             (replacement_shape,) = cmds.listRelatives(replacement, shapes=True, fullPath=True)
+            check_surface(replacement_shape, snapshot(replacement_shape), preset, prior_count - initial)
             verts = om.MFnMesh(scene.dag(replacement_shape)).getPoints(om.MSpace.kWorld)
             center, dims = oriented_box([scene.xyz(p) for p in verts], repl.placement.axes)
             expected_pts = om.MFnMesh(scene.dag(orig)).getPoints(om.MSpace.kWorld)
@@ -199,18 +211,23 @@ def exercise(source, room):
             raise AssertionError("Component replacement changed the combined mesh")
         assert count() == initial + 1 and cmds.getAttr(source_node + ".visibility") == source_visibility
     if source.stem == "plane":
-        library = presets()
+        library = presets(include_extras=True)
+        full = scene.stamp(library[0], Settings(pack_uvs=False), placement)
+        (full_shape,) = cmds.listRelatives(node_for(full), shapes=True, fullPath=True)
+        check_surface(full_shape, snapshot(full_shape), library[0], None)
+        cmds.undo()
+        assert scene.next_uv_slot() == 1
         for i in range(100):
             item = library[i % len(library)]
             placed = scene.stamp(item, Settings(), placement)
+            (part_shape,) = cmds.listRelatives(node_for(placed), shapes=True, fullPath=True)
+            actual = snapshot(part_shape)
+            check_surface(part_shape, actual, item, i + 1)
             if i < len(library):
-                (part_shape,) = cmds.listRelatives(node_for(placed), shapes=True, fullPath=True)
-                actual = snapshot(part_shape)
                 assert len(actual["points"]) == len(item.points)
                 assert all(math.dist(p, q) < 1e-6 for p, q in zip(actual["points"], item.points))
                 assert actual["faces"][1] == [v for face in item.faces for v in face]
                 assert sum(actual["triangles"][0]) == sum(len(face) - 2 for face in item.faces)
-                assert not actual["degenerate_faces"] and all(e[2] == 2 for e in actual["edges"])
                 assert {tuple(sorted(e[:2])) for e in actual["edges"] if e[3]} == item.smooth_edges
         assert count() == initial + 101
     assert inventory(originals) == before
@@ -223,6 +240,7 @@ def exercise(source, room):
     cmds.file(str(output), open=True, force=True, executeScriptNodes=False, loadReferenceDepth="none")
     assert sorted(cmds.ls(type="mesh", noIntermediate=True, long=True)) == after_shapes
     assert inventory(after_shapes) == after
+    assert scene.next_uv_slot() == len(after_shapes) - initial
     assert {p: scene.dag(p).isVisible() for p in after_shapes} == vis
     return {
         "input": source.name,

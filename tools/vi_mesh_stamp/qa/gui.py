@@ -102,7 +102,7 @@ def exercise(room, checks):
 
     from .. import show
     from .fixtures import SCENES
-    from .runtime import count, node_for, snapshot
+    from .runtime import check_surface, count, node_for, snapshot
 
     # Work only on disposable scene copies, including when Maya prompts on exit.
     for name in ("plane.ma", "offset-pivot.ma"):
@@ -131,12 +131,20 @@ def exercise(room, checks):
     panel.move(available.left() + 8, available.top() + 8)
     QtTest.QTest.qWait(300)
     icons = panel.findChildren(W.QToolButton)
-    assert len(icons) == 12
+    assert len(icons) == 16 and sum(btn.isVisible() for btn in icons) == 12
+    assert panel.settings().pack_uvs
+    panel.pack_uvs.click()
+    assert not panel.settings().pack_uvs
+    panel.pack_uvs.click()
+    panel.more.click()
+    assert all(btn.isVisible() for btn in icons)
     for btn in icons:
         QtTest.QTest.mouseClick(btn, QtCore.Qt.LeftButton)
         assert btn.isChecked() and panel.preset.label == btn.text() and sum(b.isChecked() for b in icons) == 1
+    panel.more.click()
+    assert icons[-1].text() in panel.more.text() and not icons[-1].isVisible()
     QtTest.QTest.mouseClick(icons[0], QtCore.Qt.LeftButton)
-    checks.append("twelve P01 previews and exclusive active preset")
+    checks.append("12 default previews, 4 collapsible extras, exclusive selection and UV switch")
     assert panel.grab().save(str(room / "panel.png"))
     panel.lock.setChecked(True)
     QtTest.QTest.mouseClick(panel.brush_button, QtCore.Qt.LeftButton)
@@ -187,6 +195,8 @@ def exercise(room, checks):
     QtTest.QTest.qWait(80)
     assert count() == initial + 1 and panel.last
     node = node_for(panel.last)
+    (shape,) = cmds.listRelatives(node, shapes=True, fullPath=True)
+    check_surface(shape, snapshot(shape), panel.preset, 0)
     anchor = panel.last.placement.anchor
     assert abs(anchor[0] - 1.5) < 0.1 and abs(anchor[1]) < 1e-4, anchor
     cursor(-1.8, 0)
@@ -230,6 +240,7 @@ def exercise(room, checks):
     for i in range(100):
         QtTest.QTest.mouseClick(widget, QtCore.Qt.LeftButton, pos=point)
         assert count() == initial + i + 2
+        assert cmds.getAttr(node_for(panel.last) + ".viStampUvSlot") == i + 1
     QtTest.QTest.keyClick(widget, QtCore.Qt.Key_Escape)
     assert snapshot("|Plane|PlaneShape") == original
     checks.append("100 sequential viewport clicks and exact source preservation")

@@ -74,6 +74,20 @@ class Settings:
     depth: float = 0.0
     rotation: float = 0.0
     thickness: float = 1.0
+    pack_uvs: bool = True
+
+
+UV_GRID = 12
+
+
+def slot_uvs(uvs, slot):
+    """Pack adjacent stamps left to right, then move to the next UDIM."""
+    tile, cell = divmod(slot, UV_GRID * UV_GRID)
+    row, column = divmod(cell, UV_GRID)
+    return tuple(
+        (tile % 10 + (column + u) / UV_GRID, tile // 10 + (row + v) / UV_GRID)
+        for u, v in uvs
+    )
 
 
 def frame(normal, tangent):
