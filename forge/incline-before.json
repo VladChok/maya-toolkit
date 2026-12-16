@@ -1,0 +1,68 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "incline.ma",
+  "maya_api": 20260300,
+  "status": "PASS",
+  "mesh_instances": 1,
+  "parts": 1,
+  "triangles": 2,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|Slope|SlopeShape",
+      "part": "|Slope",
+      "vertices": 4,
+      "faces": 1,
+      "triangles": 2,
+      "face_sizes": {
+        "4": 1
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 4,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        0.8384361386092437,
+        -0.5037832572598275,
+        -0.20791169081775934,
+        0.0,
+        0.5429973065064366,
+        0.7395069430424659,
+        0.39784847155511627,
+        0.0,
+        -0.046677259996448776,
+        -0.4464660243475036,
+        0.8935822975543765,
+        0.0,
+        1.0,
+        2.0,
+        -1.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 1
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0000000000000002,
+      "issues": []
+    }
+  ]
+}

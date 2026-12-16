@@ -1,0 +1,31 @@
+{
+  "input_sha256": {
+    "combined-shells.ma": "00d7dd43c174ead3cda1587ffe5c3034267244697e07fac00ae8bb05cb575df4",
+    "curved-cloth.ma": "af4cb8f602fdba3a15b81c49fad56a03ee141eb0ebb1798a84fed49655f8ec5f",
+    "high-poly-buttons.ma": "a4510e7c24bf07fb061a26d659085ebde10f5291925f7a0db84f0f3b715ef24f",
+    "incline.ma": "030b939da8e963795360269daa7b66f494cc0192a18f74b6dd67d35db163c531",
+    "offset-pivot.ma": "994c882614f510fc9145dc0444b0d2d2047a12f6602974b20a1f2dadd07d22d0",
+    "oriented-buckles.ma": "07a6946adcb5594a48bb42be1ced7164e05f0fcb205d6bd2473ad578a9602933",
+    "plane.ma": "e7effaf4c2dc043ea49ccf3cbae764e80d4d40ab4ce0459610b08cb54c689f2e",
+    "scaled.ma": "2afd163ffb640a204a716db76b12163fe6948cb2d26a64f29e5cd300645c3b57"
+  },
+  "forge": {
+    "combined-shells-before": "PASS",
+    "combined-shells-after": "WARN",
+    "curved-cloth-before": "PASS",
+    "curved-cloth-after": "WARN",
+    "high-poly-buttons-before": "PASS",
+    "high-poly-buttons-after": "WARN",
+    "incline-before": "PASS",
+    "incline-after": "WARN",
+    "offset-pivot-before": "PASS",
+    "offset-pivot-after": "WARN",
+    "oriented-buckles-before": "PASS",
+    "oriented-buckles-after": "WARN",
+    "plane-before": "PASS",
+    "plane-after": "WARN",
+    "scaled-before": "WARN",
+    "scaled-after": "WARN"
+  },
+  "p01_smoke_exit": 0
+}

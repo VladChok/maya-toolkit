@@ -1,0 +1,68 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "offset-pivot.ma",
+  "maya_api": 20260300,
+  "status": "PASS",
+  "mesh_instances": 1,
+  "parts": 1,
+  "triangles": 32,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|OffsetPivot|OffsetPivotShape",
+      "part": "|OffsetPivot",
+      "vertices": 16,
+      "faces": 16,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 64,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        0.9762497270273905,
+        -0.10260798098753929,
+        -0.1908089953765448,
+        0.0,
+        0.18920461712819944,
+        0.8328331755613689,
+        0.5201831548038994,
+        0.0,
+        0.10553711828696563,
+        -0.5439306057963892,
+        0.8324670640581862,
+        0.0,
+        -0.06410308440508286,
+        0.01231331387477927,
+        -0.22125148782525578,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0000000000000002,
+      "issues": []
+    }
+  ]
+}

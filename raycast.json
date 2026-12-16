@@ -1,0 +1,42 @@
+{
+  "combined-shells.ma": {
+    "cold": 0.5338,
+    "median": 0.0047,
+    "p95": 0.0061
+  },
+  "curved-cloth.ma": {
+    "cold": 0.0539,
+    "median": 0.0051,
+    "p95": 0.0054
+  },
+  "high-poly-buttons.ma": {
+    "cold": 0.1897,
+    "median": 0.0069,
+    "p95": 0.007
+  },
+  "incline.ma": {
+    "cold": 0.0376,
+    "median": 0.0045,
+    "p95": 0.0046
+  },
+  "offset-pivot.ma": {
+    "cold": 0.0356,
+    "median": 0.0049,
+    "p95": 0.005
+  },
+  "oriented-buckles.ma": {
+    "cold": 0.0322,
+    "median": 0.0049,
+    "p95": 0.0051
+  },
+  "plane.ma": {
+    "cold": 0.0242,
+    "median": 0.0045,
+    "p95": 0.0048
+  },
+  "scaled.ma": {
+    "cold": 0.0448,
+    "median": 0.005,
+    "p95": 0.0051
+  }
+}

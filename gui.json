@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "12 + 4 presets, default Button 6, collapsed label, exclusive selection",
+    "Maya brush context, selected surface raycasts, six adjacent Button 6 UV shells",
+    "Adjust Last, Size, Depth, Undo/Redo, identical UVs",
+    "full tile, Replace Selected, Undo/Redo",
+    "reopened panel"
+  ],
+  "source": "Installed Maya 2026 scripts/vi_mesh_stamp, isolated profile",
+  "viewport_drag_retested": false
+}

@@ -1,0 +1,129 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "combined-shells-after.mb",
+  "maya_api": 20260300,
+  "status": "WARN",
+  "mesh_instances": 2,
+  "parts": 2,
+  "triangles": 240,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|Garment|GarmentShape",
+      "part": "|Garment",
+      "vertices": 119,
+      "faces": 112,
+      "triangles": 200,
+      "face_sizes": {
+        "3": 24,
+        "4": 88
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 424,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 32,
+      "local_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 112
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp1|polySurfaceShape1",
+      "part": "|viStamp1",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.1510234368925718,
+        0.7585446890327123,
+        -0.24444836359500885,
+        0.0,
+        -0.3084158003846598,
+        0.02800609501333402,
+        -1.365318773296256,
+        0.0,
+        -0.5878910058421926,
+        0.9410889397738754,
+        0.15210447950385403,
+        0.0,
+        -3.650919665625896,
+        -0.10658618448748752,
+        -3.3374074809900414,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.4000000000000001,
+        1.3999999999999997,
+        1.12
+      ],
+      "world_determinant": 2.1952,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    }
+  ]
+}

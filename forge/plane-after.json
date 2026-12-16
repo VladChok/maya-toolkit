@@ -1,0 +1,5492 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "plane-after.mb",
+  "maya_api": 20260300,
+  "status": "WARN",
+  "mesh_instances": 102,
+  "parts": 102,
+  "triangles": 3622,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|Plane|PlaneShape",
+      "part": "|Plane",
+      "vertices": 4,
+      "faces": 1,
+      "triangles": 2,
+      "face_sizes": {
+        "4": 1
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 4,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 1
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp100|polySurfaceShape100",
+      "part": "|viStamp100",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp101|polySurfaceShape101",
+      "part": "|viStamp101",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp10|polySurfaceShape10",
+      "part": "|viStamp10",
+      "vertices": 48,
+      "faces": 40,
+      "triangles": 80,
+      "face_sizes": {
+        "4": 40
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 16,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 40
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp11|polySurfaceShape11",
+      "part": "|viStamp11",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp12|polySurfaceShape12",
+      "part": "|viStamp12",
+      "vertices": 16,
+      "faces": 13,
+      "triangles": 26,
+      "face_sizes": {
+        "4": 13
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 16,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 13
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp13|polySurfaceShape13",
+      "part": "|viStamp13",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp14|polySurfaceShape14",
+      "part": "|viStamp14",
+      "vertices": 37,
+      "faces": 36,
+      "triangles": 60,
+      "face_sizes": {
+        "3": 12,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 37,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 12,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 36
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp15|polySurfaceShape15",
+      "part": "|viStamp15",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp16|polySurfaceShape16",
+      "part": "|viStamp16",
+      "vertices": 33,
+      "faces": 32,
+      "triangles": 56,
+      "face_sizes": {
+        "3": 8,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 33,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 32
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp17|polySurfaceShape17",
+      "part": "|viStamp17",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp18|polySurfaceShape18",
+      "part": "|viStamp18",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp19|polySurfaceShape19",
+      "part": "|viStamp19",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp1|polySurfaceShape1",
+      "part": "|viStamp1",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.3522961568046956,
+        0.0,
+        -0.36234666314352904,
+        0.0,
+        -0.36234666314352904,
+        0.0,
+        -1.3522961568046956,
+        0.0,
+        0.0,
+        1.1199999999999999,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        -0.03,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.4,
+        1.4,
+        1.1199999999999999
+      ],
+      "world_determinant": 2.1952,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|viStamp20|polySurfaceShape20",
+      "part": "|viStamp20",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp21|polySurfaceShape21",
+      "part": "|viStamp21",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp22|polySurfaceShape22",
+      "part": "|viStamp22",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp23|polySurfaceShape23",
+      "part": "|viStamp23",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp24|polySurfaceShape24",
+      "part": "|viStamp24",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp25|polySurfaceShape25",
+      "part": "|viStamp25",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp26|polySurfaceShape26",
+      "part": "|viStamp26",
+      "vertices": 48,
+      "faces": 40,
+      "triangles": 80,
+      "face_sizes": {
+        "4": 40
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 16,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 40
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp27|polySurfaceShape27",
+      "part": "|viStamp27",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp28|polySurfaceShape28",
+      "part": "|viStamp28",
+      "vertices": 16,
+      "faces": 13,
+      "triangles": 26,
+      "face_sizes": {
+        "4": 13
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 16,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 13
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp29|polySurfaceShape29",
+      "part": "|viStamp29",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp2|polySurfaceShape2",
+      "part": "|viStamp2",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp30|polySurfaceShape30",
+      "part": "|viStamp30",
+      "vertices": 37,
+      "faces": 36,
+      "triangles": 60,
+      "face_sizes": {
+        "3": 12,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 37,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 12,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 36
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp31|polySurfaceShape31",
+      "part": "|viStamp31",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp32|polySurfaceShape32",
+      "part": "|viStamp32",
+      "vertices": 33,
+      "faces": 32,
+      "triangles": 56,
+      "face_sizes": {
+        "3": 8,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 33,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 32
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp33|polySurfaceShape33",
+      "part": "|viStamp33",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp34|polySurfaceShape34",
+      "part": "|viStamp34",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp35|polySurfaceShape35",
+      "part": "|viStamp35",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp36|polySurfaceShape36",
+      "part": "|viStamp36",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp37|polySurfaceShape37",
+      "part": "|viStamp37",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp38|polySurfaceShape38",
+      "part": "|viStamp38",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp39|polySurfaceShape39",
+      "part": "|viStamp39",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp3|polySurfaceShape3",
+      "part": "|viStamp3",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp40|polySurfaceShape40",
+      "part": "|viStamp40",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp41|polySurfaceShape41",
+      "part": "|viStamp41",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp42|polySurfaceShape42",
+      "part": "|viStamp42",
+      "vertices": 48,
+      "faces": 40,
+      "triangles": 80,
+      "face_sizes": {
+        "4": 40
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 16,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 40
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp43|polySurfaceShape43",
+      "part": "|viStamp43",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp44|polySurfaceShape44",
+      "part": "|viStamp44",
+      "vertices": 16,
+      "faces": 13,
+      "triangles": 26,
+      "face_sizes": {
+        "4": 13
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 16,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 13
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp45|polySurfaceShape45",
+      "part": "|viStamp45",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp46|polySurfaceShape46",
+      "part": "|viStamp46",
+      "vertices": 37,
+      "faces": 36,
+      "triangles": 60,
+      "face_sizes": {
+        "3": 12,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 37,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 12,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 36
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp47|polySurfaceShape47",
+      "part": "|viStamp47",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp48|polySurfaceShape48",
+      "part": "|viStamp48",
+      "vertices": 33,
+      "faces": 32,
+      "triangles": 56,
+      "face_sizes": {
+        "3": 8,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 33,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 32
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp49|polySurfaceShape49",
+      "part": "|viStamp49",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp4|polySurfaceShape4",
+      "part": "|viStamp4",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp50|polySurfaceShape50",
+      "part": "|viStamp50",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp51|polySurfaceShape51",
+      "part": "|viStamp51",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp52|polySurfaceShape52",
+      "part": "|viStamp52",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp53|polySurfaceShape53",
+      "part": "|viStamp53",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp54|polySurfaceShape54",
+      "part": "|viStamp54",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp55|polySurfaceShape55",
+      "part": "|viStamp55",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp56|polySurfaceShape56",
+      "part": "|viStamp56",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp57|polySurfaceShape57",
+      "part": "|viStamp57",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp58|polySurfaceShape58",
+      "part": "|viStamp58",
+      "vertices": 48,
+      "faces": 40,
+      "triangles": 80,
+      "face_sizes": {
+        "4": 40
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 16,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 40
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp59|polySurfaceShape59",
+      "part": "|viStamp59",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp5|polySurfaceShape5",
+      "part": "|viStamp5",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp60|polySurfaceShape60",
+      "part": "|viStamp60",
+      "vertices": 16,
+      "faces": 13,
+      "triangles": 26,
+      "face_sizes": {
+        "4": 13
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 16,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 13
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp61|polySurfaceShape61",
+      "part": "|viStamp61",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp62|polySurfaceShape62",
+      "part": "|viStamp62",
+      "vertices": 37,
+      "faces": 36,
+      "triangles": 60,
+      "face_sizes": {
+        "3": 12,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 37,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 12,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 36
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp63|polySurfaceShape63",
+      "part": "|viStamp63",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp64|polySurfaceShape64",
+      "part": "|viStamp64",
+      "vertices": 33,
+      "faces": 32,
+      "triangles": 56,
+      "face_sizes": {
+        "3": 8,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 33,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 32
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp65|polySurfaceShape65",
+      "part": "|viStamp65",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp66|polySurfaceShape66",
+      "part": "|viStamp66",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp67|polySurfaceShape67",
+      "part": "|viStamp67",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp68|polySurfaceShape68",
+      "part": "|viStamp68",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp69|polySurfaceShape69",
+      "part": "|viStamp69",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp6|polySurfaceShape6",
+      "part": "|viStamp6",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp70|polySurfaceShape70",
+      "part": "|viStamp70",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp71|polySurfaceShape71",
+      "part": "|viStamp71",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp72|polySurfaceShape72",
+      "part": "|viStamp72",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp73|polySurfaceShape73",
+      "part": "|viStamp73",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp74|polySurfaceShape74",
+      "part": "|viStamp74",
+      "vertices": 48,
+      "faces": 40,
+      "triangles": 80,
+      "face_sizes": {
+        "4": 40
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 16,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 40
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp75|polySurfaceShape75",
+      "part": "|viStamp75",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp76|polySurfaceShape76",
+      "part": "|viStamp76",
+      "vertices": 16,
+      "faces": 13,
+      "triangles": 26,
+      "face_sizes": {
+        "4": 13
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 16,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 13
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp77|polySurfaceShape77",
+      "part": "|viStamp77",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp78|polySurfaceShape78",
+      "part": "|viStamp78",
+      "vertices": 37,
+      "faces": 36,
+      "triangles": 60,
+      "face_sizes": {
+        "3": 12,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 37,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 12,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 36
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp79|polySurfaceShape79",
+      "part": "|viStamp79",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp7|polySurfaceShape7",
+      "part": "|viStamp7",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp80|polySurfaceShape80",
+      "part": "|viStamp80",
+      "vertices": 33,
+      "faces": 32,
+      "triangles": 56,
+      "face_sizes": {
+        "3": 8,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 33,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 32
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp81|polySurfaceShape81",
+      "part": "|viStamp81",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp82|polySurfaceShape82",
+      "part": "|viStamp82",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp83|polySurfaceShape83",
+      "part": "|viStamp83",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp84|polySurfaceShape84",
+      "part": "|viStamp84",
+      "vertices": 13,
+      "faces": 12,
+      "triangles": 18,
+      "face_sizes": {
+        "3": 6,
+        "4": 6
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 13,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 12
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp85|polySurfaceShape85",
+      "part": "|viStamp85",
+      "vertices": 17,
+      "faces": 16,
+      "triangles": 24,
+      "face_sizes": {
+        "3": 8,
+        "4": 8
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 17,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp86|polySurfaceShape86",
+      "part": "|viStamp86",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp87|polySurfaceShape87",
+      "part": "|viStamp87",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp88|polySurfaceShape88",
+      "part": "|viStamp88",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp89|polySurfaceShape89",
+      "part": "|viStamp89",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp8|polySurfaceShape8",
+      "part": "|viStamp8",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp90|polySurfaceShape90",
+      "part": "|viStamp90",
+      "vertices": 48,
+      "faces": 40,
+      "triangles": 80,
+      "face_sizes": {
+        "4": 40
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 48,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 16,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 40
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp91|polySurfaceShape91",
+      "part": "|viStamp91",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp92|polySurfaceShape92",
+      "part": "|viStamp92",
+      "vertices": 16,
+      "faces": 13,
+      "triangles": 26,
+      "face_sizes": {
+        "4": 13
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 16,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 13
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp93|polySurfaceShape93",
+      "part": "|viStamp93",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp94|polySurfaceShape94",
+      "part": "|viStamp94",
+      "vertices": 37,
+      "faces": 36,
+      "triangles": 60,
+      "face_sizes": {
+        "3": 12,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 37,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 12,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 36
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp95|polySurfaceShape95",
+      "part": "|viStamp95",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp96|polySurfaceShape96",
+      "part": "|viStamp96",
+      "vertices": 33,
+      "faces": 32,
+      "triangles": 56,
+      "face_sizes": {
+        "3": 8,
+        "4": 24
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 33,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 32
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp97|polySurfaceShape97",
+      "part": "|viStamp97",
+      "vertices": 12,
+      "faces": 9,
+      "triangles": 18,
+      "face_sizes": {
+        "4": 9
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 12,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 4,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 9
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp98|polySurfaceShape98",
+      "part": "|viStamp98",
+      "vertices": 19,
+      "faces": 18,
+      "triangles": 30,
+      "face_sizes": {
+        "3": 6,
+        "4": 12
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 19,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 6,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 18
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp99|polySurfaceShape99",
+      "part": "|viStamp99",
+      "vertices": 25,
+      "faces": 24,
+      "triangles": 40,
+      "face_sizes": {
+        "3": 8,
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 25,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 24
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    },
+    {
+      "path": "|viStamp9|polySurfaceShape9",
+      "part": "|viStamp9",
+      "vertices": 24,
+      "faces": 20,
+      "triangles": 40,
+      "face_sizes": {
+        "4": 20
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 24,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 8,
+      "local_matrix": [
+        1.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        -1.3333334922790527,
+        0.0,
+        -1.3333332538604736,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "initialShadingGroup",
+          "shaders": [
+            "lambert1"
+          ],
+          "faces": 20
+        }
+      ],
+      "world_axis_lengths": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_determinant": 1.0,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+test_base_contact_and_adjust (test_vi_mesh_stamp.GeometryTests.test_base_contact_and_adjust) ... ok
+test_circular_button_basis (test_vi_mesh_stamp.GeometryTests.test_circular_button_basis) ... ok
+test_closed_meshes_face_outward (test_vi_mesh_stamp.GeometryTests.test_closed_meshes_face_outward) ... ok
+test_frame_degenerate_hint (test_vi_mesh_stamp.GeometryTests.test_frame_degenerate_hint) ... ok
+test_frozen_rotated_scaled_fit (test_vi_mesh_stamp.GeometryTests.test_frozen_rotated_scaled_fit) ... ok
+test_hex_button_centre_and_concentric_rings (test_vi_mesh_stamp.GeometryTests.test_hex_button_centre_and_concentric_rings) ... ok
+test_loops_winding_uv_and_boundaries (test_vi_mesh_stamp.GeometryTests.test_loops_winding_uv_and_boundaries) ... ok
+test_p01_archive_and_all_twelve_recipes (test_vi_mesh_stamp.GeometryTests.test_p01_archive_and_all_twelve_recipes) ... ok
+test_scene_bytes (test_vi_mesh_stamp.GeometryTests.test_scene_bytes) ... ok
+test_single_uv_shell_and_open_contact_rims (test_vi_mesh_stamp.GeometryTests.test_single_uv_shell_and_open_contact_rims) ... ok
+test_uv_packing_across_rows_and_tiles (test_vi_mesh_stamp.GeometryTests.test_uv_packing_across_rows_and_tiles) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.126s
+
+OK

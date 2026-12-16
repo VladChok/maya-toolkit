@@ -1,0 +1,141 @@
+{
+  "schema": "forge.roblox-character-preflight/1",
+  "profile": "geometry",
+  "scene": "scaled.ma",
+  "maya_api": 20260300,
+  "status": "WARN",
+  "mesh_instances": 2,
+  "parts": 2,
+  "triangles": 64,
+  "body_budgets": {},
+  "skipped_meshes": [],
+  "issues": [],
+  "meshes": [
+    {
+      "path": "|Mirrored|MirroredShape",
+      "part": "|Mirrored",
+      "vertices": 16,
+      "faces": 16,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 64,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        -0.7518776340826482,
+        0.46982528992434314,
+        0.9507598121049217,
+        0.0,
+        0.3883745359593143,
+        0.44936297106847006,
+        0.08507725930531981,
+        0.0,
+        1.0426360159408243,
+        -1.1663577403577445,
+        1.400899625158998,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.3,
+        0.6,
+        2.1
+      ],
+      "world_determinant": -1.6380000000000003,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "MIRRORED_TRANSFORM",
+          "count": 1,
+          "advice": "Проверьте ориентацию при экспорте."
+        },
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    },
+    {
+      "path": "|Stretched|StretchedShape",
+      "part": "|Stretched",
+      "vertices": 16,
+      "faces": 16,
+      "triangles": 32,
+      "face_sizes": {
+        "4": 16
+      },
+      "active_uv": "map1",
+      "uv_sets": {
+        "map1": {
+          "coordinates": 64,
+          "unmapped_faces": 0,
+          "nonfinite": 0
+        }
+      },
+      "border_edges": 0,
+      "local_matrix": [
+        1.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.7,
+        0.0,
+        6.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "materials": [
+        {
+          "group": "qaClothSG",
+          "shaders": [
+            "qaCloth"
+          ],
+          "faces": 16
+        }
+      ],
+      "world_axis_lengths": [
+        1.4,
+        2.0,
+        0.7
+      ],
+      "world_determinant": 1.9599999999999997,
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "NONUNIFORM_SCALE",
+          "count": 1,
+          "advice": "Проверьте масштаб объекта и его родителей."
+        }
+      ]
+    }
+  ]
+}
