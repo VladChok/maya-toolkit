@@ -1,0 +1,2226 @@
+{
+  "P03.1": {
+    "three": "172",
+    "parse_ms": 18.899999998509884,
+    "objects": 48,
+    "placements": 533,
+    "instances": 30,
+    "tinted": 30,
+    "triangles": 106006,
+    "materials": 3,
+    "geometries": 48,
+    "calls": 48,
+    "visible_triangles": 106006,
+    "Game43": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        25,
+        30347
+      ],
+      "remaining": 57,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          29,
+          48890
+        ],
+        "remaining": 59
+      }
+    },
+    "Hero": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        46,
+        96316
+      ],
+      "remaining": 504,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          48,
+          106006
+        ],
+        "remaining": 515
+      }
+    },
+    "Game43_repeat": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        25,
+        30347
+      ],
+      "remaining": 57,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          29,
+          48890
+        ],
+        "remaining": 59
+      }
+    },
+    "Hero_repeat": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        46,
+        96316
+      ],
+      "remaining": 504,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          48,
+          106006
+        ],
+        "remaining": 515
+      }
+    },
+    "occluder": "Deck",
+    "frames": [
+      {
+        "label": "Game43",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "199f44c0",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            29,
+            48890
+          ],
+          "remaining": 59,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            30347
+          ],
+          "remaining": 57,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Hero",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          10.6,
+          48
+        ],
+        "hash": "9607512e",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            96316
+          ],
+          "remaining": 504,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw45",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "43630008",
+        "before": [
+          44,
+          95956
+        ],
+        "p031": {
+          "after": [
+            30,
+            49943
+          ],
+          "remaining": 83,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            24,
+            28290
+          ],
+          "remaining": 81,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw90",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "9bff91ed",
+        "before": [
+          41,
+          90499
+        ],
+        "p031": {
+          "after": [
+            27,
+            44847
+          ],
+          "remaining": 80,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            23,
+            26171
+          ],
+          "remaining": 79,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw135",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "ecfce9fb",
+        "before": [
+          40,
+          87955
+        ],
+        "p031": {
+          "after": [
+            26,
+            46580
+          ],
+          "remaining": 43,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            22,
+            25081
+          ],
+          "remaining": 43,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw180",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "4e9b4d1a",
+        "before": [
+          40,
+          87955
+        ],
+        "p031": {
+          "after": [
+            24,
+            49107
+          ],
+          "remaining": 25,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            20,
+            37233
+          ],
+          "remaining": 25,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw225",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "b9cb2f1e",
+        "before": [
+          40,
+          87955
+        ],
+        "p031": {
+          "after": [
+            28,
+            47541
+          ],
+          "remaining": 65,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            24,
+            26081
+          ],
+          "remaining": 65,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw270",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "47e3abbc",
+        "before": [
+          41,
+          90493
+        ],
+        "p031": {
+          "after": [
+            26,
+            37707
+          ],
+          "remaining": 90,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            22,
+            19305
+          ],
+          "remaining": 89,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw315",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "aee89b5c",
+        "before": [
+          45,
+          99229
+        ],
+        "p031": {
+          "after": [
+            31,
+            52524
+          ],
+          "remaining": 74,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            31054
+          ],
+          "remaining": 71,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down0",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.7,
+          0
+        ],
+        "hash": "d68e332d",
+        "before": [
+          41,
+          90378
+        ],
+        "p031": {
+          "after": [
+            28,
+            44763
+          ],
+          "remaining": 121,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            24,
+            26272
+          ],
+          "remaining": 120,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down1",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.7,
+          0
+        ],
+        "hash": "d8a68e09",
+        "before": [
+          42,
+          93596
+        ],
+        "p031": {
+          "after": [
+            28,
+            45540
+          ],
+          "remaining": 76,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            23,
+            26997
+          ],
+          "remaining": 74,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down2",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          11,
+          1.6,
+          -6
+        ],
+        "hash": "3f964fc3",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            31,
+            56043
+          ],
+          "remaining": 149,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            35051
+          ],
+          "remaining": 147,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down3",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          -9,
+          2.2,
+          9
+        ],
+        "hash": "28e5d26c",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            34,
+            59778
+          ],
+          "remaining": 119,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            27,
+            35198
+          ],
+          "remaining": 116,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_0",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          3,
+          24
+        ],
+        "hash": "0e11d2a9",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            103716
+          ],
+          "remaining": 478,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            93298
+          ],
+          "remaining": 456,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_45",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          16.971,
+          3,
+          16.971
+        ],
+        "hash": "62afc5ba",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            103220
+          ],
+          "remaining": 473,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            93088
+          ],
+          "remaining": 449,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_90",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          24,
+          3,
+          0
+        ],
+        "hash": "307e105a",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            103232
+          ],
+          "remaining": 474,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            92192
+          ],
+          "remaining": 445,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_135",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          16.971,
+          3,
+          -16.971
+        ],
+        "hash": "d00cebb9",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            104376
+          ],
+          "remaining": 487,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            91958
+          ],
+          "remaining": 450,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_180",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          3,
+          -24
+        ],
+        "hash": "8608ed0e",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            104098
+          ],
+          "remaining": 488,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            45,
+            91355
+          ],
+          "remaining": 451,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_225",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -16.971,
+          3,
+          -16.971
+        ],
+        "hash": "a26e08bf",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            104358
+          ],
+          "remaining": 487,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            92238
+          ],
+          "remaining": 453,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_270",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -24,
+          3,
+          0
+        ],
+        "hash": "2bd3e2ce",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            104124
+          ],
+          "remaining": 482,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            92947
+          ],
+          "remaining": 450,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_315",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -16.971,
+          3,
+          16.971
+        ],
+        "hash": "f9e2604c",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            102840
+          ],
+          "remaining": 464,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            92724
+          ],
+          "remaining": 442,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high0",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          11.481,
+          16,
+          27.716
+        ],
+        "hash": "da5179db",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            45,
+            87340
+          ],
+          "remaining": 465,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high1",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          27.716,
+          16,
+          -11.481
+        ],
+        "hash": "17ce2264",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            45,
+            84952
+          ],
+          "remaining": 449,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high2",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -11.481,
+          16,
+          -27.716
+        ],
+        "hash": "4f816872",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            44,
+            84504
+          ],
+          "remaining": 448,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high3",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -27.716,
+          16,
+          11.481
+        ],
+        "hash": "b19d886d",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            89040
+          ],
+          "remaining": 458,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Below_axis",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          -26,
+          0.01
+        ],
+        "hash": "2eca97f8",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            103704
+          ],
+          "remaining": 477,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            48,
+            103704
+          ],
+          "remaining": 477,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Below_side",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          20,
+          -9,
+          20
+        ],
+        "hash": "3cd45f6b",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Below_edge",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          -0.6,
+          22
+        ],
+        "hash": "0b0e1752",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            102256
+          ],
+          "remaining": 452,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            48,
+            102256
+          ],
+          "remaining": 452,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Game43_repeat",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "199f44c0",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            29,
+            48890
+          ],
+          "remaining": 59,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            30347
+          ],
+          "remaining": 57,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Hero_repeat",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          10.6,
+          48
+        ],
+        "hash": "9607512e",
+        "before": [
+          48,
+          106006
+        ],
+        "p031": {
+          "after": [
+            48,
+            106006
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            46,
+            96316
+          ],
+          "remaining": 504,
+          "diff_pixels": 0
+        }
+      }
+    ],
+    "summary": {
+      "frames": 30,
+      "triangles_before": 3050142,
+      "triangles_p031": 2410119,
+      "triangles_p032": 1967661,
+      "game43": {
+        "before": [
+          48,
+          106006
+        ],
+        "p031": [
+          29,
+          48890
+        ],
+        "p032": [
+          25,
+          30347
+        ]
+      }
+    },
+    "bytes": 4405292,
+    "validation": {
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "codes": [
+        "UNSUPPORTED_EXTENSION",
+        "UNUSED_OBJECT"
+      ]
+    }
+  },
+  "P03.2": {
+    "three": "172",
+    "parse_ms": 10.199999995529652,
+    "objects": 57,
+    "placements": 615,
+    "instances": 38,
+    "tinted": 38,
+    "triangles": 118338,
+    "materials": 4,
+    "geometries": 57,
+    "calls": 48,
+    "visible_triangles": 104450,
+    "Game43": {
+      "before": [
+        48,
+        104450
+      ],
+      "after": [
+        26,
+        31811
+      ],
+      "remaining": 57,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          30,
+          47213
+        ],
+        "remaining": 59
+      }
+    },
+    "Hero": {
+      "before": [
+        57,
+        118338
+      ],
+      "after": [
+        57,
+        112504
+      ],
+      "remaining": 573,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          57,
+          118338
+        ],
+        "remaining": 596
+      }
+    },
+    "Game43_repeat": {
+      "before": [
+        48,
+        104450
+      ],
+      "after": [
+        26,
+        31811
+      ],
+      "remaining": 57,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          30,
+          47213
+        ],
+        "remaining": 59
+      }
+    },
+    "Hero_repeat": {
+      "before": [
+        57,
+        118338
+      ],
+      "after": [
+        57,
+        112504
+      ],
+      "remaining": 573,
+      "same_pixels": true,
+      "p031": {
+        "after": [
+          57,
+          118338
+        ],
+        "remaining": 596
+      }
+    },
+    "occluder": "Deck",
+    "frames": [
+      {
+        "label": "Game43",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "7fbd7a59",
+        "before": [
+          48,
+          104450
+        ],
+        "p031": {
+          "after": [
+            30,
+            47213
+          ],
+          "remaining": 59,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            26,
+            31811
+          ],
+          "remaining": 57,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Hero",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          10.6,
+          48
+        ],
+        "hash": "8d6d148c",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            112504
+          ],
+          "remaining": 573,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw45",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "40e3b6bf",
+        "before": [
+          45,
+          94671
+        ],
+        "p031": {
+          "after": [
+            31,
+            48648
+          ],
+          "remaining": 83,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            29914
+          ],
+          "remaining": 81,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw90",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "b56cfcfb",
+        "before": [
+          43,
+          94739
+        ],
+        "p031": {
+          "after": [
+            27,
+            41326
+          ],
+          "remaining": 80,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            23,
+            26331
+          ],
+          "remaining": 79,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw135",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "2288b894",
+        "before": [
+          48,
+          97554
+        ],
+        "p031": {
+          "after": [
+            32,
+            51111
+          ],
+          "remaining": 70,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            28,
+            33251
+          ],
+          "remaining": 70,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw180",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "ffaed744",
+        "before": [
+          49,
+          98042
+        ],
+        "p031": {
+          "after": [
+            29,
+            56024
+          ],
+          "remaining": 57,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            42339
+          ],
+          "remaining": 57,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw225",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "f07dd8bd",
+        "before": [
+          49,
+          98042
+        ],
+        "p031": {
+          "after": [
+            36,
+            53073
+          ],
+          "remaining": 99,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            32,
+            35275
+          ],
+          "remaining": 99,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw270",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "ca8ad733",
+        "before": [
+          43,
+          94753
+        ],
+        "p031": {
+          "after": [
+            26,
+            34207
+          ],
+          "remaining": 90,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            22,
+            19689
+          ],
+          "remaining": 89,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_yaw315",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "38558f22",
+        "before": [
+          46,
+          98037
+        ],
+        "p031": {
+          "after": [
+            31,
+            49809
+          ],
+          "remaining": 74,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            25,
+            31438
+          ],
+          "remaining": 71,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down0",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.7,
+          0
+        ],
+        "hash": "599b8638",
+        "before": [
+          49,
+          100598
+        ],
+        "p031": {
+          "after": [
+            35,
+            49994
+          ],
+          "remaining": 149,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            31,
+            34644
+          ],
+          "remaining": 148,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down1",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.7,
+          0
+        ],
+        "hash": "1c52abc0",
+        "before": [
+          42,
+          90673
+        ],
+        "p031": {
+          "after": [
+            28,
+            42399
+          ],
+          "remaining": 76,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            23,
+            26997
+          ],
+          "remaining": 74,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down2",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          11,
+          1.6,
+          -6
+        ],
+        "hash": "622a8761",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            39,
+            64878
+          ],
+          "remaining": 181,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            32,
+            43667
+          ],
+          "remaining": 179,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Inside_down3",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          -9,
+          2.2,
+          9
+        ],
+        "hash": "1321d32a",
+        "before": [
+          48,
+          104450
+        ],
+        "p031": {
+          "after": [
+            34,
+            57445
+          ],
+          "remaining": 119,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            27,
+            35742
+          ],
+          "remaining": 116,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_0",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          3,
+          24
+        ],
+        "hash": "7e225637",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            115324
+          ],
+          "remaining": 557,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            109178
+          ],
+          "remaining": 528,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_45",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          16.971,
+          3,
+          16.971
+        ],
+        "hash": "88dc60e2",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            56,
+            111622
+          ],
+          "remaining": 515,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            56,
+            104536
+          ],
+          "remaining": 481,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_90",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          24,
+          3,
+          0
+        ],
+        "hash": "e3a9e18d",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            114156
+          ],
+          "remaining": 547,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            106344
+          ],
+          "remaining": 506,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_135",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          16.971,
+          3,
+          -16.971
+        ],
+        "hash": "12c9393d",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            116868
+          ],
+          "remaining": 570,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            108588
+          ],
+          "remaining": 523,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_180",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          3,
+          -24
+        ],
+        "hash": "f4b7ae5c",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            116614
+          ],
+          "remaining": 572,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            56,
+            107606
+          ],
+          "remaining": 518,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_225",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -16.971,
+          3,
+          -16.971
+        ],
+        "hash": "5fc9307c",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            117104
+          ],
+          "remaining": 572,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            108790
+          ],
+          "remaining": 526,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_270",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -24,
+          3,
+          0
+        ],
+        "hash": "d6a4ac15",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            116062
+          ],
+          "remaining": 558,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            108230
+          ],
+          "remaining": 517,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_315",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -16.971,
+          3,
+          16.971
+        ],
+        "hash": "df0c727f",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            55,
+            110682
+          ],
+          "remaining": 501,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            55,
+            104126
+          ],
+          "remaining": 473,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high0",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          11.481,
+          16,
+          27.716
+        ],
+        "hash": "040f22bd",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            54,
+            97992
+          ],
+          "remaining": 542,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high1",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          27.716,
+          16,
+          -11.481
+        ],
+        "hash": "e09f660b",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            54,
+            95132
+          ],
+          "remaining": 523,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high2",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -11.481,
+          16,
+          -27.716
+        ],
+        "hash": "c12b7586",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            53,
+            95234
+          ],
+          "remaining": 519,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Outside_high3",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          -27.716,
+          16,
+          11.481
+        ],
+        "hash": "f7e9b38c",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            55,
+            99939
+          ],
+          "remaining": 535,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Below_axis",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          -26,
+          0.01
+        ],
+        "hash": "a0f77ebe",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            54,
+            111582
+          ],
+          "remaining": 521,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            54,
+            111582
+          ],
+          "remaining": 521,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Below_side",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          20,
+          -9,
+          20
+        ],
+        "hash": "ea20b51a",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Below_edge",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          -0.6,
+          22
+        ],
+        "hash": "56af8dce",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            114064
+          ],
+          "remaining": 533,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            114064
+          ],
+          "remaining": 533,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Game43_repeat",
+        "size": [
+          1440,
+          1080
+        ],
+        "eye": [
+          0,
+          1.5,
+          8
+        ],
+        "hash": "7fbd7a59",
+        "before": [
+          48,
+          104450
+        ],
+        "p031": {
+          "after": [
+            30,
+            47213
+          ],
+          "remaining": 59,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            26,
+            31811
+          ],
+          "remaining": 57,
+          "diff_pixels": 0
+        }
+      },
+      {
+        "label": "Hero_repeat",
+        "size": [
+          1280,
+          720
+        ],
+        "eye": [
+          0,
+          10.6,
+          48
+        ],
+        "hash": "8d6d148c",
+        "before": [
+          57,
+          118338
+        ],
+        "p031": {
+          "after": [
+            57,
+            118338
+          ],
+          "remaining": 596,
+          "diff_pixels": 0
+        },
+        "p032": {
+          "after": [
+            57,
+            112504
+          ],
+          "remaining": 573,
+          "diff_pixels": 0
+        }
+      }
+    ],
+    "summary": {
+      "frames": 30,
+      "triangles_before": 3310543,
+      "triangles_p031": 2615784,
+      "triangles_p032": 2237596,
+      "game43": {
+        "before": [
+          48,
+          104450
+        ],
+        "p031": [
+          30,
+          47213
+        ],
+        "p032": [
+          26,
+          31811
+        ]
+      }
+    },
+    "bytes": 4162072,
+    "validation": {
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "codes": [
+        "UNSUPPORTED_EXTENSION",
+        "UNUSED_OBJECT"
+      ]
+    }
+  }
+}

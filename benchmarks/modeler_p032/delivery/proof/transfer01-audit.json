@@ -1,0 +1,123 @@
+{
+  "meshes": 398,
+  "shells": 6281,
+  "tris": 120576,
+  "nonmanifold_or_boundary_edges": 0,
+  "degenerate": 0,
+  "folded": 0,
+  "identical_triangles": 878,
+  "disconnected_clusters": 14,
+  "disconnected": [
+    [
+      "Supports/Spur_02#1"
+    ],
+    [
+      "Supports/Spur_07#1"
+    ],
+    [
+      "Greenery/KeystoneIvy#4",
+      "Greenery/KeystoneIvy#5"
+    ],
+    [
+      "Greenery/KeystoneIvy#6"
+    ],
+    [
+      "Greenery/KeystoneIvy#7"
+    ],
+    [
+      "Greenery/KeystoneIvy#14"
+    ],
+    [
+      "Greenery/KeystoneIvy#15"
+    ],
+    [
+      "Greenery/KeystoneIvy#22"
+    ],
+    [
+      "Greenery/KeystoneIvy#23"
+    ],
+    [
+      "Greenery/KeystoneIvy#30"
+    ],
+    [
+      "Greenery/KeystoneIvy#31"
+    ],
+    [
+      "Greenery/KeystoneIvy#38"
+    ],
+    [
+      "Greenery/KeystoneIvy#39"
+    ],
+    [
+      "Skyline/Peak_East#0",
+      "Skyline/Peak_East#1",
+      "Skyline/Peak_East#2",
+      "Skyline/Peak_East#3",
+      "Skyline/Peak_East#4",
+      "Skyline/Peak_East#5",
+      "Skyline/Peak_East#6",
+      "Skyline/Peak_East#7",
+      "Skyline/Peak_East#8",
+      "Skyline/Peak_East#9",
+      "Skyline/Peak_East#10",
+      "Skyline/Peak_East#11",
+      "Skyline/Peak_East#12",
+      "Skyline/Peak_East#13",
+      "Skyline/Peak_East#14",
+      "Skyline/Peak_East#15",
+      "Skyline/Peak_East#16",
+      "Skyline/Peak_East#17",
+      "Skyline/Peak_East#18",
+      "Skyline/Peak_East#19",
+      "Skyline/Peak_East#20",
+      "Skyline/Peak_East#21",
+      "Skyline/Peak_East#22",
+      "Skyline/Peak_East#23",
+      "Skyline/Peak_East#24",
+      "Skyline/Peak_East#25",
+      "Skyline/Peak_West#0",
+      "Skyline/Peak_West#1",
+      "Skyline/Peak_West#2",
+      "Skyline/Peak_West#3",
+      "Skyline/Peak_West#4",
+      "Skyline/Peak_West#5",
+      "Skyline/Peak_West#6",
+      "Skyline/Peak_West#7",
+      "Skyline/Peak_West#8",
+      "Skyline/Peak_West#9",
+      "Skyline/Peak_West#10",
+      "Skyline/Peak_West#11",
+      "Skyline/Peak_West#12",
+      "Skyline/Peak_West#13",
+      "Skyline/Peak_West#14",
+      "Skyline/Peak_West#15",
+      "Skyline/Peak_West#16",
+      "Skyline/Peak_West#17",
+      "Skyline/Peak_West#18",
+      "Skyline/Peak_West#19",
+      "Skyline/Peak_West#20",
+      "Skyline/Peak_West#21",
+      "Skyline/Peak_West#22",
+      "Skyline/Peak_West#23",
+      "Skyline/Peak_West#24",
+      "Skyline/Peak_West#25"
+    ]
+  ],
+  "disk_samples": 405310,
+  "disk_height_m": [
+    -0.019,
+    0.0
+  ],
+  "bounds_m": [
+    [
+      -15.236399,
+      -15.52,
+      -22.351948
+    ],
+    [
+      15.311005,
+      4.569435,
+      15.302932
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+* text eol=lf
+references/** -text -diff
+*.png binary
+*.glb binary
+*.ma -text
+*.fbx binary

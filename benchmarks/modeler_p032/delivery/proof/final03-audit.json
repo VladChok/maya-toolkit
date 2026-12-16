@@ -1,0 +1,47 @@
+{
+  "meshes": 503,
+  "shells": 7373,
+  "tris": 132716,
+  "nonmanifold_or_boundary_edges": 0,
+  "degenerate": 0,
+  "folded": 0,
+  "identical_triangles": 0,
+  "disconnected_clusters": 1,
+  "disconnected": [
+    [
+      "FrontLawn/Trail05#0",
+      "FrontLawn/Trail05#1",
+      "FrontLawn/Trail05#2",
+      "FrontLawn/Trail05#3",
+      "FrontLawn/Trail05#4",
+      "FrontLawn/Trail05#5",
+      "FrontLawn/Trail05#6",
+      "FrontLawn/Trail05#7",
+      "FrontLawn/Trail05#8",
+      "FrontLawn/Trail05#9",
+      "FrontLawn/Trail05#10",
+      "FrontLawn/Trail05#11",
+      "FrontLawn/Trail05#12",
+      "FrontLawn/Trail05#13",
+      "FrontLawn/Trail05#14",
+      "FrontLawn/Trail05#15"
+    ]
+  ],
+  "disk_samples": 405310,
+  "disk_height_m": [
+    -0.019,
+    0.0
+  ],
+  "bounds_m": [
+    [
+      -15.236399,
+      -15.52,
+      -15.119014
+    ],
+    [
+      15.311005,
+      4.815,
+      15.406097
+    ]
+  ]
+}

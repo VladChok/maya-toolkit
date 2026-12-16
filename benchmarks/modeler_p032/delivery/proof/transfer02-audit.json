@@ -1,0 +1,28 @@
+{
+  "meshes": 398,
+  "shells": 6281,
+  "tris": 120576,
+  "nonmanifold_or_boundary_edges": 0,
+  "degenerate": 0,
+  "folded": 0,
+  "identical_triangles": 128,
+  "disconnected_clusters": 0,
+  "disconnected": [],
+  "disk_samples": 405310,
+  "disk_height_m": [
+    -0.019,
+    0.0
+  ],
+  "bounds_m": [
+    [
+      -15.236399,
+      -15.52,
+      -15.119014
+    ],
+    [
+      15.311005,
+      4.815,
+      15.302932
+    ]
+  ]
+}

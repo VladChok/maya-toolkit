@@ -1,0 +1,19 @@
+{
+  "edit_undo_redo_restore_s": 0.00025769999774638563,
+  "build_s": 0.024801200001093093,
+  "save_and_reopen_checks_s": 0.03716450000501936,
+  "groups": [
+    "",
+    "Modules"
+  ],
+  "meshes": 11,
+  "materials": 17,
+  "triangles": 2410,
+  "vertices": 1361,
+  "painted_meshes": 0,
+  "scene": "ArenaFront_kit02.ma",
+  "cameras": [
+    "Hero"
+  ],
+  "sha256": "801306222f247d9c907e16338954b97e033857fec51a738cf291e62a2051ba28"
+}
