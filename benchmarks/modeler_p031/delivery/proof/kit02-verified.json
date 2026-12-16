@@ -1,0 +1,19 @@
+{
+  "edit_undo_redo_restore_s": 0.0001832999987527728,
+  "build_s": 0.027955699995800387,
+  "save_and_reopen_checks_s": 0.03537749999668449,
+  "groups": [
+    "",
+    "Stone",
+    "Edge"
+  ],
+  "meshes": 13,
+  "materials": 20,
+  "triangles": 2652,
+  "vertices": 1514,
+  "scene": "ArenaKit_kit02.ma",
+  "cameras": [
+    "Hero"
+  ],
+  "sha256": "87cf2cfa8a1c97dadc3e44b40665ec327dab3152476d4a445f89093dcaa973f9"
+}

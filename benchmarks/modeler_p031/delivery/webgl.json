@@ -1,0 +1,320 @@
+[
+  {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "software": false,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "dpr": 1,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu_timer": true,
+    "canvas": [
+      1280,
+      720
+    ],
+    "shadow": true,
+    "shadow_res": 2048,
+    "total_load_bytes_base64": 12586668,
+    "atlas_bytes_base64": 9562,
+    "variants": {
+      "P03": {
+        "camera": "Hero",
+        "gray": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "meshes": 232,
+        "draw_calls": 233,
+        "mesh_draw_calls": 232,
+        "placements": 232,
+        "triangles": 116456,
+        "unique_triangles": 116456,
+        "vertices": 259064,
+        "cutout_meshes": 0,
+        "materials": 1,
+        "load_bytes_base64": 8102176,
+        "load_bytes_decoded": 6076168,
+        "gpu_ms": {
+          "p50": 1.3834,
+          "p95": 3.6516,
+          "n": 90
+        },
+        "cpu_submit_ms": {
+          "p50": 0,
+          "p95": 0.1,
+          "n": 90
+        },
+        "sync_frame_ms": {
+          "p50": 1.5,
+          "p95": 2.6,
+          "n": 90
+        },
+        "raf_ms": {
+          "p50": 8.3,
+          "p95": 8.4,
+          "n": 90
+        },
+        "raf_fallback_frames": 0
+      },
+      "P03.1": {
+        "camera": "Hero",
+        "gray": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "meshes": 48,
+        "draw_calls": 49,
+        "mesh_draw_calls": 48,
+        "placements": 533,
+        "triangles": 106006,
+        "unique_triangles": 68288,
+        "vertices": 139316,
+        "cutout_meshes": 5,
+        "materials": 2,
+        "load_bytes_base64": 4484492,
+        "load_bytes_decoded": 3363303,
+        "gpu_ms": {
+          "p50": 2.006,
+          "p95": 3.329,
+          "n": 90
+        },
+        "cpu_submit_ms": {
+          "p50": 0,
+          "p95": 0.1,
+          "n": 90
+        },
+        "sync_frame_ms": {
+          "p50": 1.3,
+          "p95": 1.8,
+          "n": 90
+        },
+        "raf_ms": {
+          "p50": 8.3,
+          "p95": 8.4,
+          "n": 90
+        },
+        "raf_fallback_frames": 0
+      }
+    },
+    "ratio_p031_vs_p03": {
+      "gpu_p50": 1.4501,
+      "sync_p50": 0.8667,
+      "raf_p50": 1,
+      "triangles": 0.9103,
+      "draw_calls": 0.2103
+    }
+  },
+  {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "software": false,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "dpr": 1,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu_timer": true,
+    "canvas": [
+      1280,
+      720
+    ],
+    "shadow": true,
+    "shadow_res": 2048,
+    "total_load_bytes_base64": 12586668,
+    "atlas_bytes_base64": 9562,
+    "variants": {
+      "P03.1": {
+        "camera": "Hero",
+        "gray": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "meshes": 48,
+        "draw_calls": 49,
+        "mesh_draw_calls": 48,
+        "placements": 533,
+        "triangles": 106006,
+        "unique_triangles": 68288,
+        "vertices": 139316,
+        "cutout_meshes": 5,
+        "materials": 2,
+        "load_bytes_base64": 4484492,
+        "load_bytes_decoded": 3363303,
+        "gpu_ms": {
+          "p50": 2.0111,
+          "p95": 3.586,
+          "n": 90
+        },
+        "cpu_submit_ms": {
+          "p50": 0,
+          "p95": 0.1,
+          "n": 90
+        },
+        "sync_frame_ms": {
+          "p50": 1.1,
+          "p95": 1.7,
+          "n": 90
+        },
+        "raf_ms": {
+          "p50": 8.3,
+          "p95": 8.4,
+          "n": 90
+        },
+        "raf_fallback_frames": 0
+      },
+      "P03": {
+        "camera": "Hero",
+        "gray": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "meshes": 232,
+        "draw_calls": 233,
+        "mesh_draw_calls": 232,
+        "placements": 232,
+        "triangles": 116456,
+        "unique_triangles": 116456,
+        "vertices": 259064,
+        "cutout_meshes": 0,
+        "materials": 1,
+        "load_bytes_base64": 8102176,
+        "load_bytes_decoded": 6076168,
+        "gpu_ms": {
+          "p50": 1.0639,
+          "p95": 4.2179,
+          "n": 90
+        },
+        "cpu_submit_ms": {
+          "p50": 0,
+          "p95": 0.1,
+          "n": 90
+        },
+        "sync_frame_ms": {
+          "p50": 1,
+          "p95": 2.1,
+          "n": 90
+        },
+        "raf_ms": {
+          "p50": 8.3,
+          "p95": 8.4,
+          "n": 90
+        },
+        "raf_fallback_frames": 0
+      }
+    },
+    "ratio_p031_vs_p03": {
+      "gpu_p50": 1.8903,
+      "sync_p50": 1.1,
+      "raf_p50": 1,
+      "triangles": 0.9103,
+      "draw_calls": 0.2103
+    }
+  },
+  {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti SUPER (0x00002705) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "software": false,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "dpr": 1,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu_timer": true,
+    "canvas": [
+      1280,
+      720
+    ],
+    "shadow": true,
+    "shadow_res": 2048,
+    "total_load_bytes_base64": 12586668,
+    "atlas_bytes_base64": 9562,
+    "variants": {
+      "P03": {
+        "camera": "Hero",
+        "gray": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "meshes": 232,
+        "draw_calls": 233,
+        "mesh_draw_calls": 232,
+        "placements": 232,
+        "triangles": 116456,
+        "unique_triangles": 116456,
+        "vertices": 259064,
+        "cutout_meshes": 0,
+        "materials": 1,
+        "load_bytes_base64": 8102176,
+        "load_bytes_decoded": 6076168,
+        "gpu_ms": {
+          "p50": 2.4975,
+          "p95": 4.1011,
+          "n": 90
+        },
+        "cpu_submit_ms": {
+          "p50": 0,
+          "p95": 0.1,
+          "n": 90
+        },
+        "sync_frame_ms": {
+          "p50": 1.4,
+          "p95": 2.2,
+          "n": 90
+        },
+        "raf_ms": {
+          "p50": 8.3,
+          "p95": 8.4,
+          "n": 90
+        },
+        "raf_fallback_frames": 0
+      },
+      "P03.1": {
+        "camera": "Hero",
+        "gray": false,
+        "resolution": [
+          1280,
+          720
+        ],
+        "meshes": 48,
+        "draw_calls": 49,
+        "mesh_draw_calls": 48,
+        "placements": 533,
+        "triangles": 106006,
+        "unique_triangles": 68288,
+        "vertices": 139316,
+        "cutout_meshes": 5,
+        "materials": 2,
+        "load_bytes_base64": 4484492,
+        "load_bytes_decoded": 3363303,
+        "gpu_ms": {
+          "p50": 2.8631,
+          "p95": 4.2916,
+          "n": 90
+        },
+        "cpu_submit_ms": {
+          "p50": 0,
+          "p95": 0.1,
+          "n": 90
+        },
+        "sync_frame_ms": {
+          "p50": 1.1,
+          "p95": 1.6,
+          "n": 90
+        },
+        "raf_ms": {
+          "p50": 8.3,
+          "p95": 8.4,
+          "n": 90
+        },
+        "raf_fallback_frames": 0
+      }
+    },
+    "ratio_p031_vs_p03": {
+      "gpu_p50": 1.1464,
+      "sync_p50": 0.7857,
+      "raf_p50": 1,
+      "triangles": 0.9103,
+      "draw_calls": 0.2103
+    }
+  }
+]

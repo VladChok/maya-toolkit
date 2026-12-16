@@ -1,0 +1,140 @@
+{
+  "meshes": 359,
+  "shells": 5923,
+  "tris": 113046,
+  "nonmanifold_or_boundary_edges": 0,
+  "degenerate": 0,
+  "folded": 0,
+  "identical_triangles": 0,
+  "disconnected_clusters": 30,
+  "disconnected": [
+    [
+      "Arcades/Masonry_01#40",
+      "Arcades/Masonry_01#41",
+      "Breaks/Stub01#0"
+    ],
+    [
+      "Arcades/Masonry_05#40",
+      "Arcades/Masonry_05#41",
+      "Arcades/Masonry_05#42",
+      "Arcades/Masonry_05#43",
+      "Arcades/Masonry_05#44",
+      "Arcades/Masonry_05#45"
+    ],
+    [
+      "Arcades/Masonry_07#40",
+      "Arcades/Masonry_07#41",
+      "Breaks/Stub07#0"
+    ],
+    [
+      "Arcades/Masonry_11#40",
+      "Arcades/Masonry_11#41",
+      "Arcades/Masonry_11#42",
+      "Arcades/Masonry_11#43",
+      "Arcades/Masonry_11#44",
+      "Arcades/Masonry_11#45"
+    ],
+    [
+      "Arcades/Masonry_13#40",
+      "Arcades/Masonry_13#41",
+      "Breaks/Stub13#0"
+    ],
+    [
+      "Arcades/Masonry_15#40",
+      "Arcades/Masonry_15#41",
+      "Arcades/Masonry_15#42",
+      "Arcades/Masonry_15#43",
+      "Arcades/Masonry_15#44",
+      "Arcades/Masonry_15#45"
+    ],
+    [
+      "Skyline/Foot_East0#4"
+    ],
+    [
+      "Skyline/Foot_East3#4"
+    ],
+    [
+      "Skyline/Foot_West0#4"
+    ],
+    [
+      "EastBreak/Creep04#7"
+    ],
+    [
+      "EastBreak/Creep04#8"
+    ],
+    [
+      "EastBreak/Creep05#7"
+    ],
+    [
+      "EastBreak/Creep06#7"
+    ],
+    [
+      "EastBreak/Creep06#8"
+    ],
+    [
+      "EastBreak/Creep08#7"
+    ],
+    [
+      "EastBreak/Creep08#8"
+    ],
+    [
+      "Rubble/Scatter_01#3"
+    ],
+    [
+      "Rubble/Scatter_04#2"
+    ],
+    [
+      "Rubble/Scatter_04#3"
+    ],
+    [
+      "Rubble/Scatter_04#4"
+    ],
+    [
+      "Rubble/Scatter_07#4"
+    ],
+    [
+      "Rubble/Scatter_08#4"
+    ],
+    [
+      "Rubble/Scatter_10#3"
+    ],
+    [
+      "Rubble/Scatter_10#4"
+    ],
+    [
+      "Rubble/Scatter_11#3"
+    ],
+    [
+      "Rubble/Scatter_11#4"
+    ],
+    [
+      "Rubble/Scatter_13#3"
+    ],
+    [
+      "Rubble/Scatter_13#4"
+    ],
+    [
+      "Rubble/Scatter_14#2"
+    ],
+    [
+      "Rubble/Scatter_14#4"
+    ]
+  ],
+  "disk_samples": 405310,
+  "disk_height_m": [
+    -0.019,
+    0.0
+  ],
+  "bounds_m": [
+    [
+      -15.2364,
+      -15.52,
+      -15.119014
+    ],
+    [
+      15.311005,
+      4.815,
+      15.374197
+    ]
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "P03": {
+    "three": "172",
+    "parse_ms": 14.200000002980232,
+    "objects": 232,
+    "placements": 232,
+    "instances": 0,
+    "tinted": 0,
+    "triangles": 116456,
+    "materials": 1,
+    "geometries": 232,
+    "calls": 79,
+    "visible_triangles": 50982,
+    "Game43": {
+      "before": [
+        79,
+        50982
+      ],
+      "after": [
+        36,
+        28886
+      ],
+      "remaining": 0,
+      "same_pixels": true
+    },
+    "Hero": {
+      "before": [
+        232,
+        116456
+      ],
+      "after": [
+        232,
+        116456
+      ],
+      "remaining": 0,
+      "same_pixels": true
+    },
+    "Game43_repeat": {
+      "before": [
+        79,
+        50982
+      ],
+      "after": [
+        36,
+        28886
+      ],
+      "remaining": 0,
+      "same_pixels": true
+    },
+    "bytes": 8151036,
+    "validation": {
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "codes": []
+    }
+  },
+  "P03.1": {
+    "three": "172",
+    "parse_ms": 11.200000002980232,
+    "objects": 48,
+    "placements": 533,
+    "instances": 30,
+    "tinted": 30,
+    "triangles": 106006,
+    "materials": 3,
+    "geometries": 48,
+    "calls": 48,
+    "visible_triangles": 106006,
+    "Game43": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        29,
+        48890
+      ],
+      "remaining": 59,
+      "same_pixels": true
+    },
+    "Hero": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        48,
+        106006
+      ],
+      "remaining": 515,
+      "same_pixels": true
+    },
+    "Game43_repeat": {
+      "before": [
+        48,
+        106006
+      ],
+      "after": [
+        29,
+        48890
+      ],
+      "remaining": 59,
+      "same_pixels": true
+    },
+    "bytes": 4405292,
+    "validation": {
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "codes": [
+        "UNSUPPORTED_EXTENSION",
+        "UNUSED_OBJECT"
+      ]
+    }
+  }
+}

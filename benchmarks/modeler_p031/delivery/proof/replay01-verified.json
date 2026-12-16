@@ -1,0 +1,42 @@
+{
+  "edit_undo_redo_restore_s": 0.00035710000520339236,
+  "build_s": 0.5470929000002798,
+  "save_and_reopen_checks_s": 0.8511024999970687,
+  "groups": [
+    "",
+    "Paving",
+    "Meadow",
+    "Paths",
+    "Coping",
+    "Arcades",
+    "Supports",
+    "Finial",
+    "Ruins",
+    "Banners",
+    "Greenery",
+    "Roots",
+    "Skyline",
+    "Skirt",
+    "Breaks",
+    "WestBreak",
+    "EastBreak",
+    "Outer",
+    "Rubble",
+    "Joinery"
+  ],
+  "meshes": 398,
+  "materials": 49,
+  "triangles": 120576,
+  "vertices": 72838,
+  "scene": "ArenaKit_replay01.ma",
+  "cameras": [
+    "Hero",
+    "Plan",
+    "Elevation",
+    "Below",
+    "Reverse",
+    "Sector",
+    "Undercroft"
+  ],
+  "sha256": "e6a304bcb6a936a2687c8c78c43f0aeba2f85517c8bff3e210cfb9fc8fec031a"
+}

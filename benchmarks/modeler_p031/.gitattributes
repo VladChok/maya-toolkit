@@ -1,0 +1,11 @@
+*.py text eol=lf
+*.md text eol=lf
+*.webp binary
+*.ma -text
+*.fbx binary
+*.png binary
+*.json -text
+*.html text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.glb binary
