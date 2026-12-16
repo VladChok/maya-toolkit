@@ -1,0 +1,32 @@
+test_base_contact_and_adjust (test_vi_mesh_stamp.GeometryTests.test_base_contact_and_adjust) ... ok
+test_circular_button_basis (test_vi_mesh_stamp.GeometryTests.test_circular_button_basis) ... ok
+test_closed_meshes_face_outward (test_vi_mesh_stamp.GeometryTests.test_closed_meshes_face_outward) ... ok
+test_frame_degenerate_hint (test_vi_mesh_stamp.GeometryTests.test_frame_degenerate_hint) ... ok
+test_frozen_rotated_scaled_fit (test_vi_mesh_stamp.GeometryTests.test_frozen_rotated_scaled_fit) ... ok
+test_loops_winding_uv_and_boundaries (test_vi_mesh_stamp.GeometryTests.test_loops_winding_uv_and_boundaries) ... ok
+test_p01_archive_and_all_twelve_recipes (test_vi_mesh_stamp.GeometryTests.test_p01_archive_and_all_twelve_recipes) ... ok
+test_scene_bytes (test_vi_mesh_stamp.GeometryTests.test_scene_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.185s
+
+OK
+{"status": "PASS", "imported_files": 44, "protected_base_files": 42, "original_registry_entries": 23, "added_registry_entries": 1, "source": "e444771d8fd52b9fd466a0de4765c69954f957a9", "production": "HOLD"}
+test_all_presets (__main__.GeometryTests.test_all_presets) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+Button_6   18 verts 14 faces 32 tris volume 0.13098
+Button_8   24 verts 18 faces 44 tris volume 0.14259
+Flat_6     12 verts  8 faces 20 tris volume 0.11691
+Flat_8     16 verts 10 faces 28 tris volume 0.12728
+Oval_8     24 verts 18 faces 44 tris volume 0.11498
+Plate_4    12 verts 10 faces 20 tris volume 0.12154
+Plate_8    24 verts 18 faces 44 tris volume 0.11717
+Buckle_4   24 verts 24 faces 48 tris volume 0.09756
+Buckle_8   48 verts 48 faces 96 tris volume 0.09523
+Tongue     24 verts 18 faces 44 tris volume 0.01059
+Block      16 verts 14 faces 28 tris volume 0.61954
+Rivet_6    18 verts 14 faces 32 tris volume 0.03770
