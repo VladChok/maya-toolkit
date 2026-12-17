@@ -1,0 +1,515 @@
+{
+  "sha256": "957128e406b3147209c8730960e208aab1e8d9ebcacd73d1ec50f5a901699796",
+  "rays": 1454062,
+  "bad": 0,
+  "deck": "Deck",
+  "triangles": 11492,
+  "clearance_m": 0.005,
+  "seed": 1,
+  "rows": [
+    {
+      "label": "Game43",
+      "rays": 54406,
+      "bad": 0,
+      "before": [
+        48,
+        104450
+      ],
+      "p031": [
+        30,
+        47213
+      ],
+      "p032": [
+        26,
+        31811
+      ],
+      "dropped_calls": "Pendant2 Sector09 Sector14 Sector16"
+    },
+    {
+      "label": "Hero",
+      "rays": 35004,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        118338
+      ],
+      "p032": [
+        57,
+        112504
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Inside_yaw45",
+      "rays": 47108,
+      "bad": 0,
+      "before": [
+        45,
+        94671
+      ],
+      "p031": [
+        31,
+        48648
+      ],
+      "p032": [
+        25,
+        29914
+      ],
+      "dropped_calls": "Pendant2 Pendant1 Sector09 Sector14 Sector15 Sector16"
+    },
+    {
+      "label": "Inside_yaw90",
+      "rays": 24918,
+      "bad": 0,
+      "before": [
+        43,
+        94739
+      ],
+      "p031": [
+        27,
+        41326
+      ],
+      "p032": [
+        23,
+        26331
+      ],
+      "dropped_calls": "Pendant1 Sector14 Sector15 Sector16"
+    },
+    {
+      "label": "Inside_yaw135",
+      "rays": 4053,
+      "bad": 0,
+      "before": [
+        48,
+        97554
+      ],
+      "p031": [
+        32,
+        51111
+      ],
+      "p032": [
+        28,
+        33251
+      ],
+      "dropped_calls": "Sector08 Sector14 Sector15 Sector16"
+    },
+    {
+      "label": "Inside_yaw180",
+      "rays": 905,
+      "bad": 0,
+      "before": [
+        49,
+        98042
+      ],
+      "p031": [
+        29,
+        56024
+      ],
+      "p032": [
+        25,
+        42339
+      ],
+      "dropped_calls": "Sector08 Sector09 Sector14 Sector15"
+    },
+    {
+      "label": "Inside_yaw225",
+      "rays": 4959,
+      "bad": 0,
+      "before": [
+        49,
+        98042
+      ],
+      "p031": [
+        36,
+        53073
+      ],
+      "p032": [
+        32,
+        35275
+      ],
+      "dropped_calls": "Sector08 Sector09 Sector15 Sector16"
+    },
+    {
+      "label": "Inside_yaw270",
+      "rays": 22891,
+      "bad": 0,
+      "before": [
+        43,
+        94753
+      ],
+      "p031": [
+        26,
+        34207
+      ],
+      "p032": [
+        22,
+        19689
+      ],
+      "dropped_calls": "Pendant1 Sector08 Sector09 Sector16"
+    },
+    {
+      "label": "Inside_yaw315",
+      "rays": 45422,
+      "bad": 0,
+      "before": [
+        46,
+        98037
+      ],
+      "p031": [
+        31,
+        49809
+      ],
+      "p032": [
+        25,
+        31438
+      ],
+      "dropped_calls": "Pendant2 Pendant1 Sector08 Sector09 Sector14 Sector16"
+    },
+    {
+      "label": "Inside_down0",
+      "rays": 60896,
+      "bad": 0,
+      "before": [
+        49,
+        100598
+      ],
+      "p031": [
+        35,
+        49994
+      ],
+      "p032": [
+        31,
+        34644
+      ],
+      "dropped_calls": "Pendant1 Sector09 Sector14 Sector16"
+    },
+    {
+      "label": "Inside_down1",
+      "rays": 54400,
+      "bad": 0,
+      "before": [
+        42,
+        90673
+      ],
+      "p031": [
+        28,
+        42399
+      ],
+      "p032": [
+        23,
+        26997
+      ],
+      "dropped_calls": "Pendant2 Pendant1 Sector09 Sector14 Sector16"
+    },
+    {
+      "label": "Inside_down2",
+      "rays": 122965,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        39,
+        64878
+      ],
+      "p032": [
+        32,
+        43667
+      ],
+      "dropped_calls": "Pendant2 Pendant1 Sector08 Sector09 Sector16 Sector10 Sector11"
+    },
+    {
+      "label": "Inside_down3",
+      "rays": 105745,
+      "bad": 0,
+      "before": [
+        48,
+        104450
+      ],
+      "p031": [
+        34,
+        57445
+      ],
+      "p032": [
+        27,
+        35742
+      ],
+      "dropped_calls": "Pendant2 Pendant1 Sector08 Sector09 Sector14 Sector15 Sector16"
+    },
+    {
+      "label": "Outside_0",
+      "rays": 36564,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        115324
+      ],
+      "p032": [
+        57,
+        109178
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_45",
+      "rays": 41733,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        56,
+        111622
+      ],
+      "p032": [
+        56,
+        104536
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_90",
+      "rays": 44840,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        114156
+      ],
+      "p032": [
+        57,
+        106344
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_135",
+      "rays": 49368,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        116868
+      ],
+      "p032": [
+        57,
+        108588
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_180",
+      "rays": 53582,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        116614
+      ],
+      "p032": [
+        56,
+        107606
+      ],
+      "dropped_calls": "Cluster_mirror"
+    },
+    {
+      "label": "Outside_225",
+      "rays": 49331,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        117104
+      ],
+      "p032": [
+        57,
+        108790
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_270",
+      "rays": 46148,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        116062
+      ],
+      "p032": [
+        57,
+        108230
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_315",
+      "rays": 38494,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        55,
+        110682
+      ],
+      "p032": [
+        55,
+        104126
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Outside_high0",
+      "rays": 122076,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        118338
+      ],
+      "p032": [
+        54,
+        97992
+      ],
+      "dropped_calls": "Sector11 Sector12 Sector13"
+    },
+    {
+      "label": "Outside_high1",
+      "rays": 139236,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        118338
+      ],
+      "p032": [
+        54,
+        95132
+      ],
+      "dropped_calls": "Sector14 Sector15 Sector13"
+    },
+    {
+      "label": "Outside_high2",
+      "rays": 138624,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        118338
+      ],
+      "p032": [
+        53,
+        95234
+      ],
+      "dropped_calls": "Cluster_mirror Sector08 Sector09 Sector15"
+    },
+    {
+      "label": "Outside_high3",
+      "rays": 110394,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        118338
+      ],
+      "p032": [
+        55,
+        99939
+      ],
+      "dropped_calls": "Sector10 Sector11"
+    },
+    {
+      "label": "Below_axis",
+      "rays": 0,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        54,
+        111582
+      ],
+      "p032": [
+        54,
+        111582
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Below_side",
+      "rays": 0,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        118338
+      ],
+      "p032": [
+        57,
+        118338
+      ],
+      "dropped_calls": ""
+    },
+    {
+      "label": "Below_edge",
+      "rays": 0,
+      "bad": 0,
+      "before": [
+        57,
+        118338
+      ],
+      "p031": [
+        57,
+        114064
+      ],
+      "p032": [
+        57,
+        114064
+      ],
+      "dropped_calls": ""
+    }
+  ]
+}
