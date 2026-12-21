@@ -1,0 +1,351 @@
+{
+ "passed": 64,
+ "failed": 0,
+ "mode": "card",
+ "results": [
+  {
+   "name": "move 10 -> 10 (refScale 1.0)",
+   "ok": true,
+   "moved": 10.0
+  },
+  {
+   "name": "rotate 30 -> 30 (refScale 1.0)",
+   "ok": true,
+   "angle": 29.999999999999993
+  },
+  {
+   "name": "corner drag: grip follows 1:1, centre fixed (refScale 1.0)",
+   "ok": true,
+   "grip_travel": 2.9999999999999996
+  },
+  {
+   "name": "scale x2 doubles once (refScale 1.0)",
+   "ok": true,
+   "ratio": 2.0
+  },
+  {
+   "name": "tilt 30 -> 30 (refScale 1.0)",
+   "ok": true,
+   "angle": 30.000000000000004
+  },
+  {
+   "name": "combined: move 10 along the rotated image X (refScale 1.0)",
+   "ok": true
+  },
+  {
+   "name": "combined: resize after move does not drift, grips stay at corners (refScale 1.0)",
+   "ok": true,
+   "gaps_before": [
+    1.0500009593873931,
+    1.0500009593873931,
+    1.0500009593873931,
+    1.0500009593873931
+   ],
+   "gaps_after": [
+    1.049999826019458,
+    1.0500013421197083,
+    1.050001894463202,
+    1.05000107943108
+   ]
+  },
+  {
+   "name": "move 10 -> 10 (refScale 0.5)",
+   "ok": true,
+   "moved": 10.0
+  },
+  {
+   "name": "rotate 30 -> 30 (refScale 0.5)",
+   "ok": true,
+   "angle": 29.999999999999993
+  },
+  {
+   "name": "corner drag: grip follows 1:1, centre fixed (refScale 0.5)",
+   "ok": true,
+   "grip_travel": 3.0000000000000004
+  },
+  {
+   "name": "scale x2 doubles once (refScale 0.5)",
+   "ok": true,
+   "ratio": 2.0
+  },
+  {
+   "name": "tilt 30 -> 30 (refScale 0.5)",
+   "ok": true,
+   "angle": 29.999999999999993
+  },
+  {
+   "name": "combined: move 10 along the rotated image X (refScale 0.5)",
+   "ok": true
+  },
+  {
+   "name": "combined: resize after move does not drift, grips stay at corners (refScale 0.5)",
+   "ok": true,
+   "gaps_before": [
+    0.5250004796936966,
+    0.5250004796936966,
+    0.5250004796936966,
+    0.5250004796936966
+   ],
+   "gaps_after": [
+    0.5250002561293121,
+    0.5250004580688944,
+    0.5250003075260219,
+    0.5250007008266444
+   ]
+  },
+  {
+   "name": "move 10 -> 10 (refScale 2.0)",
+   "ok": true,
+   "moved": 10.0
+  },
+  {
+   "name": "rotate 30 -> 30 (refScale 2.0)",
+   "ok": true,
+   "angle": 29.999999999999993
+  },
+  {
+   "name": "corner drag: grip follows 1:1, centre fixed (refScale 2.0)",
+   "ok": true,
+   "grip_travel": 2.9999999999999996
+  },
+  {
+   "name": "scale x2 doubles once (refScale 2.0)",
+   "ok": true,
+   "ratio": 2.0
+  },
+  {
+   "name": "tilt 30 -> 30 (refScale 2.0)",
+   "ok": true,
+   "angle": 29.999999999999993
+  },
+  {
+   "name": "combined: move 10 along the rotated image X (refScale 2.0)",
+   "ok": true
+  },
+  {
+   "name": "combined: resize after move does not drift, grips stay at corners (refScale 2.0)",
+   "ok": true,
+   "gaps_before": [
+    2.1000019187747863,
+    2.1000019187747863,
+    2.1000019187747863,
+    2.1000019187747863
+   ],
+   "gaps_after": [
+    2.0999971651471983,
+    2.099998681247448,
+    2.099999233590944,
+    2.0999984185586236
+   ]
+  },
+  {
+   "name": "move 10 -> 10 (refScale 1.0 in rotated+scaled group)",
+   "ok": true,
+   "moved": 10.0
+  },
+  {
+   "name": "rotate 30 -> 30 (refScale 1.0 in rotated+scaled group)",
+   "ok": true,
+   "angle": 30.00000000000003
+  },
+  {
+   "name": "corner drag: grip follows 1:1, centre fixed (refScale 1.0 in rotated+scaled group)",
+   "ok": true,
+   "grip_travel": 3.0
+  },
+  {
+   "name": "scale x2 doubles once (refScale 1.0 in rotated+scaled group)",
+   "ok": true,
+   "ratio": 2.0
+  },
+  {
+   "name": "tilt 30 -> 30 (refScale 1.0 in rotated+scaled group)",
+   "ok": true,
+   "angle": 29.99999999999998
+  },
+  {
+   "name": "combined: move 10 along the rotated image X (refScale 1.0 in rotated+scaled group)",
+   "ok": true
+  },
+  {
+   "name": "combined: resize after move does not drift, grips stay at corners (refScale 1.0 in rotated+scaled group)",
+   "ok": true,
+   "gaps_before": [
+    1.575001439081089,
+    1.5750014390810902,
+    1.5750014390810902,
+    1.575001439081089
+   ],
+   "gaps_after": [
+    1.575001518784704,
+    1.5749998505726324,
+    1.5750000791144223,
+    1.5749987286253537
+   ]
+  },
+  {
+   "name": "move 10 -> 10 (refScale 0.5 in rotated+scaled group)",
+   "ok": true,
+   "moved": 10.0
+  },
+  {
+   "name": "rotate 30 -> 30 (refScale 0.5 in rotated+scaled group)",
+   "ok": true,
+   "angle": 30.00000000000003
+  },
+  {
+   "name": "corner drag: grip follows 1:1, centre fixed (refScale 0.5 in rotated+scaled group)",
+   "ok": true,
+   "grip_travel": 3.000000000000001
+  },
+  {
+   "name": "scale x2 doubles once (refScale 0.5 in rotated+scaled group)",
+   "ok": true,
+   "ratio": 2.0
+  },
+  {
+   "name": "tilt 30 -> 30 (refScale 0.5 in rotated+scaled group)",
+   "ok": true,
+   "angle": 29.999999999999964
+  },
+  {
+   "name": "combined: move 10 along the rotated image X (refScale 0.5 in rotated+scaled group)",
+   "ok": true
+  },
+  {
+   "name": "combined: resize after move does not drift, grips stay at corners (refScale 0.5 in rotated+scaled group)",
+   "ok": true,
+   "gaps_before": [
+    0.787500719540544,
+    0.7875007195405462,
+    0.7875007195405439,
+    0.787500719540545
+   ],
+   "gaps_after": [
+    0.7875009508780448,
+    0.7875004957372098,
+    0.7875011412723615,
+    0.7875014208474039
+   ]
+  },
+  {
+   "name": "no duplicate connections",
+   "ok": true,
+   "connections": 148
+  },
+  {
+   "name": "no cycles",
+   "ok": true
+  },
+  {
+   "name": "two refs are independent",
+   "ok": true
+  },
+  {
+   "name": "gesture undo",
+   "ok": true
+  },
+  {
+   "name": "gesture redo",
+   "ok": true
+  },
+  {
+   "name": "create is one Undo step; Undo/Redo x3 stable",
+   "ok": true
+  },
+  {
+   "name": "save / reopen keeps image, pose, size, opacity",
+   "ok": true
+  },
+  {
+   "name": "reopen: handles hidden state kept",
+   "ok": true
+  },
+  {
+   "name": "upgrade_existing on v6 rigs is a no-op",
+   "ok": true
+  },
+  {
+   "name": "scene from another install: card shader repathed, wiring kept",
+   "ok": true
+  },
+  {
+   "name": "P02 rigs migrated",
+   "ok": true,
+   "migrated": 2
+  },
+  {
+   "name": "migration keeps image, pose, size, opacity",
+   "ok": true
+  },
+  {
+   "name": "migration keeps the parent group",
+   "ok": true
+  },
+  {
+   "name": "repeated migration creates nothing",
+   "ok": true
+  },
+  {
+   "name": "no stray P02 utilities after migration",
+   "ok": true,
+   "strays": []
+  },
+  {
+   "name": "migration is one Undo step",
+   "ok": true
+  },
+  {
+   "name": "migration redo",
+   "ok": true
+  },
+  {
+   "name": "reset (migrated rig): size and opacity kept, facing the stored view",
+   "ok": true
+  },
+  {
+   "name": "reset on an unmigrated P02 rig migrates it and keeps size/opacity",
+   "ok": true
+  },
+  {
+   "name": "reset on P02 rig undoes in one step",
+   "ok": true
+  },
+  {
+   "name": "lock: channels locked, frame unpickable",
+   "ok": true
+  },
+  {
+   "name": "unlock all",
+   "ok": true
+  },
+  {
+   "name": "hide handles keeps the image",
+   "ok": true
+  },
+  {
+   "name": "orient by view + one Undo",
+   "ok": true
+  },
+  {
+   "name": "choose: two files -> two refs",
+   "ok": true
+  },
+  {
+   "name": "drag & drop on the viewport",
+   "ok": true
+  },
+  {
+   "name": "paste file from clipboard",
+   "ok": true
+  },
+  {
+   "name": "paste raw pixels -> PNG in sourceimages/ConceptRef",
+   "ok": true
+  },
+  {
+   "name": "paste undo removes one ref",
+   "ok": true
+  }
+ ]
+}

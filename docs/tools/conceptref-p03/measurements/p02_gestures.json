@@ -1,0 +1,248 @@
+{
+ "hierarchy": [
+  "CR_f767059e_IMAGE1",
+  "CR_f767059e_OPACITY",
+  "CR_f767059e_OPACITY_RAIL",
+  "CR_f767059e_SCALE_TL",
+  "CR_f767059e_SCALE_TL_BASE",
+  "CR_f767059e_SCALE_TR",
+  "CR_f767059e_SCALE_TR_BASE",
+  "CR_f767059e_SCALE_BL",
+  "CR_f767059e_SCALE_BL_BASE",
+  "CR_f767059e_SCALE_BR",
+  "CR_f767059e_SCALE_BR_BASE",
+  "CR_f767059e_SHIFT_LEFT",
+  "CR_f767059e_SHIFT_LEFT_BASE",
+  "CR_f767059e_SHIFT_RIGHT",
+  "CR_f767059e_SHIFT_RIGHT_BASE",
+  "CR_f767059e_SHIFT_TOP",
+  "CR_f767059e_SHIFT_TOP_BASE",
+  "CR_f767059e_SHIFT_BOTTOM",
+  "CR_f767059e_SHIFT_BOTTOM_BASE",
+  "CR_f767059e_MOVE",
+  "CR_f767059e_ROTATE",
+  "CR_f767059e_TILT_X",
+  "CR_f767059e_MOTION"
+ ],
+ "base": {
+  "label": "base",
+  "image": {
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "width": 20.0,
+   "height": 12.5,
+   "angleZ": 0.0
+  },
+  "handles": {
+   "_SHIFT_RIGHT": [
+    11.875,
+    0.0,
+    0.0
+   ],
+   "_SHIFT_TOP": [
+    0.0,
+    8.125,
+    0.0
+   ],
+   "_SCALE_TR": [
+    10.75,
+    7.0,
+    0.0
+   ],
+   "_ROTATE": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "_TILT_X": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "_OPACITY": [
+    0.8,
+    -10.0,
+    0.0
+   ]
+  },
+  "matrices": {
+   "root": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "motion": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "ctrl": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "image": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "G1_shift_arrow_+10": {
+  "image_moved": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "arrow_moved": [
+   20.0,
+   0.0,
+   0.0
+  ],
+  "arrow_tx": 10.0,
+  "motion_tx": 10.0
+ },
+ "G2_corner_drag_5_after_shift": {
+  "scale_ratio": 1.424,
+  "image_center_moved": [
+   4.24,
+   0.0,
+   0.0
+  ],
+  "knob_cursor_world": 5,
+  "knob_world_travel": 16.2956,
+  "knob_tx": 5.0,
+  "ctrl_scale": [
+   1.424,
+   1.424,
+   1.424
+  ],
+  "motion_t": [
+   14.24,
+   0.0,
+   0.0
+  ],
+  "shift_handle_moved": [
+   13.515,
+   0.0,
+   0.0
+  ],
+  "opposite_corner_BL_moved": null
+ },
+ "G3_rotate_30": {
+  "image_angle_delta": 30.0,
+  "image_center_moved": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "G4_shift_+10_after_rot30": {
+  "cursor_dir": [
+   0.866,
+   0.5,
+   0.0
+  ],
+  "arrow_moved": [
+   18.6602,
+   5.0,
+   0.0
+  ],
+  "image_moved": [
+   10.0,
+   0.0,
+   0.0
+  ]
+ },
+ "G5_frame_move_+10": {
+  "image_moved": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "rotate_handle_moved": [
+   10.0,
+   0.0,
+   0.0
+  ]
+ },
+ "G6_shift_world+10_refScale_0.5_in_rotated_group": {
+  "arrow_moved": [
+   11.7365,
+   9.8481,
+   0.0
+  ],
+  "image_moved": [
+   5.8682,
+   4.924,
+   0.0
+  ]
+ },
+ "G6_shift_world+10_refScale_2.0_in_rotated_group": {
+  "arrow_moved": [
+   11.7365,
+   9.8481,
+   0.0
+  ],
+  "image_moved": [
+   5.8682,
+   4.924,
+   0.0
+  ]
+ }
+}

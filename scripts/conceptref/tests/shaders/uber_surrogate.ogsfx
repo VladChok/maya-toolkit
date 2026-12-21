@@ -1,0 +1,14 @@
+// P03 SURROGATE, not the production maya-uber.ogsfx (its rogue-uber.vsh/.fsh includes are not available).
+// Reproduces only what matters for VP2 ordering: an opaque "Uber" technique and a
+// "Uber#_transparent" technique annotated Transparency="Transparent", alpha = u_opacity.
+uniform mat4 WVP : WorldViewProjection < string UIWidget="None"; >;
+uniform mat4 WIT : WorldInverseTranspose < string UIWidget="None"; >;
+uniform vec3 u_diffuse : Diffuse < string UIName="Diffuse color"; string UIType="ColorPicker"; > = {0.85,0.15,0.15};
+uniform float u_opacity < string UIName="Opacity scale"; > = 1.0;
+attribute vin { vec3 inPos : POSITION; vec3 inN : NORMAL; };
+attribute vout { vec3 n : TEXCOORD0; };
+attribute pout { vec4 outColor : COLOR0; };
+GLSLShader VS { void main() { n = normalize((WIT * vec4(inN, 0.0)).xyz); gl_Position = WVP * vec4(inPos, 1.0); } }
+GLSLShader PS { void main() { float l = 0.35 + 0.65 * max(dot(normalize(n), normalize(vec3(0.4,0.6,0.7))), 0.0); outColor = vec4(u_diffuse * l, u_opacity); } }
+technique Uber { pass p0 { VertexShader(in vin, out vout) = VS; PixelShader(in vout, out pout) = PS; } }
+technique Uber#_transparent < string Transparency = "Transparent"; > { pass p0 { VertexShader(in vin, out vout) = VS; PixelShader(in vout, out pout) = PS; } }
