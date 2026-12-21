@@ -229,6 +229,19 @@ class Checks:
         cmds.file(new=True, force=True)
         cmds.file(path, open=True, force=True)
         n_old = len(cmds.ls())
+        cr.enable()
+        self.check('enable()/Ref+ does not migrate old rigs', len(cmds.ls()) == n_old and len(cr.old_roots()) == 2)
+        real, cr.MIGRATION_PROMPT = cmds.confirmDialog, True
+        cmds.confirmDialog = lambda **kw: 'Cancel'
+        try:
+            cmds.select(cmds.ls(token + '_MOVE', long=True)[0])
+            declined = (cr.upgrade_existing() == 0, cr.reset_selected() is False, cr.toggle_lock() is not None)
+            cr.orient('top')
+        finally:
+            cmds.confirmDialog, cr.MIGRATION_PROMPT = real, False
+        self.check('declined confirmation leaves old rigs untouched',
+                   all(declined[:2]) and len(cmds.ls()) == n_old and len(cr.old_roots()) == 2 and
+                   all(self.same(legacy[r.rsplit('|', 1)[-1]], self.image(r)) for r in cr.all_roots()))
         count = cr.upgrade_existing()
         migrated = {r.rsplit('|', 1)[-1]: self.image(r) for r in cr.all_roots()}
         n_new = len(cmds.ls())
@@ -340,6 +353,7 @@ def run(force=False, clipboard=False, report=None):
         raise RuntimeError('Unsaved changes in the current scene. Save first or run(force=True).')
     cr = _load(MODULE, 'concept_ref_under_test')
     old = _load(P02, 'concept_ref_p02_fixture')
+    cr.MIGRATION_PROMPT = False   # dialogs are tested explicitly with a stub
     folder = tempfile.mkdtemp(prefix='conceptref_p03_')
     checks = Checks(cr, old)
     checks.gestures()

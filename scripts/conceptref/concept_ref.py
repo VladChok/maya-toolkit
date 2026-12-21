@@ -39,6 +39,9 @@ except ImportError:
     from PySide2 import QtCore, QtGui, QtWidgets
 
 CONTROLS_VERSION = 6
+# Old rigs are never rebuilt silently: enable()/Ref+ only report them; reset/orient/lock and the
+# menu ask before migrating. Tests set this to False.
+MIGRATION_PROMPT = True
 SHADER_FILE = Path(__file__).resolve().with_name('ConceptRefCard.ogsfx')
 COLOR = (.12, .42, 1)
 
@@ -676,7 +679,8 @@ def toggle_lock():
 
 def toggle_handles():
     """Show/hide handles on the selected references (all references when none is selected)."""
-    roots = [_ensure_v6(r) for r in (_selected_roots() or all_roots())]
+    selected = _selected_roots()
+    roots = [_ensure_v6(r) for r in selected] if selected else [r for r in all_roots() if _is_v6(r)]
     roots = [r for r in roots if r]
     if not roots:
         return None
@@ -694,6 +698,8 @@ def orient(view):
         return
     with _undo('ConceptRef orient'):
         root = _ensure_v6(root)
+        if not root:
+            return
         rotation = _view_rotation(view)
         _set_rotation(root, rotation)
         cmds.setAttr(root + '.restRotation', *rotation, type='double3')
@@ -796,17 +802,39 @@ def _migrate(root):
     return new
 
 
+def old_roots():
+    """References built by an older ConceptRef (P02 and earlier) that are not migrated yet."""
+    return [n for n in all_roots() if not _is_v6(n)]
+
+
+def _confirm_migration(count):
+    """Old rigs are rebuilt only after the user agrees. MIGRATION_PROMPT=False skips the dialog (tests)."""
+    if not MIGRATION_PROMPT or cmds.about(batch=True):
+        return True
+    answer = cmds.confirmDialog(
+        title='ConceptRef P03',
+        message=('%d reference(s) use the old ConceptRef rig.\n'
+                 'Upgrade to P03 controls? Image, pose, size and opacity are kept; one Undo step.') % count,
+        button=['Upgrade', 'Cancel'], defaultButton='Upgrade', cancelButton='Cancel', dismissString='Cancel')
+    return answer == 'Upgrade'
+
+
 def _ensure_v6(root):
     if _is_v6(root):
         return root
+    if not _confirm_migration(1):
+        cmds.warning('ConceptRef: old reference left unchanged: ' + root)
+        return None
     return _migrate(root)
 
 
-def upgrade_existing():
-    """Rebuild every pre-v6 rig as v6 in one Undo step. Already migrated rigs are left alone."""
+def upgrade_existing(confirm=True):
+    """Rebuild every pre-v6 rig as v6 in one Undo step, after confirmation. Migrated rigs are left alone."""
     _repath_card_shaders()
-    roots = [n for n in all_roots() if not _is_v6(n)]
+    roots = old_roots()
     if not roots:
+        return 0
+    if confirm and not _confirm_migration(len(roots)):
         return 0
     selection_ids = cmds.ls(selection=True, uuid=True) or []
     with _undo('ConceptRef upgrade controls'):
@@ -939,12 +967,15 @@ class _ViewportInput(QtCore.QObject):
 
 
 def enable():
+    """Install viewport paste/drop. Never migrates: old rigs are only reported (menu: Upgrade old references)."""
     global _filter
-    upgrade_existing()
+    _repath_card_shaders()
     if _filter is None:
         _filter = _ViewportInput(QtWidgets.QApplication.instance())
         QtWidgets.QApplication.instance().installEventFilter(_filter)
-    cmds.inViewMessage(amg='ConceptRef: <hl>Ctrl+V / drop image</hl> in viewport', pos='topCenter', fade=True)
+    old = len(old_roots())
+    note = (' &middot; %d old rig(s): Ref+ right-click &gt; Upgrade old references' % old) if old else ''
+    cmds.inViewMessage(amg='ConceptRef: <hl>Ctrl+V / drop image</hl> in viewport' + note, pos='topCenter', fade=True)
 
 
 def disable():
@@ -971,6 +1002,7 @@ def menu():
     _popup.addAction('Lock / unlock selected (none selected: unlock all)', lambda checked=False: toggle_lock())
     _popup.addAction('Reset rotation only (keep position / scale)', lambda checked=False: reset_rotation_selected())
     _popup.addAction('Reset position / rotation (keep scale)', lambda checked=False: reset_selected())
+    _popup.addAction('Upgrade old references (%d)...' % len(old_roots()), lambda checked=False: upgrade_existing())
     _popup.addAction('Remove selected reference', lambda checked=False: remove_selected())
     _popup.popup(QtGui.QCursor.pos())
 
