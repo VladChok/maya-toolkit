@@ -1,0 +1,287 @@
+{
+ "rs1.0": {
+  "move10_image_delta": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "move10_rotate_handle_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot30_angle": 30.003,
+  "rot30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_drag3_grip_travel": 3.0,
+  "cornerTR_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_width_ratio": 1.2544,
+  "scale_x2_width_ratio": 2.0,
+  "scale_x2_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tilt30_normal_angle": 30.003,
+  "tilt30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_move10_alongX_dist": 9.9997,
+  "combo_corner_after_move_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_gap_before": {
+   "TL": 1.05,
+   "TR": 1.05,
+   "BL": 1.05,
+   "BR": 1.05
+  },
+  "grip_gap_after": {
+   "TL": 1.05,
+   "TR": 1.05,
+   "BL": 1.05,
+   "BR": 1.05
+  },
+  "opacity_handle_below_frame": true
+ },
+ "rs0.5": {
+  "move10_image_delta": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "move10_rotate_handle_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot30_angle": 30.003,
+  "rot30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_drag3_grip_travel": 3.0,
+  "cornerTR_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_width_ratio": 1.5088,
+  "scale_x2_width_ratio": 2.0,
+  "scale_x2_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tilt30_normal_angle": 30.003,
+  "tilt30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_move10_alongX_dist": 9.9997,
+  "combo_corner_after_move_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_gap_before": {
+   "TL": 0.525,
+   "TR": 0.525,
+   "BL": 0.525,
+   "BR": 0.525
+  },
+  "grip_gap_after": {
+   "TL": 0.525,
+   "TR": 0.525,
+   "BL": 0.525,
+   "BR": 0.525
+  },
+  "opacity_handle_below_frame": true
+ },
+ "rs2.0": {
+  "move10_image_delta": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "move10_rotate_handle_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot30_angle": 30.003,
+  "rot30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_drag3_grip_travel": 3.0,
+  "cornerTR_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_width_ratio": 1.1272,
+  "scale_x2_width_ratio": 2.0,
+  "scale_x2_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tilt30_normal_angle": 30.003,
+  "tilt30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_move10_alongX_dist": 9.9997,
+  "combo_corner_after_move_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_gap_before": {
+   "TL": 2.1,
+   "TR": 2.1,
+   "BL": 2.1,
+   "BR": 2.1
+  },
+  "grip_gap_after": {
+   "TL": 2.1,
+   "TR": 2.1001,
+   "BL": 2.1001,
+   "BR": 2.1
+  },
+  "opacity_handle_below_frame": true
+ },
+ "rs1.0_grp": {
+  "move10_image_delta": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "move10_rotate_handle_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot30_angle": 30.001,
+  "rot30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_drag3_grip_travel": 3.0,
+  "cornerTR_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_width_ratio": 1.1696,
+  "scale_x2_width_ratio": 2.0,
+  "scale_x2_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tilt30_normal_angle": 30.002,
+  "tilt30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_move10_alongX_dist": 9.9997,
+  "combo_corner_after_move_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_gap_before": {
+   "TL": 1.575,
+   "TR": 1.5751,
+   "BL": 1.5751,
+   "BR": 1.575
+  },
+  "grip_gap_after": {
+   "TL": 1.575,
+   "TR": 1.575,
+   "BL": 1.575,
+   "BR": 1.575
+  },
+  "opacity_handle_below_frame": true
+ },
+ "rs0.5_grp": {
+  "move10_image_delta": [
+   10.0,
+   0.0,
+   0.0
+  ],
+  "move10_rotate_handle_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot30_angle": 30.001,
+  "rot30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_drag3_grip_travel": 3.0,
+  "cornerTR_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "cornerTR_width_ratio": 1.3392,
+  "scale_x2_width_ratio": 2.0,
+  "scale_x2_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tilt30_normal_angle": 30.002,
+  "tilt30_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "combo_move10_alongX_dist": 9.9997,
+  "combo_corner_after_move_center_delta": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "grip_gap_before": {
+   "TL": 0.7874,
+   "TR": 0.7874,
+   "BL": 0.7874,
+   "BR": 0.7874
+  },
+  "grip_gap_after": {
+   "TL": 0.7875,
+   "TR": 0.7875,
+   "BL": 0.7875,
+   "BR": 0.7875
+  },
+  "opacity_handle_below_frame": true
+ },
+ "connections": {
+  "total": 148,
+  "duplicates": 0
+ },
+ "cycle_check": []
+}
