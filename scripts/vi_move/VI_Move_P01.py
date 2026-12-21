@@ -92,10 +92,14 @@ def onMayaDroppedPythonFile(*args):
 
 
 class Ring(W.QWidget):
-    def __init__(self, parent):
-        super().__init__(parent)
+    # A child widget over the native VP2 surface is never cleared: it leaves an opaque
+    # box with ring trails. A click-through layered window composites correctly.
+    def __init__(self, viewport):
+        super().__init__(viewport.window(), Qt.Tool | Qt.FramelessWindowHint
+            | Qt.WindowTransparentForInput | Qt.WindowDoesNotAcceptFocus | Qt.NoDropShadowWindowHint)
+        self.viewport = viewport
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
-        self.setAttribute(Qt.WA_NoSystemBackground)
+        self.setAttribute(Qt.WA_ShowWithoutActivating)
         self.setAttribute(Qt.WA_TranslucentBackground)
         self.setFocusPolicy(Qt.NoFocus)
 
@@ -103,14 +107,16 @@ class Ring(W.QWidget):
         self.r, self.color = radius, ('#ffac45','#56efca','#7ac5ff')[mode]
         self.inner = radius*next(i/100 for i in range(101) if influence(i,100,pinch)<=.5)
         s = radius+4
-        self.setGeometry(pos.x()-s,pos.y()-s,2*s,2*s)
+        corner = self.viewport.mapToGlobal(C.QPoint(pos.x()-s,pos.y()-s))
+        self.setGeometry(corner.x(),corner.y(),2*s,2*s)
+        self.clip = self.viewport.rect().translated(s-pos.x(),s-pos.y())
         self.show()
-        self.raise_()
         self.update()
 
     def paintEvent(self,event):
         p = G.QPainter(self)
         try:
+            p.setClipRect(self.clip)
             p.setRenderHint(G.QPainter.Antialiasing)
             c = C.QPointF(self.width()/2, self.height()/2)
             for color,width in [('#80000000',3.),(self.color,1.5)]:
@@ -120,6 +126,22 @@ class Ring(W.QWidget):
             p.drawEllipse(c,self.inner,self.inner)
         finally:
             p.end()
+
+
+def focus_viewport(widget):
+    # The settings window takes keyboard focus, which would swallow Q, Esc and Undo.
+    widget.activateWindow()
+    widget.setFocus(Qt.OtherFocusReason)
+
+
+def focus_visible_viewport():
+    if active is None:
+        return
+    for panel in cmds.getPanel(visiblePanels=True) or []:
+        if cmds.getPanel(typeOf=panel)=='modelPanel':
+            view=ui.M3dView.getM3dViewFromModelPanel(panel)
+            focus_viewport(wrapInstance(int(view.widget()),W.QWidget))
+            return
 
 
 def ray(view,x,y):
@@ -153,13 +175,15 @@ class Brush(C.QObject):
                 if title=='Radius':
                     val=int(val)
             func=cmds.intSliderGrp if title=='Radius' else cmds.floatSliderGrp
+            extra={} if title=='Radius' else {'precision':2}
             ctl=func(label=title,field=True,minValue=lo,maxValue=hi,value=val,
-                     columnWidth3=(65,55,190),changeCommand=lambda v,k=key: cmds.optionVar(fv=(k,float(v))))
+                     columnWidth3=(65,55,190),changeCommand=lambda v,k=key: cmds.optionVar(fv=(k,float(v))),**extra)
             self.controls.append((func,ctl))
         cmds.text(label='Esc   отменить мазок       Q   выход',height=23)
         cmds.showWindow(WIN)
         self.jobs=[cmds.scriptJob(event=[evt,stop],parent=WIN) for evt in ('NewSceneOpened','SceneOpened')]
         W.QApplication.instance().installEventFilter(self)
+        C.QTimer.singleShot(0,focus_visible_viewport)
 
     def settings(self):
         r,p,s=[fn(ctl,q=True,value=True) for fn,ctl in self.controls]
@@ -292,10 +316,18 @@ class Brush(C.QObject):
             cmds.warning('VI Move | '+str(ex))
             return True
 
+    def hide_ring(self):
+        if self.ring and isValid(self.ring):
+            self.ring.hide()
+
     def handle(self,obj,e):
         t=e.type()
-        if t==E.ApplicationDeactivate and self.drag:
-            self.finish(False)
+        if t==E.ApplicationDeactivate:
+            if self.drag:
+                self.finish(False)
+            self.hide_ring()
+        if t==E.Leave and obj is self.widget and not self.drag:
+            self.hide_ring()
         if t==E.KeyPress and self.drag:
             if e.key()==Qt.Key_Escape:
                 self.finish(False)
@@ -318,8 +350,7 @@ class Brush(C.QObject):
                 return False
             panel=cmds.getPanel(underPointer=True)
             if not panel or cmds.getPanel(typeOf=panel)!='modelPanel':
-                if self.ring and isValid(self.ring):
-                    self.ring.hide()
+                self.hide_ring()
                 return False
             self.view=ui.M3dView.getM3dViewFromModelPanel(panel)
             widget=wrapInstance(int(self.view.widget()),W.QWidget)
@@ -338,6 +369,7 @@ class Brush(C.QObject):
         x=round(pos.x()*self.scale)
         y=self.view.portHeight()-1-round(pos.y()*self.scale)
         if t!=E.MouseMove:
+            focus_viewport(self.widget)
             self.drag=True
             self.start(x,y)
             return True
