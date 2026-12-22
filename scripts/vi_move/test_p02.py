@@ -1,6 +1,6 @@
 from pathlib import Path
 import textwrap
-s=Path(__file__).with_name('VI_Move_P02.py').read_text()
+s=Path(__file__).with_name('VI_Move_P02.py').read_text(encoding='utf-8')
 compile(s,'VI_Move_P01.py','exec')
 exec(s.split('import maya.cmds')[0])
 class V(float):
@@ -31,7 +31,12 @@ def strip(faces):
 assert strip([[0,4,1,5],[1,6,2,7],[2,8,9]])==([0,1,2],[(0,1),(1,2)])
 ring=strip([[0,4,1,5],[1,6,2,7],[2,8,0,9]])
 assert len(ring[1])==3 and ring[0]==[0,1,2]
+assert loop_path(ring[1]) in ([0,1,2,0],[0,2,1,0])
+assert loop_path([(1,2),(1,0),(2,3)])==[0,1,2,3]
+assert loop_path([(0,1),(1,0)])==[0,1,0]
 assert strip([[0,1,2,3],[0,4,5,6],[0,7,8,9]])==([],[])
+# Face 0 is crossed both ways: each face is cut once and the strip stops there.
+assert strip([[0,4,1,5],[1,6,4,7],[5,8,9]])==([0,1,4],[(0,1),(1,4)])
 
 exec(textwrap.dedent(s[s.index('    def reflected'):s.index('    def apply')]))
 class Vector(list):
@@ -64,5 +69,6 @@ for f in (0,3):
     m.other=f
     m.weights={2:1.}
     mirrored_weights(m,m,m.base[2],.5,2)
-    assert m.reverse==({0} if f==0 else set())
+    # The other shell (vertex 3) never moves, even when it is the closest surface.
+    assert m.reverse=={0}
 print('PASS')

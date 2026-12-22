@@ -15,24 +15,48 @@ def radius_drag(initial, dx):
 
 
 def quad_strip(root, adjacent, edges_of):
-    todo, seen, segments = [root], set(), []
+    # Walk both ways from root. A strip that meets itself stops there: Maya cannot
+    # split a face twice in one loop, and the preview must match the cut.
+    faces=adjacent(root)
+    if len(faces)>2:
+        return [], []
+    todo=[(root,face) for face in faces]
+    seen, used, segments = {root}, set(), []
     while todo:
-        edge = todo.pop()
-        if edge in seen:
+        edge,face=todo.pop(0)
+        if face in used:
             continue
-        seen.add(edge)
-        faces = adjacent(edge)
+        edges=edges_of(face)
+        if len(edges)!=4:
+            continue
+        used.add(face)
+        opposite=edges[(edges.index(edge)+2)%4]
+        segments.append((edge,opposite))
+        if opposite in seen:
+            continue
+        seen.add(opposite)
+        faces=adjacent(opposite)
         if len(faces)>2:
             return [], []
-        for face in faces:
-            edges = edges_of(face)
-            if len(edges)!=4:
-                continue
-            opposite = edges[(edges.index(edge)+2)%4]
-            if opposite not in seen:
-                segments.append((edge,opposite))
-                todo.append(opposite)
+        todo.extend((opposite,f) for f in faces if f!=face)
     return sorted(seen), segments
+
+
+def loop_path(segments):
+    # Edges in walking order; a closed loop repeats its first edge.
+    links={}
+    for a,b in segments:
+        links.setdefault(a,[]).append(b)
+        links.setdefault(b,[]).append(a)
+    ends=[e for e,n in links.items() if len(n)==1]
+    path=[min(ends or links)]
+    left=len(segments)
+    while left:
+        edge=links[path[-1]].pop()
+        links[edge].remove(path[-1])
+        path.append(edge)
+        left-=1
+    return path
 
 
 def influence(distance, radius, pinch):
@@ -104,7 +128,10 @@ def onMayaDroppedPythonFile(*args):
     dst = os.path.join(folder, 'vi_move_brush_p01.py')
     if os.path.normcase(os.path.realpath(__file__)) != os.path.normcase(os.path.realpath(dst)):
         if os.path.exists(dst):
-            shutil.copy2(dst, dst+'.bak')
+            backup, n = dst+'.bak', 2
+            while os.path.exists(backup):  # Never overwrite an earlier backup.
+                backup, n = dst+'.bak%d'%n, n+1
+            shutil.copy2(dst, backup)
         shutil.copy2(__file__, dst)
     if folder not in sys.path:
         sys.path.insert(0, folder)
@@ -316,7 +343,7 @@ class Brush(C.QObject):
             return
         edges,segments=quad_strip(edge,adjacent,edges_of)
         if segments:
-            return edge,[edge]+[i for i in edges if i!=edge],segments
+            return edges,segments
 
     def preview(self,x,y):
         self.normal=ray(self.view,self.view.portWidth()/2,self.view.portHeight()/2)[1]
@@ -325,12 +352,12 @@ class Brush(C.QObject):
             return False
         fn=om.MFnMesh(self.path)
         screen={}
-        for edge in plan[1]:
+        for edge in plan[0]:
             a,b=fn.getEdgeVertices(edge)
             p=fn.getPoint(a,WORLD)
             u,v,visible=self.view.worldToView(p+(fn.getPoint(b,WORLD)-p)*.5)
             screen[edge]=C.QPointF(u/self.scale,(self.view.portHeight()-1-v)/self.scale)
-        self.ring.preview([(screen[a],screen[b]) for a,b in plan[2]])
+        self.ring.preview([(screen[a],screen[b]) for a,b in plan[1]])
         return True
 
     def start(self,x,y):
@@ -348,14 +375,16 @@ class Brush(C.QObject):
             plan=self.loop_plan(hit)
             if not plan:
                 return
-            edge,edges,segments=plan
+            edges,segments=plan
             obj=self.path.fullPathName()
             self.hide_ring()
             saved=om.MGlobal.getActiveSelectionList()
             cmds.undoInfo(openChunk=True,chunkName='VI Loop')
             try:
-                cmds.polySplitRing([obj+'.e[%d]'%i for i in dict.fromkeys(edges)],
-                                   rootEdge=edge,weight=.5,constructionHistory=False)
+                # polySplitRing stops early where a strip meets itself; this cuts the exact
+                # previewed path. The angle keeps the new edges soft.
+                cmds.polySplit(obj,edgepoint=[(i,.5) for i in loop_path(segments)],
+                               smoothingangle=180,constructionHistory=False)
             finally:
                 cmds.undoInfo(closeChunk=True)
                 om.MGlobal.setActiveSelectionList(saved)
@@ -373,6 +402,8 @@ class Brush(C.QObject):
             self.local=self.path.inclusiveMatrixInverse() if space=='object' else om.MMatrix()
             self.world=self.local.inverse()
             self.shell=None
+            # Same seam width as Maya's own symmetry, so a slightly uneven seam stays closed.
+            self.seam=max(1.e-5,cmds.symmetricModelling(q=True,tolerance=True))
         self.anchor=plane(self.view,x,y,center,self.normal)
         self.last=(x,y)
         self.stroke=set()
@@ -403,7 +434,11 @@ class Brush(C.QObject):
                     self.shell.add(i)
                     todo.extend(self.neighbors(i))
         if seeds[0] not in self.shell:
-            return
+            # Another shell lies closer to the mirror point: continue on our own one.
+            nearest=min(self.shell,key=lambda i: (self.points[i]-target).length())
+            if (self.points[nearest]-target).length()>radius:
+                return
+            seeds=[nearest]
         reflected=region(self.points,seeds,self.neighbors,target,radius,self.params[1])
         for i,w in reflected.items():
             old=self.weights.get(i,0.)
@@ -439,7 +474,7 @@ class Brush(C.QObject):
         if self.axis is not None:
             for i,p in edits.items():
                 a=(self.base[i]*self.local)[self.axis]
-                if abs(a)<1.e-5:
+                if abs(a)<=self.seam:
                     q=p*self.local
                     q[self.axis]=a
                     edits[i]=q*self.world
@@ -496,17 +531,46 @@ class Brush(C.QObject):
         if self.ring and isValid(self.ring):
             self.ring.hide()
 
+    def prepare(self,modifiers):
+        self.params=self.settings()
+        self.scale=self.view.portWidth()/max(1,self.widget.width())
+        self.mode=2 if modifiers & Qt.ControlModifier else int(bool(modifiers & Qt.ShiftModifier))
+
+    def port(self,pos):
+        return round(pos.x()*self.scale), self.view.portHeight()-1-round(pos.y()*self.scale)
+
+    def hover(self,pos):
+        if self.mode!=2 or not self.preview(*self.port(pos)):
+            self.ring.draw(pos,*self.params[:2],self.mode)
+
+    def refresh(self,modifiers):
+        if (active is not self or self.drag or not self.path.isValid()
+                or not self.ring or not isValid(self.ring) or not isValid(self.widget)
+                or not self.widget.underMouse()
+                or W.QApplication.mouseButtons()!=Qt.NoButton):
+            return
+        self.prepare(modifiers)
+        self.hover(self.widget.mapFromGlobal(G.QCursor.pos()))
+
     def handle(self,obj,e):
         t=e.type()
-        if t==E.KeyRelease and e.key()==Qt.Key_Control and not self.drag:
-            self.hide_ring()
-        if t in (E.KeyPress,E.KeyRelease,E.ShortcutOverride) and e.key()==Qt.Key_B:
+        # The native code keeps B working on a non-Latin keyboard layout.
+        if t in (E.KeyPress,E.KeyRelease,E.ShortcutOverride) and (
+                e.key()==Qt.Key_B or e.nativeVirtualKey()==0x42):
             if self.b or (self.widget and isValid(self.widget) and self.widget.underMouse()
                           and not e.modifiers() and not self.drag):
                 if not e.isAutoRepeat() and t!=E.ShortcutOverride:
                     self.b=t==E.KeyPress
                 e.accept()
                 return True
+        if t in (E.KeyPress,E.KeyRelease) and not self.drag and not e.isAutoRepeat():
+            flag={Qt.Key_Control:Qt.ControlModifier,Qt.Key_Shift:Qt.ShiftModifier}.get(e.key())
+            if flag or t==E.KeyRelease:
+                # Follow Ctrl and Shift, and the mesh after Undo, without a mouse move.
+                mods=e.modifiers()
+                if flag:
+                    mods=mods|flag if t==E.KeyPress else mods&~flag
+                C.QTimer.singleShot(0,lambda: self.refresh(mods))
         if t==E.ApplicationDeactivate:
             self.b=False
             if self.drag:
@@ -547,9 +611,7 @@ class Brush(C.QObject):
                     self.ring.deleteLater()
                 self.widget=widget
                 self.ring=Ring(widget)
-            self.params=self.settings()
-            self.scale=self.view.portWidth()/max(1,widget.width())
-            self.mode=2 if e.modifiers() & Qt.ControlModifier else int(bool(e.modifiers() & Qt.ShiftModifier))
+            self.prepare(e.modifiers())
         pos=self.widget.mapFromGlobal(e.globalPosition().toPoint())
         if self.b and not self.drag and t!=E.MouseMove:
             self.drag=True
@@ -564,10 +626,10 @@ class Brush(C.QObject):
             cmds.intSliderGrp(self.controls[0][1],e=True,value=r)
             self.ring.draw(anchor,r,self.params[1],0,True)
             return True
-        x=round(pos.x()*self.scale)
-        y=self.view.portHeight()-1-round(pos.y()*self.scale)
-        if self.mode==2 and not self.drag and t==E.MouseMove and self.preview(x,y):
+        if t==E.MouseMove and not self.drag:
+            self.hover(pos)
             return False
+        x,y=self.port(pos)
         self.ring.draw(pos,*self.params[:2],self.mode)
         if t!=E.MouseMove:
             focus_viewport(self.widget)
