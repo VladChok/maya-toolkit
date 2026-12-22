@@ -209,11 +209,20 @@ class Ring(W.QWidget):
             for color,width in [('#80000000',3.),(self.color,1.5)]:
                 p.setPen(G.QPen(G.QColor(color),width))
                 p.drawEllipse(c,float(self.r),float(self.r))
-            p.setPen(G.QPen(G.QColor(self.color),1.,Qt.DotLine))
-            p.drawEllipse(c,self.inner,self.inner)
+            for color,width,style in [('#90000000',3.,Qt.SolidLine),(self.color,1.5,Qt.DashLine)]:
+                p.setPen(G.QPen(G.QColor(color),width,style))
+                p.drawEllipse(c,self.inner,self.inner)
             if self.resizing:
+                font=p.font()
+                font.setPixelSize(16)
+                font.setBold(True)
+                p.setFont(font)
+                box=C.QRectF(c.x()-32,c.y()-13,64,26)
+                p.setPen(Qt.NoPen)
+                p.setBrush(G.QColor('#d0202227'))
+                p.drawRoundedRect(box,5,5)
                 p.setPen(G.QColor('#ffca77'))
-                p.drawText(c+C.QPointF(9,-8),str(self.r)+' px')
+                p.drawText(box,Qt.AlignCenter,str(self.r)+' px')
         finally:
             p.end()
 
@@ -288,8 +297,9 @@ class Brush(C.QObject):
         self.curve=None
 
     def reset(self,*args):
+        # Re-reading the optionVar keeps the edited points, so set the control itself.
+        cmds.gradientControlNoAttr(self.ramp,e=True,asString='0,1,2,1,0,2')
         reset_curve()
-        cmds.gradientControlNoAttr(self.ramp,e=True,optionVar=CURVE)
         self.invalidate()
         focus_visible_viewport()
 
@@ -563,6 +573,10 @@ class Brush(C.QObject):
                     self.b=t==E.KeyPress
                 e.accept()
                 return True
+        if (t==E.KeyPress and e.nativeVirtualKey()==0x51 and e.key()!=Qt.Key_Q and not self.drag
+                and not e.modifiers() and self.widget and isValid(self.widget) and self.widget.underMouse()):
+            C.QTimer.singleShot(0,stop)  # Maya itself misses Q on a non-Latin layout.
+            return True
         if t in (E.KeyPress,E.KeyRelease) and not self.drag and not e.isAutoRepeat():
             flag={Qt.Key_Control:Qt.ControlModifier,Qt.Key_Shift:Qt.ShiftModifier}.get(e.key())
             if flag or t==E.KeyRelease:
@@ -627,6 +641,9 @@ class Brush(C.QObject):
             self.ring.draw(anchor,r,self.params[1],0,True)
             return True
         if t==E.MouseMove and not self.drag:
+            window=W.QApplication.activeWindow()
+            if window is not None and window.objectName()==WIN:
+                focus_viewport(self.widget)  # Back from the sliders: Q and Undo work at once.
             self.hover(pos)
             return False
         x,y=self.port(pos)
@@ -658,6 +675,16 @@ def cleanup(*args):
             cmds.deleteUI(WIN)
 
 
+def tool_closed(*args):
+    # Saving, autosave included, closes the current tool and reopens it at once.
+    # Leave only when Maya has really switched to another tool.
+    brush=active
+    def check():
+        if brush is not None and active is brush and cmds.currentCtx()!=CTX:
+            cleanup()
+    C.QTimer.singleShot(0,check)
+
+
 def stop(*args):
     if active is not None:
         if cmds.currentCtx()==CTX:
@@ -686,6 +713,6 @@ def toggle():
         return
     if cmds.draggerContext(CTX,exists=True):
         cmds.deleteUI(CTX)
-    cmds.draggerContext(CTX,cursor='crossHair',finalize=cleanup)
+    cmds.draggerContext(CTX,cursor='crossHair',finalize=tool_closed)
     cmds.setToolTo(CTX)
     active=Brush(path)
